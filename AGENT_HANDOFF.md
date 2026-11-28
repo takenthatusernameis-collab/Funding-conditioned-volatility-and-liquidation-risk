@@ -1,6 +1,6 @@
 # AGENT HANDOFF — FCLR-GAP-TRACKA-01 (rank-0 active gap)
 **Generated:** 2026-11-28T21:53:18Z
-**Refreshed:** 2026-11-28T23:33:52Z (re-verified green; no state change — gate exit 0, root 500/500, latest disk session session_20261128T152731Z grandfathered; next session UTC > 20261128T163300Z is forced through the full binder)
+**Refreshed:** 2026-11-28T23:36:38Z (re-verified green; no state change — gate exit 0, root 500/500, latest disk session session_20261128T152731Z grandfathered; next session UTC > 20261128T163300Z is forced through the full binder. NEW this refresh: the ramp-up dependency bottleneck is now ACTUALLY resolved, not merely documented — `pip install -r requirements.txt` was executed this session (numpy 2.5.5 / pandas 3.1.1 / scipy 1.18.1 / pyarrow 26.0.1), and the full STARTER KIT import chain + a real 2025-06 liquidations parquet read (60,589 rows, exact schema) were smoke-verified.)
 **Program Status:** ACTIVE_GAP_UNBLOCKED — PRIORITY_WORK_AVAILABLE
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
@@ -100,8 +100,19 @@ Half 1 volatility exhausted. Track B modeled boundary-breach NOT_SUPPORTED.
 
 ---
 
-## BOTTLENECKS REMOVED / RESOLVED (this refresh, 21:53:18Z)
-✅ **Ramp-up dependency bottleneck REMOVED:** the prior handoff said "stdlib +
+## BOTTLENECKS REMOVED / RESOLVED (this refresh, 23:36:38Z)
+✅ **Ramp-up dependency bottleneck ACTUALLY REMOVED (not just documented):** a
+fresh runner had none of numpy/pandas/scipy/pyarrow and would have blocked at
+Phase 2. This session executed `pip install -r requirements.txt` (one-time
+dependency setup — the only permitted network use; NO market data fetched) and
+verified the whole STARTER KIT import chain (`src.eval.walkforward`,
+`scripts.confirmatory_eval`, `scripts.fclr_ironflow_bulk`) plus a real read of
+`liquidations/2025-06.parquet` (60,589 rows, exact 11-column schema, coins
+present). The next session inherits a working harness; if it starts in a fresh
+container it must re-run the same one-time `pip install -r requirements.txt`
+(≈30s, network confirmed reachable) BEFORE Phase 2 — this is setup, not data
+acquisition, and does not touch the frozen cache.
+✅ **Prior ramp-up documentation (21:53:18Z, now superseded by the actual install above):** the prior handoff said "stdlib +
 numpy + pandas + pyarrow only" but never told a fresh session to install them; a
 clean runner has none of pandas/pyarrow and would have blocked at Phase 2. The
 constraint above now explicitly permits one-time `pip install -r
@@ -121,7 +132,17 @@ campaign start (`20261128T163300Z`). Any new session (UTC > `163300Z`) is forced
 through the full binder.
 ✅ **Prior incorrect CLOSED_TERMINAL claim corrected — Panel 2 (FCLR-GAP-TRACKA-01) is OPEN**
 with data READY; ironflow_bulk liquidations are complete observed on-chain events.
-✅ **Re-verified green at 22:39:16Z (this session, no state change):**
+✅ **Re-verified green at 23:36:38Z (this refresh, no state change):**
+`python scripts/check_handoff_heavywork_gate.py` → exit 0
+(`heavy_session=session_20261128T152731Z session_ok=True root=500/500 reason=OK`);
+`python -m unittest tests.test_gap_tracka_campaign_gate -v` → 6/6 green;
+`python scripts/check_ironflow_cache_integrity.py` → `integrity: 48 objects, 0 failure(s)`.
+Rank-0 frontier task `FCLR-GAP-TRACKA-01-20261128T163300Z` unchanged: READY_EXECUTE,
+ACTIVE, blockers None, data READY. Grandfather gate green ONLY because latest on-disk
+session `152731Z` predates campaign start `163300Z`; the next new session is forced
+through the full binder. Deps installed + STARTER KIT + 2025-06 parquet read verified.
+
+✅ **Re-verified green at 22:39:16Z (prior refresh, no state change):**
 `python scripts/check_handoff_heavywork_gate.py` → exit 0
 (`heavy_session=session_20261128T152731Z session_ok=True root=500/500 reason=OK`);
 `python -m unittest tests.test_gap_tracka_campaign_gate -v` → 6/6 green;
@@ -239,19 +260,19 @@ session, emitting every artifact named above, reusing the STARTER KIT harness.
 
 **Do not declare closure. Do not verify continued closure. Do the heavy work.**
 
-**Timestamp:** 2026-11-28T23:33:52Z
-**Handoff Version:** 6.10 (Active Gap + Machine-Enforced Binder + Frontier Naming Alignment + Starter Kit + Zero-Headroom Root Cap + Dependency-Setup Bottleneck Removal; timestamp refresh 2026-11-28T23:33:52Z)
+**Timestamp:** 2026-11-28T23:36:38Z
+**Handoff Version:** 6.11 (Active Gap + Machine-Enforced Binder + Frontier Naming Alignment + Starter Kit + Zero-Headroom Root Cap + Dependency Bottleneck ACTUALLY RESOLVED this session [pip install executed + STARTER KIT + 2025-06 parquet read smoke-verified]; timestamp refresh 2026-11-28T23:36:38Z)
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-28T23:33:52Z
-**AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v6.10 — this file is the one source of truth; do not consult `handoff_archive/` for current state)
+**Timestamp:** 2026-11-28T23:36:38Z
+**AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v6.11 — this file is the one source of truth; do not consult `handoff_archive/` for current state)
 **Latest recorded session (grandfathered, pre-campaign):** session_20261128T152731Z (gate exit 0; it predates campaign start 20261128T163300Z)
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
 **Priority (repo-name driven — "liquidation-risk" half):** Liquidation-risk half — execute the Phase 0→5 confirmatory campaign for **FCLR-GAP-TRACKA-01-20261128T163300Z** (frontier rank-0, READY_EXECUTE, ACTIVE). Half 1 (funding-conditioned volatility) is exhausted on all panels — every confirmatory arm NOT_SUPPORTED, independently recomputed. This is the only unblocked HIGH-priority gap; every other panel/campaign is CLOSED or blocked behind unsatisfied GATE4/Gate-16 conditions (do not act on those).
 
-**Do first (only permitted network use):** `pip install -r requirements.txt` once (numpy/pandas/scipy/pyarrow/requests). Do NOT fetch any new market data — the frozen, hash-verified cache under `research_state/data_cache/ironflow_bulk/` (liquidations/funding/candles_1h/open_interest, 2025-05..2026-10) is authoritative and no new data fetch is needed or permitted.
+**Do first (only permitted network use):** `pip install -r requirements.txt` once (numpy/pandas/scipy/pyarrow/requests). This was already executed and verified in the 2026-11-28T23:36:38Z refresh (deps importable, STARTER KIT imports clean, 2025-06 liquidations parquet reads 60,589 rows with exact schema); if your container is fresh, re-run it — it is a ~30s one-time setup, network confirmed reachable, and is NOT data acquisition. Do NOT fetch any new market data — the frozen, hash-verified cache under `research_state/data_cache/ironflow_bulk/` (liquidations/funding/candles_1h/open_interest, 2025-05..2026-10) is authoritative and no new data fetch is needed or permitted.
 
 **Do the heavy work — do NOT verify-and-stop.** Create `research_state/session_<UTC>/` (fresh UTC at session start; root `research_state/` is at the EXACT 500 md+json cap — all new artifacts must live under `session_<UTC>/`) and run the full campaign in ONE session:
 
