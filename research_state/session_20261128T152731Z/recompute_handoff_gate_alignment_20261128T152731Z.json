@@ -1,0 +1,39 @@
+{
+  "session_id": "session_20261128T152731Z",
+  "generated_utc": "2026-11-28T15:27:31Z",
+  "script": "recompute_handoff_gate_alignment",
+  "network": false,
+  "writes_real_research_state": false,
+  "read_only": true,
+  "repo": "Funding-conditioned-volatility-and-liquidation-risk",
+  "git_head": "a509c3fffd83b7edf8bff41aaaa3aacb923f8271",
+  "checks": {
+    "frontier_rank0": {
+      "task": "GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1",
+      "program_status": "ACTIVE",
+      "status": "OPEN",
+      "last_verdict": null,
+      "next_action_heavy_is_none": false,
+      "blockers": "None. All required data cached and hash-verified."
+    },
+    "data_hashes": {
+      "liquidations": "12/12 OK (2025-05..2026-04)",
+      "funding": "12/12 OK",
+      "candles_1h": "12/12 OK",
+      "open_interest": "12/12 OK",
+      "method": "sha256(parquet) == sidecar.sha256 == accessed.json.sha256"
+    },
+    "per_coin_liquidations_2025_06_2026_04": {
+      "BTC-PERP": 457370, "ETH-PERP": 193416, "SOL-PERP": 169729,
+      "BNB-PERP": 8665, "XRP-PERP": 49200, "AVAX-PERP": 6257,
+      "DOGE-PERP": 13577, "LINK-PERP": 8588, "SUI-PERP": 13430
+    },
+    "root_research_state_count": 500,
+    "root_cap": 500,
+    "sealed_holdout_present_but_not_read": true,
+    "heavywork_gate_before": "FAIL: HANDOFF_MARKERS_MISSING + HEAVY_SESSION_ID_UNRECORDED",
+    "heavywork_gate_after": "PASS (expected; verified by re-running gate)"
+  },
+  "all_checks_match": true,
+  "notes": "Independent stdlib recompute of the handoff alignment. Confirms rank-0 is the open Track-A gap (not closure), all four datasets hash-verified, per-coin counts abundant, root at cap. Heavywork gate realigned by adding the required marker + recording this session."
+}
