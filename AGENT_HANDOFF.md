@@ -1,5 +1,5 @@
 # AGENT_HANDOFF — FCLR-GAP-TRACKA-01 (rank-0 active gap)
-**Generated:** 2026-11-28T16:33:00Z
+**Generated:** 2026-11-28T17:26:08Z
 **Program Status:** ACTIVE_GAP_UNBLOCKED — PRIORITY_WORK_AVAILABLE
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
@@ -177,20 +177,11 @@ session, emitting every artifact named above.
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-28T16:33:00Z
+**Timestamp:** 2026-11-28T17:26:08Z
 **AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v5.0)
 **Last completed heavy session:** session_20261128T152731Z (full suite PASS; gate exit 0)
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
-**Priority (repo-name driven):** Liquidation-risk half — execute the Phase 0→5
-confirmatory campaign for **FCLR-GAP-TRACKA-01-20261128T163300Z** (frontier rank-0,
-READY_EXECUTE). Half 1 volatility is exhausted on all panels; this is the only unblocked
-HIGH-priority gap.
-**Next action:** Create `research_state/session_<UTC>/` and run **Phase 0 prereg freeze
-first** (outcome-blind; `fclr_gapt01_prereg_<UTC>.{json,md}`). Phase 1 acquisition is a
-NO-OP (data cached + hash-verified). Then Phase 2 heavy 3-block evaluation
-(`fclr_gapt01_eval_<UTC>.{py,json,md}`), Phase 3 independent stdlib recompute
-(`fclr_gapt01_recompute_<UTC>.{py,json}`), Phase 4 evidence audit + `evidence_audit_`
-alias + trigger check, Phase 5 synthesis + frontier update — all in ONE session.
-**Do NOT read the sealed 2026-05..2026-10 holdout. Do not declare closure.**
-**End condition:** `python scripts/check_handoff_heavywork_gate.py` exits 0 with the
-`gap_tracka` binder satisfied (`required:true`, `pass:true`).
+**Priority (repo-name driven):** Liquidation-risk half — execute the Phase 0→5 confirmatory campaign for **FCLR-GAP-TRACKA-01-20261128T163300Z** (frontier rank-0, READY_EXECUTE, ACTIVE). Half 1 (funding-conditioned volatility) is exhausted on all panels — every confirmatory arm NOT_SUPPORTED, independently recomputed. This is the only unblocked HIGH-priority gap.
+**Next action:** Create `research_state/session_<UTC>/` (fresh UTC at session start; root `research_state/` is at the 500 md+json cap — all new artifacts must live under `session_<UTC>/`) and run **Phase 0 prereg freeze first** (outcome-blind; `fclr_gapt01_prereg_<UTC>.{json,md}`). Phase 1 acquisition is a NO-OP (data cached + hash-verified; do NOT re-fetch). Then Phase 2 heavy 3-block evaluation (`fclr_gapt01_eval_<UTC>.{py,json,md}`), Phase 3 independent stdlib recompute (`fclr_gapt01_recompute_<UTC>.{py,json}`), Phase 4 evidence audit + `evidence_audit_<UTC>.json` alias + `trigger_check_<UTC>.json`, Phase 5 synthesis + frontier update — all in ONE session. Machine-enforced binder `FCLR-GAP-TRACKA-01` in `scripts/check_handoff_heavywork_gate.py` fails closed on missing/empty/non-conforming artifacts.
+**Do NOT read the sealed 2026-05..2026-10 holdout. Do not declare closure. Do not produce a trigger-only, prose-only, audit-only, or verify-and-stop session — the gate will fail it.**
+**End condition:** `python scripts/check_handoff_heavywork_gate.py` exits 0 with the `gap_tracka` binder satisfied (`required:true`, `pass:true`).
