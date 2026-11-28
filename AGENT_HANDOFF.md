@@ -1,6 +1,6 @@
 # AGENT HANDOFF — FCLR-GAP-TRACKA-01 (rank-0 active gap)
 **Generated:** 2026-11-28T21:53:18Z
-**Refreshed:** 2026-11-28T22:32:36Z (re-verified green; no state change — gate exit 0, root 500/500, latest disk session session_20261128T152731Z grandfathered; next session UTC > 20261128T163300Z is forced through the full binder)
+**Refreshed:** 2026-11-28T22:35:32Z (re-verified green; no state change — gate exit 0, root 500/500, latest disk session session_20261128T152731Z grandfathered; next session UTC > 20261128T163300Z is forced through the full binder)
 **Program Status:** ACTIVE_GAP_UNBLOCKED — PRIORITY_WORK_AVAILABLE
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
@@ -240,12 +240,12 @@ session, emitting every artifact named above, reusing the STARTER KIT harness.
 **Do not declare closure. Do not verify continued closure. Do the heavy work.**
 
 **Timestamp:** 2026-11-28T16:33:00Z
-**Handoff Version:** 6.7 (Active Gap + Machine-Enforced Binder + Frontier Naming Alignment + Starter Kit + Zero-Headroom Root Cap + Dependency-Setup Bottleneck Removal; timestamp refresh 2026-11-28T21:55:20Z)
+**Handoff Version:** 6.7 (Active Gap + Machine-Enforced Binder + Frontier Naming Alignment + Starter Kit + Zero-Headroom Root Cap + Dependency-Setup Bottleneck Removal; timestamp refresh 2026-11-28T22:35:32Z)
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-28T22:32:36Z
+**Timestamp:** 2026-11-28T22:35:32Z
 **AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v6.8 — this file is the one source of truth; do not consult `handoff_archive/` for current state)
 **Latest recorded session (grandfathered, pre-campaign):** session_20261128T152731Z (gate exit 0; it predates campaign start 20261128T163300Z)
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
