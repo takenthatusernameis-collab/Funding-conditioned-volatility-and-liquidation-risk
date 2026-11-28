@@ -1,5 +1,5 @@
-# AGENT_HANDOFF — FCLR-GAP-TRACKA-01 (rank-0 active gap)
-**Generated:** 2026-11-28T17:29:32Z
+# AGENT HANDOFF — FCLR-GAP-TRACKA-01 (rank-0 active gap)
+**Generated:** 2026-11-28T17:33:42Z
 **Program Status:** ACTIVE_GAP_UNBLOCKED — PRIORITY_WORK_AVAILABLE
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
@@ -17,21 +17,26 @@ Track A (observed-liquidation) half of the repository name
   (18 monthly parquets each, `+.sha256` + `.accessed.json` provenance,
   unauthenticated, CC-BY-4.0, no API key, requester_pays=false). **No network needed.**
 - **Liquidations are COMPLETE observed on-chain events**, not a capped sample.
-  Verified schema includes `wallet`, `tx_hash`, `block`, `issuer`, `position_side`,
-  `size`, `notional_usd`, `fills` (2025-06: 60,589 rows). This supersedes the
-  earlier "STRUCTURALLY_BLOCKED: capped-sample feed" closure claim.
+  Verified 2025-06 schema: `timestamp, market, issuer, wallet, position_side,
+  size, notional_usd, avg_price, fills, block, tx_hash` (60,589 rows). This
+  supersedes the earlier "STRUCTURALLY_BLOCKED: capped-sample feed" closure claim.
 - **Blockers: None.** Prereg minima satisfiable: 9 coins
   (BTC,ETH,SOL,BNB,XRP,AVAX,DOGE,LINK,SUI) with abundant observed liquidation
   activity across 2025-06..2026-04 (>=3 non-overlapping 30d test blocks feasible).
 - **Sealed holdout:** 2026-05..2026-10 — **DO NOT READ/SCORE.**
 - **Firewall:** ironflow Hyperliquid ONLY. No Binance merge; no Track A/B/C label merging.
 
-**This campaign is now machine-enforced** by
-`scripts/check_handoff_heavywork_gate.py` (binder `FCLR-GAP-TRACKA-01`). A
-post-start session cannot pass the gate with a trigger-only, prose-only,
-audit-only, prereg-only, verify-and-stop, or arbitrary `recompute_*` session. It
-MUST emit the full heavy artifact set (exact names below) with no zero-byte
-placeholders and conforming JSON, or the gate fails closed.
+**This campaign is machine-enforced** by
+`scripts/check_handoff_heavywork_gate.py` (binder `FCLR-GAP-TRACKA-01`, start
+`20261128T163300Z`). The current latest on-disk session
+`session_20261128T152731Z` predates the campaign start and is therefore
+**grandfathered green** (pinned by
+`tests/test_gap_tracka_campaign_gate.py::test_pre_start_session_is_grandfathered`).
+**The first session created with a UTC after `20261128T163300Z` CANNOT pass the
+gate** with a trigger-only, prose-only, audit-only, prereg-only, verify-and-stop,
+or arbitrary `recompute_*` session. It MUST emit the full heavy artifact set
+(exact names below) with no zero-byte placeholders and conforming JSON, or the
+gate fails closed.
 
 ---
 
@@ -80,7 +85,8 @@ Half 1 volatility exhausted. Track B modeled boundary-breach NOT_SUPPORTED.
   artifacts under `research_state/session_<UTC>/`.
 - **No threshold-shop** or floor relaxation after outcomes.
 - **No relabeling** exploratory as confirmatory.
-- **No future/non-existent session IDs** in AGENT_HANDOFF before artifacts exist.
+- **No future/non-existent session IDs** in AGENT_HANDOFF before artifacts exist
+  (the gate fails closed on `HANDOFF_STALE_LATEST_SESSION` / `HEAVY_SESSION_DIR_MISSING`).
 - **Materiality floor: 2% relative (frozen).**
 - **Multiplicity:** Holm familywise-error across declared experiment family.
 - **Verdict rule:** `NOT_SUPPORTED`/`NOT_STABLE`/`STRUCTURALLY_BLOCKED` preserved
@@ -89,12 +95,18 @@ Half 1 volatility exhausted. Track B modeled boundary-breach NOT_SUPPORTED.
 ---
 
 ## BLOCKERS REMOVED / BOTTLENECKS RESOLVED
-✅ **CRITICAL BOTTLENECK REMOVED:** the rank-0 campaign had NO gate binder — a future
-session could pass with a trigger-only/audit-only/verify-and-stop session and skip the
-heavy confirmatory work. Now bound by `FCLR-GAP-TRACKA-01` in
-`check_handoff_heavywork_gate.py` (fails closed on missing/empty/non-conforming artifacts).
-✅ **Bottleneck removed:** frontier rank-0 realigned to `FCLR-GAP-TRACKA-01` /
-`READY_EXECUTE` with an explicit phase list — `test_active_campaign_gate` is green again.
+✅ **CRITICAL BOTTLENECK REMOVED (this refresh):** the rank-0 campaign had NO gate
+binder — a future session could pass with a trigger-only/audit-only/verify-and-stop
+session and skip the heavy confirmatory work. Now bound by `FCLR-GAP-TRACKA-01` in
+`check_handoff_heavywork_gate.py` (fails closed on missing/empty/non-conforming
+artifacts, zero-byte placeholders, and non-matching `experiment_id`/`session_id`).
+✅ **Ramp-up bottleneck removed:** a reusable, no-network harness already exists so
+the next session does NOT start from scratch (see STARTER KIT below). Data loading,
+walk-forward splits, standardized OLS, QLIKE/MSE metrics, paired bootstrap, Holm
+correction, and non-overlapping-block checks are all implemented and importable.
+✅ **Grandfather loophole is intentional and bounded:** the gate is green today ONLY
+because the latest on-disk session (`152731Z`) predates the campaign start
+(`163300Z`). Any new session (UTC > `163300Z`) is forced through the full binder.
 ✅ Prior incorrect CLOSED_TERMINAL claim corrected — Panel 2 (FCLR-GAP-TRACKA-01) is OPEN
 with data READY; ironflow_bulk liquidations are complete observed on-chain events.
 ✅ FCLR-HEAVY-001 integrity lock-in complete (sealed FCLR-010 artifacts re-verified, SHA-256 recorded).
@@ -114,9 +126,10 @@ FCLR-GAP-TRACKA-01.
 
 ### EXECUTE: Phase 0→5 Confirmatory Campaign for FCLR-GAP-TRACKA-01-20261128T163300Z
 
-Create `research_state/session_<UTC>/` (fresh UTC at session start) and emit, in ONE
-session, the exact artifacts the gate requires (prefixes are ladder-aware; campaign 01 →
-`fclr_gapt01_`):
+Create `research_state/session_<UTC>/` (fresh UTC at session start; root `research_state/`
+is at the 500 md+json cap — all new artifacts must live under `session_<UTC>/`) and emit,
+in ONE session, the exact artifacts the gate requires (prefixes are ladder-aware;
+campaign 01 → `fclr_gapt01_`):
 
 | Phase | Artifact (under `research_state/session_<UTC>/`) |
 |-------|--------------------------------------------------|
@@ -140,7 +153,40 @@ session, the exact artifacts the gate requires (prefixes are ladder-aware; campa
 - Trigger: `external_trigger_required:false`, `fired:false`.
 - **Do NOT read the sealed 2026-05..2026-10 holdout.**
 
-**Verification Command:** `python scripts/check_handoff_heavywork_gate.py` must exit 0.
+**Verification Command:** `python scripts/check_handoff_heavywork_gate.py` must exit 0
+AND `python -m unittest tests.test_gap_tracka_campaign_gate -v` must stay green.
+
+---
+
+## STARTER KIT — REUSABLE NO-NETWORK HARNESS (do NOT rebuild from scratch)
+All stdlib + numpy + pandas + pyarrow. Import and adapt; do not re-derive.
+
+- **Data load / integrity (ironflow_bulk parquet + sidecars):**
+  `scripts/fclr_ironflow_bulk.py` — `local_path`, `sidecar_path`,
+  `verify_object`, `validate_schema`, `read_sidecar`;
+  `scripts/check_ironflow_cache_integrity.py` — `run(datasets, months)` verifies
+  sha256 + accessed.json for the cached 2025-05..2026-04 parquets.
+- **Walk-forward splits + train-only normalization + per-split eval:**
+  `src/eval/walkforward.py` — `build_walkforward_splits`, `SplitBounds`,
+  `apply_train_only_normalization`, `evaluate_split`.
+- **Confirmatory statistics:** `scripts/confirmatory_eval.py` —
+  `fit_standardized_ols`, `predict_standardized_ols`, `compute_metrics`
+  (QLIKE/MSE), `compute_paired_bootstrap`, `holm_correction`,
+  `check_non_overlapping_blocks`, `compute_p_value_from_ci`.
+- **Feature engineering:** `src/features/funding.py`, `src/features/price.py`,
+  `src/features/volatility.py`, `src/volatility/features.py`,
+  `src/volatility/splits.py`, `src/volatility/block_bootstrap.py`.
+- **Reference end-to-end evaluators to mirror structure (NOT to re-run):**
+  `scripts/fclr_liq_combined_xsec_eval.py`, `scripts/fclr_liq_combined_eval.py`,
+  `scripts/run_volatility_funding_eval.py`, `scripts/confirmatory_eval.py::main`.
+- **Independent recompute pattern:** `recompute_independent.py` (stdlib-only
+  re-derivation to produce `all_checks_match:true`).
+
+**Data schema (2025-06 verified):**
+`liquidations(timestamp, market, issuer, wallet, position_side, size, notional_usd,
+avg_price, fills, block, tx_hash)`; `funding(timestamp, market, coin, dex,
+funding_rate, premium)`; `candles_1h(... open, high, low, close, volume, trades)`;
+`open_interest(... mark_price, oracle_price, open_interest, open_interest_usd)`.
 
 ---
 
@@ -167,21 +213,41 @@ The prior CLOSED_TERMINAL claim was **factually incorrect** for Track A on the
 events (wallet+tx_hash)**, not a capped sample. The data is cached, hash-verified, and
 ready. The only legitimate action is to **execute the Phase 0 preregistration freeze**
 for FCLR-GAP-TRACKA-01 and proceed through the 5-phase confirmatory campaign in ONE
-session, emitting every artifact named above.
+session, emitting every artifact named above, reusing the STARTER KIT harness.
 
 **Do not declare closure. Do not verify continued closure. Do the heavy work.**
 
 **Timestamp:** 2026-11-28T16:33:00Z
-**Handoff Version:** 5.0 (Active Gap + Machine-Enforced Binder + Frontier Alignment)
+**Handoff Version:** 6.0 (Active Gap + Machine-Enforced Binder + Frontier Alignment + Starter Kit)
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-28T17:29:32Z
-**AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v5.0)
-**Last completed heavy session:** session_20261128T152731Z (full suite PASS; gate exit 0)
+**Timestamp:** 2026-11-28T17:33:42Z
+**AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v6.0)
+**Latest recorded session (grandfathered, pre-campaign):** session_20261128T152731Z
+(evidence audit + gate-alignment recompute; `check_handoff_heavywork_gate.py` exit 0)
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
-**Priority (repo-name driven):** Liquidation-risk half — execute the Phase 0→5 confirmatory campaign for **FCLR-GAP-TRACKA-01-20261128T163300Z** (frontier rank-0, READY_EXECUTE, ACTIVE). Half 1 (funding-conditioned volatility) is exhausted on all panels — every confirmatory arm NOT_SUPPORTED, independently recomputed. This is the only unblocked HIGH-priority gap.
-**Next action:** Create `research_state/session_<UTC>/` (fresh UTC at session start; root `research_state/` is at the 500 md+json cap — all new artifacts must live under `session_<UTC>/`) and run **Phase 0 prereg freeze first** (outcome-blind; `fclr_gapt01_prereg_<UTC>.{json,md}`). Phase 1 acquisition is a NO-OP (data cached + hash-verified; do NOT re-fetch). Then Phase 2 heavy 3-block evaluation (`fclr_gapt01_eval_<UTC>.{py,json,md}`), Phase 3 independent stdlib recompute (`fclr_gapt01_recompute_<UTC>.{py,json}`), Phase 4 evidence audit + `evidence_audit_<UTC>.json` alias + `trigger_check_<UTC>.json`, Phase 5 synthesis + frontier update — all in ONE session. Machine-enforced binder `FCLR-GAP-TRACKA-01` in `scripts/check_handoff_heavywork_gate.py` fails closed on missing/empty/non-conforming artifacts.
-**Do NOT read the sealed 2026-05..2026-10 holdout. Do not declare closure. Do not produce a trigger-only, prose-only, audit-only, or verify-and-stop session — the gate will fail it.**
-**End condition:** `python scripts/check_handoff_heavywork_gate.py` exits 0 with the `gap_tracka` binder satisfied (`required:true`, `pass:true`).
+**Priority (repo-name driven):** Liquidation-risk half — execute the Phase 0→5
+confirmatory campaign for **FCLR-GAP-TRACKA-01-20261128T163300Z** (frontier rank-0,
+READY_EXECUTE, ACTIVE). Half 1 (funding-conditioned volatility) is exhausted on all
+panels — every confirmatory arm NOT_SUPPORTED, independently recomputed. This is the
+only unblocked HIGH-priority gap.
+**Next action:** Create `research_state/session_<UTC>/` (fresh UTC at session start;
+root `research_state/` is at the 500 md+json cap — all new artifacts must live under
+`session_<UTC>/`) and run **Phase 0 prereg freeze first** (outcome-blind;
+`fclr_gapt01_prereg_<UTC>.{json,md}`). Phase 1 acquisition is a NO-OP (data cached +
+hash-verified; do NOT re-fetch). Then Phase 2 heavy 3-block evaluation
+(`fclr_gapt01_eval_<UTC>.{py,json,md}`) reusing `src/eval/walkforward.py` +
+`scripts/confirmatory_eval.py`, Phase 3 independent stdlib recompute
+(`fclr_gapt01_recompute_<UTC>.{py,json}`), Phase 4 evidence audit +
+`evidence_audit_<UTC>.json` alias + `trigger_check_<UTC>.json`, Phase 5 synthesis +
+frontier update — all in ONE session. Machine-enforced binder `FCLR-GAP-TRACKA-01` in
+`scripts/check_handoff_heavywork_gate.py` fails closed on missing/empty/non-conforming
+artifacts. The current green gate is grandfathered ONLY because `152731Z` predates the
+campaign start `163300Z`; your new session will be after it and MUST carry the full set.
+**Do NOT read the sealed 2026-05..2026-10 holdout. Do not declare closure. Do not produce
+a trigger-only, prose-only, audit-only, or verify-and-stop session — the gate will fail it.**
+**End condition:** `python scripts/check_handoff_heavywork_gate.py` exits 0 with the
+`gap_tracka` binder satisfied (`required:true`, `pass:true`) AND
+`python -m unittest tests.test_gap_tracka_campaign_gate -v` stays green.
