@@ -1,4 +1,4 @@
-# DURABLE HANDOFF — SINGLE SOURCE OF TRUTH — 20261128T090746Z
+# DURABLE HANDOFF — SINGLE SOURCE OF TRUTH — 20261128T123301Z
 
 **REPO:** Funding-conditioned-volatility-and-liquidation-risk
 **STATUS:** LIQUIDATION-RISK HALF HAS ONE UNBLOCKED HIGH-PRIORITY GAP — EXECUTE HEAVY WORK NOW
@@ -21,7 +21,7 @@
 
 ---
 
-## 2. DATA READINESS (verified on disk 2026-11-28T09:07Z — no acquisition needed)
+## 2. DATA READINESS (verified on disk 2026-11-28T12:33Z — no acquisition needed)
 
 | Input | Path | State |
 |---|---|---|
