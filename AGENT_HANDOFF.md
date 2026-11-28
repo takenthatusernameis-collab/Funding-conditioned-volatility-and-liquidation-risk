@@ -1,5 +1,5 @@
 # AGENT_HANDOFF — FCLR Program Active Gap: GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1
-**Generated:** 2026-11-28T16:25:53Z
+**Generated:** 2026-11-28T16:28:36Z
 **Program Status:** ACTIVE_GAP_UNBLOCKED — PRIORITY_WORK_AVAILABLE
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 
@@ -117,13 +117,13 @@ The prior CLOSED_TERMINAL claim was **factually incorrect** for Track A on the 2
 
 **Do not declare closure. Do not verify continued closure. Do the heavy work.**
 
-**Timestamp:** 2026-11-28T16:25:53Z
+**Timestamp:** 2026-11-28T16:28:36Z
 **Handoff Version:** 4.0 (Active Gap Correction — Fresh Handoff)
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-28T16:25:53Z
+**Timestamp:** 2026-11-28T16:28:36Z
 **AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v4.0 corrected)
 **Last completed heavy session:** session_20261128T152731Z (full suite PASS)
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
