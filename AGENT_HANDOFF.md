@@ -1,12 +1,12 @@
 # AGENT_HANDOFF — FCLR Program Active Gap: GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1
-**Generated:** 2026-11-28T15:32:58Z
+**Generated:** 2026-11-28T15:38:15Z
 **Program Status:** ACTIVE_GAP_UNBLOCKED — PRIORITY_WORK_AVAILABLE
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 
 ---
 
 ## EXECUTIVE SUMMARY — CRITICAL CORRECTION
-**The prior AGENT_HANDOFF.md (2026-11-28T15:29:39Z) claimed CLOSED_TERMINAL. This is INCORRECT.**
+**The prior AGENT_HANDOFF.md (2026-11-28T15:32:58Z) claimed CLOSED_TERMINAL. This is INCORRECT.**
 
 The `experiment_frontier.json` rank-0 entry **GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1** shows:
 - **Status: OPEN**, **Program Status: ACTIVE**
@@ -117,14 +117,14 @@ The prior CLOSED_TERMINAL claim was **factually incorrect** for Track A on the 2
 
 **Do not declare closure. Do not verify continued closure. Do the heavy work.**
 
-**Timestamp:** 2026-11-28T15:32:58Z
-**Handoff Version:** 2.0 (Active Gap Correction)
+**Timestamp:** 2026-11-28T15:38:15Z
+**Handoff Version:** 3.0 (Active Gap Correction — Fresh Handoff)
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-28T15:32:58Z
-**AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v2.0 corrected)
+**Timestamp:** 2026-11-28T15:38:15Z
+**AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v3.0 corrected)
 **Last completed heavy session:** session_20261128T152731Z (full suite PASS)
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
 **Priority (repo-name driven):** Liquidation-risk half — execute Phase 0→5 confirmatory campaign for GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1. Half 1 volatility exhausted on all panels. Only unblocked HIGH-priority gap remains.
