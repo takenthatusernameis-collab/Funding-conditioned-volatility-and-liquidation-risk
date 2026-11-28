@@ -1,5 +1,5 @@
 # AGENT_HANDOFF — FCLR-GAP-TRACKA-01 (rank-0 active gap)
-**Generated:** 2026-11-28T17:26:08Z
+**Generated:** 2026-11-28T17:29:32Z
 **Program Status:** ACTIVE_GAP_UNBLOCKED — PRIORITY_WORK_AVAILABLE
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
@@ -177,7 +177,7 @@ session, emitting every artifact named above.
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-28T17:26:08Z
+**Timestamp:** 2026-11-28T17:29:32Z
 **AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v5.0)
 **Last completed heavy session:** session_20261128T152731Z (full suite PASS; gate exit 0)
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
