@@ -110,3 +110,13 @@ Only the **specific gate that fired** may be acted upon, strictly per its protoc
 
 **Timestamp:** 2026-11-28T15:29:39Z
 **Handoff Version:** 1.0 (Terminal Closure)
+---
+
+# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
+
+**Timestamp:** 2026-11-28T15:32:06Z
+**AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff)
+**Last completed heavy session:** session_20261128T152731Z (full suite PASS)
+**Repo:** Funding-conditioned-volatility-and-liquidation-risk
+**Priority (repo-name driven):** Liquidation-risk half — execute Phase 0→5 confirmatory campaign for GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1. Half 1 volatility exhausted. Only unblocked HIGH-priority gap remains.
+**Next action:** Create research_state/session_<UTC>/ and run Phase 0 prereg freeze first. Do not declare closure-only. End with check_handoff_heavywork_gate.py exit 0.
