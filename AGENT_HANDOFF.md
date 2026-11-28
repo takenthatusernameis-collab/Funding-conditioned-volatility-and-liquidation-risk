@@ -301,3 +301,10 @@ session, emitting every artifact named above, reusing the STARTER KIT harness.
 **Do NOT read the sealed 2026-05..2026-10 holdout. Do not declare closure. Do not produce a partial session — the gate will fail it.**
 
 **End condition:** `python scripts/check_handoff_heavywork_gate.py` exits 0 with the `gap_tracka` binder satisfied (`required:true`, `pass:true`) AND `python -m unittest tests.test_gap_tracka_campaign_gate -v` stays green.
+---
+
+## INITIAL TASK MESSAGE — 2026-11-28T23:41:42Z (next agentic work session)
+**Timestamp:** 2026-11-28T23:41:42Z
+**Priority (repo-name driven):** liquidation-risk half (Track A observed liquidations); Half 1 volatility exhausted on every panel.
+**Active gap:** FCLR-GAP-TRACKA-01-20261128T163300Z (frontier rank-0, READY_EXECUTE, ACTIVE, blockers None, data READY).
+**Mandatory action:** Begin Phase 0→5 confirmatory campaign now. Create `research_state/session_<UTC>/` (fresh UTC at session start; root at 500/500 cap — all artifacts under session dir). Emit the full heavy artifact set (`fclr_gapt01_*` prefixes) in ONE session: prereg (outcome-blind, frozen before outcomes), source registry (NO-OP, document cached data), 3-block confirmatory eval, independent stdlib recompute, evidence audit + gate alias + trigger, synthesis + frontier update. No zero-byte placeholders; conforming JSON with `experiment_id == "FCLR-GAP-TRACKA-01"` and `session_id == "session_<UTC>"`. Sealed holdout 2026-05..2026-10 MUST NOT be read or scored. Ironflow Hyperliquid only; no Binance merge; no new data fetch. If deps missing in a fresh container, run `pip install -r requirements.txt` first (one-time setup, not data acquisition). Gate must stay green; do not create root-level `research_state/*.md|*.json`. Heavy working is mandatory — no trigger-only, prose-only, audit-only, prereg-only, verify-and-stop, or arbitrary `recompute_*` session will pass.
