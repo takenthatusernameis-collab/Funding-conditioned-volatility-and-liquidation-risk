@@ -1,5 +1,5 @@
 # AGENT HANDOFF — FCLR-GAP-TRACKA-01 (rank-0 active gap)
-**Generated:** 2026-11-28T17:35:19Z
+**Generated:** 2026-11-28T20:33:48Z
 **Program Status:** ACTIVE_GAP_UNBLOCKED — PRIORITY_WORK_AVAILABLE
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
@@ -95,7 +95,14 @@ Half 1 volatility exhausted. Track B modeled boundary-breach NOT_SUPPORTED.
 ---
 
 ## BLOCKERS REMOVED / BOTTLENECKS RESOLVED
-✅ **CRITICAL BOTTLENECK REMOVED (this refresh):** the rank-0 campaign had NO gate
+✅ **BOTTLENECK REMOVED (this refresh, 20:33:48Z):** the frontier rank-0
+`next_unfinished_task` pointed at non-gate filenames
+(`prereg_tracka_early_observed_2025h2_2026q1_<UTC>`), which would have led a
+future session to emit artifacts the binder does NOT accept and fail closed.
+Realigned to the gate-authoritative `fclr_gapt01_*` names in
+`scripts/check_handoff_heavywork_gate.py` (`GAP_TRACKA_REQUIRED`), so the
+frontier, this handoff, and the binder now agree on one artifact set.
+✅ **CRITICAL BOTTLENECK REMOVED (prior refresh):** the rank-0 campaign had NO gate
 binder — a future session could pass with a trigger-only/audit-only/verify-and-stop
 session and skip the heavy confirmatory work. Now bound by `FCLR-GAP-TRACKA-01` in
 `check_handoff_heavywork_gate.py` (fails closed on missing/empty/non-conforming
@@ -218,13 +225,13 @@ session, emitting every artifact named above, reusing the STARTER KIT harness.
 **Do not declare closure. Do not verify continued closure. Do the heavy work.**
 
 **Timestamp:** 2026-11-28T16:33:00Z
-**Handoff Version:** 6.1 (Active Gap + Machine-Enforced Binder + Frontier Alignment + Starter Kit; timestamp refresh 2026-11-28T17:35:19Z)
+**Handoff Version:** 6.2 (Active Gap + Machine-Enforced Binder + Frontier Naming Alignment + Starter Kit; timestamp refresh 2026-11-28T20:33:48Z)
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-28T17:35:19Z
-**AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v6.1 — this file is the one source of truth; do not consult `handoff_archive/` for current state)
+**Timestamp:** 2026-11-28T20:33:48Z
+**AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v6.2 — this file is the one source of truth; do not consult `handoff_archive/` for current state)
 **Latest recorded session (grandfathered, pre-campaign):** session_20261128T152731Z
 (evidence audit + gate-alignment recompute; `check_handoff_heavywork_gate.py` exit 0)
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
