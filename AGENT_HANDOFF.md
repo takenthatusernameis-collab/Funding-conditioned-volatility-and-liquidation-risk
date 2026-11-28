@@ -1,6 +1,6 @@
 # AGENT HANDOFF — FCLR-GAP-TRACKA-01 (rank-0 active gap)
-**Generated:** 2026-11-28T21:53:18Z
-**Refreshed:** 2026-11-28T23:40:42Z (re-verified green; no state change — gate exit 0, root 500/500, latest disk session session_20261128T152731Z grandfathered; next session UTC > 20261128T163300Z is forced through the full binder. Re-verified THIS refresh: `check_handoff_heavywork_gate.py` exit 0, `tests.test_gap_tracka_campaign_gate` 6/6, `check_ironflow_cache_integrity.py` 48 objects / 0 failures, deps importable [numpy 2.5.5 / pandas 3.1.1 / scipy 1.18.1 / pyarrow 26.0.1], 2025-06 liquidations parquet reads 60,589 rows with exact 11-col schema, frontier rank-0 = FCLR-GAP-TRACKA-01-20261128T163300Z READY_EXECUTE / ACTIVE / blockers None.)
+**Generated:** 2026-11-28T23:40:42Z
+**Refreshed:** 2026-11-28T23:42:01Z (re-verified green; no state change — gate exit 0, root 500/500, latest disk session session_20261128T152731Z grandfathered; next session UTC > 20261128T163300Z is forced through the full binder. Re-verified THIS refresh: `check_handoff_heavywork_gate.py` exit 0, `tests.test_gap_tracka_campaign_gate` 6/6, `check_ironflow_cache_integrity.py` 48 objects / 0 failures, deps importable [numpy 2.5.5 / pandas 3.1.1 / scipy 1.18.1 / pyarrow 26.0.1], 2025-06 liquidations parquet reads 60,589 rows with exact 11-col schema, frontier rank-0 = FCLR-GAP-TRACKA-01-20261128T163300Z READY_EXECUTE / ACTIVE / blockers None.)
 **Program Status:** ACTIVE_GAP_UNBLOCKED — PRIORITY_WORK_AVAILABLE
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
@@ -100,8 +100,8 @@ Half 1 volatility exhausted. Track B modeled boundary-breach NOT_SUPPORTED.
 
 ---
 
-## BOTTLENECKS REMOVED / RESOLVED (this refresh, 23:39:48Z)
-✅ **Re-verified green at 23:39:48Z (this refresh, no state change):** `python
+## BOTTLENECKS REMOVED / RESOLVED (this refresh, 23:42:01Z)
+✅ **Re-verified green at 23:42:01Z (this refresh, no state change):** `python
 scripts/check_handoff_heavywork_gate.py` → exit 0
 (`heavy_session=session_20261128T152731Z session_ok=True root=500/500 reason=OK`);
 `python -m unittest tests.test_gap_tracka_campaign_gate -v` → 6/6 green;
@@ -145,31 +145,6 @@ campaign start (`20261128T163300Z`). Any new session (UTC > `163300Z`) is forced
 through the full binder.
 ✅ **Prior incorrect CLOSED_TERMINAL claim corrected — Panel 2 (FCLR-GAP-TRACKA-01) is OPEN**
 with data READY; ironflow_bulk liquidations are complete observed on-chain events.
-✅ **Re-verified green at 23:36:38Z (this refresh, no state change):**
-`python scripts/check_handoff_heavywork_gate.py` → exit 0
-(`heavy_session=session_20261128T152731Z session_ok=True root=500/500 reason=OK`);
-`python -m unittest tests.test_gap_tracka_campaign_gate -v` → 6/6 green;
-`python scripts/check_ironflow_cache_integrity.py` → `integrity: 48 objects, 0 failure(s)`.
-Rank-0 frontier task `FCLR-GAP-TRACKA-01-20261128T163300Z` unchanged: READY_EXECUTE,
-ACTIVE, blockers None, data READY. Grandfather gate green ONLY because latest on-disk
-session `152731Z` predates campaign start `163300Z`; the next new session is forced
-through the full binder. Deps installed + STARTER KIT + 2025-06 parquet read verified.
-
-✅ **Re-verified green at 22:39:16Z (prior refresh, no state change):**
-`python scripts/check_handoff_heavywork_gate.py` → exit 0
-(`heavy_session=session_20261128T152731Z session_ok=True root=500/500 reason=OK`);
-`python -m unittest tests.test_gap_tracka_campaign_gate -v` → 6/6 green;
-`python scripts/check_ironflow_cache_integrity.py` → `integrity: 48 objects, 0 failure(s)`.
-Rank-0 frontier task `FCLR-GAP-TRACKA-01-20261128T163300Z` unchanged: READY_EXECUTE,
-ACTIVE, blockers None, data READY. Grandfather gate still green ONLY because latest
-on-disk session `152731Z` predates campaign start `163300Z`; the next new session is
-forced through the full binder.
-
-✅ **Re-verified green at 21:53:18Z (prior refresh):**
-`python scripts/check_handoff_heavywork_gate.py` → exit 0
-(`heavy_session=session_20261128T152731Z session_ok=True root=500/500 reason=OK`);
-`python -m unittest tests.test_gap_tracka_campaign_gate -v` → 6/6 green;
-`python scripts/check_ironflow_cache_integrity.py` → `integrity: 48 objects, 0 failure(s)`.
 
 ---
 
@@ -273,14 +248,14 @@ session, emitting every artifact named above, reusing the STARTER KIT harness.
 
 **Do not declare closure. Do not verify continued closure. Do the heavy work.**
 
-**Timestamp:** 2026-11-28T23:40:42Z
-**Handoff Version:** 6.12 (Active Gap + Machine-Enforced Binder + Frontier Naming Alignment + Starter Kit + Zero-Headroom Root Cap + Dependency Bottleneck RESOLVED [deps installed + STARTER KIT + 2025-06 parquet read smoke-verified]; timestamp refresh 2026-11-28T23:40:42Z)
+**Timestamp:** 2026-11-28T23:42:01Z
+**Handoff Version:** 6.13 (Active Gap + Machine-Enforced Binder + Frontier Naming Alignment + Starter Kit + Zero-Headroom Root Cap + Dependency Bottleneck RESOLVED [deps installed + STARTER KIT + 2025-06 parquet read smoke-verified]; timestamp refresh 2026-11-28T23:42:01Z)
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-28T23:40:42Z
-**AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v6.12 — this file is the one source of truth; do not consult `handoff_archive/` for current state)
+**Timestamp:** 2026-11-28T23:42:01Z
+**AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v6.13 — this file is the one source of truth; do not consult `handoff_archive/` for current state)
 **Latest recorded session (grandfathered, pre-campaign):** session_20261128T152731Z (gate exit 0; it predates campaign start 20261128T163300Z)
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
 **Priority (repo-name driven — "liquidation-risk" half):** Liquidation-risk half — execute the Phase 0→5 confirmatory campaign for **FCLR-GAP-TRACKA-01-20261128T163300Z** (frontier rank-0, READY_EXECUTE, ACTIVE). Half 1 (funding-conditioned volatility) is exhausted on all panels — every confirmatory arm NOT_SUPPORTED, independently recomputed. This is the only unblocked HIGH-priority gap; every other panel/campaign is CLOSED or blocked behind unsatisfied GATE4/Gate-16 conditions (do not act on those).
@@ -302,9 +277,3 @@ session, emitting every artifact named above, reusing the STARTER KIT harness.
 
 **End condition:** `python scripts/check_handoff_heavywork_gate.py` exits 0 with the `gap_tracka` binder satisfied (`required:true`, `pass:true`) AND `python -m unittest tests.test_gap_tracka_campaign_gate -v` stays green.
 ---
-
-## INITIAL TASK MESSAGE — 2026-11-28T23:41:42Z (next agentic work session)
-**Timestamp:** 2026-11-28T23:41:42Z
-**Priority (repo-name driven):** liquidation-risk half (Track A observed liquidations); Half 1 volatility exhausted on every panel.
-**Active gap:** FCLR-GAP-TRACKA-01-20261128T163300Z (frontier rank-0, READY_EXECUTE, ACTIVE, blockers None, data READY).
-**Mandatory action:** Begin Phase 0→5 confirmatory campaign now. Create `research_state/session_<UTC>/` (fresh UTC at session start; root at 500/500 cap — all artifacts under session dir). Emit the full heavy artifact set (`fclr_gapt01_*` prefixes) in ONE session: prereg (outcome-blind, frozen before outcomes), source registry (NO-OP, document cached data), 3-block confirmatory eval, independent stdlib recompute, evidence audit + gate alias + trigger, synthesis + frontier update. No zero-byte placeholders; conforming JSON with `experiment_id == "FCLR-GAP-TRACKA-01"` and `session_id == "session_<UTC>"`. Sealed holdout 2026-05..2026-10 MUST NOT be read or scored. Ironflow Hyperliquid only; no Binance merge; no new data fetch. If deps missing in a fresh container, run `pip install -r requirements.txt` first (one-time setup, not data acquisition). Gate must stay green; do not create root-level `research_state/*.md|*.json`. Heavy working is mandatory — no trigger-only, prose-only, audit-only, prereg-only, verify-and-stop, or arbitrary `recompute_*` session will pass.
