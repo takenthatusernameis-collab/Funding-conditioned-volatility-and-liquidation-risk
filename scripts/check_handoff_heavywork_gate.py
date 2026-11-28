@@ -925,6 +925,41 @@ POOLED_ROBUST_REQUIRED = (
     ("trigger_check_", ".json"),
 )
 
+# FCLR-GAP-TRACKA-01 hardening: the experiment-frontier rank-0 gap
+# GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1 (now FCLR-GAP-TRACKA-01-<start>) is
+# OPEN/ACTIVE with data READY on disk (ironflow_bulk complete observed on-chain
+# liquidations with wallet+tx_hash, funding, candles_1h, open_interest,
+# 2025-05..2026-04, sha256+accessed.json provenance, unauthenticated, no API
+# key). The prior handoff declared this the ONLY unblocked high-priority gap and
+# mandated a Phase 0->5 confirmatory campaign, but NO gate binder enforced it:
+# a future session could satisfy the gate with a trigger-only, prose-only,
+# audit-only, verify-and-stop, or arbitrary recompute_* session and never run the
+# heavy confirmatory test. That prose-only escape hatch is the last structural
+# bottleneck. This binder removes it: once the campaign starts, a post-start
+# session cannot satisfy the gate without the outcome-blind prereg freeze, the
+# heavy 3-block confirmatory evaluation triad (py+json+md), the independent
+# stdlib recompute (py+json), the evidence audit (json+md), the gate-critical
+# evidence_audit_ alias (json), and a non-empty trigger check (json), with no
+# zero-byte placeholders and with machine-readable content checks (experiment_id,
+# session binding, frozen-before-outcomes prereg, completed evaluation with a
+# concrete verdict, matched recompute, passing audit, inert trigger). Sessions
+# predating the campaign start (incl. session_20261128T152731Z) are grandfathered
+# so the handoff refresh that first announces the campaign stays green.
+GAP_TRACKA_CAMPAIGN_RE = re.compile(r"FCLR-GAP-TRACKA-(\d+)-(\d{8}T\d{6}Z)")
+GAP_TRACKA_REQUIRED = (
+    ("fclr_gapt01_prereg_", ".json"),
+    ("fclr_gapt01_prereg_", ".md"),
+    ("fclr_gapt01_eval_", ".py"),
+    ("fclr_gapt01_eval_", ".json"),
+    ("fclr_gapt01_eval_", ".md"),
+    ("fclr_gapt01_recompute_", ".py"),
+    ("fclr_gapt01_recompute_", ".json"),
+    ("fclr_gapt01_evidence_audit_", ".json"),
+    ("fclr_gapt01_evidence_audit_", ".md"),
+    ("evidence_audit_", ".json"),
+    ("trigger_check_", ".json"),
+)
+
 NEW_QUANT_PREFIXES = (
     "fclr_risk",
     "fclr_starter",
@@ -952,6 +987,7 @@ NEW_QUANT_PREFIXES = (
     "fclr_volcorr",         # FCLR-VOL-CORR broad-panel funding-extreme correction-time / hazard artifacts
     "fclr_volstress",       # FCLR-VOL-STRESS broad-panel funding-conditioned volatility-stress (tail-exceedance) artifacts
     "fclr_voljump",         # FCLR-VOL-JUMP broad-panel funding-conditioned signed-jump / semivariance-asymmetry artifacts
+    "fclr_gapt",            # FCLR-GAP-TRACKA observed-liquidation confirmatory campaign artifacts
 )
 AUDIT_PREFIX = "evidence_audit_"
 
@@ -3870,6 +3906,205 @@ def _pooled_robust_state(handoff_text: str, latest_sid: str | None,
     return out
 
 
+def _gap_tracka_state(handoff_text: str, latest_sid: str | None,
+                      latest_files: list[str],
+                      latest_dir: Path | None = None) -> dict:
+    """Return FCLR-GAP-TRACKA-01 non-avoidance state.
+
+    The frontier rank-0 gap (complete observed on-chain ironflow liquidations,
+    2025-05..2026-04, data READY) is the only unblocked high-priority campaign.
+    After it starts, a post-start session cannot satisfy the gate with a
+    trigger-only, prose-only, audit-only, prereg-only, verify-and-stop, or
+    arbitrary recompute_* session. It must emit the outcome-blind prereg freeze,
+    the heavy 3-block confirmatory evaluation triad (py+json+md), the independent
+    stdlib recompute (py+json), the evidence audit (json+md), the gate-critical
+    evidence_audit_ alias (json), and a non-empty trigger check (json), with no
+    zero-byte placeholders and with content checks that fail closed on
+    placeholders. Sessions predating the campaign start are grandfathered so the
+    handoff refresh that first announces the campaign stays green.
+    """
+    out = {
+        "campaign_id": None,
+        "campaign_start_utc": None,
+        "artifact_family": None,
+        "required": False,
+        "required_artifacts": [],
+        "missing_required_artifacts": [],
+        "empty_required_artifacts": [],
+        "content_failures": [],
+        "has_trigger_check": False,
+        "pass": True,
+    }
+    m = GAP_TRACKA_CAMPAIGN_RE.search(handoff_text or "")
+    if not m:
+        return out
+    campaign_num = int(m.group(1))
+    campaign_start = m.group(2)
+    out["campaign_id"] = f"FCLR-GAP-TRACKA-{campaign_num:02d}-{campaign_start}"
+    out["campaign_start_utc"] = campaign_start
+    if not latest_sid:
+        return out
+    latest_utc = latest_sid.removeprefix("session_")
+    if latest_utc <= campaign_start:
+        return out
+    out["required"] = True
+
+    def _path(name: str) -> Path | None:
+        if not latest_dir or not latest_dir.exists():
+            return None
+        p = latest_dir / name
+        return p if p.is_file() else None
+
+    def _nonempty(name: str) -> bool:
+        p = _path(name)
+        return bool(p and p.stat().st_size > 0)
+
+    def _matches(prefix: str, suffix: str) -> list[str]:
+        return sorted(
+            f for f in latest_files if f.startswith(prefix) and f.endswith(suffix)
+        )
+
+    def _json(prefix: str) -> tuple[dict | None, str | None]:
+        hits = _matches(prefix, ".json")
+        for name in hits:
+            p = _path(name)
+            if not p:
+                continue
+            try:
+                value = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                continue
+            if isinstance(value, dict):
+                return value, name
+        return None, None
+
+    def _number(value: object) -> bool:
+        return (
+            isinstance(value, (int, float))
+            and not isinstance(value, bool)
+            and math.isfinite(value)
+        )
+
+    tag = f"gapt{campaign_num:02d}"
+    campaign_id = f"FCLR-GAP-TRACKA-{campaign_num:02d}"
+    family = tuple(
+        (prefix.replace("fclr_gapt01_", f"fclr_{tag}_"), suffix)
+        for prefix, suffix in GAP_TRACKA_REQUIRED
+    )
+    required = [f"{prefix}<UTC>{suffix}" for prefix, suffix in family]
+    out["artifact_family"] = tag
+    out["required_artifacts"] = required
+    for label, (prefix, suffix) in zip(required, family):
+        hits = _matches(prefix, suffix)
+        if not hits:
+            out["missing_required_artifacts"].append(label)
+        elif not any(_nonempty(name) for name in hits):
+            out["empty_required_artifacts"].append(label)
+    out["has_trigger_check"] = any(
+        f.startswith("trigger_check_") and f.endswith(".json") and _nonempty(f)
+        for f in latest_files
+    )
+
+    source_prefix = f"fclr_{tag}_source_registry_"
+    prereg_prefix = f"fclr_{tag}_prereg_"
+    eval_prefix = f"fclr_{tag}_eval_"
+    recompute_prefix = f"fclr_{tag}_recompute_"
+    audit_prefix = f"fclr_{tag}_evidence_audit_"
+    alias_prefix = "evidence_audit_"
+    trigger_prefix = "trigger_check_"
+
+    prereg, _ = _json(prereg_prefix)
+    evaluation, _ = _json(eval_prefix)
+    recompute, _ = _json(recompute_prefix)
+    evidence, _ = _json(audit_prefix)
+    alias, _ = _json(alias_prefix)
+    trigger, _ = _json(trigger_prefix)
+
+    # All machine-readable artifacts must belong to this campaign and session.
+    for label, data in (
+        ("PREREG", prereg),
+        ("EVAL", evaluation),
+        ("RECOMPUTE", recompute),
+        ("EVIDENCE", evidence),
+        ("EVIDENCE_ALIAS", alias),
+        ("TRIGGER", trigger),
+    ):
+        if data is None:
+            out["content_failures"].append(f"{label}_JSON_INVALID")
+            continue
+        if data.get("experiment_id") != campaign_id:
+            out["content_failures"].append(f"{label}_EXPERIMENT_ID")
+        session_matches = data.get("session_id") == latest_sid or (
+            data.get("session_utc") == latest_utc
+        )
+        if not session_matches:
+            out["content_failures"].append(f"{label}_SESSION_ID")
+
+    # Prereg: outcome-blind, frozen before outcomes, 3-block walk-forward design.
+    if prereg is not None:
+        if prereg.get("frozen_before_outcomes") is not True and prereg.get(
+            "decision_frozen_before_outcomes"
+        ) is not True:
+            out["content_failures"].append("PREREG_NOT_FROZEN")
+        if prereg.get("outcome_data_inspected_before_freeze") is not False:
+            out["content_failures"].append("PREREG_OUTCOME_INSPECTION_FLAG")
+        design = prereg.get("design")
+        if not isinstance(design, dict) or "walk_forward" not in str(
+            design.get("kind", "")
+        ):
+            out["content_failures"].append("PREREG_WALK_FORWARD")
+
+    # Evaluation: completed confirmatory run with a concrete verdict.
+    if evaluation is not None:
+        if evaluation.get("status") not in {
+            "CONFIRMATORY_COMPLETE",
+            "NOT_SUPPORTED",
+            "PROMOTED",
+            "INCONCLUSIVE",
+        }:
+            out["content_failures"].append("EVAL_STATUS")
+        if evaluation.get("holdout_opened") is not True:
+            out["content_failures"].append("EVAL_HOLDOUT_NOT_OPENED")
+        verdict = str(evaluation.get("verdict", "")).upper()
+        if verdict not in {"PROMOTED", "NOT_SUPPORTED", "INCONCLUSIVE"}:
+            out["content_failures"].append("EVAL_VERDICT")
+
+    # Recompute: the independent result must explicitly match the canonical run.
+    if recompute is not None:
+        if recompute.get("all_checks_match") is not True:
+            out["content_failures"].append("RECOMPUTE_NOT_MATCHED")
+
+    # Audit: explicit verdict, passing, no unresolved blockers, verdict matches eval.
+    if evidence is not None:
+        if evidence.get("audit_pass") is not True:
+            out["content_failures"].append("EVIDENCE_AUDIT_NOT_PASSING")
+        if evidence.get("unresolved_blockers") != []:
+            out["content_failures"].append("EVIDENCE_AUDIT_BLOCKERS")
+        if evidence.get("verdict") != (evaluation or {}).get("verdict"):
+            out["content_failures"].append("EVIDENCE_EVAL_VERDICT_MISMATCH")
+
+    if alias is not None and evidence is not None:
+        if alias.get("verdict") != evidence.get("verdict"):
+            out["content_failures"].append("EVIDENCE_ALIAS_VERDICT_MISMATCH")
+        if alias.get("audit_pass") is not True:
+            out["content_failures"].append("EVIDENCE_ALIAS_NOT_PASSING")
+
+    # Trigger: no external liquidation trigger is needed or can fire here.
+    if trigger is not None:
+        if trigger.get("external_trigger_required") is not False:
+            out["content_failures"].append("TRIGGER_EXTERNAL_FLAG")
+        if trigger.get("fired") is not False:
+            out["content_failures"].append("TRIGGER_UNEXPECTED_FIRE")
+
+    out["pass"] = (
+        not out["missing_required_artifacts"]
+        and not out["empty_required_artifacts"]
+        and not out["content_failures"]
+        and out["has_trigger_check"]
+    )
+    return out
+
+
 def _normalize_text(s: str) -> str:
     return "\n".join(line.rstrip() for line in s.replace("\r\n", "\n").split("\n")).strip()
 
@@ -4137,6 +4372,7 @@ def check(repo: Path = REPO) -> dict:
         "vol_corr": None,
         "vol_stress": None,
         "vol_jump": None,
+        "gap_tracka": None,
     }
 
     # (1) Handoff exists and carries the required markers.
@@ -4952,6 +5188,41 @@ def check(repo: Path = REPO) -> dict:
                 if not vj["has_trigger_check"]:
                     payload["failures"].append(
                         f"VOL_JUMP_TRIGGER_CHECK_MISSING:{latest_sid}"
+                    )
+
+            # FCLR-GAP-TRACKA-01: after the rank-0 observed-liquidation
+            # confirmatory campaign starts, require the on-disk outcome-blind
+            # prereg + HEAVY 3-block confirmatory evaluation triad + independent
+            # stdlib recompute + evidence audit + gate-critical evidence_audit_
+            # alias + trigger check. Trigger-only, prose-only, source-probe-only,
+            # audit-only, prereg-only, verify-and-stop sessions, arbitrary
+            # recompute_* files, zero-byte placeholders, and non-conforming JSON
+            # fail closed, so a future session cannot dodge the only unblocked
+            # high-priority heavy campaign. Sessions predating the campaign start
+            # (incl. session_20261128T152731Z) are grandfathered.
+            gt = _gap_tracka_state(
+                text, latest_sid, latest_info["files"], latest_sdir
+            )
+            payload["gap_tracka"] = gt
+            if gt["required"]:
+                if gt["missing_required_artifacts"]:
+                    payload["failures"].append(
+                        "GAP_TRACKA_ARTIFACTS_MISSING:"
+                        + ",".join(gt["missing_required_artifacts"])
+                    )
+                if gt["empty_required_artifacts"]:
+                    payload["failures"].append(
+                        "GAP_TRACKA_ARTIFACTS_EMPTY:"
+                        + ",".join(gt["empty_required_artifacts"])
+                    )
+                if gt["content_failures"]:
+                    payload["failures"].append(
+                        "GAP_TRACKA_CONTENT_INVALID:"
+                        + ",".join(gt["content_failures"])
+                    )
+                if not gt["has_trigger_check"]:
+                    payload["failures"].append(
+                        f"GAP_TRACKA_TRIGGER_CHECK_MISSING:{latest_sid}"
                     )
 
         complete_sid = None
