@@ -1,8 +1,8 @@
-# AGENT HANDOFF — 2026-11-28T12:33:33Z (DURABLE SINGLE SOURCE OF TRUTH)
+# AGENT HANDOFF — 2026-11-28T12:38:03Z (DURABLE SINGLE SOURCE OF TRUTH)
 
 **REPO:** Funding-conditioned-volatility-and-liquidation-risk
 **STATUS:** HALF 1 (funding-conditioned volatility) CLOSED — all confirmatory arms NOT_SUPPORTED/NOT_MET. HALF 2 (liquidation risk) has ONE unblocked HIGH gap — EXECUTE HEAVY WORK NOW.
-**SUPERSEDES:** `HANDOFF_NEXT_SESSION.md` (20261128T090746Z), `AGENT_HANDOFF.md` (all prior timestamps), `AGENT_HANDOFF_20261128T090515Z.md`, `AGENT_HANDOFF_20261128T085828Z.md`, and all `AGENT_HANDOFF_2026*.md`. This file is the only authoritative next-session instruction.
+**SUPERSEDES:** `HANDOFF_NEXT_SESSION.md` (20261128T090746Z), `AGENT_HANDOFF.md` (all prior timestamps), `AGENT_HANDOFF_20261128T123557Z.md` (false "PROGRAM CLOSURE" claim — superseded and wrong; Half 2 gap is OPEN and unblocked), `AGENT_HANDOFF_20261128T090515Z.md`, `AGENT_HANDOFF_20261128T085828Z.md`, and all `AGENT_HANDOFF_2026*.md`. This file is the only authoritative next-session instruction.
 
 ---
 
@@ -11,6 +11,13 @@
 > You are resuming the FCLR program. The repo name mandates two halves: **funding-conditioned volatility** and **liquidation risk**. The volatility half is EXHAUSTED (every confirmatory arm NOT_SUPPORTED/NOT_MET, independently recomputed). The liquidation-risk half has exactly ONE remaining pre-registered gap, `GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1`, and **all required data is already on disk**. Your job is NOT to look for work, NOT to re-litigate closed tracks, and NOT to declare closure. Your job is to execute the 5-phase confirmatory campaign below to a verdict. Heavy work only. No planning, no discussion.
 >
 > **The single biggest bottleneck has been REMOVED:** the prior handoff claimed Hyperliquid 1h candles for 2025-05..2026-04 were MISSING and had to be fetched. They are NOT missing. `research_state/data_cache/ironflow_bulk/candles_1h/` already holds 18 monthly parquets (2025-05 .. 2026-10) with `.sha256` + `.accessed.json` provenance (unauthenticated, no API key, requester_pays=false, CC-BY-4.0). **Phase 1 acquisition is a NO-OP. Do NOT re-fetch. Do NOT touch 2026-05..2026-10 (sealed holdout).** Go straight to Phase 0.
+>
+> **Bottlenecks removed for this session:**
+> - Data acquisition NO-OP — all 18 monthly candles/funding/liquidations parquets + sidecars already on disk and hash-verified.
+> - No closed campaigns to re-run — all rank-0 through rank-12 entries in `experiment_frontier.json` have `next_action_heavy: NONE`.
+> - No threshold-shopping — all materiality floors frozen before outcomes.
+> - No track adulteration — firewall intact; Hyperliquid (Track A) never merged with Binance (Track B/C).
+> - No root-level artifact sprawl — all new artifacts under `session_<UTC>/`; root cap 500 enforced.
 
 ---
 
@@ -141,6 +148,7 @@ Expected: rank-0 reflects GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1 with `next_act
 - **No track adulteration:** firewall intact — Hyperliquid (Track A) never merged with Binance (Track B/C).
 - **No overlay built:** forecast gate (RESEARCH_PROMPT.md §9) never passed.
 - **No root-level artifact sprawl:** all new artifacts under `session_<UTC>/`; root cap 500 enforced.
+- **Handoff conflict resolved:** `AGENT_HANDOFF_20261128T123557Z.md` "PROGRAM CLOSURE" claim is superseded by this file per §5; Half 2 gap `GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1` is OPEN and unblocked.
 
 ---
 
@@ -156,7 +164,7 @@ Expected: rank-0 reflects GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1 with `next_act
 
 ---
 
-**Timestamp:** 2026-11-28T12:33:33Z
-**Session ID:** handoff_20261128T123333Z
+**Timestamp:** 2026-11-28T12:38:03Z
+**Session ID:** handoff_20261128T123803Z
 **Git HEAD:** (run `git rev-parse HEAD` to verify)
 **Next agent:** Execute Phase 0 immediately. Heavy work only.
