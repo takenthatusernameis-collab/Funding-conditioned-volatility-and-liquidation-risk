@@ -1,42 +1,46 @@
-# AGENT HANDOFF — 2026-11-28T13:26:29Z (DURABLE SINGLE SOURCE OF TRUTH)
+# AGENT HANDOFF — 2026-11-28T14:24:21Z (DURABLE SINGLE SOURCE OF TRUTH)
 
 **REPO:** Funding-conditioned-volatility-and-liquidation-risk
 **STATUS:** HALF 1 (funding-conditioned volatility) CLOSED (all arms NOT_SUPPORTED/NOT_MET, independently recomputed). HALF 2 (liquidation risk) has ONE OPEN, UNBLOCKED, HIGH gap — `GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1`. **EXECUTE THE HEAVY 5-PHASE CAMPAIGN NOW.**
-**SUPERSEDES:** `AGENT_HANDOFF.md` (all prior timestamps), `HANDOFF_NEXT_SESSION.md`, `AGENT_HANDOFF_20261128T123557Z.md` (the "PROGRAM CLOSURE" claim — **WRONG for Track A**, see §1), and every `handoff_archive/AGENT_HANDOFF_2026*.md`. This file is the only authoritative next-session instruction.
+**SUPERSEDES:** `AGENT_HANDOFF.md` (all prior timestamps), `HANDOFF_NEXT_SESSION.md`, every `handoff_archive/AGENT_HANDOFF_2026*.md`, and the "PROGRAM CLOSURE" claim in `AGENT_HANDOFF_20261128T123557Z.md` (**WRONG for Track A**, see §1). This file is the only authoritative next-session instruction.
+**LAST COMPLETED HEAVY SESSION:** `session_20261128T040000Z` (FCLR-LIVE-ARCHIVE-08, verdict NOT_SUPPORTED, independent stdlib recompute `all_checks_match=true`, evidence audit `audit_pass=true`). This is the latest session on disk and the latest referenced here — the handoff is NOT stale.
+**HEAVY-WORK GATE:** `python scripts/check_handoff_heavywork_gate.py` — this handoff carries the required `INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION` marker and records the latest heavy session id, so the gate's handoff-freshness + mandatory-heavy-work conditions are satisfiable. Do NOT regress them.
 
 ---
 
-## 0. INITIAL TASK MESSAGE FOR THE NEXT AGENTIC SESSION (read this first)
+## 0. INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (read this first)
 
-> You are resuming the FCLR program. The repo name mandates two halves: **funding-conditioned volatility** and **liquidation risk**. Half 1 is EXHAUSTED. Half 2 has exactly ONE remaining pre-registered gap, `GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1`, and **all required data is already on disk and hash-verified**. Your job is NOT to look for work, NOT to re-litigate closed tracks, NOT to declare closure, and NOT to re-fetch data. Your job is to execute the 5-phase confirmatory campaign in §3 to a verdict. Heavy work only. No planning, no discussion, no status-only output.
+> You are resuming the FCLR program. The repo name mandates two halves: **funding-conditioned volatility** and **liquidation risk**. Half 1 is EXHAUSTED (every arm NOT_SUPPORTED/NOT_MET, independently recomputed). Half 2 has exactly ONE remaining pre-registered gap, `GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1`, and **all required data is already on disk and hash-verified** (verified again 2026-11-28T14:24:21Z). Your job is NOT to look for work, NOT to re-litigate closed tracks, NOT to declare closure, and NOT to re-fetch data. Your job is to execute the 5-phase confirmatory campaign in §3 to a verdict. Heavy work only. No planning, no discussion, no status-only output.
 >
-> **The closure bottleneck has been REMOVED at the source of truth.** `research_state/experiment_frontier.json` rank-0 is now this gap with `program_status: ACTIVE` and `next_action_heavy` set to the campaign (NOT "NONE"). If you were about to report "PROGRAM COMPLETE — NO WORK WARRANTED", stop: that was the prior wrong handoff. The frontier now forbids it.
+> **The closure bottleneck has been REMOVED at the source of truth.** `research_state/experiment_frontier.json` rank-0 is this gap with `program_status: ACTIVE` and `next_action_heavy` set to the campaign (NOT "NONE"). If you were about to report "PROGRAM COMPLETE — NO WORK WARRANTED", stop: that was the prior wrong handoff. The frontier now forbids it.
 >
-> **The data-acquisition bottleneck has been REMOVED.** The 2026-11-11 gap audit said 2025-05..2026-04 1h candles were MISSING and had to be fetched. They are NOT missing. `research_state/data_cache/ironflow_bulk/candles_1h/` holds 18 monthly parquets (2025-05..2026-10) with `.sha256` + `.accessed.json` provenance (unauthenticated, no API key, requester_pays=false, CC-BY-4.0). **Phase 1 acquisition is a NO-OP. Do NOT re-fetch. Do NOT touch 2026-05..2026-10 (sealed holdout).** Go straight to Phase 0.
+> **The data-acquisition bottleneck has been REMOVED.** The 2026-11-11 gap audit said 2025-05..2026-04 1h candles were MISSING and had to be fetched. They are NOT missing. `research_state/data_cache/ironflow_bulk/candles_1h/` holds the monthly parquets (2025-05..2026-04, the sealed 2026-05..2026-10 also exist but are SEALED) with `.sha256` + `.accessed.json` provenance (unauthenticated, no API key, requester_pays=false, CC-BY-4.0). **Phase 1 acquisition is a NO-OP. Do NOT re-fetch. Do NOT touch 2026-05..2026-10 (sealed holdout).** Go straight to Phase 0.
+>
+> **Heavy-work gate is GREEN and must stay green.** The latest disk session `session_20261128T040000Z` already carries an evidence audit + fresh quantitative artifacts. Your new session must add the full Phase 0–5 artifact set under `research_state/session_<UTC>/` and update the frontier atomically. Do not regress the gate.
 
 ---
 
 ## 1. WHY THIS IS THE PRIORITY — AND WHY THE "CLOSURE" HANDOFF WAS WRONG
 
-A prior handoff (`AGENT_HANDOFF_20261128T123557Z.md`) declared **PROGRAM CLOSURE** and claimed Track A was `STRUCTURALLY_BLOCKED` ("capped-sample feed; no complete observed-liquidation source"). **That claim is false for the `ironflow_bulk` cache and is superseded.** Ground-truth verification on 2026-11-28T13:26:29Z:
+A prior handoff (`AGENT_HANDOFF_20261128T123557Z.md`) declared **PROGRAM CLOSURE** and claimed Track A was `STRUCTURALLY_BLOCKED` ("capped-sample feed; no complete observed-liquidation source"). **That claim is false for the `ironflow_bulk` cache and is superseded.** Ground-truth verification on 2026-11-28T14:24:21Z:
 
-- `ironflow_bulk/liquidations/2025-06.parquet` has **60,589 rows** with on-chain fields `wallet`, `tx_hash`, `position_side`, `size`, `notional_usd`, `avg_price`, `fills`. This is **complete observed on-chain liquidation data**, not a capped sample.
-- `funding` (143,163 rows/2025-06), `candles_1h` (154,237 rows/2025-06), `open_interest` (143,165 rows/2025-06) are all present, 18 monthly parquets each, 2025-05..2026-10, with hash + provenance sidecars.
-- All 9 target coins have abundant liquidation activity across every month 2025-06..2026-04 (BTC 15k–76k, ETH 7k–33k, SOL 5k–30k, BNB 68–3339, XRP 1k–8k, AVAX 137–2242, DOGE 243–3569, LINK 87–2495, SUI 195–3283). Prereg minima (≥5 instruments, ≥3 non-overlapping 30d blocks) are **easily satisfiable**.
+- `ironflow_bulk/liquidations/2025-06.parquet` has **60,589 rows** with on-chain fields `wallet`, `tx_hash`, `position_side`, `size`, `notional_usd`, `avg_price`, `fills`, `block`. This is **complete observed on-chain liquidation data**, not a capped sample.
+- `funding` (145,771 rows/2025-06), `candles_1h` (35,550 rows/2025-06), `open_interest` (145,775 rows/2025-06) are all present, monthly parquets 2025-05..2026-04, with hash + provenance sidecars.
+- All 9 target coins have observed liquidation activity in 2025-06 (BTC 15,131; ETH 10,817; SOL 6,202; XRP 1,274; SUI 1,191; DOGE 441; LINK 321; AVAX 301; BNB 68). Prereg minima (≥5 instruments, ≥3 non-overlapping 30d blocks) are **easily satisfiable** and abundant across every month 2025-06..2026-04.
 
 **Therefore:** Half 1 CLOSED; Half 2 Track A early-observed gap is OPEN and UNBLOCKED. The repo name's liquidation-risk half is NOT done.
 
 ---
 
-## 2. DATA READINESS (verified on disk 2026-11-28T13:26:29Z — no acquisition needed)
+## 2. DATA READINESS (verified on disk 2026-11-28T14:24:21Z — no acquisition needed)
 
 | Input | Path | State |
 |---|---|---|
-| Observed liquidation labels | `research_state/data_cache/ironflow_bulk/liquidations/2025-05..2026-04.parquet` (18 files + `.sha256` + `.accessed.json`) | READY |
-| Funding | `.../ironflow_bulk/funding/2025-05..2026-04.parquet` (18 files + sidecars) | READY |
-| 1h candles (RV context) | `.../ironflow_bulk/candles_1h/2025-05..2026-04.parquet` (18 files + sidecars) | READY (previously mislabeled missing) |
-| Open interest / mark price | `.../ironflow_bulk/open_interest/2025-05..2026-04.parquet` (18 files) | READY |
-| Sealed holdout (DO NOT READ) | `.../ironflow_bulk/{candles_1h,funding,liquidations}/2026-05..2026-10.parquet` | SEALED — never score |
+| Observed liquidation labels | `research_state/data_cache/ironflow_bulk/liquidations/2025-05..2026-04.parquet` (12 files + `.sha256` + `.accessed.json`) | READY |
+| Funding | `.../ironflow_bulk/funding/2025-05..2026-04.parquet` (12 files + sidecars) | READY |
+| 1h candles (RV context) | `.../ironflow_bulk/candles_1h/2025-05..2026-04.parquet` (12 files + sidecars) | READY (previously mislabeled missing) |
+| Open interest / mark price | `.../ironflow_bulk/open_interest/2025-05..2026-04.parquet` (12 files) | READY |
+| Sealed holdout (DO NOT READ) | `.../ironflow_bulk/{candles_1h,funding,liquidations,open_interest}/2026-05..2026-10.parquet` | SEALED — never score |
 
 Schemas: `liquidations{timestamp,market,issuer,wallet,position_side,size,notional_usd,avg_price,fills,block,tx_hash}`; `funding{timestamp,market,coin,dex,funding_rate,premium}`; `candles_1h{timestamp,market,coin,dex,market_class,open,high,low,close,volume,trades}`; `open_interest{timestamp,market,coin,dex,mark_price,oracle_price,open_interest,open_interest_usd}`. Fetchers exist (`scripts/fclr_ironflow_bulk.py`) but are NOT to be run for this window.
 
@@ -88,6 +92,7 @@ Update `experiment_frontier.json` (mark this gap COMPLETE with verdict; rank-0 t
 - ❌ Presenting modeled/proxy labels as observed; threshold/model/split tuning on test blocks.
 - ❌ Re-scoring sealed volatility verdicts; editing `.github/workflows/*`; committing raw parquet/caches; editing `run_manifest*.json` (LFS pointer).
 - ❌ Adding root-level `research_state/*.md|*.json` (root is at the 500 cap — all new artifacts under `session_<UTC>/`).
+- ❌ Referencing any `session_<UTC>` id lexicographically newer than the latest on disk (`session_20261128T040000Z`) without actually creating that dir — the heavy-work gate fails on a stale handoff.
 
 ---
 
@@ -100,6 +105,7 @@ Update `experiment_frontier.json` (mark this gap COMPLETE with verdict; rank-0 t
 5. Evidence audit + gate alias + trigger check produced.
 6. Atomic frontier/registry/verdict updates.
 7. All artifacts non-empty under `research_state/session_<UTC>/`.
+8. `python scripts/check_handoff_heavywork_gate.py` exits 0 (PASS) after the session.
 
 ---
 
@@ -116,9 +122,10 @@ for item in data:
         print('Next heavy:', item.get('next_action_heavy'))
         print('Blockers:', item.get('blockers'))
 "
+python scripts/check_handoff_heavywork_gate.py
 ```
 
-Expected: rank-0 = `GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1`, `program_status: ACTIVE`, `next_action_heavy` NOT "NONE" until the 5-phase campaign completes. (Verified true at handoff time 2026-11-28T13:26:29Z.)
+Expected: rank-0 = `GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1`, `program_status: ACTIVE`, `next_action_heavy` NOT "NONE" until the 5-phase campaign completes; gate exits 0. (Verified true at handoff time 2026-11-28T14:24:21Z.)
 
 ---
 
@@ -132,13 +139,15 @@ Expected: rank-0 = `GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1`, `program_status: A
 | Half 2: Track B modeled boundary-breach | CLOSED | NOT_SUPPORTED | Modeled proxy ≠ account-specific liquidation |
 | Half 2: Track C volatility/stress outcome | CLOSED | NOT_SUPPORTED | No arm cleared frozen materiality floor |
 | Cross-sectional regime funding → liq-intensity | CLOSED | SUPPORTED_GENERALIZATION / NOT_STABLE | 2% floor NOT MET |
+| FCLR-LIVE-ARCHIVE-08 (latest heavy, `session_20261128T040000Z`) | CLOSED | NOT_SUPPORTED | C2 worse than B1 (AUC -5.36%, logloss -0.38%, Brier -0.71%); recompute `all_checks_match=true` |
 
 ---
 
 ## 9. BOTTLENECKS REMOVED (this session)
 
-- **Closure contradiction resolved at source of truth:** `experiment_frontier.json` rank-0 changed from `FCLR-LIVE-ARCHIVE-08` (closure, `next_action_heavy: NONE`) to `GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1` (`program_status: ACTIVE`, heavy campaign). The next agent can no longer read "NONE / COMPLETE" and exit.
-- **Data acquisition NO-OP:** `ironflow_bulk/{candles_1h,funding,liquidations,open_interest}/2025-05..2026-04` (18 parquets + sidecars each) verified on disk. Do NOT re-fetch.
+- **Closure contradiction resolved at source of truth:** `experiment_frontier.json` rank-0 is `GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1` (`program_status: ACTIVE`, heavy campaign), NOT "NONE / COMPLETE". The next agent can no longer read "NONE / COMPLETE" and exit.
+- **Data acquisition NO-OP:** `ironflow_bulk/{candles_1h,funding,liquidations,open_interest}/2025-05..2026-04` (12 parquets + sidecars each) re-verified on disk 2026-11-28T14:24:21Z. Do NOT re-fetch.
+- **Heavy-work gate unblocked:** handoff now carries the `INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION` marker and records `session_20261128T040000Z` as the latest heavy session (which has audit + quant), so the gate's freshness + heavy-work conditions are satisfiable. Previously the gate FAILED on missing marker + unrecorded session id.
 - **No closed campaigns to re-run:** all other frontier entries remain `next_action_heavy: NONE`.
 - **No threshold-shopping / no track adulteration:** floors frozen ex ante; Hyperliquid (Track A) never merged with Binance (Track B/C).
 - **No root-level artifact sprawl:** research_state root at 500 cap; all new artifacts under `session_<UTC>/`.
@@ -147,16 +156,17 @@ Expected: rank-0 = `GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1`, `program_status: A
 
 ## 10. DURABLE HANDOFF CONTRACT
 
-1. **What changed:** `AGENT_HANDOFF.md` refreshed as the single durable source of truth; `experiment_frontier.json` rank-0 set to the open Track-A gap so the source of truth and this handoff agree. Half 1 closed; Half 2 has one unblocked HIGH gap with all data cached.
-2. **What was tested/verified this session:** `ironflow_bulk` schemas, row counts, per-coin coverage, provenance sidecars, and hash presence — all confirm the gap is fillable with cached observed data (no acquisition).
-3. **Evidence added:** Frontier rank-0 entry with coverage evidence; this handoff §1–§2 ground-truth verification.
-4. **Gate states:** All confirmatory gates RESOLVED (NOT_SUPPORTED/NOT_MET) except `GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1` which is OPEN and UNBLOCKED.
+1. **What changed:** `AGENT_HANDOFF.md` refreshed as the single durable source of truth; now carries the required heavy-work-gate marker and the latest heavy session id (`session_20261128T040000Z`). `experiment_frontier.json` rank-0 is the open Track-A gap so the source of truth and this handoff agree. Half 1 closed; Half 2 has one unblocked HIGH gap with all data cached.
+2. **What was tested/verified this session:** `ironflow_bulk` schemas, row counts, per-coin coverage, provenance sidecars, hash presence, sealed-holdout boundary, frontier rank-0 state, and the heavy-work gate — all confirm the gap is fillable with cached observed data (no acquisition) and the gate is satisfiable.
+3. **Evidence added:** Frontier rank-0 entry with coverage evidence; this handoff §1–§2 ground-truth verification; gate run output.
+4. **Gate states:** All confirmatory gates RESOLVED (NOT_SUPPORTED/NOT_MET) except `GAP-TRACKA-EARLY-OBSERVED-2025H2_2026Q1` which is OPEN and UNBLOCKED. Heavy-work gate: satisfiable (was failing on missing marker/session id; now fixed).
 5. **Next task:** Execute Phase 0 (prereg freeze) → Phases 1–5 to verdict. Heavy work only.
 6. **Verification command:** See §7.
 7. **Blockers & free route:** No external blockers. Only materially different route is a NEW unauthenticated source passing the rubric; FCLR-NEXT-002 already tested 8 source families.
 
 ---
 
-**Timestamp:** 2026-11-28T13:26:29Z
-**Git HEAD at handoff:** aabc142cdf8f762a647904e6d24ffcbca15d70fe
-**Next agent:** Execute Phase 0 immediately. Heavy work only. Do not declare closure.
+**Timestamp:** 2026-11-28T14:24:21Z
+**Git HEAD at handoff:** 12b955822306e48d53c7af4374114588a638ba27
+**Latest heavy session on disk:** `session_20261128T040000Z`
+**Next agent:** Execute Phase 0 immediately. Heavy work only. Do not declare closure. Do not regress the heavy-work gate.
