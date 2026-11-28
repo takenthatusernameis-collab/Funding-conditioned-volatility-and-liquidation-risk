@@ -1,5 +1,5 @@
 # AGENT HANDOFF — FCLR-GAP-TRACKA-01 (rank-0 active gap)
-**Generated:** 2026-11-28T21:51:15Z
+**Generated:** 2026-11-28T21:53:18Z
 **Program Status:** ACTIVE_GAP_UNBLOCKED — PRIORITY_WORK_AVAILABLE
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
@@ -99,7 +99,7 @@ Half 1 volatility exhausted. Track B modeled boundary-breach NOT_SUPPORTED.
 
 ---
 
-## BOTTLENECKS REMOVED / RESOLVED (this refresh, 21:49:50Z)
+## BOTTLENECKS REMOVED / RESOLVED (this refresh, 21:53:18Z)
 ✅ **Ramp-up dependency bottleneck REMOVED:** the prior handoff said "stdlib +
 numpy + pandas + pyarrow only" but never told a fresh session to install them; a
 clean runner has none of pandas/pyarrow and would have blocked at Phase 2. The
@@ -120,7 +120,7 @@ campaign start (`20261128T163300Z`). Any new session (UTC > `163300Z`) is forced
 through the full binder.
 ✅ **Prior incorrect CLOSED_TERMINAL claim corrected — Panel 2 (FCLR-GAP-TRACKA-01) is OPEN**
 with data READY; ironflow_bulk liquidations are complete observed on-chain events.
-✅ **Re-verified green at 21:49:50Z:**
+✅ **Re-verified green at 21:53:18Z:**
 `python scripts/check_handoff_heavywork_gate.py` → exit 0
 (`heavy_session=session_20261128T152731Z session_ok=True root=500/500 reason=OK`);
 `python -m unittest tests.test_gap_tracka_campaign_gate -v` → 6/6 green;
@@ -229,12 +229,12 @@ session, emitting every artifact named above, reusing the STARTER KIT harness.
 **Do not declare closure. Do not verify continued closure. Do the heavy work.**
 
 **Timestamp:** 2026-11-28T16:33:00Z
-**Handoff Version:** 6.6 (Active Gap + Machine-Enforced Binder + Frontier Naming Alignment + Starter Kit + Zero-Headroom Root Cap + Dependency-Setup Bottleneck Removal; timestamp refresh 2026-11-28T21:51:15Z)
+**Handoff Version:** 6.6 (Active Gap + Machine-Enforced Binder + Frontier Naming Alignment + Starter Kit + Zero-Headroom Root Cap + Dependency-Setup Bottleneck Removal; timestamp refresh 2026-11-28T21:53:18Z)
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-28T21:51:15Z
+**Timestamp:** 2026-11-28T21:53:18Z
 **AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v6.6 — this file is the one source of truth; do not consult `handoff_archive/` for current state)
 **Latest recorded session (grandfathered, pre-campaign):** session_20261128T152731Z
 (evidence audit + gate-alignment recompute; `check_handoff_heavywork_gate.py` exit 0)
