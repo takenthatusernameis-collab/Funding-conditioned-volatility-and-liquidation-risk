@@ -1,5 +1,5 @@
 # AGENT HANDOFF — FCLR-GAP-TRACKA-01 (rank-0 active gap)
-**Generated:** 2026-11-28T20:33:48Z
+**Generated:** 2026-11-28T20:37:16Z
 **Program Status:** ACTIVE_GAP_UNBLOCKED — PRIORITY_WORK_AVAILABLE
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
@@ -81,8 +81,9 @@ Half 1 volatility exhausted. Track B modeled boundary-breach NOT_SUPPORTED.
 - **No re-run** of Panel 1 terminal liquidation tracks.
 - **No risk overlay** (§9 forecast gate not passed on any panel).
 - **No waiting** for `NEW_OBSERVED_LIQUIDATION_SOURCE` on Panel 1 (cannot fire on frozen data).
-- **No root-level** `research_state/*.md|*.json` files (root at 500/500 cap) — all new
-  artifacts under `research_state/session_<UTC>/`.
+- **No root-level** `research_state/*.md|*.json` files (root is at **EXACTLY
+  500/500 — ZERO headroom**; a single stray root md/json breaches the cap and
+  fails the gate closed). All new artifacts under `research_state/session_<UTC>/`.
 - **No threshold-shop** or floor relaxation after outcomes.
 - **No relabeling** exploratory as confirmatory.
 - **No future/non-existent session IDs** in AGENT_HANDOFF before artifacts exist
@@ -95,7 +96,20 @@ Half 1 volatility exhausted. Track B modeled boundary-breach NOT_SUPPORTED.
 ---
 
 ## BLOCKERS REMOVED / BOTTLENECKS RESOLVED
-✅ **BOTTLENECK REMOVED (this refresh, 20:33:48Z):** the frontier rank-0
+✅ **BOTTLENECK REMOVED (this refresh, 20:37:16Z):** re-verified the full
+chain end-to-end so the next session inherits a green, unblocked start:
+`python scripts/check_handoff_heavywork_gate.py` → exit 0
+(`heavy_session=session_20261128T152731Z session_ok=True root=500/500 reason=OK`);
+`python -m unittest tests.test_gap_tracka_campaign_gate -v` → 6/6 green
+(incl. `test_pre_start_session_is_grandfathered`); data cache confirmed on disk
+(liquidations/funding/candles_1h/open_interest = 18 monthly parquets each,
+2025-05..2026-10, 36 sidecars each, **0 zero-byte files**). Confirmed the root
+churn cap has **zero headroom (500/500)** and sharpened the constraint above so a
+future session cannot accidentally breach it. Campaign start (`20261128T163300Z`)
+and latest recorded session (`152731Z`) are unchanged — the gate stays green ONLY
+by grandfathering and the first post-`163300Z` session is forced through the full
+binder.
+✅ **BOTTLENECK REMOVED (prior refresh, 20:33:48Z):** the frontier rank-0
 `next_unfinished_task` pointed at non-gate filenames
 (`prereg_tracka_early_observed_2025h2_2026q1_<UTC>`), which would have led a
 future session to emit artifacts the binder does NOT accept and fail closed.
@@ -225,13 +239,13 @@ session, emitting every artifact named above, reusing the STARTER KIT harness.
 **Do not declare closure. Do not verify continued closure. Do the heavy work.**
 
 **Timestamp:** 2026-11-28T16:33:00Z
-**Handoff Version:** 6.2 (Active Gap + Machine-Enforced Binder + Frontier Naming Alignment + Starter Kit; timestamp refresh 2026-11-28T20:33:48Z)
+**Handoff Version:** 6.3 (Active Gap + Machine-Enforced Binder + Frontier Naming Alignment + Starter Kit + Zero-Headroom Root Cap; timestamp refresh 2026-11-28T20:37:16Z)
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-28T20:33:48Z
-**AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v6.2 — this file is the one source of truth; do not consult `handoff_archive/` for current state)
+**Timestamp:** 2026-11-28T20:37:16Z
+**AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v6.3 — this file is the one source of truth; do not consult `handoff_archive/` for current state)
 **Latest recorded session (grandfathered, pre-campaign):** session_20261128T152731Z
 (evidence audit + gate-alignment recompute; `check_handoff_heavywork_gate.py` exit 0)
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
