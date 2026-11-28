@@ -1,5 +1,5 @@
 # AGENT HANDOFF — FCLR-GAP-TRACKA-01 (rank-0 active gap)
-**Generated:** 2026-11-28T17:33:42Z
+**Generated:** 2026-11-28T17:35:19Z
 **Program Status:** ACTIVE_GAP_UNBLOCKED — PRIORITY_WORK_AVAILABLE
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
@@ -218,36 +218,42 @@ session, emitting every artifact named above, reusing the STARTER KIT harness.
 **Do not declare closure. Do not verify continued closure. Do the heavy work.**
 
 **Timestamp:** 2026-11-28T16:33:00Z
-**Handoff Version:** 6.0 (Active Gap + Machine-Enforced Binder + Frontier Alignment + Starter Kit)
+**Handoff Version:** 6.1 (Active Gap + Machine-Enforced Binder + Frontier Alignment + Starter Kit; timestamp refresh 2026-11-28T17:35:19Z)
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-28T17:33:42Z
-**AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v6.0)
+**Timestamp:** 2026-11-28T17:35:19Z
+**AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v6.1 — this file is the one source of truth; do not consult `handoff_archive/` for current state)
 **Latest recorded session (grandfathered, pre-campaign):** session_20261128T152731Z
 (evidence audit + gate-alignment recompute; `check_handoff_heavywork_gate.py` exit 0)
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
-**Priority (repo-name driven):** Liquidation-risk half — execute the Phase 0→5
+**Priority (repo-name driven — "liquidation-risk" half):** Liquidation-risk half — execute the Phase 0→5
 confirmatory campaign for **FCLR-GAP-TRACKA-01-20261128T163300Z** (frontier rank-0,
 READY_EXECUTE, ACTIVE). Half 1 (funding-conditioned volatility) is exhausted on all
 panels — every confirmatory arm NOT_SUPPORTED, independently recomputed. This is the
 only unblocked HIGH-priority gap.
-**Next action:** Create `research_state/session_<UTC>/` (fresh UTC at session start;
+**Next action (do the heavy work; do NOT verify-and-stop):** Create `research_state/session_<UTC>/` (fresh UTC at session start;
 root `research_state/` is at the 500 md+json cap — all new artifacts must live under
-`session_<UTC>/`) and run **Phase 0 prereg freeze first** (outcome-blind;
-`fclr_gapt01_prereg_<UTC>.{json,md}`). Phase 1 acquisition is a NO-OP (data cached +
-hash-verified; do NOT re-fetch). Then Phase 2 heavy 3-block evaluation
-(`fclr_gapt01_eval_<UTC>.{py,json,md}`) reusing `src/eval/walkforward.py` +
-`scripts/confirmatory_eval.py`, Phase 3 independent stdlib recompute
-(`fclr_gapt01_recompute_<UTC>.{py,json}`), Phase 4 evidence audit +
-`evidence_audit_<UTC>.json` alias + `trigger_check_<UTC>.json`, Phase 5 synthesis +
-frontier update — all in ONE session. Machine-enforced binder `FCLR-GAP-TRACKA-01` in
-`scripts/check_handoff_heavywork_gate.py` fails closed on missing/empty/non-conforming
-artifacts. The current green gate is grandfathered ONLY because `152731Z` predates the
-campaign start `163300Z`; your new session will be after it and MUST carry the full set.
+`session_<UTC>/`) and run **Phase 0 prereg freeze FIRST** (outcome-blind;
+`fclr_gapt01_prereg_<UTC>.{json,md}`; `frozen_before_outcomes:true`,
+`outcome_data_inspected_before_freeze:false`, `design.kind` contains `walk_forward`).
+Phase 1 acquisition is a NO-OP (data cached + hash-verified under
+`research_state/data_cache/ironflow_bulk/`; do NOT re-fetch, no network). Then Phase 2
+heavy 3-block evaluation (`fclr_gapt01_eval_<UTC>.{py,json,md}`) reusing
+`src/eval/walkforward.py` + `scripts/confirmatory_eval.py`, Phase 3 independent stdlib
+recompute (`fclr_gapt01_recompute_<UTC>.{py,json}`; `all_checks_match:true`), Phase 4
+evidence audit (`fclr_gapt01_evidence_audit_<UTC>.{json,md}`) + `evidence_audit_<UTC>.json`
+alias + `trigger_check_<UTC>.json` (`external_trigger_required:false`, `fired:false`),
+Phase 5 synthesis + frontier update — all in ONE session. Machine-enforced binder
+`FCLR-GAP-TRACKA-01` in `scripts/check_handoff_heavywork_gate.py` fails closed on
+missing/empty/non-conforming artifacts, zero-byte placeholders, and mismatched
+`experiment_id`/`session_id`. Every JSON must carry `experiment_id=="FCLR-GAP-TRACKA-01"`
+and `session_id=="session_<UTC>"`. The current green gate is grandfathered ONLY because
+`152731Z` predates the campaign start `163300Z`; your new session will be after it and
+MUST carry the full artifact set.
 **Do NOT read the sealed 2026-05..2026-10 holdout. Do not declare closure. Do not produce
-a trigger-only, prose-only, audit-only, or verify-and-stop session — the gate will fail it.**
+a trigger-only, prose-only, audit-only, prereg-only, or verify-and-stop session — the gate will fail it.**
 **End condition:** `python scripts/check_handoff_heavywork_gate.py` exits 0 with the
 `gap_tracka` binder satisfied (`required:true`, `pass:true`) AND
 `python -m unittest tests.test_gap_tracka_campaign_gate -v` stays green.
