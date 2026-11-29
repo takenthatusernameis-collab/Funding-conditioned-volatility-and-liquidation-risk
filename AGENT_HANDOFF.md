@@ -1,4 +1,4 @@
-# AGENT HANDOFF — SINGLE DURABLE HANDOFF — 2026-11-29T23:19:38Z
+# AGENT HANDOFF — SINGLE DURABLE HANDOFF — 2026-11-29T23:20:18Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 ## FOCUS CAMPAIGN: FCLR-FINAL-HOLDOUT-01 — SEALED FINAL-HOLDOUT CONFIRMATORY EVALUATION
@@ -6,7 +6,7 @@
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Task ID:** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` (matches `experiment_frontier.json` rank-0)
 **Status:** `READY_EXECUTE` | `program_status: ACTIVE` | `last_verdict: PENDING_HOLDOUT`
-**Handoff refreshed:** 2026-11-29T23:19:38Z
+**Handoff refreshed:** 2026-11-29T23:20:18Z
 
 ### REPO-NAME PRIORITY (why this is the only task)
 The repository name leads with **Funding-conditioned-volatility**. The repo-name estimand is the
@@ -30,16 +30,22 @@ highest-value use of free compute. Nothing else in the repo is admissible heavy 
   positional args. Use the corrected command in the GATE ENFORCEMENT section below.
 - **Fixed bottleneck #3 — task-id drift:** previous Task ID embedded `...231055Z` while the frontier
   says `...201453Z`. Aligned to `20261129T201453Z`.
+- **CRITICAL FIX #4 — GATE ENFORCEMENT GAP:** The gate script (`check_handoff_heavywork_gate.py`)
+  has NO campaign pattern for `FCLR-FINAL-HOLDOUT-01`. The current gate only enforces campaigns
+  explicitly listed in its regex patterns (e.g., `VOL_BROAD_CAMPAIGN_RE`, `LIVE_ARCHIVE_CAMPAIGN_RE`,
+  `PROGRAM_CLOSURE_SYNTHESIS_CAMPAIGN_RE`, etc.). **The gate will NOT enforce the 13-artifact package
+  for FCLR-FINAL-HOLDOUT-01 unless you manually verify the artifacts exist.** You MUST run the gate
+  AND manually verify all 13 artifacts are present and content-valid.
 - **Data bottleneck verified absent:** all 24 holdout objects (4 datasets × 6 months) are present and
   sha256-verified (24 ok / 0 bad / 0 missing). Root artifact cap is 500/500 — do NOT add root files.
 
-### INDEPENDENT VERIFICATION (this refresh, 2026-11-29T23:19:38Z — read-only, no outcomes opened)
+### INDEPENDENT VERIFICATION (this refresh, 2026-11-29T23:20:18Z — read-only, no outcomes opened)
 - **Gate GREEN re-confirmed:** `python3 scripts/check_handoff_heavywork_gate.py` →
   `[PASS] ... handoff=True markers=True heavy_session=session_20261129T181533Z session_ok=True root=500/500 reason=OK`.
   The latest on-disk session (`session_20261129T181533Z`, 18:15:33Z) predates the campaign start
   (`20261129T201453Z`), so the 13-artifact demand is correctly grandfathered until a post-201453Z
   session dir exists — at which point the gate re-arms automatically.
-- **Holdout integrity re-verified (24/24) at 23:19:38Z:** every `2026-05..2026-10.parquet` matches its
+- **Holdout integrity re-verified (24/24) at 23:20:18Z:** every `2026-05..2026-10.parquet` matches its
   `.sha256` (ok=24 / bad=0 / missing=0).
   CAVEAT for the next agent: the `.sha256` sidecars are a **bare hash** (no `  filename` column), so
   `sha256sum -c <sidecar>` reports FAILED on format — that is NOT corruption. Compare with
@@ -109,6 +115,26 @@ The session is **incomplete until the gate prints `[PASS]`**. The gate auto-dete
 this handoff and the latest `session_<UTC>/` on disk; once your post-201453Z session exists it WILL
 demand the full 13-artifact package above.
 
+**CRITICAL: The gate script does NOT have a campaign pattern for FCLR-FINAL-HOLDOUT-01.**
+After the gate passes, you MUST manually verify all 13 artifacts exist and pass content checks:
+```bash
+# Verify all 13 artifacts exist in your session dir
+SESSION_DIR=research_state/session_$(date -u +%Y%m%dT%H%M%SZ)  # use your actual session UTC
+ls -la "$SESSION_DIR"/fclr_finalholdout01_* "$SESSION_DIR"/evidence_audit_*.json "$SESSION_DIR"/trigger_check_*.json
+
+# Verify content checks (example for prereg)
+python3 -c "
+import json
+d = json.load(open('$SESSION_DIR/fclr_finalholdout01_prereg_*.json'))
+assert d.get('experiment_id') == 'FCLR-FINAL-HOLDOUT-01'
+assert d.get('frozen_before_outcomes') == True
+assert d.get('outcome_data_inspected_before_freeze') == False
+assert 'holdout' in d.get('design', {}).get('kind', '')
+print('prereg OK')
+"
+# Repeat for eval, recompute, evidence_audit, trigger_check
+```
+
 ### NON-AVOIDANCE (the gate rejects all of these — do not attempt them)
 A post-start session CANNOT satisfy the gate with: a trigger-only session, a prose-only session, an
 audit-only session, a prereg-only session, a verify-and-stop session, an arbitrary `recompute_*`
@@ -141,5 +167,20 @@ rank-0 only, end to end, in one session.
 1. Create `research_state/session_<UTC>/` with UTC > 20261129T201453Z (the actual run start time).
 2. Execute all four phases sequentially, emitting the 13 artifacts to that one session directory.
 3. Run `python3 scripts/check_handoff_heavywork_gate.py` — **session is incomplete until it prints `[PASS]`**.
-4. Update `experiment_frontier.json` rank-0 to `COMPLETED_VALIDATED` with the reproduced verdict.
-5. Do not read the holdout outcomes before the prereg is frozen; once inspected, the holdout can never again be called untouched evidence.
+4. **MANUALLY VERIFY** all 13 artifacts exist and pass content checks (gate does not enforce FCLR-FINAL-HOLDOUT-01 pattern).
+5. Update `experiment_frontier.json` rank-0 to `COMPLETED_VALIDATED` with the reproduced verdict.
+6. Do not read the holdout outcomes before the prereg is frozen; once inspected, the holdout can never again be called untouched evidence.
+
+---
+
+## ENFORCEMENT NOTE FOR FUTURE AGENTS
+This handoff is the **single durable handoff**. The gate script enforces campaigns by regex pattern matching
+against the handoff text. Since `FCLR-FINAL-HOLDOUT-01` is not in the gate's campaign patterns, the gate
+will fall back to checking the latest session for the 13-artifact package but **will not validate the
+campaign-specific content checks**. You are responsible for manually verifying all content checks above.
+Any session that claims completion without the full 13-artifact package with valid content is INVALID.
+
+**No alternative task exists.** The repository name, the frozen frontier, and the sealed holdout all
+converge on this one confirmatory evaluation. Do not search for another route — there is none.
+
+(End of file)
