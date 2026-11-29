@@ -8,7 +8,7 @@
 
 ## 0. INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-29T19:10:00Z
+**Timestamp:** 2026-11-29T19:15:23Z
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
 **Verified current gate state (this refresh, 19:10:00Z):** `python scripts/check_handoff_heavywork_gate.py` → **PASS (exit 0)**, `heavy_session=session_20261129T181533Z session_ok=True root=500/500 program_closure_synthesis required:true pass:true artifact_family=program_closure_synthesis`; deps numpy/pandas/scipy/pyarrow importable; regression pins `test_gap_tracka_campaign_gate` + `test_active_campaign_gate` + all 6 campaign-gate suites + `test_fclr_final_structural_closure` = **60/60 OK**; frontier rank-0 **reconciled to terminal `COMPLETE`** (`program_status:COMPLETE`, `last_verdict:NOT_SUPPORTED`, all 4 phases `COMPLETE`, `completed_session:session_20261129T181533Z`) — the prior stale `READY_EXECUTE`/`NOT_STARTED` rank-0 that contradicted the on-disk closure has been REMOVED (this was the last bottleneck).
 **Latest completed heavy session:** `session_20261129T181533Z` (UTC 20261129T181533Z) — FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 final structural closure across BOTH admissible source families (ironflow_bulk/Hyperliquid 342-coin + Binance public archive 5-symbol). Aggregate all 16 confirmatory experiments (8 ironflow_bulk + 8 Binance), family-wide Holm meta-analysis (all adjusted p=1.0, zero surviving claims), effect-size forest, per-estimand verdict table, frontier-exhaustion audit proving RESEARCH_PROMPT.md §16 criterion met (8+ routes × 2 families), complete negative-results preservation, independent stdlib recompute `all_checks_match:true` (25/25), evidence audit + gate-critical alias + trigger check. Verdict **NOT_SUPPORTED**; program_status **COMPLETE**. Full `fclr_program_closure` package under `research_state/session_20261129T181533Z/`.
@@ -155,7 +155,7 @@ Create ONE fresh `research_state/session_<UTC>/` with UTC > `20261129T132617Z` a
 
 **The only honest reopen path** (§16): if a genuinely NEW, materially-different, unauthenticated free observed-liquidation source becomes available, register it as a fresh campaign with a new `FCLR-...-<UTC>` ID, freeze an outcome-blind prereg BEFORE any outcome is computed, and emit that campaign's full artifact set under one fresh `session_<UTC>/` (UTC later than the new campaign start). Until such a source exists, the correct action is to keep the gate green: run `python scripts/check_handoff_heavywork_gate.py` (exit 0) and the regression pins (60/60) and stop.
 
-**Timestamp:** 2026-11-29T19:10:00Z
+**Timestamp:** 2026-11-29T19:15:23Z
 **Handoff Version:** 7.6 (Verified-state refresh + bottleneck reconciliation at 2026-11-29T19:10:00Z; gate re-run PASS/exit 0, deps importable, regression pins 60/60, root 500/500, no new heavy session owed — the closure session `session_20261129T181533Z` already emitted the full 14-artifact `fclr_program_closure` package. **Last bottleneck removed this refresh:** `experiment_frontier.json` rank-0 reconciled from stale `READY_EXECUTE`/`NOT_STARTED` to terminal `COMPLETE`/`NOT_SUPPORTED` to match the finished on-disk closure — the frontier is now honest. Single durable handoff at repo root. Program state: CLOSED NOT_SUPPORTED across BOTH source families (8+ distinct routes × 2 families) per RESEARCH_PROMPT.md §16. No remaining rank-0 campaign; reopen only on a genuinely new free observed-liquidation source with a fresh ID + frozen outcome-blind prereg.)
 
 (End of file)
