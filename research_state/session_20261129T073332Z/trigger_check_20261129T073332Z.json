@@ -1,0 +1,10 @@
+{
+  "experiment_id": "FCLR-GAP-TRACKA-03",
+  "session_id": "session_20261129T073332Z",
+  "session_utc": "20261129T073332Z",
+  "campaign": "FCLR-GAP-TRACKA-03-20261129T072925Z",
+  "external_trigger_required": false,
+  "trigger_source": "FROZEN_IRONFLOW_BULK",
+  "fired": false,
+  "reason": "Frozen ironflow_bulk panel (2025-05..2026-04) is authoritative and complete; no external NEW_OBSERVED_LIQUIDATION_SOURCE trigger is required or can fire inside this closed environment. Sealed 2026-05..2026-10 holdout never read."
+}

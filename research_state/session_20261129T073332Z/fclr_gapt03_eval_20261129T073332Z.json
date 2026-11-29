@@ -1,0 +1,115 @@
+{
+  "experiment_id": "FCLR-GAP-TRACKA-03",
+  "session_id": "session_20261129T073332Z",
+  "session_utc": "20261129T073332Z",
+  "status": "CONFIRMATORY_COMPLETE",
+  "holdout_opened": true,
+  "design": "walk_forward_discrete_time_hazard_3block",
+  "estimand": "discrete-time hazard of waiting time to next observed liquidation; funding-conditioned vs RV+OI+duration baseline",
+  "n_at_risk": 19440,
+  "n_events": 4763,
+  "n_test_blocks": 3,
+  "n_coins": 9,
+  "universe": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "BNB",
+    "XRP",
+    "AVAX",
+    "DOGE",
+    "LINK",
+    "SUI"
+  ],
+  "metrics": {
+    "baseline": {
+      "logloss": 0.4959818303964261,
+      "brier": 0.16060078318271956,
+      "cindex": 0.7587578076853995
+    },
+    "candidate": {
+      "logloss": 0.49579157362457,
+      "brier": 0.16050167090897793,
+      "cindex": 0.7591045914863614
+    }
+  },
+  "logloss_difference_candidate_minus_baseline": -0.00019025677185613432,
+  "relative_logloss_reduction": 0.0003835962533225597,
+  "cindex_gain": 0.0003467838009619806,
+  "materiality_floor_rel_logloss": 0.02,
+  "materiality_floor_cindex_abs": 0.01,
+  "materiality_met": false,
+  "cindex_materiality_met": false,
+  "paired_bootstrap": {
+    "diff_mean": -0.00019325437474731656,
+    "ci_low": -0.00028462460178278005,
+    "ci_high": -0.00010178381104613555,
+    "n_reps": 2000,
+    "block_size": 24,
+    "seed": 20261129
+  },
+  "ci_supports_improvement": true,
+  "holm_rejected_any_block": false,
+  "holm_per_block": [
+    false,
+    false,
+    false
+  ],
+  "block_pvals": [
+    0.1,
+    0.025,
+    0.025
+  ],
+  "temporal_stable": false,
+  "per_block": [
+    {
+      "block": 1,
+      "window": [
+        "2025-12-07T00:00:00Z",
+        "2026-01-05T23:59:59Z"
+      ],
+      "n_at_risk": 6480,
+      "n_events": 1298,
+      "logloss_base": 0.4600461306324412,
+      "logloss_cand": 0.4601124056797534,
+      "brier_base": 0.1445441670559566,
+      "brier_cand": 0.14456678519180352,
+      "cindex_base": 0.7415621456041686,
+      "cindex_cand": 0.7416636882797452,
+      "diff_logloss": 6.627504731221423e-05
+    },
+    {
+      "block": 2,
+      "window": [
+        "2026-01-12T00:00:00Z",
+        "2026-02-10T23:59:59Z"
+      ],
+      "n_at_risk": 6480,
+      "n_events": 1780,
+      "logloss_base": 0.5161897926153145,
+      "logloss_cand": 0.5157561590383194,
+      "brier_base": 0.16987071256211525,
+      "brier_cand": 0.16965141157086397,
+      "cindex_base": 0.7671087736074588,
+      "cindex_cand": 0.767663279942625,
+      "diff_logloss": -0.0004336335769951072
+    },
+    {
+      "block": 3,
+      "window": [
+        "2026-02-17T00:00:00Z",
+        "2026-03-18T23:59:59Z"
+      ],
+      "n_at_risk": 6480,
+      "n_events": 1685,
+      "logloss_base": 0.5117095679415228,
+      "logloss_cand": 0.5115061561556373,
+      "brier_base": 0.16738746993008688,
+      "brier_cand": 0.16728681596426628,
+      "cindex_base": 0.7676025038445711,
+      "cindex_cand": 0.7679868062367142,
+      "diff_logloss": -0.0002034117858854545
+    }
+  ],
+  "verdict": "NOT_SUPPORTED"
+}

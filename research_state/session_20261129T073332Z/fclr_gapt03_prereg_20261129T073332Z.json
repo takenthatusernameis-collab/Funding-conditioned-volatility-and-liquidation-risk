@@ -1,0 +1,51 @@
+{
+  "experiment_id": "FCLR-GAP-TRACKA-03",
+  "session_id": "session_20261129T073332Z",
+  "session_utc": "20261129T073332Z",
+  "frozen_before_outcomes": true,
+  "decision_frozen_before_outcomes": true,
+  "outcome_data_inspected_before_freeze": false,
+  "campaign": "FCLR-GAP-TRACKA-03-20261129T072925Z",
+  "repository": "Funding-conditioned-volatility-and-liquidation-risk",
+  "half": "Half-2 liquidation-risk",
+  "estimand": "discrete-time hazard of the waiting time until the next observed liquidation per coin; test whether a funding-conditioned covariate set improves out-of-sample prediction of liquidation timing beyond an RV + open-interest baseline, judged by time-dependent C-index and discrete-time hazard log-loss / Brier with walk-forward evaluation and temporal stability across 3 non-overlapping 30-day test blocks",
+  "design": {
+    "kind": "walk_forward_discrete_time_hazard_3block",
+    "time_scale": "hour",
+    "event": "at least one observed liquidation in hour (t, t+1] for a coin",
+    "risk_set": "coin-hour is at risk from spell start (after the prior liquidation, or train start) until the next liquidation; recurrent events restart the spell at the hour after each liquidation; hours after the last liquidation in a block are right-censored at block end",
+    "train": ["2025-06-01T00:00:00Z", "2025-11-30T23:59:59Z"],
+    "test_blocks": [
+      ["2025-12-07T00:00:00Z", "2026-01-05T23:59:59Z"],
+      ["2026-01-12T00:00:00Z", "2026-02-10T23:59:59Z"],
+      ["2026-02-17T00:00:00Z", "2026-03-18T23:59:59Z"]
+    ],
+    "n_test_blocks": 3,
+    "universe": ["BTC", "ETH", "SOL", "BNB", "XRP", "AVAX", "DOGE", "LINK", "SUI"],
+    "n_coins": 9,
+    "market_suffix": "-PERP",
+    "cache": "research_state/data_cache/ironflow_bulk",
+    "datasets": ["candles_1h", "funding", "open_interest", "liquidations"],
+    "coverage": "2025-05..2026-04 (train 2025-06..2025-11; test blocks within 2025-12..2026-03)",
+    "sealed_holdout": "2026-05..2026-10 (never read / never scored)",
+    "target": "next-hour liquidation occurrence (binary, discrete-time hazard)",
+    "duration_feature": "hours since spell start (hours since prior liquidation / train start)",
+    "signal_baseline": "standardized [rv24h, open_interest_usd, duration] using train-only mean/std, logit link",
+    "signal_candidate": "standardized [rv24h, open_interest_usd, duration, signed_funding_rate] using train-only mean/std, logit link",
+    "fit": "pooled discrete-time logistic regression (IRLS, numpy-only), train-only standardization, no regularization, no hyperparameter search",
+    "metrics": ["discrete-time hazard log-loss", "Brier score", "time-dependent C-index (Mann-Whitney over at-risk coin-hours)"],
+    "aggregation": "per-block and pooled test-hour metric; paired difference candidate - baseline across test hours",
+    "inference": "paired block bootstrap over test hours (block=24h, 2000 replicates, seed 20261129), 95% CI of the difference in log-loss",
+    "multiplicity": "Holm FWER across the declared family {baseline vs candidate} x {3 blocks} = 3 contrasts",
+    "materiality_floor_rel_logloss": 0.02,
+    "materiality_floor_cindex_abs": 0.01,
+    "normalization": "train-only means/stds; no forward fill; missing remains missing; causal features only (data ending no later than t)",
+    "leakage": "causal features only (data ending no later than t); target begins t+1; no same-bar leakage; 24h block-bootstrap preserves serial dependence; sealed holdout never read",
+    "holdout_opened": true
+  },
+  "verdict_rule": "PROMOTED if candidate log-loss < baseline log-loss, paired block-bootstrap 95% CI of (cand_logloss - base_logloss) excludes 0 on the low side, relative log-loss reduction >= 0.02, temporal stability across blocks, and Holm-adjusted result supports improvement; otherwise NOT_SUPPORTED; INCONCLUSIVE if insufficient valid at-risk rows",
+  "materiality_note": "Frozen practical materiality floor: >= 2% relative reduction in discrete-time hazard log-loss (and >= 0.01 absolute C-index gain). No floor relaxation after outcomes.",
+  "artifact_hash_assertions": {
+    "source_registry_sha256": "PLACEHOLDER_TO_BE_FILLED_BY_EVAL"
+  }
+}
