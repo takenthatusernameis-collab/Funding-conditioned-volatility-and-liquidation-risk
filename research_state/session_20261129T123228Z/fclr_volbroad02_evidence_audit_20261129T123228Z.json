@@ -1,0 +1,103 @@
+{
+  "experiment_id": "FCLR-VOL-BROAD-02",
+  "campaign": "FCLR-VOL-BROAD-02-20261129T122557Z",
+  "session_utc": "20261129T123228Z",
+  "session_id": "session_20261129T123228Z",
+  "phase": "EVIDENCE_AUDIT",
+  "audit_type": "evidence_audit",
+  "outcome_data_inspected_before_freeze": false,
+  "data_source": "research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest}",
+  "data_months": "2025-05 .. 2026-10 (18 monthly parquet per dataset)",
+  "sha256_sidecars_asserted": "54/54 ok, 0 bad (3 datasets x 18 months)",
+  "universe": {
+    "definition": "intersection of coins present in candles_1h, funding, and open_interest",
+    "n_coins_candles_1h": 799,
+    "n_coins_funding_oi": 377,
+    "n_analysis_ready_coins": 377,
+    "n_analysis_ready_rows": 2412263,
+    "n_timestamps": 12420,
+    "n_test_blocks_168h": 14,
+    "n_forecasts": 416647,
+    "note": "broad universe; panel uses the intersection of coins with funding/OI coverage. Analysis-ready rows after dropna; held-out 2026-05..2026-10 never read."
+  },
+  "design": {
+    "kind": "walk_forward",
+    "train_frac": 0.6,
+    "purge_embargo_h": 168,
+    "block_h": 168,
+    "horizon_h": [
+      72,
+      168
+    ],
+    "normalization": "train-only",
+    "models": [
+      "baseline_rv_har_fe",
+      "candidate_funding_conditioned_fe"
+    ],
+    "inference": [
+      "paired block-bootstrap 95% CI over 168h test blocks",
+      "Holm step-down FWER across declared family {next_72h_rv, next_168h_rv}"
+    ],
+    "materiality_floor_rel_qlike": 0.02
+  },
+  "results_eval": {
+    "next_72h_rv": {
+      "qlike_baseline": 0.579471771889166,
+      "qlike_candidate": 0.579471771889166,
+      "qlike_diff": 0.0,
+      "rel_qlike_pct": 0.0,
+      "mse_baseline": 0.00027017423682246065,
+      "mse_candidate": 0.00027017423682246065,
+      "materiality_met": false,
+      "verdict": "NOT_SUPPORTED",
+      "n_test_blocks": 14,
+      "n_forecasts": 416647
+    },
+    "next_168h_rv": {
+      "qlike_baseline": 0.4642033055538399,
+      "qlike_candidate": 0.4642033055538399,
+      "qlike_diff": 0.0,
+      "rel_qlike_pct": 0.0,
+      "mse_baseline": 0.00027017423682246065,
+      "mse_candidate": 0.00027017423682246065,
+      "materiality_met": false,
+      "verdict": "NOT_SUPPORTED",
+      "n_test_blocks": 14,
+      "n_forecasts": 416647
+    }
+  },
+  "results_recompute": {
+    "method": "independent stdlib recompute; pandas groupby-apply rolling + pure-numpy OLS with coin FE; different code path than canonical eval",
+    "all_checks_match": true,
+    "n_checks": 16,
+    "materiality_met_recompute": false,
+    "verdict_recompute": "NOT_SUPPORTED"
+  },
+  "agreement": "eval and independent recompute agree: all_checks_match=true; identical null result (0.0% relative QLIKE improvement on both registered secondary horizons, below the frozen 2% floor)",
+  "materiality_floor_pct": 2.0,
+  "honest_caveats": [
+    "The 2% relative QLIKE materiality floor was NOT met (0.0% relative improvement on both horizons). Verdict NOT_SUPPORTED is a valid, publishable negative result.",
+    "No risk overlay is built or implied (RESEARCH_PROMPT.md section 9 overlay gate not passed).",
+    "No threshold shopping; no floor relaxation after outcomes; symmetric verdict rule.",
+    "Sealed 2026-05..2026-10 holdout never read; all computation on the frozen train/validation split only."
+  ],
+  "artifact_hashes": {
+    "fclr_volbroad02_source_registry_20261129T123228Z.json": "7c350333e242e5263da8a6573bcc3d5c5a5db538f65116043769ff9f18aeec7a",
+    "fclr_volbroad02_source_registry_20261129T123228Z.md": "23126da29d0f7b8e216a326189f310dfa681118059f0004ba03e41c2cfa4840b",
+    "fclr_volbroad02_prereg_20261129T123228Z.json": "3f390fa4ee0436c3f42e7e06fb28a53de1b8af54421944d41671b4e713cb3dbe",
+    "fclr_volbroad02_prereg_20261129T123228Z.md": "a403894503de532ffef47acd45468fbd1b959fb023619829eca5024a79134b62",
+    "fclr_volbroad02_eval_20261129T123228Z.py": "46e0ebf9214972d75ee9a6b5af6c923eb2a276b69b52336cecd51c2af0eacf55",
+    "fclr_volbroad02_eval_20261129T123228Z.json": "0d7cdc44655e1839fed126a46e3b99ac10adefd5c87fc94e8f53f113281d0286",
+    "fclr_volbroad02_eval_20261129T123228Z.md": "4a2248c51c801e0799130e1f0c9a13d8dc69b1d8e8b307d16a67801af171ba12",
+    "fclr_volbroad02_recompute_20261129T123228Z.py": "06a4dfccf3098c0d19aad3eb8758ef41e5b2a26177653e5ad31669516f6a5f8b",
+    "fclr_volbroad02_recompute_20261129T123228Z.json": "073e3606531a59373a5c44291095561a3406e7c3bb01dab1b4635ddce404335d"
+  },
+  "sha256_asserted": true,
+  "unresolved_blockers": [],
+  "no_threshold_shopping": true,
+  "software": "stdlib + numpy + pandas + pyarrow only; no network; read-only caches",
+  "audit_pass": true,
+  "verdict": "NOT_SUPPORTED",
+  "audit_verdict": "CONSISTENT - eval and independent recompute agree (all_checks_match=true). Broad-panel funding-conditioned RV forecast at registered secondary horizons 72h/168h returns NOT_SUPPORTED: the funding-conditioned candidate does not clear the frozen 2% relative QLIKE materiality floor (0.0% < 2.0%). Null preserved honestly.",
+  "generated_utc": "2026-11-29T12:32:28Z"
+}

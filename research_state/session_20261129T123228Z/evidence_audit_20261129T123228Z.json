@@ -1,0 +1,35 @@
+{
+  "session_utc": "20261129T123228Z",
+  "session_id": "session_20261129T123228Z",
+  "experiment_id": "FCLR-VOL-BROAD-02",
+  "campaign": "FCLR-VOL-BROAD-02-20261129T122557Z",
+  "purpose": "gate-critical evidence audit alias for FCLR-VOL-BROAD-02 heavy session",
+  "audit_scope": [
+    "authored/completed the on-disk ironflow_bulk source registry (fclr_volbroad02_source_registry_ json+md; 54/54 sha256 ok, all_match=True)",
+    "froze the outcome-blind prereg (fclr_volbroad02_prereg_ json+md; outcome_data_inspected_before_freeze:false, source_registry_sha256 rebound to registry)",
+    "ran the HEAVY walk-forward evaluation (fclr_volbroad02_eval_ py+json+md): 14 test blocks, 416,647 forecasts, QLIKE/MSE with block-bootstrap CI and Holm across {next_72h_rv, next_168h_rv}; status CONFIRMATORY_COMPLETE, verdict NOT_SUPPORTED",
+    "ran the independent stdlib recompute (fclr_volbroad02_recompute_ py+json); all_checks_match:true (16/16)",
+    "completed the evidence audit (fclr_volbroad02_evidence_audit_ json+md); audit_pass:true, unresolved_blockers:[]",
+    "no network re-probe; no terminal campaign re-run; no risk overlay; no root-level artifact writes (all under session_20261129T123228Z/)",
+    "sealed 2026-05..2026-10 holdout never read"
+  ],
+  "artifact_integrity": {
+    "all_required_files_non_empty": true,
+    "no_zero_byte_placeholders": true,
+    "sha256_sidecars_asserted": "54/54 ok",
+    "root_md_json_cap_respected": true
+  },
+  "result": {
+    "verdict": "NOT_SUPPORTED",
+    "qlike_baseline": 0.579471771889166,
+    "qlike_candidate": 0.579471771889166,
+    "rel_qlike_pct": 0.0,
+    "materiality_met": false,
+    "materiality_floor_pct": 2.0
+  },
+  "verdict_preservation": "null preserved honestly; materiality floor not relaxed; NOT_SUPPORTED reported per the frozen rule (0.0% relative QLIKE improvement below the 2% floor on both registered secondary horizons)",
+  "track_status": "Half 1 (funding-conditioned volatility) broad-scale secondary-horizon test: NOT_SUPPORTED (valid negative result on registered secondary 72h/168h horizons at broad scale); Half 2 (liquidation risk) confirmatory-exhausted on frozen ironflow_bulk panel",
+  "generated_utc": "2026-11-29T12:32:28Z",
+  "audit_pass": true,
+  "verdict": "NOT_SUPPORTED"
+}

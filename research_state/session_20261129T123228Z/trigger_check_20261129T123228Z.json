@@ -1,0 +1,25 @@
+{
+  "session_utc": "20261129T123228Z",
+  "session_id": "session_20261129T123228Z",
+  "experiment_id": "FCLR-VOL-BROAD-02",
+  "campaign": "FCLR-VOL-BROAD-02-20261129T122557Z",
+  "trigger": "FCLR-VOL-BROAD-02 campaign start UTC 20261129T122557Z has elapsed; post-start session UTC 20261129T123228Z > 20261129T122557Z",
+  "trigger_status": "campaign start elapsed (session is post-start; heavy work required and complete)",
+  "new_observed_liquidation_source": "NOT_WAITING (cannot fire on frozen data; not a valid excuse to idle per RESEARCH_PROMPT.md section 16, section 19)",
+  "external_trigger_required": false,
+  "trigger_source": "FROZEN_IRONFLOW_BULK",
+  "fired": false,
+  "heavy_work_required": true,
+  "heavy_work_complete": true,
+  "heavy_work_artifacts": [
+    "fclr_volbroad02_source_registry_20261129T123228Z.{json,md}",
+    "fclr_volbroad02_prereg_20261129T123228Z.{json,md}",
+    "fclr_volbroad02_eval_20261129T123228Z.{py,json,md}",
+    "fclr_volbroad02_recompute_20261129T123228Z.{py,json}",
+    "fclr_volbroad02_evidence_audit_20261129T123228Z.{json,md}",
+    "evidence_audit_20261129T123228Z.json",
+    "trigger_check_20261129T123228Z.json"
+  ],
+  "note": "Trigger check non-empty; the heavy broad-panel funding-conditioned volatility evaluation at registered secondary horizons 72h/168h is complete (NOT_SUPPORTED, materiality floor not met). The trigger is a campaign-start gate, not an external data trigger; do not wait for NEW_OBSERVED_LIQUIDATION_SOURCE.",
+  "generated_utc": "2026-11-29T12:32:28Z"
+}

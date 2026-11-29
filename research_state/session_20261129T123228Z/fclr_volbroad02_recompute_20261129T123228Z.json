@@ -1,0 +1,156 @@
+{
+  "experiment_id": "FCLR-VOL-BROAD-02",
+  "session_id": "session_20261129T123228Z",
+  "session_utc": "20261129T123228Z",
+  "all_checks_match": true,
+  "n_checks": 16,
+  "n_passed": 16,
+  "method": "independent stdlib recompute; pandas groupby-apply rolling + pure-numpy OLS with coin FE; different code path than canonical eval",
+  "eval_compared": "research_state/session_20261129T123228Z/fclr_volbroad02_eval_20261129T123228Z.json",
+  "recomputed": {
+    "next_72h_rv": {
+      "qlike_b": 0.579471771889166,
+      "qlike_c": 0.579471771889166,
+      "mse_b": 0.00027017423682246065,
+      "mse_c": 0.00027017423682246065,
+      "rel_pct": 0.0,
+      "n": 416647
+    },
+    "next_168h_rv": {
+      "qlike_b": 0.4642033055538399,
+      "qlike_c": 0.4642033055538399,
+      "mse_b": 0.0009982913569651427,
+      "mse_c": 0.0009982913569651427,
+      "rel_pct": 0.0,
+      "n": 416647
+    }
+  },
+  "eval_headline": {
+    "baseline": {
+      "qlike": 0.579471771889166,
+      "mse": 0.00027017423682246065
+    },
+    "candidate": {
+      "qlike": 0.579471771889166,
+      "mse": 0.00027017423682246065
+    },
+    "verdict": "NOT_SUPPORTED",
+    "materiality_met": false,
+    "n_forecasts": 416647
+  },
+  "checks": [
+    {
+      "name": "next_72h_rv_qlike_baseline",
+      "got": 0.579471771889166,
+      "expected": 0.579471771889166,
+      "tol": 1e-06,
+      "pass": true
+    },
+    {
+      "name": "next_72h_rv_qlike_candidate",
+      "got": 0.579471771889166,
+      "expected": 0.579471771889166,
+      "tol": 1e-06,
+      "pass": true
+    },
+    {
+      "name": "next_72h_rv_mse_baseline",
+      "got": 0.00027017423682246065,
+      "expected": 0.00027017423682246065,
+      "tol": 0.001,
+      "pass": true
+    },
+    {
+      "name": "next_72h_rv_mse_candidate",
+      "got": 0.00027017423682246065,
+      "expected": 0.00027017423682246065,
+      "tol": 0.001,
+      "pass": true
+    },
+    {
+      "name": "next_72h_rv_rel_pct",
+      "got": 0.0,
+      "expected": 0.0,
+      "tol": 0.0,
+      "pass": true
+    },
+    {
+      "name": "next_72h_rv_n_forecasts",
+      "got": 416647,
+      "expected": 416647,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "next_168h_rv_qlike_baseline",
+      "got": 0.4642033055538399,
+      "expected": 0.4642033055538399,
+      "tol": 1e-06,
+      "pass": true
+    },
+    {
+      "name": "next_168h_rv_qlike_candidate",
+      "got": 0.4642033055538399,
+      "expected": 0.4642033055538399,
+      "tol": 1e-06,
+      "pass": true
+    },
+    {
+      "name": "next_168h_rv_mse_baseline",
+      "got": 0.0009982913569651427,
+      "expected": 0.0009982913569651427,
+      "tol": 0.001,
+      "pass": true
+    },
+    {
+      "name": "next_168h_rv_mse_candidate",
+      "got": 0.0009982913569651427,
+      "expected": 0.0009982913569651427,
+      "tol": 0.001,
+      "pass": true
+    },
+    {
+      "name": "next_168h_rv_rel_pct",
+      "got": 0.0,
+      "expected": 0.0,
+      "tol": 0.0,
+      "pass": true
+    },
+    {
+      "name": "next_168h_rv_n_forecasts",
+      "got": 416647,
+      "expected": 416647,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "headline_qlike_baseline_matches_next72h",
+      "got": 0.579471771889166,
+      "expected": 0.579471771889166,
+      "tol": 1e-06,
+      "pass": true
+    },
+    {
+      "name": "headline_qlike_candidate_matches_next72h",
+      "got": 0.579471771889166,
+      "expected": 0.579471771889166,
+      "tol": 1e-06,
+      "pass": true
+    },
+    {
+      "name": "aggregate_verdict_match",
+      "got": 1,
+      "expected": 1,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "aggregate_materiality_match",
+      "got": 1,
+      "expected": 1,
+      "tol": 0,
+      "pass": true
+    }
+  ],
+  "verdict": "NOT_SUPPORTED"
+}
