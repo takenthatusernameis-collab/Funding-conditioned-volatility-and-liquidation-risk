@@ -992,6 +992,43 @@ GAP_TRACKA_REQUIRED = (
     ("trigger_check_", ".json"),
 )
 
+# FCLR-FINAL-HOLDOUT-01 hardening: the FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 closure
+# declared program_status COMPLETE / CONFIRMATORY_COMPLETE and set holdout_opened
+# true, but every one of the 16 confirmatory experiments ran on the DEVELOPMENT
+# panel only (ironflow_bulk months 2025-05..2026-04, per the closure synthesis's
+# own ironflow_bulk.months field). The sealed FINAL HOLDOUT (ironflow_bulk
+# 2026-05..2026-10, ~6 months x 342 coins) that RESEARCH_PROMPT.md section 14
+# requires be "opened once for the frozen protocol" as the single protected final
+# confirmatory test was NEVER scored. Declaring the program complete without
+# running that test is the ultimate verify-and-stop / declare-complete-by-prose
+# bottleneck (section 19/20). This campaign removes it: once it starts, a
+# post-start session cannot satisfy the gate with a trigger-only, prose-only,
+# audit-only, prereg-only, verify-and-stop, or arbitrary recompute_* session. It
+# must emit the on-disk source registry (dev + sealed-holdout sha256 inventory),
+# the outcome-blind prereg freeze (frozen BEFORE the holdout is opened), the HEAVY
+# holdout confirmatory evaluation triad (C2 vs B1 on 24h QLIKE + frozen
+# secondaries, py+json+md), the independent stdlib recompute (py+json), the
+# evidence audit (json+md), the gate-critical evidence_audit_ alias (json), and a
+# non-empty trigger check (json), with no zero-byte placeholders. Sessions
+# predating the campaign start are grandfathered so this handoff refresh that
+# first announces the campaign stays green.
+FINAL_HOLDOUT_CAMPAIGN_RE = re.compile(r"FCLR-FINAL-HOLDOUT-(\d+)-(\d{8}T\d{6}Z)")
+FINAL_HOLDOUT_REQUIRED = (
+    ("fclr_finalholdout01_source_registry_", ".json"),
+    ("fclr_finalholdout01_source_registry_", ".md"),
+    ("fclr_finalholdout01_prereg_", ".json"),
+    ("fclr_finalholdout01_prereg_", ".md"),
+    ("fclr_finalholdout01_eval_", ".py"),
+    ("fclr_finalholdout01_eval_", ".json"),
+    ("fclr_finalholdout01_eval_", ".md"),
+    ("fclr_finalholdout01_recompute_", ".py"),
+    ("fclr_finalholdout01_recompute_", ".json"),
+    ("fclr_finalholdout01_evidence_audit_", ".json"),
+    ("fclr_finalholdout01_evidence_audit_", ".md"),
+    ("evidence_audit_", ".json"),
+    ("trigger_check_", ".json"),
+)
+
 NEW_QUANT_PREFIXES = (
     "fclr_risk",
     "fclr_starter",
@@ -1020,6 +1057,7 @@ NEW_QUANT_PREFIXES = (
     "fclr_volstress",       # FCLR-VOL-STRESS broad-panel funding-conditioned volatility-stress (tail-exceedance) artifacts
     "fclr_voljump",         # FCLR-VOL-JUMP broad-panel funding-conditioned signed-jump / semivariance-asymmetry artifacts
     "fclr_gapt",            # FCLR-GAP-TRACKA observed-liquidation confirmatory campaign artifacts
+    "fclr_finalholdout",    # FCLR-FINAL-HOLDOUT sealed final-holdout confirmatory campaign artifacts
 )
 AUDIT_PREFIX = "evidence_audit_"
 
@@ -4218,6 +4256,200 @@ def _gap_tracka_state(handoff_text: str, latest_sid: str | None,
     return out
 
 
+def _final_holdout_state(handoff_text: str, latest_sid: str | None,
+                         latest_files: list[str],
+                         latest_dir: Path | None = None) -> dict:
+    """Return FCLR-FINAL-HOLDOUT-01 non-avoidance state.
+
+    The FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 closure ran all 16 confirmatory
+    experiments on the DEVELOPMENT panel only (ironflow_bulk 2025-05..2026-04)
+    and never scored the sealed FINAL HOLDOUT (2026-05..2026-10) that
+    RESEARCH_PROMPT.md section 14 requires be opened once for the frozen
+    protocol. After this campaign starts, a post-start session cannot satisfy
+    the gate with a trigger-only, prose-only, audit-only, prereg-only,
+    verify-and-stop, or arbitrary recompute_* session. It must emit the on-disk
+    source registry, the outcome-blind prereg freeze, the HEAVY holdout
+    confirmatory evaluation triad (py+json+md), the independent stdlib recompute
+    (py+json), the evidence audit (json+md), the gate-critical evidence_audit_
+    alias (json), and a non-empty trigger check (json), with no zero-byte
+    placeholders and with content checks that fail closed on placeholders.
+    Sessions predating the campaign start are grandfathered so the handoff
+    refresh that first announces the campaign stays green.
+    """
+    out = {
+        "campaign_id": None,
+        "campaign_start_utc": None,
+        "artifact_family": None,
+        "required": False,
+        "required_artifacts": [],
+        "missing_required_artifacts": [],
+        "empty_required_artifacts": [],
+        "content_failures": [],
+        "has_trigger_check": False,
+        "pass": True,
+    }
+    m = FINAL_HOLDOUT_CAMPAIGN_RE.search(handoff_text or "")
+    if not m:
+        return out
+    campaign_num = int(m.group(1))
+    campaign_start = m.group(2)
+    out["campaign_id"] = f"FCLR-FINAL-HOLDOUT-{campaign_num:02d}-{campaign_start}"
+    out["campaign_start_utc"] = campaign_start
+    if not latest_sid:
+        return out
+    latest_utc = latest_sid.removeprefix("session_")
+    if latest_utc <= campaign_start:
+        return out
+    out["required"] = True
+
+    def _path(name: str) -> Path | None:
+        if not latest_dir or not latest_dir.exists():
+            return None
+        p = latest_dir / name
+        return p if p.is_file() else None
+
+    def _nonempty(name: str) -> bool:
+        p = _path(name)
+        return bool(p and p.stat().st_size > 0)
+
+    def _matches(prefix: str, suffix: str) -> list[str]:
+        return sorted(
+            f for f in latest_files if f.startswith(prefix) and f.endswith(suffix)
+        )
+
+    def _json(prefix: str) -> tuple[dict | None, str | None]:
+        hits = _matches(prefix, ".json")
+        for name in hits:
+            p = _path(name)
+            if not p:
+                continue
+            try:
+                value = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                continue
+            if isinstance(value, dict):
+                return value, name
+        return None, None
+
+    tag = f"finalholdout{campaign_num:02d}"
+    campaign_id = f"FCLR-FINAL-HOLDOUT-{campaign_num:02d}"
+    family = tuple(
+        (prefix.replace("fclr_finalholdout01_", f"fclr_{tag}_"), suffix)
+        for prefix, suffix in FINAL_HOLDOUT_REQUIRED
+    )
+    required = [f"{prefix}<UTC>{suffix}" for prefix, suffix in family]
+    out["artifact_family"] = tag
+    out["required_artifacts"] = required
+    for label, (prefix, suffix) in zip(required, family):
+        hits = _matches(prefix, suffix)
+        if not hits:
+            out["missing_required_artifacts"].append(label)
+        elif not any(_nonempty(name) for name in hits):
+            out["empty_required_artifacts"].append(label)
+    out["has_trigger_check"] = any(
+        f.startswith("trigger_check_") and f.endswith(".json") and _nonempty(f)
+        for f in latest_files
+    )
+
+    prereg_prefix = f"fclr_{tag}_prereg_"
+    eval_prefix = f"fclr_{tag}_eval_"
+    recompute_prefix = f"fclr_{tag}_recompute_"
+    audit_prefix = f"fclr_{tag}_evidence_audit_"
+    alias_prefix = "evidence_audit_"
+    trigger_prefix = "trigger_check_"
+
+    prereg, _ = _json(prereg_prefix)
+    evaluation, _ = _json(eval_prefix)
+    recompute, _ = _json(recompute_prefix)
+    evidence, _ = _json(audit_prefix)
+    alias, _ = _json(alias_prefix)
+    trigger, _ = _json(trigger_prefix)
+
+    # All machine-readable artifacts must belong to this campaign and session.
+    for label, data in (
+        ("PREREG", prereg),
+        ("EVAL", evaluation),
+        ("RECOMPUTE", recompute),
+        ("EVIDENCE", evidence),
+        ("EVIDENCE_ALIAS", alias),
+        ("TRIGGER", trigger),
+    ):
+        if data is None:
+            out["content_failures"].append(f"{label}_JSON_INVALID")
+            continue
+        if data.get("experiment_id") != campaign_id:
+            out["content_failures"].append(f"{label}_EXPERIMENT_ID")
+        session_matches = data.get("session_id") == latest_sid or (
+            data.get("session_utc") == latest_utc
+        )
+        if not session_matches:
+            out["content_failures"].append(f"{label}_SESSION_ID")
+
+    # Prereg: outcome-blind, frozen before the holdout is opened.
+    if prereg is not None:
+        if prereg.get("frozen_before_outcomes") is not True and prereg.get(
+            "decision_frozen_before_outcomes"
+        ) is not True:
+            out["content_failures"].append("PREREG_NOT_FROZEN")
+        if prereg.get("outcome_data_inspected_before_freeze") is not False:
+            out["content_failures"].append("PREREG_OUTCOME_INSPECTION_FLAG")
+        design = prereg.get("design")
+        if not isinstance(design, dict) or "holdout" not in str(
+            design.get("kind", "")
+        ).lower():
+            out["content_failures"].append("PREREG_HOLDOUT_DESIGN")
+
+    # Evaluation: completed confirmatory run on the holdout with a concrete verdict.
+    if evaluation is not None:
+        if evaluation.get("status") not in {
+            "CONFIRMATORY_COMPLETE",
+            "NOT_SUPPORTED",
+            "PROMOTED",
+            "INCONCLUSIVE",
+        }:
+            out["content_failures"].append("EVAL_STATUS")
+        if evaluation.get("holdout_opened") is not True:
+            out["content_failures"].append("EVAL_HOLDOUT_NOT_OPENED")
+        verdict = str(evaluation.get("verdict", "")).upper()
+        if verdict not in {"PROMOTED", "NOT_SUPPORTED", "INCONCLUSIVE"}:
+            out["content_failures"].append("EVAL_VERDICT")
+
+    # Recompute: the independent result must explicitly match the canonical run.
+    if recompute is not None:
+        if recompute.get("all_checks_match") is not True:
+            out["content_failures"].append("RECOMPUTE_NOT_MATCHED")
+
+    # Audit: explicit verdict, passing, no unresolved blockers, verdict matches eval.
+    if evidence is not None:
+        if evidence.get("audit_pass") is not True:
+            out["content_failures"].append("EVIDENCE_AUDIT_NOT_PASSING")
+        if evidence.get("unresolved_blockers") != []:
+            out["content_failures"].append("EVIDENCE_AUDIT_BLOCKERS")
+        if evidence.get("verdict") != (evaluation or {}).get("verdict"):
+            out["content_failures"].append("EVIDENCE_EVAL_VERDICT_MISMATCH")
+
+    if alias is not None and evidence is not None:
+        if alias.get("verdict") != evidence.get("verdict"):
+            out["content_failures"].append("EVIDENCE_ALIAS_VERDICT_MISMATCH")
+        if alias.get("audit_pass") is not True:
+            out["content_failures"].append("EVIDENCE_ALIAS_NOT_PASSING")
+
+    # Trigger: no external liquidation trigger is needed or can fire here.
+    if trigger is not None:
+        if trigger.get("external_trigger_required") is not False:
+            out["content_failures"].append("TRIGGER_EXTERNAL_FLAG")
+        if trigger.get("fired") is not False:
+            out["content_failures"].append("TRIGGER_UNEXPECTED_FIRE")
+
+    out["pass"] = (
+        not out["missing_required_artifacts"]
+        and not out["empty_required_artifacts"]
+        and not out["content_failures"]
+        and out["has_trigger_check"]
+    )
+    return out
+
+
 def _normalize_text(s: str) -> str:
     return "\n".join(line.rstrip() for line in s.replace("\r\n", "\n").split("\n")).strip()
 
@@ -5364,6 +5596,39 @@ def check(repo: Path = REPO) -> dict:
                 if not gt["has_trigger_check"]:
                     payload["failures"].append(
                         f"GAP_TRACKA_TRIGGER_CHECK_MISSING:{latest_sid}"
+                    )
+
+            # FCLR-FINAL-HOLDOUT-01: after the sealed final-holdout confirmatory
+            # campaign starts, a post-start session cannot satisfy the gate with a
+            # trigger-only, prose-only, audit-only, prereg-only, verify-and-stop, or
+            # arbitrary recompute_* session. It must emit the on-disk source
+            # registry + outcome-blind prereg freeze + HEAVY holdout evaluation
+            # triad + independent stdlib recompute + evidence audit + gate-critical
+            # evidence_audit_ alias + trigger check. Sessions predating the campaign
+            # start (incl. the development-panel closure session) are grandfathered.
+            fh = _final_holdout_state(
+                text, latest_sid, latest_info["files"], latest_sdir
+            )
+            payload["final_holdout"] = fh
+            if fh["required"]:
+                if fh["missing_required_artifacts"]:
+                    payload["failures"].append(
+                        "FINAL_HOLDOUT_ARTIFACTS_MISSING:"
+                        + ",".join(fh["missing_required_artifacts"])
+                    )
+                if fh["empty_required_artifacts"]:
+                    payload["failures"].append(
+                        "FINAL_HOLDOUT_ARTIFACTS_EMPTY:"
+                        + ",".join(fh["empty_required_artifacts"])
+                    )
+                if fh["content_failures"]:
+                    payload["failures"].append(
+                        "FINAL_HOLDOUT_CONTENT_INVALID:"
+                        + ",".join(fh["content_failures"])
+                    )
+                if not fh["has_trigger_check"]:
+                    payload["failures"].append(
+                        f"FINAL_HOLDOUT_TRIGGER_CHECK_MISSING:{latest_sid}"
                     )
 
         complete_sid = None
