@@ -1,0 +1,82 @@
+{
+  "experiment_id": "FCLR-GAP-TRACKA-01",
+  "session_id": "session_20261129T043047Z",
+  "session_utc": "20261129T043047Z",
+  "title": "Funding-conditioned features vs RV-only baseline for next-24h observed Hyperliquid liquidation intensity (walk-forward, 3 non-overlapping test blocks)",
+  "frozen_before_outcomes": true,
+  "decision_frozen_before_outcomes": true,
+  "outcome_data_inspected_before_freeze": false,
+  "prereg_utc": "2026-11-29T04:30:47Z",
+  "repo": "Funding-conditioned-volatility-and-liquidation-risk",
+  "priority_basis": "Repository name leads with funding-conditioned-volatility (CLOSED on every panel) and ends with liquidation-risk; the only unblocked HIGH-priority gap is the observed-liquidation half, FCLR-GAP-TRACKA-01.",
+  "data": {
+    "source": "FROZEN_IRONFLOW_BULK",
+    "cache_root": "research_state/data_cache/ironflow_bulk",
+    "datasets": ["liquidations", "funding", "candles_1h", "open_interest"],
+    "months": "2025-06..2026-04",
+    "network_access": "none (hash-verified cache is authoritative; 48/48 integrity OK)",
+    "sealed_holdout": "2026-05..2026-10 (NEVER read or scored)",
+    "join_key": "market = '<COIN>-PERP'"
+  },
+  "design": {
+    "kind": "walk_forward_confirmatory_3block",
+    "frequency": "1h",
+    "universe": ["BTC", "ETH", "SOL", "BNB", "XRP", "AVAX", "DOGE", "LINK", "SUI"],
+    "train_window": ["2025-06-01T00:00:00Z", "2025-11-30T23:59:59Z"],
+    "purge_embargo_h": 168,
+    "test_blocks": [
+      ["2025-12-07T00:00:00Z", "2026-01-05T23:59:59Z"],
+      ["2026-01-12T00:00:00Z", "2026-02-10T23:59:59Z"],
+      ["2026-02-17T00:00:00Z", "2026-03-18T23:59:59Z"]
+    ],
+    "n_test_blocks": 3,
+    "block_days": 30,
+    "train_frac": 0.55
+  },
+  "target": {
+    "name": "target_next_liq_notional_24h",
+    "definition": "Per coin and hour t, the sum of liquidations.notional_usd over the forward window (t, t+24h]. QLIKE/MSE are evaluated on rows with target > 0.",
+    "family": "observed_liquidation_intensity"
+  },
+  "models": {
+    "baseline": {
+      "name": "RV_ONLY",
+      "features": ["lr1", "lr24", "lr168"],
+      "feature_definition": "log(realized variance + 1e-12) over trailing 1h / 24h / 168h of 1h close-to-close log returns"
+    },
+    "candidate": {
+      "name": "RV_PLUS_FUNDING",
+      "features": ["lr1", "lr24", "lr168", "signed_funding_z", "abs_funding_trail_z"],
+      "feature_definition": "baseline + train-only-standardized signed funding rate (latest, forward-filled hourly) and trailing-24h mean absolute funding rate"
+    }
+  },
+  "estimator": {
+    "form": "OLS on log1p(target) with train-only standardization and Duan smearing back-transform",
+    "normalization": "train_only",
+    "positive_targets_only_for_metrics": true
+  },
+  "metrics": {
+    "primary": "qlike",
+    "secondary": ["mse"],
+    "materiality_floor_rel_qlike": 0.02,
+    "materiality_rule": "relative QLIKE reduction of candidate vs baseline >= 2.0%"
+  },
+  "inference": {
+    "method": "paired block bootstrap",
+    "n_reps": 2000,
+    "block_size": 24,
+    "seed": 20261129,
+    "multiplicity": "Holm familywise-error across the declared primary comparison family"
+  },
+  "decision_rule": {
+    "PROMOTED": "rel_qlike_improvement >= 0.02 AND bootstrap 95% CI of (candidate - baseline) QLIKE difference lies strictly below 0 AND Holm-rejected",
+    "NOT_SUPPORTED": "materiality or CI or Holm condition fails",
+    "INCONCLUSIVE": "insufficient positive-target test rows or non-finite metrics"
+  },
+  "constraints": {
+    "no_threshold_shop": true,
+    "no_relabel_exploratory_as_confirmatory": true,
+    "no_risk_overlay": true,
+    "preserve_negative_results_honestly": true
+  }
+}

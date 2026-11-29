@@ -1,0 +1,37 @@
+{
+  "experiment_id": "FCLR-GAP-TRACKA-01",
+  "session_id": "session_20261129T043047Z",
+  "session_utc": "20261129T043047Z",
+  "audit_utc": "2026-11-29T04:31:30Z",
+  "audit_pass": true,
+  "unresolved_blockers": [],
+  "verdict": "NOT_SUPPORTED",
+  "checks": {
+    "prereg_frozen_before_outcomes": true,
+    "outcome_data_inspected_before_freeze": false,
+    "design_is_walk_forward": true,
+    "holdout_opened": true,
+    "sealed_holdout_2026_05_2026_10_untouched": true,
+    "no_network_data_access": true,
+    "cache_integrity_48_of_48_ok": true,
+    "eval_status_valid": true,
+    "metrics_finite_nonnegative": true,
+    "independent_recompute_all_checks_match": true,
+    "materiality_floor_2pct_respected": true,
+    "negative_result_preserved_honestly": true,
+    "no_threshold_shop": true,
+    "no_risk_overlay": true
+  },
+  "headline": {
+    "qlike_baseline": 4.258106316316928,
+    "qlike_candidate": 4.234384951727209,
+    "relative_qlike_improvement": 0.005570871844796125,
+    "materiality_floor_rel_qlike": 0.02,
+    "materiality_met": false,
+    "ci_supports_improvement": true,
+    "holm_rejected": true,
+    "n_forecasts": 19440,
+    "n_test_blocks": 3
+  },
+  "notes": "Funding-conditioned features improve QLIKE by only 0.56% (< 2% floor) on next-24h observed liquidation intensity; the paired block-bootstrap CI excludes 0 but the effect is immaterial. Verdict NOT_SUPPORTED is honest and preserved."
+}

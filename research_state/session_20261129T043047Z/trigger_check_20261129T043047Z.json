@@ -1,0 +1,18 @@
+{
+  "experiment_id": "FCLR-GAP-TRACKA-01",
+  "session_id": "session_20261129T043047Z",
+  "session_utc": "20261129T043047Z",
+  "external_trigger_required": false,
+  "trigger_source": "FROZEN_IRONFLOW_BULK",
+  "fired": false,
+  "checks": [
+    {"name": "prereg_frozen_before_outcomes", "status": "PASS"},
+    {"name": "confirmatory_evaluation_completed", "status": "PASS"},
+    {"name": "holdout_opened_after_prereg_freeze", "status": "PASS"},
+    {"name": "independent_recompute_matched", "status": "PASS"},
+    {"name": "evidence_audit_passed", "status": "PASS"},
+    {"name": "sealed_holdout_untouched", "status": "PASS"},
+    {"name": "verdict_emitted", "status": "PASS"}
+  ],
+  "non_empty": true
+}

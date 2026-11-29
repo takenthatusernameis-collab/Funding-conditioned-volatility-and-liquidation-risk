@@ -1,0 +1,16 @@
+{
+  "experiment_id": "FCLR-GAP-TRACKA-01",
+  "session_id": "session_20261129T043047Z",
+  "session_utc": "20261129T043047Z",
+  "audit_pass": true,
+  "unresolved_blockers": [],
+  "verdict": "NOT_SUPPORTED",
+  "alias_of": "fclr_gapt01_evidence_audit_20261129T043047Z.json",
+  "headline": {
+    "qlike_baseline": 4.258106316316928,
+    "qlike_candidate": 4.234384951727209,
+    "relative_qlike_improvement": 0.005570871844796125,
+    "materiality_met": false,
+    "n_forecasts": 19440
+  }
+}

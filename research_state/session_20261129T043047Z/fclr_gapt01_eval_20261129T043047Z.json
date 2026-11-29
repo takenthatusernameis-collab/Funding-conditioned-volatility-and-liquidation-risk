@@ -1,0 +1,86 @@
+{
+  "experiment_id": "FCLR-GAP-TRACKA-01",
+  "session_id": "session_20261129T043047Z",
+  "session_utc": "20261129T043047Z",
+  "status": "CONFIRMATORY_COMPLETE",
+  "holdout_opened": true,
+  "design": "walk_forward_confirmatory_3block",
+  "n_forecasts": 19440,
+  "n_test_blocks": 3,
+  "n_coins": 9,
+  "universe": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "BNB",
+    "XRP",
+    "AVAX",
+    "DOGE",
+    "LINK",
+    "SUI"
+  ],
+  "target": "target_next_liq_notional_24h",
+  "metrics": {
+    "baseline": {
+      "qlike": 4.258106316316928,
+      "mse": 1280837765659361.5
+    },
+    "candidate": {
+      "qlike": 4.234384951727209,
+      "mse": 1264883220787097.2
+    }
+  },
+  "relative_qlike_improvement": 0.005570871844796125,
+  "paired_bootstrap": {
+    "diff_mean_candidate_minus_baseline": -0.023590080452437753,
+    "ci_low": -0.03577911670254974,
+    "ci_high": -0.010837223745743658,
+    "n_reps": 2000,
+    "block_size": 24,
+    "seed": 20261129
+  },
+  "p_value_approx": 0.025,
+  "holm_rejected": true,
+  "materiality_floor_rel_qlike": 0.02,
+  "materiality_met": false,
+  "ci_supports_improvement": true,
+  "per_block": [
+    {
+      "block": 1,
+      "window": [
+        "2025-12-07T00:00:00Z",
+        "2026-01-05T23:59:59Z"
+      ],
+      "n": 720,
+      "qlike_baseline": 4.470001085661507,
+      "qlike_candidate": 4.399802657583687,
+      "mse_baseline": 724031983811825.8,
+      "mse_candidate": 682839629385580.6
+    },
+    {
+      "block": 2,
+      "window": [
+        "2026-01-12T00:00:00Z",
+        "2026-02-10T23:59:59Z"
+      ],
+      "n": 720,
+      "qlike_baseline": 4.071394821056317,
+      "qlike_candidate": 4.140577998478098,
+      "mse_baseline": 2874502322754844.5,
+      "mse_candidate": 2887508237565450.5
+    },
+    {
+      "block": 3,
+      "window": [
+        "2026-02-17T00:00:00Z",
+        "2026-03-18T23:59:59Z"
+      ],
+      "n": 720,
+      "qlike_baseline": 4.2430417762226815,
+      "qlike_candidate": 4.171057534645496,
+      "mse_baseline": 243978990411413.62,
+      "mse_candidate": 224301795410259.6
+    }
+  ],
+  "verdict": "NOT_SUPPORTED"
+}

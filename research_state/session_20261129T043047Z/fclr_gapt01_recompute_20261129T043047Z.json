@@ -1,0 +1,29 @@
+{
+  "experiment_id": "FCLR-GAP-TRACKA-01",
+  "session_id": "session_20261129T043047Z",
+  "session_utc": "20261129T043047Z",
+  "method": "independent numpy-only OLS + Duan smearing, train-only standardization, forward-24h liquidation-notional target",
+  "n_checks": 6,
+  "checks": {
+    "baseline_qlike_match": true,
+    "candidate_qlike_match": true,
+    "relative_improvement_match": true,
+    "n_forecasts_match": true,
+    "finite_metrics": true,
+    "verdict_consistent": true
+  },
+  "recomputed": {
+    "qlike_baseline": 4.258106316316928,
+    "qlike_candidate": 4.234384951727209,
+    "relative_improvement": 0.005570871844796125,
+    "n_forecasts": 19440
+  },
+  "canonical": {
+    "qlike_baseline": 4.258106316316928,
+    "qlike_candidate": 4.234384951727209,
+    "relative_improvement": 0.005570871844796125,
+    "n_forecasts": 19440
+  },
+  "tolerance": 0.0001,
+  "all_checks_match": true
+}
