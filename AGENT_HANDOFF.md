@@ -1,4 +1,4 @@
-# AGENT HANDOFF — SINGLE DURABLE HANDOFF — 2026-11-29T23:11:17Z
+# AGENT HANDOFF — SINGLE DURABLE HANDOFF — 2026-11-29T23:14:43Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 ## FOCUS CAMPAIGN: FCLR-FINAL-HOLDOUT-01 — SEALED FINAL-HOLDOUT CONFIRMATORY EVALUATION
@@ -6,7 +6,7 @@
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Task ID:** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` (matches `experiment_frontier.json` rank-0)
 **Status:** `READY_EXECUTE` | `program_status: ACTIVE` | `last_verdict: PENDING_HOLDOUT`
-**Handoff refreshed:** 2026-11-29T23:11:17Z
+**Handoff refreshed:** 2026-11-29T23:14:43Z
 
 ### REPO-NAME PRIORITY (why this is the only task)
 The repository name leads with **Funding-conditioned-volatility**. The repo-name estimand is the
