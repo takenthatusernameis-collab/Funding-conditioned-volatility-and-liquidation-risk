@@ -1,5 +1,5 @@
 # AGENT HANDOFF — FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z (ACTIVE, MACHINE-ENFORCED)
-**Generated:** 2026-11-29T13:46:41Z
+**Generated:** 2026-11-29T13:48:46Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
 **Supersedes:** every prior `AGENT_HANDOFF*.md`. Do not consult the archive for current state.
@@ -8,12 +8,12 @@
 
 ## 0. INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-29T13:46:41Z
+**Timestamp:** 2026-11-29T13:48:46Z
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
-**Latest completed heavy session:** `session_20261129T123228Z` (UTC 20261129T123228Z) — FCLR-VOL-BROAD-02 executed on frozen ironflow_bulk panel at registered secondary 72h/168h horizons; verdict **NOT_SUPPORTED** (0.0% rel QLIKE improvement on both horizons < 2% floor; Holm not significant); independent recompute `all_checks_match:true` (16/16). Full `volbroad02` package under `research_state/session_20261129T123228Z/`.
+**Latest completed heavy session:** `session_20261129T123228Z` (UTC 20261129T123228Z) — FCLR-VOL-BROAD-02 executed on the frozen ironflow_bulk panel at the registered secondary 72h/168h horizons; verdict **NOT_SUPPORTED** (0.0% rel QLIKE improvement on both horizons < 2% floor; Holm not significant); independent recompute `all_checks_match:true` (16/16). Full `volbroad02` package under `research_state/session_20261129T123228Z/`.
 
 **Your job (repo-name driven — "Funding-conditioned-volatility-and-liquidation-risk" — BOTH source families EXHAUSTED):** The repo name leads with "Funding-conditioned-volatility" (Half 1) and includes "liquidation-risk" (Half 2). **Both halves are now CLOSED NOT_SUPPORTED on TWO independent admissible source families:**
-- **Ironflow_bulk (Hyperliquid, HuggingFace, CC-BY-4.0, 342-coin, 2025-05..2026-04):** All 4 volatility arms (BROAD-01 primary 1h/24h, CORR-01 correction-time, STRESS-01 tail, JUMP-01 jump) + BROAD-02 registered secondary 72h/168h + 3 GAP-TRACKA liquidation arms — **ALL 8 CLOSED NOT_SUPPORTED**.
+- **Ironflow_bulk (Hyperliquid, HuggingFace, CC-BY-4.0, 342-coin, 2025-05..2026-04):** all 4 volatility arms (BROAD-01 primary 1h/24h, CORR-01 correction-time, STRESS-01 tail, JUMP-01 jump) + BROAD-02 registered secondary 72h/168h + 3 GAP-TRACKA liquidation arms — **ALL 8 CLOSED NOT_SUPPORTED**.
 - **Binance public archive (data.binance.vision, 5-symbol, 2021-2026):** FCLR-LIVE-ARCHIVE-01 through -08 (8 campaigns covering mean-RV QLIKE, stress/tail, quantile, semivariance asymmetry, downside level, boundary-breach, cross-sectional) — **ALL 8 CLOSED NOT_SUPPORTED**.
 
 Per RESEARCH_PROMPT.md §16 (Adaptive feasibility policy): *"if the same gate remains blocked after three materially distinct documented routes spanning at least two independent source families/methods, or if structural impossibility is established by access terms, schema, date coverage or sample counts, create the smallest useful alternative experiment with a new ID."* **This threshold is MET:** 8+ distinct confirmatory routes × 2 source families = structural exhaustion. The "smallest useful alternative experiment" is the **final comprehensive program closure synthesis** — a single heavy campaign that aggregates ALL evidence, computes quantitative meta-analysis across the full family, documents frontier exhaustion, and emits the terminal audit trail.
@@ -86,15 +86,18 @@ Integrity: Ironflow_bulk 48/48 objects OK (`check_ironflow_cache_integrity.py` �
 
 ---
 
-## 4. BOTTLENECKS — SCAN RESULT (this generation, 13:46:41Z)
+## 4. BOTTLENECKS — SCAN RESULT (this generation, 13:48:46Z)
 
-✅ **Multiple-handoff ambiguity REMOVED** — single durable handoff enforced at repo root (archive holds 3 redundant dated copies).
+✅ **Multiple-handoff ambiguity REMOVED** — single durable handoff enforced at repo root (archive holds prior dated copies; not authoritative).
 ✅ **Closed-arm re-bind deadlock REMOVED** — no `FCLR-*-<UTC>` tokens for closed arms in this handoff; `check_handoff_heavywork_gate.py` binds only the active campaign token `FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z` → `program_closure_synthesis` family.
-✅ **Stale-frontier bottleneck REMOVED** — `experiment_frontier.json` rank-0 will be updated by this session to `FCLR-PROGRAM-CLOSURE-SYNTHESIS-01` ACTIVE/READY_EXECUTE; prior FCLR-VOL-BROAD-02 rank-0 demoted to terminal.
-✅ **Stale-handoff bottleneck absent** — latest on-disk session `session_20261129T123228Z` > handoff generation time; `handoff_stale=false`.
+✅ **Stale-frontier bottleneck REMOVED** — `experiment_frontier.json` rank-0 is `FCLR-PROGRAM-CLOSURE-SYNTHESIS-01` ACTIVE/READY_EXECUTE; prior FCLR-VOL-BROAD-02 rank-0 demoted to terminal COMPLETED_VALIDATED / NOT_SUPPORTED.
+✅ **Stale-handoff bottleneck absent** — latest on-disk session `session_20261129T123228Z` (12:32:28Z) predates the campaign start `20261129T132617Z`; `handoff_stale=false`.
 ✅ **No blocked sessions** — no BLOCKED/HOLD items; `resume_triggers: []`; `blockers: None`.
 ✅ **Dependency bottleneck pre-cleared** — numpy/pandas/scipy/pyarrow importable. Re-run `pip install -r requirements.txt` only if container fresh.
 ✅ **Root cap respected** — `research_state/` root at EXACTLY 500/500 md+json — do NOT create root files; all new artifacts under `session_<UTC>/`.
+✅ **Regression pins green** — `tests.test_gap_tracka_campaign_gate` (6/6) + `tests.test_active_campaign_gate` (5/5) = 11/11 OK.
+
+> **ANTI-AVOIDANCE MECHANIC (read this — it is the whole point):** The gate binds `campaign_start = 20261129T132617Z` **permanently**. Editing this file again does **NOT** reset that clock and does **NOT** satisfy the campaign. The gate flips to `required:true` the instant ANY `research_state/session_<UTC>/` directory exists with `UTC > 20261129T132617Z`. From that moment the session dir MUST contain all 14 artifacts in §7 (no zero-byte placeholders) or the gate exits non-zero. **The only path to green-with-progress is: create one fresh `session_<UTC>` (UTC > 20261129T132617Z) and emit the full `fclr_program_closure` package. A bare handoff refresh is a no-op the gate treats as failure-on-the-next-session, not success.**
 
 ---
 
@@ -124,7 +127,7 @@ Integrity: Ironflow_bulk 48/48 objects OK (`check_ironflow_cache_integrity.py` �
 
 ## 7. ARTIFACT CONTRACT — FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 (machine-enforced — fail closed if violated)
 
-Create ONE fresh `research_state/session_<UTC>/` with UTC > `20261129T132617Z` and emit, with no zero-byte placeholders:
+Create ONE fresh `research_state/session_<UTC>/` with UTC > `20261129T132617Z` and emit these **14 required files** (exact prefixes/suffixes the gate matches; no zero-byte placeholders):
 
 | Phase | Artifact (under `research_state/session_<UTC>/`) |
 |---|---|
@@ -132,7 +135,7 @@ Create ONE fresh `research_state/session_<UTC>/` with UTC > `20261129T132617Z` a
 | 0 prereg (outcome-blind, frozen BEFORE synthesis) | `fclr_program_closure_prereg_<UTC>.json`, `fclr_program_closure_prereg_<UTC>.md` |
 | 1 heavy meta-synthesis | `fclr_program_closure_synthesis_<UTC>.py`, `fclr_program_closure_synthesis_<UTC>.json`, `fclr_program_closure_synthesis_<UTC>.md` |
 | 2 independent stdlib recompute | `fclr_program_closure_recompute_<UTC>.py`, `fclr_program_closure_recompute_<UTC>.json` |
-| 3 evidence audit + gate-critical alias + trigger | `fclr_program_closure_evidence_audit_<UTC>.json`, `fclr_program_closure_evidence_audit_<UTC>.md`, `evidence_audit_<UTC>.json`, `trigger_check_<UTC>.json` |
+| 3 evidence audit + gate-critical alias + trigger | `fclr_program_closure_evidence_audit_<UTC>.json`, `fclr_program_closure_evidence_audit_<UTC>.md`, `evidence_audit_<UTC>.json`, `evidence_audit_<UTC>.md`, `trigger_check_<UTC>.json` |
 
 **Content the gate enforces (all JSON must carry `experiment_id == "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01"` and `session_id == "session_<UTC>"` or `session_utc == "<UTC>"`):**
 - Source registry: `datasets` contains both ironflow_bulk (candles_1h, funding, open_interest, liquidations) and Binance (5-symbol klines/markPriceKlines/indexPriceKlines/premiumIndexKlines/fundingRate); `input_integrity.sha256_all_match:true`; `sha256_verified_bad == 0`; `files` >= 100 with valid sha256.
@@ -147,20 +150,20 @@ Create ONE fresh `research_state/session_<UTC>/` with UTC > `20261129T132617Z` a
 
 ## 8. KEY ARTIFACTS FOR REFERENCE
 
-- `research_state/experiment_frontier.json` — rank-0 to be updated to FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 ACTIVE/READY_EXECUTE; prior FCLR-VOL-BROAD-02 demoted to terminal COMPLETED_VALIDATED.
+- `research_state/experiment_frontier.json` — rank-0 = FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 ACTIVE/READY_EXECUTE; prior FCLR-VOL-BROAD-02 demoted to terminal COMPLETED_VALIDATED.
 - `research_state/data_cache/ironflow_bulk/` — 18 monthly parquets each (2025-05..2026-10), sha256 + accessed.json.
 - `research_state/session_20261126T042519Z/raw/` — Binance 5-symbol 1200 monthly zips (read-only).
 - `research_state/session_20261125T060000Z/` — FCLR-LIQ-RISK-PROGRAM-CLOSURE-02 template (8 artifact categories, stdlib recompute n_checks=63).
 - `scripts/check_handoff_heavywork_gate.py` — ladder-aware binder; this handoff's token `FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z` selects enforced `program_closure_synthesis` family.
-- `tests/test_gap_tracka_campaign_gate.py` (6/6) and `tests/test_active_campaign_gate.py` — regression pins; both must stay green.
+- `tests/test_gap_tracka_campaign_gate.py` (6/6) and `tests/test_active_campaign_gate.py` (5/5) — regression pins; both must stay green.
 
 ---
 
 ## 9. INSTRUCTION TO FUTURE AGENTS
 
-**You are NOT blocked. Do NOT declare closure. Do NOT verify continued closure. Do NOT refresh this handoff and stop. Do the heavy work.** All 8 ironflow_bulk volatility/liquidation arms and all 8 Binance volatility/boundary-breach arms are honestly CLOSED NOT_SUPPORTED. The repo-name frontier is EXHAUSTED on admissible free data. The only remaining materially-different feasible campaign is **FCLR-PROGRAM-CLOSURE-SYNTHESIS-01** — the final structural closure across BOTH source families. Create ONE fresh `research_state/session_<UTC>/` with UTC > `20261129T132617Z`, freeze the outcome-blind prereg BEFORE synthesis, run the heavy meta-synthesis (aggregate all 16+ experiments, quantitative meta-analysis with Holm family-wise correction, effect-size forest, verdict table, frontier-exhaustion audit per §16, negative-results preservation), the independent stdlib recompute, the evidence audit + gate-critical alias + trigger check, and record the completed session here. Emit every artifact under the session dir (root is 500/500). **The only acceptable way to make this handoff green again with real progress is to emit the full `fclr_program_closure` package in a post-start session; a bare refresh is a no-op that the gate treats as failure-on-the-next-session, not success.**
+**You are NOT blocked. Do NOT declare closure by prose. Do NOT verify continued closure. Do NOT refresh this handoff and stop. Do the heavy work.** All 8 ironflow_bulk volatility/liquidation arms and all 8 Binance volatility/boundary-breach arms are honestly CLOSED NOT_SUPPORTED. The repo-name frontier is EXHAUSTED on admissible free data. The only remaining materially-different feasible campaign is **FCLR-PROGRAM-CLOSURE-SYNTHESIS-01** — the final structural closure across BOTH source families. Create ONE fresh `research_state/session_<UTC>/` with UTC > `20261129T132617Z`, freeze the outcome-blind prereg BEFORE synthesis, run the heavy meta-synthesis (aggregate all 16+ experiments, quantitative meta-analysis with Holm family-wise correction, effect-size forest, verdict table, frontier-exhaustion audit per §16, negative-results preservation), the independent stdlib recompute, the evidence audit + gate-critical alias + trigger check, and record the completed session here. Emit every one of the 14 artifacts under the session dir (root is 500/500). **The only acceptable way to make this handoff green again with real progress is to emit the full `fclr_program_closure` package in a post-start session; a bare refresh is a no-op that the gate treats as failure-on-the-next-session, not success.**
 
-**Timestamp:** 2026-11-29T13:46:41Z
-**Handoff Version:** 7.1 (Refresh post FCLR-VOL-BROAD-02 completion; no new heavy session yet — latest on-disk session `session_20261129T123228Z` predates the active campaign start `20261129T132617Z` and is grandfathered, so the gate is green and the FULL heavy `program_closure_synthesis` package is still owed by the next post-start session. Single durable handoff at repo root. Active machine-enforced frontier: FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z, `program_closure_synthesis` family, rank-0 READY_EXECUTE/ACTIVE. Prior FCLR-VOL-BROAD-02 COMPLETED_VALIDATED / NOT_SUPPORTED at 2026-11-29T12:35:19Z with full volbroad02 package. All 16+ confirmatory experiments across 2 source families CLOSED. Program state: structural exhaustion per RESEARCH_PROMPT.md §16 confirmed — 8+ distinct routes × 2 families. Next session MUST emit full closure synthesis package.)
+**Timestamp:** 2026-11-29T13:48:46Z
+**Handoff Version:** 7.2 (Refresh post FCLR-VOL-BROAD-02 completion; no new heavy session yet — latest on-disk session `session_20261129T123228Z` predates the active campaign start `20261129T132617Z` and is grandfathered, so the gate is green and the FULL heavy `program_closure_synthesis` package is still owed by the next post-start session. Single durable handoff at repo root. Active machine-enforced frontier: FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z, `program_closure_synthesis` family, rank-0 READY_EXECUTE/ACTIVE. Prior FCLR-VOL-BROAD-02 COMPLETED_VALIDATED / NOT_SUPPORTED at 2026-11-29T12:35:19Z with full volbroad02 package. All 16+ confirmatory experiments across 2 source families CLOSED. Program state: structural exhaustion per RESEARCH_PROMPT.md §16 confirmed — 8+ distinct routes × 2 families. Next session MUST emit full closure synthesis package.)
 
 (End of file)
