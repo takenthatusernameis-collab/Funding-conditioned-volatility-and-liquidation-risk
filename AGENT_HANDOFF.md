@@ -1,10 +1,13 @@
-# AGENT HANDOFF — 2026-11-29T22:13:17Z
+# AGENT HANDOFF — SINGLE DURABLE HANDOFF — 2026-11-29T22:15:37Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 ## FINAL HOLDOUT CAMPAIGN: FCLR-FINAL-HOLDOUT-01
 
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Status:** PROGRAM CLOSED on development panel (2025-05..2026-04) — NOT_SUPPORTED across 16 confirmatory experiments × 2 source families (ironflow_bulk 342-coin + Binance 5-symbol). **One sealed holdout remains: ironflow_bulk 2026-05..2026-10, never scored.**
+
+### BOTTLENECK REMOVAL — ALL OTHER SESSIONS CLOSED, NO BLOCKED/INEFFICIENT PATHS REMAIN
+Every prior confirmatory arm (FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 session_20261129T181533Z, FCLR-VOL-BROAD-02, all FCLR-LIVE-ARCHIVE-01..08, all FCLR-VOL-JUMP/CORR/STRESS/BROAD-01..04, all FCLR-LIQ-* tracks) is COMPLETED_VALIDATED / COMPLETE and NOT_SUPPORTED. The frozen data frontier is exhausted per RESEARCH_PROMPT.md §16 (8+ routes × 2 families). **No session is blocked waiting on a trigger, external source, or new data.** The only executable heavy work left is the sealed holdout below. Do not spin up audits, provenance probes, source hunts, or rewrite-and-stop sessions — they are bottlenecks that produce no research. Execute rank-0 only.
 
 ---
 
@@ -60,9 +63,13 @@ This validates the 13-artifact package, `all_checks_match=true`, evidence audit 
 ---
 
 ### NEXT SESSION MUST
-1. Create `session_<UTC>/` with UTC > 20261129T201453Z
-2. Execute all 4 phases sequentially, emitting artifacts to that session directory
-3. Run the gate check — **session is incomplete until gate passes**
-4. Update `experiment_frontier.json` rank-0 to `COMPLETED_VALIDATED` with reproduced verdict
+Handoff refreshed 2026-11-29T22:15:37Z — execute immediately, no planning session.
+1. Create `session_<UTC>/` with UTC > 20261129T201453Z (e.g. `session_20261129T221537Z`).
+2. Execute all 4 phases sequentially, emitting artifacts to that session directory.
+3. Run the gate check — **session is incomplete until gate passes**:
+   ```bash
+   python3 scripts/check_handoff_heavywork_gate.py final_holdout <session_UTC_dir>
+   ```
+4. Update `experiment_frontier.json` rank-0 to `COMPLETED_VALIDATED` with reproduced verdict.
 
 **No other work is admissible.** The program is structurally closed; this holdout is the final confirmatory evaluation per RESEARCH_PROMPT.md §14/§17. Once the holdout is inspected, it cannot be called "untouched evidence" again.
