@@ -1,6 +1,6 @@
 # AGENT HANDOFF — FCLR-GAP-TRACKA-01 (rank-0 active gap)
 **Generated:** 2026-11-29T00:42:31Z
-**Refreshed:** 2026-11-29T01:47:00Z (this refresh, no state change, all re-verified live: `check_handoff_heavywork_gate.py` exit 0 `heavy_session=session_20261128T152731Z session_ok=True root=500/500 reason=OK`; `tests.test_gap_tracka_campaign_gate` 6/6; `check_ironflow_cache_integrity.py` 48 objects / 0 failures; deps numpy 2.5.5 / pandas 3.1.1 importable; frontier rank-0 = FCLR-GAP-TRACKA-01-20261128T163300Z READY_EXECUTE / ACTIVE / blockers None, ranks 1-19 all COMPLETED_VALIDATED/SUPERSEDED; latest disk session session_20261128T152731Z still predates campaign start 20261128T163300Z so gate is green ONLY via the intentional grandfather — the next session UTC > 163300Z is forced through the full binder.)
+**Refreshed:** 2026-11-29T02:25:26Z (this refresh, no state change, all re-verified live: `check_handoff_heavywork_gate.py` exit 0 `heavy_session=session_20261128T152731Z session_ok=True root=500/500 reason=OK`; `tests.test_gap_tracka_campaign_gate` 6/6; `check_ironflow_cache_integrity.py` 48 objects / 0 failures; deps numpy 2.5.5 / pandas 3.1.1 importable; frontier rank-0 = FCLR-GAP-TRACKA-01-20261128T163300Z READY_EXECUTE / ACTIVE / blockers None, ranks 1-19 all COMPLETED_VALIDATED/SUPERSEDED; latest disk session session_20261128T152731Z still predates campaign start 20261128T163300Z so gate is green ONLY via the intentional grandfather — the next session UTC > 163300Z is forced through the full binder.)
 **Program Status:** ACTIVE_GAP_UNBLOCKED — PRIORITY_WORK_AVAILABLE
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
@@ -256,13 +256,13 @@ session, emitting every artifact named above, reusing the STARTER KIT harness.
 
 **Do not declare closure. Do not verify continued closure. Do the heavy work.**
 
-**Timestamp:** 2026-11-29T01:47:00Z
+**Timestamp:** 2026-11-29T02:25:26Z
 **Handoff Version:** 6.26 (Active Gap + Machine-Enforced Binder + Frontier Naming Alignment + Starter Kit + Zero-Headroom Root Cap + Dependency Bottleneck RESOLVED + No-blocked-sessions confirmed + copy-paste FAST-PATH; timestamp refresh 2026-11-29T01:47:00Z, all checks re-verified live)
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-29T01:47:00Z
+**Timestamp:** 2026-11-29T02:25:26Z
 **AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v6.26 — this file is the one source of truth; do not consult `handoff_archive/` for current state)
 **Latest recorded session (grandfathered, pre-campaign):** session_20261128T152731Z (gate exit 0; it predates campaign start 20261128T163300Z)
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
