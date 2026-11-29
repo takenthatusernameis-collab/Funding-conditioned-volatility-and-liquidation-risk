@@ -1,116 +1,116 @@
 [
-  {
-   "rank": 0,
-   "status": "READY_EXECUTE",
-   "program_status": "ACTIVE",
-   "task": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z",
-   "generated": "20261129T132617Z",
-   "refreshed": "2026-11-29T13:26:17Z",
-   "last_checked": "2026-11-29T13:26:17Z",
-   "last_verdict": "NOT_STARTED",
-   "next_action_heavy": "EXECUTE FCLR-PROGRAM-CLOSURE-SYNTHESIS: final structural closure across BOTH admissible source families (ironflow_bulk/Hyperliquid 342-coin + Binance public archive 5-symbol). Aggregate all 16+ confirmatory experiments (8 ironflow_bulk: 5 volatility + 3 liquidation; 8 Binance: 6 volatility + 1 boundary-breach + 1 closure), quantitative meta-analysis with Holm family-wise correction across full family, effect-size forest plots, per-estimand verdict table with exact CIs, frontier-exhaustion audit proving RESEARCH_PROMPT.md §16 criterion met (8+ distinct routes × 2 families), complete negative-results preservation, independent stdlib recompute of synthesis, evidence audit + gate-critical alias + trigger check. Outcome-blind prereg frozen BEFORE synthesis computation. Distinct terminal campaign — NOT a re-run of any closed arm.",
-   "next_unfinished_task": "FCLR-PROGRAM-CLOSURE-SYNTHESIS source registry + outcome-blind prereg freeze + heavy meta-synthesis (aggregate 16+ experiments, Holm meta-analysis, effect-size forest, verdict table, frontier-exhaustion audit, negative-results preservation) + independent stdlib recompute + evidence audit + gate-critical alias + trigger check, in ONE fresh session_<UTC> with UTC > 20261129T132617Z.",
-   "resume_triggers": [],
-   "trigger_status": {},
-   "blockers": "None external. Frozen ironflow_bulk + Binance panels only; no network. Do NOT re-run any closed arm (all 16+ campaigns in §2 of handoff); do NOT build a risk overlay (forecast gate not passed on any panel); do NOT add root-level research_state files (root *.md|*.json at cap 500 \u2014 all new artifacts MUST go under session_<UTC>/); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
-   "evidence": {
-    "source_families": 2,
-    "ironflow_bulk": "https://huggingface.co/datasets/ironflow/ (unauthenticated, CC-BY-4.0, requester_pays=false, no API key); cache: research_state/data_cache/ironflow_bulk/{liquidations,funding,candles_1h,open_interest}/2025-05..2026-04.parquet (+ .sha256 + .accessed.json); 342-coin broad panel; 48/48 cache objects sha256-verified, 0 failures; sealed holdout 2026-05..2026-10 NEVER READ",
-    "binance_archive": "https://data.binance.vision/ (public, no auth); cache: research_state/session_20261126T042519Z/raw/ (1200 monthly zips read-only); 5-symbol (BNBUSDT,BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT) 2021-2026; cached_inputs_hashes.json 20694 entries sample-verified zero mismatches",
-    "verified_utc": "2026-11-29T13:26:17Z",
-    "prior_arms_closed_ironflow": "FCLR-VOL-BROAD-01, FCLR-VOL-CORR-01, FCLR-VOL-STRESS-01, FCLR-VOL-JUMP-01, FCLR-VOL-BROAD-02, GAP-TRACKA-01/02/03 — ALL NOT_SUPPORTED",
-    "prior_arms_closed_binance": "FCLR-LIVE-ARCHIVE-01, -03, -04, -05, -06, -07, -08 — ALL NOT_SUPPORTED",
-    "section16_criterion_met": "8+ distinct confirmatory routes × 2 independent source families = structural exhaustion"
-   },
-   "phases": [
-    {
-     "phase": 0,
-     "name": "source_registry_and_outcome_blind_prereg",
-     "status": "READY"
-    },
-    {
-     "phase": 1,
-     "name": "heavy_meta_synthesis_and_frontier_exhaustion_audit",
-     "status": "PENDING"
-    },
-    {
-     "phase": 2,
-     "name": "independent_stdlib_recompute",
-     "status": "PENDING"
-    },
-    {
-     "phase": 3,
-     "name": "evidence_audit_alias_and_trigger_check",
-     "status": "PENDING"
-    }
-   ],
-   "completed_session": null,
-   "completed_utc": null,
-   "result_headline": null
+ {
+  "rank": 0,
+  "status": "COMPLETE",
+  "program_status": "COMPLETE",
+  "task": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z",
+  "generated": "20261129T132617Z",
+  "refreshed": "2026-11-29T19:08:24Z",
+  "last_checked": "2026-11-29T18:15:33Z",
+  "last_verdict": "NOT_SUPPORTED",
+  "next_action_heavy": "NONE - FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 COMPLETED under session_20261129T181533Z. Program closed NOT_SUPPORTED across BOTH admissible source families (ironflow_bulk/Hyperliquid 342-coin + Binance public archive 5-symbol). Frontier exhausted per RESEARCH_PROMPT.md \u00a716 (8+ distinct routes x 2 families). No remaining rank-0 campaign on admissible free data.",
+  "next_unfinished_task": null,
+  "resume_triggers": [],
+  "trigger_status": {},
+  "blockers": "None external. Frozen ironflow_bulk + Binance panels only; no network. Do NOT re-run any closed arm (all 16+ campaigns in \u00a72 of handoff); do NOT build a risk overlay (forecast gate not passed on any panel); do NOT add root-level research_state files (root *.md|*.json at cap 500 \u2014 all new artifacts MUST go under session_<UTC>/); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
+  "evidence": {
+   "source_families": 2,
+   "ironflow_bulk": "https://huggingface.co/datasets/ironflow/ (unauthenticated, CC-BY-4.0, requester_pays=false, no API key); cache: research_state/data_cache/ironflow_bulk/{liquidations,funding,candles_1h,open_interest}/2025-05..2026-04.parquet (+ .sha256 + .accessed.json); 342-coin broad panel; 48/48 cache objects sha256-verified, 0 failures; sealed holdout 2026-05..2026-10 NEVER READ",
+   "binance_archive": "https://data.binance.vision/ (public, no auth); cache: research_state/session_20261126T042519Z/raw/ (1200 monthly zips read-only); 5-symbol (BNBUSDT,BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT) 2021-2026; cached_inputs_hashes.json 20694 entries sample-verified zero mismatches",
+   "verified_utc": "2026-11-29T13:26:17Z",
+   "prior_arms_closed_ironflow": "FCLR-VOL-BROAD-01, FCLR-VOL-CORR-01, FCLR-VOL-STRESS-01, FCLR-VOL-JUMP-01, FCLR-VOL-BROAD-02, GAP-TRACKA-01/02/03 \u2014 ALL NOT_SUPPORTED",
+   "prior_arms_closed_binance": "FCLR-LIVE-ARCHIVE-01, -03, -04, -05, -06, -07, -08 \u2014 ALL NOT_SUPPORTED",
+   "section16_criterion_met": "8+ distinct confirmatory routes \u00d7 2 independent source families = structural exhaustion"
   },
-  {
-   "rank": 1,
-   "status": "COMPLETED_VALIDATED",
-   "program_status": "COMPLETE",
-   "task": "FCLR-VOL-BROAD-02-20261129T122557Z",
-   "generated": "20261129T122557Z",
-   "refreshed": "2026-11-29T13:26:17Z",
-   "last_checked": "2026-11-29T12:35:19Z",
-   "last_verdict": "NOT_SUPPORTED",
-   "next_action_heavy": "NONE - FCLR-VOL-BROAD-02 COMPLETED under session_20261129T123228Z. Verdict NOT_SUPPORTED: broad-panel (342-coin) funding-conditioned RV forecast at registered secondary horizons next-72h and next-168h; baseline B1 (RV HAR log RV1h/RV24h/RV168h) vs candidate C2 (+signed funding + mark/index premium + mark/EMA24 distance); 14 test blocks; 416,647 forecasts; 0.0% relative QLIKE improvement on both horizons < 2% floor; Holm not significant; independent stdlib recompute all_checks_match:true (16/16). Full volbroad02 package under session_20261129T123228Z/. Closed.",
-   "next_unfinished_task": null,
-   "resume_triggers": [],
-   "trigger_status": {},
-   "blockers": "None external. Frozen ironflow_bulk panel only; no network. Do NOT re-run any closed arm (FCLR-VOL-BROAD-01/CORR-01/STRESS-01/JUMP-01, GAP-TRACKA-01/02/03, FCLR-011, PANEL-FE-001); do NOT build a risk overlay (forecast gate not passed); do NOT add root-level research_state files (root *.md|*.json at cap 500 \u2014 all new artifacts MUST go under session_<UTC>/); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
-   "evidence": {
-    "source": "https://huggingface.co/datasets/ironflow/ (unauthenticated, CC-BY-4.0, requester_pays=false, no API key)",
-    "cache": "research_state/data_cache/ironflow_bulk/{liquidations,funding,candles_1h,open_interest}/2025-05..2026-04.parquet (+ .sha256 + .accessed.json)",
-    "verified_utc": "2026-11-29T12:35:19Z",
-    "coverage": "342-coin broad panel; 18 monthly parquets per dataset (2025-05..2026-04); 48/48 cache objects sha256-verified, 0 failures.",
-    "sealed_holdout": "2026-05..2026-10 (DO NOT READ/SCORE)",
-    "prior_arms_closed": "FCLR-VOL-BROAD-01 (1h+24h QLIKE) NOT_SUPPORTED; FCLR-VOL-CORR-01 (correction-time/hazard) NOT_SUPPORTED; FCLR-VOL-STRESS-01 (tail-exceedance) NOT_SUPPORTED; FCLR-VOL-JUMP-01 (signed-jump/asymmetry) NOT_SUPPORTED; GAP-TRACKA-01/02/03 NOT_SUPPORTED.",
-    "session": "session_20261129T123228Z",
-    "n_forecasts": 416647,
-    "n_test_blocks": 14,
-    "rel_qlike_pct_72h": 0.0,
-    "rel_qlike_pct_168h": 0.0,
-    "materiality_floor_pct": 2.0,
-    "materiality_met": false,
-    "holm_rejected": false,
-    "all_checks_match": true,
-    "n_checks": 16
+  "phases": [
+   {
+    "phase": 0,
+    "name": "source_registry_and_outcome_blind_prereg",
+    "status": "COMPLETE"
    },
-   "phases": [
-    {
-     "phase": 0,
-     "name": "source_registry_and_outcome_blind_prereg",
-     "status": "COMPLETE"
-    },
-    {
-     "phase": 1,
-     "name": "heavy_72h_168h_walkforward_rv_forecast",
-     "status": "COMPLETE"
-    },
-    {
-     "phase": 2,
-     "name": "independent_stdlib_recompute",
-     "status": "COMPLETE"
-    },
-    {
-     "phase": 3,
-     "name": "evidence_audit_alias_and_trigger_check",
-     "status": "COMPLETE"
-    },
-    {
-     "phase": 4,
-     "name": "synthesis_and_frontier_update",
-     "status": "COMPLETE"
-    }
-   ],
-   "completed_session": "session_20261129T123228Z",
-   "completed_utc": "2026-11-29T12:35:19Z",
-   "result_headline": "FCLR-VOL-BROAD-02: NOT_SUPPORTED (0.0% rel QLIKE on 72h/168h < 2% floor; all_checks_match:true 16/16)"
+   {
+    "phase": 1,
+    "name": "heavy_meta_synthesis_and_frontier_exhaustion_audit",
+    "status": "COMPLETE"
+   },
+   {
+    "phase": 2,
+    "name": "independent_stdlib_recompute",
+    "status": "COMPLETE"
+   },
+   {
+    "phase": 3,
+    "name": "evidence_audit_alias_and_trigger_check",
+    "status": "COMPLETE"
+   }
+  ],
+  "completed_session": "session_20261129T181533Z",
+  "completed_utc": "2026-11-29T18:15:33Z",
+  "result_headline": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01: NOT_SUPPORTED \u2014 16 confirmatory experiments (8 ironflow_bulk + 8 Binance) all Holm-adjusted p=1.0; program CLOSED on both source families; frontier exhausted per RESEARCH_PROMPT.md \u00a716; independent stdlib recompute all_checks_match=true (25/25)."
+ },
+ {
+  "rank": 1,
+  "status": "COMPLETED_VALIDATED",
+  "program_status": "COMPLETE",
+  "task": "FCLR-VOL-BROAD-02-20261129T122557Z",
+  "generated": "20261129T122557Z",
+  "refreshed": "2026-11-29T13:26:17Z",
+  "last_checked": "2026-11-29T12:35:19Z",
+  "last_verdict": "NOT_SUPPORTED",
+  "next_action_heavy": "NONE - FCLR-VOL-BROAD-02 COMPLETED under session_20261129T123228Z. Verdict NOT_SUPPORTED: broad-panel (342-coin) funding-conditioned RV forecast at registered secondary horizons next-72h and next-168h; baseline B1 (RV HAR log RV1h/RV24h/RV168h) vs candidate C2 (+signed funding + mark/index premium + mark/EMA24 distance); 14 test blocks; 416,647 forecasts; 0.0% relative QLIKE improvement on both horizons < 2% floor; Holm not significant; independent stdlib recompute all_checks_match:true (16/16). Full volbroad02 package under session_20261129T123228Z/. Closed.",
+  "next_unfinished_task": null,
+  "resume_triggers": [],
+  "trigger_status": {},
+  "blockers": "None external. Frozen ironflow_bulk panel only; no network. Do NOT re-run any closed arm (FCLR-VOL-BROAD-01/CORR-01/STRESS-01/JUMP-01, GAP-TRACKA-01/02/03, FCLR-011, PANEL-FE-001); do NOT build a risk overlay (forecast gate not passed); do NOT add root-level research_state files (root *.md|*.json at cap 500 \u2014 all new artifacts MUST go under session_<UTC>/); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
+  "evidence": {
+   "source": "https://huggingface.co/datasets/ironflow/ (unauthenticated, CC-BY-4.0, requester_pays=false, no API key)",
+   "cache": "research_state/data_cache/ironflow_bulk/{liquidations,funding,candles_1h,open_interest}/2025-05..2026-04.parquet (+ .sha256 + .accessed.json)",
+   "verified_utc": "2026-11-29T12:35:19Z",
+   "coverage": "342-coin broad panel; 18 monthly parquets per dataset (2025-05..2026-04); 48/48 cache objects sha256-verified, 0 failures.",
+   "sealed_holdout": "2026-05..2026-10 (DO NOT READ/SCORE)",
+   "prior_arms_closed": "FCLR-VOL-BROAD-01 (1h+24h QLIKE) NOT_SUPPORTED; FCLR-VOL-CORR-01 (correction-time/hazard) NOT_SUPPORTED; FCLR-VOL-STRESS-01 (tail-exceedance) NOT_SUPPORTED; FCLR-VOL-JUMP-01 (signed-jump/asymmetry) NOT_SUPPORTED; GAP-TRACKA-01/02/03 NOT_SUPPORTED.",
+   "session": "session_20261129T123228Z",
+   "n_forecasts": 416647,
+   "n_test_blocks": 14,
+   "rel_qlike_pct_72h": 0.0,
+   "rel_qlike_pct_168h": 0.0,
+   "materiality_floor_pct": 2.0,
+   "materiality_met": false,
+   "holm_rejected": false,
+   "all_checks_match": true,
+   "n_checks": 16
   },
+  "phases": [
+   {
+    "phase": 0,
+    "name": "source_registry_and_outcome_blind_prereg",
+    "status": "COMPLETE"
+   },
+   {
+    "phase": 1,
+    "name": "heavy_72h_168h_walkforward_rv_forecast",
+    "status": "COMPLETE"
+   },
+   {
+    "phase": 2,
+    "name": "independent_stdlib_recompute",
+    "status": "COMPLETE"
+   },
+   {
+    "phase": 3,
+    "name": "evidence_audit_alias_and_trigger_check",
+    "status": "COMPLETE"
+   },
+   {
+    "phase": 4,
+    "name": "synthesis_and_frontier_update",
+    "status": "COMPLETE"
+   }
+  ],
+  "completed_session": "session_20261129T123228Z",
+  "completed_utc": "2026-11-29T12:35:19Z",
+  "result_headline": "FCLR-VOL-BROAD-02: NOT_SUPPORTED (0.0% rel QLIKE on 72h/168h < 2% floor; all_checks_match:true 16/16)"
+ },
  {
   "rank": 1,
   "status": "COMPLETED_VALIDATED",
