@@ -256,13 +256,13 @@ session, emitting every artifact named above, reusing the STARTER KIT harness.
 
 **Do not declare closure. Do not verify continued closure. Do the heavy work.**
 
-**Timestamp:** 2026-11-29T01:43:25Z
-**Handoff Version:** 6.24 (Active Gap + Machine-Enforced Binder + Frontier Naming Alignment + Starter Kit + Zero-Headroom Root Cap + Dependency Bottleneck RESOLVED + No-blocked-sessions confirmed + copy-paste FAST-PATH; timestamp refresh 2026-11-29T01:43:25Z, all checks re-verified live)
+**Timestamp:** 2026-11-29T01:44:48Z
+**Handoff Version:** 6.25 (Active Gap + Machine-Enforced Binder + Frontier Naming Alignment + Starter Kit + Zero-Headroom Root Cap + Dependency Bottleneck RESOLVED + No-blocked-sessions confirmed + copy-paste FAST-PATH; timestamp refresh 2026-11-29T01:44:48Z, all checks re-verified live)
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-29T01:43:25Z
+**Timestamp:** 2026-11-29T01:44:48Z
 **AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v6.24 — this file is the one source of truth; do not consult `handoff_archive/` for current state)
 **Latest recorded session (grandfathered, pre-campaign):** session_20261128T152731Z (gate exit 0; it predates campaign start 20261128T163300Z)
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
