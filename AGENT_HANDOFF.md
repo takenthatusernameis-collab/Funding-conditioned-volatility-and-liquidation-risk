@@ -1,4 +1,4 @@
-# AGENT HANDOFF — SINGLE DURABLE HANDOFF — 2026-11-29T22:15:37Z
+# AGENT HANDOFF — SINGLE DURABLE HANDOFF — 2026-11-29T22:20:48Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 ## FINAL HOLDOUT CAMPAIGN: FCLR-FINAL-HOLDOUT-01
@@ -12,11 +12,12 @@ Every prior confirmatory arm (FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 session_20261129
 ---
 
 ### RANK-0 TASK (ONLY EXECUTABLE HEAVY WORK)
-**Task ID:** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z`
+**Task ID:** `FCLR-FINAL-HOLDOUT-01-20261129T222048Z`
 **Status:** `READY_EXECUTE` | `program_status: ACTIVE`
-**Generated:** 2026-11-29T20:14:53Z
+**Generated:** 2026-11-29T22:20:48Z
+**Repo-name priority:** The repository name leads with "Funding-conditioned-volatility". The repo-name estimand is the FCLR-001 funding-conditioned realized-volatility forecast: primary contrast C2 vs B1 on next-24h QLIKE, materiality floor ≥2% relative reduction, evaluated once on the sealed ironflow_bulk holdout.
 **Phases (all PENDING):**
-1. `source_registry_and_outcome_blind_prereg` — Record ironflow_bulk cache (paths, sha256, rows, coins, months, schemas); assert every .sha256 sidecar; freeze outcome-blind FCLR-001 prereg (C2 vs B1, 24h QLIKE, 2% floor, symmetric verdict, `outcome_data_inspected_before_freeze:false`)
+1. `source_registry_and_outcome_blind_prereg` — Record ironflow_bulk cache (dev + sealed-holdout: paths, sha256, rows, coins, months, schemas); assert every .sha256 sidecar; freeze outcome-blind FCLR-001 prereg (C2 vs B1, 24h QLIKE, 2% floor, symmetric verdict, `outcome_data_inspected_before_freeze:false`)
 2. `heavy_holdout_confirmatory_evaluation` — Execute the heavy 3-block confirmatory evaluation triad on the **sealed holdout 2026-05..2026-10** (ironflow_bulk: candles_1h, funding, open_interest, liquidations) using the frozen FCLR-001 protocol
 3. `independent_stdlib_recompute` — Separate-code-path stdlib recompute that rebuilds the panel and confirms `all_checks_match=true`
 4. `evidence_audit_alias_and_trigger_check` — Emit `evidence_audit_<UTC>.json` + alias `evidence_audit_<UTC>.json` (gate-critical) + `trigger_check_<UTC>.json` (non-empty)
@@ -63,8 +64,8 @@ This validates the 13-artifact package, `all_checks_match=true`, evidence audit 
 ---
 
 ### NEXT SESSION MUST
-Handoff refreshed 2026-11-29T22:15:37Z — execute immediately, no planning session.
-1. Create `session_<UTC>/` with UTC > 20261129T201453Z (e.g. `session_20261129T221537Z`).
+Handoff refreshed 2026-11-29T22:20:48Z — execute immediately, no planning session.
+1. Create `session_<UTC>/` with UTC > 20261129T201453Z (e.g. `session_20261129T222048Z`).
 2. Execute all 4 phases sequentially, emitting artifacts to that session directory.
 3. Run the gate check — **session is incomplete until gate passes**:
    ```bash
