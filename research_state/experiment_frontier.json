@@ -1,72 +1,56 @@
 [
   {
     "rank": 0,
-    "status": "COMPLETED_VALIDATED",
-    "program_status": "COMPLETE",
-    "task": "FCLR-GAP-TRACKA-01-20261128T163300Z",
-    "generated": "20261128T132629Z",
-    "refreshed": "2026-11-29T07:29:25Z",
-    "last_checked": "2026-11-29T07:29:25Z",
-    "last_verdict": "NOT_SUPPORTED",
-    "next_action_heavy": "ESCALATE to FCLR-GAP-TRACKA-03 (materially different, feasible on the frozen panel): funding-conditioned liquidation HAZARD / time-to-event study — discrete-time survival model of the waiting time until the next observed liquidation per coin, judged by time-dependent concordance (C-index) and discrete-time hazard log-loss / Brier vs an RV + open-interest baseline, walk-forward with temporal-stability across the 3 non-overlapping 30-day test blocks. GAP-TRACKA-01 (pooled QLIKE) and GAP-TRACKA-02 (cross-sectional rank-IC) are both CLOSED NOT_SUPPORTED. Declare the outcome-blind prereg at the next session start (UTC > 20261129T072925Z) and emit the full heavy artifact set.",
-    "next_unfinished_task": "FCLR-GAP-TRACKA-03 outcome-blind prereg freeze + heavy time-to-event / hazard evaluation triad (C-index + hazard log-loss/Brier) + independent stdlib recompute + evidence audit + gate-critical alias + trigger check, in ONE fresh session_<UTC> with UTC > 20261129T072925Z.",
+    "status": "READY_EXECUTE",
+    "program_status": "ACTIVE",
+    "task": "FCLR-VOL-BROAD-02-20261129T092929Z",
+    "generated": "20261129T092929Z",
+    "refreshed": "2026-11-29T09:29:29Z",
+    "last_checked": "2026-11-29T09:29:29Z",
+    "last_verdict": "NOT_STARTED",
+    "next_action_heavy": "EXECUTE FCLR-VOL-BROAD-02: broad-panel (342-coin) funding-conditioned realized-volatility forecast at the REGISTERED SECONDARY horizons (next-72h and next-168h/7d realized variance of mark-price log returns). Baseline B1 (RV HAR-style log RV1h/RV24h/RV168h) vs candidate C2 (B1 + signed funding + mark/index premium + mark/EMA24 distance); out-of-sample QLIKE with a frozen 2% relative-reduction materiality floor, paired block-bootstrap 95% CI, Holm FWER across the declared chronological test blocks, temporal stability, independent stdlib recompute. Distinct target definition (72h/168h) from the closed 1h/24h primary arms, so NOT a re-run. Declare the outcome-blind prereg at the next session start (UTC > 20261129T092929Z) and emit the full heavy artifact set (fclr_volbroad02_*).",
+    "next_unfinished_task": "FCLR-VOL-BROAD-02 source registry + outcome-blind prereg freeze + heavy broad-panel walk-forward RV forecast at 72h and 168h + independent stdlib recompute + evidence audit + gate-critical alias + trigger check, in ONE fresh session_<UTC> with UTC > 20261129T092929Z.",
     "resume_triggers": [],
     "trigger_status": {},
-    "blockers": "None. GAP-TRACKA-01 and GAP-TRACKA-02 closed NOT_SUPPORTED (gapt02: cross-sectional rank-IC diff 3.48e-05 < +0.005 floor, CI includes 0, not temporally stable; session_20261129T063431Z, recompute 10/10) on 2025-06..2026-04; data READY; sealed 2026-05..2026-10 untouched.",
+    "blockers": "None external. Frozen ironflow_bulk panel only; no network. Do NOT re-run any closed arm (FCLR-VOL-BROAD-01/CORR-01/STRESS-01/JUMP-01, GAP-TRACKA-01/02/03, FCLR-011, PANEL-FE-001); do NOT build a risk overlay (forecast gate not passed); do NOT add root-level research_state files (root *.md|*.json at cap 500 \u2014 all new artifacts MUST go under session_<UTC>/); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
     "evidence": {
       "source": "https://huggingface.co/datasets/ironflow/ (unauthenticated, CC-BY-4.0, requester_pays=false, no API key)",
       "cache": "research_state/data_cache/ironflow_bulk/{liquidations,funding,candles_1h,open_interest}/2025-05..2026-04.parquet (+ .sha256 + .accessed.json)",
-      "verified_utc": "2026-11-28T13:26:29Z",
-      "coverage": "liquidations 2025-06 rows=60589; funding 2025-06 rows=143163; candles_1h 2025-06 rows=154237; open_interest 2025-06 rows=143165. Per-coin target liquidation counts 2025-06..2026-04 all >0 (e.g. BTC 15131..76442, ETH 7098..33170, SOL 5263..30118, BNB 68..3339, XRP 1077..8105, AVAX 137..2242, DOGE 243..3569, LINK 87..2495, SUI 195..3283).",
+      "verified_utc": "2026-11-29T09:29:29Z",
+      "coverage": "342-coin broad panel; 18 monthly parquets per dataset (2025-05..2026-04); 48/48 cache objects sha256-verified, 0 failures.",
       "sealed_holdout": "2026-05..2026-10 (DO NOT READ/SCORE)",
-      "supersedes_closure_claim": "AGENT_HANDOFF_20261128T123557Z.md PROGRAM-CLOSURE claim is WRONG for Track A: ironflow_bulk liquidations are complete observed on-chain events (wallet+tx_hash), not a capped sample. Gap is OPEN and unblocked."
+      "prior_arms_closed": "FCLR-VOL-BROAD-01 (1h+24h QLIKE) NOT_SUPPORTED; FCLR-VOL-CORR-01 (correction-time/hazard) NOT_SUPPORTED; FCLR-VOL-STRESS-01 (tail-exceedance) NOT_SUPPORTED; FCLR-VOL-JUMP-01 (signed-jump/asymmetry) NOT_SUPPORTED; GAP-TRACKA-01/02/03 NOT_SUPPORTED."
     },
     "phases": [
       {
         "phase": 0,
-        "name": "prereg_freeze_outcome_blind",
+        "name": "source_registry_and_outcome_blind_prereg",
         "status": "READY"
       },
       {
         "phase": 1,
-        "name": "source_registry_documented_noop",
-        "status": "READY"
-      },
-      {
-        "phase": 2,
-        "name": "heavy_3block_confirmatory_evaluation",
+        "name": "heavy_72h_168h_walkforward_rv_forecast",
         "status": "PENDING"
       },
       {
-        "phase": 3,
+        "phase": 2,
         "name": "independent_stdlib_recompute",
         "status": "PENDING"
       },
       {
-        "phase": 4,
-        "name": "evidence_audit_and_trigger_check",
+        "phase": 3,
+        "name": "evidence_audit_alias_and_trigger_check",
         "status": "PENDING"
       },
       {
-        "phase": 5,
+        "phase": 4,
         "name": "synthesis_and_frontier_update",
         "status": "PENDING"
       }
     ],
-    "completed_session": "session_20261129T043047Z",
-    "completed_utc": "20261129T043047Z",
-    "result_headline": {
-      "qlike_baseline": 4.258106316316928,
-      "qlike_candidate": 4.234384951727209,
-      "relative_qlike_improvement": 0.005570871844796125,
-      "materiality_floor_rel_qlike": 0.02,
-      "materiality_met": false,
-      "ci_supports_improvement": true,
-      "holm_rejected": true,
-      "n_forecasts": 19440,
-      "n_test_blocks": 3,
-      "independent_recompute_all_checks_match": true
-    }
+    "completed_session": null,
+    "completed_utc": null,
+    "result_headline": null
   },
   {
     "rank": 1,
@@ -1273,5 +1257,74 @@
     ],
     "completed_utc": "2026-11-23T04:36:00Z",
     "superseded_by": "FCLR-LIQ-XSEC-BROAD-01-20261123T080000Z"
+  },
+  {
+    "rank": 20,
+    "status": "COMPLETED_VALIDATED",
+    "program_status": "COMPLETE",
+    "task": "FCLR-GAP-TRACKA-01-20261128T163300Z",
+    "generated": "20261128T132629Z",
+    "refreshed": "2026-11-29T07:29:25Z",
+    "last_checked": "2026-11-29T07:29:25Z",
+    "last_verdict": "NOT_SUPPORTED",
+    "next_action_heavy": "ESCALATE to FCLR-GAP-TRACKA-03 (materially different, feasible on the frozen panel): funding-conditioned liquidation HAZARD / time-to-event study \u2014 discrete-time survival model of the waiting time until the next observed liquidation per coin, judged by time-dependent concordance (C-index) and discrete-time hazard log-loss / Brier vs an RV + open-interest baseline, walk-forward with temporal-stability across the 3 non-overlapping 30-day test blocks. GAP-TRACKA-01 (pooled QLIKE) and GAP-TRACKA-02 (cross-sectional rank-IC) are both CLOSED NOT_SUPPORTED. Declare the outcome-blind prereg at the next session start (UTC > 20261129T072925Z) and emit the full heavy artifact set.",
+    "next_unfinished_task": "FCLR-GAP-TRACKA-03 outcome-blind prereg freeze + heavy time-to-event / hazard evaluation triad (C-index + hazard log-loss/Brier) + independent stdlib recompute + evidence audit + gate-critical alias + trigger check, in ONE fresh session_<UTC> with UTC > 20261129T072925Z.",
+    "resume_triggers": [],
+    "trigger_status": {},
+    "blockers": "None. GAP-TRACKA-01 and GAP-TRACKA-02 closed NOT_SUPPORTED (gapt02: cross-sectional rank-IC diff 3.48e-05 < +0.005 floor, CI includes 0, not temporally stable; session_20261129T063431Z, recompute 10/10) on 2025-06..2026-04; data READY; sealed 2026-05..2026-10 untouched.",
+    "evidence": {
+      "source": "https://huggingface.co/datasets/ironflow/ (unauthenticated, CC-BY-4.0, requester_pays=false, no API key)",
+      "cache": "research_state/data_cache/ironflow_bulk/{liquidations,funding,candles_1h,open_interest}/2025-05..2026-04.parquet (+ .sha256 + .accessed.json)",
+      "verified_utc": "2026-11-28T13:26:29Z",
+      "coverage": "liquidations 2025-06 rows=60589; funding 2025-06 rows=143163; candles_1h 2025-06 rows=154237; open_interest 2025-06 rows=143165. Per-coin target liquidation counts 2025-06..2026-04 all >0 (e.g. BTC 15131..76442, ETH 7098..33170, SOL 5263..30118, BNB 68..3339, XRP 1077..8105, AVAX 137..2242, DOGE 243..3569, LINK 87..2495, SUI 195..3283).",
+      "sealed_holdout": "2026-05..2026-10 (DO NOT READ/SCORE)",
+      "supersedes_closure_claim": "AGENT_HANDOFF_20261128T123557Z.md PROGRAM-CLOSURE claim is WRONG for Track A: ironflow_bulk liquidations are complete observed on-chain events (wallet+tx_hash), not a capped sample. Gap is OPEN and unblocked."
+    },
+    "phases": [
+      {
+        "phase": 0,
+        "name": "prereg_freeze_outcome_blind",
+        "status": "READY"
+      },
+      {
+        "phase": 1,
+        "name": "source_registry_documented_noop",
+        "status": "READY"
+      },
+      {
+        "phase": 2,
+        "name": "heavy_3block_confirmatory_evaluation",
+        "status": "PENDING"
+      },
+      {
+        "phase": 3,
+        "name": "independent_stdlib_recompute",
+        "status": "PENDING"
+      },
+      {
+        "phase": 4,
+        "name": "evidence_audit_and_trigger_check",
+        "status": "PENDING"
+      },
+      {
+        "phase": 5,
+        "name": "synthesis_and_frontier_update",
+        "status": "PENDING"
+      }
+    ],
+    "completed_session": "session_20261129T043047Z",
+    "completed_utc": "20261129T043047Z",
+    "result_headline": {
+      "qlike_baseline": 4.258106316316928,
+      "qlike_candidate": 4.234384951727209,
+      "relative_qlike_improvement": 0.005570871844796125,
+      "materiality_floor_rel_qlike": 0.02,
+      "materiality_met": false,
+      "ci_supports_improvement": true,
+      "holm_rejected": true,
+      "n_forecasts": 19440,
+      "n_test_blocks": 3,
+      "independent_recompute_all_checks_match": true
+    }
   }
 ]
