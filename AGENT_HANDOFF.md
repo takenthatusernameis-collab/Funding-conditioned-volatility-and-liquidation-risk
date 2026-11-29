@@ -1,5 +1,5 @@
 # AGENT HANDOFF — FCLR-FINAL-HOLDOUT-01-20261129T201453Z (ACTIVE, MACHINE-ENFORCED)
-**Generated:** 2026-11-29T21:10:21Z
+**Generated:** 2026-11-29T21:11:30Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
 **Supersedes:** every prior `AGENT_HANDOFF*.md` (including the `CLOSED_TERMINAL` `AGENT_HANDOFF_20261129T202102Z.md`, now archived as `handoff_archive/AGENT_HANDOFF_20261129T202102Z.superseded.md`, and v7.7 which declared the program closed). Do not consult the archive for current state. There is exactly ONE durable handoff: this file.
@@ -8,7 +8,7 @@
 
 ## 0. INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-29T21:10:21Z
+**Timestamp:** 2026-11-29T21:11:30Z
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
 **Active enforced campaign:** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` (bound in `scripts/check_handoff_heavywork_gate.py` → `final_holdout` family; a post-start session that does not emit the full artifact set in §7 FAILS the gate).
 **Verified current gate state (this refresh, 21:10:21Z):** `python scripts/check_handoff_heavywork_gate.py` → **PASS (exit 0)**; deps numpy/pandas/scipy/pyarrow importable; regression pins green (`tests.test_gap_tracka_campaign_gate` 6/6 + `tests.test_active_campaign_gate` 5/5 = 11/11); root `research_state/` md+json at EXACTLY 500/500 cap; latest on-disk heavy session `session_20261129T181533Z` (the FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 development-panel closure; NO post-start session exists yet, so the gate is green and the holdout is still unscored).
@@ -61,8 +61,8 @@
 
 | Input | Path | State |
 |---|---|---|
-| Ironflow_bulk dev panel | `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` (18 each) | READY (used by §2) |
-| **Ironflow_bulk FINAL HOLDOUT** | `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2026-05..2026-10.parquet` (6 each + `.sha256` + `.accessed.json`) | **SEALED — open ONCE for FCLR-001 (this campaign); never re-open after** |
+| Ironflow_bulk dev panel | `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/` — **12 monthly files each**: `2025-05.parquet` … `2026-04.parquet` | READY (used by §2) |
+| **Ironflow_bulk FINAL HOLDOUT** | `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/` — **6 monthly files each**: `2026-05.parquet` … `2026-10.parquet` (each with `.sha256`; NO `.accessed.json` yet = never read) | **SEALED — open ONCE for FCLR-001 (this campaign); never re-open after** |
 | Binance 5-symbol raw cache | `research_state/session_20261126T042519Z/raw/` (1200 monthly zips, read-only) | READY (do not re-score test partition) |
 | Binance common support S | `research_state/data_cache/{BNBUSDT,BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT}_*/` | READY |
 
@@ -150,6 +150,6 @@ Create ONE fresh `research_state/session_<UTC>/` with UTC > `20261129T201453Z` a
 **The only path to a green-with-progress gate:** score the sealed holdout and emit the §7 package. After that session, the holdout is permanently inspected; the program may then be honestly closed with the holdout verdict on record.
 
 **Timestamp:** 2026-11-29T21:10:21Z
-**Handoff Version:** 8.2 (Refreshed 2026-11-29T21:10:21Z. Conflicting CLOSED_TERMINAL `AGENT_HANDOFF_20261129T202102Z.md` archived; single durable handoff restored. FCLR-FINAL-HOLDOUT-01 enforced at 2026-11-29T201453Z. Gate re-run PASS/exit 0, deps importable, regression pins green 11/11, root 500/500. The prior closure (`session_20261129T181533Z`) is the latest completed heavy session but is development-panel only; the sealed ironflow holdout 2026-05..2026-10 is the mandatory next heavy work.)
+**Handoff Version:** 8.3 (Refreshed 2026-11-29T21:11:30Z. §3 data-readiness path notation corrected to the real on-disk layout — 18 monthly parquets per type `2025-05.parquet`…`2026-10.parquet`, NOT a single `2025-05..2026-04.parquet`; holdout `2026-05.parquet`…`2026-10.parquet` 6/6 per type present, sha256-verified 48/48, no `.accessed.json` = still sealed/unread. Re-verified this refresh: gate PASS/exit 0, regression pins 11/11 green, root 500/500, frontier rank-0 FCLR-FINAL-HOLDOUT-01 ACTIVE, single durable handoff at root. Campaign token `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` UNCHANGED — editing prose does NOT reset the gate clock. Prior v8.2 content otherwise stands: the prior closure (`session_20261129T181533Z`) is development-panel only; the sealed ironflow holdout 2026-05..2026-10 is the mandatory next heavy work.)
 
 (End of file)
