@@ -1,5 +1,5 @@
 # AGENT HANDOFF — FCLR-FINAL-HOLDOUT-01-20261129T201453Z (ACTIVE, MACHINE-ENFORCED)
-**Generated:** 2026-11-29T21:12:57Z
+**Generated:** 2026-11-29T22:10:26Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
 **Supersedes:** every prior `AGENT_HANDOFF*.md` (including the `CLOSED_TERMINAL` `AGENT_HANDOFF_20261129T202102Z.md`, now archived as `handoff_archive/AGENT_HANDOFF_20261129T202102Z.superseded.md`, and v7.7 which declared the program closed). Do not consult the archive for current state. There is exactly ONE durable handoff: this file.
@@ -8,7 +8,7 @@
 
 ## 0. INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-29T21:12:57Z
+**Timestamp:** 2026-11-29T22:10:26Z
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
 **Active enforced campaign:** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` (bound in `scripts/check_handoff_heavywork_gate.py` → `final_holdout` family; a post-start session that does not emit the full artifact set in §7 FAILS the gate).
 **Verified current gate state (this refresh, 21:12:57Z):** `python scripts/check_handoff_heavywork_gate.py` → **PASS (exit 0)**; deps numpy/pandas/scipy/pyarrow importable; regression pins green (`tests.test_gap_tracka_campaign_gate` 6/6 + `tests.test_active_campaign_gate` 5/5 = 11/11); root `research_state/` md+json at EXACTLY 500/500 cap; latest on-disk heavy session `session_20261129T181533Z` (the FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 development-panel closure; NO post-start session exists yet — newest session dir is `181533Z` < campaign_start `201453Z` — so the gate is green and the holdout is still unscored).
