@@ -1,4 +1,4 @@
-# AGENT HANDOFF — SINGLE DURABLE HANDOFF — 2026-11-29T22:20:48Z
+# AGENT HANDOFF — SINGLE DURABLE HANDOFF — 2026-11-29T23:10:55Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 ## FINAL HOLDOUT CAMPAIGN: FCLR-FINAL-HOLDOUT-01
@@ -12,7 +12,7 @@ Every prior confirmatory arm (FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 session_20261129
 ---
 
 ### RANK-0 TASK (ONLY EXECUTABLE HEAVY WORK)
-**Task ID:** `FCLR-FINAL-HOLDOUT-01-20261129T222048Z`
+**Task ID:** `FCLR-FINAL-HOLDOUT-01-20261129T231055Z`
 **Status:** `READY_EXECUTE` | `program_status: ACTIVE`
 **Generated:** 2026-11-29T22:20:48Z
 **Repo-name priority:** The repository name leads with "Funding-conditioned-volatility". The repo-name estimand is the FCLR-001 funding-conditioned realized-volatility forecast: primary contrast C2 vs B1 on next-24h QLIKE, materiality floor ≥2% relative reduction, evaluated once on the sealed ironflow_bulk holdout.
