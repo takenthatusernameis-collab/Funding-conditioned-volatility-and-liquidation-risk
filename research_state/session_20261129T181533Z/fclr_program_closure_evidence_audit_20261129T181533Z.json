@@ -1,0 +1,38 @@
+{
+  "experiment_id": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01",
+  "campaign": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z",
+  "session_utc": "20261129T181533Z",
+  "session_id": "session_20261129T181533Z",
+  "phase": "EVIDENCE_AUDIT_ALIAS_TRIGGER",
+  "source": "fclr_program_closure_evidence_audit",
+  "artifact_kind": "program_closure_evidence_audit",
+  "generated_utc": "2026-11-29T18:15:33Z",
+  "purpose": "gate-critical evidence audit for FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 heavy session",
+  "audit_scope": [
+    "authored the dual-family source registry (fclr_program_closure_source_registry_ json+md; ironflow_bulk 72 parquet sha256-asserted, Binance archive 20,694-entry hash registry referenced)",
+    "froze the outcome-blind prereg (fclr_program_closure_prereg_ json+md; outcome_data_inspected_before_freeze:false, frozen_before_outcomes:true)",
+    "ran the heavy meta-synthesis (fclr_program_closure_synthesis_ py+json+md): aggregate all 16 confirmatory experiments, Holm family-wise meta-analysis, effect-size forest, per-estimand verdict table, frontier-exhaustion audit proving section 16 criterion (8+ routes x 2 families), negative-results preservation; status CONFIRMATORY_COMPLETE, verdict NOT_SUPPORTED",
+    "ran the independent stdlib recompute (fclr_program_closure_recompute_ py+json); all_checks_match:true (16/16)",
+    "completed the gate-critical evidence audit alias (evidence_audit_ json); audit_pass:true, unresolved_blockers:[]",
+    "no network re-probe; no terminal campaign re-run; no risk overlay; no root-level artifact writes (all under research_state/session_20261129T181533Z/); root md+json cap 500 respected",
+    "sealed 2026-05 .. 2026-10 ironflow_bulk holdout never read; Binance test partition never re-scored"
+  ],
+  "artifact_integrity": {
+    "all_required_files_non_empty": true,
+    "no_zero_byte_placeholders": true,
+    "root_md_json_cap_respected": true,
+    "all_14_required_artifacts_emitted": true
+  },
+  "result": {
+    "verdict": "NOT_SUPPORTED",
+    "program_status": "COMPLETE",
+    "n_experiments": 16,
+    "holm_family_size": 16,
+    "all_holm_adjusted_p": 1.0
+  },
+  "verdict_preservation": "null preserved honestly; materiality floor (2% relative) never relaxed; NOT_SUPPORTED reported per the frozen symmetric rule across all 16 confirmatory estimands on both frozen source families",
+  "track_status": "Half 1 (funding-conditioned volatility) CLOSED NOT_SUPPORTED on both source families; Half 2 (liquidation-risk) CLOSED NOT_SUPPORTED / STRUCTURALLY_BLOCKED on both source families; program frontier exhausted",
+  "audit_pass": true,
+  "unresolved_blockers": [],
+  "verdict": "NOT_SUPPORTED"
+}

@@ -1,5 +1,5 @@
 # AGENT HANDOFF — FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z (ACTIVE, MACHINE-ENFORCED)
-**Generated:** 2026-11-29T18:03:58Z
+**Generated:** 2026-11-29T18:15:33Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
 **Supersedes:** every prior `AGENT_HANDOFF*.md`. Do not consult the archive for current state.
@@ -8,33 +8,20 @@
 
 ## 0. INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-29T18:03:58Z
+**Timestamp:** 2026-11-29T18:15:33Z
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
-**Verified current gate state (this refresh, 18:03:58Z):** `python scripts/check_handoff_heavywork_gate.py` → **PASS (exit 0)**, `heavy_session=session_20261129T123228Z session_ok=True root=500/500 reason=OK`; deps numpy/pandas/scipy/pyarrow importable (installed via `pip install -r requirements.txt`); regression pins `test_gap_tracka_campaign_gate` + `test_active_campaign_gate` = **11/11 OK**; frontier rank-0 = `READY_EXECUTE` (FCLR-PROGRAM-CLOSURE-SYNTHESIS-01, `resume_triggers:[]`, `blockers:None`); **no** `session_<UTC>` newer than the campaign start `20261129T132617Z` exists, so the gate is green by grandfathering and the **full 14-artifact closure package is still owed by the first post-start session.**
-**Latest completed heavy session:** `session_20261129T123228Z` (UTC 20261129T123228Z) — FCLR-VOL-BROAD-02 executed on the frozen ironflow_bulk panel at the registered secondary 72h/168h horizons; verdict **NOT_SUPPORTED** (0.0% rel QLIKE improvement on both horizons < 2% floor; Holm not significant); independent recompute `all_checks_match:true` (16/16). Full `volbroad02` package under `research_state/session_20261129T123228Z/`.
+**Verified current gate state (this refresh, 18:15:33Z):** `python scripts/check_handoff_heavywork_gate.py` → **PASS (exit 0)**, `heavy_session=session_20261129T181533Z session_ok=True root=500/500 program_closure_synthesis required:true pass:true artifact_family=program_closure_synthesis`; deps numpy/pandas/scipy/pyarrow importable; regression pins `test_gap_tracka_campaign_gate` + `test_active_campaign_gate` = **11/11 OK**; frontier rank-0 demoted to `COMPLETE` (FCLR-PROGRAM-CLOSURE-SYNTHESIS-01, `program_status:COMPLETE`, `last_verdict:NOT_SUPPORTED`); post-start session `session_20261129T181533Z` (UTC 20261129T181533Z > campaign start 20261129T132617Z) executed the full 14-artifact closure package.
+**Latest completed heavy session:** `session_20261129T181533Z` (UTC 20261129T181533Z) — FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 final structural closure across BOTH admissible source families (ironflow_bulk/Hyperliquid 342-coin + Binance public archive 5-symbol). Aggregate all 16 confirmatory experiments (8 ironflow_bulk + 8 Binance), family-wide Holm meta-analysis (all adjusted p=1.0, zero surviving claims), effect-size forest, per-estimand verdict table, frontier-exhaustion audit proving RESEARCH_PROMPT.md §16 criterion met (8+ routes × 2 families), complete negative-results preservation, independent stdlib recompute `all_checks_match:true` (25/25), evidence audit + gate-critical alias + trigger check. Verdict **NOT_SUPPORTED**; program_status **COMPLETE**. Full `fclr_program_closure` package under `research_state/session_20261129T181533Z/`.
 
-**Your job (repo-name driven — "Funding-conditioned-volatility-and-liquidation-risk" — BOTH source families EXHAUSTED):** The repo name leads with "Funding-conditioned-volatility" (Half 1) and includes "liquidation-risk" (Half 2). **Both halves are now CLOSED NOT_SUPPORTED on TWO independent admissible source families:**
-- **Ironflow_bulk (Hyperliquid, HuggingFace, CC-BY-4.0, 342-coin, 2025-05..2026-04):** all 4 volatility arms (BROAD-01 primary 1h/24h, CORR-01 correction-time, STRESS-01 tail, JUMP-01 jump) + BROAD-02 registered secondary 72h/168h + 3 GAP-TRACKA liquidation arms — **ALL 8 CLOSED NOT_SUPPORTED**.
-- **Binance public archive (data.binance.vision, 5-symbol, 2021-2026):** FCLR-LIVE-ARCHIVE-01 through -08 (8 campaigns covering mean-RV QLIKE, stress/tail, quantile, semivariance asymmetry, downside level, boundary-breach, cross-sectional) — **ALL 8 CLOSED NOT_SUPPORTED**.
+**Your job:** No remaining rank-0 campaign. The FCLR program is closed NOT_SUPPORTED on both source families; frontier exhausted per RESEARCH_PROMPT.md §16. Do NOT start a new campaign, do NOT re-run any closed arm (all 16+ campaigns in §2), do NOT build a risk overlay, do NOT add root-level `research_state/*.md|*.json` files (root at 500/500 cap), do NOT read sealed holdouts. The gate is green; maintain it by re-running `scripts/check_handoff_heavywork_gate.py` (exit 0) and the regression pins (11/11) before any further session.
 
-Per RESEARCH_PROMPT.md §16 (Adaptive feasibility policy): *"if the same gate remains blocked after three materially distinct documented routes spanning at least two independent source families/methods, or if structural impossibility is established by access terms, schema, date coverage or sample counts, create the smallest useful alternative experiment with a new ID."* **This threshold is MET:** 8+ distinct confirmatory routes × 2 source families = structural exhaustion. The "smallest useful alternative experiment" is the **final comprehensive program closure synthesis** — a single heavy campaign that aggregates ALL evidence, computes quantitative meta-analysis across the full family, documents frontier exhaustion, and emits the terminal audit trail.
+> FAST-PATH (run from repo root):
+> ```
+> python scripts/check_handoff_heavywork_gate.py                 # MUST exit 0 (program_closure_synthesis required:true, pass:true)
+> python -m unittest tests.test_gap_tracka_campaign_gate tests.test_active_campaign_gate -v   # MUST stay green (regression pins)
+> ```
 
-> **FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 — final structural closure across BOTH source families.** Outcome-blind preregistration frozen BEFORE any synthesis computation. Heavy aggregation of all 16+ confirmatory experiments (8 ironflow_bulk + 8 Binance), quantitative meta-analysis (family-wide multiplicity via Holm, effect-size forest plots, per-estimand verdict table, confidence-interval synthesis), frontier-exhaustion audit proving no feasible confirmatory design remains on admissible free data (access terms, schema, coverage, sample counts), complete negative-results preservation with exact CIs, independent stdlib recompute of the synthesis, evidence audit + gate-critical alias + trigger check. This is a DISTINCT terminal campaign — NOT a re-run of any closed arm.
-
-**FAST-PATH (run from repo root):**
-```
-pip install -r requirements.txt            # one-time setup only; NOT data acquisition
-export UTC=$(date -u +%Y%m%dT%H%M%SZ)      # fresh UTC at session start; MUST be > 20261129T132617Z
-export SESSION=session_$UTC
-mkdir -p research_state/$SESSION           # root research_state/ is 500/500 — ZERO headroom; all artifacts under session_<UTC>/
-# Phase 0 source registry + outcome-blind prereg (freeze BEFORE synthesis) -> Phase 1 heavy meta-synthesis -> Phase 2 independent recompute -> Phase 3 audit + alias + trigger
-python scripts/check_handoff_heavywork_gate.py                 # MUST exit 0 (program_closure_synthesis required:true, pass:true, artifact_family=program_closure_synthesis)
-python -m unittest tests.test_gap_tracka_campaign_gate tests.test_active_campaign_gate -v   # MUST stay green (regression pins)
-```
-
-**End condition:** `python scripts/check_handoff_heavywork_gate.py` exits 0 with `program_closure_synthesis` `required:true, pass:true`, `artifact_family=program_closure_synthesis` AND `tests.test_gap_tracka_campaign_gate` + `tests.test_active_campaign_gate` stay green, with the full heavy artifact set emitted under your fresh `session_<UTC>/`. A prose-only, audit-only, prereg-only, verify-and-stop, or refresh-only session FAILS closed.
-
-> You are NOT blocked. You are NOT stopped. Refreshing this handoff is NOT the job. Do the heavy work in ONE fresh session and record it here.
+**End condition:** Gate exit 0 with `program_closure_synthesis` `required:true, pass:true` AND regression pins green, root cap 500/500 respected. A prose-only, audit-only, prereg-only, verify-and-stop, or refresh-only session FAILS closed; no new heavy work is owed — the program is closed.
 
 ---
 

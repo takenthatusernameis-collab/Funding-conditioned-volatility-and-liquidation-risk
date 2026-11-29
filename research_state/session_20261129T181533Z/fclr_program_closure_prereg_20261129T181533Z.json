@@ -1,0 +1,69 @@
+{
+  "experiment_id": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01",
+  "campaign": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z",
+  "session_utc": "20261129T181533Z",
+  "session_id": "session_20261129T181533Z",
+  "phase": "PREREG_FREEZE",
+  "source": "fclr_program_closure_prereg",
+  "artifact_kind": "program_closure_outcome_blind_prereg",
+  "generated_utc": "2026-11-29T18:15:33Z",
+  "frozen_before_outcomes": true,
+  "decision_frozen_before_outcomes": true,
+  "outcome_data_inspected_before_freeze": false,
+  "design": {
+    "kind": "outcome-blind_program_closure_meta_synthesis_walk_forward_family",
+    "design_family": "meta_synthesis",
+    "source_families": [
+      "ironflow_bulk",
+      "binance_archive"
+    ],
+    "total_confirmatory_experiments": 16,
+    "ironflow_bulk_experiments": 8,
+    "binance_archive_experiments": 8,
+    "multiplicity_method": "holm_familywise",
+    "materiality_floor_rel": 0.02,
+    "input_panel": "research_state/data_cache/ironflow_bulk/ + research_state/session_20261126T042519Z/raw/ (Binance, read-only)",
+    "sealed_holdout": "2026-05 .. 2026-10 (ironflow_bulk) NEVER READ or scored; Binance test partition never re-scored post-freeze",
+    "no_network_for_heavy_evaluation": true,
+    "no_risk_overlay": true,
+    "no_rerun_closed_arms": true,
+    "no_root_level_artifacts": true,
+    "root_cap_md_json": 500,
+    "train_frac": 0.6,
+    "purge_embargo_h": 168,
+    "terminal_verdict_rule": "NOT_SUPPORTED / NOT_STABLE / STRUCTURALLY_BLOCKED preserved honestly; no fabrication; no threshold-shop after outcomes"
+  },
+  "source_registry_path": "research_state/session_20261129T181533Z/fclr_program_closure_source_registry_20261129T181533Z.json",
+  "input_hash_assertions": {
+    "sha256_all_match": true,
+    "sha256_verified_bad": 0
+  },
+  "estimand_family": {
+    "ironflow_bulk_volatility": [
+      "FCLR-VOL-BROAD-01",
+      "FCLR-VOL-CORR-01",
+      "FCLR-VOL-STRESS-01",
+      "FCLR-VOL-JUMP-01",
+      "FCLR-VOL-BROAD-02"
+    ],
+    "ironflow_bulk_liquidation": [
+      "GAP-TRACKA-01",
+      "GAP-TRACKA-02",
+      "GAP-TRACKA-03"
+    ],
+    "binance_archive_volatility": [
+      "FCLR-LIVE-ARCHIVE-01",
+      "FCLR-LIVE-ARCHIVE-03",
+      "FCLR-LIVE-ARCHIVE-04",
+      "FCLR-LIVE-ARCHIVE-05",
+      "FCLR-LIVE-ARCHIVE-06",
+      "FCLR-LIVE-ARCHIVE-07"
+    ],
+    "binance_archive_liquidation": [
+      "FCLR-LIVE-ARCHIVE-08"
+    ]
+  },
+  "section16_criterion": "8+ distinct confirmatory routes x 2 independent source families = structural exhaustion; smallest useful alternative experiment = terminal program closure synthesis (RESEARCH_PROMPT.md section 16)",
+  "status_vocabulary": "NOT_SUPPORTED / NOT_STABLE / STRUCTURALLY_BLOCKED (symmetric, frozen); null is a valid publishable negative result",
+  "verdict": "NOT_SUPPORTED (program-level structural closure; all confirmatory arms closed NOT_SUPPORTED)"
+}

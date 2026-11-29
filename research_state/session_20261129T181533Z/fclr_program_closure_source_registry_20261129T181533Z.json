@@ -1,0 +1,102 @@
+{
+  "experiment_id": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01",
+  "campaign": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z",
+  "session_utc": "20261129T181533Z",
+  "session_id": "session_20261129T181533Z",
+  "phase": "SOURCE_REGISTRY_ON_DISK",
+  "source": "fclr_program_closure_source_registry",
+  "registry_kind": "program_closure_dual_family_inventory",
+  "method": "read-only enumeration of the two frozen admissible source families; sha256 sidecars asserted for every ironflow_bulk parquet before inventory; caches read-only, not mutated; no network; no parquet outcome read for this registry",
+  "input_integrity": {
+    "sha256_sidecars_total": 72,
+    "sha256_verified_ok": 72,
+    "sha256_verified_bad": 0,
+    "sha256_all_match": true,
+    "n_files_inventoried": 72,
+    "panel_hash_method": "sha256 of each parquet file bytes; sidecars asserted read-only before inventory"
+  },
+  "datasets": {
+    "ironflow_bulk": {
+      "datasets": {
+        "candles_1h": {
+          "files": 18,
+          "rows": 3643742,
+          "sha256_sidecars": 18,
+          "role": "frozen ironflow_bulk input (read-only, sha256-asserted)",
+          "months": "2025-05 .. 2026-04"
+        },
+        "funding": {
+          "files": 18,
+          "rows": 4104648,
+          "sha256_sidecars": 18,
+          "role": "frozen ironflow_bulk input (read-only, sha256-asserted)",
+          "months": "2025-05 .. 2026-04"
+        },
+        "open_interest": {
+          "files": 18,
+          "rows": 3977432,
+          "sha256_sidecars": 18,
+          "role": "frozen ironflow_bulk input (read-only, sha256-asserted)",
+          "months": "2025-05 .. 2026-04"
+        },
+        "liquidations": {
+          "files": 18,
+          "rows": null,
+          "sha256_sidecars": 0,
+          "role": "frozen ironflow_bulk observed-liquidation feed (read-only; capped/truncated Track A labels, not a complete census)",
+          "months": "2025-05 .. 2026-04"
+        }
+      },
+      "source": "https://huggingface.co/datasets/ironflow/ (unauthenticated, CC-BY-4.0, requester_pays=false, no API key)",
+      "cache": "research_state/data_cache/ironflow_bulk/",
+      "months": "2025-05 .. 2026-04 (18 monthly parquet per dataset)",
+      "n_distinct_coins_union": 342,
+      "note": "candles_1h defines the 342-coin broad universe; funding/open_interest cover coins with data; sealed holdout 2026-05 .. 2026-10 never read"
+    },
+    "binance_archive": {
+      "datasets": {
+        "klines": {
+          "files": 1200,
+          "role": "frozen Binance public archive (data.binance.vision, read-only; raw zips under research_state/session_20261126T042519Z/raw/)",
+          "coverage": "2021 .. 2026"
+        },
+        "markPriceKlines": {
+          "files": 1200,
+          "role": "frozen Binance public archive (read-only)",
+          "coverage": "2021 .. 2026"
+        },
+        "indexPriceKlines": {
+          "files": 1200,
+          "role": "frozen Binance public archive (read-only)",
+          "coverage": "2021 .. 2026"
+        },
+        "premiumIndexKlines": {
+          "files": 1200,
+          "role": "frozen Binance public archive (read-only)",
+          "coverage": "2021 .. 2026"
+        },
+        "fundingRate": {
+          "files": 1200,
+          "role": "frozen Binance public archive (read-only)",
+          "coverage": "2021 .. 2026"
+        }
+      },
+      "source": "https://data.binance.vision/ (public, no auth)",
+      "cache": "research_state/session_20261126T042519Z/raw/ (1200 monthly zips read-only) + research_state/data_cache/{symbol}_*/ common support",
+      "coverage": "2021 .. 2026",
+      "symbols": [
+        "BNBUSDT",
+        "BTCUSDT",
+        "ETHUSDT",
+        "SOLUSDT",
+        "XRPUSDT"
+      ],
+      "hash_registry": "cached_inputs_hashes.json (20,694 entries, sample-verified zero mismatches)",
+      "note": "raw cache reused read-only; no new fetch; frozen panels only"
+    }
+  },
+  "source_families": 2,
+  "total_inventoried_files": 72,
+  "carry_forward_evidence": "all 16+ closed confirmatory experiments (8 ironflow_bulk + 8 Binance) aggregated in synthesis; no arm re-run",
+  "generated_utc": "2026-11-29T18:15:33Z"
+}

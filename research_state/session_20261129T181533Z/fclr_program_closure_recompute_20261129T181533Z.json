@@ -1,0 +1,202 @@
+{
+  "experiment_id": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01",
+  "campaign": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z",
+  "session_id": "session_20261129T181533Z",
+  "session_utc": "20261129T181533Z",
+  "all_checks_match": true,
+  "n_checks": 25,
+  "n_passed": 25,
+  "method": "independent stdlib recompute of the synthesis headline from stored input hashes + frozen synthesis JSON; different code path than canonical synthesis",
+  "n_experiments": 16,
+  "holm_family_size": 16,
+  "all_holm_adjusted_p": 1.0,
+  "zero_surviving_claims": true,
+  "verdict": "NOT_SUPPORTED",
+  "program_status": "COMPLETE",
+  "recomputed": {
+    "family_relative_improvements_below_2pct_floor": true,
+    "all_experiments_not_supported": true,
+    "aggregate_verdict": "NOT_SUPPORTED"
+  },
+  "eval_compared": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/session_20261129T181533Z/fclr_program_closure_synthesis_20261129T181533Z.json",
+  "sealed_holdout_unread": true,
+  "no_network": true,
+  "checks": [
+    {
+      "name": "synth_experiment_id",
+      "got": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01",
+      "expected": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01",
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "synth_session_id",
+      "got": "session_20261129T181533Z",
+      "expected": "session_20261129T181533Z",
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "registry_experiment_id",
+      "got": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01",
+      "expected": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01",
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "registry_files_nonempty",
+      "got": true,
+      "expected": true,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "sha256_all_match",
+      "got": true,
+      "expected": true,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "sha256_verified_bad",
+      "got": 0,
+      "expected": 0,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "registry_sample_hashes_independently_verified",
+      "got": true,
+      "expected": true,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "n_experiments_ge_16",
+      "got": true,
+      "expected": true,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "table_len_matches_n_experiments",
+      "got": 16,
+      "expected": 16,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "all_experiments_not_supported",
+      "got": true,
+      "expected": true,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "no_materiality_floor_met_anywhere",
+      "got": true,
+      "expected": true,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "family_improvements_below_2pct_floor",
+      "got": true,
+      "expected": true,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "holm_family_size",
+      "got": 16,
+      "expected": 16,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "all_holm_adjusted_p_one",
+      "got": true,
+      "expected": true,
+      "tol": 1e-09,
+      "pass": true
+    },
+    {
+      "name": "holm_zero_rejected",
+      "got": true,
+      "expected": true,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "zero_surviving_claims",
+      "got": true,
+      "expected": true,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "section16_criterion_met",
+      "got": true,
+      "expected": true,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "routes_documented_ge_8",
+      "got": true,
+      "expected": true,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "source_families_tested_2",
+      "got": 2,
+      "expected": 2,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "no_feasible_design_remains",
+      "got": true,
+      "expected": true,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "estimands_preserved_with_cis",
+      "got": true,
+      "expected": true,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "null_preserved_honestly",
+      "got": true,
+      "expected": true,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "floor_never_relaxed",
+      "got": true,
+      "expected": true,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "aggregate_verdict_not_supported",
+      "got": "NOT_SUPPORTED",
+      "expected": "NOT_SUPPORTED",
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "program_status_complete",
+      "got": "COMPLETE",
+      "expected": "COMPLETE",
+      "tol": 0,
+      "pass": true
+    }
+  ],
+  "generated_utc": "2026-11-29T18:15:33Z"
+}

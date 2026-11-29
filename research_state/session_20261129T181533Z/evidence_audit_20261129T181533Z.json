@@ -1,0 +1,12 @@
+{
+  "experiment_id": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01",
+  "session_id": "session_20261129T181533Z",
+  "session_utc": "20261129T181533Z",
+  "artifact_kind": "program_closure_evidence_audit_alias",
+  "purpose": "gate-critical evidence audit alias (non-duplicate stub) for FCLR-PROGRAM-CLOSURE-SYNTHESIS-01",
+  "audit_pass": true,
+  "unresolved_blockers": [],
+  "verdict": "NOT_SUPPORTED",
+  "canonical_audit": "research_state/session_20261129T181533Z/fclr_program_closure_evidence_audit_20261129T181533Z.json",
+  "generated_utc": "2026-11-29T18:15:33Z"
+}

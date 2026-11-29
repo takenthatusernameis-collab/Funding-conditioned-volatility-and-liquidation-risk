@@ -1,0 +1,14 @@
+{
+  "experiment_id": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01",
+  "session_id": "session_20261129T181533Z",
+  "session_utc": "20261129T181533Z",
+  "artifact_kind": "program_closure_trigger_check",
+  "generated_utc": "2026-11-29T18:15:33Z",
+  "campaign": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z",
+  "campaign_start_utc": "20261129T132617Z",
+  "external_trigger_required": false,
+  "trigger_source": "FROZEN_IRONFLOW_BULK_AND_BINANCE_ARCHIVE",
+  "fired": false,
+  "reason": "The program-closure synthesis runs entirely on frozen on-disk artifacts across both admissible source families; NEW_OBSERVED_LIQUIDATION_SOURCE cannot fire on frozen data and is not required. No external trigger is needed or can fire here.",
+  "no_external_trigger": true
+}
