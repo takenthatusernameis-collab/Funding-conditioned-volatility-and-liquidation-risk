@@ -1,6 +1,6 @@
 # AGENT HANDOFF — FCLR-GAP-TRACKA-01 (rank-0 active gap)
 **Generated:** 2026-11-29T00:42:31Z
-**Refreshed:** 2026-11-29T00:47:48Z (re-verified THIS refresh, no state change: `check_handoff_heavywork_gate.py` exit 0 `heavy_session=session_20261128T152731Z session_ok=True root=500/500 reason=OK`; `tests.test_gap_tracka_campaign_gate` 6/6; `check_ironflow_cache_integrity.py` 48 objects / 0 failures; deps importable [numpy 2.5.5 / pandas 3.1.1 / scipy 1.18.1 / pyarrow 26.0.1]; frontier rank-0 = FCLR-GAP-TRACKA-01-20261128T163300Z READY_EXECUTE / ACTIVE / blockers None; latest disk session session_20261128T152731Z still predates campaign start 20261128T163300Z so gate is green ONLY via the intentional grandfather — the next session UTC > 163300Z is forced through the full binder.)
+**Refreshed:** 2026-11-29T00:48:28Z (re-verified THIS refresh, no state change: `check_handoff_heavywork_gate.py` exit 0 `heavy_session=session_20261128T152731Z session_ok=True root=500/500 reason=OK`; `tests.test_gap_tracka_campaign_gate` 6/6; `check_ironflow_cache_integrity.py` 48 objects / 0 failures; deps importable [numpy 2.5.5 / pandas 3.1.1 / scipy 1.18.1 / pyarrow 26.0.1]; frontier rank-0 = FCLR-GAP-TRACKA-01-20261128T163300Z READY_EXECUTE / ACTIVE / blockers None; latest disk session session_20261128T152731Z still predates campaign start 20261128T163300Z so gate is green ONLY via the intentional grandfather — the next session UTC > 163300Z is forced through the full binder.)
 **Program Status:** ACTIVE_GAP_UNBLOCKED — PRIORITY_WORK_AVAILABLE
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
@@ -101,7 +101,7 @@ Half 1 volatility exhausted. Track B modeled boundary-breach NOT_SUPPORTED.
 ---
 
 ## BOTTLENECKS REMOVED / RESOLVED (this refresh, 00:47:48Z)
-✅ **Re-verified green at 00:47:48Z (this refresh, no state change):** `python
+✅ **Re-verified green at 00:48:28Z (this refresh, no state change):** `python
 scripts/check_handoff_heavywork_gate.py` → exit 0
 (`heavy_session=session_20261128T152731Z session_ok=True root=500/500 reason=OK`);
 `python -m unittest tests.test_gap_tracka_campaign_gate -v` → 6/6 green;
