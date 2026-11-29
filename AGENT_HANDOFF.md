@@ -274,7 +274,7 @@ session, emitting every artifact named above, reusing the STARTER KIT harness.
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-29T02:27:41Z
+**Timestamp:** 2026-11-29T02:29:46Z
 **AGENT HANDOFF:** AGENT_HANDOFF.md (single durable handoff, v6.28 — this file is the one source of truth; do not consult `handoff_archive/` for current state)
 **Latest recorded session (grandfathered, pre-campaign):** session_20261128T152731Z (gate exit 0; it predates campaign start 20261128T163300Z)
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
