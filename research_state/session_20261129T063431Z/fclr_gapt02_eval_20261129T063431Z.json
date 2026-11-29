@@ -1,0 +1,92 @@
+{
+  "experiment_id": "FCLR-GAP-TRACKA-02",
+  "session_id": "session_20261129T063431Z",
+  "session_utc": "20261129T063431Z",
+  "status": "CONFIRMATORY_COMPLETE",
+  "holdout_opened": true,
+  "design": "walk_forward_cross_sectional_rankic_3block",
+  "n_forecasts": 2160,
+  "n_test_blocks": 3,
+  "n_coins": 9,
+  "universe": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "BNB",
+    "XRP",
+    "AVAX",
+    "DOGE",
+    "LINK",
+    "SUI"
+  ],
+  "target": "target_next_liq_notional_24h_usd",
+  "estimand": "cross-sectional rank-IC of open-interest-conditioned funding signal vs RV+OI baseline",
+  "metrics": {
+    "baseline": {
+      "mean_rankic": 0.8153601275435255
+    },
+    "candidate": {
+      "mean_rankic": 0.8153949629996733
+    }
+  },
+  "rankic_difference_candidate_minus_baseline": 3.483545614779704e-05,
+  "materiality_floor_rankic": 0.005,
+  "materiality_met": false,
+  "paired_bootstrap": {
+    "diff_mean": 3.5584131334706115e-05,
+    "ci_low": -5.401234567901231e-05,
+    "ci_high": 0.00013911535674034013,
+    "n_reps": 2000,
+    "block_size": 24,
+    "seed": 20261129
+  },
+  "ci_supports_improvement": false,
+  "holm_rejected_any_block": false,
+  "holm_per_block": [
+    false,
+    false,
+    false
+  ],
+  "block_pvals": [
+    0.1,
+    0.025,
+    0.1
+  ],
+  "temporal_stable": false,
+  "per_block": [
+    {
+      "block": 1,
+      "window": [
+        "2025-12-07T00:00:00Z",
+        "2026-01-05T23:59:59Z"
+      ],
+      "n_hours": 720,
+      "n_coin_hours": 6480,
+      "mean_rankic_baseline": 0.8187073654670762,
+      "mean_rankic_candidate": 0.8187073654670762
+    },
+    {
+      "block": 2,
+      "window": [
+        "2026-01-12T00:00:00Z",
+        "2026-02-10T23:59:59Z"
+      ],
+      "n_hours": 720,
+      "n_coin_hours": 6480,
+      "mean_rankic_baseline": 0.8085925442487363,
+      "mean_rankic_candidate": 0.8087433469134764
+    },
+    {
+      "block": 3,
+      "window": [
+        "2026-02-17T00:00:00Z",
+        "2026-03-18T23:59:59Z"
+      ],
+      "n_hours": 720,
+      "n_coin_hours": 6480,
+      "mean_rankic_baseline": 0.8187804729147637,
+      "mean_rankic_candidate": 0.8187341766184673
+    }
+  ],
+  "verdict": "NOT_SUPPORTED"
+}

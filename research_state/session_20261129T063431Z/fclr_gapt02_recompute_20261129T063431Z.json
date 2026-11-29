@@ -1,0 +1,37 @@
+{
+  "experiment_id": "FCLR-GAP-TRACKA-02",
+  "session_id": "session_20261129T063431Z",
+  "session_utc": "20261129T063431Z",
+  "all_checks_match": true,
+  "n_checks": 10,
+  "checks": {
+    "experiment_id_matches": true,
+    "session_id_matches": true,
+    "n_forecasts_matches": true,
+    "baseline_mean_rankic_matches": true,
+    "candidate_mean_rankic_matches": true,
+    "rankic_diff_matches": true,
+    "verdict_matches": true,
+    "status_matches": true,
+    "holdout_opened_matches": true,
+    "finite_headline": true
+  },
+  "recomputed": {
+    "mean_rankic_baseline": 0.8153601275435254,
+    "mean_rankic_candidate": 0.8153949629996733,
+    "rankic_difference_candidate_minus_baseline": 3.483545614790806e-05,
+    "n_valid_hours": 2160,
+    "n_coins": 9,
+    "n_test_blocks": 3
+  },
+  "canonical": {
+    "mean_rankic_baseline": 0.8153601275435255,
+    "mean_rankic_candidate": 0.8153949629996733,
+    "rankic_difference_candidate_minus_baseline": 3.483545614779704e-05,
+    "n_forecasts": 2160,
+    "verdict": "NOT_SUPPORTED"
+  },
+  "tolerance": 1e-06,
+  "holdout_opened": true,
+  "sealed_holdout_read": false
+}

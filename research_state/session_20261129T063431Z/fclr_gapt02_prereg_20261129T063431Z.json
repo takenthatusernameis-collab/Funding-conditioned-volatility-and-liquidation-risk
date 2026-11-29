@@ -1,0 +1,46 @@
+{
+  "experiment_id": "FCLR-GAP-TRACKA-02",
+  "session_id": "session_20261129T063431Z",
+  "session_utc": "20261129T063431Z",
+  "frozen_before_outcomes": true,
+  "decision_frozen_before_outcomes": true,
+  "outcome_data_inspected_before_freeze": false,
+  "campaign": "FCLR-GAP-TRACKA-02-20261129T063025Z",
+  "repository": "Funding-conditioned-volatility-and-liquidation-risk",
+  "half": "Half-2 liquidation-risk",
+  "estimand": "cross-sectional rank-IC of an open-interest-conditioned funding signal for next-24h observed liquidation intensity, vs an RV + open-interest baseline",
+  "design": {
+    "kind": "walk_forward_cross_sectional_rankic_3block",
+    "train": ["2025-06-01T00:00:00Z", "2025-11-30T23:59:59Z"],
+    "test_blocks": [
+      ["2025-12-07T00:00:00Z", "2026-01-05T23:59:59Z"],
+      ["2026-01-12T00:00:00Z", "2026-02-10T23:59:59Z"],
+      ["2026-02-17T00:00:00Z", "2026-03-18T23:59:59Z"]
+    ],
+    "n_test_blocks": 3,
+    "universe": ["BTC", "ETH", "SOL", "BNB", "XRP", "AVAX", "DOGE", "LINK", "SUI"],
+    "n_coins": 9,
+    "market_suffix": "-PERP",
+    "cache": "research_state/data_cache/ironflow_bulk",
+    "datasets": ["candles_1h", "funding", "open_interest", "liquidations"],
+    "coverage": "2025-05..2026-04 (train 2025-06..2025-11; test blocks within 2025-12..2026-03)",
+    "sealed_holdout": "2026-05..2026-10 (never read / never scored)",
+    "target": "target_next_liq_notional_24h_usd",
+    "target_definition": "sum of observed liquidation notional_usd over (t, t+24h] per coin, hourly resample",
+    "signal_baseline": "standardized(log(rv24h) + log(open_interest_usd)) using train-only mean/std",
+    "signal_candidate": "standardized(log(rv24h) + log(open_interest_usd) + signed_funding_rate * log1p(open_interest_usd)) using train-only mean/std",
+    "rankic": "hourly Spearman rank correlation between signal and target across the 9 coins (coins with valid target only)",
+    "aggregation": "mean hourly rank-IC per model per block; paired difference candidate - baseline across test hours",
+    "inference": "paired block bootstrap over test hours (block=24h, 2000 replicates, seed 20261129), 95% CI of the difference",
+    "multiplicity": "Holm FWER across the declared family {baseline vs candidate} x {3 blocks} = 3 contrasts",
+    "materiality_floor_rankic": 0.005,
+    "normalization": "train-only means/stds; no forward fill; missing remains missing",
+    "leakage": "causal features only (data ending no later than t); target begins t+1; no same-bar leakage; 24h purge/embargo at block boundaries",
+    "holdout_opened": true
+  },
+  "verdict_rule": "PROMOTED if candidate mean rank-IC > baseline mean rank-IC, paired block-bootstrap 95% CI of (cand - base) excludes 0 on the high side, and Holm-adjusted result supports improvement across the family; otherwise NOT_SUPPORTED; INCONCLUSIVE if insufficient valid rows",
+  "materiality_note": "No QLIKE floor applies to this rank-IC estimand; the frozen practical materiality floor is +0.005 rank-IC points",
+  "artifact_hash_assertions": {
+    "source_registry_sha256": "PLACEHOLDER_TO_BE_FILLED_BY_EVAL"
+  }
+}
