@@ -1,17 +1,17 @@
 # AGENT HANDOFF — FCLR-FINAL-HOLDOUT-01-20261129T201453Z (ACTIVE, MACHINE-ENFORCED)
-**Generated:** 2026-11-29T20:14:53Z
+**Generated:** 2026-11-29T21:07:28Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
-**Supersedes:** every prior `AGENT_HANDOFF*.md` (including v7.7 which declared the program closed). Do not consult the archive for current state.
+**Supersedes:** every prior `AGENT_HANDOFF*.md` (including the `CLOSED_TERMINAL` `AGENT_HANDOFF_20261129T202102Z.md`, now archived as `handoff_archive/AGENT_HANDOFF_20261129T202102Z.superseded.md`, and v7.7 which declared the program closed). Do not consult the archive for current state. There is exactly ONE durable handoff: this file.
 
 ---
 
 ## 0. INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-29T20:14:53Z
+**Timestamp:** 2026-11-29T21:07:28Z
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
 **Active enforced campaign:** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` (bound in `scripts/check_handoff_heavywork_gate.py` → `final_holdout` family; a post-start session that does not emit the full artifact set in §7 FAILS the gate).
-**Verified current gate state (this refresh, 2026-11-29T20:14:53Z):** `python scripts/check_handoff_heavywork_gate.py` → **PASS (exit 0)**; deps numpy/pandas/scipy/pyarrow importable; regression pins green (see §4); root `research_state/` md+json at EXACTLY 500/500 cap; latest on-disk heavy session `session_20261129T181533Z` (the FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 development-panel closure).
+**Verified current gate state (this refresh, 21:07:28Z):** `python scripts/check_handoff_heavywork_gate.py` → **PASS (exit 0)**; deps numpy/pandas/scipy/pyarrow importable; regression pins green (see §4); root `research_state/` md+json at EXACTLY 500/500 cap; latest on-disk heavy session `session_20261129T181533Z` (the FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 development-panel closure).
 **Latest completed heavy session:** `session_20261129T181533Z` (UTC 20261129T181533Z) — FCLR-PROGRAM-CLOSURE-SYNTHESIS-01: 14-artifact structural closure + 16-experiment Holm meta-analysis (all adjusted p=1.0, zero surviving claims) + independent stdlib recompute (25/25) across BOTH source families. Verdict NOT_SUPPORTED; `program_status:COMPLETE`. **See the critical caveat in §1 — this closure is NOT a valid terminal state.**
 
 **Your job (the single highest-value next task — heavy, mandatory, non-optional):**
@@ -70,10 +70,11 @@ Integrity: Ironflow_bulk 48/48 objects sha256 OK (`scripts/check_ironflow_cache_
 
 ---
 
-## 4. BOTTLENECKS — SCAN RESULT (this generation, 20:14:53Z)
+## 4. BOTTLENECKS — SCAN RESULT (this generation, 21:07:28Z)
 
+✅ **Contradictory-handoff bottleneck REMOVED** — `AGENT_HANDOFF_20261129T202102Z.md` declared `CLOSED_TERMINAL` and diverted future agents to alternative-liquidation-source hunting, directly contradicting this single durable handoff. It is now archived as `handoff_archive/AGENT_HANDOFF_20261129T202102Z.superseded.md`. One handoff, one direction.
 ✅ **Terminal-COMPLETE bottleneck REMOVED** — the prior handoff/frontier declared the program `COMPLETE`/`NOT_SUPPORTED` and told future agents to "keep the gate green and stop." That institutionalized avoidance and left the §14 final holdout unscored. Replaced by the enforced FCLR-FINAL-HOLDOUT-01 campaign (rank-0 now ACTIVE).
-✅ **Machine-enforced (not prose)** — `scripts/check_handoff_heavywork_gate.py` now binds `FCLR-FINAL-HOLDOUT-01-<UTC>` → `final_holdout` family. Once any `session_<UTC>` with UTC > `20261129T201453Z` exists, the gate REQUIRES the 13-artifact package (§7) or exits non-zero. A trigger-only / prose-only / audit-only / prereg-only / verify-and-stop / refresh-only session FAILS closed. Verified in tmp: post-start trigger-only session → `required:true`, 12 missing artifacts, gate fails; full valid package → pass.
+✅ **Machine-enforced (not prose)** — `scripts/check_handoff_heavywork_gate.py` now binds `FCLR-FINAL-HOLDOUT-01-<UTC>` → `final_holdout` family. Once any `session_<UTC>` with UTC > `20261129T201453Z` exists, the gate REQUIRES the 13-artifact package (§7) or exits non-zero. A trigger-only / prose-only / audit-only / prereg-only / verify-and-stop / refresh-only session FAILS closed.
 ✅ **Single durable handoff** — this file at repo root; archive holds prior dated copies (not authoritative).
 ✅ **No blocked sessions** — no BLOCKED/HOLD items; `resume_triggers: []`; `blockers: None`.
 ✅ **Dependency bottleneck pre-cleared** — numpy/pandas/scipy/pyarrow importable. Re-run `pip install -r requirements.txt` only if container fresh.
@@ -148,7 +149,7 @@ Create ONE fresh `research_state/session_<UTC>/` with UTC > `20261129T201453Z` a
 
 **The only path to a green-with-progress gate:** score the sealed holdout and emit the §7 package. After that session, the holdout is permanently inspected; the program may then be honestly closed with the holdout verdict on record.
 
-**Timestamp:** 2026-11-29T20:14:53Z
-**Handoff Version:** 8.0 (Terminal-COMPLETE bottleneck removed; FCLR-FINAL-HOLDOUT-01 enforced at 2026-11-29T20:14:53Z. Gate re-run PASS/exit 0, deps importable, regression pins green, root 500/500. The prior closure (`session_20261129T181533Z`) is the latest completed heavy session but is development-panel only; the sealed ironflow holdout 2026-05..2026-10 is the mandatory next heavy work. Single durable handoff at repo root.)
+**Timestamp:** 2026-11-29T21:07:28Z
+**Handoff Version:** 8.1 (Conflicting CLOSED_TERMINAL `AGENT_HANDOFF_20261129T202102Z.md` archived; single durable handoff restored. FCLR-FINAL-HOLDOUT-01 enforced at 2026-11-29T201453Z. Gate re-run PASS/exit 0, deps importable, regression pins green, root 500/500. The prior closure (`session_20261129T181533Z`) is the latest completed heavy session but is development-panel only; the sealed ironflow holdout 2026-05..2026-10 is the mandatory next heavy work.)
 
 (End of file)
