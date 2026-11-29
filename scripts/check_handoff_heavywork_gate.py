@@ -620,6 +620,38 @@ PROGRAM_CLOSURE_REQUIRED = (
     ("trigger_check_", ".json"),
 )
 
+# FCLR-PROGRAM-CLOSURE-SYNTHESIS hardening: comprehensive structural closure
+# across BOTH admissible source families (ironflow_bulk/Hyperliquid + Binance
+# public archive). After this campaign starts, a post-start session must emit
+# the complete synthesis artifact set under one fresh session_<UTC>/ with no
+# zero-byte placeholders: source registry (json+md), outcome-blind prereg freeze
+# (json+md), heavy meta-synthesis (py+json+md) with Holm family-wise meta-
+# analysis, effect-size forest, per-estimand verdict table, frontier-exhaustion
+# audit proving RESEARCH_PROMPT.md §16 criterion met (8+ routes x 2 families),
+# negative-results preservation (json+md), independent stdlib recompute (py+json),
+# gate-critical evidence_audit alias (json+md), and non-empty trigger check.
+# A trigger-only, prose-only, audit-only, prereg-only, verify-and-stop, or
+# arbitrary recompute_* session fails closed.
+PROGRAM_CLOSURE_SYNTHESIS_CAMPAIGN_RE = re.compile(
+    r"FCLR-PROGRAM-CLOSURE-SYNTHESIS-(\d+)-(\d{8}T\d{6}Z)"
+)
+PROGRAM_CLOSURE_SYNTHESIS_REQUIRED = (
+    ("fclr_program_closure_source_registry_", ".json"),
+    ("fclr_program_closure_source_registry_", ".md"),
+    ("fclr_program_closure_prereg_", ".json"),
+    ("fclr_program_closure_prereg_", ".md"),
+    ("fclr_program_closure_synthesis_", ".py"),
+    ("fclr_program_closure_synthesis_", ".json"),
+    ("fclr_program_closure_synthesis_", ".md"),
+    ("fclr_program_closure_recompute_", ".py"),
+    ("fclr_program_closure_recompute_", ".json"),
+    ("fclr_program_closure_evidence_audit_", ".json"),
+    ("fclr_program_closure_evidence_audit_", ".md"),
+    ("evidence_audit_", ".json"),
+    ("evidence_audit_", ".md"),
+    ("trigger_check_", ".json"),
+)
+
 # FCLR-VOL-BROAD-01 hardening: the repository name leads with
 # "Funding-conditioned-volatility", yet every leakage-robust volatility null
 # (FCLR-011, FCLR-PANEL-FE-001) was established on a 5-coin panel. The broad
@@ -1889,6 +1921,87 @@ def _program_closure_state(handoff_text: str, latest_sid: str | None,
     required = [f"{prefix}<UTC>{suffix}" for prefix, suffix in PROGRAM_CLOSURE_REQUIRED]
     out["required_artifacts"] = required
     for label, (prefix, suffix) in zip(required, PROGRAM_CLOSURE_REQUIRED):
+        matches = sorted(
+            f for f in latest_files if f.startswith(prefix) and f.endswith(suffix)
+        )
+        if not matches:
+            out["missing_required_artifacts"].append(label)
+            continue
+        if not any(_nonempty(name) for name in matches):
+            out["empty_required_artifacts"].append(label)
+    out["has_trigger_check"] = any(
+        f.startswith("trigger_check_") and f.endswith(".json") and _nonempty(f)
+        for f in latest_files
+    )
+    out["has_evidence_audit_alias"] = any(
+        f.startswith("evidence_audit_") and f.endswith(".json") and _nonempty(f)
+        for f in latest_files
+    )
+    out["pass"] = (
+        not out["missing_required_artifacts"]
+        and not out["empty_required_artifacts"]
+        and out["has_trigger_check"]
+        and out["has_evidence_audit_alias"]
+    )
+    return out
+
+
+def _program_closure_synthesis_state(handoff_text: str, latest_sid: str | None,
+                                     latest_files: list[str],
+                                     latest_dir: Path | None = None) -> dict:
+    """Return FCLR-PROGRAM-CLOSURE-SYNTHESIS non-avoidance state.
+
+    Comprehensive structural closure across BOTH admissible source families
+    (ironflow_bulk/Hyperliquid + Binance public archive). After this campaign
+    starts, a post-start session must emit the complete synthesis artifact set
+    under one fresh session_<UTC>/ with no zero-byte placeholders: source
+    registry (json+md), outcome-blind prereg freeze (json+md), heavy
+    meta-synthesis (py+json+md) with Holm family-wise meta-analysis, effect-size
+    forest, per-estimand verdict table, frontier-exhaustion audit proving
+    RESEARCH_PROMPT.md §16 criterion met (8+ routes x 2 families),
+    negative-results preservation (json+md), independent stdlib recompute
+    (py+json), gate-critical evidence_audit alias (json+md), and non-empty
+    trigger check. A trigger-only, prose-only, audit-only, prereg-only,
+    verify-and-stop, or arbitrary recompute_* session fails closed. Sessions
+    predating the campaign start are grandfathered so the handoff refresh that
+    first announces the campaign stays green.
+    """
+    out = {
+        "campaign_id": None,
+        "campaign_start_utc": None,
+        "required": False,
+        "required_artifacts": [],
+        "missing_required_artifacts": [],
+        "empty_required_artifacts": [],
+        "has_trigger_check": False,
+        "has_evidence_audit_alias": False,
+        "pass": True,
+    }
+    m = PROGRAM_CLOSURE_SYNTHESIS_CAMPAIGN_RE.search(handoff_text or "")
+    if not m:
+        return out
+    campaign_num = int(m.group(1))
+    campaign_start = m.group(2)
+    out["campaign_id"] = (
+        f"FCLR-PROGRAM-CLOSURE-SYNTHESIS-{campaign_num:02d}-{campaign_start}"
+    )
+    out["campaign_start_utc"] = campaign_start
+    if not latest_sid:
+        return out
+    latest_utc = latest_sid.removeprefix("session_")
+    if latest_utc <= campaign_start:
+        return out
+    out["required"] = True
+
+    def _nonempty(name: str) -> bool:
+        if not latest_dir or not latest_dir.exists():
+            return False
+        p = latest_dir / name
+        return p.is_file() and p.stat().st_size > 0
+
+    required = [f"{prefix}<UTC>{suffix}" for prefix, suffix in PROGRAM_CLOSURE_SYNTHESIS_REQUIRED]
+    out["required_artifacts"] = required
+    for label, (prefix, suffix) in zip(required, PROGRAM_CLOSURE_SYNTHESIS_REQUIRED):
         matches = sorted(
             f for f in latest_files if f.startswith(prefix) and f.endswith(suffix)
         )
@@ -4368,6 +4481,7 @@ def check(repo: Path = REPO) -> dict:
         "liq_xsec_broad": None,
         "broad_ts_01": None,
         "program_closure": None,
+        "program_closure_synthesis": None,
         "vol_broad": None,
         "vol_corr": None,
         "vol_stress": None,
@@ -5056,6 +5170,33 @@ def check(repo: Path = REPO) -> dict:
                 if not pc["has_evidence_audit_alias"]:
                     payload["failures"].append(
                         f"PROGRAM_CLOSURE_EVIDENCE_AUDIT_ALIAS_MISSING:{latest_sid}"
+                    )
+
+            # FCLR-PROGRAM-CLOSURE-SYNTHESIS: after the comprehensive structural
+            # closure campaign starts, require the complete synthesis artifact set
+            # under one fresh session_<UTC>/ with no zero-byte placeholders.
+            pcs = _program_closure_synthesis_state(
+                text, latest_sid, latest_info["files"], latest_sdir
+            )
+            payload["program_closure_synthesis"] = pcs
+            if pcs["required"]:
+                if pcs["missing_required_artifacts"]:
+                    payload["failures"].append(
+                        "PROGRAM_CLOSURE_SYNTHESIS_ARTIFACTS_MISSING:"
+                        + ",".join(pcs["missing_required_artifacts"])
+                    )
+                if pcs["empty_required_artifacts"]:
+                    payload["failures"].append(
+                        "PROGRAM_CLOSURE_SYNTHESIS_ARTIFACTS_EMPTY:"
+                        + ",".join(pcs["empty_required_artifacts"])
+                    )
+                if not pcs["has_trigger_check"]:
+                    payload["failures"].append(
+                        f"PROGRAM_CLOSURE_SYNTHESIS_TRIGGER_CHECK_MISSING:{latest_sid}"
+                    )
+                if not pcs["has_evidence_audit_alias"]:
+                    payload["failures"].append(
+                        f"PROGRAM_CLOSURE_SYNTHESIS_EVIDENCE_AUDIT_ALIAS_MISSING:{latest_sid}"
                     )
 
             # FCLR-VOL-BROAD-01: after the broad-panel funding-conditioned
