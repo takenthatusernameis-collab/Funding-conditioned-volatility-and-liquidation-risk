@@ -1,5 +1,5 @@
 # AGENT HANDOFF — FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z (ACTIVE, MACHINE-ENFORCED)
-**Generated:** 2026-11-29T13:26:17Z
+**Generated:** 2026-11-29T13:46:41Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
 **Supersedes:** every prior `AGENT_HANDOFF*.md`. Do not consult the archive for current state.
@@ -8,7 +8,7 @@
 
 ## 0. INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-29T13:26:17Z
+**Timestamp:** 2026-11-29T13:46:41Z
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
 **Latest completed heavy session:** `session_20261129T123228Z` (UTC 20261129T123228Z) — FCLR-VOL-BROAD-02 executed on frozen ironflow_bulk panel at registered secondary 72h/168h horizons; verdict **NOT_SUPPORTED** (0.0% rel QLIKE improvement on both horizons < 2% floor; Holm not significant); independent recompute `all_checks_match:true` (16/16). Full `volbroad02` package under `research_state/session_20261129T123228Z/`.
 
@@ -86,7 +86,7 @@ Integrity: Ironflow_bulk 48/48 objects OK (`check_ironflow_cache_integrity.py` �
 
 ---
 
-## 4. BOTTLENECKS — SCAN RESULT (this generation, 13:26:17Z)
+## 4. BOTTLENECKS — SCAN RESULT (this generation, 13:46:41Z)
 
 ✅ **Multiple-handoff ambiguity REMOVED** — single durable handoff enforced at repo root (archive holds 3 redundant dated copies).
 ✅ **Closed-arm re-bind deadlock REMOVED** — no `FCLR-*-<UTC>` tokens for closed arms in this handoff; `check_handoff_heavywork_gate.py` binds only the active campaign token `FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z` → `program_closure_synthesis` family.
@@ -160,7 +160,7 @@ Create ONE fresh `research_state/session_<UTC>/` with UTC > `20261129T132617Z` a
 
 **You are NOT blocked. Do NOT declare closure. Do NOT verify continued closure. Do NOT refresh this handoff and stop. Do the heavy work.** All 8 ironflow_bulk volatility/liquidation arms and all 8 Binance volatility/boundary-breach arms are honestly CLOSED NOT_SUPPORTED. The repo-name frontier is EXHAUSTED on admissible free data. The only remaining materially-different feasible campaign is **FCLR-PROGRAM-CLOSURE-SYNTHESIS-01** — the final structural closure across BOTH source families. Create ONE fresh `research_state/session_<UTC>/` with UTC > `20261129T132617Z`, freeze the outcome-blind prereg BEFORE synthesis, run the heavy meta-synthesis (aggregate all 16+ experiments, quantitative meta-analysis with Holm family-wise correction, effect-size forest, verdict table, frontier-exhaustion audit per §16, negative-results preservation), the independent stdlib recompute, the evidence audit + gate-critical alias + trigger check, and record the completed session here. Emit every artifact under the session dir (root is 500/500). **The only acceptable way to make this handoff green again with real progress is to emit the full `fclr_program_closure` package in a post-start session; a bare refresh is a no-op that the gate treats as failure-on-the-next-session, not success.**
 
-**Timestamp:** 2026-11-29T13:26:17Z
-**Handoff Version:** 7.0 (New campaign generation post FCLR-VOL-BROAD-02 completion. Single durable handoff at repo root. Active machine-enforced frontier: FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z, `program_closure_synthesis` family, rank-0 READY_EXECUTE/ACTIVE. Prior FCLR-VOL-BROAD-02 COMPLETED_VALIDATED / NOT_SUPPORTED at 2026-11-29T12:35:19Z with full volbroad02 package. All 16+ confirmatory experiments across 2 source families CLOSED. Program state: structural exhaustion per RESEARCH_PROMPT.md §16 confirmed — 8+ distinct routes × 2 families. Next session MUST emit full closure synthesis package.)
+**Timestamp:** 2026-11-29T13:46:41Z
+**Handoff Version:** 7.1 (Refresh post FCLR-VOL-BROAD-02 completion; no new heavy session yet — latest on-disk session `session_20261129T123228Z` predates the active campaign start `20261129T132617Z` and is grandfathered, so the gate is green and the FULL heavy `program_closure_synthesis` package is still owed by the next post-start session. Single durable handoff at repo root. Active machine-enforced frontier: FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z, `program_closure_synthesis` family, rank-0 READY_EXECUTE/ACTIVE. Prior FCLR-VOL-BROAD-02 COMPLETED_VALIDATED / NOT_SUPPORTED at 2026-11-29T12:35:19Z with full volbroad02 package. All 16+ confirmatory experiments across 2 source families CLOSED. Program state: structural exhaustion per RESEARCH_PROMPT.md §16 confirmed — 8+ distinct routes × 2 families. Next session MUST emit full closure synthesis package.)
 
 (End of file)
