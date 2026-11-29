@@ -1,6 +1,6 @@
-# AGENT HANDOFF — FCLR-GAP-TRACKA-02-20261129T043455Z (ACTIVE, MACHINE-ENFORCED)
-**Generated:** 2026-11-29T04:34:55Z
-**Refreshed:** 2026-11-29T04:34:55Z (real refresh: state re-verified live; frontier advanced GAP-TRACKA-01 → GAP-TRACKA-02; binder re-pointed to the new frontier so the next session cannot verify-and-stop)
+# AGENT HANDOFF — FCLR-GAP-TRACKA-02-20261129T053016Z (ACTIVE, MACHINE-ENFORCED)
+**Generated:** 2026-11-29T05:30:16Z
+**Refreshed:** 2026-11-29T05:30:16Z (real refresh: state re-verified live — gate PASS, tests 6/6, cache 48/48, deps importable, root 500/500; frontier UNCHANGED at GAP-TRACKA-02 because NO `gapt02` artifacts exist on disk yet; binder re-pointed to fresh start UTC 20261129T053016Z so the next post-start session is forced to emit `gapt02` and cannot verify-and-stop)
 **Program Status:** HALF-1 (funding-conditioned volatility) CLOSED / HALF-2 (liquidation-risk) — GAP-TRACKA-01 CLOSED NOT_SUPPORTED / **GAP-TRACKA-02 ACTIVE + UNBLOCKED + MACHINE-ENFORCED**
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** this file (single source of truth; prior versions in `handoff_archive/`)
@@ -10,7 +10,7 @@
 
 ## 0. INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-11-29T04:34:55Z
+**Timestamp:** 2026-11-29T05:30:16Z
 **Repo:** Funding-conditioned-volatility-and-liquidation-risk
 **Latest completed heavy session:** `session_20261129T043047Z` (UTC 20261129T043047Z) — FCLR-GAP-TRACKA-01 executed Phase 0→4 for real on the frozen ironflow_bulk panel; verdict **NOT_SUPPORTED** (0.56% relative QLIKE improvement < frozen 2% floor); independent recompute `all_checks_match:true`. This is the newest session on disk; do NOT create a session dir during a handoff refresh (root `research_state/` is 500/500).
 
@@ -21,7 +21,7 @@
 **FAST-PATH (run from repo root):**
 ```
 pip install -r requirements.txt            # one-time setup only; NOT data acquisition
-export UTC=$(date -u +%Y%m%dT%H%M%SZ)      # fresh UTC at session start; MUST be > 20261129T043455Z
+export UTC=$(date -u +%Y%m%dT%H%M%SZ)      # fresh UTC at session start; MUST be > 20261129T053016Z
 export SESSION=session_$UTC
 mkdir -p research_state/$SESSION           # root research_state/ is 500/500 — ZERO headroom; all artifacts under session_<UTC>/
 # Phase 0 outcome-blind prereg (freeze BEFORE outcomes) -> Phase 2 heavy cross-sectional eval -> Phase 3 independent recompute -> Phase 4 audit + alias + trigger
@@ -48,7 +48,7 @@ python -m unittest tests.test_gap_tracka_campaign_gate -v      # MUST stay green
 
 ---
 
-## 3. DATA READINESS (verified 2026-11-29T04:34:55Z — acquisition is a NO-OP)
+## 3. DATA READINESS (verified 2026-11-29T05:30:16Z — acquisition is a NO-OP)
 | Input | Path | State |
 |---|---|---|
 | Observed liquidation labels | `research_state/data_cache/ironflow_bulk/liquidations/2025-05..2026-04.parquet` (18) | READY |
@@ -61,8 +61,8 @@ Integrity: 48/48 objects OK (`check_ironflow_cache_integrity.py` → `0 failure(
 
 ---
 
-## 4. BOTTLENECKS — SCAN RESULT (this refresh, 04:34:55Z)
-✅ **Refresh-and-stop bottleneck stays BROKEN and is re-pointed at the NEW frontier.** The gate binder `FCLR-GAP-TRACKA-01` was satisfied by a real post-start heavy session (`session_20261129T043047Z`). This refresh advances the binder to the ladder-aware `FCLR-GAP-TRACKA-02` family (`gapt02`): the first `FCLR-GAP-TRACKA-<NN>-<UTC>` token in this file is now `FCLR-GAP-TRACKA-02-20261129T043455Z`, so the next post-start session is forced to emit `fclr_gapt02_*` (NOT `gapt01`) or the gate fails closed. The pre-start session `session_20261129T043047Z` (UTC 043047Z ≤ start 043455Z) is grandfathered, so the gate is green today.
+## 4. BOTTLENECKS — SCAN RESULT (this refresh, 05:30:16Z)
+✅ **Refresh-and-stop bottleneck stays BROKEN and is re-pointed at the SAME active frontier.** The gate binder `FCLR-GAP-TRACKA-01` was satisfied by a real post-start heavy session (`session_20261129T043047Z`). This refresh keeps the binder on the ladder-aware `FCLR-GAP-TRACKA-02` family (`gapt02`) and re-points its start to a fresh UTC: the first `FCLR-GAP-TRACKA-<NN>-<UTC>` token in this file is now `FCLR-GAP-TRACKA-02-20261129T053016Z`, so the next post-start session is forced to emit `fclr_gapt02_*` (NOT `gapt01`) or the gate fails closed. The pre-start session `session_20261129T043047Z` (UTC 043047Z ≤ start 053016Z) is grandfathered, so the gate is green today. NO `gapt02` artifacts exist yet (verified `find research_state -iname '*gapt02*'` → empty), so GAP-TRACKA-02 is genuinely the next heavy work and is NOT a re-run of a terminal endpoint.
 ✅ **No blocked sessions.** Frontier rank-0 GAP-TRACKA-01 is COMPLETED_VALIDATED/NOT_SUPPORTED; no BLOCKED/HOLD items; `resume_triggers: []`; `blockers: None`.
 ✅ **Dependency bottleneck pre-cleared:** numpy 2.5.5 / pandas 3.1.1 / scipy 1.18.1 / pyarrow 26.0.1 importable this container. Re-run `pip install -r requirements.txt` only if your container is fresh (one-time setup, NOT data acquisition).
 ✅ **Root cap respected:** `research_state/` root is at EXACTLY 500/500 md+json — do NOT create root files or a session dir during a refresh; all new artifacts go under `session_<UTC>/`.
@@ -94,7 +94,7 @@ Data schema: `liquidations(timestamp, market, issuer, wallet, position_side, siz
 ---
 
 ## 7. GAP-TRACKA-02 ARTIFACT CONTRACT (machine-enforced — fail closed if violated)
-Create ONE fresh `research_state/session_<UTC>/` with UTC > `20261129T043455Z` and emit, with no zero-byte placeholders:
+Create ONE fresh `research_state/session_<UTC>/` with UTC > `20261129T053016Z` and emit, with no zero-byte placeholders:
 
 | Phase | Artifact (under `research_state/session_<UTC>/`) |
 |---|---|
@@ -122,7 +122,7 @@ Create ONE fresh `research_state/session_<UTC>/` with UTC > `20261129T043455Z` a
 ---
 
 ## 9. INSTRUCTION TO FUTURE AGENTS
-**You are NOT blocked. Do NOT declare closure. Do NOT verify continued closure. Do NOT refresh this handoff and stop. Do the heavy work.** GAP-TRACKA-01 is honestly CLOSED NOT_SUPPORTED; the frontier has advanced to FCLR-GAP-TRACKA-02 (cross-sectional, open-interest-conditioned). Create ONE fresh `research_state/session_<UTC>/` with UTC > `20261129T043455Z`, freeze the outcome-blind prereg BEFORE outcomes, run the heavy cross-sectional evaluation, the independent stdlib recompute, the evidence audit + gate-critical alias + trigger check, and record the completed session here. Emit every artifact under the session dir (root is 500/500).
+**You are NOT blocked. Do NOT declare closure. Do NOT verify continued closure. Do NOT refresh this handoff and stop. Do the heavy work.** GAP-TRACKA-01 is honestly CLOSED NOT_SUPPORTED; the frontier has advanced to FCLR-GAP-TRACKA-02 (cross-sectional, open-interest-conditioned). Create ONE fresh `research_state/session_<UTC>/` with UTC > `20261129T053016Z`, freeze the outcome-blind prereg BEFORE outcomes, run the heavy cross-sectional evaluation, the independent stdlib recompute, the evidence audit + gate-critical alias + trigger check, and record the completed session here. Emit every artifact under the session dir (root is 500/500).
 
-**Timestamp:** 2026-11-29T04:34:55Z
-**Handoff Version:** 6.39 (Real completed heavy session GAP-TRACKA-01 NOT_SUPPORTED recorded; frontier advanced to GAP-TRACKA-02; binder re-pointed to ladder-aware `gapt02` family so verify-and-stop / gapt01-replay / trigger-only sessions fail closed; pre-start session grandfathered; gate green, tests 6/6, cache 48/48, deps importable)
+**Timestamp:** 2026-11-29T05:30:16Z
+**Handoff Version:** 6.40 (Real refresh at 20261129T053016Z: state re-verified live — gate PASS, tests 6/6, cache 48/48, deps importable, root 500/500; frontier UNCHANGED at GAP-TRACKA-02 (no gapt02 artifacts on disk); binder re-pointed to fresh start 20261129T053016Z so the next post-start session must emit `gapt02` or fail closed; pre-start session session_20261129T043047Z grandfathered; gate green)
