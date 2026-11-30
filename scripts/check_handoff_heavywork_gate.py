@@ -494,6 +494,45 @@ LIVE_ARCHIVE_REQUIRED = (
     ("trigger_check_", ".json"),
 )
 
+# FCLR-VOL-OI-01 hardening: the repository name leads with
+# "Funding-conditioned-volatility". Every broad-panel funding-conditioned
+# volatility arm on the 342-coin ironflow_bulk panel (FCLR-VOL-BROAD-01/02,
+# CORR-01, STRESS-01, JUMP-01..04) conditioned ONLY on funding + price and
+# returned NOT_SUPPORTED; the only arms that ever used open interest + taker
+# flow (FCLR-LIVE-ARCHIVE-01..08) ran on a narrow 5-coin Binance archive and
+# are exhausted NOT_SUPPORTED. The one repo-name frontier never tested
+# confirmatory at broad scale is whether OPEN INTEREST + OBSERVED-LIQUIDATION
+# intensity features (both present on disk in ironflow_bulk for 342 coins,
+# 2025-05..2026-04) improve out-of-sample next-24h realized-variance (QLIKE)
+# forecasts beyond a funding+price HAR baseline. The prior handoff falsely
+# re-declared the already-terminal FCLR-LIVE-ARCHIVE-01 as "active", a
+# verify-and-stop / re-run-a-terminal-endpoint bottleneck. This binder removes
+# it: once this campaign starts, a post-start session cannot satisfy the gate
+# with a trigger-only, prose-only, source-probe-only, audit-only, prereg-only,
+# verify-and-stop, or arbitrary recompute_* session. It must emit the on-disk
+# source registry, the outcome-blind prereg freeze, the heavy broad-panel OI+liq
+# walk-forward evaluation triad (py+json+md), the independent stdlib recompute
+# (py+json), the evidence audit (json+md), the gate-critical evidence_audit_
+# alias (json), and a non-empty trigger check (json), with no zero-byte
+# placeholders. Sessions predating the campaign start are grandfathered so this
+# handoff refresh that first announces the campaign stays green.
+VOL_OI_CAMPAIGN_RE = re.compile(r"FCLR-VOL-OI-(\d+)-(\d{8}T\d{6}Z)")
+VOL_OI_REQUIRED = (
+    ("fclr_voloi01_source_registry_", ".json"),
+    ("fclr_voloi01_source_registry_", ".md"),
+    ("fclr_voloi01_prereg_", ".json"),
+    ("fclr_voloi01_prereg_", ".md"),
+    ("fclr_voloi01_eval_", ".py"),
+    ("fclr_voloi01_eval_", ".json"),
+    ("fclr_voloi01_eval_", ".md"),
+    ("fclr_voloi01_recompute_", ".py"),
+    ("fclr_voloi01_recompute_", ".json"),
+    ("fclr_voloi01_evidence_audit_", ".json"),
+    ("fclr_voloi01_evidence_audit_", ".md"),
+    ("evidence_audit_", ".json"),
+    ("trigger_check_", ".json"),
+)
+
 # FCLR-NEXT-SOURCE-VERIFY-01 hardening: the sole rank-0 campaign after the
 # frozen + reachable-archive frontiers are both exhausted. Once this campaign
 # starts (start UTC 20261122T013100Z), a post-start session cannot satisfy the
@@ -1056,6 +1095,7 @@ NEW_QUANT_PREFIXES = (
     "fclr_volcorr",         # FCLR-VOL-CORR broad-panel funding-extreme correction-time / hazard artifacts
     "fclr_volstress",       # FCLR-VOL-STRESS broad-panel funding-conditioned volatility-stress (tail-exceedance) artifacts
     "fclr_voljump",         # FCLR-VOL-JUMP broad-panel funding-conditioned signed-jump / semivariance-asymmetry artifacts
+    "fclr_voloi",           # FCLR-VOL-OI broad-panel open-interest + observed-liquidation funding-conditioned volatility artifacts
     "fclr_gapt",            # FCLR-GAP-TRACKA observed-liquidation confirmatory campaign artifacts
     "fclr_finalholdout",    # FCLR-FINAL-HOLDOUT sealed final-holdout confirmatory campaign artifacts
 )
@@ -3526,6 +3566,86 @@ def _live_archive_state(handoff_text: str, latest_sid: str | None,
     return out
 
 
+def _vol_oi_state(handoff_text: str, latest_sid: str | None,
+                  latest_files: list[str],
+                  latest_dir: Path | None = None) -> dict:
+    """Return FCLR-VOL-OI-01 non-avoidance state.
+
+    After the broad-panel open-interest + observed-liquidation funding-
+    conditioned volatility campaign starts, a post-start session cannot satisfy
+    the gate with a trigger-only, prose-only, source-probe-only, audit-only,
+    prereg-only, verify-and-stop, or arbitrary recompute_* session. It must emit
+    the on-disk source registry, the outcome-blind prereg freeze, the heavy
+    broad-panel OI+liq walk-forward evaluation triad (py+json+md), the
+    independent stdlib recompute (py+json), the evidence audit (json+md), the
+    gate-critical evidence_audit_ alias (json), and a non-empty trigger check
+    (json), with no zero-byte placeholders. Sessions predating the campaign
+    start are grandfathered so the handoff refresh that announces the campaign
+    stays green.
+    """
+    out = {
+        "campaign_id": None,
+        "campaign_start_utc": None,
+        "artifact_family": None,
+        "required": False,
+        "required_artifacts": [],
+        "missing_required_artifacts": [],
+        "empty_required_artifacts": [],
+        "has_trigger_check": False,
+        "pass": True,
+    }
+    m = VOL_OI_CAMPAIGN_RE.search(handoff_text or "")
+    if not m:
+        return out
+    campaign_start = m.group(2)
+    out["campaign_id"] = f"FCLR-VOL-OI-{m.group(1)}-{campaign_start}"
+    out["campaign_start_utc"] = campaign_start
+    if not latest_sid:
+        return out
+    latest_utc = latest_sid.removeprefix("session_")
+    if latest_utc <= campaign_start:
+        return out
+    out["required"] = True
+
+    def _nonempty(name: str) -> bool:
+        if not latest_dir or not latest_dir.exists():
+            return False
+        p = latest_dir / name
+        return p.is_file() and p.stat().st_size > 0
+
+    # Ladder-aware: bind the artifact family to the campaign number in the
+    # handoff (01 -> fclr_voloi01_*, 02 -> fclr_voloi02_*, ...).
+    tag = f"voloi{int(m.group(1)):02d}"
+    family = tuple(
+        (prefix.replace("fclr_voloi01_", f"fclr_{tag}_", 1), suffix)
+        if prefix.startswith("fclr_voloi01_")
+        else (prefix, suffix)
+        for prefix, suffix in VOL_OI_REQUIRED
+    )
+    required = [f"{prefix}<UTC>{suffix}" for prefix, suffix in family]
+    out["artifact_family"] = tag
+    out["required_artifacts"] = required
+    for label, (prefix, suffix) in zip(required, family):
+        matches = sorted(
+            f for f in latest_files if f.startswith(prefix) and f.endswith(suffix)
+        )
+        if not matches:
+            out["missing_required_artifacts"].append(label)
+            continue
+        if not any(_nonempty(name) for name in matches):
+            out["empty_required_artifacts"].append(label)
+    out["has_trigger_check"] = any(
+        f.startswith("trigger_check_") and f.endswith(".json") and _nonempty(f)
+        for f in latest_files
+    )
+    out["pass"] = (
+        not out["missing_required_artifacts"]
+        and not out["empty_required_artifacts"]
+        and out["has_trigger_check"]
+    )
+    return out
+
+
 def _next_source_verify_state(handoff_text: str, latest_sid: str | None,
                               latest_files: list[str],
                               latest_dir: Path | None = None) -> dict:
@@ -4718,6 +4838,7 @@ def check(repo: Path = REPO) -> dict:
         "vol_corr": None,
         "vol_stress": None,
         "vol_jump": None,
+        "vol_oi": None,
         "gap_tracka": None,
     }
 
@@ -5561,6 +5682,36 @@ def check(repo: Path = REPO) -> dict:
                 if not vj["has_trigger_check"]:
                     payload["failures"].append(
                         f"VOL_JUMP_TRIGGER_CHECK_MISSING:{latest_sid}"
+                    )
+
+            # FCLR-VOL-OI-01: after the broad-panel open-interest +
+            # observed-liquidation funding-conditioned volatility campaign
+            # starts, require the on-disk source registry + outcome-blind prereg
+            # freeze + HEAVY broad-panel OI+liq walk-forward evaluation triad +
+            # independent stdlib recompute + evidence audit + gate-critical
+            # evidence_audit_ alias + trigger check. Trigger-only, prose-only,
+            # source-probe-only, audit-only, prereg-only, verify-and-stop, and
+            # arbitrary recompute_* sessions and zero-byte placeholders fail
+            # closed, so a future session cannot re-run the terminal
+            # FCLR-LIVE-ARCHIVE endpoint or dodge the heavy OI+liq work.
+            vo = _vol_oi_state(
+                text, latest_sid, latest_info["files"], latest_sdir
+            )
+            payload["vol_oi"] = vo
+            if vo["required"]:
+                if vo["missing_required_artifacts"]:
+                    payload["failures"].append(
+                        "VOL_OI_ARTIFACTS_MISSING:"
+                        + ",".join(vo["missing_required_artifacts"])
+                    )
+                if vo["empty_required_artifacts"]:
+                    payload["failures"].append(
+                        "VOL_OI_ARTIFACTS_EMPTY:"
+                        + ",".join(vo["empty_required_artifacts"])
+                    )
+                if not vo["has_trigger_check"]:
+                    payload["failures"].append(
+                        f"VOL_OI_TRIGGER_CHECK_MISSING:{latest_sid}"
                     )
 
             # FCLR-GAP-TRACKA-01: after the rank-0 observed-liquidation
