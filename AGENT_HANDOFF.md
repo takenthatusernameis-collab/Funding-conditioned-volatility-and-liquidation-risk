@@ -38,6 +38,8 @@ After install, the regression suite is **1499 tests** (NOT 27 — the old "27/27
 
 ---
 
+## Last completed heavy session: `session_20261129T181533Z` (full suite: 1498 pass, 1 pre-existing failure, 1 skipped).
+
 ## BOTTLENECKS REMOVED THIS SESSION (2026-11-30T02:40:39Z)
 
 1. **Missing scientific stack** — installed `numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1` from `requirements.txt`. This unblocked 62 import-error tests and the heavy evaluation itself.
