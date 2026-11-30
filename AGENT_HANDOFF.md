@@ -1,8 +1,8 @@
 # AGENT HANDOFF — Funding-conditioned-volatility-and-liquidation-risk (FCLR)
 
-**Generated (UTC):** 2026-11-30T22:23:44Z
-**Handoff version:** FCLR-HANDOFF-20261130T222344Z
-**Prior handoff superseded:** FCLR-HANDOFF-20261130T222305Z
+**Generated (UTC):** 2026-11-30T22:24:49Z
+**Handoff version:** FCLR-HANDOFF-20261130T222449Z
+**Prior handoff superseded:** FCLR-HANDOFF-20261130T222344Z
 **State re-verified this session:** root `research_state/` md+json count = 500 (cap, all new artifacts go under `session_<UTC>/`); frontier rank-0 = FCLR-VOL-OI-01 READY_EXECUTE / ACTIVE; `vol_oi.required=false` (flips true for any session dir > 20261130T131500Z); latest on-disk session = 20261130T103000Z (grandfathered); open_interest + liquidations parquet + sha256 sidecars present; requirements.txt = numpy/pandas/scipy/pyarrow/requests. No claim below changed.
 
 ---
@@ -21,22 +21,15 @@
 
 ---
 
-## BOTTLENECK REMOVED THIS HANDOFF (READ FIRST)
+## BOTTLENECKS REMOVED THIS HANDOFF (READ FIRST)
 
-The prior handoff's Hard Constraint #7 said **"Stdlib only — no numpy/pandas/pyarrow"**. That was a
-self-inflicted blocker: the entire `ironflow_bulk` cache is **parquet**
-(`research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet`),
-and **every** prior heavy session — including the 917,290-forecast FCLR-FINAL-HOLDOUT-01 — read it with
-**numpy + pandas + pyarrow**. A future agent that obeyed the old wording literally could not open a single
-data file and would stall or fabricate.
+1. **Stdlib-only blocker removed.** The old Hard Constraint #7 ("Stdlib only — no numpy/pandas/pyarrow") was self-inflicted: the `ironflow_bulk` cache is parquet and every prior heavy session read it with numpy + pandas + pyarrow. The sanctioned stack is **numpy + pandas + scipy + pyarrow** (`requirements.txt`). "Independent recompute" = a separate code path, not stdlib-only.
 
-**Corrected, authoritative dependency rule (supersedes the old #7):**
+2. **Trigger-only / verify-and-stop escape hatch removed.** The `check_handoff_heavywork_gate.py` VOL_OI binder fails exit 1 on any trigger-only, prose-only, source-probe-only, audit-only, prereg-only, verify-and-stop, arbitrary `recompute_*`, or zero-byte-placeholder session once `vol_oi.required` is true. Heavy 14-artifact package is mandatory.
 
-- The sanctioned analysis stack is **numpy + pandas + scipy + pyarrow** (exactly `requirements.txt`). Use it to read the parquet cache and to compute. No network, no downloads, no credentials, no pip installs of anything new.
-- "Independent recompute" means a **separate code path** (different panel build, different OLS/demeaning, different QLIKE loop) that rebuilds from the source registry and matches the canonical eval within a frozen tolerance — **not** "stdlib-only". The prior `fclr_finalholdout01_recompute_*.py` is the template.
-- The unit-test suite is intentionally dependency-light and must stay green; do not add heavy deps to `tests/`.
+3. **Root churn cap.** `research_state/` root md+json count is exactly 500 (at cap). Every new artifact MUST go under `research_state/session_<UTC>/`. No root-level additions.
 
-This is the only material change. Everything else below is unchanged and still binding.
+4. **No idle route.** Gate-4 reopen conditions require external data/legal attestation no agent can satisfy; do not burn sessions re-deriving them.
 
 ---
 
@@ -44,29 +37,23 @@ This is the only material change. Everything else below is unchanged and still b
 
 **Repository name:** `Funding-conditioned-volatility-and-liquidation-risk`
 
-Every broad-panel funding-conditioned volatility arm on the **342-coin ironflow_bulk panel** (FCLR-VOL-BROAD-01/02, CORR-01, STRESS-01, JUMP-01..04) conditioned **ONLY on funding + price** and returned **NOT_SUPPORTED**.
+Every broad-panel funding-conditioned volatility arm on the **342-coin ironflow_bulk panel** (FCLR-VOL-BROAD-01/02, CORR-01, STRESS-01, JUMP-01..04) conditioned ONLY on funding + price returned **NOT_SUPPORTED**.
 
 The one repo-name frontier **never tested confirmatory at broad scale**:
 
 > **Does OPEN INTEREST + OBSERVED-LIQUIDATION intensity features (both present on disk in ironflow_bulk for 342 coins, 2025-05..2026-04) improve out-of-sample next-24h realized-variance (QLIKE) forecasts beyond a funding+price HAR baseline?**
 
-This is **FCLR-VOL-OI-01** — rank-0, status `READY_EXECUTE`, `program_status: ACTIVE`. The name of this
-repository is literally *funding-conditioned volatility **and liquidation risk***; open interest and observed
-liquidations are the only repo-name features never put through the broad-panel confirmatory gate.
+This is **FCLR-VOL-OI-01** — rank-0, status `READY_EXECUTE`, `program_status: ACTIVE`. The name of this repository is literally *funding-conditioned volatility **and liquidation risk***; open interest and observed liquidations are the only repo-name features never put through the broad-panel confirmatory gate.
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **Timestamp (UTC): 2026-11-30T22:23:44Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
+> **Timestamp (UTC): 2026-11-30T22:24:49Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
 
 ### MANDATORY EXECUTION: FCLR-VOL-OI-01 — do this first, in this session
 
-**You must execute the FCLR-VOL-OI-01 campaign in this session.** This is not optional and cannot be dodged.
-The handoff-heavywork gate (`scripts/check_handoff_heavywork_gate.py`, `vol_oi` family) flips to **required**
-the moment a session directory newer than `20261130T131500Z` exists, and it fails (exit 1) on any
-trigger-only, prose-only, source-probe-only, audit-only, prereg-only, verify-and-stop, arbitrary
-`recompute_*`, or zero-byte-placeholder session.
+**You must execute the FCLR-VOL-OI-01 campaign in this session.** This is not optional and cannot be dodged. The handoff-heavywork gate (`scripts/check_handoff_heavywork_gate.py`, `vol_oi` family) flips to **required** the moment a session directory newer than `20261130T131500Z` exists, and it fails (exit 1) on any trigger-only, prose-only, source-probe-only, audit-only, prereg-only, verify-and-stop, arbitrary `recompute_*`, or zero-byte-placeholder session.
 
 **First action of the session (run verbatim, do not substitute):**
 ```bash
@@ -74,11 +61,7 @@ python3 scripts/check_handoff_heavywork_gate.py --json   # confirm vol_oi.requir
 python3 scripts/next_campaign_status.py                  # confirm rank-0 = FCLR-VOL-OI-01 READY_EXECUTE
 ```
 
-**Anti-idle contract (binding):** Do NOT spend this session on audits, source probes, prereg-only,
-verify-and-stop, re-deriving Gate-4 reopen conditions, re-running any terminal arm, or re-opening the
-sealed holdout. Those are gate failures. The ONLY acceptable terminal state for this session is a
-complete 14-artifact FCLR-VOL-OI-01 package under one fresh `research_state/session_<UTC>/`
-(UTC > 20261130T131500Z) with a real walk-forward QLIKE evaluation and a matching independent recompute.
+**Anti-idle contract (binding):** Do NOT spend this session on audits, source probes, prereg-only, verify-and-stop, re-deriving Gate-4 reopen conditions, re-running any terminal arm, or re-opening the sealed holdout. Those are gate failures. The ONLY acceptable terminal state for this session is a complete 14-artifact FCLR-VOL-OI-01 package under one fresh `research_state/session_<UTC>/` (UTC > 20261130T131500Z) with a real walk-forward QLIKE evaluation and a matching independent recompute.
 
 **Required artifact set (14 files) under ONE fresh `research_state/session_<UTC>/` (UTC > 20261130T131500Z):**
 
@@ -91,14 +74,9 @@ complete 14-artifact FCLR-VOL-OI-01 package under one fresh `research_state/sess
 | 3. Evidence audit + gate alias | `fclr_voloi01_evidence_audit_` **`.json` + `.md`** + `evidence_audit_<UTC>.json` (gate-critical alias) |
 | 3. Trigger check | `trigger_check_<UTC>.json` (non-empty) |
 
-**Minimum scientific bar (from RESEARCH_PROMPT.md §14/§17):** ≥5 instruments in the paired OOS panel, ≥3
-non-overlapping 30-day evaluation blocks, block-bootstrap ≥2000 deterministic-seed replicates, Holm
-multiplicity over the declared family, pre-registered ≥2% relative QLIKE materiality floor. If the data
-cannot meet the bar, report PILOT/INCONCLUSIVE with the exact shortfall — do not relax thresholds after
-seeing outcomes.
+**Minimum scientific bar (from RESEARCH_PROMPT.md §14/§17):** ≥5 instruments in the paired OOS panel, ≥3 non-overlapping 30-day evaluation blocks, block-bootstrap ≥2000 deterministic-seed replicates, Holm multiplicity over the declared family, pre-registered ≥2% relative QLIKE materiality floor. If the data cannot meet the bar, report PILOT/INCONCLUSIVE with the exact shortfall — do not relax thresholds after seeing outcomes.
 
-**Do NOT** re-open the sealed 2026-05..2026-10 holdout (exhausted by FCLR-FINAL-HOLDOUT-01). Development
-panel 2025-05..2026-04 is reusable per §14.
+**Do NOT** re-open the sealed 2026-05..2026-10 holdout (exhausted by FCLR-FINAL-HOLDOUT-01). Development panel 2025-05..2026-04 is reusable per §14.
 
 ---
 
@@ -111,8 +89,7 @@ panel 2025-05..2026-04 is reusable per §14.
 | `open_interest` | `research_state/data_cache/ironflow_bulk/open_interest/2025-05..2026-04.parquet` | 342 coins | sha256 sidecars present |
 | `liquidations` | `research_state/data_cache/ironflow_bulk/liquidations/2025-05..2026-04.parquet` | 342 coins | sha256 sidecars present |
 
-Read with **numpy + pandas + pyarrow** (see "Bottleneck Removed" above). `scripts/fclr_ironflow_bulk.py verify`
-re-hashes and schema-checks every object if you need to re-verify provenance.
+Read with **numpy + pandas + pyarrow** (see "Bottlenecks Removed" above). `scripts/fclr_ironflow_bulk.py verify` re-hashes and schema-checks every object if you need to re-verify provenance.
 
 **Development panel:** 2025-05..2026-04 (18 months, reusable per RESEARCH_PROMPT.md §14)
 **Holdout (SEALED, EXHAUSTED):** 2026-05..2026-10 — opened ONCE for FCLR-001 in session_20261130T103000Z, verdict NOT_SUPPORTED. **DO NOT RE-READ, DO NOT RE-SCORE.**
@@ -158,7 +135,7 @@ re-hashes and schema-checks every object if you need to re-verify provenance.
 4. **No fabricated provenance or outcomes**
 5. **No threshold shopping or sealed-holdout reuse** — the 2026-05..2026-10 holdout is EXHAUSTED
 6. **Root `research_state/` md+json count ≤ 500** — it is AT 500 now; all new artifacts MUST go under `session_<UTC>/`
-7. **Analysis stack = numpy + pandas + scipy + pyarrow** (per `requirements.txt`) to read the parquet cache and compute; **no network, no new pip installs**. "Independent recompute" = a separate code path, not stdlib-only. (This replaces the old, broken "stdlib only" wording.)
+7. **Analysis stack = numpy + pandas + scipy + pyarrow** (per `requirements.txt`) to read the parquet cache and compute; **no network, no new pip installs**. "Independent recompute" = a separate code path, not stdlib-only.
 8. **No relabeling exploratory as confirmatory**
 9. **Frozen prereg must precede outcomes** — `outcome_data_inspected_before_freeze: false` in prereg JSON
 
