@@ -1,8 +1,8 @@
 # AGENT HANDOFF — Funding-conditioned-volatility-and-liquidation-risk (FCLR)
 
-**Generated (UTC):** 2026-11-30T22:15:58Z
-**Handoff version:** FCLR-HANDOFF-20261130T221558Z
-**Prior handoff superseded:** FCLR-HANDOFF-20261130T221524Z
+**Generated (UTC):** 2026-11-30T22:20:56Z
+**Handoff version:** FCLR-HANDOFF-20261130T222056Z
+**Prior handoff superseded:** FCLR-HANDOFF-20261130T221558Z
 
 ---
 
@@ -57,6 +57,8 @@ liquidations are the only repo-name features never put through the broad-panel c
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
+> **Timestamp (UTC): 2026-11-30T22:20:56Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
+
 ### MANDATORY EXECUTION: FCLR-VOL-OI-01 — do this first, in this session
 
 **You must execute the FCLR-VOL-OI-01 campaign in this session.** This is not optional and cannot be dodged.
@@ -64,6 +66,18 @@ The handoff-heavywork gate (`scripts/check_handoff_heavywork_gate.py`, `vol_oi` 
 the moment a session directory newer than `20261130T131500Z` exists, and it fails (exit 1) on any
 trigger-only, prose-only, source-probe-only, audit-only, prereg-only, verify-and-stop, arbitrary
 `recompute_*`, or zero-byte-placeholder session.
+
+**First action of the session (run verbatim, do not substitute):**
+```bash
+python3 scripts/check_handoff_heavywork_gate.py --json   # confirm vol_oi.required flips true for your new session
+python3 scripts/next_campaign_status.py                  # confirm rank-0 = FCLR-VOL-OI-01 READY_EXECUTE
+```
+
+**Anti-idle contract (binding):** Do NOT spend this session on audits, source probes, prereg-only,
+verify-and-stop, re-deriving Gate-4 reopen conditions, re-running any terminal arm, or re-opening the
+sealed holdout. Those are gate failures. The ONLY acceptable terminal state for this session is a
+complete 14-artifact FCLR-VOL-OI-01 package under one fresh `research_state/session_<UTC>/`
+(UTC > 20261130T131500Z) with a real walk-forward QLIKE evaluation and a matching independent recompute.
 
 **Required artifact set (14 files) under ONE fresh `research_state/session_<UTC>/` (UTC > 20261130T131500Z):**
 
