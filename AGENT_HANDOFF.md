@@ -1,8 +1,8 @@
 # AGENT HANDOFF — Funding-conditioned-volatility-and-liquidation-risk (FCLR)
 
-**Generated (UTC):** 2026-11-30T22:15:24Z
-**Handoff version:** FCLR-HANDOFF-20261130T221524Z
-**Prior handoff superseded:** FCLR-HANDOFF-20261130T213315Z
+**Generated (UTC):** 2026-11-30T22:15:58Z
+**Handoff version:** FCLR-HANDOFF-20261130T221558Z
+**Prior handoff superseded:** FCLR-HANDOFF-20261130T221524Z
 
 ---
 
@@ -65,7 +65,7 @@ the moment a session directory newer than `20261130T131500Z` exists, and it fail
 trigger-only, prose-only, source-probe-only, audit-only, prereg-only, verify-and-stop, arbitrary
 `recompute_*`, or zero-byte-placeholder session.
 
-**Required artifact set (13 files) under ONE fresh `research_state/session_<UTC>/` (UTC > 20261130T131500Z):**
+**Required artifact set (14 files) under ONE fresh `research_state/session_<UTC>/` (UTC > 20261130T131500Z):**
 
 | Phase | Artifact prefixes (all non-empty, no zero-byte placeholders) |
 |---|---|
@@ -183,6 +183,6 @@ python3 scripts/fclr_ironflow_bulk.py verify
 
 **The confirmatory program is terminal. The ONLY remaining heavy work is FCLR-VOL-OI-01 — testing whether open interest + observed-liquidation intensity features improve broad-panel (342-coin) funding-conditioned volatility forecasts on the development panel.**
 
-You must emit the full 13-artifact VOL_OI package under a fresh `session_<UTC>` (UTC > 20261130T131500Z), reading the parquet cache with numpy/pandas/pyarrow. The gate will reject any session that does not. All other paths are closed, exhausted, or blocked on external conditions no agent can satisfy.
+You must emit the full 14-artifact VOL_OI package under a fresh `session_<UTC>` (UTC > 20261130T131500Z), reading the parquet cache with numpy/pandas/pyarrow. The gate will reject any session that does not. All other paths are closed, exhausted, or blocked on external conditions no agent can satisfy.
 
 **Do not idle. Do not run audits only. Do not re-run terminal endpoints. Do not re-derive the Gate-4 reopen conditions. Execute FCLR-VOL-OI-01.**
