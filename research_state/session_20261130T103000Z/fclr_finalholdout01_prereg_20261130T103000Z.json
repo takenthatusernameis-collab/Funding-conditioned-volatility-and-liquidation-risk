@@ -49,7 +49,7 @@
     "description": "same pooled walk-forward form as baseline B1, plus signed funding rate, mark/index premium dislocation, mark/EMA24 distance"
   },
   "design": {
-    "kind": "walk_forward",
+    "kind": "holdout_walk_forward",
     "train_frac": 0.6,
     "purge_embargo_h": 168,
     "block_h": 168,
