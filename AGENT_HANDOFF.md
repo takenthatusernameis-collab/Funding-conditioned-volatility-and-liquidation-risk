@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-11-30T09:04:07Z
+# AGENT HANDOFF — 2026-11-30T09:05:18Z
 ## Repository: Funding-conditioned-volatility-and-liquidation-risk
 
 Single durable handoff. Read this file first; do not ask for repeated instructions. Every future agent continues from here. This file supersedes all prior handoffs (archived under `handoff_archive/`).
