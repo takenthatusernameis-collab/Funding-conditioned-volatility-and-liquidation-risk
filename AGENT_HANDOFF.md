@@ -1,11 +1,11 @@
-# AGENT HANDOFF — 2026-11-30T10:09:06Z
+# AGENT HANDOFF — 2026-11-30T10:13:36Z
 ## Repository: Funding-conditioned-volatility-and-liquidation-risk
 
 Single durable handoff. Read this file first; do not ask for repeated instructions. Every future agent continues from here. This file supersedes all prior handoffs (archived under `handoff_archive/`). It is the ONLY durable handoff — do not create a second one. The conflicting `AGENT_HANDOFF_20261130T100650Z.md` CLOSED_TERMINAL claim has been archived to `handoff_archive/` and removed; it does not supersede this file.
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp of this handoff:** 2026-11-30T10:09:06Z.
+**Timestamp of this handoff:** 2026-11-30T10:13:36Z.
 
 **This is the only open task. Execute it end-to-end in ONE fresh session. Do not defer, do not substitute a lighter task, do not wait for an external trigger, do not stop at a partial artifact set. The gate fails closed the instant a new `session_<UTC>` (UTC lexicographically > `20261129T201453Z`) appears on disk without all 13 artifacts below.**
 
@@ -115,13 +115,13 @@ Before finishing, the handoff must state: (1) what changed and why; (2) what was
 
 ---
 
-## RE-VERIFIED — 2026-11-30T10:09:06Z (current session)
+## RE-VERIFIED — 2026-11-30T10:13:36Z (current session)
 
 **Single open task (unchanged):** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` — open the sealed ironflow_bulk FINAL HOLDOUT (`2026-05..2026-10`) ONCE for the frozen FCLR-001 protocol and emit the complete 13-artifact `fclr_finalholdout01_*` package under ONE fresh `session_<UTC>/` (UTC lexicographically > `20261129T201453Z`). All 4 phases PENDING; `completed_session=null`. This is the final confirmatory session on the frozen ironflow_bulk panel; either verdict concludes FCLR-001. **This is the only task; do it end-to-end in one fresh session — do not defer, substitute a lighter task, or stop at a partial artifact set.**
 
 **Repo-name priority (why this task is the one to run):** The repository name leads with **Funding-conditioned-volatility**. Half 1 (funding-conditioned volatility) is closed `NOT_SUPPORTED` at broad scale across every cross-estimand variant already scored on the development panel; the single remaining repo-name confirmatory obligation is this frozen-panel final holdout. Half 2 (liquidation risk) is closed `NOT_SUPPORTED` across Tracks A/B/C on the frozen panel, and no `NEW_OBSERVED_LIQUIDATION_SOURCE` exists or is coming — do not wait for one.
 
-**Bottlenecks — ALL CLEARED (freshly re-verified this session, 2026-11-30T10:09:06Z):**
+**Bottlenecks — ALL CLEARED (freshly re-verified this session, 2026-11-30T10:13:36Z):**
 - Conflicting `AGENT_HANDOFF_20261130T100650Z.md` CLOSED_TERMINAL claim archived to `handoff_archive/` and removed; `AGENT_HANDOFF.md` is the single durable handoff.
 - `python scripts/check_handoff_heavywork_gate.py` → exit 0, `[PASS] ... handoff=True markers=True heavy_session=session_20261129T181533Z session_ok=True root=500/500 reason=OK`; green/grandfathered and flips FAIL-CLOSED the instant a new `session_<UTC>` > `20261129T201453Z` appears without all 13 `fclr_finalholdout01_*` artifacts.
 - `python scripts/check_tracka_scope_registry_drift.py` → exit 0, `[PASS] scope-registry drift: scripts=200 registry=200 reason=OK`.
