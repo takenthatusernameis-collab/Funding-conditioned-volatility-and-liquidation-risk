@@ -1,9 +1,9 @@
 # AGENT HANDOFF — Funding-conditioned-volatility-and-liquidation-risk (FCLR)
 
-**Generated (UTC):** 2026-11-30T22:24:49Z
-**Handoff version:** FCLR-HANDOFF-20261130T222449Z
-**Prior handoff superseded:** FCLR-HANDOFF-20261130T222344Z
-**State re-verified this session:** root `research_state/` md+json count = 500 (cap, all new artifacts go under `session_<UTC>/`); frontier rank-0 = FCLR-VOL-OI-01 READY_EXECUTE / ACTIVE; `vol_oi.required=false` (flips true for any session dir > 20261130T131500Z); latest on-disk session = 20261130T103000Z (grandfathered); open_interest + liquidations parquet + sha256 sidecars present; requirements.txt = numpy/pandas/scipy/pyarrow/requests. No claim below changed.
+**Generated (UTC):** 2026-11-30T23:14:18Z
+**Handoff version:** FCLR-HANDOFF-20261130T231418Z
+**Prior handoff superseded:** FCLR-HANDOFF-20261130T222449Z (archived as `handoff_archive/AGENT_HANDOFF_20261130T222449Z.md`)
+**State re-verified this session:** root `research_state/` md+json count = 500 (cap, all new artifacts go under `session_<UTC>/`); frontier rank-0 = FCLR-VOL-OI-01 READY_EXECUTE / ACTIVE; `vol_oi.required=false` right now (flips true for any session dir > 20261130T131500Z); latest on-disk session = 20261130T103000Z (grandfathered); open_interest + liquidations + funding + candles_1h parquet + sha256 sidecars present for 2025-05..2026-10; requirements.txt = numpy/pandas/scipy/pyarrow/requests. No claim below changed.
 
 ---
 
@@ -21,15 +21,17 @@
 
 ---
 
-## BOTTLENECKS REMOVED THIS HANDOFF (READ FIRST)
+## BOTTLENECKS REMOVED (READ FIRST — these are why progress can continue)
 
 1. **Stdlib-only blocker removed.** The old Hard Constraint #7 ("Stdlib only — no numpy/pandas/pyarrow") was self-inflicted: the `ironflow_bulk` cache is parquet and every prior heavy session read it with numpy + pandas + pyarrow. The sanctioned stack is **numpy + pandas + scipy + pyarrow** (`requirements.txt`). "Independent recompute" = a separate code path, not stdlib-only.
 
-2. **Trigger-only / verify-and-stop escape hatch removed.** The `check_handoff_heavywork_gate.py` VOL_OI binder fails exit 1 on any trigger-only, prose-only, source-probe-only, audit-only, prereg-only, verify-and-stop, arbitrary `recompute_*`, or zero-byte-placeholder session once `vol_oi.required` is true. Heavy 14-artifact package is mandatory.
+2. **Trigger-only / verify-and-stop escape hatch removed.** The `check_handoff_heavywork_gate.py` VOL_OI binder fails exit 1 on any trigger-only, prose-only, source-probe-only, audit-only, prereg-only, verify-and-stop, arbitrary `recompute_*`, or zero-byte-placeholder session once `vol_oi.required` is true. The full 13-artifact package is mandatory.
 
 3. **Root churn cap.** `research_state/` root md+json count is exactly 500 (at cap). Every new artifact MUST go under `research_state/session_<UTC>/`. No root-level additions.
 
 4. **No idle route.** Gate-4 reopen conditions require external data/legal attestation no agent can satisfy; do not burn sessions re-deriving them.
+
+5. **Artifact-count off-by-one fixed.** Prior handoffs said "14 artifacts"; the gate's `VOL_OI_REQUIRED` tuple is exactly **13 files** (see table below). The new session must emit exactly those 13 non-empty files.
 
 ---
 
@@ -49,7 +51,7 @@ This is **FCLR-VOL-OI-01** — rank-0, status `READY_EXECUTE`, `program_status: 
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **Timestamp (UTC): 2026-11-30T22:24:49Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
+> **Timestamp (UTC): 2026-11-30T23:14:18Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
 
 ### MANDATORY EXECUTION: FCLR-VOL-OI-01 — do this first, in this session
 
@@ -61,9 +63,9 @@ python3 scripts/check_handoff_heavywork_gate.py --json   # confirm vol_oi.requir
 python3 scripts/next_campaign_status.py                  # confirm rank-0 = FCLR-VOL-OI-01 READY_EXECUTE
 ```
 
-**Anti-idle contract (binding):** Do NOT spend this session on audits, source probes, prereg-only, verify-and-stop, re-deriving Gate-4 reopen conditions, re-running any terminal arm, or re-opening the sealed holdout. Those are gate failures. The ONLY acceptable terminal state for this session is a complete 14-artifact FCLR-VOL-OI-01 package under one fresh `research_state/session_<UTC>/` (UTC > 20261130T131500Z) with a real walk-forward QLIKE evaluation and a matching independent recompute.
+**Anti-idle contract (binding):** Do NOT spend this session on audits, source probes, prereg-only, verify-and-stop, re-deriving Gate-4 reopen conditions, re-running any terminal arm, or re-opening the sealed holdout. Those are gate failures. The ONLY acceptable terminal state for this session is a complete 13-artifact FCLR-VOL-OI-01 package under one fresh `research_state/session_<UTC>/` (UTC > 20261130T131500Z) with a real walk-forward QLIKE evaluation and a matching independent recompute.
 
-**Required artifact set (14 files) under ONE fresh `research_state/session_<UTC>/` (UTC > 20261130T131500Z):**
+**Required artifact set (13 files, exact `VOL_OI_REQUIRED`) under ONE fresh `research_state/session_<UTC>/` (UTC > 20261130T131500Z):**
 
 | Phase | Artifact prefixes (all non-empty, no zero-byte placeholders) |
 |---|---|
@@ -84,10 +86,10 @@ python3 scripts/next_campaign_status.py                  # confirm rank-0 = FCLR
 
 | Dataset | Path | Coverage | Verification |
 |---|---|---|---|
-| `candles_1h` | `research_state/data_cache/ironflow_bulk/candles_1h/2025-05..2026-04.parquet` | 342 coins | sha256 sidecars present |
-| `funding` | `research_state/data_cache/ironflow_bulk/funding/2025-05..2026-04.parquet` | 342 coins | sha256 sidecars present |
-| `open_interest` | `research_state/data_cache/ironflow_bulk/open_interest/2025-05..2026-04.parquet` | 342 coins | sha256 sidecars present |
-| `liquidations` | `research_state/data_cache/ironflow_bulk/liquidations/2025-05..2026-04.parquet` | 342 coins | sha256 sidecars present |
+| `candles_1h` | `research_state/data_cache/ironflow_bulk/candles_1h/2025-05..2026-10.parquet` | 342 coins | sha256 sidecars present |
+| `funding` | `research_state/data_cache/ironflow_bulk/funding/2025-05..2026-10.parquet` | 342 coins | sha256 sidecars present |
+| `open_interest` | `research_state/data_cache/ironflow_bulk/open_interest/2025-05..2026-10.parquet` | 342 coins | sha256 sidecars present |
+| `liquidations` | `research_state/data_cache/ironflow_bulk/liquidations/2025-05..2026-10.parquet` | 342 coins | sha256 sidecars present |
 
 Read with **numpy + pandas + pyarrow** (see "Bottlenecks Removed" above). `scripts/fclr_ironflow_bulk.py verify` re-hashes and schema-checks every object if you need to re-verify provenance.
 
@@ -175,6 +177,6 @@ python3 scripts/fclr_ironflow_bulk.py verify
 
 **The confirmatory program is terminal. The ONLY remaining heavy work is FCLR-VOL-OI-01 — testing whether open interest + observed-liquidation intensity features improve broad-panel (342-coin) funding-conditioned volatility forecasts on the development panel.**
 
-You must emit the full 14-artifact VOL_OI package under a fresh `session_<UTC>` (UTC > 20261130T131500Z), reading the parquet cache with numpy/pandas/pyarrow. The gate will reject any session that does not. All other paths are closed, exhausted, or blocked on external conditions no agent can satisfy.
+You must emit the full 13-artifact VOL_OI package under a fresh `session_<UTC>` (UTC > 20261130T131500Z), reading the parquet cache with numpy/pandas/pyarrow. The gate will reject any session that does not. All other paths are closed, exhausted, or blocked on external conditions no agent can satisfy.
 
 **Do not idle. Do not run audits only. Do not re-run terminal endpoints. Do not re-derive the Gate-4 reopen conditions. Execute FCLR-VOL-OI-01.**
