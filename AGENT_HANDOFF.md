@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-11-30T04:09:41Z
+# AGENT HANDOFF — 2026-11-30T04:10:26Z
 
 ## Repository: Funding-conditioned-volatility-and-liquidation-risk
 
