@@ -1,4 +1,4 @@
-# AGENT HANDOFF — SINGLE DURABLE HANDOFF — 2026-11-30T00:08:57Z
+# AGENT HANDOFF — SINGLE DURABLE HANDOFF — 2026-11-30T00:09:16Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 ## FOCUS CAMPAIGN: FCLR-FINAL-HOLDOUT-01 — SEALED FINAL-HOLDOUT CONFIRMATORY EVALUATION
@@ -6,7 +6,7 @@
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Task ID:** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` (matches `experiment_frontier.json` rank-0)
 **Status:** `READY_EXECUTE` | `program_status: ACTIVE` | `last_verdict: PENDING_HOLDOUT`
-**Handoff refreshed:** 2026-11-30T00:08:57Z
+**Handoff refreshed:** 2026-11-30T00:09:16Z
 
 ### REPO-NAME PRIORITY (why this is the only task)
 The repository name leads with **Funding-conditioned-volatility**. The repo-name estimand is the
@@ -42,7 +42,7 @@ highest-value use of free compute. Nothing else in the repo is admissible heavy 
 - **Data bottleneck verified absent:** all 24 holdout objects (4 datasets × 6 months) are present and
   sha256-verified (24 ok / 0 bad / 0 missing). Root artifact cap is 500/500 — do NOT add root files.
 
-### INDEPENDENT VERIFICATION (this refresh, 2026-11-29T23:20:18Z — read-only, no outcomes opened)
+### INDEPENDENT VERIFICATION (this refresh, 2026-11-30T00:09:16Z — read-only, no outcomes opened)
 - **Gate GREEN re-confirmed:** `python3 scripts/check_handoff_heavywork_gate.py` →
   `[PASS] ... handoff=True markers=True heavy_session=session_20261129T181533Z session_ok=True root=500/500 reason=OK`.
   The latest on-disk session (`session_20261129T181533Z`, 18:15:33Z) predates the campaign start
@@ -116,27 +116,18 @@ python3 scripts/check_handoff_heavywork_gate.py --json     # machine detail
 ```
 The session is **incomplete until the gate prints `[PASS]`**. The gate auto-detects the campaign from
 this handoff and the latest `session_<UTC>/` on disk; once your post-201453Z session exists it WILL
-demand the full 13-artifact package above.
+demand the full 13-artifact package above and content-validate each artifact (experiment_id, session
+binding, prereg frozen before outcomes, eval status/holdout_opened/verdict, recompute all_checks_match,
+evidence_audit audit_pass, evidence_audit alias, non-empty trigger check). Zero-byte placeholders,
+prose-only, trigger-only, prereg-only, verify-and-stop, and arbitrary `recompute_*` sessions fail closed.
 
-**CRITICAL: The gate script does NOT have a campaign pattern for FCLR-FINAL-HOLDOUT-01.**
-After the gate passes, you MUST manually verify all 13 artifacts exist and pass content checks:
-```bash
-# Verify all 13 artifacts exist in your session dir
-SESSION_DIR=research_state/session_$(date -u +%Y%m%dT%H%M%SZ)  # use your actual session UTC
-ls -la "$SESSION_DIR"/fclr_finalholdout01_* "$SESSION_DIR"/evidence_audit_*.json "$SESSION_DIR"/trigger_check_*.json
-
-# Verify content checks (example for prereg)
-python3 -c "
-import json
-d = json.load(open('$SESSION_DIR/fclr_finalholdout01_prereg_*.json'))
-assert d.get('experiment_id') == 'FCLR-FINAL-HOLDOUT-01'
-assert d.get('frozen_before_outcomes') == True
-assert d.get('outcome_data_inspected_before_freeze') == False
-assert 'holdout' in d.get('design', {}).get('kind', '')
-print('prereg OK')
-"
-# Repeat for eval, recompute, evidence_audit, trigger_check
-```
+**The gate script DOES enforce FCLR-FINAL-HOLDOUT-01** via `FINAL_HOLDOUT_CAMPAIGN_RE` =
+`FCLR-FINAL-HOLDOUT-(\d+)-(\d{8}T\d{6}Z)` with `_final_holdout_state` requiring the full 13-artifact
+`fclr_finalholdout01_*` package (source_registry json+md, prereg json+md, eval py+json+md, recompute
+py+json, evidence_audit json+md, evidence_audit_ alias json, trigger_check json). Because the latest
+on-disk session (`session_20261129T181533Z`, 18:15:33Z) predates the campaign start (`20261129T201453Z`),
+the gate is currently grandfathered GREEN; the moment a post-201453Z `session_<UTC>/` exists, the gate
+WILL demand and content-validate the full 13-artifact package and fail closed on any placeholder.
 
 ### NON-AVOIDANCE (the gate rejects all of these — do not attempt them)
 A post-start session CANNOT satisfy the gate with: a trigger-only session, a prose-only session, an
@@ -170,7 +161,7 @@ rank-0 only, end to end, in one session.
 1. Create `research_state/session_<UTC>/` with UTC > 20261129T201453Z (the actual run start time).
 2. Execute all four phases sequentially, emitting the 13 artifacts to that one session directory.
 3. Run `python3 scripts/check_handoff_heavywork_gate.py` — **session is incomplete until it prints `[PASS]`**.
-4. **MANUALLY VERIFY** all 13 artifacts exist and pass content checks (gate does not enforce FCLR-FINAL-HOLDOUT-01 pattern).
+4. **MANUALLY VERIFY** all 13 artifacts exist and pass content checks (gate enforces FCLR-FINAL-HOLDOUT-01 via `FINAL_HOLDOUT_CAMPAIGN_RE`; belt-and-suspenders manual verification still required).
 5. Update `experiment_frontier.json` rank-0 to `COMPLETED_VALIDATED` with the reproduced verdict.
 6. Do not read the holdout outcomes before the prereg is frozen; once inspected, the holdout can never again be called untouched evidence.
 
