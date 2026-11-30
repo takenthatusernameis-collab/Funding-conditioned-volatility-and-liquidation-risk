@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-11-30T03:09:05Z
+# AGENT HANDOFF — 2026-11-30T03:19:16Z
 
 ## Repository: Funding-conditioned-volatility-and-liquidation-risk
 
@@ -42,9 +42,11 @@ Current verified environment (2026-11-30T03:09:05Z): `numpy 2.5.5, pandas 3.1.1,
 
 ## Last completed heavy session: `session_20261129T181533Z` (full suite: 1498 pass, 1 pre-existing failure, 1 skipped). This session is grandfathered by the gate (it predates the campaign start `20261129T201453Z`).
 
-## BOTTLENECKS — ALL CLEARED / RE-VERIFIED THIS SESSION (2026-11-30T03:09:05Z)
+## BOTTLENECKS — ALL CLEARED / RE-VERIFIED THIS SESSION (2026-11-30T03:19:16Z)
 
 No blocked or inefficient sessions remain; nothing is waiting on a human, network, or credential. The single frontier task is unobstructed.
+
+**TASK STATUS: UNSTARTED / UNOBSTRUCTED.** `FCLR-FINAL-HOLDOUT-01` has not been executed. No `session_<UTC>` with UTC > `20261129T201453Z` exists on disk, no `fclr_finalholdout01_*` artifact exists anywhere (`find . -name 'fclr_finalholdout01_*'` → empty), and the gate is currently GREEN only because the last on-disk session (`session_20261129T181533Z`) predates the campaign start (`20261129T201453Z`) and is grandfathered. The gate flips to FAIL-CLOSED the instant a new `session_<UTC>` (> `20261129T201453Z`) appears without all 13 artifacts.
 
 1. **Missing scientific stack — RESOLVED.** `numpy/pandas/scipy/pyarrow` import cleanly (versions above). The 62 import-error tests and the heavy evaluation are unblocked.
 2. **Scope-registry drift — RESOLVED.** `python scripts/check_tracka_scope_registry_drift.py` → `[PASS] scope-registry drift: scripts=200 registry=200 reason=OK` (exit 0). 113 registry tests pass.
