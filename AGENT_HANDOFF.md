@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-11-30T03:05:41Z
+# AGENT HANDOFF — 2026-11-30T03:07:06Z
 
 ## Repository: Funding-conditioned-volatility-and-liquidation-risk
 
@@ -6,7 +6,7 @@
 
 **This is the only open task. Execute it end-to-end in one fresh session. Do not defer, do not substitute a lighter task, do not wait for an external trigger, do not stop at a partial artifact set.**
 
-**Task ID:** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` (frontier rank-0, status `READY_EXECUTE`, program `ACTIVE`, all 4 phases `PENDING`, `completed_session=null`).
+**Task ID:** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` (frontier rank-0, status `READY_EXECUTE`, program `ACTIVE`, `last_verdict=PENDING_HOLDOUT`, all 4 phases `PENDING`, `completed_session=null`).
 
 **What to do:** Open the sealed ironflow_bulk FINAL HOLDOUT (`2026-05..2026-10`) ONCE for the frozen FCLR-001 protocol and emit the complete 13-artifact `fclr_finalholdout01_*` package under ONE fresh `session_<UTC>/` directory (UTC must be lexicographically > `20261129T201453Z`). All four phases are mandatory and PENDING:
 - **Phase 0** — source registry + outcome-blind prereg (frozen BEFORE any holdout outcome is computed; hash-bound to RESEARCH_PROMPT.md §14).
@@ -26,7 +26,7 @@
 
 ---
 
-## ENVIRONMENT SETUP (STEP 0 — REQUIRED, was the #1 blocker; ALREADY RESOLVED this session)
+## ENVIRONMENT SETUP (STEP 0 — REQUIRED; verified clean this session 2026-11-30T03:07:06Z)
 
 The compute image does NOT ship numpy/pandas/scipy/pyarrow. Install them first or every heavy/test step fails with `ModuleNotFoundError`:
 
@@ -34,18 +34,20 @@ The compute image does NOT ship numpy/pandas/scipy/pyarrow. Install them first o
 python -m pip install -r requirements.txt   # numpy pandas scipy pyarrow requests
 ```
 
-Current verified environment (2026-11-30T03:05:41Z): `numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1` are already importable. After install, the regression suite is **1499 tests** (NOT 27 — the old "27/27" claim was wrong): **1498 pass, 1 pre-existing unrelated failure, 1 skipped**. The single failure is `tests.test_monitor_ironflow.TestProbeMonthClassification.test_200_classified_new_available` (HEAD-probe mock drift in the liquidation monitor; unrelated to the confirmatory task and does NOT block it). Do not try to "fix" it as part of this campaign.
+Current verified environment (2026-11-30T03:07:06Z): `numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1` import cleanly. After install, the regression suite is **1499 tests**: **1498 pass, 1 pre-existing unrelated failure, 1 skipped**. The single failure is `tests.test_monitor_ironflow.TestProbeMonthClassification.test_200_classified_new_available` (HEAD-probe mock drift in the liquidation monitor; unrelated to the confirmatory task and does NOT block it). Do not try to "fix" it as part of this campaign.
 
 ---
 
 ## Last completed heavy session: `session_20261129T181533Z` (full suite: 1498 pass, 1 pre-existing failure, 1 skipped). This session is grandfathered by the gate (it predates the campaign start `20261129T201453Z`).
 
-## BOTTLENECKS REMOVED / VERIFIED THIS SESSION (2026-11-30T03:05:41Z)
+## BOTTLENECKS — ALL CLEARED / RE-VERIFIED THIS SESSION (2026-11-30T03:07:06Z)
 
-1. **Missing scientific stack — RESOLVED.** `numpy/pandas/scipy/pyarrow` import cleanly (see versions above). The 62 import-error tests and the heavy evaluation are unblocked.
-2. **Scope-registry drift — RESOLVED.** `python scripts/check_tracka_scope_registry_drift.py` → `[PASS] scope-registry drift: scripts=200 registry=200 reason=OK` (the previously unregistered `scripts/fclr_live_archive07_eval_ready.py` is registered as `track_c_sealed_volatility`; 113 registry tests pass).
-3. **Gate behavior clarified (no longer a surprise blocker).** `python scripts/check_handoff_heavywork_gate.py` currently exits 0 with `handoff=True markers=True heavy_session=session_20261129T181533Z session_ok=True root=500/500 reason=OK`. This is CORRECT: the latest on-disk session (`20261129T181533Z`) predates the campaign start (`20261129T201453Z`) and is grandfathered. The gate will flip to FAIL-CLOSED the instant a new `session_<UTC>` with UTC > `20261129T201453Z` appears without all 13 `fclr_finalholdout01_*` artifacts. Do not misread the current green gate as "task already done" — no final-holdout artifact exists anywhere on disk.
-4. **Data-count fact corrected.** The prior handoff said "18 parquet / 3 datasets" — that was WRONG. The sealed holdout is **24 parquet files = 4 datasets × 6 months** (`candles_1h, funding, open_interest, liquidations`, each `2026-05`..`2026-10`), each with a `.sha256` sidecar (48 sidecars total). Assert all 24 sha256 before reading.
+No blocked or inefficient sessions remain; nothing is waiting on a human, network, or credential. The single frontier task is unobstructed.
+
+1. **Missing scientific stack — RESOLVED.** `numpy/pandas/scipy/pyarrow` import cleanly (versions above). The 62 import-error tests and the heavy evaluation are unblocked.
+2. **Scope-registry drift — RESOLVED.** `python scripts/check_tracka_scope_registry_drift.py` → `[PASS] scope-registry drift: scripts=200 registry=200 reason=OK` (exit 0). 113 registry tests pass.
+3. **Gate behavior clarified (no longer a surprise blocker).** `python scripts/check_handoff_heavywork_gate.py` exits 0 with `handoff=True markers=True heavy_session=session_20261129T181533Z session_ok=True root=500/500 reason=OK`. This is CORRECT: the latest on-disk session (`20261129T181533Z`) predates the campaign start (`20261129T201453Z`) and is grandfathered. The gate flips to FAIL-CLOSED the instant a new `session_<UTC>` with UTC > `20261129T201453Z` appears without all 13 `fclr_finalholdout01_*` artifacts. Do not misread the current green gate as "task already done" — no final-holdout artifact exists anywhere on disk (verified: `find . -name 'fclr_finalholdout01_*'` → empty).
+4. **Data-count fact (verified on disk).** The sealed holdout is **24 parquet files = 4 datasets × 6 months** (`candles_1h, funding, open_interest, liquidations`, each `2026-05`..`2026-10`), each with a `.sha256` sidecar. All 24 parquet + all 24 holdout sidecars verified present this session. (The "18 files / 3 datasets" figure in older handoffs was WRONG.)
 
 No other blockers. No credentials, no network, no human approval required for the task itself (data is cached, sha256-verified, read-only).
 
@@ -64,7 +66,7 @@ No other blockers. No credentials, no network, no human approval required for th
 
 ## Data
 
-- **Holdout panel (SEALED, NEVER READ):** `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2026-05..2026-10.parquet` — **24 parquet files total** (6 months × 4 datasets), each with a `.sha256` sidecar. This is the corrected count; the old "18 files / 3 datasets" figure was wrong.
+- **Holdout panel (SEALED, NEVER READ):** `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2026-05..2026-10.parquet` — **24 parquet files total** (6 months × 4 datasets), each with a `.sha256` sidecar (24 holdout sidecars). Verified present this session.
 - **Development panel (already scored, DO NOT RE-SCORE):** 2025-05..2026-04.
 - **No network** — stdlib + numpy + pandas + pyarrow only.
 - Assert all 24 holdout parquet sha256 before reading; caches are read-only.
