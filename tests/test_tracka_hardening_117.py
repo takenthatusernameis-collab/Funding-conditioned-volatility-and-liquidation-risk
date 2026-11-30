@@ -45,6 +45,10 @@ BLOCKED_PAYLOAD = {
 }
 
 SCRIPT_REGISTRY = {
+  "fclr_live_archive07_eval_ready.py": {
+    "class": "track_c_sealed_volatility",
+    "reason": "FCLR-LIVE-ARCHIVE-07 READY-base heavy confirmatory evaluation writer (stdlib only, read-only Binance public archive cache, no network, no canonical mutation)."
+  },
   "confirmatory_eval.py": {
     "class": "track_c_sealed_volatility",
     "reason": "FCLR-STARTER-001 confirmatory evaluation writer: runs C1/C2 vs B1 on sealed holdout, computes paired QLIKE diff, block bootstrap >=2000 reps, Holm correction, and emits the verdict + trigger check for the frozen Track C starter protocol."
