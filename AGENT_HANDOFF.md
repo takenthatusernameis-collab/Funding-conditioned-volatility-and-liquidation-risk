@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-11-30T08:07:26Z
+# AGENT HANDOFF — 2026-11-30T08:10:41Z
 
 ## Repository: Funding-conditioned-volatility-and-liquidation-risk
 
@@ -38,7 +38,7 @@ The compute image does NOT ship numpy/pandas/scipy/pyarrow. Install them first o
 python -m pip install -r requirements.txt   # numpy pandas scipy pyarrow requests
 ```
 
-Verified environment (2026-11-30T08:00:30Z): `numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1` import cleanly. Recorded regression baseline is **1499 tests: 1498 pass, 1 pre-existing unrelated failure, 1 skipped**. The single failure is `tests.test_monitor_ironflow.TestProbeMonthClassification.test_200_classified_new_available` (HEAD-probe mock drift in the liquidation monitor; unrelated to this confirmatory task and does NOT block it). Re-verify with the command below; do not try to "fix" that test as part of this campaign.
+Verified environment (re-verified 2026-11-30T08:10:41Z): `numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1` import cleanly. Recorded regression baseline is **1499 tests: 1498 pass, 1 pre-existing unrelated failure, 1 skipped**. The single failure is `tests.test_monitor_ironflow.TestProbeMonthClassification.test_200_classified_new_available` (HEAD-probe mock drift in the liquidation monitor; unrelated to this confirmatory task and does NOT block it). Re-verify with the command below; do not try to "fix" that test as part of this campaign.
 
 ## Last completed heavy session: `session_20261129T181533Z` (re-verified 2026-11-30T08:00:30Z)
 
@@ -105,15 +105,16 @@ Before finishing, the handoff must state: (1) what changed and why; (2) what was
 
 ---
 
-## RE-VERIFIED — 2026-11-30T08:07:26Z (current session)
+## RE-VERIFIED — 2026-11-30T08:10:41Z (current session)
 
 **Single open task (unchanged):** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` — open the sealed ironflow_bulk FINAL HOLDOUT (`2026-05..2026-10`) ONCE for the frozen FCLR-001 protocol and emit the complete 13-artifact `fclr_finalholdout01_*` package under ONE fresh `session_<UTC>/` (UTC lexicographically > `20261129T201453Z`). All 4 phases PENDING; `completed_session=null`. This is the final confirmatory session on the frozen ironflow_bulk panel; either verdict concludes FCLR-001. **This is the only task; do it end-to-end in one fresh session — do not defer, substitute a lighter task, or stop at a partial artifact set.**
 
-**Bottlenecks — ALL CLEARED (freshly re-verified this session, 2026-11-30T08:07:26Z):**
+**Bottlenecks — ALL CLEARED (freshly re-verified this session, 2026-11-30T08:10:41Z):**
 - `python scripts/check_handoff_heavywork_gate.py` → exit 0, `[PASS] ... handoff=True markers=True heavy_session=session_20261129T181533Z session_ok=True root=500/500 reason=OK`; green/grandfathered and flips FAIL-CLOSED the instant a new `session_<UTC>` > `20261129T201453Z` appears without all 13 `fclr_finalholdout01_*` artifacts.
 - `python scripts/check_tracka_scope_registry_drift.py` → exit 0, `[PASS] scope-registry drift: scripts=200 registry=200 reason=OK`.
-- No `session_<UTC>` newer than `session_20261129T181533Z` on disk (latest = `20261129T181533Z`); `find . -name 'fclr_finalholdout01_*'` → empty (holdout untouched).
-- 24 holdout parquet (`2026-05..2026-10` × `{candles_1h,funding,open_interest,liquidations}`) + 24 `.sha256` sidecars present; 72 parquet total across the four dataset dirs; caches read-only.
+- No `session_<UTC>` newer than `session_20261129T181533Z` on disk (latest = `20261129T181533Z`); `find . -name 'fclr_finalholdout01_*'` → 0 matches (holdout untouched).
+- 24 holdout parquet (`2026-05..2026-10` × `{candles_1h,funding,open_interest,liquidations}` = 6 per dataset) present; 18 parquet per dataset total (12 dev + 6 holdout months); caches read-only.
 - Scientific stack (`numpy/pandas/scipy/pyarrow`) imports cleanly (`numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1`).
+- Root `research_state/*.md|*.json` count = 500/500 (at cap — all new artifacts go under `session_<UTC>/`; update existing root files in place only).
 
 **Constraints (non-avoidance, gate-enforced):** root at 500/500 cap — all new artifacts go under `session_<UTC>/`; update root files in place only. Do NOT re-run closed development-panel arms, do NOT build a risk overlay, do NOT threshold-shop after outcomes, do NOT relabel exploratory as confirmatory, do NOT read the Binance test partition. A source-registry-only, prereg-only, recompute-only, or trigger-check-only session FAILS the gate — all 13 artifacts are mandatory.
