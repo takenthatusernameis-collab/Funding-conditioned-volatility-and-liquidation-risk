@@ -1,11 +1,11 @@
-# AGENT HANDOFF — 2026-11-30T13:04:28Z
+# AGENT HANDOFF — 2026-11-30T13:08:51Z
 ## Repository: Funding-conditioned-volatility-and-liquidation-risk
 
 Single durable handoff. Read this file first; do not ask for repeated instructions. Every future agent continues from here. This file supersedes all prior handoffs (archived under `handoff_archive/`). It is the ONLY durable handoff.
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp of this handoff:** 2026-11-30T13:04:28Z.
+**Timestamp of this handoff:** 2026-11-30T13:08:51Z.
 
 **Active bound campaign (gate-enforced):** `FCLR-LIVE-ARCHIVE-01-20261130T121404Z`. This concrete campaign id is now present in this file, so `scripts/check_handoff_heavywork_gate.py` (`_live_archive_state`, `LIVE_ARCHIVE_CAMPAIGN_RE`) binds it: any session whose `session_<UTC>` is lexicographically AFTER `20261130T121404Z` MUST emit the full FCLR-LIVE-ARCHIVE artifact set or the gate fails closed. The prior handoff only *described* this campaign in prose and never instantiated a matching id, so the gate did not actually bind it — that prose-only escape hatch is now closed.
 
@@ -33,7 +33,7 @@ The 2026-11-30T12:05:00Z handoff asserted the FCLR-LIVE-ARCHIVE campaign was "ga
 ## What Changed and Why
 
 1. **Instantiated the active campaign id** `FCLR-LIVE-ARCHIVE-01-20261130T121404Z` in this handoff so the gate's `_live_archive_state` binds it (previously unbound prose).
-2. **Refreshed the handoff timestamp** to 2026-11-30T13:04:28Z and restated the single initial task message. The campaign id `FCLR-LIVE-ARCHIVE-01-20261130T121404Z` remains bound: its campaign-start UTC `20261130T121404Z` is in the past, so any session started from now on is post-start and must emit the full heavy artifact set or the gate fails closed.
+2. **Refreshed the handoff timestamp** to 2026-11-30T13:08:51Z and restated the single initial task message. The campaign id `FCLR-LIVE-ARCHIVE-01-20261130T121404Z` remains bound: its campaign-start UTC `20261130T121404Z` is in the past, so any session started from now on is post-start and must emit the full heavy artifact set or the gate fails closed.
 3. **Preserved the grandfathered completed session** `session_20261130T103000Z` (FCLR-FINAL-HOLDOUT-01, `NOT_SUPPORTED`) — it predates the campaign start and must not be redone.
 
 ---
@@ -123,7 +123,7 @@ grep -oE "FCLR-LIVE-ARCHIVE-[0-9]+-[0-9]{8}T[0-9]{6}Z" AGENT_HANDOFF.md
 
 ## Per-Session Reporting Contract (RESEARCH_PROMPT.md §12/§19)
 
-1. **What changed:** Instantiated `FCLR-LIVE-ARCHIVE-01-20261130T121404Z` so the gate binds it; refreshed handoff timestamp to 2026-11-30T13:04:28Z; restated the single initial task message. Campaign-start UTC `20261130T121404Z` is in the past, so every post-start session must emit the complete FCLR-LIVE-ARCHIVE heavy artifact set — no trigger-only, prose-only, source-probe-only, audit-only, or verify-and-stop escape hatch remains.
+1. **What changed:** Instantiated `FCLR-LIVE-ARCHIVE-01-20261130T121404Z` so the gate binds it; refreshed handoff timestamp to 2026-11-30T13:08:51Z; restated the single initial task message. Campaign-start UTC `20261130T121404Z` is in the past, so every post-start session must emit the complete FCLR-LIVE-ARCHIVE heavy artifact set — no trigger-only, prose-only, source-probe-only, audit-only, or verify-and-stop escape hatch remains.
 2. **What was tested:** (prior, grandfathered) heavy holdout confirmatory evaluation on sealed 2026-05..2026-10 panel — 917,290 forecasts, 357 instruments, 6 test blocks; verdict `NOT_SUPPORTED` (0.0% relative QLIKE reduction < 2% floor).
 3. **Evidence added:** None new this refresh (handoff-only); all 13 final-holdout artifacts remain in `session_20261130T103000Z/`; root files unchanged (500/500 cap).
 4. **Gate states:** FCLR-LIVE-ARCHIVE-01 BOUND; heavy-work gate PASS; scope-registry PASS; FCLR-001 confirmatory track CONCLUDED; forecast gate NOT PASSED.
