@@ -1,7 +1,21 @@
 # Agent Handoff — FCLR-VOL-OI-01 Campaign Execution
-**Generated (UTC):** 2026-11-30T21:12:39Z
+**Generated (UTC):** 2026-11-30T21:19:38Z
 **Campaign:** FCLR-VOL-OI-01-20261130T131500Z (rank 0, READY_EXECUTE, ACTIVE)
 **Priority:** P0 — HEAVY WORK (FORCED)
+
+---
+
+## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC SESSION (read this first — 2026-11-30T21:19:38Z)
+
+> **Repo name mandate:** `Funding-conditioned-volatility-and-liquidation-risk` = two halves. Half 1 (funding-conditioned volatility) is EXHAUSTED — every confirmatory arm NOT_SUPPORTED, independently recomputed, `all_checks_match=true`. Half 2 (liquidation risk) has exactly ONE remaining pre-registered confirmatory gap: **FCLR-VOL-OI-01** — whether OPEN INTEREST + OBSERVED-LIQUIDATION intensity features improve out-of-sample next-24h realized-variance (QLIKE) forecasts beyond a funding+price HAR baseline (B1), on the broad 342-coin ironflow_bulk development panel (2025-05..2026-04). This is the untested repo-name frontier.
+>
+> **Your job is NOT to look for work, NOT to re-litigate closed tracks, NOT to declare closure, and NOT to plan.** Your job is to execute FCLR-VOL-OI-01 to a verdict. Heavy work only.
+>
+> **Bottleneck status — ALL REMOVED:** `ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04` (342 coins, 18 monthly parquets per dataset) is cached and sha256-verified (48/48 OK). No network required. No external blockers. No acquisition needed. No data gaps. The sealed 2026-05..2026-10 holdout stays sealed (do NOT read/score). Root `research_state/*.md|*.json` is at cap 500 — all new artifacts go under one fresh `session_<UTC>/` (UTC > 20261130T131500Z).
+>
+> **Supersession:** `handoff_archive/INITIAL_TASK_MESSAGE_20261130T121639Z.md` (terminal-closure claim, 12:16Z) is SUPERSEDED by this handoff (21:19:38Z). `handoff_archive/HANDOFF_NEXT_SESSION.md` (Track A liquidation campaign, 09:07Z) is SUPERSEDED by this handoff. FCLR-VOL-OI-01 is the rank-0, READY_EXECUTE, ACTIVE campaign. Do not follow any older handoff that contradicts this file.
+
+**IMMEDIATE FIRST ACTION — Phase 0:** Generate the source registry and outcome-blind prereg freeze. Do NOT inspect any forecast outcomes or QLIKE metrics before freezing the prereg. The prereg must specify the exact feature construction for open interest + observed-liquidation intensity, the walk-forward design, materiality floor, and verdict rule — all frozen before outcomes.
 
 ---
 
@@ -112,4 +126,23 @@ python scripts/next_campaign_status.py
 ## Next Agent Instructions
 **Start immediately with Phase 0:** Generate the source registry and outcome-blind prereg freeze. Do not inspect any forecast outcomes or QLIKE metrics before freezing the prereg. The prereg must specify the exact feature construction for open interest + observed-liquidation intensity, the walk-forward design, materiality floor, and verdict rule — all frozen before outcomes.
 
-**This is the final heavy-work campaign on admissible free data.** The repository name leads with "Funding-conditioned-volatility"; this campaign tests the last untested feature family at broad scale.
+**Then execute Phases 1–3 in the SAME session:** Heavy broad-panel OI+Liq walk-forward evaluation → independent stdlib recompute → evidence audit alias + trigger check. All 13 artifacts under one `session_<UTC>/` (UTC > 20261130T131500Z).
+
+**This is the final heavy-work campaign on admissible free data.** The repository name leads with "Funding-conditioned-volatility"; this campaign tests the last untested feature family at broad scale. Do not close the campaign until all 13 artifacts are emitted and `scripts/check_handoff_heavywork_gate.py` passes for the VOL_OI family.
+
+**Session-invalidation traps (do NOT do any of these):**
+- Trigger-only, prose-only, source-probe-only, audit-only, or prereg-only sessions
+- Verify-and-stop sessions
+- Arbitrary `recompute_*` sessions without the full 13-artifact set
+- Zero-byte placeholders (FAIL CLOSED)
+- Inspecting outcomes before prereg freeze (`outcome_data_inspected_before_freeze` must be `false`)
+- Reading/scoring the sealed 2026-05..2026-10 holdout
+- Adding root-level `research_state/*.md|*.json` (root cap 500 — all artifacts under `session_<UTC>/`)
+- Threshold-shopping or relabeling exploratory as confirmatory after outcomes
+- Re-running any terminal arm (all FCLR-VOL-* and FCLR-LIVE-ARCHIVE-01..08 are NOT_SUPPORTED)
+
+**Bottleneck removals (verified 2026-11-30T21:19:38Z):**
+- Data: `ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04` cached + sha256-verified (48/48). No fetch needed. Phase 1 acquisition is a NO-OP.
+- Network: none required; ironflow_bulk is fully cached and offline-readable.
+- Root artifact cap: 500 root `*.md|*.json` reached — route everything under `session_<UTC>/`.
+- External blockers: none. `next_campaign_status.py` confirms FCLR-VOL-OI-01 as executable heavy work.
