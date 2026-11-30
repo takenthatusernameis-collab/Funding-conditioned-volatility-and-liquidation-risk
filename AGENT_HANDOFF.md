@@ -1,11 +1,11 @@
-# AGENT HANDOFF — 2026-11-30T13:15:00Z
+# AGENT HANDOFF — 2026-11-30T13:18:00Z
 ## Repository: Funding-conditioned-volatility-and-liquidation-risk
 
 Single durable handoff. Read this file first; do not ask for repeated instructions. Every future agent continues from here. This file supersedes all prior handoffs (archived under `handoff_archive/`). It is the ONLY durable handoff.
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp of this handoff:** 2026-11-30T13:15:00Z.
+**Timestamp of this handoff:** 2026-11-30T13:18:00Z.
 
 **Active bound campaign (gate-enforced):** `FCLR-VOL-OI-01-20261130T131500Z`. This concrete campaign id is present in this file, so `scripts/check_handoff_heavywork_gate.py` (`_vol_oi_state`, `VOL_OI_CAMPAIGN_RE`) binds it: any session whose `session_<UTC>` is lexicographically AFTER `20261130T131500Z` MUST emit the full FCLR-VOL-OI artifact set or the gate fails closed.
 
@@ -93,7 +93,7 @@ grep -oE "FCLR-VOL-OI-[0-9]+-[0-9]{8}T[0-9]{6}Z" AGENT_HANDOFF.md
 
 ## Per-Session Reporting Contract (RESEARCH_PROMPT.md §12/§19)
 
-1. **What changed:** Retired the dead `FCLR-LIVE-ARCHIVE-01` re-run; bound new campaign `FCLR-VOL-OI-01-20261130T131500Z` in the gate (`VOL_OI_*`, `_vol_oi_state`, `vol_oi` payload); updated `experiment_frontier.json` rank-0 to the new campaign and demoted the completed final holdout; refreshed handoff timestamp to 2026-11-30T13:15:00Z.
+1. **What changed:** Retired the dead `FCLR-LIVE-ARCHIVE-01` re-run; bound new campaign `FCLR-VOL-OI-01-20261130T131500Z` in the gate (`VOL_OI_*`, `_vol_oi_state`, `vol_oi` payload); updated `experiment_frontier.json` rank-0 to the new campaign and demoted the completed final holdout; refreshed handoff timestamp to 2026-11-30T13:18:00Z.
 2. **What was tested:** (prior, grandfathered) sealed holdout confirmatory evaluation — 917,290 forecasts, 357 coins, 6 test blocks; verdict `NOT_SUPPORTED` (0.0% relative QLIKE reduction < 2% floor).
 3. **Evidence added:** None new this refresh (handoff/frontier/gate only); all final-holdout artifacts remain in `session_20261130T103000Z/`; root files unchanged (500/500 cap).
 4. **Gate states:** FCLR-VOL-OI-01 BOUND; heavy-work gate PASS; scope-registry PASS; FCLR-001 confirmatory track CONCLUDED; forecast gate NOT PASSED.
