@@ -1,4 +1,4 @@
-# AGENT HANDOFF — SINGLE DURABLE HANDOFF — 2026-11-30T00:13:35Z
+# AGENT HANDOFF — SINGLE DURABLE HANDOFF — 2026-11-30T01:04:09Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 ## FOCUS CAMPAIGN: FCLR-FINAL-HOLDOUT-01 — SEALED FINAL-HOLDOUT CONFIRMATORY EVALUATION
@@ -6,7 +6,7 @@
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Task ID:** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` (matches `experiment_frontier.json` rank-0)
 **Status:** `READY_EXECUTE` | `program_status: ACTIVE` | `last_verdict: PENDING_HOLDOUT`
-**Handoff refreshed:** 2026-11-30T00:13:35Z
+**Handoff refreshed:** 2026-11-30T01:04:09Z
 
 ### REPO-NAME PRIORITY (why this is the only task)
 The repository name leads with **Funding-conditioned-volatility**. The repo-name estimand is the
@@ -42,13 +42,13 @@ highest-value use of free compute. Nothing else in the repo is admissible heavy 
 - **Data bottleneck verified absent:** all 24 holdout objects (4 datasets × 6 months) are present and
   sha256-verified (24 ok / 0 bad / 0 missing). Root artifact cap is 500/500 — do NOT add root files.
 
-### INDEPENDENT VERIFICATION (this refresh, 2026-11-30T00:13:35Z — read-only, no outcomes opened)
+### INDEPENDENT VERIFICATION (this refresh, 2026-11-30T01:04:09Z — read-only, no outcomes opened)
 - **Gate GREEN re-confirmed:** `python3 scripts/check_handoff_heavywork_gate.py` →
   `[PASS] ... handoff=True markers=True heavy_session=session_20261129T181533Z session_ok=True root=500/500 reason=OK`.
   The latest on-disk session (`session_20261129T181533Z`, 18:15:33Z) predates the campaign start
   (`20261129T201453Z`), so the 13-artifact demand is correctly grandfathered until a post-201453Z
   session dir exists — at which point the gate re-arms automatically.
-- **Holdout integrity re-verified (24/24) at 2026-11-30T00:13:35Z:** every `2026-05..2026-10.parquet`
+- **Holdout integrity re-verified (24/24) at 2026-11-30T01:04:09Z:** every `2026-05..2026-10.parquet`
   matches its `.sha256` (ok=24 / bad=0 / missing=0).
   CAVEAT for the next agent: the `.sha256` sidecars are a **bare hash** (no `  filename` column), so
   `sha256sum -c <sidecar>` reports FAILED on format — that is NOT corruption. Compare with
