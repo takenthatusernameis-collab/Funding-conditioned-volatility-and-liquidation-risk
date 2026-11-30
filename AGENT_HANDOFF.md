@@ -1,8 +1,8 @@
 # AGENT HANDOFF — Funding-conditioned-volatility-and-liquidation-risk (FCLR)
 
-**Generated (UTC):** 2026-11-30T21:30:45Z
-**Handoff version:** FCLR-HANDOFF-20261130T213045Z
-**Prior handoff superseded:** FCLR-HANDOFF-20261130T212619Z
+**Generated (UTC):** 2026-11-30T21:33:15Z
+**Handoff version:** FCLR-HANDOFF-20261130T213315Z
+**Prior handoff superseded:** FCLR-HANDOFF-20261130T213045Z
 
 ---
 
