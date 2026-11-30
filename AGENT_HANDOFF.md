@@ -100,3 +100,18 @@ A complete `session_<UTC>/` (UTC > `20261129T201453Z`) containing all 13 `fclr_f
 ## Per-session reporting contract (RESEARCH_PROMPT.md §12/§19)
 
 Before finishing, the handoff must state: (1) what changed and why; (2) what was tested with exact outcomes; (3) what evidence was added and where; (4) the state of each research gate; (5) the single highest-value next task; (6) the exact command/check that verifies it; (7) any source/engineering blocker with evidence and the next materially different free route. Do not claim success from prose alone — leave the persisted repository state sufficient for the next agent to continue without user intervention.
+
+---
+
+## RE-VERIFIED — 2026-11-30T05:07:08Z (current session)
+
+**Single open task (unchanged):** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` — open the sealed ironflow_bulk FINAL HOLDOUT (`2026-05..2026-10`) ONCE for the frozen FCLR-001 protocol and emit the complete 13-artifact `fclr_finalholdout01_*` package under ONE fresh `session_<UTC>/` (UTC lexicographically > `20261129T201453Z`). All 4 phases PENDING; `completed_session=null`. This is the final confirmatory session on the frozen ironflow_bulk panel; either verdict concludes FCLR-001.
+
+**Bottlenecks — ALL CLEARED (re-verified this session):**
+- `python scripts/check_handoff_heavywork_gate.py` → exit 0, green/grandfathered; flips FAIL-CLOSED the instant a new `session_<UTC>` > `20261129T201453Z` appears without all 13 `fclr_finalholdout01_*` artifacts.
+- Scientific stack (`numpy/pandas/scipy/pyarrow`) imports cleanly (`numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1`).
+- `python scripts/check_tracka_scope_registry_drift.py` → `[PASS] scope-registry drift: scripts=200 registry=200 reason=OK`.
+- No `session_<UTC>` newer than `session_20261129T181533Z` on disk; `find . -name 'fclr_finalholdout01_*'` → empty (holdout untouched).
+- 24 holdout parquet + 24 `.sha256` sidecars present and sha-verified (e.g. `candles_1h/2026-05.parquet` = `f8f0e158…b33a82`); caches read-only.
+
+**Constraints:** root at 500/500 cap — all new artifacts go under `session_<UTC>/`; update root files in place only. Do NOT re-run closed development-panel arms, do NOT build a risk overlay, do NOT threshold-shop after outcomes, do NOT relabel exploratory as confirmatory, do NOT read the Binance test partition.
