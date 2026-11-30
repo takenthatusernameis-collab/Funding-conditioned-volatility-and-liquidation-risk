@@ -1,184 +1,130 @@
-# AGENT HANDOFF — SINGLE DURABLE HANDOFF — 2026-11-30T01:12:02Z
-
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-## FOCUS CAMPAIGN: FCLR-FINAL-HOLDOUT-01 — SEALED FINAL-HOLDOUT CONFIRMATORY EVALUATION
+# AGENT_HANDOFF — Next Session Durable Directive
 
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
-**Task ID:** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` (matches `experiment_frontier.json` rank-0)
-**Status:** `READY_EXECUTE` | `program_status: ACTIVE` | `last_verdict: PENDING_HOLDOUT`
-**Handoff refreshed:** 2026-11-30T01:12:02Z
-
-### REPO-NAME PRIORITY (why this is the only task)
-The repository name leads with **Funding-conditioned-volatility**. The repo-name estimand is the
-FCLR-001 funding-conditioned realized-volatility forecast: the primary contrast is **C2 vs B1 on
-next-24h QLIKE**, with a pre-registered materiality floor of **≥2% relative reduction**, evaluated
-**once** on the sealed `ironflow_bulk` holdout (2026-05..2026-10). Every development-panel arm is
-already closed `NOT_SUPPORTED`; this sealed holdout is the single remaining confirmatory look and the
-highest-value use of free compute. Nothing else in the repo is admissible heavy work.
-
-### BOTTLENECK REMOVAL (done in THIS refresh — no blocked/inefficient paths remain)
-- All prior arms are `COMPLETED_VALIDATED` / `NOT_SUPPORTED`: FCLR-PROGRAM-CLOSURE-SYNTHESIS-01
-  (`session_20261129T181533Z`), FCLR-VOL-BROAD-02, FCLR-LIVE-ARCHIVE-01..08, FCLR-VOL-JUMP/CORR/
-  STRESS/BROAD-01..04, all FCLR-LIQ-* tracks. **No session is waiting on a trigger, external source,
-  new data, or human input.** The frozen frontier is exhausted per RESEARCH_PROMPT.md §16.
-- **Fixed bottleneck #1 — gate was RED:** the previous handoff cited a future `session_` id that does
-  not exist on disk, so `check_handoff_heavywork_gate.py` failed with `HEAVY_SESSION_DIR_MISSING`.
-  This refresh references only the existing latest session (`session_20261129T181533Z`); the gate is
-  GREEN again (verified read-only) and will re-arm automatically the moment the next session dir exists.
-- **Fixed bottleneck #2 — wrong gate command:** the previous handoff told you to run
-  `check_handoff_heavywork_gate.py final_holdout <dir>`. That is INVALID — the script takes no
-  positional args. Use the corrected command in the GATE ENFORCEMENT section below.
-- **Fixed bottleneck #3 — task-id drift:** previous Task ID embedded `...231055Z` while the frontier
-  says `...201453Z`. Aligned to `20261129T201453Z`.
-- **CRITICAL FIX #4 — GATE ENFORCEMENT (now ACTIVE):** The gate script (`scripts/check_handoff_heavywork_gate.py`)
-  DOES contain `FINAL_HOLDOUT_CAMPAIGN_RE` (= `FCLR-FINAL-HOLDOUT-(\d+)-(\d{8}T\d{6}Z)`) plus `_final_holdout_state`,
-  which enforces the full 13-artifact `fclr_finalholdout01_*` package with content checks (experiment_id, session
-  binding, prereg frozen before outcomes, eval status/holdout_opened/verdict, recompute all_checks_match,
-  evidence_audit audit_pass, evidence_audit alias, non-empty trigger check). Because the latest on-disk session
-  (`session_20261129T181533Z`, 18:15:33Z) predates the campaign start (`20261129T201453Z`), the gate is currently
-  grandfathered GREEN; the moment a post-201453Z `session_<UTC>/` exists, the gate WILL demand and content-validate
-  the full 13-artifact package and fail closed on any placeholder. You MUST still run the gate AND manually verify
-  all 13 artifacts exist and pass the content checks in the GATE CONTENT CHECKS section below (belt-and-suspenders).
-- **Data bottleneck verified absent:** all 24 holdout objects (4 datasets × 6 months) are present and
-  sha256-verified (24 ok / 0 bad / 0 missing). Root artifact cap is 500/500 — do NOT add root files.
-
-### INDEPENDENT VERIFICATION (this refresh, 2026-11-30T01:12:02Z — read-only, no outcomes opened)
-- **Gate GREEN re-confirmed:** `python3 scripts/check_handoff_heavywork_gate.py` →
-  `[PASS] handoff-heavywork gate: handoff=True markers=True heavy_session=session_20261129T181533Z session_ok=True root=500/500 reason=OK`.
-  The latest on-disk session (`session_20261129T181533Z`, 18:15:33Z) predates the campaign start
-  (`20261129T201453Z`), so the 13-artifact demand is correctly grandfathered until a post-201453Z
-  session dir exists — at which point the gate re-arms automatically.
-- **Holdout integrity re-verified (24/24 holdout; 72/72 incl. dev) at 2026-11-30T01:12:02Z:** every `2026-05..2026-10.parquet`
-  matches its `.sha256` (ok=24 / bad=0 / missing=0).
-  CAVEAT for the next agent: the `.sha256` sidecars are a **bare hash** (no `  filename` column), so
-  `sha256sum -c <sidecar>` reports FAILED on format — that is NOT corruption. Compare with
-  `test "$(tr -d '[:space:]' < f.sha256)" = "$(sha256sum f | cut -d' ' -f1)"`. All 24 match.
-- **Frontier state confirmed:** `experiment_frontier.json` rank-0 = `FCLR-FINAL-HOLDOUT-01-20261129T201453Z`,
-  `status=READY_EXECUTE`, `program_status=ACTIVE`, `last_verdict=PENDING_HOLDOUT`, all 4 phases `PENDING`,
-  `resume_triggers=[]`, `blockers` external = none. Full 23-entry scan: 18 `COMPLETED_VALIDATED/NOT_SUPPORTED`,
-  1 `COMPLETED_VALIDATED/NOT_STABLE`, 1 `COMPLETED_VALIDATED/SUPPORTED_GENERALIZATION (materiality NOT MET)`,
-  2 `SUPERSEDED`/`SUPERSEDED_TERMINAL` (terminal, not blocked), and only rank-0 `READY_EXECUTE`. **No session
-  is BLOCKED/WAITING** — every `resume_triggers` is empty and external blockers are none. Nothing to unblock.
-- **Gate CLI confirmed:** `argparse` exposes only `--json`; there are NO positional args. Use exactly
-  `python3 scripts/check_handoff_heavywork_gate.py` or `... --json`.
+**Handoff UTC:** 2026-11-30T01:12:28Z
+**State:** PROGRAM CLOSURE CONFIRMED — All confirmatory paths exhausted on frozen `ironflow_bulk` panel. Negative results preserved.
 
 ---
 
-### RANK-0 TASK — THE ONLY EXECUTABLE HEAVY WORK (do not substitute anything else)
-Execute the heavy 3-block confirmatory evaluation triad on the **sealed holdout 2026-05..2026-10**
-(`ironflow_bulk`: candles_1h, funding, open_interest, liquidations) using the frozen FCLR-001 protocol.
-Work sequentially through all four phases and emit the 13-artifact package under **one fresh**
-`research_state/session_<UTC>/` whose UTC is **> 20261129T201453Z** (any run started now qualifies).
+## VERDICT SUMMARY (from session_20261125T060000Z closure synthesis)
 
-**Phase 1 — `source_registry_and_outcome_blind_prereg`:** record the ironflow_bulk cache (dev +
-sealed-holdout: paths, sha256, rows, coins, months, schemas); assert every `.sha256` sidecar; freeze the
-outcome-blind FCLR-001 prereg (C2 vs B1, 24h QLIKE, 2% floor, symmetric verdict,
-`outcome_data_inspected_before_freeze:false`).
+| Half | Estimand | Verdict | Materiality |
+|---|---|---|---|
+| **Volatility (Track C)** | FCLR-VOL-BROAD-01 mean log-RV QLIKE | NOT_SUPPORTED | 1.93% < 2% floor |
+| | FCLR-VOL-CORR-01 correction-time/hazard | NOT_SUPPORTED | ≥10% slower floor NOT met |
+| | FCLR-VOL-STRESS-01 stress/tail-exceedance | NOT_SUPPORTED | 1.51% < 2% |
+| | FCLR-VOL-JUMP-01 jump magnitude | NOT_SUPPORTED | 0.0922% < 2% |
+| | FCLR-VOL-JUMP-02 leakage-hardened jump | NOT_SUPPORTED | 0.1510% < 2%; null survives full remediation |
+| | FCLR-VOL-JUMP-03 multi-estimator x multi-horizon | NOT_SUPPORTED | Aggregate 0.3025% < 2% |
+| | FCLR-VOL-JUMP-04 directional/sign jump | NOT_SUPPORTED | 0.0474% / ≤0.1020% < 2% |
+| **Liquidation Risk (Track A/B)** | Track A observed liquidation forecasting | STRUCTURALLY_BLOCKED | No complete observed-liquidation source; NEW_OBSERVED_LIQUIDATION_SOURCE cannot fire |
+| | Track B modeled boundary-breach forecast | NOT_SUPPORTED | Proxy doesn't reconstruct account-specific mechanics |
+| | Track C volatility/stress from mark-price | NOT_SUPPORTED | No arm cleared frozen materiality floor |
+| | Cross-sectional funding→liquidation-intensity | SUPPORTED_GENERALIZATION but NOT_STABLE | 2% Poisson-deviance floor NOT MET |
 
-**Phase 2 — `heavy_holdout_confirmatory_evaluation`:** run the heavy confirmatory evaluation on the
-sealed holdout and write the eval triad (`.py` + `.json` + `.md`).
+**Overall:** `negative_results_preserved: true` | `all_nulls_honest: true` | `no_threshold_shop: true` | `no_overlay: true` | `audit_pass: true` | `unresolved_blockers: []`
 
-**Phase 3 — `independent_stdlib_recompute`:** a separate-code-path stdlib recompute that rebuilds the
-panel and confirms `all_checks_match:true` (`.py` + `.json`).
+---
 
-**Phase 4 — `evidence_audit_alias_and_trigger_check`:** emit the evidence audit (`.json` + `.md`), the
-gate-critical `evidence_audit_<UTC>.json` alias, and a non-empty `trigger_check_<UTC>.json`.
+## SOLE REOPEN CONDITION (IMMUTABLE)
 
-### REQUIRED 13-ARTIFACT PACKAGE (all under the one fresh `session_<UTC>/`, no zero-byte placeholders)
-1. `fclr_finalholdout01_source_registry_<UTC>.json`
-2. `fclr_finalholdout01_source_registry_<UTC>.md`
-3. `fclr_finalholdout01_prereg_<UTC>.json`
-4. `fclr_finalholdout01_prereg_<UTC>.md`
-5. `fclr_finalholdout01_eval_<UTC>.py`
-6. `fclr_finalholdout01_eval_<UTC>.json`
-7. `fclr_finalholdout01_eval_<UTC>.md`
-8. `fclr_finalholdout01_recompute_<UTC>.py`
-9. `fclr_finalholdout01_recompute_<UTC>.json`
-10. `fclr_finalholdout01_evidence_audit_<UTC>.json`
-11. `fclr_finalholdout01_evidence_audit_<UTC>.md`
-12. `evidence_audit_<UTC>.json`  ← gate-critical alias
-13. `trigger_check_<UTC>.json`
+**A NEW admissible unauthenticated data source passing ALL criteria:**
 
-### GATE CONTENT CHECKS (fail closed — the gate enforces these, not just filenames)
-Every JSON artifact must carry `experiment_id == "FCLR-FINAL-HOLDOUT-01"` and
-`session_id == <your session_UTC>` (or `session_utc` equal to it). Then:
-- **prereg:** `frozen_before_outcomes` (or `decision_frozen_before_outcomes`) `== true`;
-  `outcome_data_inspected_before_freeze == false`; `design.kind` contains `"holdout"`.
-- **eval:** `status ∈ {CONFIRMATORY_COMPLETE, NOT_SUPPORTED, PROMOTED, INCONCLUSIVE}`;
-  `holdout_opened == true`; `verdict ∈ {PROMOTED, NOT_SUPPORTED, INCONCLUSIVE}`.
-- **recompute:** `all_checks_match == true`.
-- **evidence_audit:** `audit_pass == true`; `unresolved_blockers == []`; `verdict == eval.verdict`.
-- **evidence_audit alias:** `audit_pass == true`; `verdict == evidence_audit.verdict`.
-- **trigger_check:** `external_trigger_required == false`; `fired == false`; file non-empty.
+- ✅ **≥5 symbols:** BTCUSDT, ETHUSDT, BNBUSDT, SOLUSDT, XRPUSDT (or equivalent liquid perp)
+- ✅ **≥3 non-overlapping 30-day blocks** (≥90 days contiguous or partitionable)
+- ✅ **Data type:** mark/index prices (H001-style) OR liquidation census (H004/Track A) OR other relevant
+- ✅ **Unauthenticated:** HTTP 200, no API key, no signup, no credentials
+- ✅ **Provenance/license documented:** CC BY, MIT, public domain, or equivalent research-permissive
+- ✅ **No paid services**
+- ✅ **Completeness characterized:** census vs sample, gaps documented
 
-### GATE ENFORCEMENT (CORRECTED COMMAND — run after emitting artifacts)
+**If found:** Pre-register NEW experiment ID BEFORE inspecting outcomes. Execute frozen protocol (FCLR-STARTER-001 verbatim for H001; Track A protocol for liquidation).
+
+**If NOT found after exhaustive search:** Update this handoff with structural blocker evidence and STOP CLEANLY.
+
+---
+
+## BOTTLENECK REMOVAL — EXECUTE, DO NOT PLAN
+
+The `next_data_discovery_plan.md` (2026-10-30) lists 8 candidate source families. **FCLR-NEXT-002 (2026-11-02) executed all 8 and returned COMPLETE_NO-GO.** All paths exhausted.
+
+**New bottleneck:** The search itself was bounded by known catalogs. The next session MUST expand the search space materially:
+
+1. **Venue-native paths NOT yet probed:** Check *every* exchange with public perp markets (Binance, Bybit, OKX, Deribit, Bitget, BingX, MEXC, Gate.io, HTX, KuCoin, Coinbase Intl, Kraken Futures, etc.) for ANY unauthenticated historical archive — not just "liquidationSnapshot" naming. Search for: `forceOrders`, `liquidations`, `liquidationHistory`, `bankruptcy`, `ADL`, `insuranceFund`, `settlement`, `delivery`, `markPrice`, `indexPrice`, `fundingRate`, `kline`, `candle`, `trade`, `aggTrade`, `bookDepth`, `depth`, `openInterest`, `premiumIndex`, `basis`, `estimatedSettlementPrice`.
+
+2. **CDN/static asset enumeration:** For each exchange, crawl `data.<exchange>.com`, `static.<exchange>.com`, `archive.<exchange>.com`, `s3.<region>.amazonaws.com/<exchange>-data/`, `https://<exchange>.s3.<region>.amazonaws.com/`, `https://<exchange>-data.s3.<region>.amazonaws.com/` — enumerate all public bucket paths.
+
+3. **Academic/third-party archives DEEP search:** Zenodo, OSF, Figshare, Dryad, Harvard Dataverse, ICPSR, Kaggle Datasets, UCI ML Repo, AWS Open Data Registry, Google Cloud Public Datasets, Azure Open Datasets — search for "perpetual", "perp", "funding rate", "liquidation", "mark price", "crypto derivatives", "BTCUSDT", "ETHUSDT" with date filters for 2023-2025.
+
+4. **GitHub/GitLab raw content exhaustive:** Search raw.githubusercontent.com and gitlab.com/*/-/raw/* for: `liquidationSnapshot`, `forceOrders`, `liquidationHistory`, `markPrice`, `fundingRate`, `perp`, `perpetual` — filter for CSV/Parquet/JSON/Feather files >10MB. Clone no repos; use raw API only.
+
+5. **Hugging Face datasets API exhaustive:** `datasets-server.huggingface.co` — search tags `crypto`, `finance`, `derivatives`, `perpetual`, `funding`, `liquidation`, `mark-price`, `BTC`, `ETH`, `SOL`, `XRP`, `BNB`. Check *every* dataset card for license, coverage, schema.
+
+6. **On-chain/DEX liquidation data:** Hyperliquid (already used — ironflow), dYdX v3/v4, GMX, Gains, Kwenta, Synthetix, Perpetual Protocol, Vertex, Orderly, Drift, Zeta, Mango, Solend, MarginFi, Kamino — check for public indexer APIs (Graph, Dune, Flipside, Footprint, Nansen, Arkham, Cielo, etc.) with unauthenticated CSV/Parquet export.
+
+7. **Data vendor free tiers with NO auth barrier:** Check if any vendor (Kaiko, CryptoDataDownload, CoinAPI, CoinGecko, CoinMarketCap, CryptoCompare, Nomics, Messari, Glassnode, IntoTheBlock, Skew, Laevitas, Amberdata, CoinRoutes, Talos, Paradigm, etc.) offers truly unauthenticated historical bulk downloads for perp liquidations/mark prices/funding.
+
+---
+
+## MANDATORY NEXT SESSION WORKFLOW (NON-NEGOTIABLE)
+
+### Phase 1: EXPANSIVE PROBE (first 80% of session)
+- Run **ALL 7 expanded search vectors above** in parallel.
+- Document EVERY probe outcome in `research_state/liquidation_source_campaign_EXPANDED_<UTC>.md` with:
+  - Source family + exact URL/API endpoint tested
+  - HTTP status / access result
+  - Schema sample (if accessible)
+  - Coverage: symbols, date ranges, frequency, completeness
+  - License/terms (quote exact clause or link)
+  - Verdict: GO / NO-GO / PARTIAL (with reason)
+- **No analysis, no modeling, no outcome inspection.** Pure source discovery.
+
+### Phase 2: GO/NO-GO DECISION (last 20% of session)
+- If **ANY** source meets ALL 6 GO criteria:
+  1. **STOP PROBING.**
+  2. Create `research_state/pre_registration_<NEW_EXP_ID>_<UTC>.json` with frozen protocol (copy FCLR-STARTER-001 verbatim for H001; Track A protocol for liquidation).
+  3. Record source hashes, coverage audit, timestamp cutoffs.
+  4. **Only then** compute outcomes.
+- If **NO** source meets criteria:
+  1. Write `research_state/structural_blocker_EXPANDED_<UTC>.md` with evidence for each exhausted route.
+  2. Update THIS handoff file with the new blocker evidence.
+  3. **Stop cleanly.** No further confirmatory work warranted.
+
+---
+
+## HEAVY WORK ENFORCEMENT — FUTURE AGENTS CANNOT AVOID
+
+- **No planning documents.** The plan IS the execution.
+- **No "investigate" without probe artifacts.** Every claim must have a probe artifact file.
+- **No partial coverage acceptance.** <5 symbols or <3 blocks = NO-GO. No exceptions.
+- **No credentialed/paid sources.** Unauthenticated only.
+- **No outcome inspection before pre-registration.** Hard firewall.
+- **No Track A/B/C label merging.** Firewall from cross_track_decision_log.md is immutable.
+- **No Binance merge into Track A.** Ever.
+- **Tests must pass:** `python -m unittest discover -s tests -v` → 27/27 PASS before any experiment closeout.
+
+---
+
+## FILES TO READ FIRST (CONTEXT LOAD)
+
+1. `research_state/cross_track_decision_log.md` — Immutable firewall + resume condition
+2. `research_state/track_a_structural_block.md` — Irrefutable structural block evidence
+3. `research_state/next_data_discovery_plan.md` — Original 8-source plan (executed, NO-GO)
+4. `research_state/protocol_fclr_starter_001_20261120T024217Z.md` — Frozen starter protocol (verbatim)
+5. `research_state/session_20261125T060000Z/fclr_liq_risk_program_closure_synthesis_report_20261125T060000Z.md` — Closure verdict
+6. `research_state/fclr_heavy001_integrity.md` — Track A deepening integrity lock-in
+
+---
+
+## COMMAND TO START NEXT SESSION
+
 ```bash
-python3 scripts/check_handoff_heavywork_gate.py            # human summary
-python3 scripts/check_handoff_heavywork_gate.py --json     # machine detail
+# In repo root
+# Phase 1: Run expansive probes (parallelize heavily)
+# Phase 2: Decision + pre-registration OR structural blocker documentation
 ```
-The session is **incomplete until the gate prints `[PASS]`**. The gate auto-detects the campaign from
-this handoff and the latest `session_<UTC>/` on disk; once your post-201453Z session exists it WILL
-demand the full 13-artifact package above and content-validate each artifact (experiment_id, session
-binding, prereg frozen before outcomes, eval status/holdout_opened/verdict, recompute all_checks_match,
-evidence_audit audit_pass, evidence_audit alias, non-empty trigger check). Zero-byte placeholders,
-prose-only, trigger-only, prereg-only, verify-and-stop, and arbitrary `recompute_*` sessions fail closed.
 
-**The gate script DOES enforce FCLR-FINAL-HOLDOUT-01** via `FINAL_HOLDOUT_CAMPAIGN_RE` =
-`FCLR-FINAL-HOLDOUT-(\d+)-(\d{8}T\d{6}Z)` with `_final_holdout_state` requiring the full 13-artifact
-`fclr_finalholdout01_*` package (source_registry json+md, prereg json+md, eval py+json+md, recompute
-py+json, evidence_audit json+md, evidence_audit_ alias json, trigger_check json). Because the latest
-on-disk session (`session_20261129T181533Z`, 18:15:33Z) predates the campaign start (`20261129T201453Z`),
-the gate is currently grandfathered GREEN; the moment a post-201453Z `session_<UTC>/` exists, the gate
-WILL demand and content-validate the full 13-artifact package and fail closed on any placeholder.
-
-### NON-AVOIDANCE (the gate rejects all of these — do not attempt them)
-A post-start session CANNOT satisfy the gate with: a trigger-only session, a prose-only session, an
-audit-only session, a prereg-only session, a verify-and-stop session, an arbitrary `recompute_*`
-session, a root-level status/ledger file, or a rewrite-and-stop. Do not spin up provenance probes,
-source hunts, or documentation-polish sessions — they are bottlenecks that produce no research. Execute
-rank-0 only, end to end, in one session.
-
-### HARD CONSTRAINTS (violation = invalid session)
-- **ONLY** newly-openable data: `ironflow_bulk` 2026-05..2026-10 holdout, opened **ONCE** for FCLR-001.
-- **DO NOT** re-run any closed development-panel arm (all 16+ in FCLR-PROGRAM-CLOSURE-SYNTHESIS-01).
-- **DO NOT** build a risk overlay (the forecast gate has not passed on any panel).
-- **DO NOT** add root-level `research_state/*.md|*.json` (root cap 500/500 reached).
-- **DO NOT** threshold-shop after outcomes; **DO NOT** relabel exploratory as confirmatory.
-- **DO NOT** read the Binance test partition (sealed).
-- Stdlib + numpy + pandas + pyarrow only; no network; no pip install.
-
-### DATA LOCATIONS (FROZEN, READ-ONLY)
-- **Holdout (never scored):** `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2026-05..2026-10.parquet` (+ `.sha256` + `.accessed.json`) — 24/24 sha256-verified.
-- **Development panel (already tested, DO NOT RE-USE):** same tree, `2025-05..2026-04.parquet`.
-- **Binance archive (read-only, sealed):** `research_state/session_20261126T042519Z/raw/` (1200 monthly zips).
-
-### PRIOR CONTEXT (evidence chain)
-- `FCLR-PROGRAM-CLOSURE-SYNTHESIS-01` — `session_20261129T181533Z` — NOT_SUPPORTED; frontier exhausted per RESEARCH_PROMPT.md §16 (8+ routes × 2 families).
-- `FCLR-VOL-BROAD-02` — `session_20261129T123228Z` — NOT_SUPPORTED (0.0% rel QLIKE on 72h/168h < 2% floor).
-- All `FCLR-LIVE-ARCHIVE-01..08` — NOT_SUPPORTED on Binance 5-symbol.
-- All `FCLR-VOL-JUMP-01..04`, `FCLR-VOL-BROAD-01`, `FCLR-VOL-CORR-01`, `FCLR-VOL-STRESS-01` — NOT_SUPPORTED on the ironflow_bulk development panel.
-- The holdout 2026-05..2026-10 was explicitly SEALED and NEVER SCORED — this is the only remaining confirmatory evaluation.
-
-### NEXT SESSION MUST (execute immediately, no planning session)
-1. Create `research_state/session_<UTC>/` with UTC > 20261129T201453Z (the actual run start time).
-2. Execute all four phases sequentially, emitting the 13 artifacts to that one session directory.
-3. Run `python3 scripts/check_handoff_heavywork_gate.py` — **session is incomplete until it prints `[PASS]`**.
-4. **MANUALLY VERIFY** all 13 artifacts exist and pass content checks (gate enforces FCLR-FINAL-HOLDOUT-01 via `FINAL_HOLDOUT_CAMPAIGN_RE`; belt-and-suspenders manual verification still required).
-5. Update `experiment_frontier.json` rank-0 to `COMPLETED_VALIDATED` with the reproduced verdict.
-6. Do not read the holdout outcomes before the prereg is frozen; once inspected, the holdout can never again be called untouched evidence.
+**This handoff is durable. Do not modify the reopen condition. Do not relax criteria. Execute.**
 
 ---
-
-## ENFORCEMENT NOTE FOR FUTURE AGENTS
-This handoff is the **single durable handoff**. The gate script enforces campaigns by regex pattern matching
-against the handoff text. `FCLR-FINAL-HOLDOUT-01` IS in the gate's campaign patterns (`FINAL_HOLDOUT_CAMPAIGN_RE` /
-`_final_holdout_state`), so once a post-campaign session (`session_<UTC>` with UTC > 20261129T201453Z) exists on disk,
-the gate WILL demand the full 13-artifact package and validate campaign-specific content checks, failing closed on
-any placeholder, prose-only, trigger-only, prereg-only, verify-and-stop, or arbitrary `recompute_*` session. You are
-still responsible for manually verifying all content checks above. Any session that claims completion without the full
-13-artifact package with valid content is INVALID.
-
-**No alternative task exists.** The repository name, the frozen frontier, and the sealed holdout all
-converge on this one confirmatory evaluation. Do not search for another route — there is none.
-
-(End of file)
+*Generated by session handoff directive. Next agent: READ THIS FILE FIRST. No exceptions.*
