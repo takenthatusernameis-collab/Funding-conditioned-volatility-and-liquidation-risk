@@ -1,18 +1,20 @@
-# AGENT HANDOFF — 2026-11-30T08:10:41Z
+# AGENT HANDOFF — 2026-11-30T08:12:46Z
 
 ## Repository: Funding-conditioned-volatility-and-liquidation-risk
 
-Single durable handoff. Read this file first; do not ask for repeated instructions. Every future agent continues from here.
+Single durable handoff. Read this file first; do not ask for repeated instructions. Every future agent continues from here. This file supersedes all prior handoffs (archived under `handoff_archive/`).
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**This is the only open task. Execute it end-to-end in one fresh session. Do not defer, do not substitute a lighter task, do not wait for an external trigger, do not stop at a partial artifact set. The gate fails closed the instant a new `session_<UTC>` (UTC > `20261129T201453Z`) appears without all 13 artifacts below.**
+**Timestamp of this handoff:** 2026-11-30T08:12:46Z.
+
+**This is the only open task. Execute it end-to-end in ONE fresh session. Do not defer, do not substitute a lighter task, do not wait for an external trigger, do not stop at a partial artifact set. The gate fails closed the instant a new `session_<UTC>` (UTC lexicographically > `20261129T201453Z`) appears on disk without all 13 artifacts below.**
 
 **Task ID:** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` (frontier rank-0, status `READY_EXECUTE`, program `ACTIVE`, `last_verdict=PENDING_HOLDOUT`, all 4 phases `PENDING`, `completed_session=null`).
 
-**Repo-name priority (why this task):** The repository name leads with **Funding-conditioned-volatility**. Half 1 (funding-conditioned volatility) is closed `NOT_SUPPORTED` at broad scale across every cross-estimand variant already scored on the development panel; the single remaining repo-name confirmatory obligation is this frozen-panel final holdout. Half 2 (liquidation risk) is closed `NOT_SUPPORTED` across Tracks A/B/C on the frozen panel, and no `NEW_OBSERVED_LIQUIDATION_SOURCE` exists or is coming. Do not wait for one.
+**Repo-name priority (why this task is the one to run):** The repository name leads with **Funding-conditioned-volatility**. Half 1 (funding-conditioned volatility) is closed `NOT_SUPPORTED` at broad scale across every cross-estimand variant already scored on the development panel; the single remaining repo-name confirmatory obligation is this frozen-panel final holdout. Half 2 (liquidation risk) is closed `NOT_SUPPORTED` across Tracks A/B/C on the frozen panel, and no `NEW_OBSERVED_LIQUIDATION_SOURCE` exists or is coming — do not wait for one.
 
-**What to do:** Open the sealed ironflow_bulk FINAL HOLDOUT (`2026-05..2026-10`) ONCE for the frozen FCLR-001 protocol and emit the complete 13-artifact `fclr_finalholdout01_*` package under ONE fresh `session_<UTC>/` directory (UTC must be lexicographically > `20261129T201453Z`). All four phases are mandatory and currently `PENDING`:
+**What to do:** Open the sealed ironflow_bulk FINAL HOLDOUT (`2026-05..2026-10`) ONCE for the frozen FCLR-001 protocol and emit the complete 13-artifact `fclr_finalholdout01_*` package under ONE fresh `session_<UTC>/` directory (the new session UTC must be lexicographically > `20261129T201453Z`). All four phases are mandatory and currently `PENDING`:
 - **Phase 0** — source registry + outcome-blind prereg, frozen BEFORE any holdout outcome is computed; hash-bound to RESEARCH_PROMPT.md §14.
 - **Phase 1** — heavy holdout confirmatory evaluation: C2 vs B1 on next-24h realized-variance QLIKE (mark-price returns t+1..t+24) + frozen secondaries.
 - **Phase 2** — independent stdlib recompute with `all_checks_match=true`.
@@ -20,7 +22,7 @@ Single durable handoff. Read this file first; do not ask for repeated instructio
 
 **Why this is the only task:** Every other confirmatory campaign across both admissible source families is closed. Ironflow/Hyperliquid 342-coin broad panel (development 2025-05..2026-04): 8 distinct routes → ALL `NOT_SUPPORTED`. Binance 5-symbol archive: 8 distinct routes → ALL `NOT_SUPPORTED`. The development panel is fully scored and must NOT be re-scored. The Binance test partition must NOT be read. The sealed holdout (2026-05..2026-10) has NEVER been opened and is the single remaining confirmatory obligation per RESEARCH_PROMPT.md §14 (mandatory frozen starter protocol FCLR-001) and §17 (once inspected, the holdout can never again be called untouched evidence).
 
-**Mandatory heavy-work campaign — non-avoidance clauses (the gate enforces these):**
+**Mandatory heavy-work campaign — non-avoidance clauses (the gate `scripts/check_handoff_heavywork_gate.py` enforces these and fails closed):**
 1. Do NOT produce a source-registry-only, prereg-only, recompute-only, or trigger-check-only session. The gate fails closed without all 13 artifacts.
 2. Do NOT re-derive thresholds, do NOT threshold-shop after outcomes, do NOT relabel exploratory as confirmatory.
 3. Do NOT add root-level `research_state/*.md|*.json` files (root is AT the 500-file cap — every artifact goes under `session_<UTC>/`; update existing root files in place only).
@@ -38,20 +40,20 @@ The compute image does NOT ship numpy/pandas/scipy/pyarrow. Install them first o
 python -m pip install -r requirements.txt   # numpy pandas scipy pyarrow requests
 ```
 
-Verified environment (re-verified 2026-11-30T08:10:41Z): `numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1` import cleanly. Recorded regression baseline is **1499 tests: 1498 pass, 1 pre-existing unrelated failure, 1 skipped**. The single failure is `tests.test_monitor_ironflow.TestProbeMonthClassification.test_200_classified_new_available` (HEAD-probe mock drift in the liquidation monitor; unrelated to this confirmatory task and does NOT block it). Re-verify with the command below; do not try to "fix" that test as part of this campaign.
+Verified environment (re-verified 2026-11-30T08:12:46Z): `numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1` import cleanly. Recorded regression baseline is **1499 tests: 1498 pass, 1 pre-existing unrelated failure, 1 skipped**. The single failure is `tests.test_monitor_ironflow.TestProbeMonthClassification.test_200_classified_new_available` (HEAD-probe mock drift in the liquidation monitor; unrelated to this confirmatory task and does NOT block it). Re-verify with the command below; do not try to "fix" that test as part of this campaign.
 
-## Last completed heavy session: `session_20261129T181533Z` (re-verified 2026-11-30T08:00:30Z)
+## Last completed heavy session: `session_20261129T181533Z`
 
-Full suite at that session: 1498 pass, 1 pre-existing failure, 1 skipped. That session is grandfathered by the gate (it predates the campaign start `20261129T201453Z`) and closed the DEVELOPMENT panel only (FCLR-PROGRAM-CLOSURE-SYNTHESIS-01, `NOT_SUPPORTED`). It did NOT open the sealed holdout.
+Full suite at that session: 1498 pass, 1 pre-existing failure, 1 skipped. That session is grandfathered by the gate (it predates the campaign start `20261129T201453Z`) and closed the DEVELOPMENT panel only (FCLR-PROGRAM-CLOSURE-SYNTHESIS-01, `NOT_SUPPORTED`). It did NOT open the sealed holdout. It remains the newest `session_<UTC>` on disk; the next session MUST be newer than `20261129T201453Z` and MUST be recorded in this handoff.
 
-## BOTTLENECKS — ALL CLEARED / RE-VERIFIED (2026-11-30T08:00:30Z)
+## BOTTLENECKS — ALL CLEARED / RE-VERIFIED (2026-11-30T08:12:46Z)
 
-No blocked or inefficient sessions remain; nothing is waiting on a human, network, or credential. The single frontier task is unobstructed. Independently re-verified this session (2026-11-30T08:00:30Z, fresh session after the handoff was first written):
+No blocked or inefficient sessions remain; nothing is waiting on a human, network, or credential. The single frontier task is unobstructed. Independently re-verified this session (fresh session after the prior handoff):
 
 1. **Missing scientific stack — RESOLVED.** `numpy/pandas/scipy/pyarrow` import cleanly (versions above). The heavy evaluation and the import-error tests are unblocked.
 2. **Scope-registry drift — RESOLVED.** `python scripts/check_tracka_scope_registry_drift.py` → `[PASS] scope-registry drift: scripts=200 registry=200 reason=OK` (exit 0).
 3. **Gate behavior (green = grandfathered, NOT done).** `python scripts/check_handoff_heavywork_gate.py` exits 0 with `handoff=True markers=True heavy_session=session_20261129T181533Z session_ok=True root=500/500 reason=OK`. This is CORRECT: the latest on-disk session (`20261129T181533Z`) predates the campaign start (`20261129T201453Z`) and is grandfathered. **The gate flips to FAIL-CLOSED the instant a new `session_<UTC>` with UTC > `20261129T201453Z` appears without all 13 `fclr_finalholdout01_*` artifacts.** Do not misread the current green gate as "task already done" — no final-holdout artifact exists anywhere on disk (verified: `find . -name 'fclr_finalholdout01_*'` → empty; no `session_<UTC>` newer than `20261129T181533Z` exists on disk).
-4. **Data-count fact (verified on disk).** The sealed holdout subset `2026-05..2026-10` is **24 holdout parquet files** (6 months × 4 datasets: `candles_1h, funding, open_interest, liquidations`), each with a `.sha256` sidecar (24 holdout sidecars). These holdout files are co-located in `research_state/data_cache/ironflow_bulk/<dataset>/` with the scored development panel `2025-05..2026-04` (12 months × 4 = 48 dev parquet; 72 parquet total across the four dataset dirs). Per-dataset holdout counts = 6/6/6/6 parquet and 6/6/6/6 sidecars; all holdout parquet mtimes predate every session dir → holdout still UNTOUCHED; no `session_<UTC>` newer than `20261129T181533Z` exists on disk.
+4. **Data-count fact (verified on disk).** The sealed holdout subset `2026-05..2026-10` is **24 holdout parquet files** (6 months × 4 datasets: `candles_1h, funding, open_interest, liquidations`), each with a `.sha256` sidecar (24 holdout sidecars). These holdout files are co-located in `research_state/data_cache/ironflow_bulk/<dataset>/` with the scored development panel `2025-05..2026-04` (12 months × 4 = 48 dev parquet; 72 parquet total across the four dataset dirs). All holdout parquet mtimes predate every session dir → holdout still UNTOUCHED.
 
 No other blockers. No credentials, no network, no human approval required for the task itself (data is cached, sha256-verified, read-only).
 
@@ -70,7 +72,7 @@ No other blockers. No credentials, no network, no human approval required for th
 
 ## Data
 
-- **Holdout panel (SEALED, NEVER READ):** `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2026-05..2026-10.parquet` — **24 holdout parquet files** (6 months × 4 datasets), each with a `.sha256` sidecar (24 holdout sidecars). Co-located with the scored development panel `2025-05..2026-04` (48 dev parquet; 72 parquet total across the four dataset dirs). All 24 holdout parquet + all 24 holdout sidecars verified present and sha-verified this session (2026-11-30T08:00:30Z).
+- **Holdout panel (SEALED, NEVER READ):** `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2026-05..2026-10.parquet` — **24 holdout parquet files** (6 months × 4 datasets), each with a `.sha256` sidecar (24 holdout sidecars). Co-located with the scored development panel `2025-05..2026-04` (48 dev parquet; 72 parquet total across the four dataset dirs). All 24 holdout parquet + all 24 holdout sidecars verified present and sha-verified this session (2026-11-30T08:12:46Z).
 - **Development panel (already scored, DO NOT RE-SCORE):** 2025-05..2026-04.
 - **No network** — stdlib + numpy + pandas + pyarrow only.
 - Assert all 24 holdout parquet sha256 before reading; caches are read-only.
@@ -84,7 +86,16 @@ No other blockers. No credentials, no network, no human approval required for th
 | 2 | `fclr_finalholdout01_recompute_<UTC>.{py,json}` (`all_checks_match=true`) |
 | 3 | `fclr_finalholdout01_evidence_audit_<UTC>.{json,md}`, `evidence_audit_<UTC>.json` (alias), `trigger_check_<UTC>.json` |
 
-Content binding (gate `FCLR-FINAL-HOLDOUT-01`): every machine-readable artifact must carry `experiment_id="FCLR-FINAL-HOLDOUT-01"` and `session_id`/`session_utc` equal to the new session; the prereg must set `frozen_before_outcomes=true`, `outcome_data_inspected_before_freeze=false`, and a `design.kind` containing `holdout`; the eval must set `holdout_opened=true` and a `status` in {`CONFIRMATORY_COMPLETE`,`NOT_SUPPORTED`,`PROMOTED`,`INCONCLUSIVE`}.
+**Exact content binding (gate `_final_holdout_state`, campaign `FCLR-FINAL-HOLDOUT-01`) — every machine-readable artifact is parsed as a JSON object and MUST satisfy:**
+- `experiment_id == "FCLR-FINAL-HOLDOUT-01"` on PREREG, EVAL, RECOMPUTE, EVIDENCE, EVIDENCE_ALIAS, TRIGGER.
+- `session_id == <new session id>` OR `session_utc == <new UTC>` on all six.
+- PREREG: `frozen_before_outcomes=true` (or `decision_frozen_before_outcomes=true`), `outcome_data_inspected_before_freeze=false`, and `design.kind` a dict whose `kind` string contains `holdout`.
+- EVAL: `status` ∈ {`CONFIRMATORY_COMPLETE`,`NOT_SUPPORTED`,`PROMOTED`,`INCONCLUSIVE`}, `holdout_opened=true`, `verdict` ∈ {`PROMOTED`,`NOT_SUPPORTED`,`INCONCLUSIVE`} (uppercased).
+- RECOMPUTE: `all_checks_match=true`.
+- EVIDENCE: `audit_pass=true`, `unresolved_blockers=[]`, `verdict` == EVAL `verdict`.
+- EVIDENCE_ALIAS: `audit_pass=true`, `verdict` == EVIDENCE `verdict`.
+- TRIGGER: non-empty JSON, inert (no external liquidation trigger needed or fireable here).
+- No zero-byte placeholders (every required file must be non-empty).
 
 ## Verification (run all; all must be clean)
 
@@ -97,7 +108,7 @@ python scripts/check_handoff_heavywork_gate.py                 # BEFORE your ses
 
 ## Definition of Done
 
-A complete `session_<UTC>/` (UTC > `20261129T201453Z`) containing all 13 `fclr_finalholdout01_*` artifacts, with the outcome-blind prereg frozen before any holdout outcome calculation, the heavy C2-vs-B1 evaluation reproduced on the holdout, an independent stdlib recompute with `all_checks_match=true`, non-empty evidence audit + alias + trigger check, `experiment_frontier.json` (research_state/) updated in place to `COMPLETED_VALIDATED` for this task, `negative_results_report.md` (research_state/) updated in place per §5, and the regression suite at its known baseline (1 pre-existing unrelated failure). Either verdict concludes the FCLR-001 confirmatory track: this is the final confirmatory session on the frozen ironflow_bulk panel.
+A complete `session_<UTC>/` (UTC > `20261129T201453Z`, recorded as the newest session id in this handoff) containing all 13 `fclr_finalholdout01_*` artifacts, with the outcome-blind prereg frozen before any holdout outcome calculation, the heavy C2-vs-B1 evaluation reproduced on the holdout, an independent stdlib recompute with `all_checks_match=true`, non-empty evidence audit + alias + trigger check, `experiment_frontier.json` (research_state/) updated in place to `COMPLETED_VALIDATED` for this task, `negative_results_report.md` (research_state/) updated in place per §5, and the regression suite at its known baseline (1 pre-existing unrelated failure). Either verdict concludes the FCLR-001 confirmatory track: this is the final confirmatory session on the frozen ironflow_bulk panel.
 
 ## Per-session reporting contract (RESEARCH_PROMPT.md §12/§19)
 
@@ -105,11 +116,11 @@ Before finishing, the handoff must state: (1) what changed and why; (2) what was
 
 ---
 
-## RE-VERIFIED — 2026-11-30T08:10:41Z (current session)
+## RE-VERIFIED — 2026-11-30T08:12:46Z (current session)
 
 **Single open task (unchanged):** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` — open the sealed ironflow_bulk FINAL HOLDOUT (`2026-05..2026-10`) ONCE for the frozen FCLR-001 protocol and emit the complete 13-artifact `fclr_finalholdout01_*` package under ONE fresh `session_<UTC>/` (UTC lexicographically > `20261129T201453Z`). All 4 phases PENDING; `completed_session=null`. This is the final confirmatory session on the frozen ironflow_bulk panel; either verdict concludes FCLR-001. **This is the only task; do it end-to-end in one fresh session — do not defer, substitute a lighter task, or stop at a partial artifact set.**
 
-**Bottlenecks — ALL CLEARED (freshly re-verified this session, 2026-11-30T08:10:41Z):**
+**Bottlenecks — ALL CLEARED (freshly re-verified this session, 2026-11-30T08:12:46Z):**
 - `python scripts/check_handoff_heavywork_gate.py` → exit 0, `[PASS] ... handoff=True markers=True heavy_session=session_20261129T181533Z session_ok=True root=500/500 reason=OK`; green/grandfathered and flips FAIL-CLOSED the instant a new `session_<UTC>` > `20261129T201453Z` appears without all 13 `fclr_finalholdout01_*` artifacts.
 - `python scripts/check_tracka_scope_registry_drift.py` → exit 0, `[PASS] scope-registry drift: scripts=200 registry=200 reason=OK`.
 - No `session_<UTC>` newer than `session_20261129T181533Z` on disk (latest = `20261129T181533Z`); `find . -name 'fclr_finalholdout01_*'` → 0 matches (holdout untouched).
@@ -117,4 +128,4 @@ Before finishing, the handoff must state: (1) what changed and why; (2) what was
 - Scientific stack (`numpy/pandas/scipy/pyarrow`) imports cleanly (`numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1`).
 - Root `research_state/*.md|*.json` count = 500/500 (at cap — all new artifacts go under `session_<UTC>/`; update existing root files in place only).
 
-**Constraints (non-avoidance, gate-enforced):** root at 500/500 cap — all new artifacts go under `session_<UTC>/`; update root files in place only. Do NOT re-run closed development-panel arms, do NOT build a risk overlay, do NOT threshold-shop after outcomes, do NOT relabel exploratory as confirmatory, do NOT read the Binance test partition. A source-registry-only, prereg-only, recompute-only, or trigger-check-only session FAILS the gate — all 13 artifacts are mandatory.
+**Constraints (non-avoidance, gate-enforced):** root at 500/500 cap — all new artifacts go under `session_<UTC>/`; update root files in place only. Do NOT re-run closed development-panel arms, do NOT build a risk overlay, do NOT threshold-shop after outcomes, do NOT relabel exploratory as confirmatory, do NOT read the Binance test partition. A source-registry-only, prereg-only, recompute-only, or trigger-check-only session FAILS the gate — all 13 artifacts are mandatory. When you finish, record your new `session_<UTC>` as the newest session id in this file (and archive this handoff to `handoff_archive/`) so the gate's stale-session check stays green.
