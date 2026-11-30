@@ -1,4 +1,4 @@
-# AGENT HANDOFF — SINGLE DURABLE HANDOFF — 2026-11-29T23:20:18Z
+# AGENT HANDOFF — SINGLE DURABLE HANDOFF — 2026-11-30T00:04:37Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 ## FOCUS CAMPAIGN: FCLR-FINAL-HOLDOUT-01 — SEALED FINAL-HOLDOUT CONFIRMATORY EVALUATION
@@ -6,7 +6,7 @@
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Task ID:** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` (matches `experiment_frontier.json` rank-0)
 **Status:** `READY_EXECUTE` | `program_status: ACTIVE` | `last_verdict: PENDING_HOLDOUT`
-**Handoff refreshed:** 2026-11-29T23:20:18Z
+**Handoff refreshed:** 2026-11-30T00:04:37Z
 
 ### REPO-NAME PRIORITY (why this is the only task)
 The repository name leads with **Funding-conditioned-volatility**. The repo-name estimand is the
@@ -30,12 +30,15 @@ highest-value use of free compute. Nothing else in the repo is admissible heavy 
   positional args. Use the corrected command in the GATE ENFORCEMENT section below.
 - **Fixed bottleneck #3 — task-id drift:** previous Task ID embedded `...231055Z` while the frontier
   says `...201453Z`. Aligned to `20261129T201453Z`.
-- **CRITICAL FIX #4 — GATE ENFORCEMENT GAP:** The gate script (`check_handoff_heavywork_gate.py`)
-  has NO campaign pattern for `FCLR-FINAL-HOLDOUT-01`. The current gate only enforces campaigns
-  explicitly listed in its regex patterns (e.g., `VOL_BROAD_CAMPAIGN_RE`, `LIVE_ARCHIVE_CAMPAIGN_RE`,
-  `PROGRAM_CLOSURE_SYNTHESIS_CAMPAIGN_RE`, etc.). **The gate will NOT enforce the 13-artifact package
-  for FCLR-FINAL-HOLDOUT-01 unless you manually verify the artifacts exist.** You MUST run the gate
-  AND manually verify all 13 artifacts are present and content-valid.
+- **CRITICAL FIX #4 — GATE ENFORCEMENT (now ACTIVE):** The gate script (`scripts/check_handoff_heavywork_gate.py`)
+  DOES contain `FINAL_HOLDOUT_CAMPAIGN_RE` (= `FCLR-FINAL-HOLDOUT-(\d+)-(\d{8}T\d{6}Z)`) plus `_final_holdout_state`,
+  which enforces the full 13-artifact `fclr_finalholdout01_*` package with content checks (experiment_id, session
+  binding, prereg frozen before outcomes, eval status/holdout_opened/verdict, recompute all_checks_match,
+  evidence_audit audit_pass, evidence_audit alias, non-empty trigger check). Because the latest on-disk session
+  (`session_20261129T181533Z`, 18:15:33Z) predates the campaign start (`20261129T201453Z`), the gate is currently
+  grandfathered GREEN; the moment a post-201453Z `session_<UTC>/` exists, the gate WILL demand and content-validate
+  the full 13-artifact package and fail closed on any placeholder. You MUST still run the gate AND manually verify
+  all 13 artifacts exist and pass the content checks in the GATE CONTENT CHECKS section below (belt-and-suspenders).
 - **Data bottleneck verified absent:** all 24 holdout objects (4 datasets × 6 months) are present and
   sha256-verified (24 ok / 0 bad / 0 missing). Root artifact cap is 500/500 — do NOT add root files.
 
@@ -175,10 +178,12 @@ rank-0 only, end to end, in one session.
 
 ## ENFORCEMENT NOTE FOR FUTURE AGENTS
 This handoff is the **single durable handoff**. The gate script enforces campaigns by regex pattern matching
-against the handoff text. Since `FCLR-FINAL-HOLDOUT-01` is not in the gate's campaign patterns, the gate
-will fall back to checking the latest session for the 13-artifact package but **will not validate the
-campaign-specific content checks**. You are responsible for manually verifying all content checks above.
-Any session that claims completion without the full 13-artifact package with valid content is INVALID.
+against the handoff text. `FCLR-FINAL-HOLDOUT-01` IS in the gate's campaign patterns (`FINAL_HOLDOUT_CAMPAIGN_RE` /
+`_final_holdout_state`), so once a post-campaign session (`session_<UTC>` with UTC > 20261129T201453Z) exists on disk,
+the gate WILL demand the full 13-artifact package and validate campaign-specific content checks, failing closed on
+any placeholder, prose-only, trigger-only, prereg-only, verify-and-stop, or arbitrary `recompute_*` session. You are
+still responsible for manually verifying all content checks above. Any session that claims completion without the full
+13-artifact package with valid content is INVALID.
 
 **No alternative task exists.** The repository name, the frozen frontier, and the sealed holdout all
 converge on this one confirmatory evaluation. Do not search for another route — there is none.
