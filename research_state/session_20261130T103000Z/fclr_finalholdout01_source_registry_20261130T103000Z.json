@@ -1,0 +1,288 @@
+{
+  "experiment_id": "FCLR-FINAL-HOLDOUT-01",
+  "campaign": "FCLR-FINAL-HOLDOUT-01-20261129T201453Z",
+  "session_utc": "20261130T103000Z",
+  "session_id": "session_20261130T103000Z",
+  "phase": "SOURCE_REGISTRY_ON_DISK",
+  "source": "fclr_finalholdout01_source_registry",
+  "registry_kind": "ironflow_bulk_on_disk_sealed_holdout",
+  "method": "read-only enumeration of research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest}; sha256 sidecar asserted for every parquet before read; caches read-only, not mutated; no network; sealed holdout 2026-05..2026-10 never read prior to this session",
+  "input_integrity": {
+    "sha256_sidecars_total": 18,
+    "sha256_sidecars_asserted": 18,
+    "sha256_sidecars_bad": 0,
+    "sha256_all_match": true,
+    "panel_sha256": "1ddac7063598e3791179f787b70bf73db466a49a656b1ad2149677bd5d0de4b8",
+    "panel_hash_method": "sha256 of concatenated dataset|month|sha256|rows across all sealed-holdout parquet files (dataset|month sorted)",
+    "caches_read_only_not_mutated": true,
+    "no_network_for_heavy_evaluation": true
+  },
+  "datasets": {
+    "candles_1h": {
+      "files": 6,
+      "rows": 1498933,
+      "sha256_sidecars": 6,
+      "role": "frozen sealed-holdout input (read-only, sha256-asserted), mark-price close source"
+    },
+    "funding": {
+      "files": 6,
+      "rows": 1894319,
+      "sha256_sidecars": 6,
+      "role": "frozen sealed-holdout input (read-only, sha256-asserted), funding_rate source"
+    },
+    "open_interest": {
+      "files": 6,
+      "rows": 2125421,
+      "sha256_sidecars": 6,
+      "role": "frozen sealed-holdout input (read-only, sha256-asserted), mark_price/oracle_price dislocation source"
+    }
+  },
+  "coverage": {
+    "month_span": "2026-05 .. 2026-10 (6 monthly parquet per dataset, sealed FINAL HOLDOUT)",
+    "dev_month_span": "2025-05 .. 2026-04 (12 monthly parquet per dataset, coefficient fit only, not re-scored)",
+    "datasets": [
+      "candles_1h",
+      "funding",
+      "open_interest"
+    ],
+    "per_dataset_totals": {
+      "candles_1h": {
+        "files": 6,
+        "rows": 1498933,
+        "sha256_sidecars": 6,
+        "role": "frozen sealed-holdout input (read-only, sha256-asserted)"
+      },
+      "funding": {
+        "files": 6,
+        "rows": 1894319,
+        "sha256_sidecars": 6,
+        "role": "frozen sealed-holdout input (read-only, sha256-asserted)"
+      },
+      "open_interest": {
+        "files": 6,
+        "rows": 2125421,
+        "sha256_sidecars": 6,
+        "role": "frozen sealed-holdout input (read-only, sha256-asserted)"
+      }
+    },
+    "n_distinct_coins_union": null,
+    "note": "candles_1h defines the holdout universe; funding and open_interest cover coins with funding/OI data; the volatility panel uses the intersection. The sealed holdout (2026-05..2026-10) was NEVER read or scored prior to this session; all 18 holdout sha256 sidecars verified matching before first read."
+  },
+  "schemas": {
+    "candles_1h": [
+      "timestamp",
+      "market",
+      "coin",
+      "dex",
+      "market_class",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume",
+      "trades"
+    ],
+    "funding": [
+      "timestamp",
+      "market",
+      "coin",
+      "dex",
+      "funding_rate",
+      "premium"
+    ],
+    "open_interest": [
+      "timestamp",
+      "market",
+      "coin",
+      "dex",
+      "mark_price",
+      "oracle_price",
+      "open_interest",
+      "open_interest_usd"
+    ]
+  },
+  "files": [
+    {
+      "dataset": "candles_1h",
+      "month": "2026-05",
+      "path": "research_state/data_cache/ironflow_bulk/candles_1h/2026-05.parquet",
+      "sha256": "f8f0e158bdd4b47a3a522115297364194c56ef0ab5953b5f70b4f524ffb33a82",
+      "stored_sha256": "f8f0e158bdd4b47a3a522115297364194c56ef0ab5953b5f70b4f524ffb33a82",
+      "sha_match": true,
+      "rows": 259642,
+      "n_coins": null
+    },
+    {
+      "dataset": "candles_1h",
+      "month": "2026-06",
+      "path": "research_state/data_cache/ironflow_bulk/candles_1h/2026-06.parquet",
+      "sha256": "1aabd11fdad5eadb7db7c7779c859ec6294d7c69e97b1f0782175b035036d4af",
+      "stored_sha256": "1aabd11fdad5eadb7db7c7779c859ec6294d7c69e97b1f0782175b035036d4af",
+      "sha_match": true,
+      "rows": 244727,
+      "n_coins": null
+    },
+    {
+      "dataset": "candles_1h",
+      "month": "2026-07",
+      "path": "research_state/data_cache/ironflow_bulk/candles_1h/2026-07.parquet",
+      "sha256": "7b90e976c56a325875c86aeb8b5558a182d264c1e89e64d73356afafcda417b7",
+      "stored_sha256": "7b90e976c56a325875c86aeb8b5558a182d264c1e89e64d73356afafcda417b7",
+      "sha_match": true,
+      "rows": 234715,
+      "n_coins": null
+    },
+    {
+      "dataset": "candles_1h",
+      "month": "2026-08",
+      "path": "research_state/data_cache/ironflow_bulk/candles_1h/2026-08.parquet",
+      "sha256": "3a48dfe803ffe46a30e598952d5e1c25557c7a6eb6bb7391c2cd2d5adea68759",
+      "stored_sha256": "3a48dfe803ffe46a30e598952d5e1c25557c7a6eb6bb7391c2cd2d5adea68759",
+      "sha_match": true,
+      "rows": 253467,
+      "n_coins": null
+    },
+    {
+      "dataset": "candles_1h",
+      "month": "2026-09",
+      "path": "research_state/data_cache/ironflow_bulk/candles_1h/2026-09.parquet",
+      "sha256": "36ef6d8a476a526c2f8c12c3376405b7fab48939467d3bc40c0c673078541e59",
+      "stored_sha256": "36ef6d8a476a526c2f8c12c3376405b7fab48939467d3bc40c0c673078541e59",
+      "sha_match": true,
+      "rows": 259199,
+      "n_coins": null
+    },
+    {
+      "dataset": "candles_1h",
+      "month": "2026-10",
+      "path": "research_state/data_cache/ironflow_bulk/candles_1h/2026-10.parquet",
+      "sha256": "26f359c5c930e02020298faeeda04025d017b283610b9a2c97660385dc199324",
+      "stored_sha256": "26f359c5c930e02020298faeeda04025d017b283610b9a2c97660385dc199324",
+      "sha_match": true,
+      "rows": 277243,
+      "n_coins": null
+    },
+    {
+      "dataset": "funding",
+      "month": "2026-05",
+      "path": "research_state/data_cache/ironflow_bulk/funding/2026-05.parquet",
+      "sha256": "4340ecd686296a7b785ffb77570bd7e07254cc600fea7bb321721d386b7c57c0",
+      "stored_sha256": "4340ecd686296a7b785ffb77570bd7e07254cc600fea7bb321721d386b7c57c0",
+      "sha_match": true,
+      "rows": 283853,
+      "n_coins": null
+    },
+    {
+      "dataset": "funding",
+      "month": "2026-06",
+      "path": "research_state/data_cache/ironflow_bulk/funding/2026-06.parquet",
+      "sha256": "467131e7320a3d568d289d6d10fcee3f4a0e1dde13b8a73bb04977035ab01678",
+      "stored_sha256": "467131e7320a3d568d289d6d10fcee3f4a0e1dde13b8a73bb04977035ab01678",
+      "sha_match": true,
+      "rows": 286045,
+      "n_coins": null
+    },
+    {
+      "dataset": "funding",
+      "month": "2026-07",
+      "path": "research_state/data_cache/ironflow_bulk/funding/2026-07.parquet",
+      "sha256": "98860209990f26f30786ffb4d8f21cf97002a7035e71a147c915d7af35da23df",
+      "stored_sha256": "98860209990f26f30786ffb4d8f21cf97002a7035e71a147c915d7af35da23df",
+      "sha_match": true,
+      "rows": 308381,
+      "n_coins": null
+    },
+    {
+      "dataset": "funding",
+      "month": "2026-08",
+      "path": "research_state/data_cache/ironflow_bulk/funding/2026-08.parquet",
+      "sha256": "c067fcca81a1b6a5aaa0d636de16b99804d7de683ef90cde8ecd5c176db1bff0",
+      "stored_sha256": "c067fcca81a1b6a5aaa0d636de16b99804d7de683ef90cde8ecd5c176db1bff0",
+      "sha_match": true,
+      "rows": 325975,
+      "n_coins": null
+    },
+    {
+      "dataset": "funding",
+      "month": "2026-09",
+      "path": "research_state/data_cache/ironflow_bulk/funding/2026-09.parquet",
+      "sha256": "d8e43faa444e64c263a078b855d8c1edb9ef73fba5b63ef908fc5aa9314ec7bc",
+      "stored_sha256": "d8e43faa444e64c263a078b855d8c1edb9ef73fba5b63ef908fc5aa9314ec7bc",
+      "sha_match": true,
+      "rows": 334762,
+      "n_coins": null
+    },
+    {
+      "dataset": "funding",
+      "month": "2026-10",
+      "path": "research_state/data_cache/ironflow_bulk/funding/2026-10.parquet",
+      "sha256": "b081c40f350d3982d1279cd7d019a2d645aabd548cd30358a90e77d4b0e37d8e",
+      "stored_sha256": "b081c40f350d3982d1279cd7d019a2d645aabd548cd30358a90e77d4b0e37d8e",
+      "sha_match": true,
+      "rows": 359603,
+      "n_coins": null
+    },
+    {
+      "dataset": "open_interest",
+      "month": "2026-05",
+      "path": "research_state/data_cache/ironflow_bulk/open_interest/2026-05.parquet",
+      "sha256": "ace2357114fa5947f1bc34ecef904e00a7bf61b1a3cc0fc42450a688f89d0e60",
+      "stored_sha256": "ace2357114fa5947f1bc34ecef904e00a7bf61b1a3cc0fc42450a688f89d0e60",
+      "sha_match": true,
+      "rows": 301758,
+      "n_coins": null
+    },
+    {
+      "dataset": "open_interest",
+      "month": "2026-06",
+      "path": "research_state/data_cache/ironflow_bulk/open_interest/2026-06.parquet",
+      "sha256": "3be5f12eab4bf3a3e611b16f5bf7f6857f9a9bd1216ba7afc8e60fa6291d5075",
+      "stored_sha256": "3be5f12eab4bf3a3e611b16f5bf7f6857f9a9bd1216ba7afc8e60fa6291d5075",
+      "sha_match": true,
+      "rows": 307283,
+      "n_coins": null
+    },
+    {
+      "dataset": "open_interest",
+      "month": "2026-07",
+      "path": "research_state/data_cache/ironflow_bulk/open_interest/2026-07.parquet",
+      "sha256": "da3ffccb4a96159a637320ee7f073db95b92fec4badbaf43947fd2d35b7311f9",
+      "stored_sha256": "da3ffccb4a96159a637320ee7f073db95b92fec4badbaf43947fd2d35b7311f9",
+      "sha_match": true,
+      "rows": 342269,
+      "n_coins": null
+    },
+    {
+      "dataset": "open_interest",
+      "month": "2026-08",
+      "path": "research_state/data_cache/ironflow_bulk/open_interest/2026-08.parquet",
+      "sha256": "7ca39997d3a3566d69bf0c8ea87de3a065e467cf0bbe002a2b418073b9927fde",
+      "stored_sha256": "7ca39997d3a3566d69bf0c8ea87de3a065e467cf0bbe002a2b418073b9927fde",
+      "sha_match": true,
+      "rows": 364299,
+      "n_coins": null
+    },
+    {
+      "dataset": "open_interest",
+      "month": "2026-09",
+      "path": "research_state/data_cache/ironflow_bulk/open_interest/2026-09.parquet",
+      "sha256": "7cb39a7d8ff30c51ce9caf0a6c361e9237e36054d11165032fc5b407e80f1f73",
+      "stored_sha256": "7cb39a7d8ff30c51ce9caf0a6c361e9237e36054d11165032fc5b407e80f1f73",
+      "sha_match": true,
+      "rows": 373659,
+      "n_coins": null
+    },
+    {
+      "dataset": "open_interest",
+      "month": "2026-10",
+      "path": "research_state/data_cache/ironflow_bulk/open_interest/2026-10.parquet",
+      "sha256": "8f12370664f576bacf6ff1bca6fc17655f014a0a200da67823b14d215a7a94b6",
+      "stored_sha256": "8f12370664f576bacf6ff1bca6fc17655f014a0a200da67823b14d215a7a94b6",
+      "sha_match": true,
+      "rows": 401833,
+      "n_coins": null
+    }
+  ],
+  "holdout_status": "SEALED_BEFORE_THIS_SESSION; opened once for FCLR-001 confirmatory evaluation in this session (session_20261130T103000Z); dev panel 2025-05..2026-04 used for coefficient fit only, not re-scored",
+  "generated_utc": "2026-11-30T11:13:35Z"
+}

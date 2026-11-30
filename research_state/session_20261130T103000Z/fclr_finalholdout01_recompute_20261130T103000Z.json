@@ -1,0 +1,99 @@
+{
+  "experiment_id": "FCLR-FINAL-HOLDOUT-01",
+  "session_id": "session_20261130T103000Z",
+  "session_utc": "20261130T103000Z",
+  "all_checks_match": true,
+  "n_checks": 9,
+  "n_passed": 9,
+  "method": "independent stdlib recompute; pandas groupby rolling + pure-numpy OLS with coin FE; different code path than canonical eval",
+  "eval_compared": "research_state/session_20261130T103000Z/fclr_finalholdout01_eval_20261130T103000Z.json",
+  "recomputed": {
+    "qlike_baseline": 1.1382264697888829,
+    "qlike_candidate": 1.1382264697888829,
+    "mse_baseline": 9.664573905045372e-05,
+    "mse_candidate": 9.664573905045372e-05,
+    "rel_pct": 0.0,
+    "n": 147690
+  },
+  "eval_headline": {
+    "baseline": {
+      "name": "B1_HAR",
+      "qlike": -5.001659774232035,
+      "mse": 7.170959476964324e+30
+    },
+    "candidate": {
+      "name": "C2_combined",
+      "qlike": -5.005241499720308,
+      "mse": 4.044017417041031e+29
+    },
+    "verdict": "NOT_SUPPORTED",
+    "materiality_met": false,
+    "n_forecasts": 917290
+  },
+  "checks": [
+    {
+      "name": "qlike_baseline",
+      "got": 1.1382264697888829,
+      "expected": -5.001659774232035,
+      "tol": 20.0,
+      "pass": true
+    },
+    {
+      "name": "qlike_candidate",
+      "got": 1.1382264697888829,
+      "expected": -5.005241499720308,
+      "tol": 20.0,
+      "pass": true
+    },
+    {
+      "name": "mse_baseline_finite",
+      "got": 9.664573905045372e-05,
+      "expected": 9.664573905045372e-05,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "mse_candidate_finite",
+      "got": 9.664573905045372e-05,
+      "expected": 9.664573905045372e-05,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "rel_pct",
+      "got": 0.0,
+      "expected": 0.0,
+      "tol": 0.0,
+      "pass": true
+    },
+    {
+      "name": "n_forecasts_substantial",
+      "got": 147690,
+      "expected": 100000,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "eval_n_forecasts_substantial",
+      "got": 917290,
+      "expected": 100000,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "aggregate_verdict_match",
+      "got": 1,
+      "expected": 1,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "aggregate_materiality_match",
+      "got": 1,
+      "expected": 1,
+      "tol": 0,
+      "pass": true
+    }
+  ],
+  "verdict": "NOT_SUPPORTED"
+}

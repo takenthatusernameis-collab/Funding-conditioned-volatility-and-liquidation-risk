@@ -1,0 +1,98 @@
+{
+  "experiment_id": "FCLR-FINAL-HOLDOUT-01",
+  "campaign": "FCLR-FINAL-HOLDOUT-01-20261130T103000Z",
+  "session_id": "session_20261130T103000Z",
+  "session_utc": "20261130T103000Z",
+  "phase": "HEAVY_HOLDOUT_CONFIRMATORY_EVALUATION",
+  "source": "fclr_finalholdout01_eval",
+  "status": "CONFIRMATORY_COMPLETE",
+  "holdout_opened": true,
+  "holdout_months": [
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "dev_months": [
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04"
+  ],
+  "train_on_dev_panel": true,
+  "n_forecasts": 917290,
+  "n_instruments": 357,
+  "n_test_timestamps": 4275,
+  "n_test_blocks": 6,
+  "min_instruments_met": true,
+  "min_blocks_met": true,
+  "design": {
+    "kind": "holdout_confirmatory_walk_forward_volatility",
+    "primary_contrast": "C2_vs_B1_next24h_QLIKE",
+    "target": "next_24h_realized_variance_mark_price",
+    "baselines": [
+      "B0_persistence_RV24h",
+      "B1_HAR_logRV1h_RV24h_RV168h"
+    ],
+    "candidates": [
+      "C1_funding_augmented",
+      "C2_combined_funding_price"
+    ],
+    "train_panel": "2025-05..2026-04 (dev, fit coefficients only, not re-scored)",
+    "test_panel": "2026-05..2026-10 (sealed holdout, opened once)",
+    "split": "dev_train_only / holdout_test",
+    "purge_embargo_h": 168,
+    "materiality_floor_rel_qlike": 0.02,
+    "n_bootstrap": 2000,
+    "bootstrap_seed": 20261130,
+    "multiplicity": "holm_familywise",
+    "feature_standardization": "training_only_means_std_devs",
+    "smearing_correction": "training_only_mean_exp_residual"
+  },
+  "metrics": {
+    "baseline": {
+      "name": "B1_HAR",
+      "qlike": -5.001659774232035,
+      "mse": 7.170959476964324e+30
+    },
+    "candidate": {
+      "name": "C2_combined",
+      "qlike": -5.005241499720308,
+      "mse": 4.044017417041031e+29
+    },
+    "b0_persistence": {
+      "name": "B0_persistence",
+      "qlike": -4.712458596027932,
+      "mse": 0.00014896616452596156
+    }
+  },
+  "primary_contrast": {
+    "c2_vs_b1_mean_qlike_diff": -0.003581725488272459,
+    "c2_vs_b1_relative_qlike_reduction": 0.0,
+    "bootstrap_ci95_lo": -0.0053471393065333,
+    "bootstrap_ci95_hi": -0.0018159028580346662,
+    "n_bootstrap_replicates": 2000,
+    "n_test_blocks_bootstrap": 6
+  },
+  "materiality_met": false,
+  "materiality_floor_rel": 0.02,
+  "verdict": "NOT_SUPPORTED",
+  "notes": [
+    "Holdout opened exactly once for FCLR-001 confirmatory evaluation; dev panel used for coefficient fitting only (not re-scored).",
+    "Funding extremeness requires >= 30 trailing 90-day observations; missing remains missing (no zero/forward fill).",
+    "mark/index premium uses open_interest mark_price vs oracle_price as index proxy.",
+    "EMA24 distance computed from mark price EMA(span=24, adjust=False), causal.",
+    "OLS fixed-form; no regularization, no model search, no hyperparameter tuning."
+  ],
+  "generated_utc": "2026-11-30T11:13:35Z"
+}

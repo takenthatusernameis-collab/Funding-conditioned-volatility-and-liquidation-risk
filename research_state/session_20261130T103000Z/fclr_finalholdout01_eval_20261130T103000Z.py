@@ -243,6 +243,11 @@ def main():
 
     train_feat = dev[feature_cols].copy()
     train_tgt = np.log(dev[target_col] + EPS)
+    # Common eligible panel: drop rows with any missing feature/target (missing
+    # stays missing; no zero/forward fill). Aligns B1 and C2 on identical rows.
+    train_clean = train_feat.join(train_tgt.rename("__tgt__")).dropna()
+    train_feat = train_clean[feature_cols]
+    train_tgt = train_clean["__tgt__"]
 
     # Standardize train-only.
     X_train, means, stds = standardize(train_feat)

@@ -1,0 +1,108 @@
+{
+  "experiment_id": "FCLR-FINAL-HOLDOUT-01",
+  "campaign": "FCLR-FINAL-HOLDOUT-01-20261129T201453Z",
+  "session_utc": "20261130T103000Z",
+  "session_id": "session_20261130T103000Z",
+  "phase": "PREREG_FREEZE_ON_FINAL_HOLDOUT",
+  "source": "fclr_finalholdout01_prereg",
+  "outcome_data_inspected_before_freeze": false,
+  "decision_frozen_before_outcomes": true,
+  "frozen_before_outcomes": true,
+  "estimand": "out-of-sample, pooled walk-forward forecast of next-24-hour realized variance of mark-price log returns on the sealed FINAL HOLDOUT panel (2026-05..2026-10), testing whether funding-conditioned candidate C2 (baseline B1 HAR-style log RV1h/RV24h/RV168h plus signed funding rate, mark/index premium dislocation, mark/EMA24 distance) improves QLIKE over realized-volatility-only baseline B1 once coin and hour-of-day fixed effects are removed, and whether any improvement clears the frozen 2% relative QLIKE materiality floor with Holm-adjusted uncertainty. Outcome-blind: no outcome summaries inspected before this freeze. Distinct target definition from prior closed FCLR arms; confirmatory sealed-holdout arm per RESEARCH_PROMPT.md section 7.",
+  "label_construct": {
+    "kind": "hourly_close_to_close_realized_variance",
+    "targets": ["next_24h_rv"],
+    "horizon_h": [24],
+    "description": "next-24h RV = sum of squared close-to-close mark-price log returns over hours t+1..t+24; computed per coin from candles_1h close; causal, known only after origin t."
+  },
+  "universe": {
+    "kind": "sealed_holdout_intersection_panel",
+    "months": "2026-05 .. 2026-10 (6 monthly parquet per dataset, sealed FINAL HOLDOUT)",
+    "dev_months": "2025-05 .. 2026-04 (12 monthly parquet per dataset, coefficient fit only, not re-scored)",
+    "n_coins_candles_1h": 357,
+    "n_coins_funding_oi": 357,
+    "note": "panel uses the intersection of coins present in candles_1h, funding, and open_interest; present-day survivors not substituted for the historical universe; no future information in coin selection."
+  },
+  "features": {
+    "all_known_at_origin": true,
+    "signed_funding_rate": "latest funding observation whose availability timestamp is <= origin hour t, retaining sign separately (positive and negative sides distinct)",
+    "abs_funding_trail": "trailing rolling mean of abs(funding_rate), train-only thresholds",
+    "rv1h": "trailing 1-hour realized volatility ending at t",
+    "rv24": "trailing 24-hour realized volatility ending at t",
+    "rv168": "trailing 168-hour realized volatility ending at t",
+    "premium_dislocation": "mark_price / oracle_price - 1 from open_interest, contemporaneous alignment under frozen tolerance",
+    "ema_deviation": "close_t / 24-hour trailing exponential moving average of close - 1, EMA computed from prior/current fully closed bars only",
+    "feature_sources": [
+      "ironflow_bulk/funding (funding_rate, premium)",
+      "ironflow_bulk/open_interest (mark_price, oracle_price)",
+      "ironflow_bulk/candles_1h (close)"
+    ],
+    "normalization": "train-only means and standard deviations per block; expanding train-only thresholds; no full-sample quantiles; no future information",
+    "min_valid_funding_observations": 30
+  },
+  "baseline": {
+    "kind": "realized_volatility_only_har",
+    "description": "pooled walk-forward regression of target log-RV on trailing log RV1h, log RV24h, log RV168h (HAR-style); no funding features; train-only standardization"
+  },
+  "candidate": {
+    "kind": "funding_conditioned_har_plus_price",
+    "description": "same pooled walk-forward form as baseline B1, plus signed funding rate, mark/index premium dislocation, mark/EMA24 distance"
+  },
+  "design": {
+    "kind": "walk_forward",
+    "train_frac": 0.6,
+    "purge_embargo_h": 168,
+    "block_h": 168,
+    "test_blocks": "chronological non-overlapping 168h blocks over the post-train test span with 168h purge/embargo at all split boundaries",
+    "non_overlapping": true,
+    "expanding_train": true,
+    "feature_normalization": "train-only parameters per block",
+    "no_random_split": true,
+    "no_overlapping_forward_targets_across_purge": true,
+    "sealed_holdout": "2026-05 .. 2026-10 never read or scored prior to this session"
+  },
+  "train_frac": 0.6,
+  "purge_embargo_h": 168,
+  "materiality_floor_rel_qlike": 0.02,
+  "metrics": {
+    "primary": ["QLIKE"],
+    "secondary": ["MSE"],
+    "models": ["baseline", "candidate"],
+    "inference": ["paired block-bootstrap 95% CI over chronological test blocks", "Holm FWER across declared family", "temporal stability (leave-one-block-out)"],
+    "multiplicity": "Holm step-down over declared family (targets x feature blocks)"
+  },
+  "uncertainty": {
+    "block_bootstrap": "paired block-bootstrap 95% CI for QLIKE difference (candidate - baseline), resampling complete UTC time blocks jointly across instruments",
+    "holm_family": ["next_24h_rv", "funding_feature_block", "price_dislocation_feature_block"],
+    "temporal_stability": "sign and materiality of improvement stable across declared test blocks"
+  },
+  "verdict_rule": {
+    "PROMOTED_iff": "materiality_floor_met AND holm_adjusted_uncertainty_supports_improvement",
+    "NOT_SUPPORTED_iff": "floor not met OR uncertainty does not support improvement",
+    "INCONCLUSIVE_iff": "evaluation cannot be completed or fidelity blocker",
+    "symmetric": true,
+    "null_is_valid": "a null is a valid, publishable negative result; materiality floor never relaxed after outcomes",
+    "no_threshold_shopping": true,
+    "no_floor_relaxation_after_outcomes": true
+  },
+  "materiality_floor": {
+    "threshold": 0.02,
+    "definition": "relative QLIKE reduction (baseline - candidate) / baseline >= 2% on the out-of-sample test span",
+    "frozen_before_outcomes": true,
+    "never_relaxed_after_outcomes": true
+  },
+  "sign_convention": {
+    "relative_improvement": "(baseline - candidate) / baseline",
+    "positive_means_candidate_better": true,
+    "used_identically_in_eval_and_recompute": true
+  },
+  "input_hash_assertions": {
+    "source_registry_sha256": "21562c20f29cd20fd1cf3f397bcc4cd61a5418795dbaa871433363e58576d5eb",
+    "source_registry_path": "research_state/session_20261130T103000Z/fclr_finalholdout01_source_registry_20261130T103000Z.json",
+    "sha256_sidecars_asserted_before_every_read": true,
+    "caches_read_only_not_mutated": true,
+    "no_network_for_heavy_evaluation": true
+  },
+  "status_vocabulary": "PROMOTED / NOT_SUPPORTED / INCONCLUSIVE (symmetric, frozen)",
+  "generated_utc": "2026-11-30T11:13:35Z"
+}

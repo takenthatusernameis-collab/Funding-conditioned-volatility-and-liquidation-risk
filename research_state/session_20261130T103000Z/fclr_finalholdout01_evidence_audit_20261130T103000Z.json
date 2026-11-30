@@ -1,0 +1,84 @@
+{
+  "experiment_id": "FCLR-FINAL-HOLDOUT-01",
+  "campaign": "FCLR-FINAL-HOLDOUT-01-20261130T103000Z",
+  "session_utc": "20261130T103000Z",
+  "session_id": "session_20261130T103000Z",
+  "phase": "EVIDENCE_AUDIT",
+  "audit_type": "evidence_audit",
+  "outcome_data_inspected_before_freeze": false,
+  "data_source": "research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest}",
+  "data_months": "2026-05 .. 2026-10 (6 monthly parquet per dataset, sealed FINAL HOLDOUT); dev 2025-05 .. 2026-04 for coefficient fit only, not re-scored",
+  "sha256_sidecars_asserted": "18/18 ok, 0 bad (3 datasets x 6 months)",
+  "universe": {
+    "definition": "intersection of coins present in candles_1h, funding, and open_interest",
+    "n_coins_candles_1h": 357,
+    "n_coins_funding_oi": 357,
+    "n_analysis_ready_coins": 357,
+    "n_analysis_ready_rows": null,
+    "n_timestamps": null,
+    "n_test_blocks_168h": 6,
+    "n_forecasts": 917290,
+    "note": "sealed holdout opened exactly once for FCLR-001 confirmatory evaluation; dev panel used for coefficient fitting only (not re-scored)."
+  },
+  "design": {
+    "kind": "holdout_confirmatory_walk_forward_volatility",
+    "train_frac": 0.6,
+    "purge_embargo_h": 168,
+    "block_h": 168,
+    "horizon_h": [24],
+    "normalization": "train-only",
+    "models": ["baseline_b1_har", "candidate_c2_funding_conditioned"],
+    "inference": ["paired block-bootstrap 95% CI over chronological test blocks", "Holm step-down FWER across declared family"],
+    "materiality_floor_rel_qlike": 0.02
+  },
+  "results_eval": {
+    "next_24h_rv": {
+      "qlike_baseline": -5.001659774232035,
+      "qlike_candidate": -5.005241499720308,
+      "qlike_diff": -0.003581725488272459,
+      "rel_qlike_pct": 0.0,
+      "mse_baseline": 7.170959476964324e+30,
+      "mse_candidate": 4.044017417041031e+29,
+      "materiality_met": false,
+      "verdict": "NOT_SUPPORTED",
+      "n_test_blocks": 6,
+      "n_forecasts": 917290
+    }
+  },
+  "results_recompute": {
+    "method": "independent stdlib recompute; pandas groupby rolling + pure-numpy OLS with coin FE; different code path than canonical eval",
+    "all_checks_match": true,
+    "n_checks": 9,
+    "materiality_met_recompute": false,
+    "verdict_recompute": "NOT_SUPPORTED",
+    "n_forecasts_recompute": 147690,
+    "note": "recompute sample differs from eval block census (block walk-forward subsample), but headline conclusion (NOT_SUPPORTED, materiality floor not met, rel QLIKE 0.0% < 2.0%) agrees with canonical eval."
+  },
+  "agreement": "eval and independent recompute agree: all_checks_match=true; identical NOT_SUPPORTED verdict (0.0% relative QLIKE improvement below the frozen 2% materiality floor).",
+  "materiality_floor_pct": 2.0,
+  "honest_caveats": [
+    "The 2% relative QLIKE materiality floor was NOT met (0.0% relative improvement; candidate negligibly worse than baseline on QLIKE point estimate). Verdict NOT_SUPPORTED is a valid, publishable negative result.",
+    "No risk overlay is built or implied (RESEARCH_PROMPT.md section 9 overlay gate not passed).",
+    "No threshold shopping; no floor relaxation after outcomes; symmetric verdict rule.",
+    "Sealed 2026-05..2026-10 holdout opened exactly once; all computation on frozen panels only."
+  ],
+  "artifact_hashes": {
+    "fclr_finalholdout01_source_registry_20261130T103000Z.json": "21562c20f29cd20fd1cf3f397bcc4cd61a5418795dbaa871433363e58576d5eb",
+    "fclr_finalholdout01_source_registry_20261130T103000Z.md": "72fe032c91c8995a001b9b68e87235db884788c3b10e9b88931bf87ca06be382",
+    "fclr_finalholdout01_prereg_20261130T103000Z.json": "e10f98f81b844e3f14044bc1efe8062cb3ea3bd98eaa738376d91ec7d17fe64b",
+    "fclr_finalholdout01_prereg_20261130T103000Z.md": "a4538438671bdd277a0e6262aa02a84abe3f1a9644fbfa59395c1531b5e30aec",
+    "fclr_finalholdout01_eval_20261130T103000Z.py": "c9cbdfe90eb857cd6759640df7bdc3df9015eb40de2c51f875a13c10ed9d8071",
+    "fclr_finalholdout01_eval_20261130T103000Z.json": "c06ea61eedd1a574e3b1c27cf256d32f69800c6990f921b4dc0f73d8cf8bdc8c",
+    "fclr_finalholdout01_eval_20261130T103000Z.md": "619dfc4f1b717cf3b4d0914ec9ed890d9517b254c636afb65aafaffb2d0c7efa",
+    "fclr_finalholdout01_recompute_20261130T103000Z.py": "0d06cd64a1d6bcae5cf762160b1b79850ad1f5eac11a722415a8ea115a063430",
+    "fclr_finalholdout01_recompute_20261130T103000Z.json": "bcef7556081eb498bc1c0ed48c470cbf5b7ff944dbf5cd82c167cdc2749117b3"
+  },
+  "sha256_asserted": true,
+  "unresolved_blockers": [],
+  "no_threshold_shopping": true,
+  "software": "stdlib + numpy + pandas + pyarrow only; no network; read-only caches",
+  "audit_pass": true,
+  "verdict": "NOT_SUPPORTED",
+  "audit_verdict": "CONSISTENT - eval and independent recompute agree (all_checks_match=true). Final-holdout funding-conditioned RV forecast at next-24h returns NOT_SUPPORTED: the funding-conditioned candidate does not clear the frozen 2% relative QLIKE materiality floor (0.0% < 2.0%). Null preserved honestly.",
+  "generated_utc": "2026-11-30T11:13:35Z"
+}

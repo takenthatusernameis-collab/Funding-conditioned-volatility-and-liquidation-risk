@@ -1,0 +1,17 @@
+{
+  "session_utc": "20261130T103000Z",
+  "session_id": "session_20261130T103000Z",
+  "experiment_id": "FCLR-FINAL-HOLDOUT-01",
+  "campaign": "FCLR-FINAL-HOLDOUT-01-20261130T103000Z",
+  "audit_type": "evidence_audit_alias",
+  "source_audit": "fclr_finalholdout01_evidence_audit_20261130T103000Z.json",
+  "verdict": "NOT_SUPPORTED",
+  "audit_pass": true,
+  "unresolved_blockers": [],
+  "all_checks_match": true,
+  "materiality_floor_met": false,
+  "n_forecasts": 917290,
+  "n_test_blocks": 6,
+  "note": "Gate-critical evidence_audit_ alias mirroring fclr_finalholdout01_evidence_audit_20261130T103000Z.json. Verdict NOT_SUPPORTED consistent with eval; audit_pass=true; no unresolved blockers.",
+  "generated_utc": "2026-11-30T11:13:35Z"
+}

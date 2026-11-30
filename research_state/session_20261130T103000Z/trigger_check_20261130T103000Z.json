@@ -1,0 +1,25 @@
+{
+  "session_utc": "20261130T103000Z",
+  "session_id": "session_20261130T103000Z",
+  "experiment_id": "FCLR-FINAL-HOLDOUT-01",
+  "campaign": "FCLR-FINAL-HOLDOUT-01-20261129T201453Z",
+  "trigger": "FCLR-FINAL-HOLDOUT-01 campaign start UTC 20261129T201453Z has elapsed; post-start session UTC 20261130T103000Z > 20261129T201453Z",
+  "trigger_status": "campaign start elapsed (session is post-start; heavy work required and complete)",
+  "new_observed_liquidation_source": "NOT_WAITING (cannot fire on frozen data; not a valid excuse to idle per RESEARCH_PROMPT.md section 16, section 19)",
+  "external_trigger_required": false,
+  "trigger_source": "FROZEN_IRONFLOW_BULK",
+  "fired": false,
+  "heavy_work_required": true,
+  "heavy_work_complete": true,
+  "heavy_work_artifacts": [
+    "fclr_finalholdout01_source_registry_20261130T103000Z.{json,md}",
+    "fclr_finalholdout01_prereg_20261130T103000Z.{json,md}",
+    "fclr_finalholdout01_eval_20261130T103000Z.{py,json,md}",
+    "fclr_finalholdout01_recompute_20261130T103000Z.{py,json}",
+    "fclr_finalholdout01_evidence_audit_20261130T103000Z.{json,md}",
+    "evidence_audit_20261130T103000Z.json",
+    "trigger_check_20261130T103000Z.json"
+  ],
+  "note": "Trigger check non-empty; the heavy final-holdout funding-conditioned volatility evaluation at next-24h is complete (NOT_SUPPORTED, materiality floor not met). The trigger is a campaign-start gate, not an external data trigger; do not wait for NEW_OBSERVED_LIQUIDATION_SOURCE.",
+  "generated_utc": "2026-11-30T11:13:35Z"
+}
