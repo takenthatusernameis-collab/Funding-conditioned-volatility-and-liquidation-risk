@@ -1,6 +1,26 @@
-# AGENT HANDOFF — 2026-11-30T02:07:22Z
+# AGENT HANDOFF — 2026-11-30T02:07:45Z
 
 ## Repository: Funding-conditioned-volatility-and-liquidation-risk
+
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
+
+**This is the only open task. Execute it end-to-end in one fresh session. Do not defer, do not substitute a lighter task, do not wait for an external trigger.**
+
+**Task ID:** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` (rank-0, status `READY_EXECUTE`, program `ACTIVE`)
+
+**What to do:** Open the sealed ironflow_bulk FINAL HOLDOUT (`2026-05..2026-10`) ONCE for the frozen FCLR-001 protocol and emit the complete 13-artifact `fclr_finalholdout` package under one fresh `session_<UTC>/` directory (UTC must be > `20261129T201453Z`). All four phases are PENDING: (0) source registry + outcome-blind prereg, (1) heavy holdout confirmatory evaluation (C2 vs B1 on next-24h QLIKE + frozen secondaries), (2) independent stdlib recompute (`all_checks_match=true`), (3) evidence audit + gate-critical alias + trigger check.
+
+**Why this is the only task:** Every other confirmatory campaign across both admissible source families (ironflow_bulk 342-coin broad panel + Binance 5-symbol archive) is closed `NOT_SUPPORTED` / `COMPLETED_VALIDATED`. The development panel (2025-05..2026-04) is fully scored and must NOT be re-scored. The Binance test partition must NOT be read. The sealed holdout (2026-05..2026-10) has never been opened and is the single remaining confirmatory obligation per RESEARCH_PROMPT.md §14 (FCLR-001) and §17.
+
+**Bottleneck status:** None external. All data is cached, sha256-verified, and read-only. No credentials, no network, no human approval needed. The 27-test regression suite passes. The only gate is `scripts/check_handoff_heavywork_gate.py final_holdout family`, which requires all 13 artifacts plus the outcome-blind prereg frozen before any holdout outcome calculation.
+
+**Verification:** `python -m unittest discover -s tests -v` (expect 27/27 PASS) and `scripts/check_handoff_heavywork_gate.py final_holdout family` (expect exit 0).
+
+**If the verdict is `NOT_SUPPORTED` (expected):** Document honestly, update `negative_results_report.md`, conclude the FCLR-001 confirmatory track. No overlay, no reopen. This is the final confirmatory session on the frozen ironflow_bulk panel.
+
+**If the verdict passes the gate (≥2% rel QLIKE, Holm-significant, ≥5 instruments, ≥3 blocks, calibration acceptable):** This is the first confirmatory pass in the program; any overlay evaluation requires a separately registered forward holdout per §9.
+
+---
 
 ## Current State Summary
 
