@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-11-30T04:13:32Z
+# AGENT HANDOFF — 2026-11-30T05:10:46Z
 
 ## Repository: Funding-conditioned-volatility-and-liquidation-risk
 
@@ -103,15 +103,15 @@ Before finishing, the handoff must state: (1) what changed and why; (2) what was
 
 ---
 
-## RE-VERIFIED — 2026-11-30T05:10:21Z (current session)
+## RE-VERIFIED — 2026-11-30T05:10:46Z (current session)
 
-**Single open task (unchanged):** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` — open the sealed ironflow_bulk FINAL HOLDOUT (`2026-05..2026-10`) ONCE for the frozen FCLR-001 protocol and emit the complete 13-artifact `fclr_finalholdout01_*` package under ONE fresh `session_<UTC>/` (UTC lexicographically > `20261129T201453Z`). All 4 phases PENDING; `completed_session=null`. This is the final confirmatory session on the frozen ironflow_bulk panel; either verdict concludes FCLR-001.
+**Single open task (unchanged):** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` — open the sealed ironflow_bulk FINAL HOLDOUT (`2026-05..2026-10`) ONCE for the frozen FCLR-001 protocol and emit the complete 13-artifact `fclr_finalholdout01_*` package under ONE fresh `session_<UTC>/` (UTC lexicographically > `20261129T201453Z`). All 4 phases PENDING; `completed_session=null`. This is the final confirmatory session on the frozen ironflow_bulk panel; either verdict concludes FCLR-001. **This is the only task; do it end-to-end in one fresh session — do not defer, substitute a lighter task, or stop at a partial artifact set.**
 
-**Bottlenecks — ALL CLEARED (re-verified this session):**
-- `python scripts/check_handoff_heavywork_gate.py` → exit 0, green/grandfathered; flips FAIL-CLOSED the instant a new `session_<UTC>` > `20261129T201453Z` appears without all 13 `fclr_finalholdout01_*` artifacts.
+**Bottlenecks — ALL CLEARED (freshly re-verified this session, 2026-11-30T05:10:46Z):**
+- `python scripts/check_handoff_heavywork_gate.py` → exit 0, `[PASS] ... handoff=True markers=True heavy_session=session_20261129T181533Z session_ok=True root=500/500 reason=OK`; green/grandfathered and flips FAIL-CLOSED the instant a new `session_<UTC>` > `20261129T201453Z` appears without all 13 `fclr_finalholdout01_*` artifacts.
+- `python scripts/check_tracka_scope_registry_drift.py` → exit 0, `[PASS] scope-registry drift: scripts=200 registry=200 reason=OK`.
+- No `session_<UTC>` newer than `session_20261129T181533Z` on disk (latest = `20261129T181533Z`); `find . -name 'fclr_finalholdout01_*'` → empty (holdout untouched).
+- 24 holdout parquet (`2026-05..2026-10` × `{candles_1h,funding,open_interest,liquidations}`) + 24 `.sha256` sidecars present; 72 parquet total across the four dataset dirs; caches read-only.
 - Scientific stack (`numpy/pandas/scipy/pyarrow`) imports cleanly (`numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1`).
-- `python scripts/check_tracka_scope_registry_drift.py` → `[PASS] scope-registry drift: scripts=200 registry=200 reason=OK`.
-- No `session_<UTC>` newer than `session_20261129T181533Z` on disk; `find . -name 'fclr_finalholdout01_*'` → empty (holdout untouched).
-- 24 holdout parquet + 24 `.sha256` sidecars present and sha-verified (e.g. `candles_1h/2026-05.parquet` = `f8f0e158…b33a82`); caches read-only.
 
-**Constraints:** root at 500/500 cap — all new artifacts go under `session_<UTC>/`; update root files in place only. Do NOT re-run closed development-panel arms, do NOT build a risk overlay, do NOT threshold-shop after outcomes, do NOT relabel exploratory as confirmatory, do NOT read the Binance test partition.
+**Constraints (non-avoidance, gate-enforced):** root at 500/500 cap — all new artifacts go under `session_<UTC>/`; update root files in place only. Do NOT re-run closed development-panel arms, do NOT build a risk overlay, do NOT threshold-shop after outcomes, do NOT relabel exploratory as confirmatory, do NOT read the Binance test partition. A source-registry-only, prereg-only, recompute-only, or trigger-check-only session FAILS the gate — all 13 artifacts are mandatory.
