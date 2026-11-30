@@ -850,6 +850,56 @@ def contagion_campaign_status(rs: Path | None = None,
     }
 
 
+# FCLR-VOL-OI-01: the broad-panel open-interest + observed-liquidation funding-
+# conditioned volatility campaign. It is a DIFFERENT estimand from every closed
+# 3-block kline cell above (which conditioned only on funding + price): it adds
+# open_interest + observed-liquidation intensity features to the funding+price
+# HAR baseline and scores next-24h realized-variance QLIKE on the reusable
+# 2025-05..2026-04 DEVELOPMENT panel (RESEARCH_PROMPT.md §14: the development
+# panel is reusable; only the 2026-05..2026-10 holdout is sealed/exhausted).
+# Reporting only the exhausted 3-block kline frontier would falsely tell the next
+# session that no heavy work remains -- the exact failure mode this script exists
+# to prevent. This surfaces the rank-0 VOL-OI campaign as active heavy work while
+# it is unexecuted, so a future session can never avoid it.
+VOL_OI_CAMPAIGN_PREFIX = "FCLR-VOL-OI-"
+
+
+def vol_oi_campaign_status(rs: Path | None = None) -> dict:
+    """Report the active broad-panel OI+observed-liquidation campaign.
+
+    Reads the rank-0 experiment_frontier.json entry and the session tree.
+    Returns ``active_heavy_work=True`` only when rank-0 is the VOL-OI campaign,
+    its program is ACTIVE/READY_EXECUTE, and no post-start session has yet
+    emitted the VOL-OI evaluation artifact. This keeps the status tool honest:
+    the 3-block kline exhaustion does NOT cover the reusable development panel
+    under a new OI+liq estimand, so a future session must not close the program
+    on kline exhaustion.
+    """
+    rs = rs or RS
+    frontier = read_json(rs / "experiment_frontier.json")
+    rank0 = None
+    if isinstance(frontier, list):
+        rank0 = next((e for e in frontier if e.get("rank") == 0), None)
+    campaign_id = (rank0 or {}).get("task")
+    status = (rank0 or {}).get("status")
+    program_status = (rank0 or {}).get("program_status")
+    executed = any(rs.glob("session_*/fclr_voloi01_eval_*.json"))
+    active = bool(
+        campaign_id
+        and str(campaign_id).startswith(VOL_OI_CAMPAIGN_PREFIX)
+        and program_status == "ACTIVE"
+        and status in ("READY_EXECUTE", "ACTIVE")
+        and not executed
+    )
+    return {
+        "campaign_id": campaign_id,
+        "status": status,
+        "program_status": program_status,
+        "executed": executed,
+        "active_heavy_work": active,
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
@@ -865,6 +915,8 @@ def main() -> None:
     markfund = markfund_frontier()
     bulk = bulk_frontier()
     hl_extended = hl_extended_frontier()
+    vol_oi = vol_oi_campaign_status()
+    contagion = contagion_campaign_status()
 
     if args.json:
         print(json.dumps({"actionable_preregs": actionable,
@@ -874,7 +926,9 @@ def main() -> None:
                           "disjoint_block_frontier": disjoint,
                           "markfund_frontier": markfund,
                           "hyperliquid_bulk_frontier": bulk,
-                          "hyperliquid_extended_frontier": hl_extended}, indent=1))
+                          "hyperliquid_extended_frontier": hl_extended,
+                          "vol_oi_campaign_status": vol_oi,
+                          "contagion_campaign_status": contagion}, indent=1))
         return
 
     print("== FROZEN PRE-RESULTS PREREGS WITHOUT AN EVALUATION ARTIFACT ==")
@@ -1013,7 +1067,20 @@ def main() -> None:
                          or bulk["any_forward_feasible"] or disjoint["campaign_feasible"]
                          or markfund["campaign_feasible_non_overlapping"]
                          or hl_extended["any_feasible"] or hl_extended["any_forward_feasible"])
-    if not campaign_feasible:
+    active_campaigns = []
+    if vol_oi.get("active_heavy_work"):
+        active_campaigns.append(vol_oi["campaign_id"])
+    if contagion.get("active_heavy_work"):
+        active_campaigns.append(contagion["campaign_id"])
+    if active_campaigns:
+        print("\n  == CAMPAIGN STATUS: executable heavy work REMAINS (rank-0 ACTIVE) ==")
+        for cid in active_campaigns:
+            print(f"     ACTIVE rank-0 campaign (new estimand on the reusable development"
+                  f" panel): {cid}")
+        print("     The 3-block kline frontier above is exhausted for the funding+price")
+        print("     estimands ONLY; these campaigns are a DIFFERENT estimand and MUST be")
+        print("     executed before the program is closed. Do NOT declare exhaustion.")
+    elif not campaign_feasible:
         print("\n  == CAMPAIGN STATUS: no feasible 3-block design in ANY domain ==")
     else:
         print("\n  == CAMPAIGN STATUS: executable heavy work REMAINS (see FEASIBLE above) ==")

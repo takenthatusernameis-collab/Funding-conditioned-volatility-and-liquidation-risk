@@ -354,5 +354,40 @@ class TestNextCampaignStatus(unittest.TestCase):
         self.assertFalse(mf["campaign_feasible_non_overlapping"])
 
 
+    def test_vol_oi_campaign_is_surfaced_as_active_heavy_work(self):
+        """The rank-0 FCLR-VOL-OI campaign must be surfaced as active heavy work.
+
+        The 3-block kline frontier is exhausted for the funding+price estimands,
+        but FCLR-VOL-OI-01 is a DIFFERENT estimand (open interest + observed
+        liquidation features) on the reusable 2025-05..2026-04 development panel
+        (RESEARCH_PROMPT.md §14). Reporting only the exhausted kline frontier
+        would falsely tell the next session that no heavy work remains -- the
+        exact failure mode this script exists to prevent. Guard that the VOL-OI
+        campaign is reported active and unavoidable while unexecuted.
+        """
+        st = self.mod.vol_oi_campaign_status()
+        self.assertTrue(st["active_heavy_work"],
+                        f"VOL-OI campaign not surfaced as active: {st}")
+        self.assertIsNotNone(st["campaign_id"])
+        self.assertTrue(str(st["campaign_id"]).startswith("FCLR-VOL-OI-"),
+                        f"unexpected rank-0 campaign: {st['campaign_id']}")
+        self.assertFalse(st["executed"],
+                         "VOL-OI eval artifact already present but reported active")
+
+    def test_json_output_includes_vol_oi_status(self):
+        """--json must expose the vol_oi_campaign_status key."""
+        import json
+        import subprocess
+        import sys
+        out = subprocess.run(
+            [sys.executable, str(self.mod.REPO / "scripts"
+             / "next_campaign_status.py"), "--json"],
+            capture_output=True, text=True, check=True,
+        ).stdout
+        data = json.loads(out)
+        self.assertIn("vol_oi_campaign_status", data)
+        self.assertTrue(data["vol_oi_campaign_status"]["active_heavy_work"])
+
+
 if __name__ == "__main__":
     unittest.main()
