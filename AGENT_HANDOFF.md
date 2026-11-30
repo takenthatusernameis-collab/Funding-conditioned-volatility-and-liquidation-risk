@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-11-30T03:20:41Z
+# AGENT HANDOFF — 2026-11-30T03:24:09Z
 
 ## Repository: Funding-conditioned-volatility-and-liquidation-risk
 
@@ -36,13 +36,13 @@ The compute image does NOT ship numpy/pandas/scipy/pyarrow. Install them first o
 python -m pip install -r requirements.txt   # numpy pandas scipy pyarrow requests
 ```
 
-Current verified environment (2026-11-30T03:09:05Z): `numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1` import cleanly. After install, the regression suite is **1499 tests**: **1498 pass, 1 pre-existing unrelated failure, 1 skipped**. The single failure is `tests.test_monitor_ironflow.TestProbeMonthClassification.test_200_classified_new_available` (HEAD-probe mock drift in the liquidation monitor; unrelated to the confirmatory task and does NOT block it). Do not try to "fix" it as part of this campaign.
+Current verified environment (2026-11-30T03:24:09Z): `numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1` import cleanly. After install, the regression suite is **1499 tests**: **1498 pass, 1 pre-existing unrelated failure, 1 skipped**. The single failure is `tests.test_monitor_ironflow.TestProbeMonthClassification.test_200_classified_new_available` (HEAD-probe mock drift in the liquidation monitor; unrelated to the confirmatory task and does NOT block it). Do not try to "fix" it as part of this campaign.
 
 ---
 
 ## Last completed heavy session: `session_20261129T181533Z` (full suite: 1498 pass, 1 pre-existing failure, 1 skipped). This session is grandfathered by the gate (it predates the campaign start `20261129T201453Z`).
 
-## BOTTLENECKS — ALL CLEARED / RE-VERIFIED THIS SESSION (2026-11-30T03:20:41Z)
+## BOTTLENECKS — ALL CLEARED / RE-VERIFIED THIS SESSION (2026-11-30T03:24:09Z)
 
 No blocked or inefficient sessions remain; nothing is waiting on a human, network, or credential. The single frontier task is unobstructed.
 
