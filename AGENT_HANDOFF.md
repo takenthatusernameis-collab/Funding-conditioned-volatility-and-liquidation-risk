@@ -1,8 +1,9 @@
 # AGENT HANDOFF — Funding-conditioned-volatility-and-liquidation-risk (FCLR)
 
-**Generated (UTC):** 2026-11-30T22:20:56Z
-**Handoff version:** FCLR-HANDOFF-20261130T222056Z
-**Prior handoff superseded:** FCLR-HANDOFF-20261130T221558Z
+**Generated (UTC):** 2026-11-30T22:23:05Z
+**Handoff version:** FCLR-HANDOFF-20261130T222305Z
+**Prior handoff superseded:** FCLR-HANDOFF-20261130T222056Z
+**State re-verified this session:** root `research_state/` md+json count = 500 (cap, all new artifacts go under `session_<UTC>/`); frontier rank-0 = FCLR-VOL-OI-01 READY_EXECUTE / ACTIVE; `vol_oi.required=false` (flips true for any session dir > 20261130T131500Z); latest on-disk session = 20261130T103000Z (grandfathered); open_interest + liquidations parquet + sha256 sidecars present; requirements.txt = numpy/pandas/scipy/pyarrow/requests. No claim below changed.
 
 ---
 
@@ -57,7 +58,7 @@ liquidations are the only repo-name features never put through the broad-panel c
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **Timestamp (UTC): 2026-11-30T22:20:56Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
+> **Timestamp (UTC): 2026-11-30T22:23:05Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
 
 ### MANDATORY EXECUTION: FCLR-VOL-OI-01 — do this first, in this session
 
