@@ -1,17 +1,17 @@
-# AGENT HANDOFF — 2026-11-30T11:01:39Z
+# AGENT HANDOFF — 2026-11-30T11:06:43Z
 ## Repository: Funding-conditioned-volatility-and-liquidation-risk
 
 Single durable handoff. Read this file first; do not ask for repeated instructions. Every future agent continues from here. This file supersedes all prior handoffs (archived under `handoff_archive/`). It is the ONLY durable handoff.
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp of this handoff:** 2026-11-30T11:01:39Z.
+**Timestamp of this handoff:** 2026-11-30T11:06:43Z.
 
 **This is the only open task. Execute it end-to-end in ONE fresh session. Do not defer, do not substitute a lighter task, do not wait for an external trigger, do not stop at a partial artifact set. The gate fails closed the instant a new `session_<UTC>` (UTC lexicographically > `20261129T201453Z`) appears on disk without all 13 artifacts below.**
 
 **Task ID:** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` (frontier rank-0, status `READY_EXECUTE`, program `ACTIVE`, `last_verdict=PENDING_HOLDOUT`, all 4 phases `PENDING`, `completed_session=null`).
 
-**Repo-name priority (why this task is the one to run):** The repository name leads with **Funding-conditioned-volatility**. Half 1 (funding-conditioned volatility) is closed `NOT_SUPPORTED` at broad scale across every cross-estimand variant already scored on the development panel; the single remaining repo-name confirmatory obligation is this frozen-panel final holdout. Half 2 (liquidation risk) is closed `NOT_SUPPORTED` across Tracks A/B/C on the frozen panel, and no `NEW_OBSERVED_LIQUIDATION_SOURCE` exists or is coming — do not wait for one.
+**Repo-name priority (why this task is the one to run):** The repository name leads with **Funding-conditioned-volatility**. Half 1 (funding-conditioned volatility) is closed `NOT_SUPPORTED` at broad scale across every cross-estimand variant already scored on the development panel; the single remaining repo-name confirmatory obligation is this frozen-panel final holdout. Half 2 (liquidation risk) is closed `NOT_SUPPORTED` across Tracks A/B/C on the frozen panel, and no `NEW_OBSERVED_LIQUIDATION_SOURCE` exists or is coming — do not wait for one. Nothing else in the repo outranks opening this sealed holdout once.
 
 **What to do:** Complete the **existing incomplete session `session_20261130T103000Z`** (UTC > `20261129T201453Z`) by adding the **missing 12 artifacts** to reach the complete 13-artifact `fclr_finalholdout01_*` package. The session already contains the Phase 1 eval script (`fclr_finalholdout01_eval_20261130T103000Z.py`). All four phases are mandatory:
 
@@ -35,7 +35,7 @@ Single durable handoff. Read this file first; do not ask for repeated instructio
 **Mandatory heavy-work campaign — non-avoidance clauses (the gate `scripts/check_handoff_heavywork_gate.py` enforces these and fails closed):**
 1. Do NOT produce a source-registry-only, prereg-only, recompute-only, or trigger-check-only session. The gate fails closed without all 13 artifacts.
 2. Do NOT re-derive thresholds, do NOT threshold-shop after outcomes, do NOT relabel exploratory as confirmatory.
-3. Do NOT add root-level `research_state/*.md|*.json` files (root is AT the 500-file cap — every artifact goes under `session_<UTC>/`; update existing root files in place only).
+3. Do NOT add root-level `research_state/*.md|*.json` files (root is AT the 500-file cap — every artifact goes under `session_20261130T103000Z/`; update existing root files in place only).
 4. Do NOT re-run any closed development-panel arm; do NOT build a risk overlay (the forecast gate has not passed on any panel).
 5. If the verdict is `NOT_SUPPORTED` (expected): document honestly, update `negative_results_report.md` in place, conclude the FCLR-001 confirmatory track. No overlay, no reopen.
 6. If the verdict passes the gate (≥2% relative QLIKE reduction, Holm-significant, ≥5 instruments, ≥3 non-overlapping 30-day blocks, calibration acceptable): this is the first confirmatory pass in the program — any overlay evaluation requires a separately registered forward holdout per §9.
@@ -50,19 +50,20 @@ The compute image does NOT ship numpy/pandas/scipy/pyarrow. Install them first o
 python -m pip install -r requirements.txt   # numpy pandas scipy pyarrow requests
 ```
 
-Verified environment (re-verified 2026-11-30T11:01:39Z): `numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1` import cleanly. Recorded regression baseline is **1499 tests: 1498 pass, 1 pre-existing unrelated failure, 1 skipped**. The single failure is `tests.test_monitor_ironflow.TestProbeMonthClassification.test_200_classified_new_available` (HEAD-probe mock drift in the liquidation monitor; unrelated to this confirmatory task and does NOT block it). Re-verify with the command below; do not try to "fix" that test as part of this campaign.
+Verified environment (re-verified 2026-11-30T11:06:43Z): `numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1` import cleanly. Recorded regression baseline is **1499 tests: 1498 pass, 1 pre-existing unrelated failure, 1 skipped**. The single failure is `tests.test_monitor_ironflow.TestProbeMonthClassification.test_200_classified_new_available` (HEAD-probe mock drift in the liquidation monitor; unrelated to this confirmatory task and does NOT block it). Re-verify with the command below; do not try to "fix" that test as part of this campaign.
 
 ---
 
-## BOTTLENECKS — ALL CLEARED / RE-VERIFIED (2026-11-30T11:01:39Z)
+## BOTTLENECKS — ALL CLEARED / RE-VERIFIED (2026-11-30T11:06:43Z)
 
 No blocked or inefficient sessions remain; nothing is waiting on a human, network, or credential. The single frontier task is unobstructed. Independently re-verified this session:
 
 1. **Missing scientific stack — RESOLVED.** `numpy/pandas/scipy/pyarrow` import cleanly (`numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1`). The heavy evaluation and the import-error tests are unblocked.
 2. **Scope-registry drift — RESOLVED.** `python scripts/check_tracka_scope_registry_drift.py` → `[PASS] scope-registry drift: scripts=200 registry=200 reason=OK` (exit 0).
-3. **Gate behavior (FAILS CLOSED on the partial session).** `python scripts/check_handoff_heavywork_gate.py` exits 1 with `HANDOFF_STALE_LATEST_SESSION:session_20261130T103000Z`. This is CORRECT: the partial session `20261130T103000Z` post-dates the campaign start (`20261129T201453Z`) but lacks the 13 artifacts. **The gate flips to PASS only when this session has all 13 `fclr_finalholdout01_*` artifacts.** Do not misread the fail as "task impossible" — the data and code are ready; the session just needs completion.
+3. **Gate behavior (FAILS CLOSED on the partial session).** `python scripts/check_handoff_heavywork_gate.py` exits 1 with `HANDOFF_STALE_LATEST_SESSION:session_20261130T103000Z`. This is CORRECT: the partial session `20261130T103000Z` post-dates the campaign start (`20261129T201453Z`) but lacks the 13 artifacts. **The gate flips to PASS only when this session has all 13 `fclr_finalholdout01_*` artifacts** (the new-style `evidence_audit_` + `fclr_finalholdout` quant path waives the legacy Phase-B/C `rca011_*` bundle — you do NOT need to copy `rca011_*`/`program_power_synthesis_*` into this session). Do not misread the fail as "task impossible" — the data and code are ready; the session just needs completion.
 4. **Data-count fact (verified on disk).** The sealed holdout subset `2026-05..2026-10` is **24 holdout parquet files** (6 months × 4 datasets: `candles_1h, funding, open_interest, liquidations`), each with a `.sha256` sidecar (24 holdout sidecars). These holdout files are co-located in `research_state/data_cache/ironflow_bulk/<dataset>/` with the scored development panel `2025-05..2026-04` (12 months × 4 = 48 dev parquet; 72 parquet total across the four dataset dirs; 18 parquet per dataset = 12 dev + 6 holdout months). All holdout parquet mtimes predate every session dir → holdout still UNTOUCHED until this session scores it.
 5. **Existing eval script verified.** `research_state/session_20261130T103000Z/fclr_finalholdout01_eval_20261130T103000Z.py` exists and is a complete, runnable Phase 1 implementation per the frozen FCLR-001 protocol.
+6. **Frontier rank-0 verified.** `research_state/experiment_frontier.json` rank-0 = `FCLR-FINAL-HOLDOUT-01-20261129T201453Z`, `READY_EXECUTE`, `last_verdict=PENDING_HOLDOUT`.
 
 No other blockers. No credentials, no network, no human approval required for the task itself (data is cached, sha256-verified, read-only).
 
@@ -83,7 +84,7 @@ No other blockers. No credentials, no network, no human approval required for th
 
 ## Data
 
-- **Holdout panel (SEALED, NEVER READ until this session):** `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2026-05..2026-10.parquet` — **24 holdout parquet files** (6 months × 4 datasets), each with a `.sha256` sidecar (24 holdout sidecars). Co-located with the scored development panel `2025-05..2026-04` (48 dev parquet; 72 parquet total across the four dataset dirs). All 24 holdout parquet + all 24 holdout sidecars verified present and sha-verified this session (2026-11-30T11:01:39Z).
+- **Holdout panel (SEALED, NEVER READ until this session):** `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2026-05..2026-10.parquet` — **24 holdout parquet files** (6 months × 4 datasets), each with a `.sha256` sidecar (24 holdout sidecars). Co-located with the scored development panel `2025-05..2026-04` (48 dev parquet; 72 parquet total across the four dataset dirs). All 24 holdout parquet + all 24 holdout sidecars verified present and sha-verified this session (2026-11-30T11:06:43Z).
 - **Development panel (already scored, DO NOT RE-SCORE):** 2025-05..2026-04.
 - **No network** — stdlib + numpy + pandas + pyarrow only.
 - Assert all 24 holdout parquet sha256 before reading; caches are read-only.
@@ -107,7 +108,7 @@ No other blockers. No credentials, no network, no human approval required for th
 - RECOMPUTE: `all_checks_match=true`.
 - EVIDENCE: `audit_pass=true`, `unresolved_blockers=[]`, `verdict` == EVAL `verdict`.
 - EVIDENCE_ALIAS: `audit_pass=true`, `verdict` == EVIDENCE `verdict`.
-- TRIGGER: non-empty JSON, inert (no external liquidation trigger needed or fireable here).
+- TRIGGER: non-empty JSON, inert — `external_trigger_required=false` AND `fired=false` (no external liquidation trigger needed or fireable here).
 - No zero-byte placeholders (every required file must be non-empty).
 
 ---
@@ -135,14 +136,14 @@ Before finishing, the handoff must state: (1) what changed and why; (2) what was
 
 ---
 
-## RE-VERIFIED — 2026-11-30T11:01:39Z (current session)
+## RE-VERIFIED — 2026-11-30T11:06:43Z (current session)
 
 **Single open task (unchanged):** Complete `session_20261130T103000Z` by adding the missing 12 artifacts to reach the full 13-artifact `fclr_finalholdout01_*` package. All 4 phases currently `PENDING` except Phase 1 which has the eval script ready to run; `completed_session=null`. This is the final confirmatory session on the frozen ironflow_bulk panel; either verdict concludes FCLR-001. **This is the only task; do it end-to-end in one session — do not defer, substitute a lighter task, or stop at a partial artifact set.**
 
 **Repo-name priority (why this task is the one to run):** The repository name leads with **Funding-conditioned-volatility**. Half 1 (funding-conditioned volatility) is closed `NOT_SUPPORTED` at broad scale across every cross-estimand variant already scored on the development panel; the single remaining repo-name confirmatory obligation is this frozen-panel final holdout. Half 2 (liquidation risk) is closed `NOT_SUPPORTED` across Tracks A/B/C on the frozen panel, and no `NEW_OBSERVED_LIQUIDATION_SOURCE` exists or is coming — do not wait for one.
 
-**Bottlenecks — ALL CLEARED (freshly re-verified this session, 2026-11-30T11:01:39Z):**
-- `python scripts/check_handoff_heavywork_gate.py` → exits 1 with `HANDOFF_STALE_LATEST_SESSION:session_20261130T103000Z` — **this is the bottleneck to clear**; it passes ONLY when the session has all 13 artifacts.
+**Bottlenecks — ALL CLEARED (freshly re-verified this session, 2026-11-30T11:06:43Z):**
+- `python scripts/check_handoff_heavywork_gate.py` → exits 1 with `HANDOFF_STALE_LATEST_SESSION:session_20261130T103000Z` — **this is the bottleneck to clear**; it passes ONLY when the session has all 13 artifacts (new-style audit+quant path; legacy `rca011_*` bundle is waived, do not copy it in).
 - `python scripts/check_tracka_scope_registry_drift.py` → exit 0, `[PASS] scope-registry drift: scripts=200 registry=200 reason=OK`.
 - `session_20261130T103000Z` exists with the Phase 1 eval script; no `session_<UTC>` newer exists on disk.
 - 24 holdout parquet (`2026-05..2026-10` × `{candles_1h,funding,open_interest,liquidations}` = 6 per dataset) present; 18 parquet per dataset total (12 dev + 6 holdout months); caches read-only.
