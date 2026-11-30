@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-11-30T08:00:30Z
+# AGENT HANDOFF — 2026-11-30T08:07:26Z
 
 ## Repository: Funding-conditioned-volatility-and-liquidation-risk
 
@@ -105,11 +105,11 @@ Before finishing, the handoff must state: (1) what changed and why; (2) what was
 
 ---
 
-## RE-VERIFIED — 2026-11-30T08:00:30Z (current session)
+## RE-VERIFIED — 2026-11-30T08:07:26Z (current session)
 
 **Single open task (unchanged):** `FCLR-FINAL-HOLDOUT-01-20261129T201453Z` — open the sealed ironflow_bulk FINAL HOLDOUT (`2026-05..2026-10`) ONCE for the frozen FCLR-001 protocol and emit the complete 13-artifact `fclr_finalholdout01_*` package under ONE fresh `session_<UTC>/` (UTC lexicographically > `20261129T201453Z`). All 4 phases PENDING; `completed_session=null`. This is the final confirmatory session on the frozen ironflow_bulk panel; either verdict concludes FCLR-001. **This is the only task; do it end-to-end in one fresh session — do not defer, substitute a lighter task, or stop at a partial artifact set.**
 
-**Bottlenecks — ALL CLEARED (freshly re-verified this session, 2026-11-30T08:00:30Z):**
+**Bottlenecks — ALL CLEARED (freshly re-verified this session, 2026-11-30T08:07:26Z):**
 - `python scripts/check_handoff_heavywork_gate.py` → exit 0, `[PASS] ... handoff=True markers=True heavy_session=session_20261129T181533Z session_ok=True root=500/500 reason=OK`; green/grandfathered and flips FAIL-CLOSED the instant a new `session_<UTC>` > `20261129T201453Z` appears without all 13 `fclr_finalholdout01_*` artifacts.
 - `python scripts/check_tracka_scope_registry_drift.py` → exit 0, `[PASS] scope-registry drift: scripts=200 registry=200 reason=OK`.
 - No `session_<UTC>` newer than `session_20261129T181533Z` on disk (latest = `20261129T181533Z`); `find . -name 'fclr_finalholdout01_*'` → empty (holdout untouched).
