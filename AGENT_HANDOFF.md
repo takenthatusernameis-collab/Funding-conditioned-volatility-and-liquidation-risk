@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-11-30T04:10:49Z
+# AGENT HANDOFF — 2026-11-30T04:11:46Z
 
 ## Repository: Funding-conditioned-volatility-and-liquidation-risk
 
@@ -44,14 +44,14 @@ Verified environment (2026-11-30T04:09:41Z): `numpy 2.5.5, pandas 3.1.1, scipy 1
 
 Full suite at that session: 1498 pass, 1 pre-existing failure, 1 skipped. That session is grandfathered by the gate (it predates the campaign start `20261129T201453Z`) and closed the DEVELOPMENT panel only (FCLR-PROGRAM-CLOSURE-SYNTHESIS-01, `NOT_SUPPORTED`). It did NOT open the sealed holdout.
 
-## BOTTLENECKS — ALL CLEARED / RE-VERIFIED (2026-11-30T04:10:49Z)
+## BOTTLENECKS — ALL CLEARED / RE-VERIFIED (2026-11-30T04:11:46Z)
 
-No blocked or inefficient sessions remain; nothing is waiting on a human, network, or credential. The single frontier task is unobstructed. Independently re-verified this session (2026-11-30T04:10:49Z, fresh session after the handoff was first written):
+No blocked or inefficient sessions remain; nothing is waiting on a human, network, or credential. The single frontier task is unobstructed. Independently re-verified this session (2026-11-30T04:11:46Z, fresh session after the handoff was first written):
 
 1. **Missing scientific stack — RESOLVED.** `numpy/pandas/scipy/pyarrow` import cleanly (versions above). The heavy evaluation and the import-error tests are unblocked.
 2. **Scope-registry drift — RESOLVED.** `python scripts/check_tracka_scope_registry_drift.py` → `[PASS] scope-registry drift: scripts=200 registry=200 reason=OK` (exit 0).
 3. **Gate behavior (green = grandfathered, NOT done).** `python scripts/check_handoff_heavywork_gate.py` exits 0 with `handoff=True markers=True heavy_session=session_20261129T181533Z session_ok=True root=500/500 reason=OK`. This is CORRECT: the latest on-disk session (`20261129T181533Z`) predates the campaign start (`20261129T201453Z`) and is grandfathered. **The gate flips to FAIL-CLOSED the instant a new `session_<UTC>` with UTC > `20261129T201453Z` appears without all 13 `fclr_finalholdout01_*` artifacts.** Do not misread the current green gate as "task already done" — no final-holdout artifact exists anywhere on disk (verified: `find . -name 'fclr_finalholdout01_*'` → empty).
-4. **Data-count fact (verified on disk).** The sealed holdout is **24 parquet files = 4 datasets × 6 months** (`candles_1h, funding, open_interest, liquidations`, each `2026-05`..`2026-10`), each with a `.sha256` sidecar. All 24 holdout parquet + all 24 holdout sidecars verified present this session. Independently re-confirmed 2026-11-30T04:10:49Z: per-dataset holdout counts = 6/6/6/6 parquet and 6/6/6/6 sidecars; `candles_1h/2026-05.parquet` sha256 recomputed and MATCHES its sidecar (`f8f0e158…b33a82`); all holdout parquet mtimes (2026-11-30 00:02) predate every session dir → holdout still UNTOUCHED; no `session_<UTC>` newer than `20261129T181533Z` exists on disk.
+4. **Data-count fact (verified on disk).** The sealed holdout is **24 parquet files = 4 datasets × 6 months** (`candles_1h, funding, open_interest, liquidations`, each `2026-05`..`2026-10`), each with a `.sha256` sidecar. All 24 holdout parquet + all 24 holdout sidecars verified present this session. Independently re-confirmed 2026-11-30T04:11:46Z: per-dataset holdout counts = 6/6/6/6 parquet and 6/6/6/6 sidecars; `candles_1h/2026-05.parquet` sha256 recomputed and MATCHES its sidecar (`f8f0e158…b33a82`); all holdout parquet mtimes (2026-11-30 00:02) predate every session dir → holdout still UNTOUCHED; no `session_<UTC>` newer than `20261129T181533Z` exists on disk.
 
 No other blockers. No credentials, no network, no human approval required for the task itself (data is cached, sha256-verified, read-only).
 
