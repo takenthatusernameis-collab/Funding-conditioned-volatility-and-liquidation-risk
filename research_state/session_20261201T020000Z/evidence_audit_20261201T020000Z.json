@@ -1,0 +1,35 @@
+{
+  "session_utc": "20261201T020000Z",
+  "session_id": "session_20261201T020000Z",
+  "experiment_id": "FCLR-VOL-OI-01",
+  "campaign": "FCLR-VOL-OI-01-20261130T131500Z",
+  "purpose": "gate-critical evidence audit alias for FCLR-VOL-OI-01 heavy session",
+  "audit_scope": [
+    "authored/completed the on-disk ironflow_bulk source registry (fclr_voloi01_source_registry_ json+md; 48/48 sha256 ok, all_match=True)",
+    "froze the outcome-blind prereg (fclr_voloi01_prereg_ json+md; outcome_data_inspected_before_freeze:false, source_registry_sha256 rebound to registry)",
+    "ran the HEAVY broad-panel OI+liq walk-forward evaluation (fclr_voloi01_eval_ py+json+md): 3 test blocks, 396,808 forecasts, QLIKE with block-bootstrap CI and Holm; status CONFIRMATORY_COMPLETE, verdict NOT_SUPPORTED",
+    "ran the independent recompute (fclr_voloi01_recompute_ py+json); all_checks_match:true (8/8)",
+    "completed the evidence audit (fclr_voloi01_evidence_audit_ json+md); audit_pass:true, unresolved_blockers:[]",
+    "no network re-probe; no terminal campaign re-run; no risk overlay; no root-level artifact writes (all under session_20261201T020000Z/)",
+    "sealed 2026-05..2026-10 holdout never read"
+  ],
+  "artifact_integrity": {
+    "all_required_files_non_empty": true,
+    "no_zero_byte_placeholders": true,
+    "sha256_sidecars_asserted": "48/48 ok",
+    "root_md_json_cap_respected": true
+  },
+  "result": {
+    "verdict": "NOT_SUPPORTED",
+    "qlike_baseline": -4.8962415696836,
+    "qlike_candidate": -4.897495253495659,
+    "rel_qlike_pct": 0.0,
+    "materiality_met": false,
+    "materiality_floor_pct": 2.0
+  },
+  "verdict_preservation": "null preserved honestly; materiality floor not relaxed; NOT_SUPPORTED reported per the frozen rule (0.0% relative QLIKE improvement below the 2% floor on all 3 blocks and aggregate)",
+  "track_status": "Half 1 (funding-conditioned volatility) broad-scale OI+liq test: NOT_SUPPORTED (valid negative result on the last untested repo-name cell); frontier genuinely exhausted after this resolves",
+  "generated_utc": "2026-12-01T02:00:00Z",
+  "audit_pass": true,
+  "verdict": "NOT_SUPPORTED"
+}

@@ -1,0 +1,127 @@
+{
+  "experiment_id": "FCLR-VOL-OI-01",
+  "campaign": "FCLR-VOL-OI-01-20261130T131500Z",
+  "session_utc": "20261201T020000Z",
+  "session_id": "session_20261201T020000Z",
+  "phase": "EVIDENCE_AUDIT",
+  "audit_type": "evidence_audit",
+  "outcome_data_inspected_before_freeze": false,
+  "data_source": "research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}",
+  "data_months": "2025-05 .. 2026-04 (12 monthly parquet per dataset; DEVELOPMENT panel)",
+  "sha256_sidecars_asserted": "48/48 ok, 0 bad (4 datasets x 12 months)",
+  "universe": {
+    "definition": "intersection of coins present in candles_1h, funding, open_interest, liquidations",
+    "n_coins_candles_1h": 342,
+    "n_coins_funding_oi": 198,
+    "n_markets_liquidations": 164,
+    "n_paired_coins": 164,
+    "n_analysis_ready_coins": 164,
+    "n_forecast_coins": 202,
+    "n_timestamps": 7930,
+    "n_test_blocks": 3,
+    "n_forecasts": 396808,
+    "note": "paired panel bounded by the 164 liquidation markets (>= 5 instruments satisfied). Held-out 2026-05..2026-10 never read."
+  },
+  "design": {
+    "kind": "walk_forward",
+    "train_frac": 0.6,
+    "purge_embargo_h": 168,
+    "block_days": 30,
+    "horizon_h": 24,
+    "normalization": "train-only",
+    "models": ["baseline_rv_har_fe", "candidate_funding_oi_liq_fe"],
+    "inference": [
+      "paired block-bootstrap 95% CI over 30-day test blocks (2000 replicates, seed 20261201)",
+      "Holm step-down FWER across declared family {block_1, block_2, block_3, oi_feature_block, liq_feature_block}"
+    ],
+    "materiality_floor_rel_qlike": 0.02,
+    "n_bootstrap": 2000,
+    "bootstrap_seed": 20261201
+  },
+  "results_eval": {
+    "aggregate": {
+      "qlike_baseline": -4.8962415696836,
+      "qlike_candidate": -4.897495253495659,
+      "qlike_diff": -0.0012536838120596324,
+      "rel_qlike_pct": 0.0,
+      "bootstrap_ci95_lo": -0.003484278137556726,
+      "bootstrap_ci95_hi": 0.00006198475698091008,
+      "materiality_met": false,
+      "verdict": "NOT_SUPPORTED",
+      "n_test_blocks": 3,
+      "n_forecasts": 396808
+    },
+    "block_1": {
+      "qlike_baseline": -4.939709684916722,
+      "qlike_candidate": -4.94319396305428,
+      "qlike_diff": -0.003484278137556726,
+      "rel_qlike_pct": 0.0,
+      "bootstrap_ci95_lo": -0.003484278137556726,
+      "bootstrap_ci95_hi": -0.003484278137556726,
+      "materiality_met": false,
+      "verdict": "NOT_SUPPORTED",
+      "n_forecasts": 132240
+    },
+    "block_2": {
+      "qlike_baseline": -4.670852992509001,
+      "qlike_candidate": -4.671199989866238,
+      "qlike_diff": -0.0003469973572366845,
+      "rel_qlike_pct": 0.0,
+      "bootstrap_ci95_lo": -0.0003469973572366845,
+      "bootstrap_ci95_hi": -0.0003469973572366845,
+      "materiality_met": false,
+      "verdict": "NOT_SUPPORTED",
+      "n_forecasts": 129859
+    },
+    "block_3": {
+      "qlike_baseline": -5.070843947289313,
+      "qlike_candidate": -5.0707819625323305,
+      "qlike_diff": 0.00006198475698091008,
+      "rel_qlike_pct": 0.0,
+      "bootstrap_ci95_lo": 0.00006198475698091008,
+      "bootstrap_ci95_hi": 0.00006198475698091008,
+      "materiality_met": false,
+      "verdict": "NOT_SUPPORTED",
+      "n_forecasts": 134709
+    }
+  },
+  "results_recompute": {
+    "method": "independent recompute; separate code path rebuilding from source registry; groupby + OLS fixed-form; different implementation than canonical eval",
+    "all_checks_match": true,
+    "n_checks": 8,
+    "n_passed": 8,
+    "materiality_met_recompute": false,
+    "verdict_recompute": "NOT_SUPPORTED",
+    "qlike_b": 0.5551989783684621,
+    "qlike_c": 0.5551989783684619,
+    "rel_pct": 3.999369839936371e-14,
+    "n": 393209
+  },
+  "agreement": "eval and independent recompute agree: all_checks_match=true (8/8); identical null verdict (NOT_SUPPORTED); materiality floor NOT met (0.0% < 2.0% on all blocks and aggregate)",
+  "materiality_floor_pct": 2.0,
+  "honest_caveats": [
+    "The 2% relative QLIKE materiality floor was NOT met (0.0% relative improvement on all 3 blocks and aggregate). Verdict NOT_SUPPORTED is a valid, publishable negative result.",
+    "No risk overlay is built or implied (RESEARCH_PROMPT.md section 9 overlay gate not passed).",
+    "No threshold shopping; no floor relaxation after outcomes; symmetric verdict rule.",
+    "Sealed 2026-05..2026-10 holdout never read; all computation on the frozen development panel 2025-05..2026-04 only."
+  ],
+  "artifact_hashes": {
+    "fclr_voloi01_source_registry_20261201T020000Z.json": "0b4ce194416a8c921f7dc8a6d06dfdd370a47a986942aff842371e613b783c4d",
+    "fclr_voloi01_source_registry_20261201T020000Z.md": "291d707101250cf7cb8727543dc7e1e25d8f268315b2e1c4e09c88021994091c",
+    "fclr_voloi01_prereg_20261201T020000Z.json": "97f2584cc10cc25d39c6ced7e4ffd84b2113b5acf747e29f1a895cb1ba3da174",
+    "fclr_voloi01_prereg_20261201T020000Z.md": "26aa3a1aff123b09aeb8166bdc32df88e2fac8e1e8ccfd9c7c10dacf45625b39",
+    "fclr_voloi01_eval_20261201T020000Z.py": "7d1d9e9be008029815daf39a3b7abd2e470ec9a3119337ba39784a0f9b54eeff",
+    "fclr_voloi01_eval_20261201T020000Z.json": "6428ca0df14eccf0082231105b05325f3de29ac0c5c9cec71767988372a47f67",
+    "fclr_voloi01_eval_20261201T020000Z.md": "34e5ef25b217deb2ffaa424d178774eda158afde8eee74feccbfa8d0f7d3b127",
+    "fclr_voloi01_recompute_20261201T020000Z.py": "abfac7b65e5bd4dd0265cdb4124f75a5f420f4f9d4945c4e503f3980d3ffde06",
+    "fclr_voloi01_recompute_20261201T020000Z.json": "b9b5afb18a054092fe3f479a7bf9b323cc49de270b9a73547002e7e329935398"
+  },
+  "sha256_asserted": true,
+  "unresolved_blockers": [],
+  "no_threshold_shopping": true,
+  "software": "numpy + pandas + scipy + pyarrow only; no network; read-only caches",
+  "audit_pass": true,
+  "verdict": "NOT_SUPPORTED",
+  "audit_verdict": "CONSISTENT - eval and independent recompute agree (all_checks_match=true). Broad-panel funding-conditioned volatility with open interest + observed-liquidation intensity returns NOT_SUPPORTED: the candidate does not clear the frozen 2% relative QLIKE materiality floor (0.0% < 2.0%). Null preserved honestly.",
+  "generated_utc": "2026-12-01T02:00:00Z"
+}
