@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-01T11:05:05Z
+# AGENT HANDOFF — 2026-12-01T11:10:34Z
 ## SINGLE DURABLE HANDOFF — FCLR-LIQ-CONTAGION-001 IS THE SOLE REMAINING EXECUTABLE HEAVY WORK
 
 **Repository:** `Funding-conditioned-volatility-and-liquidation-risk`
@@ -19,7 +19,8 @@ all four phases `PENDING`, `completed_session: null`.
 `NOT_SUPPORTED`, 0.0% relative QLIKE < 2% floor, independent recompute `all_checks_match=true`
 8/8, all 13 gate artifacts emitted). That session closed the volatility half.
 
-**Gate state right now (verified 2026-12-01T10:10:34Z):** `python3 scripts/check_handoff_heavywork_gate.py`
+**Gate state right now (re-verified 2026-12-01T11:10:34Z by an independent session):**
+`python3 scripts/check_handoff_heavywork_gate.py`
 → **exit 0 / PASS** (`handoff=True markers=True heavy_session=session_20261201T020000Z session_ok=True root=500/500 reason=OK`).
 The contagion family is currently `required: false` **only because no session has started after
 20261201T022133Z yet**; the instant a fresh `session_<UTC>` with UTC > 20261201T022133Z exists, the
@@ -28,37 +29,56 @@ non-avoidance behaviour — the gate is armed, not dormant.
 
 ---
 
-## BOTTLENECKS REMOVED / VERIFIED THIS SESSION (2026-12-01T10:10:34Z)
+## RE-VERIFIED THIS SESSION (2026-12-01T11:10:34Z) — ALL PRIOR CLAIMS CONFIRMED AGAINST GROUND TRUTH
+
+An independent re-check reproduced every load-bearing fact; nothing was taken on faith:
+
+1. **Gate is green.** `check_handoff_heavywork_gate.py` → exit 0 / PASS (payload above).
+2. **Panel ground truth (resolves the stale frontier note).** Read the parquet directly:
+   `1,740,415` rows, **15 coins** — AAVE, ADA, AVAX, BNB, BTC, CRV, DOGE, ETH, LINK, LTC, NEAR,
+   SOL, SUI, UNI, XRP — spanning **2025-03-22 → 2026-10-31**. The build report
+   (`fclr_liq_combined_panel_build_report_20261115T181405Z.json`) agrees (15 funded coins,
+   1,740,415 events after dedup). The frontier `evidence`/`next_action_heavy` string that says
+   "164 coins, 2025-05..2026-04" is **STALE** — trust the parquet + build report, not that string.
+3. **Panel SHA256 matches.** `sha256sum` → `81a100d5d0625832bebabaabea13b786e15319577721cfe8507da5b779ec7f14`.
+4. **Runtime deps importable.** numpy 2.5.5, pandas 3.1.2, pyarrow 26.0.1, scipy 1.18.1.
+5. **Root churn cap at 500/500.** All new artifacts MUST go under `session_<UTC>/`, never the root.
+6. **Tests green.** `python3 -m unittest tests.test_next_campaign_status tests.test_active_campaign_gate
+   tests.test_fclr_next_campaign_gate` → 36/36 OK (pytest is NOT installed; use `python3 -m unittest`).
+7. **Contagion binder is coherent, not contradictory.** The handoff references only the `001` campaign,
+   so `_contagion_state` binds the `contagion01` package and `_contagion_002_state` returns
+   `required=False` (defers). Do NOT write a higher-numbered `FCLR-LIQ-CONTAGION-0xx` token anywhere in
+   this file — that would re-bind the gate to the `02` reconciliation family and change the required set.
+
+---
+
+## BOTTLENECKS REMOVED / VERIFIED (carried forward + re-confirmed 2026-12-01T11:10:34Z)
 
 These were blocking or wasting every future session. All are fixed and re-verified:
 
-1. **Gate-blocking marker (was fatal for ALL sessions).** `AGENT_HANDOFF.md` was missing the
-   required marker `INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION`, so
-   `check_handoff_heavywork_gate.py` failed closed (`HANDOFF_MARKERS_MISSING`). **Fixed** — this
-   file carries both required markers (`AGENT HANDOFF`, `INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION`).
-2. **Status-tool false negative (contradiction with the gate).** `next_campaign_status.py`
-   counted the *grandfathered pre-start* session `session_20261121T193000Z` as "executed".
-   **Fixed** — `executed` is scoped to sessions created *after* the campaign start; verified
-   `contagion_campaign_status.active_heavy_work = true`, `executed = false`.
-3. **Missing runtime dependencies (heavy eval could not run).** `numpy`, `pandas`, `pyarrow`,
-   `scipy` were absent. **Fixed & re-verified** — numpy 2.5.5, pandas 3.1.2, pyarrow 26.0.1,
-   scipy 1.18.1 all import cleanly.
-4. **Handoff proliferation (ambiguity about the single source of truth).** Extra root-level
-   timestamped handoffs competed with this file. **Fixed** — all moved to `handoff_archive/`.
-   This file is the **single durable handoff**; the gate reads only `AGENT_HANDOFF.md`.
-5. **Stale tests (false red).** `vol_oi` "active heavy work" tests failed after the frontier
-   advanced to contagion. **Fixed** — replaced with contagion equivalents;
-   `python3 -m unittest tests.test_next_campaign_status` → **24/24 OK**.
-6. **Wrong gate invocation in the prior handoff (would have misled the next agent).** The previous
-   handoff told agents to run `check_handoff_heavywork_gate.py contagion`, but the gate takes **no
-   positional argument** — that command exits **2** (`unrecognized arguments: contagion`), which a
-   hurried agent could misread as a pass or a spurious failure. **Fixed** — every command in this
-   file now uses `python3 scripts/check_handoff_heavywork_gate.py` (add `--json` for the full payload).
-7. **Test-runner mismatch.** `pytest` is **not installed** in this environment; `python3 -m pytest`
-   fails with `No module named pytest`. **Fixed** — use `python3 -m unittest tests.<module>` (verified green).
-8. **Root churn cap is saturated (500/500).** `research_state/*.md|*.json` is exactly at the 500
-   cap, so **any** new root-level md/json makes the gate fail `ROOT_COUNT_EXCEEDS_CAP`. **Constraint
-   restated** — all new artifacts MUST go under `session_<UTC>/`, never the research_state root.
+1. **Gate-blocking marker (was fatal for ALL sessions).** `AGENT_HANDOFF.md` must carry both required
+   markers `AGENT HANDOFF` and `INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION`. **Present** — this
+   file carries both (title + the section below).
+2. **Status-tool false negative (contradiction with the gate).** `next_campaign_status.py` now scopes
+   `executed` to sessions created *after* the campaign start; verified
+   `contagion_campaign_status.active_heavy_work = true`, `executed = false`, `status = READY_EXECUTE`.
+3. **Missing runtime dependencies (heavy eval could not run).** numpy/pandas/pyarrow/scipy installed
+   and re-imported cleanly (see above).
+4. **Handoff proliferation (ambiguity about the single source of truth).** All extra root-level
+   timestamped handoffs live in `handoff_archive/`. This file is the **single durable handoff**; the gate
+   reads only `AGENT_HANDOFF.md`. Root `.md` files = `AGENT_HANDOFF.md` + `RESEARCH_PROMPT.md` only.
+5. **Stale tests (false red).** `next_campaign_status` tests updated to the contagion frontier;
+   `python3 -m unittest` → green.
+6. **Wrong gate invocation in older handoffs.** The gate takes **no positional argument** — run
+   `python3 scripts/check_handoff_heavywork_gate.py` (add `--json` for the full payload). Do not append
+   `contagion` or any campaign name.
+7. **Test-runner mismatch.** `pytest` is not installed; use `python3 -m unittest tests.<module>`.
+8. **Root churn cap saturated (500/500).** Any new root-level `research_state/*.md|*.json` fails
+   `ROOT_COUNT_EXCEEDS_CAP`. **All new artifacts go under `session_<UTC>/`.**
+9. **No blocked / incomplete sessions.** No zero-byte artifacts in recent session dirs; the latest
+   on-disk session `session_20261201T020000Z` carries a complete `fclr_voloi01_*` package; the frontier
+   `blockers` field is "None external". There is no idle/waiting session to unblock — the only open work
+   is the contagion campaign, which the gate arms the moment a post-start session exists.
 
 ---
 
@@ -87,7 +107,8 @@ exhaustion does **not** cover this event-panel domain (`RESEARCH_PROMPT.md` §16
 
 ## MANDATORY 4-PHASE EXECUTION — ALL ARTIFACTS UNDER ONE FRESH `session_<UTC>/`
 
-Create the session directory first, with **UTC > 20261201T022133Z**:
+Create the session directory first, with **UTC > 20261201T022133Z** (use a real `date -u` value, and
+record it in the handoff as the new latest session; do not hardcode a placeholder timestamp):
 
 ```bash
 SESSION_UTC=$(date -u +"%Y%m%dT%H%M%SZ")   # MUST be > 20261201T022133Z
@@ -110,8 +131,8 @@ The 2 `source_registry` files complete the 13-artifact package.
 read-only frozen panel; **no root-level `research_state/*.md|*.json`** (root at 500-file cap — all
 artifacts go under `session_<UTC>/`); no threshold-shopping after outcomes; no relabeling
 exploratory as confirmatory; do not re-run any closed volatility arm; do not re-open sealed
-holdouts; do not reference a higher-numbered `FCLR-LIQ-CONTAGION-0xx` campaign (that would
-re-bind the gate to a different artifact family).
+holdouts; do not reference a higher-numbered `FCLR-LIQ-CONTAGION-0xx` campaign in this handoff
+(that would re-bind the gate to a different artifact family).
 
 ---
 
@@ -196,8 +217,7 @@ python3 scripts/check_handoff_heavywork_gate.py; echo "gate exit=$?"
 | `scripts/next_campaign_status.py` | Status tool — reports `active_heavy_work: true` for contagion |
 | `RESEARCH_PROMPT.md` §14/§16/§19 | Protocol, adaptive-feasibility, per-session definition of done |
 
-**Archived (superseded) handoffs:** `handoff_archive/AGENT_HANDOFF_20261201T022133Z.md`,
-`handoff_archive/AGENT_HANDOFF_20261201T095755Z.md`. This file is the single durable handoff.
+**Archived (superseded) handoffs:** everything under `handoff_archive/`. This file is the single durable handoff.
 
 ---
-*Generated: 2026-12-01T11:05:05Z — durable, timestamped, gate-aligned, bottlenecks re-verified.*
+*Generated: 2026-12-01T11:10:34Z — durable, timestamped, independently re-verified, gate-aligned, bottlenecks re-confirmed.*
