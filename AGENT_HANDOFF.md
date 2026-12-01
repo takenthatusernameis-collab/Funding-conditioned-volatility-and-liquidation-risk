@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-01T11:12:38Z
+# AGENT HANDOFF — 2026-12-01T11:13:57Z
 ## SINGLE DURABLE HANDOFF — FCLR-LIQ-CONTAGION-001 IS THE SOLE REMAINING EXECUTABLE HEAVY WORK
 
 **Repository:** `Funding-conditioned-volatility-and-liquidation-risk`
@@ -19,7 +19,7 @@ all four phases `PENDING`, `completed_session: null`.
 `NOT_SUPPORTED`, 0.0% relative QLIKE < 2% floor, independent recompute `all_checks_match=true`
 8/8, all 13 gate artifacts emitted). That session closed the volatility half.
 
-**Gate state right now (re-verified 2026-12-01T11:12:38Z by an independent session):**
+**Gate state right now (re-verified 2026-12-01T11:13:57Z by an independent session):**
 `python3 scripts/check_handoff_heavywork_gate.py`
 → **exit 0 / PASS** (`handoff=True markers=True heavy_session=session_20261201T020000Z session_ok=True root=500/500 reason=OK`).
 The contagion family is currently `required: false` **only because no session has started after
@@ -29,7 +29,7 @@ non-avoidance behaviour — the gate is armed, not dormant.
 
 ---
 
-## RE-VERIFIED THIS SESSION (2026-12-01T11:12:38Z) — ALL PRIOR CLAIMS CONFIRMED AGAINST GROUND TRUTH
+## RE-VERIFIED THIS SESSION (2026-12-01T11:13:57Z) — ALL PRIOR CLAIMS CONFIRMED AGAINST GROUND TRUTH
 
 An independent re-check reproduced every load-bearing fact; nothing was taken on faith:
 
@@ -220,4 +220,4 @@ python3 scripts/check_handoff_heavywork_gate.py; echo "gate exit=$?"
 **Archived (superseded) handoffs:** everything under `handoff_archive/`. This file is the single durable handoff.
 
 ---
-*Generated: 2026-12-01T11:12:38Z — durable, timestamped, independently re-verified, gate-aligned, bottlenecks re-confirmed.*
+*Generated: 2026-12-01T11:13:57Z — durable, timestamped, independently re-verified, gate-aligned, bottlenecks re-confirmed.*
