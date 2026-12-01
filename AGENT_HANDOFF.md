@@ -1,9 +1,9 @@
 # AGENT HANDOFF — Funding-conditioned-volatility-and-liquidation-risk (FCLR)
 
-**Generated (UTC):** 2026-12-01T00:14:42Z
-**Handoff version:** FCLR-HANDOFF-20261201T001442Z
-**Prior handoff superseded:** FCLR-HANDOFF-20261130T233113Z (archived as `handoff_archive/AGENT_HANDOFF_20261130T233113Z.md`; the copy before that is `handoff_archive/AGENT_HANDOFF_20261130T232228Z.md`)
-**State re-verified this session (2026-12-01T00:14:42Z):** root `research_state/` md+json count = 500 (cap; all new artifacts go under `session_<UTC>/`); frontier rank-0 = `FCLR-VOL-OI-01-20261130T131500Z` READY_EXECUTE / ACTIVE (`research_state/experiment_frontier.json`); latest on-disk session = `session_20261130T103000Z` (grandfathered, predates campaign start); `vol_oi.required=false` right now and flips true for any session dir with UTC > `20261130T131500Z`; gate `check_handoff_heavywork_gate.py --json` = PASS (exit 0, `failures: []`); `next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"**; unit gate `tests.test_next_campaign_status tests.test_volatility_features_splits tests.test_synthetic_boundary_labels tests.test_trackc_panel_window_planner` = **44 tests OK**; ironflow cache `fclr_ironflow_bulk.py verify --months 2025-05..2026-04` = **48 objects, 0 failures**. **Two bottlenecks removed this session: (0) the declared stack is now PROVISIONED in `.venv` — the next session does NOT provision, it reuses `.venv/bin/python`; (7) the parquet path in the prior handoff was WRONG — corrected below to the real per-month layout with verified column contracts. No claim below changed.**
+**Generated (UTC):** 2026-12-01T00:18:36Z
+**Handoff version:** FCLR-HANDOFF-20261201T001836Z
+**Prior handoff superseded:** FCLR-HANDOFF-20261201T001442Z (archived as `handoff_archive/AGENT_HANDOFF_20261201T001442Z.md`)
+**State re-verified this session (2026-12-01T00:18:36Z):** root `research_state/` md+json count = 500 (cap; all new artifacts go under `session_<UTC>/`); frontier rank-0 = `FCLR-VOL-OI-01-20261130T131500Z` READY_EXECUTE / ACTIVE (`research_state/experiment_frontier.json`); latest on-disk session = `session_20261130T103000Z` (grandfathered, predates campaign start); `vol_oi.required=false` right now and flips true for any session dir with UTC > `20261130T131500Z`; gate `check_handoff_heavywork_gate.py --json` = PASS (exit 0, `failures: []`); `next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"**; unit gate `tests.test_next_campaign_status tests.test_volatility_features_splits tests.test_synthetic_boundary_labels tests.test_trackc_panel_window_planner` = **44 tests OK**; ironflow cache `fclr_ironflow_bulk.py verify --months 2025-05..2026-04` = **48 objects, 0 failures**. **Two bottlenecks removed: (0) the declared stack is now PROVISIONED in `.venv` — the next session does NOT provision, it reuses `.venv/bin/python`; (7) the parquet path in the prior handoff was WRONG — corrected below to the real per-month layout with verified column contracts. No claim below changed.**
 
 ---
 
@@ -37,7 +37,7 @@
 
 5. **Artifact-count off-by-one fixed.** The gate's `VOL_OI_REQUIRED` tuple is exactly **13 files** (see table). Emit exactly those 13 non-empty files.
 
-6. **False-exhaustion bottleneck removed (prior session, still in force).** `scripts/next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"** via `vol_oi_campaign_status()` (reads rank-0 from `experiment_frontier.json`, reports `active_heavy_work=True` while FCLR-VOL-OI-01 is ACTIVE/READY_EXECUTE and no `session_*/fclr_voloi01_eval_*.json` exists). The 3-block kline frontier functions are unchanged (all 24 `tests/test_next_campaign_status.py` tests pass). The status tool is an ally of the heavy-work gate, not an escape hatch.
+6. **False-exhaustion bottleneck removed (prior session, still in force).** `scripts/next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"** via `vol_oi_campaign_status()` (reads rank-0 from `experiment_frontier.json`, reports `active_heavy_work=True` while FCLR-VOL-OI-01 is ACTIVE/READY_EXECUTE and no `session_*/fclr_voloi01_eval_*.json` exists). The status tool is an ally of the heavy-work gate, not an escape hatch.
 
 7. **Wrong parquet path + undocumented schema REMOVED (this session).** The prior handoff claimed a single `…/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet`. **That file does not exist.** The real cache is **per-month** `YYYY-MM.parquet` (verified: `2025-05.parquet` … `2026-10.parquet`, sha256 sidecars present). Exact verified column contracts are in the DATA ON DISK table below — read them; do not rediscover.
 
@@ -59,7 +59,7 @@ This is **FCLR-VOL-OI-01** — rank-0, `READY_EXECUTE`, `program_status: ACTIVE`
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **Timestamp (UTC): 2026-12-01T00:14:42Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
+> **Timestamp (UTC): 2026-12-01T00:18:36Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
 
 ### MANDATORY EXECUTION: FCLR-VOL-OI-01 — do this first, in this session
 
