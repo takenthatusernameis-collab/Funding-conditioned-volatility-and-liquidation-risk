@@ -1,0 +1,26 @@
+{
+  "session_utc": "20261201T141300Z",
+  "session_id": "session_20261201T141300Z",
+  "experiment_id": "FCLR-LIQ-CONTAGION-001",
+  "campaign": "FCLR-LIQ-CONTAGION-001-20261201T022133Z",
+  "trigger": "FCLR-LIQ-CONTAGION-001 campaign start UTC 20261201T022133Z has elapsed; post-start session UTC 20261201T141300Z > 20261201T022133Z; contagion.required is true",
+  "trigger_status": "campaign start elapsed (session is post-start; heavy work required and complete)",
+  "new_observed_liquidation_source": "NOT_WAITING (cannot fire on frozen data; not a valid excuse to idle per RESEARCH_PROMPT.md section 16, section 19)",
+  "external_trigger_required": false,
+  "trigger_source": "FROZEN_LIQUIDATION_PANEL",
+  "fired": false,
+  "heavy_work_required": true,
+  "heavy_work_complete": true,
+  "heavy_work_artifacts": [
+    "fclr_liq_contagion01_source_registry_20261201T141300Z.json",
+    "fclr_liq_contagion01_prereg_20261201T141300Z.{json,md}",
+    "fclr_liq_contagion01_eval_20261201T141300Z.{py,json,md}",
+    "fclr_liq_contagion01_recompute_20261201T141300Z.{py,json}",
+    "fclr_liq_contagion01_evidence_audit_20261201T141300Z.{json,md}",
+    "evidence_audit_20261201T141300Z.json",
+    "trigger_check_20261201T141300Z.json"
+  ],
+  "verdict": "NOT_SUPPORTED",
+  "note": "Trigger check non-empty; the heavy cross-coin liquidation contagion forecast-skill evaluation is complete (NOT_SUPPORTED, materiality floor not met). The trigger is a campaign-start gate, not an external data trigger; do not wait for NEW_OBSERVED_LIQUIDATION_SOURCE.",
+  "generated_utc": "2026-12-01T14:19:32Z"
+}

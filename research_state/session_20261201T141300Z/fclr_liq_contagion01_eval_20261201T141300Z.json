@@ -1,0 +1,152 @@
+{
+  "experiment_id": "FCLR-LIQ-CONTAGION-001",
+  "campaign": "FCLR-LIQ-CONTAGION-001-20261201T022133Z",
+  "session_id": "session_20261201T141300Z",
+  "session_utc": "20261201T141300Z",
+  "phase": "HEAVY_CROSS_COIN_LIQUIDATION_CONTAGION_WALKFORWARD_EVALUATION",
+  "source": "fclr_liq_contagion01_eval",
+  "status": "CONFIRMATORY_COMPLETE",
+  "panel_path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/fclr_liq_combined_panel_20261115T181405Z.parquet",
+  "panel_sha256": "81a100d5d0625832bebabaabea13b786e15319577721cfe8507da5b779ec7f14",
+  "n_coins": 15,
+  "n_ordered_coin_pairs": 210,
+  "coverage_utc": "2025-03-22 .. 2026-10-31",
+  "n_forecasts": 5792,
+  "n_test_blocks": 3,
+  "min_blocks_met": true,
+  "design": {
+    "kind": "cross_coin_liquidation_contagion_3block_walkforward",
+    "primary_contrast": "C2_vs_B1_next_hour_has_liq_Brier",
+    "target": "next_hour_any_liquidation_binary",
+    "horizon_h": 1,
+    "baselines": [
+      "B1_own_coin_history_logistic"
+    ],
+    "candidates": [
+      "C2_own_plus_cross_coin_network_logistic"
+    ],
+    "b1_features": [
+      "rv24h",
+      "rv168h",
+      "fundingRate",
+      "ema_dist"
+    ],
+    "c2_network_features": [
+      "net_liq_count_other",
+      "net_liq_notional_other",
+      "net_liq_imbalance_other"
+    ],
+    "test_blocks": "3 non-overlapping 30-day chronological blocks",
+    "purge_embargo_h": 168,
+    "materiality_floor_rel_brier": 0.02,
+    "n_bootstrap": 2000,
+    "bootstrap_seed": 20261201,
+    "multiplicity": "holm_familywise_3_blocks",
+    "feature_standardization": "training_only_means_std_devs",
+    "side_normalization": "A->long, B->short; legacy rows retained"
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "train_cut": "2026-01-10 21:00:00+00:00",
+      "block_start": "2026-01-17 21:00:00+00:00",
+      "block_end": "2026-02-16 21:00:00+00:00",
+      "n_forecasts": 2439,
+      "n_coins": 15,
+      "n_events": 1269,
+      "prevalence": 0.5202952029520295,
+      "brier_baseline": 0.2501737876778442,
+      "brier_candidate": 0.2522715797240715,
+      "brier_diff_c2_minus_b1": 0.002097792046227287,
+      "rel_brier_reduction": -0.008385339110461375,
+      "log_loss_baseline": 0.6935060665517937,
+      "log_loss_candidate": 0.6977339948135394,
+      "auc_baseline": 0.5330002761444842,
+      "auc_candidate": 0.5035885312481058,
+      "bootstrap_ci95_lo": 0.0009829637011552492,
+      "bootstrap_ci95_hi": 0.0032078385201033378,
+      "n_bootstrap_replicates": 2000,
+      "materiality_met": false,
+      "verdict": "NOT_SUPPORTED"
+    },
+    {
+      "block": 2,
+      "train_cut": "2026-02-16 21:00:00+00:00",
+      "block_start": "2026-02-23 21:00:00+00:00",
+      "block_end": "2026-03-25 21:00:00+00:00",
+      "n_forecasts": 2029,
+      "n_coins": 15,
+      "n_events": 944,
+      "prevalence": 0.46525381961557416,
+      "brier_baseline": 0.24935074252180203,
+      "brier_candidate": 0.24919897025868026,
+      "brier_diff_c2_minus_b1": -0.00015177226312176884,
+      "rel_brier_reduction": 0.0006086697861286641,
+      "log_loss_baseline": 0.6918494586051659,
+      "log_loss_candidate": 0.6915434784766554,
+      "auc_baseline": 0.499302409591502,
+      "auc_candidate": 0.5055714480981021,
+      "bootstrap_ci95_lo": -0.0004785298453736367,
+      "bootstrap_ci95_hi": 0.00017446209538342857,
+      "n_bootstrap_replicates": 2000,
+      "materiality_met": false,
+      "verdict": "NOT_SUPPORTED"
+    },
+    {
+      "block": 3,
+      "train_cut": "2026-03-25 21:00:00+00:00",
+      "block_start": "2026-04-01 21:00:00+00:00",
+      "block_end": "2026-05-01 21:00:00+00:00",
+      "n_forecasts": 1324,
+      "n_coins": 15,
+      "n_events": 514,
+      "prevalence": 0.38821752265861026,
+      "brier_baseline": 0.24715152465053636,
+      "brier_candidate": 0.24692581982211556,
+      "brier_diff_c2_minus_b1": -0.00022570482842079742,
+      "rel_brier_reduction": 0.0009132245036316736,
+      "log_loss_baseline": 0.6874414836888355,
+      "log_loss_candidate": 0.6869887931997489,
+      "auc_baseline": 0.5548373925157324,
+      "auc_candidate": 0.5572344718259115,
+      "bootstrap_ci95_lo": -0.0004293099605113445,
+      "bootstrap_ci95_hi": -2.2099696330297046e-05,
+      "n_bootstrap_replicates": 2000,
+      "materiality_met": false,
+      "verdict": "NOT_SUPPORTED"
+    }
+  ],
+  "aggregate": {
+    "brier_baseline": 0.24919460348071626,
+    "brier_candidate": 0.24997321806739528,
+    "c2_vs_b1_brier_diff": 0.0007786145866790657,
+    "c2_vs_b1_relative_brier_reduction": -0.0031245242706039347,
+    "bootstrap_ci95_lo": -0.00022570482842079742,
+    "bootstrap_ci95_hi": 0.002097792046227287,
+    "n_bootstrap_replicates": 2000,
+    "n_test_blocks_bootstrap": 3,
+    "raw_p_per_block": [
+      0.05,
+      0.5,
+      0.05
+    ],
+    "holm_adjusted_p_per_block": [
+      0.15000000000000002,
+      0.5,
+      0.15000000000000002
+    ]
+  },
+  "materiality_met": false,
+  "materiality_floor_rel": 0.02,
+  "verdict": "NOT_SUPPORTED",
+  "notes": [
+    "Frozen 15-coin liquidation panel (1.74M events, sha256-verified); no network, no downloads.",
+    "Network-STRUCTURE studies (FCLR-LIQ-CONTAGION-001/002 @ 20261121) are DONE and NOT re-run; this is the distinct forecast-SKILL estimand.",
+    "Cross-coin network features exclude the target coin to avoid mechanical self-prediction; 210 ordered coin pairs.",
+    "Side normalization A->long, B->short; 185,273 legacy rows retained, never dropped.",
+    "OLS-free logistic regression (numpy IRLS); no regularization, no model search, no hyperparameter tuning.",
+    "No threshold shopping; no floor relaxation after outcomes; symmetric verdict rule.",
+    "Own-coin features left missing if unavailable; network features missing only if all other coins lack data."
+  ],
+  "generated_utc": "2026-12-01T14:19:32Z"
+}

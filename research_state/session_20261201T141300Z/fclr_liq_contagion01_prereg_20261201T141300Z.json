@@ -1,0 +1,106 @@
+{
+  "experiment_id": "FCLR-LIQ-CONTAGION-001",
+  "campaign": "FCLR-LIQ-CONTAGION-001-20261201T022133Z",
+  "session_utc": "20261201T141300Z",
+  "session_id": "session_20261201T141300Z",
+  "phase": "PREREG_FREEZE_ON_CROSS_COIN_LIQUIDATION_CONTAGION_FORECAST_SKILL",
+  "source": "fclr_liq_contagion01_prereg",
+  "outcome_data_inspected_before_freeze": false,
+  "decision_frozen_before_outcomes": true,
+  "frozen_before_outcomes": true,
+  "estimand": "Does cross-coin liquidation-network structure forecast a target coin's boundary-breach / liquidation risk BEYOND its own history? Primary contrast: C2 (own-coin history B1 + cross-coin liquidation network features) vs B1 (own-coin history only: rv24h, rv168h, fundingRate, ema_dist) on out-of-sample prediction of next-hour liquidation occurrence for the target coin. Logistic regression on logit(p), train-only standardization. Outcome-blind: no outcome summaries inspected before this freeze. Distinct estimand (forecast-skill, cross-coin network) from the already-completed network-STRUCTURE studies FCLR-LIQ-CONTAGION-001@20261121T193000Z and FCLR-LIQ-CONTAGION-002@20261121T210000Z; NOT a re-run of either.",
+  "label_construct": {
+    "kind": "next_hour_any_liquidation_binary",
+    "target": "next_hour_has_liq",
+    "horizon_h": 1,
+    "description": "binary indicator = 1 if the target coin has >= 1 observed liquidation event in the next closed hour (t+1), else 0; causal, known only after origin hour t; long/short not separated for the primary (kept as aggregate liquidation risk)"
+  },
+  "universe": {
+    "kind": "frozen_15_coin_liquidation_panel",
+    "coins": ["AAVE","ADA","AVAX","BNB","BTC","CRV","DOGE","ETH","LINK","LTC","NEAR","SOL","SUI","UNI","XRP"],
+    "n_coins": 15,
+    "n_ordered_coin_pairs": 210,
+    "coverage_utc": "2025-03-22 .. 2026-10-31",
+    "source_panel": "research_state/fclr_liq_combined_panel_20261115T181405Z.parquet (sha256 81a100d5d0625832bebabaabea13b786e15319577721cfe8507da5b779ec7f14)",
+    "note": "15 funded coins from the build report funded_coins list; 15x15 lead-lag matrix / 210 ordered coin pairs. Present-day survivors not substituted for the historical universe; no future information in coin selection."
+  },
+  "features": {
+    "all_known_at_origin": true,
+    "side_normalization": "legacy side A->long, side B->short; A/B rows retained and normalized, never dropped (185,273 legacy rows)",
+    "b1_own_coin_features": ["rv24h","rv168h","fundingRate","ema_dist"],
+    "c2_cross_coin_network_features": [
+      "net_liq_count_other: sum of liq_count over all OTHER coins at origin hour t (exclude target coin)",
+      "net_liq_notional_other: sum of liq_notional_usd over all OTHER coins at origin hour t (exclude target coin)",
+      "net_liq_imbalance_other: aggregate long-short imbalance over all OTHER coins at origin hour t (exclude target coin)"
+    ],
+    "coin_hour_liquidation_intensity": "per coin per hour: liq_count, liq_notional_usd, liq_long_notional, liq_short_notional, liq_imbalance=(long-short)/(long+short) (0 when no event); 0-filled observed zero for hours with no event",
+    "network_definition": "for target coin c at origin hour t, aggregate over all OTHER coins c' != c; causal (data ending no later than t); excludes target coin's own liquidation to avoid mechanical self-prediction",
+    "normalization": "train-only means and standard deviations per block; expanding train-only thresholds; no full-sample quantiles; no future information",
+    "missing_handling": "own-coin features left missing if unavailable (no zero/forward fill); cross-coin network features left missing if all other coins lack data"
+  },
+  "baseline_b1": {
+    "kind": "own_coin_history_logistic",
+    "description": "logistic regression of next_hour_has_liq on trailing own-coin rv24h, rv168h, fundingRate, ema_dist; no cross-coin network features; train-only standardization"
+  },
+  "candidate_c2": {
+    "kind": "own_coin_history_plus_cross_coin_network",
+    "description": "same logistic regression form as B1, plus cross-coin network features net_liq_count_other, net_liq_notional_other, net_liq_imbalance_other"
+  },
+  "design": {
+    "kind": "walk_forward_3_block",
+    "purge_embargo_h": 168,
+    "block_days": 30,
+    "test_blocks": "3 chronological non-overlapping 30-day test blocks with 168h (7-day) purge/embargo at all split boundaries; expanding train from coverage-derived boundaries",
+    "non_overlapping": true,
+    "expanding_train": true,
+    "feature_normalization": "train-only parameters per block",
+    "no_random_split": true,
+    "no_overlapping_forward_targets_across_purge": true,
+    "sealed_holdout": "none (frozen liquidation panel only; reusable per RESEARCH_PROMPT.md section 14)"
+  },
+  "purge_embargo_h": 168,
+  "n_test_blocks": 3,
+  "materiality_floor_rel_brier": 0.02,
+  "metrics": {
+    "primary": ["Brier score"],
+    "secondary": ["log loss","AUC-ROC"],
+    "models": ["baseline B1","candidate C2"],
+    "inference": ["paired block-bootstrap 95% CI over chronological test blocks (2000 replicates, deterministic seed)","Holm FWER across declared family (blocks x feature blocks)","temporal stability (leave-one-block-out)"],
+    "multiplicity": "Holm step-down over declared family (3 test blocks)"
+  },
+  "uncertainty": {
+    "block_bootstrap": "paired block-bootstrap 95% CI for Brier difference (candidate - baseline), resampling complete UTC time blocks jointly across instruments; 2000 replicates; seed 20261201",
+    "holm_family": ["block_1","block_2","block_3"],
+    "temporal_stability": "sign and materiality of improvement stable across declared test blocks"
+  },
+  "verdict_rule": {
+    "PROMOTED_iff": "materiality_floor_met AND holm_adjusted_uncertainty_supports_improvement",
+    "NOT_SUPPORTED_iff": "floor not met OR uncertainty does not support improvement",
+    "INCONCLUSIVE_iff": "evaluation cannot be completed or fidelity blocker",
+    "symmetric": true,
+    "null_is_valid": "a null is a valid, publishable negative result; materiality floor never relaxed after outcomes",
+    "no_threshold_shopping": true,
+    "no_floor_relaxation_after_outcomes": true
+  },
+  "materiality_floor": {
+    "threshold": 0.02,
+    "definition": "relative Brier reduction (baseline - candidate) / baseline >= 2% on the out-of-sample test span",
+    "frozen_before_outcomes": true,
+    "never_relaxed_after_outcomes": true
+  },
+  "sign_convention": {
+    "relative_improvement": "(baseline - candidate) / baseline",
+    "positive_means_candidate_better": true,
+    "used_identically_in_eval_and_recompute": true
+  },
+  "input_hash_assertions": {
+    "source_registry_sha256": "placeholder_updated_after_freeze",
+    "source_registry_path": "research_state/session_20261201T141300Z/fclr_liq_contagion01_source_registry_20261201T141300Z.json",
+    "panel_sha256": "81a100d5d0625832bebabaabea13b786e15319577721cfe8507da5b779ec7f14",
+    "sha256_asserted_before_every_read": true,
+    "caches_read_only_not_mutated": true,
+    "no_network_for_heavy_evaluation": true
+  },
+  "status_vocabulary": "PROMOTED / NOT_SUPPORTED / INCONCLUSIVE (symmetric, frozen)",
+  "generated_utc": "2026-12-01T14:13:00Z"
+}
