@@ -354,28 +354,28 @@ class TestNextCampaignStatus(unittest.TestCase):
         self.assertFalse(mf["campaign_feasible_non_overlapping"])
 
 
-    def test_vol_oi_campaign_is_surfaced_as_active_heavy_work(self):
-        """The rank-0 FCLR-VOL-OI campaign must be surfaced as active heavy work.
+    def test_contagion_campaign_is_surfaced_as_active_heavy_work(self):
+        """The rank-0 FCLR-LIQ-CONTAGION campaign must be surfaced as active.
 
-        The 3-block kline frontier is exhausted for the funding+price estimands,
-        but FCLR-VOL-OI-01 is a DIFFERENT estimand (open interest + observed
-        liquidation features) on the reusable 2025-05..2026-04 development panel
-        (RESEARCH_PROMPT.md §14). Reporting only the exhausted kline frontier
-        would falsely tell the next session that no heavy work remains -- the
-        exact failure mode this script exists to prevent. Guard that the VOL-OI
-        campaign is reported active and unavoidable while unexecuted.
+        The 3-block kline frontier is exhausted, but the cross-coin liquidation
+        contagion campaign operates on the frozen 1.74M-event panel -- a
+        DIFFERENT data domain. A grandfathered pre-start session
+        (session_20261121T193000Z) must NOT clear the campaign: only a fresh
+        post-start session that emits the contagion evaluation artifact may.
+        Reporting active_heavy_work=False while the handoff gate still demands a
+        fresh session is the exact failure mode this script exists to prevent.
         """
-        st = self.mod.vol_oi_campaign_status()
+        st = self.mod.contagion_campaign_status()
         self.assertTrue(st["active_heavy_work"],
-                        f"VOL-OI campaign not surfaced as active: {st}")
+                        f"contagion campaign not surfaced as active: {st}")
         self.assertIsNotNone(st["campaign_id"])
-        self.assertTrue(str(st["campaign_id"]).startswith("FCLR-VOL-OI-"),
+        self.assertTrue(str(st["campaign_id"]).startswith("FCLR-LIQ-CONTAGION-"),
                         f"unexpected rank-0 campaign: {st['campaign_id']}")
         self.assertFalse(st["executed"],
-                         "VOL-OI eval artifact already present but reported active")
+                         "post-start contagion eval present but reported active")
 
-    def test_json_output_includes_vol_oi_status(self):
-        """--json must expose the vol_oi_campaign_status key."""
+    def test_json_output_includes_contagion_status(self):
+        """--json must expose the contagion_campaign_status key as active."""
         import json
         import subprocess
         import sys
@@ -385,8 +385,8 @@ class TestNextCampaignStatus(unittest.TestCase):
             capture_output=True, text=True, check=True,
         ).stdout
         data = json.loads(out)
-        self.assertIn("vol_oi_campaign_status", data)
-        self.assertTrue(data["vol_oi_campaign_status"]["active_heavy_work"])
+        self.assertIn("contagion_campaign_status", data)
+        self.assertTrue(data["contagion_campaign_status"]["active_heavy_work"])
 
 
 if __name__ == "__main__":

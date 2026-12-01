@@ -831,7 +831,26 @@ def contagion_campaign_status(rs: Path | None = None,
     status = (rank0 or {}).get("status")
     program_status = (rank0 or {}).get("program_status")
     panel_present = panel.is_file()
-    executed = any(rs.glob("session_*/fclr_liq_contagion01_eval_*.json"))
+    # FCLR-LIQ-CONTAGION-001 non-avoidance: only a session created AFTER the
+    # campaign start (the UTC embedded in the rank-0 task id) counts as having
+    # executed the campaign. The grandfathered pre-start session
+    # (session_20261121T193000Z) must NOT clear the campaign, otherwise this
+    # tool reports active_heavy_work=False while check_handoff_heavywork_gate.py
+    # still requires a fresh post-start session -- the exact contradiction that
+    # lets a future session believe no heavy work remains.
+    campaign_start = None
+    m = re.search(r"(\d{8}T\d{6}Z)$", str(campaign_id or ""))
+    if m:
+        campaign_start = m.group(1)
+    if campaign_start:
+        executed = any(
+            d.name.removeprefix("session_") > campaign_start
+            and any(d.glob("fclr_liq_contagion01_eval_*.json"))
+            for d in rs.glob("session_*")
+            if d.is_dir()
+        )
+    else:
+        executed = any(rs.glob("session_*/fclr_liq_contagion01_eval_*.json"))
     active = bool(
         campaign_id
         and str(campaign_id).startswith(CONTAGION_CAMPAIGN_PREFIX)
