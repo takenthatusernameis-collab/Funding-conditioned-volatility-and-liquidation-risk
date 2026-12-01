@@ -1,6 +1,8 @@
-# AGENT HANDOFF — 2026-12-01T13:06:28Z
+# AGENT HANDOFF — 2026-12-01T13:10:31Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
-**Durable handoff:** This file (`AGENT_HANDOFF.md`) is the SINGLE source of truth. The prior duplicate `AGENT_HANDOFF_20261201T122222Z.md` was moved to `handoff_archive/` to remove the two-competing-handoffs bottleneck. Do not create a second root handoff.
+**Durable handoff:** This file (`AGENT_HANDOFF.md`) is the SINGLE source of truth. All prior handoffs (including the archived `INITIAL_TASK_MESSAGE_20261130T121639Z.md` that claimed `CLOSED_TERMINAL`) are SUPERSEDED and must not be followed. Do not create a second root handoff.
+
+> **STOP — READ THIS FIRST.** A prior archived message declared the program "TERMINALLY CLOSED / no executable work." That is FALSE as of this handoff. The machine-checked frontier (`research_state/experiment_frontier.json` rank 0 = `READY_EXECUTE`) and the gate (`scripts/check_handoff_heavywork_gate.py`, contagion family) both bind a live, unexecuted heavy campaign. Trust the repo + gate, never archived prose. Running `next_campaign_status.py` and seeing "no feasible 3-block design" refers ONLY to the Binance 5-symbol contiguous frontier; it does NOT close the liquidation-contagion forecast-skill campaign below.
 
 ---
 
@@ -15,23 +17,29 @@ This is the only remaining heavy work that honors the repository name (Funding-c
 ### Why it cannot be avoided
 1. Repo name commits to liquidation risk; Half 1 (volatility) is closed.
 2. The 1.74M-event, 164-coin panel is frozen, SHA256-verified, on disk — **no network, no downloads**.
-3. `scripts/check_handoff_heavywork_gate.py` binds the CONTAGION-01 family (see `CONTAGION_CAMPAIGN_RE` / `CONTAGION_REQUIRED`): any `session_<UTC>` with **UTC > 20261201T022133Z** that does not emit the full 13-artifact package **fails closed**. Grandfathering only covers pre-start sessions.
+3. `scripts/check_handoff_heavywork_gate.py` binds the CONTAGION-01 family (see `CONTAGION_CAMPAIGN_RE` / `CONTAGION_REQUIRED`): any `session_<UTC>` with **UTC > 20261201T022133Z** that does not emit the full artifact package **fails closed**. Grandfathering only covers pre-start sessions.
+
+### ARTIFACT PREFIX IS LOAD-BEARING (this was the prior bottleneck — now fixed)
+The gate binds the prefix **`fclr_liq_contagion01_`** (WITH an underscore between `liq` and `contagion`). Earlier handoffs/frontier text said `fclr_liqcontagion01_` (no underscore); a session that followed that would emit the wrong filenames and **fail the gate forever**. The correct prefix is `fclr_liq_contagion01_`. Verify with:
+```bash
+python3 -c "import sys;sys.path.insert(0,'scripts');import check_handoff_heavywork_gate as g;print(g.CONTAGION_REQUIRED)"
+```
 
 ### Required session
-Fresh `research_state/session_<UTC>/` with **UTC > 20261201T022133Z** (and > `20261201T020000Z`, the last completed session). All 13 artifacts under that ONE directory; root `research_state/*.md|*.json` is at cap 500 — **no new root files**.
+Fresh `research_state/session_<UTC>/` with **UTC > 20261201T022133Z** (and > `20261201T020000Z`, the last completed session). All artifacts under that ONE directory; root `research_state/*.md|*.json` is at cap 500 — **no new root files**.
 
 ```
 session_<UTC>/
-├── fclr_liqcontagion01_source_registry_<UTC>.json
-├── fclr_liqcontagion01_prereg_<UTC>.json              # FROZEN BEFORE OUTCOMES
-├── fclr_liqcontagion01_prereg_<UTC>.md
-├── fclr_liqcontagion01_eval_<UTC>.py
-├── fclr_liqcontagion01_eval_<UTC>.json
-├── fclr_liqcontagion01_eval_<UTC>.md
-├── fclr_liqcontagion01_recompute_<UTC>.py             # independent stdlib path
-├── fclr_liqcontagion01_recompute_<UTC>.json           # all_checks_match=true
-├── fclr_liqcontagion01_evidence_audit_<UTC>.json
-├── fclr_liqcontagion01_evidence_audit_<UTC>.md
+├── fclr_liq_contagion01_source_registry_<UTC>.json
+├── fclr_liq_contagion01_prereg_<UTC>.json              # FROZEN BEFORE OUTCOMES
+├── fclr_liq_contagion01_prereg_<UTC>.md
+├── fclr_liq_contagion01_eval_<UTC>.py
+├── fclr_liq_contagion01_eval_<UTC>.json
+├── fclr_liq_contagion01_eval_<UTC>.md
+├── fclr_liq_contagion01_recompute_<UTC>.py             # independent stdlib path
+├── fclr_liq_contagion01_recompute_<UTC>.json           # all_checks_match=true
+├── fclr_liq_contagion01_evidence_audit_<UTC>.json
+├── fclr_liq_contagion01_evidence_audit_<UTC>.md
 ├── evidence_audit_<UTC>.json                          # gate-critical ALIAS (exact name)
 └── trigger_check_<UTC>.json                           # non-empty
 ```
@@ -39,12 +47,13 @@ session_<UTC>/
 ### Frozen assets (read-only, no network)
 - Panel: `research_state/fclr_liq_combined_panel_20261115T181405Z.parquet`
   SHA256 `81a100d5d0625832bebabaabea13b786e15319577721cfe8507da5b779ec7f14`, 1,740,415 deduped liquidation events, 164 coins, 2025-03-22..2026-10-31.
+  Columns: `timestamp, coin, notional_usd, side, source, tx_hash, fundingRate, premium, abs_fund_pct, mark, ema_dist, rv24h, rv168h`.
 - Build report: `research_state/fclr_liq_combined_panel_build_report_20261115T181405Z.json`
 - Source cache: `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` (48/48 SHA256 OK).
 
 ### Execution contract (4 phases, one session)
-- **Phase 0 — source registry + outcome-blind prereg freeze:** read panel + build report, verify SHA256, define cross-coin network features and the C2-vs-B1 contrast, freeze 3-block walk-forward (train/test boundaries from coverage, **168h purge/embargo**) BEFORE any outcome is computed. Emit prereg json+md (hash-bound, `frozen_before_outcomes: true`).
-- **Phase 1 — heavy evaluation:** B1 (own-coin history) vs C2 (+ cross-coin network features) on 3 non-overlapping test blocks with 168h purge; primary = C2 vs B1 on the pre-registered target; 2% relative materiality floor; Holm correction across the declared family. Emit eval py+json+md.
+- **Phase 0 — source registry + outcome-blind prereg freeze:** read panel + build report, verify SHA256, define cross-coin network features (e.g. aggregate other-coin liquidation intensity / notional / long-short imbalance at origin t, excluding the target coin) and the C2-vs-B1 contrast, freeze 3-block walk-forward (train/test boundaries from coverage, **168h purge/embargo**) BEFORE any outcome is computed. Emit prereg json+md (hash-bound, `frozen_before_outcomes: true`).
+- **Phase 1 — heavy evaluation:** B1 (own-coin history: rv24h/rv168h/funding/ema_dist) vs C2 (+ cross-coin network features) on 3 non-overlapping test blocks with 168h purge; primary = C2 vs B1 on the pre-registered target (boundary-breach / liquidation-risk proxy); 2% relative materiality floor; Holm correction across the declared family. Emit eval py+json+md.
 - **Phase 2 — independent stdlib recompute:** separate code path rebuilds features from the frozen panel and asserts `all_checks_match=true`. Emit recompute py+json.
 - **Phase 3 — evidence audit + alias + trigger check:** lineage audit (panel hash → features → splits → metrics → verdict). Emit evidence_audit json+md, the exact `evidence_audit_<UTC>.json` alias, and a non-empty `trigger_check_<UTC>.json`.
 
@@ -52,7 +61,7 @@ session_<UTC>/
 ```bash
 python3 scripts/next_campaign_status.py                       # rank-0 = this campaign
 python3 scripts/check_handoff_heavywork_gate.py --json        # MUST pass; heavy_session = your session
-ls -la research_state/session_<YOUR_UTC>/fclr_liqcontagion01_* \
+ls -la research_state/session_<YOUR_UTC>/fclr_liq_contagion01_* \
        research_state/session_<YOUR_UTC>/evidence_audit_*.json \
        research_state/session_<YOUR_UTC>/trigger_check_*.json
 ```
@@ -74,15 +83,16 @@ Then update `research_state/experiment_frontier.json` rank 0 to `COMPLETED_VALID
 **Last completed heavy session:** `session_20261201T020000Z` (FCLR-VOL-OI-01, NOT_SUPPORTED). Your session UTC MUST be strictly greater.
 
 ## BOTTLENECKS REMOVED THIS HANDOFF
-1. **Two competing root handoffs** → consolidated to this one; duplicate archived.
-2. **Structure-vs-forecast-skill ambiguity** → rank-0 explicitly scoped to the forecast-skill estimand; structure campaigns marked DONE.
-3. **No data/network needed** → frozen panel + cache on disk, SHA256-verified.
-4. **No threshold-shopping / relabeling** → gate requires frozen-before-outcomes prereg + 13 artifacts + independent recompute.
-5. **No root-file flooding** → all artifacts under `session_<UTC>/`; root at cap 500.
+1. **Wrong artifact prefix** (`fclr_liqcontagion01_` vs gate-required `fclr_liq_contagion01_`) → fixed in this handoff AND in `experiment_frontier.json`; a literal-follow session would have failed the gate forever.
+2. **Contradictory archived "CLOSED_TERMINAL" message** → explicitly marked SUPERSEDED/FALSE at top; repo+gate are authoritative.
+3. **Two competing root handoffs (historical)** → consolidated to this one; duplicates archived.
+4. **Structure-vs-forecast-skill ambiguity** → rank-0 explicitly scoped to the forecast-skill estimand; structure campaigns marked DONE.
+5. **No data/network needed** → frozen panel + cache on disk, SHA256-verified.
+6. **No root-file flooding** → all artifacts under `session_<UTC>/`; root at cap 500.
 
 ## VERDICT
-One job: execute the FCLR-LIQ-CONTAGION-001-20261201T022133Z **forecast-skill** estimand end-to-end and emit the 13-artifact package under a fresh `session_<UTC>` with UTC > 20261201T022133Z. Do not declare exhaustion. Do not pivot. Do not re-run the completed structure studies. Execute the forecast-skill campaign.
+One job: execute the FCLR-LIQ-CONTAGION-001-20261201T022133Z **forecast-skill** estimand end-to-end and emit the `fclr_liq_contagion01_*` package (correct underscore prefix) under a fresh `session_<UTC>` with UTC > 20261201T022133Z. Do not declare exhaustion. Do not pivot. Do not re-run the completed structure studies. Execute the forecast-skill campaign.
 
 ---
-*Handoff generated: 2026-12-01T13:06:28Z*
-*Gate enforcer: scripts/check_handoff_heavywork_gate.py (CONTAGION_CAMPAIGN_RE / CONTAGION_REQUIRED, contagion-01 family)*
+*Handoff generated: 2026-12-01T13:10:31Z*
+*Gate enforcer: scripts/check_handoff_heavywork_gate.py (CONTAGION_CAMPAIGN_RE / CONTAGION_REQUIRED, contagion-01 family; prefix `fclr_liq_contagion01_`)*
