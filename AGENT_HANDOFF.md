@@ -1,9 +1,9 @@
 # AGENT HANDOFF — Funding-conditioned-volatility-and-liquidation-risk (FCLR)
 
-**Generated (UTC):** 2026-12-01T00:29:08Z
-**Handoff version:** FCLR-HANDOFF-20261201T002908Z
+**Generated (UTC):** 2026-12-01T00:33:21Z
+**Handoff version:** FCLR-HANDOFF-20261201T003321Z
 **Prior handoff superseded:** FCLR-HANDOFF-20261201T002112Z (archived as `handoff_archive/AGENT_HANDOFF_20261201T002112Z.md`)
-**State re-verified this session (2026-12-01T00:29:08Z):** root `research_state/` md+json count = **500** (cap; all new artifacts go under `session_<UTC>/`); frontier rank-0 = `FCLR-VOL-OI-01-20261130T131500Z` READY_EXECUTE / ACTIVE (`research_state/experiment_frontier.json`); latest on-disk session = `session_20261130T103000Z` (grandfathered, predates campaign start `20261130T131500Z`); `vol_oi.required=false` right now and flips true for any session dir with UTC > `20261130T131500Z`; gate `check_handoff_heavywork_gate.py --json` = **PASS (exit 0)**; `next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"**; unit gate `tests.test_next_campaign_status tests.test_volatility_features_splits tests.test_synthetic_boundary_labels tests.test_trackc_panel_window_planner` = **44 tests OK (203.3s)**; ironflow cache re-verified this session: per-month parquet `2025-05..2026-10` (18 months) present for all four datasets with sha256 sidecars, and 2025-05 schemas/coverage re-confirmed (candles 342 coins; funding/OI 198 markets; liquidations 164 markets, sides {long,short}). **Two bottlenecks remain removed: (0) the declared stack is PROVISIONED in `.venv` — the next session reuses `.venv/bin/python`, it does NOT provision; (7) the parquet path is the real per-month layout with verified column contracts (below). No claim changed.**
+**State re-verified this session (2026-12-01T00:33:21Z):** root `research_state/` md+json count = **500** (cap; all new artifacts go under `session_<UTC>/`); frontier rank-0 = `FCLR-VOL-OI-01-20261130T131500Z` READY_EXECUTE / ACTIVE (`research_state/experiment_frontier.json`); latest on-disk session = `session_20261130T103000Z` (grandfathered, predates campaign start `20261130T131500Z`); `vol_oi.required=false` right now and flips true for any session dir with UTC > `20261130T131500Z`; gate `check_handoff_heavywork_gate.py --json` = **PASS (exit 0)**; `next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"**; unit gate `tests.test_next_campaign_status tests.test_volatility_features_splits tests.test_synthetic_boundary_labels tests.test_trackc_panel_window_planner` = **44 tests OK (203.3s)**; ironflow cache re-verified this session: per-month parquet `2025-05..2026-10` (18 months) present for all four datasets with sha256 sidecars, and 2025-05 schemas/coverage re-confirmed (candles 342 coins; funding/OI 198 markets; liquidations 164 markets, sides {long,short}). **Two bottlenecks remain removed: (0) the declared stack is PROVISIONED in `.venv` — the next session reuses `.venv/bin/python`, it does NOT provision; (7) the parquet path is the real per-month layout with verified column contracts (below). No claim changed.**
 
 ---
 
@@ -59,7 +59,7 @@ This is **FCLR-VOL-OI-01** — rank-0, `READY_EXECUTE`, `program_status: ACTIVE`
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **Timestamp (UTC): 2026-12-01T00:29:08Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
+> **Timestamp (UTC): 2026-12-01T00:33:21Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
 
 ### MANDATORY EXECUTION: FCLR-VOL-OI-01 — do this first, in this session
 
