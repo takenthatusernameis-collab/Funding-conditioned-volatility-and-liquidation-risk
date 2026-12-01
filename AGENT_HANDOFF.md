@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-01T13:01:12Z
+# AGENT HANDOFF — 2026-12-01T13:06:28Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** This file (`AGENT_HANDOFF.md`) is the SINGLE source of truth. The prior duplicate `AGENT_HANDOFF_20261201T122222Z.md` was moved to `handoff_archive/` to remove the two-competing-handoffs bottleneck. Do not create a second root handoff.
 
@@ -84,5 +84,5 @@ Then update `research_state/experiment_frontier.json` rank 0 to `COMPLETED_VALID
 One job: execute the FCLR-LIQ-CONTAGION-001-20261201T022133Z **forecast-skill** estimand end-to-end and emit the 13-artifact package under a fresh `session_<UTC>` with UTC > 20261201T022133Z. Do not declare exhaustion. Do not pivot. Do not re-run the completed structure studies. Execute the forecast-skill campaign.
 
 ---
-*Handoff generated: 2026-12-01T13:01:12Z*
+*Handoff generated: 2026-12-01T13:06:28Z*
 *Gate enforcer: scripts/check_handoff_heavywork_gate.py (CONTAGION_CAMPAIGN_RE / CONTAGION_REQUIRED, contagion-01 family)*
