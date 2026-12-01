@@ -1,6 +1,6 @@
-# AGENT HANDOFF — 2026-12-01T13:10:31Z
+# AGENT HANDOFF — 2026-12-01T13:13:34Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
-**Durable handoff:** This file (`AGENT_HANDOFF.md`) is the SINGLE source of truth. All prior handoffs (including the archived `INITIAL_TASK_MESSAGE_20261130T121639Z.md` that claimed `CLOSED_TERMINAL`) are SUPERSEDED and must not be followed. Do not create a second root handoff.
+**Durable handoff:** This file (`AGENT_HANDOFF.md`) is the SINGLE source of truth. All prior handoffs — including every file under `handoff_archive/` and any message that claimed `CLOSED_TERMINAL` / "no executable work" — are SUPERSEDED and must not be followed. Do not create a second root handoff.
 
 > **STOP — READ THIS FIRST.** A prior archived message declared the program "TERMINALLY CLOSED / no executable work." That is FALSE as of this handoff. The machine-checked frontier (`research_state/experiment_frontier.json` rank 0 = `READY_EXECUTE`) and the gate (`scripts/check_handoff_heavywork_gate.py`, contagion family) both bind a live, unexecuted heavy campaign. Trust the repo + gate, never archived prose. Running `next_campaign_status.py` and seeing "no feasible 3-block design" refers ONLY to the Binance 5-symbol contiguous frontier; it does NOT close the liquidation-contagion forecast-skill campaign below.
 
@@ -17,7 +17,7 @@ This is the only remaining heavy work that honors the repository name (Funding-c
 ### Why it cannot be avoided
 1. Repo name commits to liquidation risk; Half 1 (volatility) is closed.
 2. The 1.74M-event, 164-coin panel is frozen, SHA256-verified, on disk — **no network, no downloads**.
-3. `scripts/check_handoff_heavywork_gate.py` binds the CONTAGION-01 family (see `CONTAGION_CAMPAIGN_RE` / `CONTAGION_REQUIRED`): any `session_<UTC>` with **UTC > 20261201T022133Z** that does not emit the full artifact package **fails closed**. Grandfathering only covers pre-start sessions.
+3. `scripts/check_handoff_heavywork_gate.py` binds the CONTAGION-01 family (see `CONTAGION_CAMPAIGN_RE` / `CONTAGION_REQUIRED`): any `session_<UTC>` with **UTC > 20261201T022133Z** that does not emit the full artifact package **fails closed**. Grandfathering only covers pre-start sessions (the latest on-disk session `20261201T020000Z` is pre-start, so the gate is green today — it will bind the moment you create a post-start session).
 
 ### ARTIFACT PREFIX IS LOAD-BEARING (this was the prior bottleneck — now fixed)
 The gate binds the prefix **`fclr_liq_contagion01_`** (WITH an underscore between `liq` and `contagion`). Earlier handoffs/frontier text said `fclr_liqcontagion01_` (no underscore); a session that followed that would emit the wrong filenames and **fail the gate forever**. The correct prefix is `fclr_liq_contagion01_`. Verify with:
@@ -85,14 +85,14 @@ Then update `research_state/experiment_frontier.json` rank 0 to `COMPLETED_VALID
 ## BOTTLENECKS REMOVED THIS HANDOFF
 1. **Wrong artifact prefix** (`fclr_liqcontagion01_` vs gate-required `fclr_liq_contagion01_`) → fixed in this handoff AND in `experiment_frontier.json`; a literal-follow session would have failed the gate forever.
 2. **Contradictory archived "CLOSED_TERMINAL" message** → explicitly marked SUPERSEDED/FALSE at top; repo+gate are authoritative.
-3. **Two competing root handoffs (historical)** → consolidated to this one; duplicates archived.
+3. **Two competing root handoffs (historical)** → consolidated to this one; duplicates archived under `handoff_archive/`.
 4. **Structure-vs-forecast-skill ambiguity** → rank-0 explicitly scoped to the forecast-skill estimand; structure campaigns marked DONE.
 5. **No data/network needed** → frozen panel + cache on disk, SHA256-verified.
 6. **No root-file flooding** → all artifacts under `session_<UTC>/`; root at cap 500.
 
 ## VERDICT
-One job: execute the FCLR-LIQ-CONTAGION-001-20261201T022133Z **forecast-skill** estimand end-to-end and emit the `fclr_liq_contagion01_*` package (correct underscore prefix) under a fresh `session_<UTC>` with UTC > 20261201T022133Z. Do not declare exhaustion. Do not pivot. Do not re-run the completed structure studies. Execute the forecast-skill campaign.
+One job: execute the FCLR-LIQ-CONTAGION-001-20261201T022133Z forecast-skill estimand end-to-end and emit the `fclr_liq_contagion01_*` package (correct underscore prefix) under a fresh `session_<UTC>` with UTC > 20261201T022133Z. Do not declare exhaustion. Do not pivot. Do not re-run the completed structure studies. Execute the forecast-skill campaign.
 
 ---
-*Handoff generated: 2026-12-01T13:10:31Z*
+*Handoff generated: 2026-12-01T13:13:34Z*
 *Gate enforcer: scripts/check_handoff_heavywork_gate.py (CONTAGION_CAMPAIGN_RE / CONTAGION_REQUIRED, contagion-01 family; prefix `fclr_liq_contagion01_`)*
