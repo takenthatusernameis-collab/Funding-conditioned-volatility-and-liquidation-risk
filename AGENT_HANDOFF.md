@@ -1,9 +1,9 @@
 # AGENT HANDOFF — Funding-conditioned-volatility-and-liquidation-risk (FCLR)
 
-**Generated (UTC):** 2026-12-01T00:18:36Z
-**Handoff version:** FCLR-HANDOFF-20261201T001836Z
-**Prior handoff superseded:** FCLR-HANDOFF-20261201T001442Z (archived as `handoff_archive/AGENT_HANDOFF_20261201T001442Z.md`)
-**State re-verified this session (2026-12-01T00:18:36Z):** root `research_state/` md+json count = 500 (cap; all new artifacts go under `session_<UTC>/`); frontier rank-0 = `FCLR-VOL-OI-01-20261130T131500Z` READY_EXECUTE / ACTIVE (`research_state/experiment_frontier.json`); latest on-disk session = `session_20261130T103000Z` (grandfathered, predates campaign start); `vol_oi.required=false` right now and flips true for any session dir with UTC > `20261130T131500Z`; gate `check_handoff_heavywork_gate.py --json` = PASS (exit 0, `failures: []`); `next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"**; unit gate `tests.test_next_campaign_status tests.test_volatility_features_splits tests.test_synthetic_boundary_labels tests.test_trackc_panel_window_planner` = **44 tests OK**; ironflow cache `fclr_ironflow_bulk.py verify --months 2025-05..2026-04` = **48 objects, 0 failures**. **Two bottlenecks removed: (0) the declared stack is now PROVISIONED in `.venv` — the next session does NOT provision, it reuses `.venv/bin/python`; (7) the parquet path in the prior handoff was WRONG — corrected below to the real per-month layout with verified column contracts. No claim below changed.**
+**Generated (UTC):** 2026-12-01T00:21:12Z
+**Handoff version:** FCLR-HANDOFF-20261201T002112Z
+**Prior handoff superseded:** FCLR-HANDOFF-20261201T001836Z (archived as `handoff_archive/AGENT_HANDOFF_20261201T001836Z.md`)
+**State re-verified this session (2026-12-01T00:21:12Z):** root `research_state/` md+json count = 500 (cap; all new artifacts go under `session_<UTC>/`); frontier rank-0 = `FCLR-VOL-OI-01-20261130T131500Z` READY_EXECUTE / ACTIVE (`research_state/experiment_frontier.json`); latest on-disk session = `session_20261130T103000Z` (grandfathered, predates campaign start); `vol_oi.required=false` right now and flips true for any session dir with UTC > `20261130T131500Z`; gate `check_handoff_heavywork_gate.py --json` = PASS (exit 0, `failures: []`); `next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"**; unit gate `tests.test_next_campaign_status tests.test_volatility_features_splits tests.test_synthetic_boundary_labels tests.test_trackc_panel_window_planner` = **44 tests OK**; ironflow cache `fclr_ironflow_bulk.py verify --months 2025-05..2026-04` = **48 objects, 0 failures**. **Two bottlenecks removed: (0) the declared stack is now PROVISIONED in `.venv` — the next session does NOT provision, it reuses `.venv/bin/python`; (7) the parquet path in the prior handoff was WRONG — corrected below to the real per-month layout with verified column contracts. No claim below changed.**
 
 ---
 
@@ -19,7 +19,7 @@
 | **Last heavy session** | session_20261130T103000Z (FCLR-FINAL-HOLDOUT-01: NOT_SUPPORTED, 0.0% rel QLIKE) |
 | **Gate state right now** | PASS (green) — latest on-disk session 20261130T103000Z is grandfathered. **The next session is NOT grandfathered.** |
 | **Stack state right now** | **PROVISIONED** — `.venv/bin/python` has numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / pyarrow 26.0.1 (`.venv/` is git-ignored). Reuse it; do not re-provision unless it is missing. |
-| **Status tool right now** | `next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-20261130T131500Z"** — the 3-block kline exhaustion is explicitly scoped to the funding+price estimands only. |
+| **Status tool right now** | `next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"** — the 3-block kline exhaustion is explicitly scoped to the funding+price estimands only. |
 
 ---
 
@@ -59,7 +59,7 @@ This is **FCLR-VOL-OI-01** — rank-0, `READY_EXECUTE`, `program_status: ACTIVE`
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **Timestamp (UTC): 2026-12-01T00:18:36Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
+> **Timestamp (UTC): 2026-12-01T00:21:12Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
 
 ### MANDATORY EXECUTION: FCLR-VOL-OI-01 — do this first, in this session
 
