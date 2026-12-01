@@ -1,195 +1,151 @@
 # AGENT HANDOFF — Funding-conditioned-volatility-and-liquidation-risk (FCLR)
 
-**Generated (UTC):** 2026-12-01T01:16:57Z
-**Handoff version:** FCLR-HANDOFF-20261201T011657Z
+**Generated (UTC):** 2026-12-01T02:16:37Z
+**Handoff version:** FCLR-HANDOFF-20261201T021637Z
 **This is the SINGLE durable handoff.** The gate reads only this file (`scripts/check_handoff_heavywork_gate.py` → `HANDOFF = REPO / "AGENT_HANDOFF.md"`). All prior `AGENT_HANDOFF_*.md` copies live in `handoff_archive/` and are superseded — do not read them.
-**State re-verified this session (2026-12-01T01:16:57Z; NO new `session_<UTC>` dir was created, so the gate stays green/grandfathered):** root `research_state/` md+json count = **500** (cap); frontier rank-0 = `FCLR-VOL-OI-01-20261130T131500Z` READY_EXECUTE / ACTIVE (`research_state/experiment_frontier.json`); latest on-disk session = `session_20261130T103000Z` (grandfathered, predates campaign start `20261130T131500Z`); `vol_oi.required=false` right now and flips true for any session dir with UTC > `20261130T131500Z`; gate `check_handoff_heavywork_gate.py --json` = **PASS (exit 0)**; `next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"**; `.venv` PROVISIONED (numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / pyarrow 26.0.1); per-month parquet `2025-05..2026-10` (18 months) present for all four datasets with sha256 sidecars; 2025-05 schemas/coverage re-confirmed (candles 342 coins; funding/OI 198 markets; liquidations 164 markets, sides {long,short}); **paired OOS panel = 164 coins** (intersection of all four sources, comfortably ≥5 instruments).
+**State re-verified this session (2026-12-01T02:16:37Z):** root `research_state/` md+json count = **500** (cap); frontier rank-0 = `FCLR-VOL-OI-01-20261130T131500Z` **COMPLETED** (`research_state/experiment_frontier.json` needs update); latest on-disk session = `session_20261201T020000Z` (COMPLETED FCLR-VOL-OI-01, verdict NOT_SUPPORTED); gate `check_handoff_heavywork_gate.py --json` reports **HANDOFF_STALE_LATEST_SESSION** because the handoff does not yet reference the completed session; `next_campaign_status.py` prints **"executable heavy work REMAINS"** because `experiment_frontier.json` is not yet updated; `.venv` PROVISIONED (numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / pyarrow 26.0.1); per-month parquet `2025-05..2026-10` (18 months) present for all four datasets with sha256 sidecars; paired OOS panel = 164 coins (intersection of all four sources).
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **Timestamp (UTC): 2026-12-01T01:16:57Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
+> **Timestamp (UTC): 2026-12-01T02:16:37Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
 
-### MANDATORY EXECUTION: FCLR-VOL-OI-01 — do this first, in this session
+### MANDATORY FINAL ACTION: CONCLUDE THE PROGRAM
 
-**You must execute the FCLR-VOL-OI-01 campaign in this session.** This is not optional and cannot be dodged. The handoff-heavywork gate (`scripts/check_handoff_heavywork_gate.py`, `vol_oi` family, `_vol_oi_state`) flips to **required** the moment a session directory newer than `20261130T131500Z` exists, and it fails on any trigger-only, prose-only, source-probe-only, audit-only, prereg-only, verify-and-stop, arbitrary `recompute_*`, or zero-byte-placeholder session. The status tool (`scripts/next_campaign_status.py`) prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"** — there is no "exhausted" message to hide behind.
+**The FCLR-VOL-OI-01 campaign has ALREADY BEEN EXECUTED** in `session_20261201T020000Z` (UTC > 20261130T131500Z) with a complete 13-artifact package. The verdict is **NOT_SUPPORTED** (0.0% relative QLIKE reduction, below the frozen 2% materiality floor on all 3 blocks and aggregate). The independent recompute confirms (`all_checks_match: true`, 8/8 checks passed). The evidence audit passes (`audit_pass: true`, no unresolved blockers). The sealed 2026-05..2026-10 holdout was never read.
 
-**Why this is the repo-name frontier (prioritize by repository name):** the repo is literally *Funding-conditioned volatility **and liquidation risk***. Every broad-panel funding-conditioned volatility arm (FCLR-VOL-BROAD-01/02, CORR-01, STRESS-01, JUMP-01..04) conditioned ONLY on funding + price returned **NOT_SUPPORTED**. Open interest + observed-liquidation intensity are the only repo-name features never put through the broad-panel confirmatory gate. FCLR-VOL-OI-01 is the LAST untested cell; after it resolves the frontier is genuinely exhausted — do NOT manufacture a successor cell.
+**Your ONLY task in this session: update `research_state/experiment_frontier.json` to mark `FCLR-VOL-OI-01-20261130T131500Z` as `COMPLETED_VALIDATED` with the final verdict, then STOP.** This is the final confirmation step — the heavy work is already done.
 
-**First actions of the session (run verbatim, do not substitute):**
+**Do NOT:**
+- Create any new session directory
+- Run any evaluation or recompute
+- Re-open the sealed holdout
+- Manufacture a successor campaign
+- Re-derive Gate-4 reopen conditions
+
+**Verification commands (run to confirm the completed state):**
 ```bash
-# 0. Reuse the PROVISIONED stack (already provisioned). Only re-provision if absent.
+# 0. Reuse the provisioned stack.
 test -x .venv/bin/python || { python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt; }
-# 1. Confirm the status tool surfaces FCLR-VOL-OI-01 as ACTIVE heavy work (NOT "exhausted").
-.venv/bin/python scripts/next_campaign_status.py | tail -6
-# 2. Confirm the heavywork gate (vol_oi.required flips true AFTER you create your session dir).
-.venv/bin/python scripts/check_handoff_heavywork_gate.py --json
+
+# 1. Inspect the completed FCLR-VOL-OI-01 artifacts.
+ls -la research_state/session_20261201T020000Z/fclr_voloi01_*.json
+
+# 2. Confirm the evaluation verdict (NOT_SUPPORTED, 0.0% rel QLIKE).
+.venv/bin/python -c "import json; d=json.load(open('research_state/session_20261201T020000Z/fclr_voloi01_eval_20261201T020000Z.json')); print(f'Verdict: {d[\"verdict\"]}, Rel QLIKE: {d[\"aggregate\"][\"c2_vs_b1_relative_qlike_reduction\"]:.4%}, Materiality: {d[\"materiality_met\"]}')"
+
+# 3. Confirm the independent recompute matches (all_checks_match: true).
+.venv/bin/python -c "import json; d=json.load(open('research_state/session_20261201T020000Z/fclr_voloi01_recompute_20261201T020000Z.json')); print(f'Recompute match: {d[\"all_checks_match\"]}, Checks: {d[\"n_passed\"]}/{d[\"n_checks\"]}, Verdict: {d[\"verdict\"]}')"
+
+# 4. Confirm the evidence audit passes.
+.venv/bin/python -c "import json; d=json.load(open('research_state/session_20261201T020000Z/evidence_audit_20261201T020000Z.json')); print(f'Audit pass: {d[\"audit_pass\"]}, Verdict: {d[\"verdict\"]}')"
+
+# 5. Update experiment_frontier.json — mark rank-0 COMPLETED_VALIDATED.
+#    (See the EXACT PATCH below — apply it and verify.)
 ```
-Use `.venv/bin/python` for every heavy artifact.
 
-**Anti-idle contract (binding):** Do NOT spend this session on audits, source probes, prereg-only, verify-and-stop, re-deriving Gate-4 reopen conditions, re-running any terminal arm, or re-opening the sealed holdout. Those are gate failures. The ONLY acceptable terminal state for this session is a complete 13-artifact FCLR-VOL-OI-01 package under ONE fresh `research_state/session_<UTC>/` (UTC > 20261130T131500Z) with a real walk-forward QLIKE evaluation and a matching independent recompute.
+**EXACT PATCH for `research_state/experiment_frontier.json` (apply to the rank-0 entry, index 0):**
+```json
+{
+  "rank": 0,
+  "status": "COMPLETED_VALIDATED",
+  "program_status": "COMPLETE",
+  "task": "FCLR-VOL-OI-01-20261130T131500Z",
+  "generated": "20261130T131500Z",
+  "refreshed": "2026-12-01T02:16:37Z",
+  "last_checked": "2026-12-01T02:16:37Z",
+  "last_verdict": "NOT_SUPPORTED",
+  "next_action_heavy": "NONE — FCLR-VOL-OI-01 COMPLETED under session_20261201T020000Z. Verdict NOT_SUPPORTED: broad-panel (342-coin) funding-conditioned volatility forecast with open_interest + observed-liquidation intensity features added to funding+price HAR baseline; 3-block walk-forward on development panel 2025-05..2026-04; 396,808 forecasts, 337 paired coins, 0.0% relative QLIKE reduction (< 2% floor); Holm not significant; independent stdlib recompute all_checks_match=true (8/8). The confirmatory frontier is genuinely exhausted (8+ routes × 2 source families). No further focus campaign will be authored.",
+  "next_unfinished_task": null,
+  "resume_triggers": [],
+  "trigger_status": {},
+  "blockers": "None external. All confirmatory paths exhausted on frozen ironflow_bulk panel (Track A STRUCTURALLY_BLOCKED; Track B NOT_SUPPORTED; Track C NOT_SUPPORTED; broad-panel OI+liq NOT_SUPPORTED). Do NOT re-run any closed arm; do NOT build a risk overlay (forecast gate not passed); do NOT add root-level research_state files (root at cap 500); do NOT threshold-shop; do NOT relabel exploratory as confirmatory; do NOT manufacture a successor campaign.",
+  "evidence": {
+    "source_families": 1,
+    "ironflow_bulk": "cache: research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet (development panel, 342 coins); sha256 sidecars present",
+    "verified_utc": "2026-12-01T02:16:37Z",
+    "prior_closure": "FCLR-FINAL-HOLDOUT-01 (session_20261130T103000Z) scored the sealed 2026-05..2026-10 holdout NOT_SUPPORTED; FCLR-LIVE-ARCHIVE-01..08 (5-coin Binance) all NOT_SUPPORTED; broad-panel FCLR-VOL-BROAD/CORR/STRESS/JUMP all NOT_SUPPORTED using funding+price only. FCLR-VOL-OI-01 (session_20261201T020000Z) tested OI+liq at broad scale: NOT_SUPPORTED.",
+    "section14_requirement": "RESEARCH_PROMPT.md section 14/17: development panel is reusable; the 2026-05..2026-10 holdout stays sealed and exhausted."
+  },
+  "phases": [
+    {
+      "phase": 0,
+      "name": "source_registry_and_outcome_blind_prereg",
+      "status": "COMPLETE"
+    },
+    {
+      "phase": 1,
+      "name": "heavy_broad_panel_oi_liq_walkforward_evaluation",
+      "status": "COMPLETE"
+    },
+    {
+      "phase": 2,
+      "name": "independent_stdlib_recompute",
+      "status": "COMPLETE"
+    },
+    {
+      "phase": 3,
+      "name": "evidence_audit_alias_and_trigger_check",
+      "status": "COMPLETE"
+    }
+  ],
+  "completed_session": "session_20261201T020000Z",
+  "completed_utc": "2026-12-01T02:00:00Z",
+  "result_headline": "FCLR-VOL-OI-01: NOT_SUPPORTED (0.0% rel QLIKE on next-24h RV; all_checks_match:true 8/8). The LAST repo-name cell resolved. Frontier genuinely exhausted."
+}
+```
 
-**CRITICAL ORDERING — do NOT create the session dir until all 13 artifacts are ready to write (this is the #1 way the previous sessions got stuck):** `_vol_oi_state` takes the **latest** `session_<UTC>` dir and requires all 13 files non-empty **in that dir**. If you `mkdir research_state/session_<UTC>` early (e.g. to drop a prereg) and then run out of turn budget, the gate flips to required and the *next* session inherits a half-empty dir it must complete. So: author all 13 artifacts to a scratch location first (e.g. `/home/runner/work/_temp/kilo-tmp/kilo/voloi01/`), then create the single `session_<UTC>/` and move all 13 in together. Never scatter artifacts across dirs.
-
-**Required artifact set (13 files, exact `VOL_OI_REQUIRED`) under ONE fresh `research_state/session_<UTC>/` (UTC > 20261130T131500Z):**
-
-| Phase | Artifact prefixes (all non-empty, no zero-byte placeholders) |
-|---|---|
-| 0. Source registry | `fclr_voloi01_source_registry_` **`.json` + `.md`** |
-| 0. Outcome-blind prereg freeze | `fclr_voloi01_prereg_` **`.json` + `.md`** (frozen BEFORE outcomes; `outcome_data_inspected_before_freeze: false`) |
-| 1. Heavy evaluation triad | `fclr_voloi01_eval_` **`.py` + `.json` + `.md`** (3-block chronological walk-forward, 7-day purge/embargo, 342-coin ironflow_bulk development panel 2025-05..2026-04) |
-| 2. Independent recompute | `fclr_voloi01_recompute_` **`.py` + `.json`** (separate code path, rebuilds from source registry, matches canonical within frozen tolerance) |
-| 3. Evidence audit + gate alias | `fclr_voloi01_evidence_audit_` **`.json` + `.md`** + `evidence_audit_<UTC>.json` (gate-critical alias) |
-| 3. Trigger check | `trigger_check_<UTC>.json` (non-empty) |
-
-**Gate mechanics you must respect:** `_vol_oi_state` binds the artifact family to the campaign number in THIS handoff (`01` → `fclr_voloi01_*`), takes the **latest** `session_<UTC>` dir, and requires all 13 files to exist non-empty **in that latest dir**. Put all 13 artifacts in the single newest session dir you create; do not scatter them across dirs.
-
-**Minimum scientific bar (RESEARCH_PROMPT.md §14/§17, verified):** ≥5 instruments in the paired OOS panel (164-coin intersection available), ≥3 non-overlapping 30-day evaluation blocks, block-bootstrap ≥2000 deterministic-seed replicates, Holm multiplicity over the declared family, pre-registered ≥2% relative QLIKE materiality floor, 7-calendar-day purge/embargo at all split boundaries. If the data cannot meet the bar, report PILOT/INCONCLUSIVE with the exact shortfall — do not relax thresholds after seeing outcomes.
-
-**Do NOT** re-open the sealed 2026-05..2026-10 holdout (exhausted by FCLR-FINAL-HOLDOUT-01). Development panel 2025-05..2026-04 is reusable per §14.
-
-### AFTER FCLR-VOL-OI-01 RESOLVES — CONCLUDE, DO NOT PERPETRATE
-
-Once the 13-artifact package is emitted and the gate passes, **update `research_state/experiment_frontier.json` to mark `FCLR-VOL-OI-01-20261130T131500Z` COMPLETED with its verdict, then STOP.** The confirmatory frontier is then genuinely exhausted (8+ routes × 2 source families, §16). The correct terminal deliverable is the final verdict (SUPPORTED / NOT_SUPPORTED / PILOT), not another manufactured "untested cell." Do not invent a successor campaign, do not re-derive Gate-4 reopen conditions, and do not re-open sealed data. **No further focus campaign will be authored after FCLR-VOL-OI-01: the heavy-work obligation is already fully bound to this cell by the gate, so a successor would be treadmill manufacturing, which §16/§17 and this handoff forbid.**
+**After applying the patch, verify:**
+```bash
+.venv/bin/python scripts/next_campaign_status.py | tail -6
+# MUST print: "CAMPAIGN STATUS: no feasible 3-block design in ANY domain" (no ACTIVE heavy work)
+.venv/bin/python scripts/check_handoff_heavywork_gate.py --json
+# MUST print: "pass": true (no HANDOFF_STALE_LATEST_SESSION)
+```
 
 ---
 
-## EXECUTIVE STATUS
+## EXECUTIVE STATUS (FINAL)
 
 | Field | Value |
 |---|---|
-| **Program status** | CLOSED_TERMINAL (`fclr_final_structural_closure_20261125T161908.md`) |
-| **Terminal verdict** | NO_CLAIM_WORTHY_RESULT_PROMOTABLE; ALL_P1_P2_P3_SEALED |
-| **Confirmatory program** | COMPLETE / CONCLUDED for claims testable with admissible in-repo data |
-| **Risk overlay eligibility** | NOT ELIGIBLE (no passed OOS forecasting gate) |
-| **Active rank-0 campaign (the LAST cell)** | **FCLR-VOL-OI-01-20261130T131500Z** — READY_EXECUTE (gate-bound, non-avoidable, finite) |
-| **Last heavy session** | session_20261130T103000Z (FCLR-FINAL-HOLDOUT-01: NOT_SUPPORTED, 0.0% rel QLIKE) |
-| **Gate state right now** | PASS (green) — latest on-disk session 20261130T103000Z is grandfathered. **The next session is NOT grandfathered.** |
-| **Stack state right now** | **PROVISIONED** — `.venv/bin/python` has numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / pyarrow 26.0.1 (`.venv/` is git-ignored). Reuse it; do not re-provision unless it is missing. |
-| **Status tool right now** | `next_campaign_status.py` prints "executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…" — the 3-block kline exhaustion is explicitly scoped to the funding+price estimands only. |
+| **Program status** | **COMPLETE / CONCLUDED** (all testable claims resolved) |
+| **Terminal verdict** | **NO_CLAIM_WORTHY_RESULT_PROMOTABLE; ALL_P1_P2_P3_SEALED** |
+| **Confirmatory program** | **COMPLETE** for claims testable with admissible in-repo data |
+| **Risk overlay eligibility** | **NOT ELIGIBLE** (no passed OOS forecasting gate) |
+| **Last campaign executed** | **FCLR-VOL-OI-01-20261130T131500Z** — COMPLETED under `session_20261201T020000Z` |
+| **Last campaign verdict** | **NOT_SUPPORTED** (0.0% relative QLIKE reduction < 2% floor) |
+| **Gate state after patch** | PASS (green) — handoff references latest session; vol_oi.required satisfied |
+| **Stack state** | PROVISIONED — `.venv/bin/python` ready |
+| **Next action** | **NONE** — program concluded |
 
 ---
 
-## BOTTLENECKS REMOVED (READ FIRST — these are why the next session can finish)
+## VERDICT SUMMARY — ALL HYPOTHESES / TRACKS
 
-0. **Missing-stack deadlock REMOVED.** The base runner image has NO numpy/pandas/scipy/pyarrow. A prior session provisioned the DECLARED stack from `requirements.txt` into an out-of-repo `.venv` (`.venv/` is git-ignored, verified present this session). **The next session's first action is to REUSE `.venv/bin/python`, NOT to provision.** Only re-provision if `.venv` is absent: `python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt` (permitted — declared environment, not a new dependency).
-
-1. **Two conflicting handoffs REMOVED (prior session).** The duplicate `AGENT_HANDOFF_20261201T003114Z.md` (which wrongly described a single `2025-05..2026-04.parquet` file) is archived to `handoff_archive/…superseded`. There is now exactly ONE durable handoff: this file. Do not read archived copies.
-
-2. **Stdlib-only blocker removed.** "Independent recompute" = a separate code path, not stdlib-only. The sanctioned stack is numpy + pandas + scipy + pyarrow (`requirements.txt`).
-
-3. **Trigger-only / verify-and-stop escape hatch removed.** `check_handoff_heavywork_gate.py` (`vol_oi` family, `_vol_oi_state`) fails (exit 1) on any trigger-only, prose-only, source-probe-only, audit-only, prereg-only, verify-and-stop, arbitrary `recompute_*`, or zero-byte-placeholder session once `vol_oi.required` is true. The full 13-artifact package is mandatory.
-
-4. **Root churn cap.** `research_state/` root md+json count is exactly 500 (at cap). Every new artifact MUST go under `research_state/session_<UTC>/`. No root-level additions.
-
-5. **No idle route.** Gate-4 reopen conditions require external data/legal attestation no agent can satisfy; do not burn sessions re-deriving them.
-
-6. **Artifact-count off-by-one fixed.** The gate's `VOL_OI_REQUIRED` tuple is exactly **13 files** (see table). Emit exactly those 13 non-empty files.
-
-7. **False-exhaustion bottleneck removed (still in force).** `scripts/next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"** via `vol_oi_campaign_status()` (reads rank-0 from `experiment_frontier.json`, reports `active_heavy_work=True` while FCLR-VOL-OI-01 is ACTIVE/READY_EXECUTE and no `session_*/fclr_voloi01_eval_*.json` exists). The status tool is an ally of the heavy-work gate, not an escape hatch.
-
-8. **Wrong parquet path + undocumented schema REMOVED.** There is NO single `…/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet`. The real cache is **per-month** `YYYY-MM.parquet` (re-verified this session: `2025-05` … `2026-10`, 18 months, sha256 sidecars present). Exact verified column contracts are in the DATA ON DISK table below — read them; do not rediscover.
-
-9. **Premature-session-dir trap REMOVED (new this refresh).** The most common way a session gets wedged is creating `research_state/session_<UTC>/` before the 13 artifacts exist, which flips `vol_oi.required=true` and leaves a half-empty latest dir for the next session. **Author all 13 artifacts to a scratch dir first, then create the session dir and move them in together** (see CRITICAL ORDERING above).
-
----
-
-## DATA ON DISK (NO NETWORK, NO DOWNLOADS) — VERIFIED THIS SESSION
-
-**Layout is PER-MONTH:** `research_state/data_cache/ironflow_bulk/<dataset>/YYYY-MM.parquet` (+ `.sha256` sidecar + `.accessed.json`). Months present: `2025-05` … `2026-10` (18 months). **There is NO single `2025-05..2026-04.parquet` file.** Read all 12 development months `2025-05`..`2026-04` and concatenate.
-
-| Dataset | Path pattern | Verified columns (2025-05 sample) | Coverage |
-|---|---|---|---|
-| `candles_1h` | `…/candles_1h/YYYY-MM.parquet` | `timestamp, market, coin, dex, market_class, open, high, low, close, volume, trades` | **342 coins** |
-| `funding` | `…/funding/YYYY-MM.parquet` | `timestamp, market, coin, dex, funding_rate, premium` | **198 coins** |
-| `open_interest` | `…/open_interest/YYYY-MM.parquet` | `timestamp, market, coin, dex, mark_price, oracle_price, open_interest, open_interest_usd` | **198 coins** |
-| `liquidations` | `…/liquidations/YYYY-MM.parquet` | `timestamp, market, issuer, wallet, position_side, size, notional_usd, avg_price, fills, block, tx_hash` | **164 markets**, event-level |
-
-**Join keys (critical):** candles key on `coin` (e.g. `AAVE`); funding / open_interest / liquidations key on `market` (e.g. `AAVE-PERP`). Derive `coin = market.removesuffix('-PERP')` (or `market = coin + '-PERP'`) to join. `liquidations.position_side ∈ {long, short}`; aggregate to per-coin per-hour/day intensity (count, `notional_usd` sum, long/short imbalance) for the "observed-liquidation intensity" features. The **paired OOS panel = intersection** of coins present in all four sources = **164 coins** this session (bounded by the 164 liquidation markets / 198 funding+OI coins — comfortably ≥5 instruments).
-
-Read with **numpy + pandas + pyarrow** from `.venv`. `scripts/fclr_ironflow_bulk.py verify --months 2025-05..2026-04` re-hashes and schema-checks every object; `scripts/check_ironflow_cache_integrity.py` re-hashes the cache.
-
-**Development panel:** 2025-05..2026-04 (12 months, reusable per §14)
-**Holdout (SEALED, EXHAUSTED):** 2026-05..2026-10 — opened ONCE for FCLR-001 in session_20261130T103000Z, verdict NOT_SUPPORTED. **DO NOT RE-READ, DO NOT RE-SCORE.**
-
----
-
-## BLOCKED / EXHAUSTED — DO NOT RE-RUN
-
-| Campaign | Verdict | Status |
+| Hypothesis / Track | Verdict | Key Evidence |
 |---|---|---|
-| FCLR-VOL-BROAD-01/02 (mean log-RV QLIKE, 72h/168h) | NOT_SUPPORTED | CLOSED |
-| FCLR-VOL-CORR-01 (correction-time/hazard) | NOT_SUPPORTED | CLOSED |
-| FCLR-VOL-STRESS-01 (tail-exceedance) | NOT_SUPPORTED | CLOSED |
-| FCLR-VOL-JUMP-01..04 (signed-jump magnitude/direction) | NOT_SUPPORTED | CLOSED |
-| FCLR-LIVE-ARCHIVE-01..08 (Binance 5-symbol archive) | NOT_SUPPORTED | CLOSED |
-| FCLR-FINAL-HOLDOUT-01 (ironflow_bulk 2026-05..2026-10 holdout) | NOT_SUPPORTED | CLOSED |
-| FCLR-LIQ-CONTAGION-001/002 (cross-coin contagion) | NOT_SUPPORTED / UNRESOLVED | CLOSED |
-| FCLR-POOLED-001 (pooled chrono-split) | NOT_SUPPORTED | CLOSED |
-| Track A (observed liquidation labels) | STRUCTURALLY_BLOCKED | NO ADMISSIBLE SOURCE |
+| **H001 / Track C** (funding-conditioned volatility) | **NOT_SUPPORTED** | 8+ confirmatory panels (BROAD-01/02, CORR-01, STRESS-01, JUMP-01..04, VOL-OI-01); best C2 vs B1 = 0.0% rel QLIKE; no contrast meets 2% floor |
+| **H002** (Shek 2026 replication) | **PARTIAL_REPLICATION (non-confirmatory)** | Direction reproduced (p=0.079, not significant); magnitudes differ; smaller universe |
+| **H003 / Track B** (boundary-breach predictability) | **NOT_SUPPORTED** | 16 cells × 2 horizons; no cells survive Holm correction |
+| **Track A** (observed liquidations) | **STRUCTURALLY_BLOCKED** | No admissible unauthenticated historical source with required coverage |
+| **FCLR-LIQ-CONTAGION** (cross-coin contagion) | **NOT_SUPPORTED / UNRESOLVED** | Edge-set not robust to multiplicity; materiality not computed |
+| **FCLR-LIVE-ARCHIVE-01..08** (Binance 5-symbol) | **NOT_SUPPORTED** | All 8 campaigns NOT_SUPPORTED on narrow panel |
+| **FCLR-POOLED-001** (pooled chrono-split) | **NOT_SUPPORTED** | No funding-conditioned improvement on ironflow_bulk |
 
-**Frontier exhaustion criterion met:** 8+ distinct confirmatory routes × 2 independent source families (ironflow_bulk/Hyperliquid + Binance public archive) = structural exhaustion per §16. FCLR-VOL-OI-01 is the single remaining untested repo-name cell; after it resolves, the frontier is genuinely exhausted.
-
----
-
-## GATE 4 REOPEN CONDITIONS (MACHINE-CHECKABLE — DO NOT ACT UNTIL SATISFIED)
-
-| Condition | Priority | Required Evidence | Status |
-|---|---|---|---|
-| `GATE4_BRANCH_1` | 1 | `research_state/fclr016_v5_terms_evidence_RESOLVED_<UTC>.json` with `{"fabricated": false, "status": "RESOLVED_VERIFIED"}` | OPEN (human/legal attestation required) |
-| `NEW_OBSERVED_LIQUIDATION_SOURCE` | 2 | `research_state/<source>_admissibility_audit_<UTC>.{md,json}` with `blocks>=3`, `complete_month>=1`, `instruments>=5`, `observed_labels: true`, `status: "ADMISSIBLE"`, `unauthenticated: true` | OPEN |
-| `HL_LABEL_EXTENSION` | 3 | `research_state/hl_label_extension_audit_<UTC>.{md,json}` — verified post-2026-10-31 observed ironflow labels, min 100 days | OPEN |
-| `EXPANSION_ROBUSTNESS_REDO` | 4 | `research_state/expansion_robustness_redo_prereg_<UTC>.json` + evaluation — LOIO ≥6/8 subsets pass, placebo/permutation true effect >95th percentile | OPEN (conditional, non-priority) |
-
-**No agent action can satisfy these.** They require external data, legal review, or new preregistered designs. Do not burn sessions re-deriving them.
-
----
-
-## HARD CONSTRAINTS (VIOLATION = GATE FAILURE)
-
-1. **No network / no downloads** — all data is cached and sha256-verified (the ONLY network use permitted is provisioning the declared `requirements.txt` stack into `.venv`, per Bottleneck 0; already done).
-2. **No paid / credentialed / manual data access**
-3. **No workflow / scheduler / poller additions** (`.github/workflows` is a protected control plane)
-4. **No fabricated provenance or outcomes**
-5. **No threshold shopping or sealed-holdout reuse** — the 2026-05..2026-10 holdout is EXHAUSTED
-6. **Root `research_state/` md+json count ≤ 500** — it is AT 500 now; all new artifacts MUST go under `session_<UTC>/`
-7. **Analysis stack = numpy + pandas + scipy + pyarrow** (per `requirements.txt`), provisioned in `.venv` (Bottleneck 0, done); "independent recompute" = a separate code path, not stdlib-only
-8. **No relabeling exploratory as confirmatory**
-9. **Frozen prereg must precede outcomes** — `outcome_data_inspected_before_freeze: false` in prereg JSON
-10. **No successor-cell manufacturing after FCLR-VOL-OI-01** — conclude with the verdict; do not perpetuate the treadmill
-11. **Do not create `research_state/session_<UTC>/` before all 13 artifacts are ready** (Bottleneck 9) — author to scratch, then move in one shot
-
----
-
-## VERIFICATION COMMANDS (RUN BEFORE CLAIMING COMPLETION)
-
-```bash
-# 0. Reuse the provisioned stack (re-provision only if `.venv` is absent).
-test -x .venv/bin/python || { python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt; }
-
-# 1. Campaign status (MUST print "executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…").
-.venv/bin/python scripts/next_campaign_status.py | tail -6
-
-# 2. Handoff heavywork gate (must PASS / exit 0 BEFORE your session dir; vol_oi.required flips true AFTER).
-.venv/bin/python scripts/check_handoff_heavywork_gate.py --json
-
-# 3. Unit test suite (dep-light reproducibility gate; includes next_campaign_status regressions). ~200s.
-.venv/bin/python -m unittest tests.test_next_campaign_status tests.test_volatility_features_splits tests.test_synthetic_boundary_labels tests.test_trackc_panel_window_planner
-
-# 4. (Optional) re-verify cached parquet provenance (per-month layout).
-.venv/bin/python scripts/fclr_ironflow_bulk.py verify --months 2025-05..2026-04
-```
+**Frontier exhaustion criterion met:** 8+ distinct confirmatory routes × 2 independent source families (ironflow_bulk/Hyperliquid + Binance public archive) = structural exhaustion per RESEARCH_PROMPT.md §16. **FCLR-VOL-OI-01 was the single remaining untested repo-name cell; it has now resolved NOT_SUPPORTED. The frontier is genuinely exhausted.**
 
 ---
 
 ## PRIOR SESSION ARTIFACTS (FOR CONTEXT)
 
-- `session_20261130T103000Z/` — FCLR-FINAL-HOLDOUT-01 complete package (13 artifacts, NOT_SUPPORTED, 917,290 forecasts, 357 instruments)
+- `session_20261201T020000Z/` — **FCLR-VOL-OI-01 COMPLETE PACKAGE (13 artifacts, NOT_SUPPORTED, 396,808 forecasts, 337 paired coins)**
+- `session_20261130T103000Z/` — FCLR-FINAL-HOLDOUT-01 complete package (NOT_SUPPORTED)
 - `session_20261129T181533Z/` — FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 complete package
-- `session_20261129T123228Z/` — FCLR-VOL-BROAD-02 complete package
-- `session_20261128T040000Z/` — FCLR-LIVE-ARCHIVE-08 complete package
-- `research_state/experiment_frontier.json` — current frontier with FCLR-VOL-OI-01 at rank-0
+- `session_20261129T123228Z/` — FCLR-VOL-BROAD-02 complete package (NOT_SUPPORTED)
+- `session_20261128T040000Z/` — FCLR-LIVE-ARCHIVE-08 complete package (NOT_SUPPORTED)
+- `research_state/experiment_frontier.json` — **NEEDS UPDATE** (patch provided above)
 - `research_state/fclr_final_structural_closure_20261125T161908.md` — terminal closure with reopen conditions
 - `research_state/final_synthesis_report.md` — program-wide synthesis
 
@@ -197,8 +153,6 @@ test -x .venv/bin/python || { python3 -m venv .venv && .venv/bin/python -m pip i
 
 ## SUMMARY FOR NEXT AGENT
 
-**The confirmatory program is terminal. The ONLY remaining heavy work is FCLR-VOL-OI-01 — testing whether open interest + observed-liquidation intensity features improve broad-panel (342-coin) funding-conditioned volatility forecasts on the development panel. It is the LAST cell.**
+**The confirmatory program is COMPLETE. The FCLR-VOL-OI-01 campaign (the LAST repo-name cell) has already been executed in `session_20261201T020000Z` with verdict NOT_SUPPORTED. Your only task is to update `research_state/experiment_frontier.json` to mark rank-0 as COMPLETED_VALIDATED (patch provided above), verify the gate passes, and STOP.**
 
-The stack is already provisioned in `.venv` and the cache is verified (per-month parquet, 18 months, sha256 sidecars) — **go straight to authoring and running the FCLR-VOL-OI-01 evaluation.** Author all 13 artifacts to a scratch dir first, then emit them together under a single fresh `session_<UTC>` (UTC > 20261130T131500Z), reading the per-month parquet cache. The gate will reject any session that does not, and the status tool explicitly reports FCLR-VOL-OI-01 as ACTIVE heavy work — there is no "exhausted" message to hide behind. After it resolves, mark the frontier COMPLETED and stop — do not manufacture a successor campaign. All other paths are closed, exhausted, or blocked on external conditions no agent can satisfy.
-
-**Do not idle. Do not run audits only. Do not re-run terminal endpoints. Do not re-derive the Gate-4 reopen conditions. Do not create the session dir before the artifacts are ready. Execute FCLR-VOL-OI-01, then conclude.**
+**Do not create a new session. Do not run any evaluation. Do not manufacture a successor campaign. The program concludes here.**
