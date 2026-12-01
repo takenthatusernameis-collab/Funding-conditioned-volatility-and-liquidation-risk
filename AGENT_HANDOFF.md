@@ -1,9 +1,9 @@
 # AGENT HANDOFF — Funding-conditioned-volatility-and-liquidation-risk (FCLR)
 
-**Generated (UTC):** 2026-12-01T00:21:12Z
-**Handoff version:** FCLR-HANDOFF-20261201T002112Z
-**Prior handoff superseded:** FCLR-HANDOFF-20261201T001836Z (archived as `handoff_archive/AGENT_HANDOFF_20261201T001836Z.md`)
-**State re-verified this session (2026-12-01T00:21:12Z):** root `research_state/` md+json count = 500 (cap; all new artifacts go under `session_<UTC>/`); frontier rank-0 = `FCLR-VOL-OI-01-20261130T131500Z` READY_EXECUTE / ACTIVE (`research_state/experiment_frontier.json`); latest on-disk session = `session_20261130T103000Z` (grandfathered, predates campaign start); `vol_oi.required=false` right now and flips true for any session dir with UTC > `20261130T131500Z`; gate `check_handoff_heavywork_gate.py --json` = PASS (exit 0, `failures: []`); `next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"**; unit gate `tests.test_next_campaign_status tests.test_volatility_features_splits tests.test_synthetic_boundary_labels tests.test_trackc_panel_window_planner` = **44 tests OK**; ironflow cache `fclr_ironflow_bulk.py verify --months 2025-05..2026-04` = **48 objects, 0 failures**. **Two bottlenecks removed: (0) the declared stack is now PROVISIONED in `.venv` — the next session does NOT provision, it reuses `.venv/bin/python`; (7) the parquet path in the prior handoff was WRONG — corrected below to the real per-month layout with verified column contracts. No claim below changed.**
+**Generated (UTC):** 2026-12-01T00:29:08Z
+**Handoff version:** FCLR-HANDOFF-20261201T002908Z
+**Prior handoff superseded:** FCLR-HANDOFF-20261201T002112Z (archived as `handoff_archive/AGENT_HANDOFF_20261201T002112Z.md`)
+**State re-verified this session (2026-12-01T00:29:08Z):** root `research_state/` md+json count = **500** (cap; all new artifacts go under `session_<UTC>/`); frontier rank-0 = `FCLR-VOL-OI-01-20261130T131500Z` READY_EXECUTE / ACTIVE (`research_state/experiment_frontier.json`); latest on-disk session = `session_20261130T103000Z` (grandfathered, predates campaign start `20261130T131500Z`); `vol_oi.required=false` right now and flips true for any session dir with UTC > `20261130T131500Z`; gate `check_handoff_heavywork_gate.py --json` = **PASS (exit 0)**; `next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"**; unit gate `tests.test_next_campaign_status tests.test_volatility_features_splits tests.test_synthetic_boundary_labels tests.test_trackc_panel_window_planner` = **44 tests OK (203.3s)**; ironflow cache re-verified this session: per-month parquet `2025-05..2026-10` (18 months) present for all four datasets with sha256 sidecars, and 2025-05 schemas/coverage re-confirmed (candles 342 coins; funding/OI 198 markets; liquidations 164 markets, sides {long,short}). **Two bottlenecks remain removed: (0) the declared stack is PROVISIONED in `.venv` — the next session reuses `.venv/bin/python`, it does NOT provision; (7) the parquet path is the real per-month layout with verified column contracts (below). No claim changed.**
 
 ---
 
@@ -25,7 +25,7 @@
 
 ## BOTTLENECKS REMOVED (READ FIRST — these are why the next session can finish)
 
-0. **Missing-stack deadlock REMOVED (this session).** The base runner image has NO numpy/pandas/scipy/pyarrow. This session provisioned the DECLARED stack from `requirements.txt` into an out-of-repo `.venv` (`.venv/` is git-ignored, verified). **The next session's first action is to REUSE `.venv/bin/python`, NOT to provision.** Only re-provision if `.venv` is absent: `python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt` (permitted — declared environment, not a new dependency).
+0. **Missing-stack deadlock REMOVED.** The base runner image has NO numpy/pandas/scipy/pyarrow. A prior session provisioned the DECLARED stack from `requirements.txt` into an out-of-repo `.venv` (`.venv/` is git-ignored, verified present this session). **The next session's first action is to REUSE `.venv/bin/python`, NOT to provision.** Only re-provision if `.venv` is absent: `python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt` (permitted — declared environment, not a new dependency).
 
 1. **Stdlib-only blocker removed.** "Independent recompute" = a separate code path, not stdlib-only. The sanctioned stack is numpy + pandas + scipy + pyarrow (`requirements.txt`).
 
@@ -37,9 +37,9 @@
 
 5. **Artifact-count off-by-one fixed.** The gate's `VOL_OI_REQUIRED` tuple is exactly **13 files** (see table). Emit exactly those 13 non-empty files.
 
-6. **False-exhaustion bottleneck removed (prior session, still in force).** `scripts/next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"** via `vol_oi_campaign_status()` (reads rank-0 from `experiment_frontier.json`, reports `active_heavy_work=True` while FCLR-VOL-OI-01 is ACTIVE/READY_EXECUTE and no `session_*/fclr_voloi01_eval_*.json` exists). The status tool is an ally of the heavy-work gate, not an escape hatch.
+6. **False-exhaustion bottleneck removed (still in force).** `scripts/next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"** via `vol_oi_campaign_status()` (reads rank-0 from `experiment_frontier.json`, reports `active_heavy_work=True` while FCLR-VOL-OI-01 is ACTIVE/READY_EXECUTE and no `session_*/fclr_voloi01_eval_*.json` exists). The status tool is an ally of the heavy-work gate, not an escape hatch.
 
-7. **Wrong parquet path + undocumented schema REMOVED (this session).** The prior handoff claimed a single `…/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet`. **That file does not exist.** The real cache is **per-month** `YYYY-MM.parquet` (verified: `2025-05.parquet` … `2026-10.parquet`, sha256 sidecars present). Exact verified column contracts are in the DATA ON DISK table below — read them; do not rediscover.
+7. **Wrong parquet path + undocumented schema REMOVED.** There is NO single `…/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet`. The real cache is **per-month** `YYYY-MM.parquet` (re-verified this session: `2025-05` … `2026-10`, 18 months, sha256 sidecars present). Exact verified column contracts are in the DATA ON DISK table below — read them; do not rediscover.
 
 ---
 
@@ -59,7 +59,7 @@ This is **FCLR-VOL-OI-01** — rank-0, `READY_EXECUTE`, `program_status: ACTIVE`
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **Timestamp (UTC): 2026-12-01T00:21:12Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
+> **Timestamp (UTC): 2026-12-01T00:29:08Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
 
 ### MANDATORY EXECUTION: FCLR-VOL-OI-01 — do this first, in this session
 
@@ -67,7 +67,7 @@ This is **FCLR-VOL-OI-01** — rank-0, `READY_EXECUTE`, `program_status: ACTIVE`
 
 **First actions of the session (run verbatim, do not substitute):**
 ```bash
-# 0. Reuse the PROVISIONED stack (this session provisioned it). Only re-provision if absent.
+# 0. Reuse the PROVISIONED stack (already provisioned). Only re-provision if absent.
 test -x .venv/bin/python || { python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt; }
 # 1. Confirm the status tool surfaces FCLR-VOL-OI-01 as ACTIVE heavy work (NOT "exhausted").
 .venv/bin/python scripts/next_campaign_status.py | tail -6
@@ -101,7 +101,7 @@ Once the 13-artifact package is emitted and the gate passes, **update `research_
 
 ## DATA ON DISK (NO NETWORK, NO DOWNLOADS) — VERIFIED THIS SESSION
 
-**Layout is PER-MONTH:** `research_state/data_cache/ironflow_bulk/<dataset>/YYYY-MM.parquet` (+ `.sha256` sidecar + `.accessed.json`). Months present: `2025-05` … `2026-10`. **There is NO single `2025-05..2026-04.parquet` file** (the prior handoff was wrong). Read all 12 development months `2025-05`..`2026-04` and concatenate.
+**Layout is PER-MONTH:** `research_state/data_cache/ironflow_bulk/<dataset>/YYYY-MM.parquet` (+ `.sha256` sidecar + `.accessed.json`). Months present: `2025-05` … `2026-10` (18 months). **There is NO single `2025-05..2026-04.parquet` file.** Read all 12 development months `2025-05`..`2026-04` and concatenate.
 
 | Dataset | Path pattern | Verified columns (2025-05 sample) | Coverage |
 |---|---|---|---|
@@ -112,9 +112,9 @@ Once the 13-artifact package is emitted and the gate passes, **update `research_
 
 **Join keys (critical):** candles key on `coin` (e.g. `AAVE`); funding / open_interest / liquidations key on `market` (e.g. `AAVE-PERP`). Derive `coin = market.removesuffix('-PERP')` (or `market = coin + '-PERP'`) to join. `liquidations.position_side ∈ {long, short}`; aggregate to per-coin per-hour/day intensity (count, `notional_usd` sum, long/short imbalance) for the "observed-liquidation intensity" features. The **paired OOS panel = intersection** of coins present in all four sources (bounded by the 164 liquidation markets / 198 funding+OI coins — comfortably ≥5 instruments).
 
-Read with **numpy + pandas + pyarrow** from `.venv`. `scripts/fclr_ironflow_bulk.py verify --months 2025-05..2026-04` re-hashes and schema-checks every object (verified: 48 objects, 0 failures); `scripts/check_ironflow_cache_integrity.py` re-hashes the cache.
+Read with **numpy + pandas + pyarrow** from `.venv`. `scripts/fclr_ironflow_bulk.py verify --months 2025-05..2026-04` re-hashes and schema-checks every object; `scripts/check_ironflow_cache_integrity.py` re-hashes the cache.
 
-**Development panel:** 2025-05..2026-04 (18 months, reusable per §14)
+**Development panel:** 2025-05..2026-04 (12 months, reusable per §14)
 **Holdout (SEALED, EXHAUSTED):** 2026-05..2026-10 — opened ONCE for FCLR-001 in session_20261130T103000Z, verdict NOT_SUPPORTED. **DO NOT RE-READ, DO NOT RE-SCORE.**
 
 ---
@@ -152,7 +152,7 @@ Read with **numpy + pandas + pyarrow** from `.venv`. `scripts/fclr_ironflow_bulk
 
 ## HARD CONSTRAINTS (VIOLATION = GATE FAILURE)
 
-1. **No network / no downloads** — all data is cached and sha256-verified (the ONLY network use permitted is provisioning the declared `requirements.txt` stack into `.venv`, per Bottleneck 0; already done this session).
+1. **No network / no downloads** — all data is cached and sha256-verified (the ONLY network use permitted is provisioning the declared `requirements.txt` stack into `.venv`, per Bottleneck 0; already done).
 2. **No paid / credentialed / manual data access**
 3. **No workflow / scheduler / poller additions** (`.github/workflows` is a protected control plane)
 4. **No fabricated provenance or outcomes**
@@ -202,6 +202,6 @@ test -x .venv/bin/python || { python3 -m venv .venv && .venv/bin/python -m pip i
 
 **The confirmatory program is terminal. The ONLY remaining heavy work is FCLR-VOL-OI-01 — testing whether open interest + observed-liquidation intensity features improve broad-panel (342-coin) funding-conditioned volatility forecasts on the development panel. It is the LAST cell.**
 
-The stack is already provisioned in `.venv` (numpy/pandas/scipy/pyarrow) and the cache is verified (48 objects, 0 failures) — **go straight to authoring and running the FCLR-VOL-OI-01 evaluation.** Emit the full 13-artifact VOL_OI package under a fresh `session_<UTC>` (UTC > 20261130T131500Z), reading the per-month parquet cache (`…/<dataset>/YYYY-MM.parquet`, columns in the DATA ON DISK table) with numpy/pandas/pyarrow. The gate will reject any session that does not, and the status tool explicitly reports FCLR-VOL-OI-01 as ACTIVE heavy work — there is no "exhausted" message to hide behind. After it resolves, mark the frontier COMPLETED and stop — do not manufacture a successor campaign. All other paths are closed, exhausted, or blocked on external conditions no agent can satisfy.
+The stack is already provisioned in `.venv` (numpy/pandas/scipy/pyarrow) and the cache is verified (per-month parquet, 18 months, sha256 sidecars) — **go straight to authoring and running the FCLR-VOL-OI-01 evaluation.** Emit the full 13-artifact VOL_OI package under a fresh `session_<UTC>` (UTC > 20261130T131500Z), reading the per-month parquet cache (`…/<dataset>/YYYY-MM.parquet`, columns in the DATA ON DISK table) with numpy/pandas/pyarrow. The gate will reject any session that does not, and the status tool explicitly reports FCLR-VOL-OI-01 as ACTIVE heavy work — there is no "exhausted" message to hide behind. After it resolves, mark the frontier COMPLETED and stop — do not manufacture a successor campaign. All other paths are closed, exhausted, or blocked on external conditions no agent can satisfy.
 
 **Do not idle. Do not run audits only. Do not re-run terminal endpoints. Do not re-derive the Gate-4 reopen conditions. Execute FCLR-VOL-OI-01, then conclude.**
