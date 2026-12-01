@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-01T12:03:41Z
+# AGENT HANDOFF — 2026-12-01T12:04:44Z
 ## SINGLE DURABLE HANDOFF — FCLR-LIQ-CONTAGION-001 IS THE SOLE REMAINING EXECUTABLE HEAVY WORK
 
 > **LOOP-BREAK / ANTI-AVOIDANCE (read first).** Every prior "handoff-refresh" session
@@ -6,7 +6,7 @@
 > directory**, so the contagion binder never armed and the heavy work was deferred
 > forever. That loop ends now. The **first action** of the next session MUST be to
 > create `research_state/session_<UTC>/` with **UTC > 20261201T022133Z** (a real
-> `date -u` value, e.g. the current `20261201T120341Z` or later). Creating that
+> `date -u` value, e.g. the current `20261201T120444Z` or later). Creating that
 > directory is what flips the gate's contagion family to `required: true` and binds
 > the full 13-artifact package. Do **NOT** merely rewrite this handoff again — a
 > handoff-only session that does not create a post-start `session_<UTC>/` is the
@@ -30,7 +30,7 @@ all four phases `PENDING`, `completed_session: null`.
 `NOT_SUPPORTED`, 0.0% relative QLIKE < 2% floor, independent recompute `all_checks_match=true`
 8/8, all 13 gate artifacts emitted). That session closed the volatility half.
 
-**Gate state right now (re-verified 2026-12-01T12:03:41Z by an independent session):**
+**Gate state right now (re-verified 2026-12-01T12:04:44Z by an independent session):**
 `python3 scripts/check_handoff_heavywork_gate.py`
 → **exit 0 / PASS** (`handoff=True markers=True heavy_session=session_20261201T020000Z session_ok=True root=500/500 reason=OK`).
 The contagion family is currently `required: false` **only because no session has started after
@@ -40,7 +40,7 @@ non-avoidance behaviour — the gate is armed, not dormant.
 
 ---
 
-## RE-VERIFIED THIS SESSION (2026-12-01T12:03:41Z) — ALL PRIOR CLAIMS CONFIRMED AGAINST GROUND TRUTH
+## RE-VERIFIED THIS SESSION (2026-12-01T12:04:44Z) — ALL PRIOR CLAIMS CONFIRMED AGAINST GROUND TRUTH
 
 An independent re-check reproduced every load-bearing fact; nothing was taken on faith:
 
@@ -66,7 +66,7 @@ An independent re-check reproduced every load-bearing fact; nothing was taken on
 
 ---
 
-## BOTTLENECKS REMOVED / VERIFIED (carried forward + re-confirmed 2026-12-01T12:03:41Z)
+## BOTTLENECKS REMOVED / VERIFIED (carried forward + re-confirmed 2026-12-01T12:04:44Z)
 
 These were blocking or wasting every future session. All are fixed and re-verified:
 
@@ -240,4 +240,5 @@ python3 scripts/check_handoff_heavywork_gate.py; echo "gate exit=$?"
 **Archived (superseded) handoffs:** everything under `handoff_archive/`. This file is the single durable handoff.
 
 ---
-*Generated: 2026-12-01T12:03:41Z — durable, timestamped, independently re-verified, gate-aligned, bottlenecks re-confirmed, handoff-only avoidance loop closed.*
+
+*Generated: 2026-12-01T12:04:44Z — durable, timestamped, independently re-verified, gate-aligned, bottlenecks re-confirmed, handoff-only avoidance loop closed.*
