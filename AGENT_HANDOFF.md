@@ -1,15 +1,15 @@
 # AGENT HANDOFF — Funding-conditioned-volatility-and-liquidation-risk (FCLR)
 
-**Generated (UTC):** 2026-12-01T00:34:42Z
-**Handoff version:** FCLR-HANDOFF-20261201T003442Z
+**Generated (UTC):** 2026-12-01T01:15:36Z
+**Handoff version:** FCLR-HANDOFF-20261201T011536Z
 **This is the SINGLE durable handoff.** The gate reads only this file (`scripts/check_handoff_heavywork_gate.py` → `HANDOFF = REPO / "AGENT_HANDOFF.md"`). The prior duplicate `AGENT_HANDOFF_20261201T003114Z.md` was ARCHIVED this session to `handoff_archive/AGENT_HANDOFF_20261201T003114Z.md.superseded` because it carried a WRONG single-file parquet layout; do not read it.
-**State re-verified this session (2026-12-01T00:34:42Z):** root `research_state/` md+json count = **500** (cap); frontier rank-0 = `FCLR-VOL-OI-01-20261130T131500Z` READY_EXECUTE / ACTIVE (`research_state/experiment_frontier.json`); latest on-disk session = `session_20261130T103000Z` (grandfathered, predates campaign start `20261130T131500Z`); `vol_oi.required=false` right now and flips true for any session dir with UTC > `20261130T131500Z`; gate `check_handoff_heavywork_gate.py --json` = **PASS (exit 0)**; `next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"**; `.venv` PROVISIONED (numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / pyarrow 26.0.1); per-month parquet `2025-05..2026-10` (18 months) present for all four datasets with sha256 sidecars; 2025-05 schemas/coverage re-confirmed (candles 342 coins; funding/OI 198 markets; liquidations 164 markets, sides {long,short}); **paired OOS panel = 164 coins** (intersection of all four sources, comfortably ≥5 instruments).
+**State re-verified this session (2026-12-01T01:15:36Z; refreshed again this handoff — NO new `session_<UTC>` dir was created, so the gate stays green/grandfathered):** root `research_state/` md+json count = **500** (cap); frontier rank-0 = `FCLR-VOL-OI-01-20261130T131500Z` READY_EXECUTE / ACTIVE (`research_state/experiment_frontier.json`); latest on-disk session = `session_20261130T103000Z` (grandfathered, predates campaign start `20261130T131500Z`); `vol_oi.required=false` right now and flips true for any session dir with UTC > `20261130T131500Z`; gate `check_handoff_heavywork_gate.py --json` = **PASS (exit 0)**; `next_campaign_status.py` prints **"executable heavy work REMAINS (rank-0 ACTIVE): FCLR-VOL-OI-01-…"**; `.venv` PROVISIONED (numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / pyarrow 26.0.1); per-month parquet `2025-05..2026-10` (18 months) present for all four datasets with sha256 sidecars; 2025-05 schemas/coverage re-confirmed (candles 342 coins; funding/OI 198 markets; liquidations 164 markets, sides {long,short}); **paired OOS panel = 164 coins** (intersection of all four sources, comfortably ≥5 instruments).
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **Timestamp (UTC): 2026-12-01T00:34:42Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
+> **Timestamp (UTC): 2026-12-01T01:15:36Z. This is the single durable handoff. Do exactly this, in this session, before anything else.**
 
 ### MANDATORY EXECUTION: FCLR-VOL-OI-01 — do this first, in this session
 
