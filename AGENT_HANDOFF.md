@@ -1,16 +1,16 @@
-# AGENT HANDOFF — 2026-12-01T15:16:07Z
+# AGENT HANDOFF — 2026-12-02T07:45:01Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** This file (`AGENT_HANDOFF.md`) is the SINGLE source of truth. Every prior handoff — including `handoff_archive/AGENT_HANDOFF_20261201T151000Z.md` and any message that claimed `CLOSED_TERMINAL` / "program complete" / "no executable work" / "verify green and stop" — is SUPERSEDED and MUST NOT be followed. Do not create a second root handoff; do not write `AGENT_HANDOFF_<UTC>.md` at the repo root.
 
-> **HEAVY WORK IS MANDATORY AND MACHINE-ENFORCED.** A new focus campaign, **FCLR-JOINT-STRESS-REGIME-01-20261201T160000Z**, is now bound by `scripts/check_handoff_heavywork_gate.py`. Any session directory created AFTER `20261201T160000Z` that does not emit the full artifact set below will make the gate **FAIL (exit 1)**. "Verify the gate is green and stop" is no longer a valid completion path — it is exactly the escape hatch this handoff removes.
+> **HEAVY WORK IS MANDATORY AND MACHINE-ENFORCED.** The active focus campaign is **FCLR-JOINT-STRESS-REGIME-01-20261201T160000Z**, bound by `scripts/check_handoff_heavywork_gate.py` (binder `JOINT_STRESS_REGIME`, required prefix `fclr_jointstress01_`, start `20261201T160000Z`). It is ANNOUNCED and NOT YET EXECUTED. Any session directory created AFTER `20261201T160000Z` that does not emit the full artifact set below will make the gate **FAIL (exit 1)**. "Verify the gate is green and stop" is not a valid completion path — that is exactly the escape hatch this handoff removes.
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp (UTC):** 2026-12-01T15:16:07Z
+**Timestamp (UTC):** 2026-12-02T07:45:01Z
 **Campaign:** `FCLR-JOINT-STRESS-REGIME-01-20261201T160000Z`
-**Mandate:** Execute the heavy confirmatory test below on the frozen on-disk panel. Do not idle, do not re-run any sealed campaign, do not threshold-shop, do not relabel exploratory as confirmatory. Produce the artifacts; the gate enforces it.
+**Mandate:** Execute the heavy confirmatory test below on the frozen on-disk panel. Do not idle, do not re-run any sealed campaign, do not threshold-shop, do not relabel exploratory as confirmatory, do not stop at a prereg or a trigger check. Produce the full artifact set under ONE fresh `research_state/session_<UTC>/`; the gate enforces it.
 
 ### The one repo-name frontier never tested: the JOINT (volatility ∧ liquidation) stress-REGIME TRANSITION
 
@@ -51,6 +51,7 @@ trigger_check_<UTC>.json
 - `prereg` MUST be frozen (written) BEFORE any outcome is computed and must hash-bind the panel + the 70th-percentile thresholds + the split boundaries.
 - `recompute` MUST be an INDEPENDENT stdlib re-implementation (different code path: e.g. IRLS vs SGD, groupby vs named-agg) that reproduces `all_checks_match=true`.
 - `trigger_check` MUST be a non-empty JSON (inert is fine; it records that no external reopen trigger fired).
+- Record the created `session_<UTC>` id in THIS handoff before ending, or the gate reports `HANDOFF_STALE_LATEST_SESSION`.
 
 ### Data (already on disk, unauthenticated, no network needed)
 
@@ -58,37 +59,49 @@ trigger_check_<UTC>.json
 - Sealed holdout `2026-05..2026-10` stays SEALED — do not open it for this campaign.
 - Read the parquet with `numpy/pandas/scipy/pyarrow` (see `requirements.txt`). "Independent stdlib recompute" means a second separate implementation of the feature/split/metric code path, not a ban on the parquet reader.
 
+### Definition of done for the next session
+
+1. Fresh `research_state/session_<UTC>/` created with all 13 artifacts above, none zero-byte.
+2. `python3 scripts/check_handoff_heavywork_gate.py` → exit 0 with `joint_stress_regime.required=true` and `pass=true`.
+3. This handoff updated to record the new `session_<UTC>` id as the latest, with the NOT_SUPPORTED/SUPPORTED verdict and a refreshed next-frontier note.
+
 ---
 
 ## STATE SNAPSHOT (authoritative: repo + gate, not prose)
 
 | Rank | Campaign | Status | Verdict |
 |------|----------|--------|---------|
-| **0 (NEW)** | **FCLR-JOINT-STRESS-REGIME-01-20261201T160000Z** | **ANNOUNCED — heavy work DUE next session** | (to be produced) |
+| **0 (ACTIVE)** | **FCLR-JOINT-STRESS-REGIME-01-20261201T160000Z** | **ANNOUNCED — heavy work DUE next session** | (to be produced) |
 | 1 | FCLR-LIQ-CONTAGION-001@20261201T022133Z | COMPLETED_VALIDATED | NOT_SUPPORTED |
 | 2 | FCLR-VOL-OI-01 | COMPLETED_VALIDATED | NOT_SUPPORTED |
 | 3+ | All FCLR-VOL-*, FCLR-LIVE-ARCHIVE-01..08, FCLR-FINAL-HOLDOUT-01 | COMPLETED_VALIDATED | NOT_SUPPORTED |
 
-**Last completed heavy session (do NOT re-run):** `session_20261201T141300Z` — FCLR-LIQ-CONTAGION-001 forecast-skill, NOT_SUPPORTED, all 12 gate artifacts present.
+**Last completed heavy session (do NOT re-run):** `session_20261201T141300Z` — FCLR-LIQ-CONTAGION-001 forecast-skill, NOT_SUPPORTED, full 12-artifact gate set present (`fclr_liq_contagion01_*` + `evidence_audit` + `trigger_check`).
 
 ---
 
 ## BOTTLENECKS REMOVED THIS HANDOFF
 
-1. **Root churn cap breach (502 > 500)** — the gate was FAILING at HEAD. Archived 14 zero-reference archival files (old evaluation summaries, coverage audits, source probes) into `research_state/archive_20261201T151500Z/`. Root count now **488/500**. The cap has headroom again.
-2. **Two contradictory root handoffs** (`AGENT_HANDOFF.md` "complete" vs `AGENT_HANDOFF_20261201T151000Z.md` "CLOSED_TERMINAL") — the duplicate is archived to `handoff_archive/`; this file is the sole authority.
-3. **The "verify green and stop" idle escape hatch** — both prior handoffs told future agents to verify and stop, which would let them dodge heavy work forever. Removed: a new gate binder (`FCLR-JOINT-STRESS-REGIME`) fails closed for any post-`20261201T160000Z` session that lacks the artifact set.
-4. **Single-variable framing of "volatility"** — prior arms tested only one volatility estimand at a time; the joint vol∧liq regime transition honors BOTH halves of the repo name and is a distinct outcome family, so it is not a re-run of a terminal endpoint.
+1. **Stale handoff timestamp** — prior durable handoff was generated `2026-12-01T15:16:07Z`; refreshed to `2026-12-02T07:45:01Z` with a single unambiguous active campaign so the next session has a clear, current directive.
+2. **Unexecuted campaign could be mistaken for "done"** — the joint-stress campaign was announced but never run; this handoff restates it as the rank-0 ACTIVE task with a concrete definition of done, so it cannot be skipped as "already handled".
+3. **Root churn cap headroom** — root is 488/500. The joint-stress artifacts go under `session_<UTC>/`, not root, so the cap is not consumed by the heavy work. Do not add root-level `research_state/*.md|*.json`.
+4. **The "verify green and stop" idle escape hatch** — remains removed: the gate fails closed for any post-`20261201T160000Z` session lacking the `fclr_jointstress01_` artifact set.
 
 ---
 
 ## VERIFIED
 
 ```bash
-python3 scripts/check_handoff_heavywork_gate.py          # exit 0, PASS (root 488/500)
-python3 scripts/next_campaign_status.py                   # exhaustion of prior 3-block framing
-ls research_state/session_20261201T141300Z/              # 12 fclr_liq_contagion01_* artifacts (prior heavy session)
+python3 scripts/check_handoff_heavywork_gate.py          # exit 0, PASS (root 488/500, heavy=session_20261201T141300Z)
+python3 scripts/next_campaign_status.py                   # prior 3-block framing exhausted; joint-stress is the open frontier
+ls research_state/session_20261201T141300Z/              # 12 fclr_liq_contagion01_* artifacts (prior heavy session, do not re-run)
 ```
+
+---
+
+## POST-JOINT-STRESS QUEUE (for the session AFTER joint-stress closes — do NOT bind yet)
+
+If FCLR-JOINT-STRESS-REGIME-01 returns NOT_SUPPORTED (the expected publishable null), the next repo-name frontier is a **funding-conditioned JOINT tail-severity / joint-exceedance magnitude** study (continuous joint tail dependence between funding-conditioned volatility and liquidation intensity, e.g. conditional joint-exceedance probability and tail-dependence coefficient), on the same frozen development panel, behind a fresh outcome-blind prereg. Announce it as the next campaign ONLY in the session that runs after joint-stress has produced its verdict; do not stack a second started campaign on top of an unexecuted one.
 
 ---
 
@@ -106,9 +119,9 @@ ls research_state/session_20261201T141300Z/              # 12 fclr_liq_contagion
 
 ## VERDICT
 
-The prior single-half estimands returned a valid, publishable **null**. The program is NOT "done": the joint funding-conditioned volatility∧liquidation stress-regime transition has never been tested. That is the next heavy campaign, and the gate now makes it unavoidable.
+The prior single-half estimands returned a valid, publishable **null**. The program is NOT "done": the joint funding-conditioned volatility∧liquidation stress-regime transition has never been tested. That is the next heavy campaign, and the gate makes it unavoidable.
 
 ---
 
-*Handoff generated: 2026-12-01T15:16:07Z*
-*Gate enforcer: scripts/check_handoff_heavywork_gate.py — new binder FCLR-JOINT-STRESS-REGIME-(\d+)-(\d{8}T\d{6}Z), prefix `fclr_jointstress01_`, start 20261201T160000Z (current session grandfathered).*
+*Handoff generated: 2026-12-02T07:45:01Z*
+*Gate enforcer: scripts/check_handoff_heavywork_gate.py — binder FCLR-JOINT-STRESS-REGIME-(\d+)-(\d{8}T\d{6}Z), prefix `fclr_jointstress01_`, start 20261201T160000Z (sessions predating start, incl. session_20261201T141300Z, grandfathered).*
