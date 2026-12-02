@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-02T07:55:17Z
+# AGENT HANDOFF — 2026-12-02T08:45:13Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** This file (`AGENT_HANDOFF.md`) is the SINGLE source of truth. Every prior handoff — including `handoff_archive/AGENT_HANDOFF_20261201T151000Z.md` and any message that claimed `CLOSED_TERMINAL` / "program complete" / "no executable work" / "verify green and stop" — is SUPERSEDED and MUST NOT be followed. Do not create a second root handoff; do not write `AGENT_HANDOFF_<UTC>.md` at the repo root.
 
@@ -8,7 +8,7 @@
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp (UTC):** 2026-12-02T07:55:17Z
+**Timestamp (UTC):** 2026-12-02T08:45:13Z
 **Campaign:** `FCLR-JOINT-STRESS-REGIME-01-20261201T160000Z`
 **Mandate:** Execute the heavy confirmatory test below on the frozen on-disk panel. Do not idle, do not re-run any sealed campaign, do not threshold-shop, do not relabel exploratory as confirmatory, do not stop at a prereg or a trigger check. Produce the full artifact set under ONE fresh `research_state/session_<UTC>/`; the gate enforces it.
 
@@ -123,5 +123,5 @@ The prior single-half estimands returned a valid, publishable **null**. The prog
 
 ---
 
-*Handoff generated: 2026-12-02T07:55:17Z*
+*Handoff generated: 2026-12-02T08:45:13Z*
 *Gate enforcer: scripts/check_handoff_heavywork_gate.py — binder FCLR-JOINT-STRESS-REGIME-(\d+)-(\d{8}T\d{6}Z), prefix `fclr_jointstress01_`, start 20261201T160000Z (sessions predating start, incl. session_20261201T141300Z, grandfathered).*
