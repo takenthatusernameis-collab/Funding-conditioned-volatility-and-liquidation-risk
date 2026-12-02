@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-02T08:45:13Z
+# AGENT HANDOFF — 2026-12-02T08:47:45Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Durable handoff:** This file (`AGENT_HANDOFF.md`) is the SINGLE source of truth. Every prior handoff — including `handoff_archive/AGENT_HANDOFF_20261201T151000Z.md` and any message that claimed `CLOSED_TERMINAL` / "program complete" / "no executable work" / "verify green and stop" — is SUPERSEDED and MUST NOT be followed. Do not create a second root handoff; do not write `AGENT_HANDOFF_<UTC>.md` at the repo root.
 
@@ -8,7 +8,7 @@
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp (UTC):** 2026-12-02T08:45:13Z
+**Timestamp (UTC):** 2026-12-02T08:47:45Z
 **Campaign:** `FCLR-JOINT-STRESS-REGIME-01-20261201T160000Z`
 **Mandate:** Execute the heavy confirmatory test below on the frozen on-disk panel. Do not idle, do not re-run any sealed campaign, do not threshold-shop, do not relabel exploratory as confirmatory, do not stop at a prereg or a trigger check. Produce the full artifact set under ONE fresh `research_state/session_<UTC>/`; the gate enforces it.
 
@@ -82,7 +82,7 @@ trigger_check_<UTC>.json
 
 ## BOTTLENECKS REMOVED THIS HANDOFF
 
-1. **Stale handoff timestamp** — prior durable handoff was generated `2026-12-01T15:16:07Z`; refreshed to `2026-12-02T07:55:17Z` with a single unambiguous active campaign so the next session has a clear, current directive.
+1. **Stale handoff timestamp** — prior durable handoff was generated `2026-12-02T08:45:13Z`; refreshed to `2026-12-02T08:47:45Z` with a single unambiguous active campaign so the next session has a clear, current directive.
 2. **Unexecuted campaign could be mistaken for "done"** — the joint-stress campaign was announced but never run; this handoff restates it as the rank-0 ACTIVE task with a concrete definition of done, so it cannot be skipped as "already handled".
 3. **Root churn cap headroom** — root is 488/500. The joint-stress artifacts go under `session_<UTC>/`, not root, so the cap is not consumed by the heavy work. Do not add root-level `research_state/*.md|*.json`.
 4. **The "verify green and stop" idle escape hatch** — remains removed: the gate fails closed for any post-`20261201T160000Z` session lacking the `fclr_jointstress01_` artifact set.
@@ -123,5 +123,5 @@ The prior single-half estimands returned a valid, publishable **null**. The prog
 
 ---
 
-*Handoff generated: 2026-12-02T08:45:13Z*
+*Handoff generated: 2026-12-02T08:47:45Z*
 *Gate enforcer: scripts/check_handoff_heavywork_gate.py — binder FCLR-JOINT-STRESS-REGIME-(\d+)-(\d{8}T\d{6}Z), prefix `fclr_jointstress01_`, start 20261201T160000Z (sessions predating start, incl. session_20261201T141300Z, grandfathered).*
