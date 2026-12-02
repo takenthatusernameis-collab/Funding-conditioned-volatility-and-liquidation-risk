@@ -1,0 +1,95 @@
+{
+  "campaign": "FCLR-JOINT-STRESS-REGIME-01-20261201T160000Z",
+  "session_utc": "20261202T085000Z",
+  "session_id": "session_20261202T085000Z",
+  "generated_utc": "2026-12-02T08:50:07Z",
+  "registry_type": "preregistration",
+  "frozen_before_outcomes": true,
+  "outcome_data_inspected_before_freeze": false,
+  "prereg_status": "FROZEN",
+  "estimand": {
+    "name": "joint funding-conditioned volatility AND liquidation stress-regime transition",
+    "description": "For each coin-hour on the frozen ironflow_bulk development panel, joint stress-regime indicator S_t = 1 iff BOTH: (1) next-24h realized variance RV_{t+24} exceeds train-only 70th percentile (top-tercile volatility stress), AND (2) next-1h observed liquidation intensity LIQ_{t+1} exceeds train-only 70th percentile (top-tercile liquidation stress).",
+    "distinct_from": "marginal QLIKE, single-variable tail exceedance, cross-sectional rank-IC, network contagion, modeled breach, calibration"
+  },
+  "universe": {
+    "panel": "research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet",
+    "coverage_utc": "2025-05-01 .. 2026-04-30",
+    "n_coins": 342,
+    "datasets": ["candles_1h","funding","open_interest","liquidations"]
+  },
+  "panel_hash": {
+    "combined_panel_sha256": "d1f948e7f30d833e0ca84b095fda7adf5b88cf92f7f68af23a4c033724200580",
+    "n_hash_objects": 48,
+    "source_registry": "research_state/session_20261202T085000Z/fclr_jointstress01_source_registry_20261202T085000Z.json"
+  },
+  "features": {
+    "b1": ["rv_lag1", "rv_lag24"],
+    "c2": ["rv_lag1","rv_lag24","funding_signed","abs_funding","premium","ema_dist","oi_change","liq_lag1"],
+    "note": "All features computed with information available at forecast timestamp t (causal, train-only standardization)."
+  },
+  "target": {
+    "rv_next24": "next-24h realized variance (sum of squared log mark-price returns over t+1..t+24)",
+    "liq_next1": "next-1h observed liquidation intensity (sum notional_usd over t+1)",
+    "S_t": "1 iff RV_{t+24} > train_70th AND LIQ_{t+1} > train_70th"
+  },
+  "thresholds": {
+    "type": "train-only 70th percentile",
+    "tercile": 0.70,
+    "rv_threshold": "frozen at train time (computed from train panel only)",
+    "liq_threshold": "frozen at train time (computed from train panel only)"
+  },
+  "split": {
+    "type": "walk-forward chronological",
+    "train": ["2025-05-01T00:00:00Z", "2025-08-31T23:00:00Z"],
+    "test_blocks": [
+      ["2025-09-01T00:00:00Z", "2025-09-30T23:00:00Z"],
+      ["2025-10-01T00:00:00Z", "2025-10-31T23:00:00Z"],
+      ["2025-11-01T00:00:00Z", "2025-11-30T23:00:00Z"]
+    ],
+    "purge_embargo_h": 48,
+    "non_overlapping": true,
+    "expanding_train": false,
+    "sealed_holdout": "2026-05 .. 2026-10 (NOT OPENED)"
+  },
+  "models": {
+    "b1": "logistic regression of S_t on lagged RV terms only (no funding/OI/liq), numpy IRLS, train-only standardization",
+    "c2": "logistic regression of S_t on lagged RV + signed funding + |funding| + mark/index premium + mark/EMA24 distance + OI change + lagged liq intensity, numpy IRLS, train-only standardization"
+  },
+  "metrics": {
+    "primary": "out-of-sample Brier score on S_t",
+    "secondary": "log-loss on S_t",
+    "inference": "paired block-bootstrap 95% CI over chronological test blocks (2000 replicates, deterministic seed); Holm FWER across declared family (3 test blocks)"
+  },
+  "materiality_floor": {
+    "threshold": 0.02,
+    "definition": "relative Brier reduction (baseline - candidate) / baseline >= 2% on out-of-sample test span",
+    "frozen_before_outcomes": true,
+    "never_relaxed_after_outcomes": true
+  },
+  "verdict_rule": {
+    "SUPPORTED": "materiality_floor_met AND bootstrap_95%_CI_excludes_0 AND holm_adjusted_significance",
+    "NOT_SUPPORTED": "floor NOT met OR CI includes 0 OR Holm not significant",
+    "note": "A NOT_SUPPORTED verdict is a valid, publishable negative result."
+  },
+  "multiplicity": {
+    "method": "Holm step-down",
+    "family": "3 test blocks x primary contrast (C2 vs B1)"
+  },
+  "independent_recompute": {
+    "required": true,
+    "code_path": "different from canonical eval (scipy.optimize L-BFGS-B logistic + named-agg groupby + numpy percentile thresholds)",
+    "acceptance": "all_checks_match=true (headline metrics match within tolerance)"
+  },
+  "trigger_check": {
+    "required": true,
+    "description": "non-empty JSON recording that no external reopen trigger fired (inert)"
+  },
+  "prohibitions": [
+    "Do NOT re-run any sealed/terminal campaign",
+    "Do NOT re-open the sealed 2026-05..2026-10 holdout",
+    "Do NOT threshold-shop after outcomes",
+    "Do NOT relabel exploratory as confirmatory",
+    "Do NOT add root-level research_state/*.md|*.json (root cap 500)"
+  ]
+}

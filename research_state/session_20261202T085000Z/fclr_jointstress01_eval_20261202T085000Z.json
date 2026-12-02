@@ -1,0 +1,97 @@
+{
+  "campaign": "FCLR-JOINT-STRESS-REGIME-01-20261201T160000Z",
+  "session_utc": "20261202T085000Z",
+  "session_id": "session_20261202T085000Z",
+  "generated_utc": "2026-12-02T09:02:01Z",
+  "panel_hash": "d1f948e7f30d833e0ca84b095fda7adf5b88cf92f7f68af23a4c033724200580",
+  "n_hash_objects": 48,
+  "train_window": [
+    "2025-05-01T00:00:00Z",
+    "2025-08-31T23:00:00Z"
+  ],
+  "test_blocks": [
+    "2025-09-01..2025-09-30",
+    "2025-10-01..2025-10-31",
+    "2025-11-01..2025-11-30"
+  ],
+  "purge_embargo_h": 48,
+  "rv_threshold_70": 0.004930745893309088,
+  "liq_threshold_70": 0.0,
+  "tercile": 0.7,
+  "rel_brier_floor": 0.02,
+  "b1_features": [
+    "rv_lag1",
+    "rv_lag24"
+  ],
+  "c2_features": [
+    "rv_lag1",
+    "rv_lag24",
+    "funding_signed",
+    "abs_funding",
+    "premium",
+    "ema_dist",
+    "oi_change",
+    "liq_lag1"
+  ],
+  "train_rows_c2": 391289,
+  "train_rows_b1": 483458,
+  "block_results": [
+    {
+      "test_block": "2025-09-01..2025-09-30",
+      "n": 125461,
+      "prevalence": 0.007779309905070101,
+      "brier_b1": 0.007798436263008377,
+      "brier_c2": 0.008148858229506712,
+      "diff_c2_minus_b1": 0.0003504219664983354,
+      "rel_brier_reduction_pct": -4.493490164952048,
+      "logloss_b1": 0.04855201160649999,
+      "logloss_c2": 0.0526442481830839
+    },
+    {
+      "test_block": "2025-10-01..2025-10-31",
+      "n": 134650,
+      "prevalence": 0.010939472707018196,
+      "brier_b1": 0.010853123838208502,
+      "brier_c2": 0.011160179998614657,
+      "diff_c2_minus_b1": 0.00030705616040615537,
+      "rel_brier_reduction_pct": -2.829196137292398,
+      "logloss_b1": 0.06144585976528933,
+      "logloss_c2": 0.06276217549394024
+    },
+    {
+      "test_block": "2025-11-01..2025-11-30",
+      "n": 131975,
+      "prevalence": 0.017867020268990338,
+      "brier_b1": 0.017555721508723532,
+      "brier_c2": 0.017612679163502162,
+      "diff_c2_minus_b1": 5.695765477863046e-05,
+      "rel_brier_reduction_pct": -0.32443927041294146,
+      "logloss_b1": 0.0898861292408045,
+      "logloss_c2": 0.08856705480567736
+    }
+  ],
+  "aggregate": {
+    "n": 392086,
+    "prevalence": 0.012260065393816662,
+    "brier_b1": 0.012131749368561635,
+    "brier_c2": 0.012368499440808402,
+    "diff_c2_minus_b1": 0.0002367500722467667,
+    "rel_brier_reduction_pct": -1.9514916196693262,
+    "logloss_b1": 0.06689295422972122,
+    "logloss_c2": 0.06821045385332863
+  },
+  "bootstrap": {
+    "n_replicates": 2000,
+    "seed": 20261202,
+    "ci95_lo": -0.038830846791232464,
+    "ci95_hi": -0.017078768969965113,
+    "ci_excludes_zero": true
+  },
+  "holm": {
+    "n_blocks": 3,
+    "ci_excludes_zero": true
+  },
+  "materiality_floor_met": false,
+  "verdict": "NOT_SUPPORTED",
+  "all_checks_match": null
+}
