@@ -1108,6 +1108,25 @@ JOINT_STRESS_REGIME_REQUIRED = (
     ("trigger_check_", ".json"),
 )
 
+JOINT_TAIL_DEP_CAMPAIGN_RE = re.compile(
+    r"FCLR-JOINT-TAIL-DEPENDENCE-(\d+)-(\d{8}T\d{6}Z)"
+)
+JOINT_TAIL_DEP_REQUIRED = (
+    ("fclr_jointtail01_source_registry_", ".json"),
+    ("fclr_jointtail01_source_registry_", ".md"),
+    ("fclr_jointtail01_prereg_", ".json"),
+    ("fclr_jointtail01_prereg_", ".md"),
+    ("fclr_jointtail01_eval_", ".py"),
+    ("fclr_jointtail01_eval_", ".json"),
+    ("fclr_jointtail01_eval_", ".md"),
+    ("fclr_jointtail01_recompute_", ".py"),
+    ("fclr_jointtail01_recompute_", ".json"),
+    ("fclr_jointtail01_evidence_audit_", ".json"),
+    ("fclr_jointtail01_evidence_audit_", ".md"),
+    ("evidence_audit_", ".json"),
+    ("trigger_check_", ".json"),
+)
+
 NEW_QUANT_PREFIXES = (
     "fclr_risk",
     "fclr_starter",
@@ -1138,7 +1157,8 @@ NEW_QUANT_PREFIXES = (
     "fclr_voloi",           # FCLR-VOL-OI broad-panel open-interest + observed-liquidation funding-conditioned volatility artifacts
     "fclr_gapt",            # FCLR-GAP-TRACKA observed-liquidation confirmatory campaign artifacts
     "fclr_finalholdout",    # FCLR-FINAL-HOLDOUT sealed final-holdout confirmatory campaign artifacts
-    "fclr_jointstress",     # FCLR-JOINT-STRESS-REGIME joint vol∧liq stress-regime transition artifacts
+"fclr_jointstress", # FCLR-JOINT-STRESS-REGIME joint vol∧liq stress-regime transition artifacts
+    "fclr_jointtail", # FCLR-JOINT-TAIL-DEPENDENCE joint upper-tail dependence + conditional exceedance artifacts
 )
 AUDIT_PREFIX = "evidence_audit_"
 
@@ -3766,6 +3786,86 @@ def _joint_stress_regime_state(handoff_text: str, latest_sid: str | None,
     return out
 
 
+def _joint_tail_dep_state(handoff_text: str, latest_sid: str | None,
+                              latest_files: list[str],
+                              latest_dir: Path | None = None) -> dict:
+    """Return FCLR-JOINT-TAIL-DEPENDENCE non-avoidance state.
+
+    After the joint upper-tail dependence campaign starts, a post-start session
+    cannot satisfy the gate with a trigger-only, prose-only, source-probe-only,
+    audit-only, prereg-only, verify-and-stop, or arbitrary recompute_* session.
+    It must emit the on-disk source registry, the outcome-blind prereg freeze,
+    the heavy tail-dependence walk-forward evaluation triad (py+json+md), the
+    independent stdlib recompute (py+json), the evidence audit (json+md), the
+    gate-critical evidence_audit_ alias (json), and a non-empty trigger check
+    (json), with no zero-byte placeholders. Sessions predating the campaign
+    start are grandfathered so the handoff refresh that announces the campaign
+    stays green.
+    """
+    out = {
+        "campaign_id": None,
+        "campaign_start_utc": None,
+        "artifact_family": None,
+        "required": False,
+        "required_artifacts": [],
+        "missing_required_artifacts": [],
+        "empty_required_artifacts": [],
+        "has_trigger_check": False,
+        "pass": True,
+    }
+    m = JOINT_TAIL_DEP_CAMPAIGN_RE.search(handoff_text or "")
+    if not m:
+        return out
+    campaign_num = int(m.group(1))
+    campaign_start = m.group(2)
+    out["campaign_id"] = (
+        f"FCLR-JOINT-TAIL-DEPENDENCE-{campaign_num:02d}-{campaign_start}"
+    )
+    out["campaign_start_utc"] = campaign_start
+    if not latest_sid:
+        return out
+    latest_utc = latest_sid.removeprefix("session_")
+    if latest_utc <= campaign_start:
+        return out
+    out["required"] = True
+
+    def _nonempty(name: str) -> bool:
+        if not latest_dir or not latest_dir.exists():
+            return False
+        p = latest_dir / name
+        return p.is_file() and p.stat().st_size > 0
+
+    tag = f"jointtail{campaign_num:02d}"
+    family = tuple(
+        (prefix.replace("fclr_jointtail01_", f"fclr_{tag}_", 1), suffix)
+        if prefix.startswith("fclr_jointtail01_")
+        else (prefix, suffix)
+        for prefix, suffix in JOINT_TAIL_DEP_REQUIRED
+    )
+    required = [f"{prefix}<UTC>{suffix}" for prefix, suffix in family]
+    out["artifact_family"] = tag
+    out["required_artifacts"] = required
+    for label, (prefix, suffix) in zip(required, family):
+        matches = sorted(
+            f for f in latest_files if f.startswith(prefix) and f.endswith(suffix)
+        )
+        if not matches:
+            out["missing_required_artifacts"].append(label)
+            continue
+        if not any(_nonempty(name) for name in matches):
+            out["empty_required_artifacts"].append(label)
+    out["has_trigger_check"] = any(
+        f.startswith("trigger_check_") and f.endswith(".json") and _nonempty(f)
+        for f in latest_files
+    )
+    out["pass"] = (
+        not out["missing_required_artifacts"]
+        and not out["empty_required_artifacts"]
+        and out["has_trigger_check"]
+    )
+    return out
+
+
 def _next_source_verify_state(handoff_text: str, latest_sid: str | None,
                               latest_files: list[str],
                               latest_dir: Path | None = None) -> dict:
@@ -4960,6 +5060,7 @@ def check(repo: Path = REPO) -> dict:
         "vol_jump": None,
         "vol_oi": None,
         "joint_stress_regime": None,
+        "joint_tail_dep": None,
         "gap_tracka": None,
     }
 
@@ -5862,6 +5963,35 @@ def check(repo: Path = REPO) -> dict:
                 if not jsr["has_trigger_check"]:
                     payload["failures"].append(
                         f"JOINT_STRESS_REGIME_TRIGGER_CHECK_MISSING:{latest_sid}"
+                    )
+
+            # FCLR-JOINT-TAIL-DEPENDENCE-01: after the joint upper-tail
+            # dependence campaign starts, require the on-disk source registry +
+            # outcome-blind prereg freeze + HEAVY tail-dependence walk-forward
+            # evaluation triad + independent stdlib recompute + evidence audit +
+            # gate-critical evidence_audit_ alias + trigger check. Trigger-only,
+            # prose-only, source-probe-only, audit-only, prereg-only,
+            # verify-and-stop, and arbitrary recompute_* sessions and zero-byte
+            # placeholders fail closed, so a future session cannot dodge the
+            # heavy joint tail-dependence work.
+            jtd = _joint_tail_dep_state(
+                text, latest_sid, latest_info["files"], latest_sdir
+            )
+            payload["joint_tail_dep"] = jtd
+            if jtd["required"]:
+                if jtd["missing_required_artifacts"]:
+                    payload["failures"].append(
+                        "JOINT_TAIL_DEP_ARTIFACTS_MISSING:"
+                        + ",".join(jtd["missing_required_artifacts"])
+                    )
+                if jtd["empty_required_artifacts"]:
+                    payload["failures"].append(
+                        "JOINT_TAIL_DEP_ARTIFACTS_EMPTY:"
+                        + ",".join(jtd["empty_required_artifacts"])
+                    )
+                if not jtd["has_trigger_check"]:
+                    payload["failures"].append(
+                        f"JOINT_TAIL_DEP_TRIGGER_CHECK_MISSING:{latest_sid}"
                     )
 
             # FCLR-GAP-TRACKA-01: after the rank-0 observed-liquidation
