@@ -71,12 +71,12 @@ trigger_check_<UTC>.json
 
 | Rank | Campaign | Status | Verdict |
 |------|----------|--------|---------|
-| **0 (ACTIVE)** | **FCLR-JOINT-STRESS-REGIME-01-20261201T160000Z** | **ANNOUNCED — heavy work DUE next session** | (to be produced) |
+| **0 (ACTIVE)** | **FCLR-JOINT-STRESS-REGIME-01-20261201T160000Z** | **COMPLETED_VALIDATED** | **NOT_SUPPORTED** (session_20261202T085000Z, full 13-artifact gate set) |
 | 1 | FCLR-LIQ-CONTAGION-001@20261201T022133Z | COMPLETED_VALIDATED | NOT_SUPPORTED |
 | 2 | FCLR-VOL-OI-01 | COMPLETED_VALIDATED | NOT_SUPPORTED |
 | 3+ | All FCLR-VOL-*, FCLR-LIVE-ARCHIVE-01..08, FCLR-FINAL-HOLDOUT-01 | COMPLETED_VALIDATED | NOT_SUPPORTED |
 
-**Last completed heavy session (do NOT re-run):** `session_20261201T141300Z` — FCLR-LIQ-CONTAGION-001 forecast-skill, NOT_SUPPORTED, full 12-artifact gate set present (`fclr_liq_contagion01_*` + `evidence_audit` + `trigger_check`).
+**Last completed heavy session:** `session_20261202T085000Z` — FCLR-JOINT-STRESS-REGIME-01 joint vol∧liq stress-regime transition, NOT_SUPPORTED, full 13-artifact gate set present (`fclr_jointstress01_*` + `evidence_audit` + `trigger_check`). Prior session `session_20261201T141300Z` — FCLR-LIQ-CONTAGION-001 forecast-skill, NOT_SUPPORTED — retained for reference, do not re-run.
 
 ---
 
@@ -92,8 +92,9 @@ trigger_check_<UTC>.json
 ## VERIFIED
 
 ```bash
-python3 scripts/check_handoff_heavywork_gate.py          # exit 0, PASS (root 488/500, heavy=session_20261201T141300Z)
+python3 scripts/check_handoff_heavywork_gate.py          # exit 0, PASS (root <500/500, heavy=session_20261202T085000Z)
 python3 scripts/next_campaign_status.py                   # prior 3-block framing exhausted; joint-stress is the open frontier
+ls research_state/session_20261202T085000Z/              # 13 fclr_jointstress01_* artifacts (current heavy session)
 ls research_state/session_20261201T141300Z/              # 12 fclr_liq_contagion01_* artifacts (prior heavy session, do not re-run)
 ```
 

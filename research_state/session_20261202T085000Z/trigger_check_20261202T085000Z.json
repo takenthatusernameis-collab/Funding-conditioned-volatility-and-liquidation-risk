@@ -1,0 +1,26 @@
+{
+  "session_utc": "20261202T085000Z",
+  "session_id": "session_20261202T085000Z",
+  "experiment_id": "FCLR-JOINT-STRESS-REGIME-01",
+  "campaign": "FCLR-JOINT-STRESS-REGIME-01-20261201T160000Z",
+  "trigger": "FCLR-JOINT-STRESS-REGIME-01 campaign start UTC 20261201T160000Z has elapsed; post-start session UTC 20261202T085000Z > 20261201T160000Z; joint_stress_regime.required is true",
+  "trigger_status": "campaign start elapsed (session is post-start; heavy work required and complete)",
+  "new_observed_liquidation_source": "NOT_WAITING (cannot fire on frozen data; not a valid excuse to idle per RESEARCH_PROMPT.md section 16, section 19)",
+  "external_trigger_required": false,
+  "trigger_source": "FROZEN_IRONFLOW_BULK",
+  "fired": false,
+  "heavy_work_required": true,
+  "heavy_work_complete": true,
+  "heavy_work_artifacts": [
+    "fclr_jointstress01_source_registry_20261202T085000Z.json",
+    "fclr_jointstress01_prereg_20261202T085000Z.{json,md}",
+    "fclr_jointstress01_eval_20261202T085000Z.{py,json,md}",
+    "fclr_jointstress01_recompute_20261202T085000Z.{py,json}",
+    "fclr_jointstress01_evidence_audit_20261202T085000Z.{json,md}",
+    "evidence_audit_20261202T085000Z.json",
+    "trigger_check_20261202T085000Z.json"
+  ],
+  "verdict": "NOT_SUPPORTED",
+  "note": "Trigger check non-empty; the heavy joint vol∧liq stress-regime transition evaluation is complete (NOT_SUPPORTED, materiality floor not met). The trigger is a campaign-start gate, not an external data trigger; do not wait for NEW_OBSERVED_LIQUIDATION_SOURCE.",
+  "generated_utc": "2026-12-02T09:02:01Z"
+}

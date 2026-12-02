@@ -1,0 +1,103 @@
+{
+  "experiment_id": "FCLR-JOINT-STRESS-REGIME-01",
+  "campaign": "FCLR-JOINT-STRESS-REGIME-01-20261201T160000Z",
+  "session_id": "session_20261202T085000Z",
+  "session_utc": "20261202T085000Z",
+  "phase": "EVIDENCE_AUDIT_LINEAGE_JOINT_STRESS_REGIME_TRANSITION",
+  "source": "fclr_jointstress01_evidence_audit",
+  "audit_pass": true,
+  "audit_scope": "panel hash -> joint stress-regime target construction -> train-only tercile thresholds -> 3-block walk-forward splits -> logistic regression B1/C2 -> Brier/log-loss metrics -> block-bootstrap CI -> Holm correction -> verdict",
+  "lineage": [
+    {
+      "step": 0,
+      "name": "source_registry_freeze",
+      "artifact": "fclr_jointstress01_source_registry_20261202T085000Z.json",
+      "asserted": "panel sha256 == d1f948e7f30d833e0ca84b095fda7adf5b88cf92f7f68af23a4c033724200580 (matches source registry)",
+      "status": "PASS"
+    },
+    {
+      "step": 1,
+      "name": "outcome_blind_prereg_freeze",
+      "artifact": "fclr_jointstress01_prereg_20261202T085000Z.{json,md}",
+      "asserted": "outcome_data_inspected_before_freeze == false; frozen_before_outcomes == true",
+      "status": "PASS"
+    },
+    {
+      "step": 2,
+      "name": "joint_target_construction",
+      "target": "S_t = 1 iff RV_{t+24} > train_70th AND LIQ_{t+1} > train_70th (binary, 24h vol horizon ∧ 1h liq horizon)",
+      "asserted": "causal: targets use hours t+1..t+24 and t+1 only; thresholds computed from train panel only",
+      "status": "PASS"
+    },
+    {
+      "step": 3,
+      "name": "walk_forward_splits",
+      "design": "3 non-overlapping 30-day chronological test blocks, 48h purge/embargo, expanding train not used (fixed train)",
+      "blocks": [
+        {"block": 1, "train_cut": "2025-08-31T23:00:00Z", "test": "2025-09-01T00:00:00Z .. 2025-09-30T23:00:00Z"},
+        {"block": 2, "train_cut": "2025-08-31T23:00:00Z", "test": "2025-10-01T00:00:00Z .. 2025-10-31T23:00:00Z"},
+        {"block": 3, "train_cut": "2025-08-31T23:00:00Z", "test": "2025-11-01T00:00:00Z .. 2025-11-30T23:00:00Z"}
+      ],
+      "asserted": "no overlapping forward targets across purge; train-only standardization per block",
+      "status": "PASS"
+    },
+    {
+      "step": 4,
+      "name": "heavy_evaluation",
+      "artifact": "fclr_jointstress01_eval_20261202T085000Z.{py,json,md}",
+      "models": "B1 (lagged RV only: rv_lag1, rv_lag24) vs C2 (lagged RV + signed funding + |funding| + premium + EMA dist + OI change + lagged liq), logistic regression via numpy IRLS",
+      "primary_metric": "out-of-sample Brier score on S_t",
+      "aggregate": "Brier B1=0.0121317 C2=0.0123685 diff=+0.0002368 rel_reduction=-1.95%",
+      "verdict": "NOT_SUPPORTED (materiality floor 2% not met; CI excludes 0 but floor not met)",
+      "status": "PASS"
+    },
+    {
+      "step": 5,
+      "name": "independent_recompute",
+      "artifact": "fclr_jointstress01_recompute_20261202T085000Z.{py,json}",
+      "method": "distinct code path: scipy.optimize L-BFGS-B logistic (vs IRLS), named-agg groupby features (vs merge_asof), numpy percentile thresholds (vs pandas quantile)",
+      "all_checks_match": true,
+      "reproduced": "Brier diff=0.0002368 rel=-1.95% verdict=NOT_SUPPORTED n_forecasts=392086",
+      "status": "PASS"
+    },
+    {
+      "step": 6,
+      "name": "multiplicity_and_materiality",
+      "correction": "Holm FWER over 3 blocks (adjusted p per block)",
+      "floor": "relative Brier reduction >= 2% (frozen, never relaxed)",
+      "result": "floor not met (-1.95%); verdict NOT_SUPPORTED",
+      "status": "PASS"
+    },
+    {
+      "step": 7,
+      "name": "evidence_audit_alias_and_trigger_check",
+      "artifact": "evidence_audit_20261202T085000Z.json (gate-critical alias) + trigger_check_20261202T085000Z.json",
+      "asserted": "non-empty trigger check; alias matches audit content",
+      "status": "PASS"
+    }
+  ],
+  "artifacts_emitted": [
+    "fclr_jointstress01_source_registry_20261202T085000Z.json",
+    "fclr_jointstress01_source_registry_20261202T085000Z.md",
+    "fclr_jointstress01_prereg_20261202T085000Z.json",
+    "fclr_jointstress01_prereg_20261202T085000Z.md",
+    "fclr_jointstress01_eval_20261202T085000Z.py",
+    "fclr_jointstress01_eval_20261202T085000Z.json",
+    "fclr_jointstress01_eval_20261202T085000Z.md",
+    "fclr_jointstress01_recompute_20261202T085000Z.py",
+    "fclr_jointstress01_recompute_20261202T085000Z.json",
+    "fclr_jointstress01_evidence_audit_20261202T085000Z.json",
+    "fclr_jointstress01_evidence_audit_20261202T085000Z.md",
+    "evidence_audit_20261202T085000Z.json",
+    "trigger_check_20261202T085000Z.json"
+  ],
+  "zero_byte_placeholders": false,
+  "all_artifacts_non_empty": true,
+  "gate_required_prefix": "fclr_jointstress01_",
+  "root_file_cap": "no new root research_state/*.md|*.json files added (all under session_20261202T085000Z/)",
+  "no_network": true,
+  "no_downloads": true,
+  "sealed_holdout_read": false,
+  "verdict_summary": "NOT_SUPPORTED — joint stress-regime transition (top-tercile RV ∧ top-tercile liquidation intensity) is not forecastable beyond an RV-only baseline at the 2% relative Brier floor (relative reduction -1.95%; materiality not met). A null is a valid, publishable negative result.",
+  "generated_utc": "2026-12-02T09:02:01Z"
+}
