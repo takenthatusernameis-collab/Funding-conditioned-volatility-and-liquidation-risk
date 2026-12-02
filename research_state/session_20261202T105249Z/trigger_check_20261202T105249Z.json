@@ -1,0 +1,18 @@
+{
+  "campaign": "FCLR-JOINT-TAIL-DEPENDENCE-01-20261202T101103Z",
+  "experiment_id": "FCLR-JOINT-TAIL-DEPENDENCE-01",
+  "session_utc": "20261202T105249Z",
+  "session_id": "session_20261202T105249Z",
+  "generated_utc": "2026-12-02T10:52:49Z",
+  "phase": "TRIGGER_CHECK_JOINT_TAIL_DEPENDENCE",
+  "source": "trigger_check",
+  "external_trigger_required": false,
+  "trigger_source": "FROZEN_IRONFLOW_BULK",
+  "fired": false,
+  "description": "Trigger check for FCLR-JOINT-TAIL-DEPENDENCE-01. No external liquidation-trigger source is needed or can fire in this closed, frozen-data environment. The trigger remains inert; all evidence is derived from the on-disk ironflow_bulk development panel.",
+  "trigger_type": "inert",
+  "frozen_panel_only": true,
+  "sealed_holdout_not_opened": true,
+  "no_network_no_downloads": true,
+  "notes": "No NEW_OBSERVED_LIQUIDATION_SOURCE trigger can fire inside this frozen-data environment. Session proceeds on existing on-disk evidence only."
+}

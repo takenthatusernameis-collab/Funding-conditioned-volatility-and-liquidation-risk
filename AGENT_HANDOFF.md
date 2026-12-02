@@ -72,13 +72,13 @@ trigger_check_<UTC>.json
 
 | Rank | Campaign | Status | Verdict |
 |------|----------|--------|---------|
-| **0 (ACTIVE)** | **FCLR-JOINT-TAIL-DEPENDENCE-01-20261202T101103Z** | **ANNOUNCED_READY_EXECUTE** | **PENDING** |
+| **0 (COMPLETED)** | **FCLR-JOINT-TAIL-DEPENDENCE-01-20261202T101103Z** | **COMPLETED_VALIDATED** | **NOT_SUPPORTED (session_20261202T105249Z)** |
 | 1 | FCLR-JOINT-STRESS-REGIME-01@20261201T160000Z | COMPLETED_VALIDATED | NOT_SUPPORTED (session_20261202T085000Z) |
 | 2 | FCLR-LIQ-CONTAGION-001@20261201T022133Z | COMPLETED_VALIDATED | NOT_SUPPORTED |
 | 3 | FCLR-VOL-OI-01 | COMPLETED_VALIDATED | NOT_SUPPORTED |
 | 4+ | All FCLR-VOL-*, FCLR-LIVE-ARCHIVE-01..08, FCLR-FINAL-HOLDOUT-01 | COMPLETED_VALIDATED | NOT_SUPPORTED |
 
-**Last completed heavy session:** `session_20261202T085000Z` — joint vol∧liq stress-regime occurrence, NOT_SUPPORTED, full 13-artifact set present. Do not re-run it.
+**Last completed heavy session:** `session_20261202T105249Z` — joint upper-tail dependence / conditional joint-exceedance, NOT_SUPPORTED (materiality floor met, CI excludes zero, Holm not significant), full 13-artifact set present, gate pass=true.
 
 ---
 
@@ -97,6 +97,7 @@ trigger_check_<UTC>.json
 python3 scripts/check_handoff_heavywork_gate.py
 python3 scripts/next_campaign_status.py
 ls research_state/session_20261202T085000Z/
+ls research_state/session_20261202T105249Z/
 ```
 
 ---

@@ -1,0 +1,218 @@
+{
+  "campaign": "FCLR-JOINT-TAIL-DEPENDENCE-01-20261202T101103Z",
+  "experiment_id": "FCLR-JOINT-TAIL-DEPENDENCE-01",
+  "session_utc": "20261202T105249Z",
+  "session_id": "session_20261202T105249Z",
+  "generated_utc": "2026-12-02T10:57:08Z",
+  "panel_hash": "15ce68d224f26eb9f90b6e3da57386f61446f2302b491ddea18e028ac3002c5a",
+  "n_hash_objects": 48,
+  "estimand": "conditional joint-exceedance probability and upper-tail dependence coefficient (volatility AND liquidation joint upper tail)",
+  "target": {
+    "rv_next24": "next-24h realized variance (sum squared log mark-price returns over t+1..t+24)",
+    "liq_next1": "next-1h observed liquidation notional intensity (sum notional_usd over hour t+1)",
+    "E_t": "1 iff RV_{t+24} > train_70th AND LIQ_{t+1} > train_70th"
+  },
+  "thresholds": {
+    "type": "train-only 70th percentile",
+    "tercile": 0.7,
+    "rv_threshold_70": 0.005346716771348518,
+    "liq_threshold_70": 87596.82335569996
+  },
+  "split": {
+    "type": "walk-forward chronological",
+    "train": [
+      "2025-05-01T00:00:00Z",
+      "2025-08-31T23:00:00Z"
+    ],
+    "test_blocks": [
+      "2025-09-01..2025-09-30",
+      "2025-10-01..2025-10-31",
+      "2025-11-01..2025-11-30"
+    ],
+    "purge_embargo_h": 48,
+    "non_overlapping": true,
+    "sealed_holdout": "2026-05 .. 2026-10 (NOT OPENED)"
+  },
+  "features": {
+    "b1": [
+      "rv_lag1",
+      "rv_lag24"
+    ],
+    "c2": [
+      "rv_lag1",
+      "rv_lag24",
+      "funding_signed",
+      "abs_funding",
+      "premium",
+      "ema_dist",
+      "oi_change",
+      "liq_lag1"
+    ],
+    "note": "All features causal, computed with information available at forecast timestamp t; train-only standardization."
+  },
+  "models": {
+    "b1": "logistic regression of E_t on lagged RV terms only (rv_lag1, rv_lag24), numpy IRLS, train-only standardization",
+    "c2": "logistic regression of E_t on lagged RV + signed funding + |funding| + mark/index premium + mark/EMA24 distance + OI change + lagged liq intensity, numpy IRLS, train-only standardization"
+  },
+  "tail_dependence": {
+    "overall": {
+      "u_rv": 0.005346716771348518,
+      "u_liq": 87596.82335569996,
+      "n_condition_liq": 8953,
+      "n_joint": 2313,
+      "lambda_hat": 0.25834915670724895,
+      "p_joint": 0.07317999177397412
+    },
+    "by_test_block": {
+      "2025-09-01..2025-09-30": {
+        "u_rv": 0.005346716771348518,
+        "u_liq": 87596.82335569996,
+        "n_condition_liq": 842,
+        "n_joint": 223,
+        "lambda_hat": 0.2648456057007126,
+        "p_joint": 0.08673667833527811
+      },
+      "2025-10-01..2025-10-31": {
+        "u_rv": 0.005346716771348518,
+        "u_liq": 87596.82335569996,
+        "n_condition_liq": 1238,
+        "n_joint": 545,
+        "lambda_hat": 0.44022617124394187,
+        "p_joint": 0.13655725382109746
+      },
+      "2025-11-01..2025-11-30": {
+        "u_rv": 0.005346716771348518,
+        "u_liq": 87596.82335569996,
+        "n_condition_liq": 1239,
+        "n_joint": 446,
+        "lambda_hat": 0.35996771589991927,
+        "p_joint": 0.09895717772354116
+      }
+    }
+  },
+  "funding_tercile_contrast": [
+    {
+      "test_block": "2025-09-01..2025-09-30",
+      "fund_tercile": 0,
+      "n": 221,
+      "p_joint_exceedance": 0.013574660633484163,
+      "median_abs_funding": 6.0604e-06
+    },
+    {
+      "test_block": "2025-09-01..2025-09-30",
+      "fund_tercile": 2,
+      "n": 2350,
+      "p_joint_exceedance": 0.09361702127659574,
+      "median_abs_funding": 1.25e-05
+    },
+    {
+      "test_block": "2025-10-01..2025-10-31",
+      "fund_tercile": 0,
+      "n": 656,
+      "p_joint_exceedance": 0.07621951219512195,
+      "median_abs_funding": 6.307099999999999e-06
+    },
+    {
+      "test_block": "2025-10-01..2025-10-31",
+      "fund_tercile": 2,
+      "n": 3335,
+      "p_joint_exceedance": 0.14842578710644677,
+      "median_abs_funding": 1.25e-05
+    },
+    {
+      "test_block": "2025-11-01..2025-11-30",
+      "fund_tercile": 0,
+      "n": 911,
+      "p_joint_exceedance": 0.04500548847420417,
+      "median_abs_funding": 5.7408e-06
+    },
+    {
+      "test_block": "2025-11-01..2025-11-30",
+      "fund_tercile": 2,
+      "n": 3596,
+      "p_joint_exceedance": 0.11262513904338153,
+      "median_abs_funding": 1.25e-05
+    }
+  ],
+  "block_results": [
+    {
+      "test_block": "2025-09-01..2025-09-30",
+      "n": 2571,
+      "prevalence": 0.08673667833527811,
+      "brier_b1": 0.06819656923729739,
+      "brier_c2": 0.06555335431030088,
+      "diff_c2_minus_b1": -0.002643214926996512,
+      "rel_brier_reduction_pct": 3.8758766849387367,
+      "logloss_b1": 0.2387000806442181,
+      "logloss_c2": 0.23155731348470057,
+      "n_events_b1": 223,
+      "n_events_c2": 223
+    },
+    {
+      "test_block": "2025-10-01..2025-10-31",
+      "n": 3991,
+      "prevalence": 0.13655725382109746,
+      "brier_b1": 0.11776854548045308,
+      "brier_c2": 0.11378969494888606,
+      "diff_c2_minus_b1": -0.003978850531567019,
+      "rel_brier_reduction_pct": 3.3785341538648943,
+      "logloss_b1": 0.3975395022378699,
+      "logloss_c2": 0.3813685540708447,
+      "n_events_b1": 545,
+      "n_events_c2": 545
+    },
+    {
+      "test_block": "2025-11-01..2025-11-30",
+      "n": 4507,
+      "prevalence": 0.09895717772354116,
+      "brier_b1": 0.08848990434077192,
+      "brier_c2": 0.085699697294137,
+      "diff_c2_minus_b1": -0.002790207046634921,
+      "rel_brier_reduction_pct": 3.1531360186467365,
+      "logloss_b1": 0.31574166859691133,
+      "logloss_c2": 0.3036610122923027,
+      "n_events_b1": 446,
+      "n_events_c2": 446
+    }
+  ],
+  "aggregate": {
+    "n": 11069,
+    "prevalence": 0.10967567079230282,
+    "brier_b1": 0.09433296986046065,
+    "brier_c2": 0.09114833157263198,
+    "diff_c2_minus_b1": -0.003184638287828667,
+    "rel_brier_reduction_pct": 3.3759546556622277,
+    "logloss_b1": 0.3273399368627611,
+    "logloss_c2": 0.3149314242178439
+  },
+  "bootstrap": {
+    "n_replicates": 2000,
+    "seed": 20261202,
+    "ci95_lo": 0.03153136018646735,
+    "ci95_hi": 0.038758766849387415,
+    "ci_excludes_zero": true
+  },
+  "holm": {
+    "n_blocks": 3,
+    "ci_excludes_zero": true,
+    "holm_significant": false,
+    "adjusted_pvalues": [
+      0.3531837924622705,
+      0.11772793082075705,
+      0.23545586164151366
+    ],
+    "raw_pvalues": [
+      0.11772793082075683,
+      0.11772793082075705,
+      0.11772793082075683
+    ]
+  },
+  "materiality_floor": 0.02,
+  "materiality_floor_met": true,
+  "verdict": "NOT_SUPPORTED",
+  "holdout_opened": false,
+  "status": "CONFIRMATORY_COMPLETE",
+  "all_checks_match": null,
+  "no_network_no_downloads": true,
+  "sealed_holdout_not_opened": true
+}

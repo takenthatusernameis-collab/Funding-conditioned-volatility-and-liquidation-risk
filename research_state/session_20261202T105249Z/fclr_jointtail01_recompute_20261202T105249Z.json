@@ -1,0 +1,306 @@
+{
+  "campaign": "FCLR-JOINT-TAIL-DEPENDENCE-01-20261202T101103Z",
+  "experiment_id": "FCLR-JOINT-TAIL-DEPENDENCE-01",
+  "session_utc": "20261202T105249Z",
+  "session_id": "session_20261202T105249Z",
+  "generated_utc": "2026-12-02T11:02:09Z",
+  "phase": "INDEPENDENT_STDLIB_RECOMPUTE_JOINT_TAIL_DEPENDENCE",
+  "source": "fclr_jointtail01_recompute",
+  "method": "scipy.optimize L-BFGS-B logistic + numpy.percentile thresholds (distinct code path from eval: numpy IRLS + pandas quantile)",
+  "panel_hash": "15ce68d224f26eb9f90b6e3da57386f61446f2302b491ddea18e028ac3002c5a",
+  "n_hash_objects": 48,
+  "n_coins": 342,
+  "datasets": [
+    "candles_1h",
+    "funding",
+    "open_interest",
+    "liquidations"
+  ],
+  "coverage_utc": "2025-05-01 .. 2026-04-30",
+  "rv_threshold_70": 0.005346716771348518,
+  "liq_threshold_70": 87596.82335569996,
+  "tercile": 0.7,
+  "train_window": [
+    "2025-05-01T00:00:00Z",
+    "2025-08-31T23:00:00Z"
+  ],
+  "test_blocks": [
+    "2025-09-01..2025-09-30",
+    "2025-10-01..2025-10-31",
+    "2025-11-01..2025-11-30"
+  ],
+  "purge_embargo_h": 48,
+  "b1_features": [
+    "rv_lag1",
+    "rv_lag24"
+  ],
+  "c2_features": [
+    "rv_lag1",
+    "rv_lag24",
+    "funding_signed",
+    "abs_funding",
+    "premium",
+    "ema_dist",
+    "oi_change",
+    "liq_lag1"
+  ],
+  "block_results": [
+    {
+      "test_block": "2025-09-01..2025-09-30",
+      "n": 2571,
+      "prevalence": 0.08673667833527811,
+      "brier_b1": 0.06819656930191514,
+      "brier_c2": 0.06555335372449379,
+      "diff_c2_minus_b1": -0.002643215577421351,
+      "rel_brier_reduction_pct": 3.875877635016345,
+      "logloss_b1": 0.2387000806442181,
+      "logloss_c2": 0.23155731348470343,
+      "n_events_b1": 223,
+      "n_events_c2": 223
+    },
+    {
+      "test_block": "2025-10-01..2025-10-31",
+      "n": 3991,
+      "prevalence": 0.13655725382109746,
+      "brier_b1": 0.1177685454575793,
+      "brier_c2": 0.11378969422373349,
+      "diff_c2_minus_b1": -0.003978851233845809,
+      "rel_brier_reduction_pct": 3.3785347508422845,
+      "logloss_b1": 0.39753950223786994,
+      "logloss_c2": 0.3813685540708497,
+      "n_events_b1": 545,
+      "n_events_c2": 545
+    },
+    {
+      "test_block": "2025-11-01..2025-11-30",
+      "n": 4507,
+      "prevalence": 0.09895717772354116,
+      "brier_b1": 0.08848990428425411,
+      "brier_c2": 0.08569969744410617,
+      "diff_c2_minus_b1": -0.0027902068401479407,
+      "rel_brier_reduction_pct": 3.153135787315378,
+      "logloss_b1": 0.3157416685969114,
+      "logloss_c2": 0.3036610122923033,
+      "n_events_b1": 446,
+      "n_events_c2": 446
+    }
+  ],
+  "aggregate": {
+    "n": 11069,
+    "prevalence": 0.10967567079230282,
+    "brier_b1": 0.09433296984420961,
+    "brier_c2": 0.09114833123617133,
+    "diff_c2_minus_b1": -0.003184638608038276,
+    "rel_brier_reduction_pct": 3.3759549956899373,
+    "logloss_b1": 0.32733993686276114,
+    "logloss_c2": 0.31493142421784664
+  },
+  "bootstrap": {
+    "n_replicates": 2000,
+    "seed": 20261203,
+    "ci95_lo": 0.03153135787315378,
+    "ci95_hi": 0.038758776350163344,
+    "ci_excludes_zero": true
+  },
+  "holm": {
+    "n_blocks": 3,
+    "ci_excludes_zero": true,
+    "holm_significant": false,
+    "adjusted_pvalues": [
+      0.3531837924622705,
+      0.23545586164151366,
+      0.11772793082075683
+    ],
+    "raw_pvalues": [
+      0.11772793082075683,
+      0.11772793082075683,
+      0.11772793082075683
+    ]
+  },
+  "tail_dependence": {
+    "overall": {
+      "u_rv": 0.005346716771348518,
+      "u_liq": 87596.82335569996,
+      "n_condition_liq": 8953,
+      "n_joint": 2313,
+      "lambda_hat": 0.25834915670724895,
+      "p_joint": 0.07317999177397412
+    },
+    "by_test_block": {
+      "2025-09-01..2025-09-30": {
+        "u_rv": 0.005346716771348518,
+        "u_liq": 87596.82335569996,
+        "n_condition_liq": 842,
+        "n_joint": 223,
+        "lambda_hat": 0.2648456057007126,
+        "p_joint": 0.08673667833527811
+      },
+      "2025-10-01..2025-10-31": {
+        "u_rv": 0.005346716771348518,
+        "u_liq": 87596.82335569996,
+        "n_condition_liq": 1238,
+        "n_joint": 545,
+        "lambda_hat": 0.44022617124394187,
+        "p_joint": 0.13655725382109746
+      },
+      "2025-11-01..2025-11-30": {
+        "u_rv": 0.005346716771348518,
+        "u_liq": 87596.82335569996,
+        "n_condition_liq": 1239,
+        "n_joint": 446,
+        "lambda_hat": 0.35996771589991927,
+        "p_joint": 0.09895717772354116
+      }
+    }
+  },
+  "materiality_floor": 0.02,
+  "materiality_floor_met": true,
+  "verdict": "NOT_SUPPORTED",
+  "all_checks_match": true,
+  "cross_check_vs_eval": {
+    "eval_aggregate_brier_b1": 0.09433296986046065,
+    "eval_aggregate_brier_c2": 0.09114833157263198,
+    "eval_aggregate_rel_brier_reduction_pct": 3.3759546556622277,
+    "eval_verdict": "NOT_SUPPORTED",
+    "match": true,
+    "n_checks": 19,
+    "n_passed": 19,
+    "checks": [
+      {
+        "name": "agg_brier_b1",
+        "eval": 0.09433296984420961,
+        "recompute": 0.09433296986046065,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "agg_brier_c2",
+        "eval": 0.09114833123617133,
+        "recompute": 0.09114833157263198,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "agg_rel_brier_reduction_pct",
+        "eval": 3.3759549956899373,
+        "recompute": 3.3759546556622277,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "agg_logloss_b1",
+        "eval": 0.32733993686276114,
+        "recompute": 0.3273399368627611,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "agg_logloss_c2",
+        "eval": 0.31493142421784664,
+        "recompute": 0.3149314242178439,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "n_forecasts",
+        "eval": 11069.0,
+        "recompute": 11069.0,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "ci95_lo",
+        "eval": 0.03153135787315378,
+        "recompute": 0.03153136018646735,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "ci95_hi",
+        "eval": 0.038758776350163344,
+        "recompute": 0.038758766849387415,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "q_rv_70",
+        "eval": 0.005346716771348518,
+        "recompute": 0.005346716771348518,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "q_liq_70",
+        "eval": 87596.82335569996,
+        "recompute": 87596.82335569996,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "block_2025-09-01..2025-09-30_brier_b1",
+        "eval": 0.06819656930191514,
+        "recompute": 0.06819656923729739,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "block_2025-09-01..2025-09-30_brier_c2",
+        "eval": 0.06555335372449379,
+        "recompute": 0.06555335431030088,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "block_2025-09-01..2025-09-30_rel_pct",
+        "eval": 3.875877635016345,
+        "recompute": 3.8758766849387367,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "block_2025-10-01..2025-10-31_brier_b1",
+        "eval": 0.1177685454575793,
+        "recompute": 0.11776854548045308,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "block_2025-10-01..2025-10-31_brier_c2",
+        "eval": 0.11378969422373349,
+        "recompute": 0.11378969494888606,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "block_2025-10-01..2025-10-31_rel_pct",
+        "eval": 3.3785347508422845,
+        "recompute": 3.3785341538648943,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "block_2025-11-01..2025-11-30_brier_b1",
+        "eval": 0.08848990428425411,
+        "recompute": 0.08848990434077192,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "block_2025-11-01..2025-11-30_brier_c2",
+        "eval": 0.08569969744410617,
+        "recompute": 0.085699697294137,
+        "match": true,
+        "tol": 0.0001
+      },
+      {
+        "name": "block_2025-11-01..2025-11-30_rel_pct",
+        "eval": 3.153135787315378,
+        "recompute": 3.1531360186467365,
+        "match": true,
+        "tol": 0.0001
+      }
+    ]
+  },
+  "no_network_no_downloads": true,
+  "sealed_holdout_not_opened": true
+}
