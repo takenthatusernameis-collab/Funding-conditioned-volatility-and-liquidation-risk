@@ -1,65 +1,109 @@
 [
-  {
-   "rank": 0,
-   "status": "COMPLETED_VALIDATED",
-   "program_status": "COMPLETE",
-   "task": "FCLR-LIQ-CONTAGION-001-20261201T022133Z",
-   "generated": "20261201T022133Z",
-   "refreshed": "2026-12-01T14:28:00Z",
-   "last_checked": "2026-12-01T14:28:00Z",
-   "last_verdict": "NOT_SUPPORTED",
-   "next_action_heavy": "NONE - FCLR-LIQ-CONTAGION-001-20261201T022133Z forecast-skill COMPLETED under session_20261201T141300Z. Verdict NOT_SUPPORTED: cross-coin liquidation network features do not forecast next-hour liquidation occurrence beyond a target coin's own history (relative Brier reduction -0.31% < 2% floor; bootstrap CI95 [-0.000226, 0.002098] includes 0; Holm-adjusted p [0.15, 0.50, 0.15] not significant). Independent stdlib recompute all_checks_match=true (distinct code path: SGD vs IRLS, named-agg vs groupby, circular bootstrap vs day-block searchsorted). All 12 gate-required fclr_liq_contagion01_* artifacts emitted under session_20261201T141300Z/. A null is a valid, publishable negative result.",
-   "next_unfinished_task": null,
-   "resume_triggers": [],
-   "trigger_status": {},
-   "blockers": "None external. Frozen liquidation panel only; no network. Network-STRUCTURE campaigns FCLR-LIQ-CONTAGION-001@20261121T193000Z and FCLR-LIQ-CONTAGION-002@20261121T210000Z are COMPLETE and MUST NOT be re-run; the rank-0 forecast-SKILL estimand is now COMPLETED_VALIDATED NOT_SUPPORTED. Do NOT re-run closed volatility arms (all FCLR-VOL-* NOT_SUPPORTED); do NOT re-open sealed holdouts; do NOT add root-level research_state files (root *.md|*.json at cap 500); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
-   "evidence": {
-    "source_families": 1,
-     "panel": "research_state/fclr_liq_combined_panel_20261115T181405Z.parquet (1.74M events, 15 coins, 2025-03-22..2026-10-31, sha256 81a100d5d0625832bebabaabea13b786e15319577721cfe8507da5b779ec7f14)",
-    "build_report": "research_state/fclr_liq_combined_panel_build_report_20261115T181405Z.json",
-    "verified_utc": "2026-12-01T14:28:00Z",
-    "session": "session_20261201T141300Z",
-    "n_forecasts": 5792,
-    "n_test_blocks": 3,
-    "aggregate_brier_baseline": 0.249195,
-    "aggregate_brier_candidate": 0.249973,
-    "aggregate_brier_diff_c2_minus_b1": 0.000779,
-    "aggregate_relative_brier_reduction": -0.003125,
-    "bootstrap_ci95_lo": -0.000226,
-    "bootstrap_ci95_hi": 0.002098,
-    "materiality_floor_rel": 0.02,
-    "materiality_met": false,
-    "all_checks_match": true,
-    "prior_closure": "Half 1 (volatility) EXHAUSTED per section 16: 16+ confirmatory routes x 2 source families all NOT_SUPPORTED. Half 2 (liquidation risk) contagion forecast-skill campaign now COMPLETED_VALIDATED NOT_SUPPORTED — sole remaining repo-name frontier closed with a null result."
-   },
-   "phases": [
-    {
-     "phase": 0,
-     "name": "source_registry_and_outcome_blind_prereg",
-     "status": "COMPLETE"
-    },
-    {
-     "phase": 1,
-     "name": "heavy_cross_coin_contagion_walkforward_evaluation",
-     "status": "COMPLETE"
-    },
-    {
-     "phase": 2,
-     "name": "independent_stdlib_recompute",
-     "status": "COMPLETE"
-    },
-    {
-     "phase": 3,
-     "name": "evidence_audit_alias_and_trigger_check",
-     "status": "COMPLETE"
-    }
-   ],
-   "completed_session": "session_20261201T141300Z",
-   "completed_utc": "2026-12-01T14:13:00Z",
-   "result_headline": "FCLR-LIQ-CONTAGION-001 COMPLETED_VALIDATED NOT_SUPPORTED: cross-coin liquidation contagion forecast-skill on 1.74M observed-liquidation event panel (15 coins, 210 pairs). C2 vs B1 NOT_SUPPORTED (rel Brier -0.31% < 2% floor; CI includes 0; Holm not sig); independent recompute all_checks_match=true; all 12 artifacts under session_20261201T141300Z/."
+ {
+  "rank": 0,
+  "status": "READY_EXECUTE",
+  "program_status": "ACTIVE",
+  "task": "FCLR-JOINT-STRESS-REGIME-01-20261201T160000Z",
+  "generated": "20261201T160000Z",
+  "refreshed": "2026-12-02T07:55:17Z",
+  "last_checked": "2026-12-02T07:55:17Z",
+  "last_verdict": null,
+  "next_action_heavy": "Execute the joint funding-conditioned volatility AND liquidation stress-regime transition on the frozen ironflow_bulk development panel (2025-05..2026-04). Joint S_t = top-tercile next-24h RV AND top-tercile next-1h observed liquidation intensity (train-only 70th pct). C2 funding-conditioned logistic vs B1 RV-only; walk-forward OOS Brier/log-loss; >=2% relative Brier reduction floor, bootstrap 95% CI excl. 0, Holm across declared test blocks. Emit the full fclr_jointstress01_* artifact set under ONE fresh research_state/session_<UTC>/ (gate-enforced).",
+  "next_unfinished_task": "FCLR-JOINT-STRESS-REGIME-01 heavy confirmatory test: source registry, outcome-blind prereg, walk-forward joint stress-regime evaluation triad, independent stdlib recompute, evidence audit, trigger check.",
+  "resume_triggers": [],
+  "trigger_status": {},
+  "blockers": "None external. ironflow_bulk development panel (2025-05..2026-04) read-only, unauthenticated, no network. Sealed holdout (2026-05..2026-10) stays SEALED. Do NOT re-run any terminal campaign (all FCLR-VOL-*, FCLR-LIVE-ARCHIVE-01..08, FCLR-LIQ-CONTAGION-001/002, FCLR-FINAL-HOLDOUT-01, FCLR-011, TRACKA-*); do NOT add root-level research_state files (root *.md|*.json at cap 500); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
+  "evidence": {
+   "source_families": 1,
+   "ironflow_bulk": "cache: research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet (development panel, ~342 coins); sha256 sidecars present",
+   "verified_utc": "2026-12-02T07:55:17Z",
+   "sealed_holdout": "2026-05..2026-10 (DO NOT READ/SCORE)",
+   "gate_enforced": "AGENT_HANDOFF.md FOCUS CAMPAIGN section; scripts/check_handoff_heavywork_gate.py JOINT_STRESS_REGIME_CAMPAIGN_RE / _joint_stress_state binder (prefix fclr_jointstress01_)"
   },
+  "phases": [
+   {
+    "phase": 0,
+    "name": "source_registry_and_outcome_blind_prereg",
+    "status": "NOT_STARTED"
+   },
+   {
+    "phase": 1,
+    "name": "heavy_joint_stress_regime_walkforward_evaluation",
+    "status": "NOT_STARTED"
+   },
+   {
+    "phase": 2,
+    "name": "independent_stdlib_recompute",
+    "status": "NOT_STARTED"
+   },
+   {
+    "phase": 3,
+    "name": "evidence_audit_alias_and_trigger_check",
+    "status": "NOT_STARTED"
+   }
+  ]
+ },
  {
   "rank": 1,
+  "status": "COMPLETED_VALIDATED",
+  "program_status": "COMPLETE",
+  "task": "FCLR-LIQ-CONTAGION-001-20261201T022133Z",
+  "generated": "20261201T022133Z",
+  "refreshed": "2026-12-01T14:28:00Z",
+  "last_checked": "2026-12-01T14:28:00Z",
+  "last_verdict": "NOT_SUPPORTED",
+  "next_action_heavy": "NONE - FCLR-LIQ-CONTAGION-001-20261201T022133Z forecast-skill COMPLETED under session_20261201T141300Z. Verdict NOT_SUPPORTED: cross-coin liquidation network features do not forecast next-hour liquidation occurrence beyond a target coin's own history (relative Brier reduction -0.31% < 2% floor; bootstrap CI95 [-0.000226, 0.002098] includes 0; Holm-adjusted p [0.15, 0.50, 0.15] not significant). Independent stdlib recompute all_checks_match=true (distinct code path: SGD vs IRLS, named-agg vs groupby, circular bootstrap vs day-block searchsorted). All 12 gate-required fclr_liq_contagion01_* artifacts emitted under session_20261201T141300Z/. A null is a valid, publishable negative result.",
+  "next_unfinished_task": null,
+  "resume_triggers": [],
+  "trigger_status": {},
+  "blockers": "None external. Frozen liquidation panel only; no network. Network-STRUCTURE campaigns FCLR-LIQ-CONTAGION-001@20261121T193000Z and FCLR-LIQ-CONTAGION-002@20261121T210000Z are COMPLETE and MUST NOT be re-run; the rank-0 forecast-SKILL estimand is now COMPLETED_VALIDATED NOT_SUPPORTED. Do NOT re-run closed volatility arms (all FCLR-VOL-* NOT_SUPPORTED); do NOT re-open sealed holdouts; do NOT add root-level research_state files (root *.md|*.json at cap 500); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
+  "evidence": {
+   "source_families": 1,
+   "panel": "research_state/fclr_liq_combined_panel_20261115T181405Z.parquet (1.74M events, 15 coins, 2025-03-22..2026-10-31, sha256 81a100d5d0625832bebabaabea13b786e15319577721cfe8507da5b779ec7f14)",
+   "build_report": "research_state/fclr_liq_combined_panel_build_report_20261115T181405Z.json",
+   "verified_utc": "2026-12-01T14:28:00Z",
+   "session": "session_20261201T141300Z",
+   "n_forecasts": 5792,
+   "n_test_blocks": 3,
+   "aggregate_brier_baseline": 0.249195,
+   "aggregate_brier_candidate": 0.249973,
+   "aggregate_brier_diff_c2_minus_b1": 0.000779,
+   "aggregate_relative_brier_reduction": -0.003125,
+   "bootstrap_ci95_lo": -0.000226,
+   "bootstrap_ci95_hi": 0.002098,
+   "materiality_floor_rel": 0.02,
+   "materiality_met": false,
+   "all_checks_match": true,
+   "prior_closure": "Half 1 (volatility) EXHAUSTED per section 16: 16+ confirmatory routes x 2 source families all NOT_SUPPORTED. Half 2 (liquidation risk) contagion forecast-skill campaign now COMPLETED_VALIDATED NOT_SUPPORTED \u2014 sole remaining repo-name frontier closed with a null result."
+  },
+  "phases": [
+   {
+    "phase": 0,
+    "name": "source_registry_and_outcome_blind_prereg",
+    "status": "COMPLETE"
+   },
+   {
+    "phase": 1,
+    "name": "heavy_cross_coin_contagion_walkforward_evaluation",
+    "status": "COMPLETE"
+   },
+   {
+    "phase": 2,
+    "name": "independent_stdlib_recompute",
+    "status": "COMPLETE"
+   },
+   {
+    "phase": 3,
+    "name": "evidence_audit_alias_and_trigger_check",
+    "status": "COMPLETE"
+   }
+  ],
+  "completed_session": "session_20261201T141300Z",
+  "completed_utc": "2026-12-01T14:13:00Z",
+  "result_headline": "FCLR-LIQ-CONTAGION-001 COMPLETED_VALIDATED NOT_SUPPORTED: cross-coin liquidation contagion forecast-skill on 1.74M observed-liquidation event panel (15 coins, 210 pairs). C2 vs B1 NOT_SUPPORTED (rel Brier -0.31% < 2% floor; CI includes 0; Holm not sig); independent recompute all_checks_match=true; all 12 artifacts under session_20261201T141300Z/."
+ },
+ {
+  "rank": 2,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-VOL-OI-01-20261130T131500Z",
@@ -106,7 +150,7 @@
   "result_headline": "FCLR-VOL-OI-01 COMPLETE: broad-panel (337-coin) funding-conditioned volatility with open interest + observed-liquidation intensity features NOT_SUPPORTED (0.0% rel QLIKE < 2% floor); independent recompute all_checks_match=true (8/8); all 13 artifacts under session_20261201T020000Z/."
  },
  {
-  "rank": 2,
+  "rank": 3,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-FINAL-HOLDOUT-01-20261129T201453Z",
@@ -153,7 +197,7 @@
   "result_headline": "FCLR-FINAL-HOLDOUT-01 COMPLETE: sealed ironflow_bulk 2026-05..2026-10 holdout opened once for frozen FCLR-001; verdict NOT_SUPPORTED (0.0% relative QLIKE reduction < 2% floor)."
  },
  {
-  "rank": 3,
+  "rank": 4,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01-20261129T132617Z",
@@ -202,7 +246,7 @@
   "result_headline": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01: NOT_SUPPORTED \u2014 16 confirmatory experiments (8 ironflow_bulk + 8 Binance) all Holm-adjusted p=1.0; program CLOSED on both source families; frontier exhausted per RESEARCH_PROMPT.md \u00a716; independent stdlib recompute all_checks_match=true (25/25)."
  },
  {
-  "rank": 4,
+  "rank": 5,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-VOL-BROAD-02-20261129T122557Z",
@@ -265,7 +309,7 @@
   "result_headline": "FCLR-VOL-BROAD-02: NOT_SUPPORTED (0.0% rel QLIKE on 72h/168h < 2% floor; all_checks_match:true 16/16)"
  },
  {
-  "rank": 5,
+  "rank": 6,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-LIVE-ARCHIVE-08",
@@ -336,7 +380,7 @@
   "superseded_by": null
  },
  {
-  "rank": 6,
+  "rank": 7,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-LIVE-ARCHIVE-07-20261126T153244Z",
@@ -413,7 +457,7 @@
   "last_completed_session": "20261127T065600Z"
  },
  {
-  "rank": 7,
+  "rank": 8,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-LIVE-ARCHIVE-06-20261126T083526Z",
@@ -480,7 +524,7 @@
   "completed_utc": "2026-11-26T13:45:19Z"
  },
  {
-  "rank": 8,
+  "rank": 9,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-LIVE-ARCHIVE-05-20261126T072336Z",
@@ -531,7 +575,7 @@
   "completed_utc": "2026-11-26T08:33:00Z"
  },
  {
-  "rank": 9,
+  "rank": 10,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-LIVE-ARCHIVE-04-20261126T061929Z",
@@ -576,7 +620,7 @@
   "completed_utc": "2026-11-26T07:01:00Z"
  },
  {
-  "rank": 10,
+  "rank": 11,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-LIVE-ARCHIVE-03-20261126T042519Z",
@@ -656,7 +700,7 @@
   "completed_utc": "2026-11-26T05:23:00Z"
  },
  {
-  "rank": 11,
+  "rank": 12,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-LIVE-ARCHIVE-01-20261125T074500Z",
@@ -736,7 +780,7 @@
   "completed_utc": "2026-11-26T04:25:19Z"
  },
  {
-  "rank": 12,
+  "rank": 13,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-02-20261125T054500Z",
@@ -799,7 +843,7 @@
   "completed_utc": "20261125T06:00:00Z"
  },
  {
-  "rank": 13,
+  "rank": 14,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-VOL-JUMP-04-20261125T045000Z",
@@ -860,7 +904,7 @@
   "completed_utc": "20261125T054500Z"
  },
  {
-  "rank": 14,
+  "rank": 15,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-VOL-JUMP-03-20261125T034400Z",
@@ -920,7 +964,7 @@
   "completed_utc": "20261125T045000Z"
  },
  {
-  "rank": 15,
+  "rank": 16,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-VOL-JUMP-02-20261125T033537Z",
@@ -979,7 +1023,7 @@
   "completed_utc": "2026-11-25T03:44:00Z"
  },
  {
-  "rank": 16,
+  "rank": 17,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-VOL-JUMP-01-20261124T223000Z",
@@ -1098,10 +1142,10 @@
    "research_state/session_20261123T085507Z/"
   ],
   "completed_utc": "2026-11-24T01:51:14Z",
-  "rank": 16
+  "rank": 18
  },
  {
-  "rank": 17,
+  "rank": 19,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-VOL-STRESS-01-20261124T213000Z",
@@ -1160,7 +1204,7 @@
   "completed_utc": "20261124T222500Z"
  },
  {
-  "rank": 17,
+  "rank": 20,
   "status": "SUPERSEDED",
   "program_status": "COMPLETE",
   "task": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261124T025653Z",
@@ -1212,7 +1256,7 @@
   "superseded_utc": "2026-11-24T03:56:48Z"
  },
  {
-  "rank": 18,
+  "rank": 21,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-VOL-CORR-01-20261124T180000Z",
@@ -1271,7 +1315,7 @@
   "superseded_utc": "2026-11-24T21:28:00Z"
  },
  {
-  "rank": 18,
+  "rank": 22,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-LIQ-XSEC-BROAD-01-20261123T080000Z",
@@ -1357,7 +1401,7 @@
   "superseded_by": "FCLR-LIQ-XSEC-BROAD-TS-01-20261123T135825Z"
  },
  {
-  "rank": 19,
+  "rank": 23,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-VOL-BROAD-01-20261124T035500Z",
@@ -1416,7 +1460,7 @@
   "superseded_utc": "2026-11-24T18:15:13Z"
  },
  {
-  "rank": 19,
+  "rank": 24,
   "status": "SUPERSEDED_TERMINAL",
   "program_status": "COMPLETE",
   "task": "FCLR-TRACKA-SOURCE-AUDIT-01-20261122T225107Z",
@@ -1471,7 +1515,7 @@
   "superseded_by": "FCLR-LIQ-XSEC-BROAD-01-20261123T080000Z"
  },
  {
-  "rank": 20,
+  "rank": 25,
   "status": "COMPLETED_VALIDATED",
   "program_status": "COMPLETE",
   "task": "FCLR-GAP-TRACKA-01-20261128T163300Z",

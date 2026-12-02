@@ -919,6 +919,68 @@ def vol_oi_campaign_status(rs: Path | None = None) -> dict:
     }
 
 
+# FCLR-JOINT-STRESS-REGIME-01: the repository name has TWO halves --
+# "funding-conditioned volatility" and "liquidation risk" -- but every prior
+# confirmatory campaign tested only ONE half at a time. The JOINT funding-
+# conditioned volatility AND liquidation stress-regime transition is the current
+# rank-0 focus. Reporting only the exhausted single-half frontiers would falsely
+# tell the next session that no heavy work remains -- the exact failure mode this
+# script exists to prevent. This surfaces the rank-0 joint-stress campaign as
+# active heavy work while it is unexecuted, so a future session can never avoid
+# it. ``active_heavy_work`` is True only when rank-0 is the joint-stress campaign,
+# its program is ACTIVE/READY_EXECUTE, and no post-start session has yet emitted
+# the joint-stress evaluation artifact.
+JOINT_STRESS_CAMPAIGN_PREFIX = "FCLR-JOINT-STRESS-REGIME-"
+
+
+def joint_stress_campaign_status(rs: Path | None = None) -> dict:
+    """Report the active joint vol AND liquidation stress-regime campaign.
+
+    Reads the rank-0 experiment_frontier.json entry and the session tree.
+    Returns ``active_heavy_work=True`` only when rank-0 is the joint-stress
+    campaign, its program is ACTIVE/READY_EXECUTE, and no post-start session has
+    yet emitted the joint-stress evaluation artifact. This keeps the status tool
+    honest: the single-half frontier exhaustion does NOT cover the joint
+    estimand, so a future session must not close the program on single-half
+    exhaustion.
+    """
+    rs = rs or RS
+    frontier = read_json(rs / "experiment_frontier.json")
+    rank0 = None
+    if isinstance(frontier, list):
+        rank0 = next((e for e in frontier if e.get("rank") == 0), None)
+    campaign_id = (rank0 or {}).get("task")
+    status = (rank0 or {}).get("status")
+    program_status = (rank0 or {}).get("program_status")
+    campaign_start = None
+    m = re.search(r"(\d{8}T\d{6}Z)$", str(campaign_id or ""))
+    if m:
+        campaign_start = m.group(1)
+    if campaign_start:
+        executed = any(
+            d.name.removeprefix("session_") > campaign_start
+            and any(d.glob("fclr_jointstress01_eval_*.json"))
+            for d in rs.glob("session_*")
+            if d.is_dir()
+        )
+    else:
+        executed = any(rs.glob("session_*/fclr_jointstress01_eval_*.json"))
+    active = bool(
+        campaign_id
+        and str(campaign_id).startswith(JOINT_STRESS_CAMPAIGN_PREFIX)
+        and program_status == "ACTIVE"
+        and status in ("READY_EXECUTE", "ACTIVE")
+        and not executed
+    )
+    return {
+        "campaign_id": campaign_id,
+        "status": status,
+        "program_status": program_status,
+        "executed": executed,
+        "active_heavy_work": active,
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
@@ -936,6 +998,7 @@ def main() -> None:
     hl_extended = hl_extended_frontier()
     vol_oi = vol_oi_campaign_status()
     contagion = contagion_campaign_status()
+    joint = joint_stress_campaign_status()
 
     if args.json:
         print(json.dumps({"actionable_preregs": actionable,
@@ -947,7 +1010,8 @@ def main() -> None:
                           "hyperliquid_bulk_frontier": bulk,
                           "hyperliquid_extended_frontier": hl_extended,
                           "vol_oi_campaign_status": vol_oi,
-                          "contagion_campaign_status": contagion}, indent=1))
+                          "contagion_campaign_status": contagion,
+                          "joint_stress_campaign_status": joint}, indent=1))
         return
 
     print("== FROZEN PRE-RESULTS PREREGS WITHOUT AN EVALUATION ARTIFACT ==")
@@ -1091,6 +1155,8 @@ def main() -> None:
         active_campaigns.append(vol_oi["campaign_id"])
     if contagion.get("active_heavy_work"):
         active_campaigns.append(contagion["campaign_id"])
+    if joint.get("active_heavy_work"):
+        active_campaigns.append(joint["campaign_id"])
     if active_campaigns:
         print("\n  == CAMPAIGN STATUS: executable heavy work REMAINS (rank-0 ACTIVE) ==")
         for cid in active_campaigns:
