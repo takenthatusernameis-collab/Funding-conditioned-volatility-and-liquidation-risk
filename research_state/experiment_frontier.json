@@ -1,50 +1,94 @@
 [
-{
-   "rank": 0,
-   "status": "SUPERSEDED_INVALID",
-   "program_status": "SUPERSEDED",
-   "task": "FCLR-POOLED-ROBUST-003-20261202T115338Z",
-   "generated": "2026-12-02T11:53:38Z",
-   "refreshed": "2026-12-02T11:53:38Z",
-   "last_checked": "2026-12-03T09:36:00Z",
-   "last_verdict": null,
-   "next_action_heavy": "NONE — SUPERSEDED_BY_CLOSURE. FCLR-POOLED-ROBUST-003 is invalid per AGENT_HANDOFF.md §9: it re-tests the exhausted frozen ironflow_bulk development panel (2025-05..2026-04) and violates program closure. All confirmatory paths exhausted NOT_SUPPORTED. Resume conditions NOT met.",
-   "next_unfinished_task": null,
-   "resume_triggers": [],
-   "trigger_status": {},
-   "blockers": "PROGRAM CLOSED. Resume conditions unmet: (1) no new admissible unauthenticated liquidation/funding source passing rubric (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK); (2) SSRN H002 methodology permanently blocked (HTTP 403). Do NOT re-run any terminal campaign; do NOT add root-level research_state files (root *.md|*.json at cap 500); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
-   "evidence": {
-    "source_families": 1,
-    "ironflow_bulk": "cache: research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet (development panel, ~342 coins); sha256 sidecars present (48/48 verified)",
-    "verified_utc": "2026-12-03T09:36:00Z",
-    "sealed_holdout": "2026-05..2026-10 (DO NOT READ/SCORE)",
-    "gate_enforced": "AGENT_HANDOFF.md FOCUS CAMPAIGN section; scripts/check_handoff_heavywork_gate.py — FCLR-POOLED-ROBUST-003 gate REJECTED by closure"
-   },
-   "phases": [
-    {
-     "phase": 0,
-     "name": "source_registry_and_outcome_blind_prereg",
-     "status": "BLOCKED_BY_CLOSURE"
-    },
-    {
-     "phase": 1,
-     "name": "heavy_joint_calibration_tail_robustness_evaluation",
-     "status": "BLOCKED_BY_CLOSURE"
-    },
-    {
-     "phase": 2,
-     "name": "independent_stdlib_recompute",
-     "status": "BLOCKED_BY_CLOSURE"
-    },
-    {
-     "phase": 3,
-     "name": "evidence_audit_alias_and_trigger_check",
-     "status": "BLOCKED_BY_CLOSURE"
-    }
-   ],
-   "superseded_by": "AGENT_HANDOFF.md 2026-12-03T09:36:00Z program closure",
-   "superseded_reason": "Program closure: all confirmatory paths NOT_SUPPORTED; resume conditions unmet; re-testing exhausted frozen panel is threshold-shopping on exhausted data"
+ {
+  "rank": 0,
+  "status": "READY_EXECUTE",
+  "program_status": "ACTIVE",
+  "task": "FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z",
+  "generated": "20261203T093835Z",
+  "refreshed": "20261203T093835Z",
+  "last_checked": "20261203T093835Z",
+  "last_verdict": null,
+  "next_action_heavy": "Execute the FCLR-SIGNAL-EXISTENCE-01 cross-fitted non-parametric signal-existence / oracle-upper-bound study on the frozen ironflow_bulk development panel (2025-05..2026-04, 342 coins). Bound the MAXIMUM achievable out-of-sample skill of ANY funding-conditioned model for BOTH halves: (H1) next-24h realized-variance QLIKE and (H2) next-hour observed liquidation Brier. Compare a flexible cross-fitted non-parametric learner (k-NN / kernel ridge, stdlib) as a registered diagnostic UPPER BOUND against the RV-only / persistence baseline B1, with a frozen 2% materiality floor, block-bootstrap 95% CI, and Holm across declared blocks. Emit the full fclr_signalexist01_* artifact set under ONE fresh research_state/session_<UTC>/ (gate-enforced).",
+  "next_unfinished_task": "FCLR-SIGNAL-EXISTENCE-01 heavy confirmatory signal-existence test: on-disk source registry, outcome-blind prereg freeze, heavy evaluation triad (py+json+md), independent stdlib recompute (py+json, all_checks_match=true), evidence audit (json+md), gate-critical evidence_audit_ alias, non-empty trigger check.",
+  "resume_triggers": [],
+  "trigger_status": {},
+  "blockers": "None external. ironflow_bulk development panel (2025-05..2026-04, 342 coins) is on disk, read-only, unauthenticated, no network. Sealed holdout (2026-05..2026-10) stays SEALED and is NOT re-opened as fresh confirmation. Do NOT re-run any terminal campaign; do NOT add root-level research_state files (root *.md|*.json at cap 500); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
+  "evidence": {
+   "source_families": 1,
+   "ironflow_bulk": "cache: research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet (development panel, ~342 coins); sha256 sidecars present",
+   "verified_utc": "20261203T093835Z",
+   "sealed_holdout": "2026-05..2026-10 (DO NOT READ/SCORE)",
+   "gate_enforced": "AGENT_HANDOFF.md FOCUS CAMPAIGN section; scripts/check_handoff_heavywork_gate.py SIGNAL_EXISTENCE_CAMPAIGN_RE / _signal_existence_state binder (prefix fclr_signalexist01_)"
   },
+  "phases": [
+   {
+    "phase": 0,
+    "name": "source_registry_and_outcome_blind_prereg",
+    "status": "NOT_STARTED"
+   },
+   {
+    "phase": 1,
+    "name": "heavy_crossfitted_signal_existence_oracle_upper_bound_evaluation",
+    "status": "NOT_STARTED"
+   },
+   {
+    "phase": 2,
+    "name": "independent_stdlib_recompute",
+    "status": "NOT_STARTED"
+   },
+   {
+    "phase": 3,
+    "name": "evidence_audit_alias_and_trigger_check",
+    "status": "NOT_STARTED"
+   }
+  ]
+ },
+ {
+  "rank": 28,
+  "status": "SUPERSEDED_TERMINAL",
+  "program_status": "COMPLETE",
+  "task": "FCLR-POOLED-ROBUST-003-20261202T115338Z",
+  "generated": "2026-12-02T11:53:38Z",
+  "refreshed": "2026-12-02T11:53:38Z",
+  "last_checked": "2026-12-03T09:36:00Z",
+  "last_verdict": null,
+  "next_action_heavy": "NONE \u2014 SUPERSEDED_BY_CLOSURE. FCLR-POOLED-ROBUST-003 is invalid per AGENT_HANDOFF.md \u00a79: it re-tests the exhausted frozen ironflow_bulk development panel (2025-05..2026-04) and violates program closure. All confirmatory paths exhausted NOT_SUPPORTED. Resume conditions NOT met.",
+  "next_unfinished_task": null,
+  "resume_triggers": [],
+  "trigger_status": {},
+  "blockers": "PROGRAM CLOSED. Resume conditions unmet: (1) no new admissible unauthenticated liquidation/funding source passing rubric (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK); (2) SSRN H002 methodology permanently blocked (HTTP 403). Do NOT re-run any terminal campaign; do NOT add root-level research_state files (root *.md|*.json at cap 500); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
+  "evidence": {
+   "source_families": 1,
+   "ironflow_bulk": "cache: research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet (development panel, ~342 coins); sha256 sidecars present (48/48 verified)",
+   "verified_utc": "2026-12-03T09:36:00Z",
+   "sealed_holdout": "2026-05..2026-10 (DO NOT READ/SCORE)",
+   "gate_enforced": "AGENT_HANDOFF.md FOCUS CAMPAIGN section; scripts/check_handoff_heavywork_gate.py \u2014 FCLR-POOLED-ROBUST-003 gate REJECTED by closure"
+  },
+  "phases": [
+   {
+    "phase": 0,
+    "name": "source_registry_and_outcome_blind_prereg",
+    "status": "BLOCKED_BY_CLOSURE"
+   },
+   {
+    "phase": 1,
+    "name": "heavy_joint_calibration_tail_robustness_evaluation",
+    "status": "BLOCKED_BY_CLOSURE"
+   },
+   {
+    "phase": 2,
+    "name": "independent_stdlib_recompute",
+    "status": "BLOCKED_BY_CLOSURE"
+   },
+   {
+    "phase": 3,
+    "name": "evidence_audit_alias_and_trigger_check",
+    "status": "BLOCKED_BY_CLOSURE"
+   }
+  ],
+  "superseded_by": "AGENT_HANDOFF.md 20261203T093835Z FCLR-SIGNAL-EXISTENCE-01 focus campaign",
+  "superseded_reason": "Program-closure re-test of the exhausted frozen ironflow_bulk development panel; threshold-shopping on exhausted data. Replaced by the gate-enforced FCLR-SIGNAL-EXISTENCE-01 signal-existence / oracle-upper-bound campaign."
+ },
  {
   "rank": 27,
   "status": "COMPLETED_VALIDATED",

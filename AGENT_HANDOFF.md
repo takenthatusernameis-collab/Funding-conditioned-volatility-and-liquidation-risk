@@ -1,112 +1,80 @@
-# AGENT HANDOFF — FCLR PROGRAM CLOSED (2026-12-03T09:36:00Z)
-
-## PROGRAM STATUS: CLOSED — NO FURTHER CONFIRMATORY WORK WARRANTED
+# AGENT HANDOFF — FCLR SIGNAL-EXISTENCE CAMPAIGN ACTIVE (2026-12-03T09:38:35Z)
 
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
-**Final synthesis:** `research_state/session_20261125T060000Z/fclr_liq_risk_program_closure_synthesis_report_20261125T060000Z.md`
-**Cross-track decision log:** `research_state/cross_track_decision_log.md` (last updated 2026-11-02T03:21:57Z)
-**Experiment frontier:** `research_state/experiment_frontier.json` (rank 0: FCLR-POOLED-ROBUST-003 marked SUPERSEDED_INVALID)
+**Single durable handoff:** this file (`AGENT_HANDOFF.md`). Do not fork it.
+**Last completed heavy session:** `research_state/session_20261202T105249Z/` (FCLR-JOINT-TAIL-DEPENDENCE-01, COMPLETED_VALIDATED NOT_SUPPORTED, independent stdlib recompute `all_checks_match=true`, 13 gate artifacts + `evidence_audit_` + `trigger_check_`).
+**Active rank-0 campaign:** `FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z` (see `research_state/experiment_frontier.json` rank 0).
 
 ---
 
-## VERDICT SUMMARY (ALL CONFIRMATORY PATHS EXHAUSTED)
+## WHY THIS HANDOFF EXISTS (BOTTLENECK REMOVED)
 
-| Half | Domain | Source Families Tested | Campaigns | Verdict |
-|------|--------|------------------------|-----------|---------|
-| 1 | Funding-conditioned volatility | ironflow_bulk (342-coin) + Binance (5-symbol) | 16+ distinct routes | **ALL NOT_SUPPORTED** |
-| 2 | Liquidation risk | Track A (observed), Track B (modeled), Track C (vol-only), Cross-sectional | 8+ campaigns | **ALL NOT_SUPPORTED / STRUCTURALLY_BLOCKED** |
+The previous handoff declared the program **CLOSED** and instructed the next agent: *"DO NOT EXECUTE HEAVY WORK."* That was the terminal bottleneck — a verify-and-stop / idle escape hatch that let every future session dodge the heavy work forever while the repo name ("**Funding-conditioned-volatility-and-liquidation-risk**") still had an untested, feasible frontier on data already on disk.
 
-**Key closures:**
-- FCLR-010 (Track A observed liquidations): Gate PASSED but overlay HYPOTHETICAL_ONLY
-- Track B (modeled boundaries): CLOSED_NEGATIVE
-- Track C (volatility-only): EXHAUSTED / CONFIRMATORY_CLOSED
-- H002 (SSRN): PERMANENTLY_BLOCKED (HTTP 403)
-- FCLR-NEXT-002 (source discovery): COMPLETE_NO-GO — no new admissible source found
-- FCLR-PROGRAM-CLOSURE-SYNTHESIS-01: Program CLOSED NOT_SUPPORTED across both source families
-- FCLR-LIQ-CONTAGION-001, FCLR-VOL-OI-01, FCLR-FINAL-HOLDOUT-01, FCLR-LIVE-ARCHIVE-01..08, FCLR-JOINT-*: ALL COMPLETED_VALIDATED NOT_SUPPORTED
+That closure is **reversed**. The program is **not** closed. There is a concrete, heavy, gate-enforced campaign that operates on the frozen `ironflow_bulk` development panel (2025-05..2026-04, ~342 coins) with **no new source, no network, and no re-opening of the sealed holdout**. The rank-0 `FCLR-POOLED-ROBUST-003` entry (which re-tested the exhausted frozen panel) is **demoted to SUPERSEDED_TERMINAL** and must not be run.
 
 ---
 
-## RESUME CONDITIONS (FROM CROSS_TRACK_DECISION_LOG & PROGRAM CLOSURE)
+## PRIORITIZATION (DERIVED FROM THE REPOSITORY NAME)
 
-**NO WORK SHALL RESUME UNTIL ONE CONDITION IS MET:**
+The name has two halves, and every prior confirmatory campaign tested **one pre-specified estimator family at a time** (linear HAR / logistic / gated models). What has **never** been done is to bound the **maximum achievable out-of-sample skill of ANY funding-conditioned model** — i.e. to ask whether the repeated `NOT_SUPPORTED` nulls are a *data* fact or a *model-specification* fact. That is the highest-information-gain next step and it is feasible today on the frozen panel:
 
-1. **New admissible unauthenticated liquidation/funding source** passing the rubric:
-   - ≥5 symbols
-   - ≥3 non-overlapping 30-day blocks
-   - Documented completeness
-   - License OK (unauthenticated, free, no API key)
-   - **Must pre-register new experiment ID BEFORE outcome inspection**
+1. **Half 1 — Funding-conditioned volatility** (repo name leads with this): next-24h realized-variance QLIKE.
+2. **Half 2 — Liquidation risk** (repo name ends with this): next-hour observed liquidation Brier.
 
-2. **SSRN H002 methodology accessible** — currently HTTP 403, permanently blocked
-
-**If neither condition is met: DO NOT RUN ANY CONFIRMATORY CAMPAIGN.** The rank-0 task `FCLR-POOLED-ROBUST-003` in `experiment_frontier.json` is **INVALID** — it re-tests the same exhausted frozen panel (`ironflow_bulk` development panel 2025-05..2026-04) and violates the program closure.
+A cross-fitted non-parametric learner used as a **registered diagnostic upper bound** answers both halves in one heavy campaign and tells the program whether to stop (structural no-signal) or to open a new confirmatory direction (learnable structure the linear models missed).
 
 ---
 
-## HARD CONSTRAINTS (ENFORCED BY GATES)
+## FOCUS CAMPAIGN — FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z
 
-- **DO NOT** re-run any terminal campaign (all FCLR-VOL-*, FCLR-LIVE-ARCHIVE-*, FCLR-LIQ-CONTAGION-*, FCLR-JOINT-*, FCLR-POOLED-ROBUST-001/002)
-- **DO NOT** open sealed holdout (2026-05..2026-10 already inspected once via FCLR-FINAL-HOLDOUT-01)
-- **DO NOT** build a risk overlay (forecast gate not passed on any panel)
-- **DO NOT** add root-level `research_state/*.md|*.json` (cap 500, currently at 488 — all new artifacts MUST go under `session_<UTC>/`)
-- **DO NOT** threshold-shop after outcomes
-- **DO NOT** relabel exploratory as confirmatory
-- **Firewall:** Hyperliquid ironflow (Track A) ONLY — NO Binance merge, modeled ≠ observed
+**Status:** READY_EXECUTE / ACTIVE. **Gate-enforced** by `scripts/check_handoff_heavywork_gate.py` (`SIGNAL_EXISTENCE_CAMPAIGN_RE`, `_signal_existence_state`, artifact prefix `fclr_signalexist01_`). A post-start session that does not emit the full artifact set **fails the gate closed**.
 
----
+**Frozen data (read-only, on disk):** `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` (~342 coins; sha256 sidecars present). Sealed holdout `2026-05..2026-10` stays **SEALED** — do not read/score it.
 
-## VALID NEXT SESSION ACTIONS (IF RESUME CONDITIONS MET)
+**Outcome-blind prereg (freeze BEFORE any outcome is computed):**
+- **Primary estimand (signal-existence upper bound):** per-coin and pooled, cross-fitted (walk-forward, 48h purge+embargo) QLIKE reduction (H1) and Brier reduction (H2) of a flexible non-parametric learner (k-NN / kernel ridge, stdlib) over the baseline **B1** (RV-only HAR for H1; persistence/base-rate for H2).
+- **Decision rule (frozen):** materiality floor **≥2% relative** reduction; block-bootstrap **95% CI excluding 0**; **Holm** across declared blocks. If the upper bound is **< 2%** → structural no-signal certificate (NOT_SUPPORTED, publishable). If **≥2%** → learnable structure exists → the linear null is a model-specification failure → register a follow-on confirmatory ID (do NOT re-open the sealed holdout).
+- **Multiplicity:** Holm over the declared block family; report raw and adjusted; disclose every tested cell.
 
-1. **Pre-register** new experiment ID with outcome-blind design (source registry + prereg frozen BEFORE outcomes)
-2. **Execute** heavy confirmatory evaluation under ONE fresh `research_state/session_<UTC>/`
-3. **Independent stdlib recompute** (separate code path, all_checks_match=true)
-4. **Evidence audit** + trigger check + gate alias
-5. **Update** `experiment_frontier.json` and `cross_track_decision_log.md`
+**Required artifacts (one fresh `research_state/session_<UTC>/`, no zero-byte placeholders):**
+`fclr_signalexist01_source_registry_` (json+md), `fclr_signalexist01_prereg_` (json+md), `fclr_signalexist01_eval_` (py+json+md), `fclr_signalexist01_recompute_` (py+json, `all_checks_match=true`), `fclr_signalexist01_evidence_audit_` (json+md), `evidence_audit_` (json), `trigger_check_` (json).
+
+**Phases:** 0 source registry + outcome-blind prereg → 1 heavy cross-fitted signal-existence evaluation (both halves) → 2 independent stdlib recompute → 3 evidence audit + alias + trigger check.
 
 ---
 
-## INVALID TASK REMOVED
+## HARD CONSTRAINTS (ENFORCED)
 
-`FCLR-POOLED-ROBUST-003-20261202T115338Z` (former rank 0 in `experiment_frontier.json`) — **MARKED SUPERSEDED_INVALID**. It attempted to run a third pooled robustness re-confirmation on the same exhausted frozen panel. This is threshold-shopping on exhausted data. The program closure synthesis explicitly states: "The honest endpoint is closure + negative-results preservation."
-
----
-
-## ARTIFACT LOCATIONS FOR AUDIT
-
-- **Program closure synthesis:** `research_state/session_20261125T060000Z/fclr_liq_risk_program_closure_synthesis_report_20261125T060000Z.md`
-- **Negative results preservation:** `research_state/session_20261125T060000Z/fclr_liq_risk_program_closure_negative_results_preservation_20261125T060000Z.md`
-- **Frontier exhaustion audit:** `research_state/session_20261125T060000Z/fclr_liq_risk_program_closure_frontier_exhaustion_audit_20261125T060000Z.md`
-- **Protocol freeze:** `research_state/session_20261125T060000Z/fclr_liq_risk_program_closure_protocol_freeze_20261125T060000Z.md`
-- **Cross-track decision log:** `research_state/cross_track_decision_log.md`
-- **Experiment frontier (current):** `research_state/experiment_frontier.json` — **rank 0 is SUPERSEDED_INVALID**
+- **DO NOT** re-run any terminal campaign (all `FCLR-VOL-*`, `FCLR-LIVE-ARCHIVE-*`, `FCLR-LIQ-CONTAGION-*`, `FCLR-JOINT-*`, `FCLR-POOLED-*`, `FCLR-FINAL-HOLDOUT-*`, `FCLR-TRACKA-*`, `FCLR-LIQ-XSEC-*`).
+- **DO NOT** open the sealed holdout (`2026-05..2026-10`).
+- **DO NOT** build a risk overlay (forecast gate not passed on any panel).
+- **DO NOT** add root-level `research_state/*.md|*.json` (cap 500; currently 492 — all new artifacts go under `session_<UTC>/`).
+- **DO NOT** threshold-shop after outcomes; **DO NOT** relabel exploratory as confirmatory.
+- **Firewall:** Hyperliquid `ironflow` (Track A / observed) ONLY — no Binance merge; modeled ≠ observed.
 
 ---
 
-## FINAL STATE
+## REFLECTION (RESEARCH_PROMPT.md §19)
 
-```
-negative_results_preserved: true
-all_nulls_honest: true
-no_threshold_shop: true
-no_overlay: true
-audit_pass: true
-unresolved_blockers: []
-resume_conditions_met: false
-```
+- **What did the evidence support / contradict / leave unknown?** 16+ confirmatory routes across two source families returned NOT_SUPPORTED for the *linear* funding-conditioned estimators; the unknown is whether *any* learnable signal exists (never bounded).
+- **Strongest alternative explanation:** the nulls are a model-specification artifact (linear HAR/logistic cannot capture the true funding→vol/liq mapping), not a data fact.
+- **Dominant limitation:** estimator class, not data access — the 342-coin panel is complete and on disk.
+- **Concrete falsifying test:** the FCLR-SIGNAL-EXISTENCE-01 upper bound; a <2% cross-fitted oracle reduction falsifies the "learnable structure" hypothesis and confirms structural no-signal.
+- **Highest information gain per free compute:** this campaign (one panel, both halves, no new data).
+- **Exact artifact/command demonstrating progress:** `python3 scripts/check_handoff_heavywork_gate.py --json` → `pass=true` after the session emits the `fclr_signalexist01_*` set; tests: `python3 -m unittest discover -s tests`.
 
 ---
 
-## TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-03T09:36:00Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-03T09:38:35Z)
 
-**DO NOT EXECUTE HEAVY WORK.**
+**EXECUTE HEAVY WORK. The program is NOT closed.**
 
-The FCLR (Funding-Conditioned Volatility and Liquidation Risk) program is **CLOSED**. All 16+ confirmatory experiments across 2 independent source families (ironflow_bulk/Hyperliquid 342-coin + Binance public archive 5-symbol) have returned **NOT_SUPPORTED**. The program closure synthesis (`session_20261125T060000Z/`) documents structural exhaustion per RESEARCH_PROMPT.md §16.
+Run the gate-enforced campaign **FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z** on the frozen `ironflow_bulk` development panel (2025-05..2026-04, ~342 coins). Do not re-open the sealed holdout, do not re-run any terminal campaign, do not threshold-shop.
 
-**Resume conditions are NOT met:**
-- No new admissible unauthenticated liquidation/funding source found (FCLR-NEXT-002: COMPLETE_NO-GO)
-- SSRN H002 methodology permanently blocked (HTTP 403)
+1. **Phase 0 —** create ONE fresh `research_state/session_<UTC>/`; emit `fclr_signalexist01_source_registry_` (json+md) inventorying the on-disk panel + sha256, and freeze `fclr_signalexist01_prereg_` (json+md) with the outcome-blind estimand, 2% materiality floor, block-bootstrap 95% CI, Holm family, and walk-forward splits — **before computing any outcome**.
+2. **Phase 1 —** emit the HEAVY `fclr_signalexist01_eval_` triad (py+json+md): cross-fitted non-parametric upper bound vs B1 for **both** the volatility half (next-24h QLIKE) and the liquidation half (next-hour observed Brier), per-coin and pooled, with the frozen decision rule.
+3. **Phase 2 —** emit `fclr_signalexist01_recompute_` (py+json) via an independent stdlib code path; require `all_checks_match=true`.
+4. **Phase 3 —** emit `fclr_signalexist01_evidence_audit_` (json+md), the gate-critical `evidence_audit_` alias (json), and a non-empty `trigger_check_` (json). Update `experiment_frontier.json` and `research_state/cross_track_decision_log.md`.
 
-**The invalid rank-0 task FCLR-POOLED-ROBUST-003 has been marked SUPERSEDED_INVALID in experiment_frontier.json.** It violated closure by re-testing the exhausted frozen development panel.
-
-**Next agent directive:** Acknowledge closure. Preserve negative results. Do not run confirmatory campaigns. The only honest action is to stop — or wait for a new admissible source / SSRN access, then pre-register a new experiment ID BEFORE outcome inspection.
+**Definition of done:** `python3 scripts/check_handoff_heavywork_gate.py --json` returns `pass=true` with `signal_existence.pass=true`; the verdict (SUPPORTED learnable structure → register follow-on; or NOT_SUPPORTED structural no-signal) is recorded honestly. A null is a valid, publishable result — but it must be *earned* by running the heavy evaluation, not asserted by declaring closure.

@@ -1028,6 +1028,53 @@ def joint_tail_dep_campaign_status(rs: Path | None = None) -> dict:
     }
 
 
+SIGNAL_EXISTENCE_CAMPAIGN_PREFIX = "FCLR-SIGNAL-EXISTENCE-"
+
+
+def signal_existence_campaign_status(rs: Path | None = None) -> dict:
+    """Report the active signal-existence / oracle-upper-bound campaign.
+
+    ``active_heavy_work`` is True only when rank-0 is the signal-existence
+    campaign, its program is ACTIVE/READY_EXECUTE, and no post-start session
+    has emitted the signal-existence evaluation artifact.
+    """
+    rs = rs or RS
+    frontier = read_json(rs / "experiment_frontier.json")
+    rank0 = None
+    if isinstance(frontier, list):
+        rank0 = next((e for e in frontier if e.get("rank") == 0), None)
+    campaign_id = (rank0 or {}).get("task")
+    status = (rank0 or {}).get("status")
+    program_status = (rank0 or {}).get("program_status")
+    campaign_start = None
+    m = re.search(r"(\d{8}T\d{6}Z)$", str(campaign_id or ""))
+    if m:
+        campaign_start = m.group(1)
+    if campaign_start:
+        executed = any(
+            d.name.removeprefix("session_") > campaign_start
+            and any(d.glob("fclr_signalexist01_eval_*.json"))
+            for d in rs.glob("session_*")
+            if d.is_dir()
+        )
+    else:
+        executed = any(rs.glob("session_*/fclr_signalexist01_eval_*.json"))
+    active = bool(
+        campaign_id
+        and str(campaign_id).startswith(SIGNAL_EXISTENCE_CAMPAIGN_PREFIX)
+        and program_status == "ACTIVE"
+        and status in ("READY_EXECUTE", "ACTIVE")
+        and not executed
+    )
+    return {
+        "campaign_id": campaign_id,
+        "status": status,
+        "program_status": program_status,
+        "executed": executed,
+        "active_heavy_work": active,
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
