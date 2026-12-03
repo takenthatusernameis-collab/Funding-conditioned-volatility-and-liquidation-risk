@@ -1,4 +1,4 @@
-# AGENT HANDOFF — FCLR SIGNAL-EXISTENCE CAMPAIGN ACTIVE (2026-12-03T09:38:35Z)
+# AGENT HANDOFF — FCLR SIGNAL-EXISTENCE CAMPAIGN ACTIVE (2026-12-03T10:38:09Z)
 
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Single durable handoff:** this file (`AGENT_HANDOFF.md`). Do not fork it.
@@ -66,7 +66,7 @@ A cross-fitted non-parametric learner used as a **registered diagnostic upper bo
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-03T09:38:35Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-03T10:38:09Z)
 
 **EXECUTE HEAVY WORK. The program is NOT closed.**
 
