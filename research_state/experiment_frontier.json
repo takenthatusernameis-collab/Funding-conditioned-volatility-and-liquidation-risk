@@ -1,48 +1,50 @@
 [
- {
-  "rank": 0,
-  "status": "READY_EXECUTE",
-  "program_status": "ACTIVE",
-  "task": "FCLR-POOLED-ROBUST-003-20261202T115338Z",
-  "generated": "2026-12-02T11:53:38Z",
-  "refreshed": "2026-12-02T11:53:38Z",
-  "last_checked": "2026-12-02T11:53:38Z",
-  "last_verdict": null,
-  "next_action_heavy": "Execute the third, materially-distinct pooled leakage-hardened JOINT robustness re-confirmation on the frozen ironflow_bulk development panel (2025-05..2026-04; ~342 coins; candles_1h+funding+open_interest+liquidations). Distinct from pooled-robust-002 (QLIKE-only): (a) repair the degenerate modeled-breach calibration left by robust-002 (Brier skill -316 at base rate 0.0031) via class-imbalance-robust calibration + proper scoring (Brier/log-loss/ECE) with climatology and prevalence-matched baselines; (b) re-test the joint upper-tail funding\u2227liquidation exceedance signal (jointtail01: 3.38% relative Brier reduction, CI excludes 0, Holm not significant) under 48h purge+embargo, non-overlapping 168h forward blocks, 24h horizon, 1% mark-oracle premium tolerance, delisting-aware per-coin identity, per-month funding-tercile drift, per-coin block bootstrap (2000 reps), Holm across the declared family, alpha-spending look k=3 (alpha_k=0.05/(3*4)=0.004167). Emit the full fclr_pooled_robust003_* artifact set under ONE fresh research_state/session_<UTC>/ (gate-enforced).",
-  "next_unfinished_task": "FCLR-POOLED-ROBUST-003 heavy confirmatory test: source registry, outcome-blind prereg, leakage-hardened joint calibration+tail robustness triad, independent stdlib recompute, evidence audit, trigger check.",
-  "resume_triggers": [],
-  "trigger_status": {},
-  "blockers": "None external. ironflow_bulk development panel (2025-05..2026-04) read-only, unauthenticated, no network. Sealed holdout (2026-05..2026-10) stays SEALED. Do NOT re-run any terminal campaign; do NOT add root-level research_state files (root *.md|*.json at cap 500, currently 488); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
-  "evidence": {
-   "source_families": 1,
-   "ironflow_bulk": "cache: research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet (development panel, ~342 coins); sha256 sidecars present (48/48 verified)",
-   "verified_utc": "2026-12-02T11:53:38Z",
-   "sealed_holdout": "2026-05..2026-10 (DO NOT READ/SCORE)",
-   "gate_enforced": "AGENT_HANDOFF.md FOCUS CAMPAIGN section; scripts/check_handoff_heavywork_gate.py POOLED_ROBUST_CAMPAIGN_RE / _pooled_robust_state binder (prefix fclr_pooled_robust003_)"
+{
+   "rank": 0,
+   "status": "SUPERSEDED_INVALID",
+   "program_status": "SUPERSEDED",
+   "task": "FCLR-POOLED-ROBUST-003-20261202T115338Z",
+   "generated": "2026-12-02T11:53:38Z",
+   "refreshed": "2026-12-02T11:53:38Z",
+   "last_checked": "2026-12-03T09:36:00Z",
+   "last_verdict": null,
+   "next_action_heavy": "NONE — SUPERSEDED_BY_CLOSURE. FCLR-POOLED-ROBUST-003 is invalid per AGENT_HANDOFF.md §9: it re-tests the exhausted frozen ironflow_bulk development panel (2025-05..2026-04) and violates program closure. All confirmatory paths exhausted NOT_SUPPORTED. Resume conditions NOT met.",
+   "next_unfinished_task": null,
+   "resume_triggers": [],
+   "trigger_status": {},
+   "blockers": "PROGRAM CLOSED. Resume conditions unmet: (1) no new admissible unauthenticated liquidation/funding source passing rubric (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK); (2) SSRN H002 methodology permanently blocked (HTTP 403). Do NOT re-run any terminal campaign; do NOT add root-level research_state files (root *.md|*.json at cap 500); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
+   "evidence": {
+    "source_families": 1,
+    "ironflow_bulk": "cache: research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet (development panel, ~342 coins); sha256 sidecars present (48/48 verified)",
+    "verified_utc": "2026-12-03T09:36:00Z",
+    "sealed_holdout": "2026-05..2026-10 (DO NOT READ/SCORE)",
+    "gate_enforced": "AGENT_HANDOFF.md FOCUS CAMPAIGN section; scripts/check_handoff_heavywork_gate.py — FCLR-POOLED-ROBUST-003 gate REJECTED by closure"
+   },
+   "phases": [
+    {
+     "phase": 0,
+     "name": "source_registry_and_outcome_blind_prereg",
+     "status": "BLOCKED_BY_CLOSURE"
+    },
+    {
+     "phase": 1,
+     "name": "heavy_joint_calibration_tail_robustness_evaluation",
+     "status": "BLOCKED_BY_CLOSURE"
+    },
+    {
+     "phase": 2,
+     "name": "independent_stdlib_recompute",
+     "status": "BLOCKED_BY_CLOSURE"
+    },
+    {
+     "phase": 3,
+     "name": "evidence_audit_alias_and_trigger_check",
+     "status": "BLOCKED_BY_CLOSURE"
+    }
+   ],
+   "superseded_by": "AGENT_HANDOFF.md 2026-12-03T09:36:00Z program closure",
+   "superseded_reason": "Program closure: all confirmatory paths NOT_SUPPORTED; resume conditions unmet; re-testing exhausted frozen panel is threshold-shopping on exhausted data"
   },
-  "phases": [
-   {
-    "phase": 0,
-    "name": "source_registry_and_outcome_blind_prereg",
-    "status": "NOT_STARTED"
-   },
-   {
-    "phase": 1,
-    "name": "heavy_joint_calibration_tail_robustness_evaluation",
-    "status": "NOT_STARTED"
-   },
-   {
-    "phase": 2,
-    "name": "independent_stdlib_recompute",
-    "status": "NOT_STARTED"
-   },
-   {
-    "phase": 3,
-    "name": "evidence_audit_alias_and_trigger_check",
-    "status": "NOT_STARTED"
-   }
-  ]
- },
  {
   "rank": 27,
   "status": "COMPLETED_VALIDATED",
