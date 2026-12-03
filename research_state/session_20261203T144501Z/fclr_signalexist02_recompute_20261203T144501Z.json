@@ -1,0 +1,2482 @@
+{
+  "experiment_id": "FCLR-SIGNAL-EXISTENCE-02",
+  "session_utc": "20261203T144501Z",
+  "method": "independent_python_stdlib_only",
+  "n_checks": 410,
+  "n_passed": 410,
+  "all_checks_match": true,
+  "overall_recomputed": {
+    "h1": {
+      "b1": 1.4298896052690577,
+      "c2": 1.4540380914798376,
+      "reduction": -0.016888357060429134
+    },
+    "h2": {
+      "b1": 0.0425681930601742,
+      "c2": 0.04393456811632487,
+      "reduction": -0.03209849791413889
+    }
+  },
+  "checks": [
+    {
+      "check": "overall_h1_b1",
+      "recomputed": 1.4298896052690577,
+      "eval": 1.4298896052690577,
+      "match": true
+    },
+    {
+      "check": "overall_h1_c2",
+      "recomputed": 1.4540380914798376,
+      "eval": 1.4540380914798376,
+      "match": true
+    },
+    {
+      "check": "overall_h1_reduction",
+      "recomputed": -0.016888357060429134,
+      "eval": -0.016888357060429134,
+      "match": true
+    },
+    {
+      "check": "overall_h2_b1",
+      "recomputed": 0.0425681930601742,
+      "eval": 0.0425681930601742,
+      "match": true
+    },
+    {
+      "check": "overall_h2_c2",
+      "recomputed": 0.04393456811632487,
+      "eval": 0.04393456811632487,
+      "match": true
+    },
+    {
+      "check": "overall_h2_reduction",
+      "recomputed": -0.03209849791413889,
+      "eval": -0.03209849791413889,
+      "match": true
+    },
+    {
+      "check": "block_h1_2025-12_b1",
+      "recomputed": 1.432089372786442,
+      "eval": 1.432089372786442,
+      "match": true
+    },
+    {
+      "check": "block_h1_2025-12_c2",
+      "recomputed": 1.6129920883326694,
+      "eval": 1.6129920883326694,
+      "match": true
+    },
+    {
+      "check": "block_h1_2025-12_reduction",
+      "recomputed": -0.12632082814373632,
+      "eval": -0.12632082814373632,
+      "match": true
+    },
+    {
+      "check": "block_h1_2025-12_n_coins",
+      "recomputed": 184.0,
+      "eval": 184.0,
+      "match": true
+    },
+    {
+      "check": "block_h1_2026-01_b1",
+      "recomputed": 1.0517782979506878,
+      "eval": 1.0517782979506878,
+      "match": true
+    },
+    {
+      "check": "block_h1_2026-01_c2",
+      "recomputed": 1.011807444836594,
+      "eval": 1.011807444836594,
+      "match": true
+    },
+    {
+      "check": "block_h1_2026-01_reduction",
+      "recomputed": 0.03800311642859919,
+      "eval": 0.03800311642859919,
+      "match": true
+    },
+    {
+      "check": "block_h1_2026-01_n_coins",
+      "recomputed": 183.0,
+      "eval": 183.0,
+      "match": true
+    },
+    {
+      "check": "block_h1_2026-02_b1",
+      "recomputed": 0.8313157647467175,
+      "eval": 0.8313157647467175,
+      "match": true
+    },
+    {
+      "check": "block_h1_2026-02_c2",
+      "recomputed": 0.7680398694956017,
+      "eval": 0.7680398694956017,
+      "match": true
+    },
+    {
+      "check": "block_h1_2026-02_reduction",
+      "recomputed": 0.07611535584242717,
+      "eval": 0.07611535584242717,
+      "match": true
+    },
+    {
+      "check": "block_h1_2026-02_n_coins",
+      "recomputed": 182.0,
+      "eval": 182.0,
+      "match": true
+    },
+    {
+      "check": "block_h1_2026-03_b1",
+      "recomputed": 1.8122395782654146,
+      "eval": 1.8122395782654146,
+      "match": true
+    },
+    {
+      "check": "block_h1_2026-03_c2",
+      "recomputed": 1.7554669886955887,
+      "eval": 1.7554669886955887,
+      "match": true
+    },
+    {
+      "check": "block_h1_2026-03_reduction",
+      "recomputed": 0.03132730917628771,
+      "eval": 0.03132730917628771,
+      "match": true
+    },
+    {
+      "check": "block_h1_2026-03_n_coins",
+      "recomputed": 180.0,
+      "eval": 180.0,
+      "match": true
+    },
+    {
+      "check": "block_h1_2026-04_b1",
+      "recomputed": 2.0146193342043497,
+      "eval": 2.0146193342043497,
+      "match": true
+    },
+    {
+      "check": "block_h1_2026-04_c2",
+      "recomputed": 2.1065838762623392,
+      "eval": 2.1065838762623392,
+      "match": true
+    },
+    {
+      "check": "block_h1_2026-04_reduction",
+      "recomputed": -0.04564859499589279,
+      "eval": -0.04564859499589279,
+      "match": true
+    },
+    {
+      "check": "block_h1_2026-04_n_coins",
+      "recomputed": 180.0,
+      "eval": 180.0,
+      "match": true
+    },
+    {
+      "check": "block_h2_2025-12_b1",
+      "recomputed": 0.04206876421607408,
+      "eval": 0.04206876421607408,
+      "match": true
+    },
+    {
+      "check": "block_h2_2025-12_c2",
+      "recomputed": 0.04285867664647028,
+      "eval": 0.04285867664647028,
+      "match": true
+    },
+    {
+      "check": "block_h2_2025-12_reduction",
+      "recomputed": -0.018776696799056043,
+      "eval": -0.018776696799056043,
+      "match": true
+    },
+    {
+      "check": "block_h2_2025-12_n_coins",
+      "recomputed": 184.0,
+      "eval": 184.0,
+      "match": true
+    },
+    {
+      "check": "block_h2_2026-01_b1",
+      "recomputed": 0.05020284443499231,
+      "eval": 0.05020284443499231,
+      "match": true
+    },
+    {
+      "check": "block_h2_2026-01_c2",
+      "recomputed": 0.052226288089212244,
+      "eval": 0.052226288089212244,
+      "match": true
+    },
+    {
+      "check": "block_h2_2026-01_reduction",
+      "recomputed": -0.04030535873002362,
+      "eval": -0.04030535873002362,
+      "match": true
+    },
+    {
+      "check": "block_h2_2026-01_n_coins",
+      "recomputed": 183.0,
+      "eval": 183.0,
+      "match": true
+    },
+    {
+      "check": "block_h2_2026-02_b1",
+      "recomputed": 0.049130347123573705,
+      "eval": 0.049130347123573705,
+      "match": true
+    },
+    {
+      "check": "block_h2_2026-02_c2",
+      "recomputed": 0.051637082687544834,
+      "eval": 0.051637082687544834,
+      "match": true
+    },
+    {
+      "check": "block_h2_2026-02_reduction",
+      "recomputed": -0.051022142336306614,
+      "eval": -0.051022142336306614,
+      "match": true
+    },
+    {
+      "check": "block_h2_2026-02_n_coins",
+      "recomputed": 182.0,
+      "eval": 182.0,
+      "match": true
+    },
+    {
+      "check": "block_h2_2026-03_b1",
+      "recomputed": 0.035433187835641214,
+      "eval": 0.035433187835641214,
+      "match": true
+    },
+    {
+      "check": "block_h2_2026-03_c2",
+      "recomputed": 0.03647792092351873,
+      "eval": 0.03647792092351873,
+      "match": true
+    },
+    {
+      "check": "block_h2_2026-03_reduction",
+      "recomputed": -0.029484592036244907,
+      "eval": -0.029484592036244907,
+      "match": true
+    },
+    {
+      "check": "block_h2_2026-03_n_coins",
+      "recomputed": 180.0,
+      "eval": 180.0,
+      "match": true
+    },
+    {
+      "check": "block_h2_2026-04_b1",
+      "recomputed": 0.03600188328030944,
+      "eval": 0.03600188328030944,
+      "match": true
+    },
+    {
+      "check": "block_h2_2026-04_c2",
+      "recomputed": 0.03652347761257217,
+      "eval": 0.03652347761257217,
+      "match": true
+    },
+    {
+      "check": "block_h2_2026-04_reduction",
+      "recomputed": -0.01448797353742902,
+      "eval": -0.01448797353742902,
+      "match": true
+    },
+    {
+      "check": "block_h2_2026-04_n_coins",
+      "recomputed": 180.0,
+      "eval": 180.0,
+      "match": true
+    },
+    {
+      "check": "coin_0G_2025-12_h1_b1_identity",
+      "recomputed": 1.4128606890173936,
+      "eval": 1.4128606890173936,
+      "match": true
+    },
+    {
+      "check": "coin_0G_2025-12_h1_c2_identity",
+      "recomputed": 1.0163539893283189,
+      "eval": 1.0163539893283189,
+      "match": true
+    },
+    {
+      "check": "coin_0G_2025-12_h2_b1_identity",
+      "recomputed": 0.030960928794324886,
+      "eval": 0.030960928794324886,
+      "match": true
+    },
+    {
+      "check": "coin_0G_2025-12_h2_c2_identity",
+      "recomputed": 0.031814162994067335,
+      "eval": 0.031814162994067335,
+      "match": true
+    },
+    {
+      "check": "coin_AAVE_2025-12_h1_b1_identity",
+      "recomputed": 0.6809606401636861,
+      "eval": 0.6809606401636861,
+      "match": true
+    },
+    {
+      "check": "coin_AAVE_2025-12_h1_c2_identity",
+      "recomputed": 0.8785894459782544,
+      "eval": 0.8785894459782544,
+      "match": true
+    },
+    {
+      "check": "coin_AAVE_2025-12_h2_b1_identity",
+      "recomputed": 0.09932907028141442,
+      "eval": 0.09932907028141442,
+      "match": true
+    },
+    {
+      "check": "coin_AAVE_2025-12_h2_c2_identity",
+      "recomputed": 0.1063767592417832,
+      "eval": 0.1063767592417832,
+      "match": true
+    },
+    {
+      "check": "coin_ADA_2025-12_h1_b1_identity",
+      "recomputed": 0.6959712150829211,
+      "eval": 0.6959712150829211,
+      "match": true
+    },
+    {
+      "check": "coin_ADA_2025-12_h1_c2_identity",
+      "recomputed": 0.6580307927245703,
+      "eval": 0.6580307927245703,
+      "match": true
+    },
+    {
+      "check": "coin_ADA_2025-12_h2_b1_identity",
+      "recomputed": 0.09828464112644383,
+      "eval": 0.09828464112644383,
+      "match": true
+    },
+    {
+      "check": "coin_ADA_2025-12_h2_c2_identity",
+      "recomputed": 0.09397302036722814,
+      "eval": 0.09397302036722814,
+      "match": true
+    },
+    {
+      "check": "coin_AIXBT_2025-12_h1_b1_identity",
+      "recomputed": 0.8056358019929364,
+      "eval": 0.8056358019929364,
+      "match": true
+    },
+    {
+      "check": "coin_AIXBT_2025-12_h1_c2_identity",
+      "recomputed": 0.7694523575483645,
+      "eval": 0.7694523575483645,
+      "match": true
+    },
+    {
+      "check": "coin_AIXBT_2025-12_h2_b1_identity",
+      "recomputed": 0.030650284384278234,
+      "eval": 0.030650284384278234,
+      "match": true
+    },
+    {
+      "check": "coin_AIXBT_2025-12_h2_c2_identity",
+      "recomputed": 0.03322766539685233,
+      "eval": 0.03322766539685233,
+      "match": true
+    },
+    {
+      "check": "coin_ALT_2025-12_h1_b1_identity",
+      "recomputed": 2.8369164181573456,
+      "eval": 2.8369164181573456,
+      "match": true
+    },
+    {
+      "check": "coin_ALT_2025-12_h1_c2_identity",
+      "recomputed": 4.604003663712232,
+      "eval": 4.604003663712232,
+      "match": true
+    },
+    {
+      "check": "coin_ALT_2025-12_h2_b1_identity",
+      "recomputed": 0.0068547133034884125,
+      "eval": 0.0068547133034884125,
+      "match": true
+    },
+    {
+      "check": "coin_ALT_2025-12_h2_c2_identity",
+      "recomputed": 0.008519425844416109,
+      "eval": 0.008519425844416109,
+      "match": true
+    },
+    {
+      "check": "coin_APE_2025-12_h1_b1_identity",
+      "recomputed": 0.7149344301915994,
+      "eval": 0.7149344301915994,
+      "match": true
+    },
+    {
+      "check": "coin_APE_2025-12_h1_c2_identity",
+      "recomputed": 0.8055393467681986,
+      "eval": 0.8055393467681986,
+      "match": true
+    },
+    {
+      "check": "coin_APE_2025-12_h2_b1_identity",
+      "recomputed": 0.01593668457304815,
+      "eval": 0.01593668457304815,
+      "match": true
+    },
+    {
+      "check": "coin_APE_2025-12_h2_c2_identity",
+      "recomputed": 0.019928372479161315,
+      "eval": 0.019928372479161315,
+      "match": true
+    },
+    {
+      "check": "coin_APT_2025-12_h1_b1_identity",
+      "recomputed": 0.24157079819371696,
+      "eval": 0.24157079819371696,
+      "match": true
+    },
+    {
+      "check": "coin_APT_2025-12_h1_c2_identity",
+      "recomputed": 0.5408466485238654,
+      "eval": 0.5408466485238654,
+      "match": true
+    },
+    {
+      "check": "coin_APT_2025-12_h2_b1_identity",
+      "recomputed": 0.07432859578457675,
+      "eval": 0.07432859578457675,
+      "match": true
+    },
+    {
+      "check": "coin_APT_2025-12_h2_c2_identity",
+      "recomputed": 0.07972435529763736,
+      "eval": 0.07972435529763736,
+      "match": true
+    },
+    {
+      "check": "coin_ARB_2025-12_h1_b1_identity",
+      "recomputed": 1.000033302409015,
+      "eval": 1.000033302409015,
+      "match": true
+    },
+    {
+      "check": "coin_ARB_2025-12_h1_c2_identity",
+      "recomputed": 0.7447368119160394,
+      "eval": 0.7447368119160394,
+      "match": true
+    },
+    {
+      "check": "coin_ARB_2025-12_h2_b1_identity",
+      "recomputed": 0.061858360402322336,
+      "eval": 0.061858360402322336,
+      "match": true
+    },
+    {
+      "check": "coin_ARB_2025-12_h2_c2_identity",
+      "recomputed": 0.059970124753468995,
+      "eval": 0.059970124753468995,
+      "match": true
+    },
+    {
+      "check": "coin_ASTER_2025-12_h1_b1_identity",
+      "recomputed": 3.1402938541256527,
+      "eval": 3.1402938541256527,
+      "match": true
+    },
+    {
+      "check": "coin_ASTER_2025-12_h1_c2_identity",
+      "recomputed": 7.604406640600054,
+      "eval": 7.604406640600054,
+      "match": true
+    },
+    {
+      "check": "coin_ASTER_2025-12_h2_b1_identity",
+      "recomputed": 0.12732677584757082,
+      "eval": 0.12732677584757082,
+      "match": true
+    },
+    {
+      "check": "coin_ASTER_2025-12_h2_c2_identity",
+      "recomputed": 0.10807812210637541,
+      "eval": 0.10807812210637541,
+      "match": true
+    },
+    {
+      "check": "coin_AVAX_2025-12_h1_b1_identity",
+      "recomputed": 1.231986011261042,
+      "eval": 1.231986011261042,
+      "match": true
+    },
+    {
+      "check": "coin_AVAX_2025-12_h1_c2_identity",
+      "recomputed": 0.9699472778914071,
+      "eval": 0.9699472778914071,
+      "match": true
+    },
+    {
+      "check": "coin_AVAX_2025-12_h2_b1_identity",
+      "recomputed": 0.08406624910987928,
+      "eval": 0.08406624910987928,
+      "match": true
+    },
+    {
+      "check": "coin_AVAX_2025-12_h2_c2_identity",
+      "recomputed": 0.08410483121892204,
+      "eval": 0.08410483121892204,
+      "match": true
+    },
+    {
+      "check": "coin_BABY_2025-12_h1_b1_identity",
+      "recomputed": 2.6455733681333427,
+      "eval": 2.6455733681333427,
+      "match": true
+    },
+    {
+      "check": "coin_BABY_2025-12_h1_c2_identity",
+      "recomputed": 1.7009770211118322,
+      "eval": 1.7009770211118322,
+      "match": true
+    },
+    {
+      "check": "coin_BABY_2025-12_h2_b1_identity",
+      "recomputed": 0.005606036439504915,
+      "eval": 0.005606036439504915,
+      "match": true
+    },
+    {
+      "check": "coin_BABY_2025-12_h2_c2_identity",
+      "recomputed": 0.00612141821217299,
+      "eval": 0.00612141821217299,
+      "match": true
+    },
+    {
+      "check": "coin_BCH_2025-12_h1_b1_identity",
+      "recomputed": 0.33311754164428886,
+      "eval": 0.33311754164428886,
+      "match": true
+    },
+    {
+      "check": "coin_BCH_2025-12_h1_c2_identity",
+      "recomputed": 0.3616077903696586,
+      "eval": 0.3616077903696586,
+      "match": true
+    },
+    {
+      "check": "coin_BCH_2025-12_h2_b1_identity",
+      "recomputed": 0.09447551878555491,
+      "eval": 0.09447551878555491,
+      "match": true
+    },
+    {
+      "check": "coin_BCH_2025-12_h2_c2_identity",
+      "recomputed": 0.09795511986441745,
+      "eval": 0.09795511986441745,
+      "match": true
+    },
+    {
+      "check": "coin_BIGTIME_2025-12_h1_b1_identity",
+      "recomputed": 0.7492355430313564,
+      "eval": 0.7492355430313564,
+      "match": true
+    },
+    {
+      "check": "coin_BIGTIME_2025-12_h1_c2_identity",
+      "recomputed": 1.087315959620227,
+      "eval": 1.087315959620227,
+      "match": true
+    },
+    {
+      "check": "coin_BIGTIME_2025-12_h2_b1_identity",
+      "recomputed": 0.002837464767038534,
+      "eval": 0.002837464767038534,
+      "match": true
+    },
+    {
+      "check": "coin_BIGTIME_2025-12_h2_c2_identity",
+      "recomputed": 0.0029364105710745674,
+      "eval": 0.0029364105710745674,
+      "match": true
+    },
+    {
+      "check": "coin_BLAST_2025-12_h1_b1_identity",
+      "recomputed": 1.0790548392728132,
+      "eval": 1.0790548392728132,
+      "match": true
+    },
+    {
+      "check": "coin_BLAST_2025-12_h1_c2_identity",
+      "recomputed": 1.3858714086612558,
+      "eval": 1.3858714086612558,
+      "match": true
+    },
+    {
+      "check": "coin_BLAST_2025-12_h2_b1_identity",
+      "recomputed": 0.009425192365313393,
+      "eval": 0.009425192365313393,
+      "match": true
+    },
+    {
+      "check": "coin_BLAST_2025-12_h2_c2_identity",
+      "recomputed": 0.011754490866996977,
+      "eval": 0.011754490866996977,
+      "match": true
+    },
+    {
+      "check": "coin_BNB_2025-12_h1_b1_identity",
+      "recomputed": 0.8516362332816256,
+      "eval": 0.8516362332816256,
+      "match": true
+    },
+    {
+      "check": "coin_BNB_2025-12_h1_c2_identity",
+      "recomputed": 0.6820256217137584,
+      "eval": 0.6820256217137584,
+      "match": true
+    },
+    {
+      "check": "coin_BNB_2025-12_h2_b1_identity",
+      "recomputed": 0.07931356028891498,
+      "eval": 0.07931356028891498,
+      "match": true
+    },
+    {
+      "check": "coin_BNB_2025-12_h2_c2_identity",
+      "recomputed": 0.08089081463166672,
+      "eval": 0.08089081463166672,
+      "match": true
+    },
+    {
+      "check": "coin_BRETT_2026-01_h1_b1_identity",
+      "recomputed": 0.8067357809841336,
+      "eval": 0.8067357809841336,
+      "match": true
+    },
+    {
+      "check": "coin_BRETT_2026-01_h1_c2_identity",
+      "recomputed": 0.6560345527737141,
+      "eval": 0.6560345527737141,
+      "match": true
+    },
+    {
+      "check": "coin_BRETT_2026-01_h2_b1_identity",
+      "recomputed": 0.033153003262438925,
+      "eval": 0.033153003262438925,
+      "match": true
+    },
+    {
+      "check": "coin_BRETT_2026-01_h2_c2_identity",
+      "recomputed": 0.03513194202015619,
+      "eval": 0.03513194202015619,
+      "match": true
+    },
+    {
+      "check": "coin_BTC_2026-01_h1_b1_identity",
+      "recomputed": 1.0312295026391403,
+      "eval": 1.0312295026391403,
+      "match": true
+    },
+    {
+      "check": "coin_BTC_2026-01_h1_c2_identity",
+      "recomputed": 1.1248682305062543,
+      "eval": 1.1248682305062543,
+      "match": true
+    },
+    {
+      "check": "coin_BTC_2026-01_h2_b1_identity",
+      "recomputed": 0.1948693703383667,
+      "eval": 0.1948693703383667,
+      "match": true
+    },
+    {
+      "check": "coin_BTC_2026-01_h2_c2_identity",
+      "recomputed": 0.1965709659424046,
+      "eval": 0.1965709659424046,
+      "match": true
+    },
+    {
+      "check": "coin_CC_2026-01_h1_b1_identity",
+      "recomputed": 0.7153251898468684,
+      "eval": 0.7153251898468684,
+      "match": true
+    },
+    {
+      "check": "coin_CC_2026-01_h1_c2_identity",
+      "recomputed": 0.876885465363213,
+      "eval": 0.876885465363213,
+      "match": true
+    },
+    {
+      "check": "coin_CC_2026-01_h2_b1_identity",
+      "recomputed": 0.08088776326312985,
+      "eval": 0.08088776326312985,
+      "match": true
+    },
+    {
+      "check": "coin_CC_2026-01_h2_c2_identity",
+      "recomputed": 0.08624387896409479,
+      "eval": 0.08624387896409479,
+      "match": true
+    },
+    {
+      "check": "coin_CFX_2026-01_h1_b1_identity",
+      "recomputed": 1.5269561448025732,
+      "eval": 1.5269561448025732,
+      "match": true
+    },
+    {
+      "check": "coin_CFX_2026-01_h1_c2_identity",
+      "recomputed": 1.0533991193831707,
+      "eval": 1.0533991193831707,
+      "match": true
+    },
+    {
+      "check": "coin_CFX_2026-01_h2_b1_identity",
+      "recomputed": 0.01855045574827666,
+      "eval": 0.01855045574827666,
+      "match": true
+    },
+    {
+      "check": "coin_CFX_2026-01_h2_c2_identity",
+      "recomputed": 0.018489101398947612,
+      "eval": 0.018489101398947612,
+      "match": true
+    },
+    {
+      "check": "coin_COMP_2026-01_h1_b1_identity",
+      "recomputed": 1.4695582200070305,
+      "eval": 1.4695582200070305,
+      "match": true
+    },
+    {
+      "check": "coin_COMP_2026-01_h1_c2_identity",
+      "recomputed": 1.2928081744943878,
+      "eval": 1.2928081744943878,
+      "match": true
+    },
+    {
+      "check": "coin_COMP_2026-01_h2_b1_identity",
+      "recomputed": 0.013260204394264237,
+      "eval": 0.013260204394264237,
+      "match": true
+    },
+    {
+      "check": "coin_COMP_2026-01_h2_c2_identity",
+      "recomputed": 0.01169119115882879,
+      "eval": 0.01169119115882879,
+      "match": true
+    },
+    {
+      "check": "coin_DOGE_2026-01_h1_b1_identity",
+      "recomputed": 1.5443353698553235,
+      "eval": 1.5443353698553235,
+      "match": true
+    },
+    {
+      "check": "coin_DOGE_2026-01_h1_c2_identity",
+      "recomputed": 2.084097594401323,
+      "eval": 2.084097594401323,
+      "match": true
+    },
+    {
+      "check": "coin_DOGE_2026-01_h2_b1_identity",
+      "recomputed": 0.13928757868356037,
+      "eval": 0.13928757868356037,
+      "match": true
+    },
+    {
+      "check": "coin_DOGE_2026-01_h2_c2_identity",
+      "recomputed": 0.14878810858257713,
+      "eval": 0.14878810858257713,
+      "match": true
+    },
+    {
+      "check": "coin_DOT_2026-01_h1_b1_identity",
+      "recomputed": 0.4814811193846462,
+      "eval": 0.4814811193846462,
+      "match": true
+    },
+    {
+      "check": "coin_DOT_2026-01_h1_c2_identity",
+      "recomputed": 0.42852888410832524,
+      "eval": 0.42852888410832524,
+      "match": true
+    },
+    {
+      "check": "coin_DOT_2026-01_h2_b1_identity",
+      "recomputed": 0.07752683232075933,
+      "eval": 0.07752683232075933,
+      "match": true
+    },
+    {
+      "check": "coin_DOT_2026-01_h2_c2_identity",
+      "recomputed": 0.08424294777376215,
+      "eval": 0.08424294777376215,
+      "match": true
+    },
+    {
+      "check": "coin_DYM_2026-01_h1_b1_identity",
+      "recomputed": 1.351701227568555,
+      "eval": 1.351701227568555,
+      "match": true
+    },
+    {
+      "check": "coin_DYM_2026-01_h1_c2_identity",
+      "recomputed": 0.9586162921474601,
+      "eval": 0.9586162921474601,
+      "match": true
+    },
+    {
+      "check": "coin_DYM_2026-01_h2_b1_identity",
+      "recomputed": 0.005903625183221509,
+      "eval": 0.005903625183221509,
+      "match": true
+    },
+    {
+      "check": "coin_DYM_2026-01_h2_c2_identity",
+      "recomputed": 0.007851939290315408,
+      "eval": 0.007851939290315408,
+      "match": true
+    },
+    {
+      "check": "coin_ENA_2026-01_h1_b1_identity",
+      "recomputed": 0.7860972690995995,
+      "eval": 0.7860972690995995,
+      "match": true
+    },
+    {
+      "check": "coin_ENA_2026-01_h1_c2_identity",
+      "recomputed": 0.5195842395318615,
+      "eval": 0.5195842395318615,
+      "match": true
+    },
+    {
+      "check": "coin_ENA_2026-01_h2_b1_identity",
+      "recomputed": 0.15173656860823423,
+      "eval": 0.15173656860823423,
+      "match": true
+    },
+    {
+      "check": "coin_ENA_2026-01_h2_c2_identity",
+      "recomputed": 0.15593696711976315,
+      "eval": 0.15593696711976315,
+      "match": true
+    },
+    {
+      "check": "coin_ETC_2026-01_h1_b1_identity",
+      "recomputed": 1.441523198611748,
+      "eval": 1.441523198611748,
+      "match": true
+    },
+    {
+      "check": "coin_ETC_2026-01_h1_c2_identity",
+      "recomputed": 0.8541555387354112,
+      "eval": 0.8541555387354112,
+      "match": true
+    },
+    {
+      "check": "coin_ETC_2026-01_h2_b1_identity",
+      "recomputed": 0.022327612537741296,
+      "eval": 0.022327612537741296,
+      "match": true
+    },
+    {
+      "check": "coin_ETC_2026-01_h2_c2_identity",
+      "recomputed": 0.02274752386520728,
+      "eval": 0.02274752386520728,
+      "match": true
+    },
+    {
+      "check": "coin_ETHFI_2026-01_h1_b1_identity",
+      "recomputed": 1.155389614128389,
+      "eval": 1.155389614128389,
+      "match": true
+    },
+    {
+      "check": "coin_ETHFI_2026-01_h1_c2_identity",
+      "recomputed": 1.9018952906730546,
+      "eval": 1.9018952906730546,
+      "match": true
+    },
+    {
+      "check": "coin_ETHFI_2026-01_h2_b1_identity",
+      "recomputed": 0.034404797688289655,
+      "eval": 0.034404797688289655,
+      "match": true
+    },
+    {
+      "check": "coin_ETHFI_2026-01_h2_c2_identity",
+      "recomputed": 0.03816500925469003,
+      "eval": 0.03816500925469003,
+      "match": true
+    },
+    {
+      "check": "coin_FET_2026-01_h1_b1_identity",
+      "recomputed": 0.6086217663790796,
+      "eval": 0.6086217663790796,
+      "match": true
+    },
+    {
+      "check": "coin_FET_2026-01_h1_c2_identity",
+      "recomputed": 0.6172409817190028,
+      "eval": 0.6172409817190028,
+      "match": true
+    },
+    {
+      "check": "coin_FET_2026-01_h2_b1_identity",
+      "recomputed": 0.0401262260860228,
+      "eval": 0.0401262260860228,
+      "match": true
+    },
+    {
+      "check": "coin_FET_2026-01_h2_c2_identity",
+      "recomputed": 0.04063220592736926,
+      "eval": 0.04063220592736926,
+      "match": true
+    },
+    {
+      "check": "coin_FTT_2026-01_h1_b1_identity",
+      "recomputed": 3.5649888294169036,
+      "eval": 3.5649888294169036,
+      "match": true
+    },
+    {
+      "check": "coin_FTT_2026-01_h1_c2_identity",
+      "recomputed": 2.2779683296562543,
+      "eval": 2.2779683296562543,
+      "match": true
+    },
+    {
+      "check": "coin_FTT_2026-01_h2_b1_identity",
+      "recomputed": 0.01887825601514713,
+      "eval": 0.01887825601514713,
+      "match": true
+    },
+    {
+      "check": "coin_FTT_2026-01_h2_c2_identity",
+      "recomputed": 0.018474366887170166,
+      "eval": 0.018474366887170166,
+      "match": true
+    },
+    {
+      "check": "coin_GAS_2025-12_h1_b1_identity",
+      "recomputed": 1.0626921076188731,
+      "eval": 1.0626921076188731,
+      "match": true
+    },
+    {
+      "check": "coin_GAS_2025-12_h1_c2_identity",
+      "recomputed": 1.0475372078374026,
+      "eval": 1.0475372078374026,
+      "match": true
+    },
+    {
+      "check": "coin_GAS_2025-12_h2_b1_identity",
+      "recomputed": 0.0013550473120888147,
+      "eval": 0.0013550473120888147,
+      "match": true
+    },
+    {
+      "check": "coin_GAS_2025-12_h2_c2_identity",
+      "recomputed": 0.001869125376151015,
+      "eval": 0.001869125376151015,
+      "match": true
+    },
+    {
+      "check": "coin_GMX_2025-12_h1_b1_identity",
+      "recomputed": 2.0561749869156247,
+      "eval": 2.0561749869156247,
+      "match": true
+    },
+    {
+      "check": "coin_GMX_2025-12_h1_c2_identity",
+      "recomputed": 2.2364062282527377,
+      "eval": 2.2364062282527377,
+      "match": true
+    },
+    {
+      "check": "coin_GMX_2025-12_h2_b1_identity",
+      "recomputed": 0.00422681116871849,
+      "eval": 0.00422681116871849,
+      "match": true
+    },
+    {
+      "check": "coin_GMX_2025-12_h2_c2_identity",
+      "recomputed": 0.0058398875100119305,
+      "eval": 0.0058398875100119305,
+      "match": true
+    },
+    {
+      "check": "coin_GRASS_2025-12_h1_b1_identity",
+      "recomputed": 3.096698696328118,
+      "eval": 3.096698696328118,
+      "match": true
+    },
+    {
+      "check": "coin_GRASS_2025-12_h1_c2_identity",
+      "recomputed": 1.1638373637915116,
+      "eval": 1.1638373637915116,
+      "match": true
+    },
+    {
+      "check": "coin_GRASS_2025-12_h2_b1_identity",
+      "recomputed": 0.011374569110082463,
+      "eval": 0.011374569110082463,
+      "match": true
+    },
+    {
+      "check": "coin_GRASS_2025-12_h2_c2_identity",
+      "recomputed": 0.01876301264373236,
+      "eval": 0.01876301264373236,
+      "match": true
+    },
+    {
+      "check": "coin_HBAR_2025-12_h1_b1_identity",
+      "recomputed": 0.9039194320382176,
+      "eval": 0.9039194320382176,
+      "match": true
+    },
+    {
+      "check": "coin_HBAR_2025-12_h1_c2_identity",
+      "recomputed": 0.6861967917747376,
+      "eval": 0.6861967917747376,
+      "match": true
+    },
+    {
+      "check": "coin_HBAR_2025-12_h2_b1_identity",
+      "recomputed": 0.049809136883601945,
+      "eval": 0.049809136883601945,
+      "match": true
+    },
+    {
+      "check": "coin_HBAR_2025-12_h2_c2_identity",
+      "recomputed": 0.05248555425589869,
+      "eval": 0.05248555425589869,
+      "match": true
+    },
+    {
+      "check": "coin_HMSTR_2025-12_h1_b1_identity",
+      "recomputed": 1.48166702716436,
+      "eval": 1.48166702716436,
+      "match": true
+    },
+    {
+      "check": "coin_HMSTR_2025-12_h1_c2_identity",
+      "recomputed": 1.6783572523665375,
+      "eval": 1.6783572523665375,
+      "match": true
+    },
+    {
+      "check": "coin_HMSTR_2025-12_h2_b1_identity",
+      "recomputed": 0.03754694902138422,
+      "eval": 0.03754694902138422,
+      "match": true
+    },
+    {
+      "check": "coin_HMSTR_2025-12_h2_c2_identity",
+      "recomputed": 0.037695845572188226,
+      "eval": 0.037695845572188226,
+      "match": true
+    },
+    {
+      "check": "coin_HYPER_2026-01_h1_b1_identity",
+      "recomputed": 3.273191414293934,
+      "eval": 3.273191414293934,
+      "match": true
+    },
+    {
+      "check": "coin_HYPER_2026-01_h1_c2_identity",
+      "recomputed": 2.932147569145464,
+      "eval": 2.932147569145464,
+      "match": true
+    },
+    {
+      "check": "coin_HYPER_2026-01_h2_b1_identity",
+      "recomputed": 0.01220142483906596,
+      "eval": 0.01220142483906596,
+      "match": true
+    },
+    {
+      "check": "coin_HYPER_2026-01_h2_c2_identity",
+      "recomputed": 0.015168673612959106,
+      "eval": 0.015168673612959106,
+      "match": true
+    },
+    {
+      "check": "coin_IMX_2026-01_h1_b1_identity",
+      "recomputed": 0.2819458297953854,
+      "eval": 0.2819458297953854,
+      "match": true
+    },
+    {
+      "check": "coin_IMX_2026-01_h1_c2_identity",
+      "recomputed": 0.5110615104175324,
+      "eval": 0.5110615104175324,
+      "match": true
+    },
+    {
+      "check": "coin_IMX_2026-01_h2_b1_identity",
+      "recomputed": 0.018507517356759113,
+      "eval": 0.018507517356759113,
+      "match": true
+    },
+    {
+      "check": "coin_IMX_2026-01_h2_c2_identity",
+      "recomputed": 0.021743552388641972,
+      "eval": 0.021743552388641972,
+      "match": true
+    },
+    {
+      "check": "coin_INJ_2026-01_h1_b1_identity",
+      "recomputed": 0.6681721028139562,
+      "eval": 0.6681721028139562,
+      "match": true
+    },
+    {
+      "check": "coin_INJ_2026-01_h1_c2_identity",
+      "recomputed": 0.4720405586309233,
+      "eval": 0.4720405586309233,
+      "match": true
+    },
+    {
+      "check": "coin_INJ_2026-01_h2_b1_identity",
+      "recomputed": 0.0680115516456572,
+      "eval": 0.0680115516456572,
+      "match": true
+    },
+    {
+      "check": "coin_INJ_2026-01_h2_c2_identity",
+      "recomputed": 0.07347850208692092,
+      "eval": 0.07347850208692092,
+      "match": true
+    },
+    {
+      "check": "coin_IOTA_2026-01_h1_b1_identity",
+      "recomputed": 0.2825328513781442,
+      "eval": 0.2825328513781442,
+      "match": true
+    },
+    {
+      "check": "coin_IOTA_2026-01_h1_c2_identity",
+      "recomputed": 0.3557866873711908,
+      "eval": 0.3557866873711908,
+      "match": true
+    },
+    {
+      "check": "coin_IOTA_2026-01_h2_b1_identity",
+      "recomputed": 0.021300149288041616,
+      "eval": 0.021300149288041616,
+      "match": true
+    },
+    {
+      "check": "coin_IOTA_2026-01_h2_c2_identity",
+      "recomputed": 0.02166071914482656,
+      "eval": 0.02166071914482656,
+      "match": true
+    },
+    {
+      "check": "coin_JTO_2026-01_h1_b1_identity",
+      "recomputed": 0.5134701980535159,
+      "eval": 0.5134701980535159,
+      "match": true
+    },
+    {
+      "check": "coin_JTO_2026-01_h1_c2_identity",
+      "recomputed": 0.722787725901773,
+      "eval": 0.722787725901773,
+      "match": true
+    },
+    {
+      "check": "coin_JTO_2026-01_h2_b1_identity",
+      "recomputed": 0.034976829061863696,
+      "eval": 0.034976829061863696,
+      "match": true
+    },
+    {
+      "check": "coin_JTO_2026-01_h2_c2_identity",
+      "recomputed": 0.03789267794701404,
+      "eval": 0.03789267794701404,
+      "match": true
+    },
+    {
+      "check": "coin_KAITO_2026-01_h1_b1_identity",
+      "recomputed": 0.5578057322258902,
+      "eval": 0.5578057322258902,
+      "match": true
+    },
+    {
+      "check": "coin_KAITO_2026-01_h1_c2_identity",
+      "recomputed": 0.5249242764872633,
+      "eval": 0.5249242764872633,
+      "match": true
+    },
+    {
+      "check": "coin_KAITO_2026-01_h2_b1_identity",
+      "recomputed": 0.05327150963462149,
+      "eval": 0.05327150963462149,
+      "match": true
+    },
+    {
+      "check": "coin_KAITO_2026-01_h2_c2_identity",
+      "recomputed": 0.05802349357150283,
+      "eval": 0.05802349357150283,
+      "match": true
+    },
+    {
+      "check": "coin_LAYER_2026-01_h1_b1_identity",
+      "recomputed": 0.8280099890218016,
+      "eval": 0.8280099890218016,
+      "match": true
+    },
+    {
+      "check": "coin_LAYER_2026-01_h1_c2_identity",
+      "recomputed": 0.6926401532796151,
+      "eval": 0.6926401532796151,
+      "match": true
+    },
+    {
+      "check": "coin_LAYER_2026-01_h2_b1_identity",
+      "recomputed": 0.018466996304502808,
+      "eval": 0.018466996304502808,
+      "match": true
+    },
+    {
+      "check": "coin_LAYER_2026-01_h2_c2_identity",
+      "recomputed": 0.020167701801406705,
+      "eval": 0.020167701801406705,
+      "match": true
+    },
+    {
+      "check": "coin_LINEA_2026-01_h1_b1_identity",
+      "recomputed": 1.4988940301812765,
+      "eval": 1.4988940301812765,
+      "match": true
+    },
+    {
+      "check": "coin_LINEA_2026-01_h1_c2_identity",
+      "recomputed": 1.9282039069332861,
+      "eval": 1.9282039069332861,
+      "match": true
+    },
+    {
+      "check": "coin_LINEA_2026-01_h2_b1_identity",
+      "recomputed": 0.049316524622719585,
+      "eval": 0.049316524622719585,
+      "match": true
+    },
+    {
+      "check": "coin_LINEA_2026-01_h2_c2_identity",
+      "recomputed": 0.053041784337352224,
+      "eval": 0.053041784337352224,
+      "match": true
+    },
+    {
+      "check": "coin_LTC_2026-01_h1_b1_identity",
+      "recomputed": 1.0256402612912847,
+      "eval": 1.0256402612912847,
+      "match": true
+    },
+    {
+      "check": "coin_LTC_2026-01_h1_c2_identity",
+      "recomputed": 1.0298311178100437,
+      "eval": 1.0298311178100437,
+      "match": true
+    },
+    {
+      "check": "coin_LTC_2026-01_h2_b1_identity",
+      "recomputed": 0.10650969060706861,
+      "eval": 0.10650969060706861,
+      "match": true
+    },
+    {
+      "check": "coin_LTC_2026-01_h2_c2_identity",
+      "recomputed": 0.1111506869364069,
+      "eval": 0.1111506869364069,
+      "match": true
+    },
+    {
+      "check": "coin_MAV_2026-01_h1_b1_identity",
+      "recomputed": 3.280946404505161,
+      "eval": 3.280946404505161,
+      "match": true
+    },
+    {
+      "check": "coin_MAV_2026-01_h1_c2_identity",
+      "recomputed": 2.7020390749823466,
+      "eval": 2.7020390749823466,
+      "match": true
+    },
+    {
+      "check": "coin_MAV_2026-01_h2_b1_identity",
+      "recomputed": 0.013060836932988807,
+      "eval": 0.013060836932988807,
+      "match": true
+    },
+    {
+      "check": "coin_MAV_2026-01_h2_c2_identity",
+      "recomputed": 0.014096257182708178,
+      "eval": 0.014096257182708178,
+      "match": true
+    },
+    {
+      "check": "coin_ME_2026-01_h1_b1_identity",
+      "recomputed": 0.4845962440418272,
+      "eval": 0.4845962440418272,
+      "match": true
+    },
+    {
+      "check": "coin_ME_2026-01_h1_c2_identity",
+      "recomputed": 0.763066678399482,
+      "eval": 0.763066678399482,
+      "match": true
+    },
+    {
+      "check": "coin_ME_2026-01_h2_b1_identity",
+      "recomputed": 0.0249059605606222,
+      "eval": 0.0249059605606222,
+      "match": true
+    },
+    {
+      "check": "coin_ME_2026-01_h2_c2_identity",
+      "recomputed": 0.028991002757793337,
+      "eval": 0.028991002757793337,
+      "match": true
+    },
+    {
+      "check": "coin_MELANIA_2026-01_h1_b1_identity",
+      "recomputed": 0.7525345849058462,
+      "eval": 0.7525345849058462,
+      "match": true
+    },
+    {
+      "check": "coin_MELANIA_2026-01_h1_c2_identity",
+      "recomputed": 0.7322346664010151,
+      "eval": 0.7322346664010151,
+      "match": true
+    },
+    {
+      "check": "coin_MELANIA_2026-01_h2_b1_identity",
+      "recomputed": 0.06616764474039612,
+      "eval": 0.06616764474039612,
+      "match": true
+    },
+    {
+      "check": "coin_MELANIA_2026-01_h2_c2_identity",
+      "recomputed": 0.06922836159207614,
+      "eval": 0.06922836159207614,
+      "match": true
+    },
+    {
+      "check": "coin_MERL_2026-01_h1_b1_identity",
+      "recomputed": 0.7169700081557568,
+      "eval": 0.7169700081557568,
+      "match": true
+    },
+    {
+      "check": "coin_MERL_2026-01_h1_c2_identity",
+      "recomputed": 1.015894979773181,
+      "eval": 1.015894979773181,
+      "match": true
+    },
+    {
+      "check": "coin_MERL_2026-01_h2_b1_identity",
+      "recomputed": 0.06431864262115883,
+      "eval": 0.06431864262115883,
+      "match": true
+    },
+    {
+      "check": "coin_MERL_2026-01_h2_c2_identity",
+      "recomputed": 0.06435455813656986,
+      "eval": 0.06435455813656986,
+      "match": true
+    },
+    {
+      "check": "coin_MEW_2026-01_h1_b1_identity",
+      "recomputed": 0.4727461601809968,
+      "eval": 0.4727461601809968,
+      "match": true
+    },
+    {
+      "check": "coin_MEW_2026-01_h1_c2_identity",
+      "recomputed": 0.729399809867717,
+      "eval": 0.729399809867717,
+      "match": true
+    },
+    {
+      "check": "coin_MEW_2026-01_h2_b1_identity",
+      "recomputed": 0.01678901032939853,
+      "eval": 0.01678901032939853,
+      "match": true
+    },
+    {
+      "check": "coin_MEW_2026-01_h2_c2_identity",
+      "recomputed": 0.019083533048550084,
+      "eval": 0.019083533048550084,
+      "match": true
+    },
+    {
+      "check": "coin_MNT_2026-01_h1_b1_identity",
+      "recomputed": 1.371647853219744,
+      "eval": 1.371647853219744,
+      "match": true
+    },
+    {
+      "check": "coin_MNT_2026-01_h1_c2_identity",
+      "recomputed": 0.9794971953839586,
+      "eval": 0.9794971953839586,
+      "match": true
+    },
+    {
+      "check": "coin_MNT_2026-01_h2_b1_identity",
+      "recomputed": 0.048889428840021454,
+      "eval": 0.048889428840021454,
+      "match": true
+    },
+    {
+      "check": "coin_MNT_2026-01_h2_c2_identity",
+      "recomputed": 0.05209963335872238,
+      "eval": 0.05209963335872238,
+      "match": true
+    },
+    {
+      "check": "coin_MOODENG_2026-01_h1_b1_identity",
+      "recomputed": 1.4835321996166306,
+      "eval": 1.4835321996166306,
+      "match": true
+    },
+    {
+      "check": "coin_MOODENG_2026-01_h1_c2_identity",
+      "recomputed": 0.9861508146049385,
+      "eval": 0.9861508146049385,
+      "match": true
+    },
+    {
+      "check": "coin_MOODENG_2026-01_h2_b1_identity",
+      "recomputed": 0.027041557319399553,
+      "eval": 0.027041557319399553,
+      "match": true
+    },
+    {
+      "check": "coin_MOODENG_2026-01_h2_c2_identity",
+      "recomputed": 0.029155456244069254,
+      "eval": 0.029155456244069254,
+      "match": true
+    },
+    {
+      "check": "coin_MOVE_2026-01_h1_b1_identity",
+      "recomputed": 0.918023661482513,
+      "eval": 0.918023661482513,
+      "match": true
+    },
+    {
+      "check": "coin_MOVE_2026-01_h1_c2_identity",
+      "recomputed": 1.3638060018628924,
+      "eval": 1.3638060018628924,
+      "match": true
+    },
+    {
+      "check": "coin_MOVE_2026-01_h2_b1_identity",
+      "recomputed": 0.023672099300377534,
+      "eval": 0.023672099300377534,
+      "match": true
+    },
+    {
+      "check": "coin_MOVE_2026-01_h2_c2_identity",
+      "recomputed": 0.025771902626355023,
+      "eval": 0.025771902626355023,
+      "match": true
+    },
+    {
+      "check": "coin_NEO_2026-01_h1_b1_identity",
+      "recomputed": 0.7560565165781472,
+      "eval": 0.7560565165781472,
+      "match": true
+    },
+    {
+      "check": "coin_NEO_2026-01_h1_c2_identity",
+      "recomputed": 0.5858069830214845,
+      "eval": 0.5858069830214845,
+      "match": true
+    },
+    {
+      "check": "coin_NEO_2026-01_h2_b1_identity",
+      "recomputed": 0.011952313999297064,
+      "eval": 0.011952313999297064,
+      "match": true
+    },
+    {
+      "check": "coin_NEO_2026-01_h2_c2_identity",
+      "recomputed": 0.013001816057326256,
+      "eval": 0.013001816057326256,
+      "match": true
+    },
+    {
+      "check": "coin_NOT_2026-02_h1_b1_identity",
+      "recomputed": 0.5074364082083938,
+      "eval": 0.5074364082083938,
+      "match": true
+    },
+    {
+      "check": "coin_NOT_2026-02_h1_c2_identity",
+      "recomputed": 0.3099251760516566,
+      "eval": 0.3099251760516566,
+      "match": true
+    },
+    {
+      "check": "coin_NOT_2026-02_h2_b1_identity",
+      "recomputed": 0.0001035689666277187,
+      "eval": 0.0001035689666277187,
+      "match": true
+    },
+    {
+      "check": "coin_NOT_2026-02_h2_c2_identity",
+      "recomputed": 0.0003143171215806286,
+      "eval": 0.0003143171215806286,
+      "match": true
+    },
+    {
+      "check": "coin_ONDO_2026-01_h1_b1_identity",
+      "recomputed": 0.5471073494608596,
+      "eval": 0.5471073494608596,
+      "match": true
+    },
+    {
+      "check": "coin_ONDO_2026-01_h1_c2_identity",
+      "recomputed": 0.43612775374425583,
+      "eval": 0.43612775374425583,
+      "match": true
+    },
+    {
+      "check": "coin_ONDO_2026-01_h2_b1_identity",
+      "recomputed": 0.08110732271432078,
+      "eval": 0.08110732271432078,
+      "match": true
+    },
+    {
+      "check": "coin_ONDO_2026-01_h2_c2_identity",
+      "recomputed": 0.08839855354311171,
+      "eval": 0.08839855354311171,
+      "match": true
+    },
+    {
+      "check": "coin_ORDI_2026-01_h1_b1_identity",
+      "recomputed": 1.1038048867245522,
+      "eval": 1.1038048867245522,
+      "match": true
+    },
+    {
+      "check": "coin_ORDI_2026-01_h1_c2_identity",
+      "recomputed": 0.7150484387282203,
+      "eval": 0.7150484387282203,
+      "match": true
+    },
+    {
+      "check": "coin_ORDI_2026-01_h2_b1_identity",
+      "recomputed": 0.023608249312690816,
+      "eval": 0.023608249312690816,
+      "match": true
+    },
+    {
+      "check": "coin_ORDI_2026-01_h2_c2_identity",
+      "recomputed": 0.024816735744930683,
+      "eval": 0.024816735744930683,
+      "match": true
+    },
+    {
+      "check": "coin_PENDLE_2026-01_h1_b1_identity",
+      "recomputed": 0.48865036919228677,
+      "eval": 0.48865036919228677,
+      "match": true
+    },
+    {
+      "check": "coin_PENDLE_2026-01_h1_c2_identity",
+      "recomputed": 0.46078148741206904,
+      "eval": 0.46078148741206904,
+      "match": true
+    },
+    {
+      "check": "coin_PENDLE_2026-01_h2_b1_identity",
+      "recomputed": 0.04147713249595713,
+      "eval": 0.04147713249595713,
+      "match": true
+    },
+    {
+      "check": "coin_PENDLE_2026-01_h2_c2_identity",
+      "recomputed": 0.04507485171530607,
+      "eval": 0.04507485171530607,
+      "match": true
+    },
+    {
+      "check": "coin_PEOPLE_2026-01_h1_b1_identity",
+      "recomputed": 0.9079099837362563,
+      "eval": 0.9079099837362563,
+      "match": true
+    },
+    {
+      "check": "coin_PEOPLE_2026-01_h1_c2_identity",
+      "recomputed": 1.1499041262829581,
+      "eval": 1.1499041262829581,
+      "match": true
+    },
+    {
+      "check": "coin_PEOPLE_2026-01_h2_b1_identity",
+      "recomputed": 0.015911370196304515,
+      "eval": 0.015911370196304515,
+      "match": true
+    },
+    {
+      "check": "coin_PEOPLE_2026-01_h2_c2_identity",
+      "recomputed": 0.017620010822185173,
+      "eval": 0.017620010822185173,
+      "match": true
+    },
+    {
+      "check": "coin_POL_2026-01_h1_b1_identity",
+      "recomputed": 0.27979390484427125,
+      "eval": 0.27979390484427125,
+      "match": true
+    },
+    {
+      "check": "coin_POL_2026-01_h1_c2_identity",
+      "recomputed": 0.38963403484561754,
+      "eval": 0.38963403484561754,
+      "match": true
+    },
+    {
+      "check": "coin_POL_2026-01_h2_b1_identity",
+      "recomputed": 0.07893679916352413,
+      "eval": 0.07893679916352413,
+      "match": true
+    },
+    {
+      "check": "coin_POL_2026-01_h2_c2_identity",
+      "recomputed": 0.07677701840997296,
+      "eval": 0.07677701840997296,
+      "match": true
+    },
+    {
+      "check": "coin_POPCAT_2026-01_h1_b1_identity",
+      "recomputed": 0.9106519617086752,
+      "eval": 0.9106519617086752,
+      "match": true
+    },
+    {
+      "check": "coin_POPCAT_2026-01_h1_c2_identity",
+      "recomputed": 0.7224740738834796,
+      "eval": 0.7224740738834796,
+      "match": true
+    },
+    {
+      "check": "coin_POPCAT_2026-01_h2_b1_identity",
+      "recomputed": 0.05687755775041222,
+      "eval": 0.05687755775041222,
+      "match": true
+    },
+    {
+      "check": "coin_POPCAT_2026-01_h2_c2_identity",
+      "recomputed": 0.06533798132156703,
+      "eval": 0.06533798132156703,
+      "match": true
+    },
+    {
+      "check": "coin_PROVE_2026-01_h1_b1_identity",
+      "recomputed": 0.9000363709871975,
+      "eval": 0.9000363709871975,
+      "match": true
+    },
+    {
+      "check": "coin_PROVE_2026-01_h1_c2_identity",
+      "recomputed": 0.9299560786394374,
+      "eval": 0.9299560786394374,
+      "match": true
+    },
+    {
+      "check": "coin_PROVE_2026-01_h2_b1_identity",
+      "recomputed": 0.010000430947439274,
+      "eval": 0.010000430947439274,
+      "match": true
+    },
+    {
+      "check": "coin_PROVE_2026-01_h2_c2_identity",
+      "recomputed": 0.012379417635986763,
+      "eval": 0.012379417635986763,
+      "match": true
+    },
+    {
+      "check": "coin_PURR_2026-01_h1_b1_identity",
+      "recomputed": 0.8352656931892197,
+      "eval": 0.8352656931892197,
+      "match": true
+    },
+    {
+      "check": "coin_PURR_2026-01_h1_c2_identity",
+      "recomputed": 0.7078982547838242,
+      "eval": 0.7078982547838242,
+      "match": true
+    },
+    {
+      "check": "coin_PURR_2026-01_h2_b1_identity",
+      "recomputed": 0.05007037189944981,
+      "eval": 0.05007037189944981,
+      "match": true
+    },
+    {
+      "check": "coin_PURR_2026-01_h2_c2_identity",
+      "recomputed": 0.05427924313657813,
+      "eval": 0.05427924313657813,
+      "match": true
+    },
+    {
+      "check": "coin_RENDER_2026-01_h1_b1_identity",
+      "recomputed": 0.3060161449662726,
+      "eval": 0.3060161449662726,
+      "match": true
+    },
+    {
+      "check": "coin_RENDER_2026-01_h1_c2_identity",
+      "recomputed": 0.39482651942602653,
+      "eval": 0.39482651942602653,
+      "match": true
+    },
+    {
+      "check": "coin_RENDER_2026-01_h2_b1_identity",
+      "recomputed": 0.0878295295662047,
+      "eval": 0.0878295295662047,
+      "match": true
+    },
+    {
+      "check": "coin_RENDER_2026-01_h2_c2_identity",
+      "recomputed": 0.09074564981814894,
+      "eval": 0.09074564981814894,
+      "match": true
+    },
+    {
+      "check": "coin_REZ_2026-01_h1_b1_identity",
+      "recomputed": 0.8001130205319076,
+      "eval": 0.8001130205319076,
+      "match": true
+    },
+    {
+      "check": "coin_REZ_2026-01_h1_c2_identity",
+      "recomputed": 0.578415672106702,
+      "eval": 0.578415672106702,
+      "match": true
+    },
+    {
+      "check": "coin_REZ_2026-01_h2_b1_identity",
+      "recomputed": 0.009344053820397673,
+      "eval": 0.009344053820397673,
+      "match": true
+    },
+    {
+      "check": "coin_REZ_2026-01_h2_c2_identity",
+      "recomputed": 0.010285241742057152,
+      "eval": 0.010285241742057152,
+      "match": true
+    },
+    {
+      "check": "coin_RUNE_2026-01_h1_b1_identity",
+      "recomputed": 0.825944075924218,
+      "eval": 0.825944075924218,
+      "match": true
+    },
+    {
+      "check": "coin_RUNE_2026-01_h1_c2_identity",
+      "recomputed": 0.8201934999594147,
+      "eval": 0.8201934999594147,
+      "match": true
+    },
+    {
+      "check": "coin_RUNE_2026-01_h2_b1_identity",
+      "recomputed": 0.028712236618827647,
+      "eval": 0.028712236618827647,
+      "match": true
+    },
+    {
+      "check": "coin_RUNE_2026-01_h2_c2_identity",
+      "recomputed": 0.03164595140736808,
+      "eval": 0.03164595140736808,
+      "match": true
+    },
+    {
+      "check": "coin_SAGA_2026-01_h1_b1_identity",
+      "recomputed": 0.5467029438267363,
+      "eval": 0.5467029438267363,
+      "match": true
+    },
+    {
+      "check": "coin_SAGA_2026-01_h1_c2_identity",
+      "recomputed": 0.5429957340188893,
+      "eval": 0.5429957340188893,
+      "match": true
+    },
+    {
+      "check": "coin_SAGA_2026-01_h2_b1_identity",
+      "recomputed": 0.013266101627688641,
+      "eval": 0.013266101627688641,
+      "match": true
+    },
+    {
+      "check": "coin_SAGA_2026-01_h2_c2_identity",
+      "recomputed": 0.014848132745362008,
+      "eval": 0.014848132745362008,
+      "match": true
+    },
+    {
+      "check": "coin_SCR_2026-01_h1_b1_identity",
+      "recomputed": 0.9871948830150026,
+      "eval": 0.9871948830150026,
+      "match": true
+    },
+    {
+      "check": "coin_SCR_2026-01_h1_c2_identity",
+      "recomputed": 0.8746003122773005,
+      "eval": 0.8746003122773005,
+      "match": true
+    },
+    {
+      "check": "coin_SCR_2026-01_h2_b1_identity",
+      "recomputed": 0.009370937318915099,
+      "eval": 0.009370937318915099,
+      "match": true
+    },
+    {
+      "check": "coin_SCR_2026-01_h2_c2_identity",
+      "recomputed": 0.010982636251137564,
+      "eval": 0.010982636251137564,
+      "match": true
+    },
+    {
+      "check": "coin_SKY_2026-01_h1_b1_identity",
+      "recomputed": 0.8319145026418204,
+      "eval": 0.8319145026418204,
+      "match": true
+    },
+    {
+      "check": "coin_SKY_2026-01_h1_c2_identity",
+      "recomputed": 0.7691374213478828,
+      "eval": 0.7691374213478828,
+      "match": true
+    },
+    {
+      "check": "coin_SKY_2026-01_h2_b1_identity",
+      "recomputed": 0.01588639556719608,
+      "eval": 0.01588639556719608,
+      "match": true
+    },
+    {
+      "check": "coin_SKY_2026-01_h2_c2_identity",
+      "recomputed": 0.017721537871948027,
+      "eval": 0.017721537871948027,
+      "match": true
+    },
+    {
+      "check": "coin_SOL_2026-01_h1_b1_identity",
+      "recomputed": 1.3771410044463321,
+      "eval": 1.3771410044463321,
+      "match": true
+    },
+    {
+      "check": "coin_SOL_2026-01_h1_c2_identity",
+      "recomputed": 1.3938807685796322,
+      "eval": 1.3938807685796322,
+      "match": true
+    },
+    {
+      "check": "coin_SOL_2026-01_h2_b1_identity",
+      "recomputed": 0.15920847616612105,
+      "eval": 0.15920847616612105,
+      "match": true
+    },
+    {
+      "check": "coin_SOL_2026-01_h2_c2_identity",
+      "recomputed": 0.15246310104335906,
+      "eval": 0.15246310104335906,
+      "match": true
+    },
+    {
+      "check": "coin_SPX_2026-01_h1_b1_identity",
+      "recomputed": 0.6317362276548939,
+      "eval": 0.6317362276548939,
+      "match": true
+    },
+    {
+      "check": "coin_SPX_2026-01_h1_c2_identity",
+      "recomputed": 0.5879710034501875,
+      "eval": 0.5879710034501875,
+      "match": true
+    },
+    {
+      "check": "coin_SPX_2026-01_h2_b1_identity",
+      "recomputed": 0.08589584617249363,
+      "eval": 0.08589584617249363,
+      "match": true
+    },
+    {
+      "check": "coin_SPX_2026-01_h2_c2_identity",
+      "recomputed": 0.08213805915335101,
+      "eval": 0.08213805915335101,
+      "match": true
+    },
+    {
+      "check": "coin_STRK_2026-01_h1_b1_identity",
+      "recomputed": 1.5250421497348579,
+      "eval": 1.5250421497348579,
+      "match": true
+    },
+    {
+      "check": "coin_STRK_2026-01_h1_c2_identity",
+      "recomputed": 0.48650160761243777,
+      "eval": 0.48650160761243777,
+      "match": true
+    },
+    {
+      "check": "coin_STRK_2026-01_h2_b1_identity",
+      "recomputed": 0.06403732261588675,
+      "eval": 0.06403732261588675,
+      "match": true
+    },
+    {
+      "check": "coin_STRK_2026-01_h2_c2_identity",
+      "recomputed": 0.06806567904043243,
+      "eval": 0.06806567904043243,
+      "match": true
+    },
+    {
+      "check": "coin_SUI_2026-01_h1_b1_identity",
+      "recomputed": 0.7968101917370476,
+      "eval": 0.7968101917370476,
+      "match": true
+    },
+    {
+      "check": "coin_SUI_2026-01_h1_c2_identity",
+      "recomputed": 0.9523697308016144,
+      "eval": 0.9523697308016144,
+      "match": true
+    },
+    {
+      "check": "coin_SUI_2026-01_h2_b1_identity",
+      "recomputed": 0.1344949975871409,
+      "eval": 0.1344949975871409,
+      "match": true
+    },
+    {
+      "check": "coin_SUI_2026-01_h2_c2_identity",
+      "recomputed": 0.13693698387210865,
+      "eval": 0.13693698387210865,
+      "match": true
+    },
+    {
+      "check": "coin_SUSHI_2026-01_h1_b1_identity",
+      "recomputed": 0.7364716728039931,
+      "eval": 0.7364716728039931,
+      "match": true
+    },
+    {
+      "check": "coin_SUSHI_2026-01_h1_c2_identity",
+      "recomputed": 0.45906897838355243,
+      "eval": 0.45906897838355243,
+      "match": true
+    },
+    {
+      "check": "coin_SUSHI_2026-01_h2_b1_identity",
+      "recomputed": 0.013291092618157776,
+      "eval": 0.013291092618157776,
+      "match": true
+    },
+    {
+      "check": "coin_SUSHI_2026-01_h2_c2_identity",
+      "recomputed": 0.016127727511106485,
+      "eval": 0.016127727511106485,
+      "match": true
+    },
+    {
+      "check": "coin_TAO_2026-01_h1_b1_identity",
+      "recomputed": 0.6216575764361301,
+      "eval": 0.6216575764361301,
+      "match": true
+    },
+    {
+      "check": "coin_TAO_2026-01_h1_c2_identity",
+      "recomputed": 0.6553752919311557,
+      "eval": 0.6553752919311557,
+      "match": true
+    },
+    {
+      "check": "coin_TAO_2026-01_h2_b1_identity",
+      "recomputed": 0.0744708642578979,
+      "eval": 0.0744708642578979,
+      "match": true
+    },
+    {
+      "check": "coin_TAO_2026-01_h2_c2_identity",
+      "recomputed": 0.08214602714239183,
+      "eval": 0.08214602714239183,
+      "match": true
+    },
+    {
+      "check": "coin_TNSR_2026-01_h1_b1_identity",
+      "recomputed": 1.3082357184646236,
+      "eval": 1.3082357184646236,
+      "match": true
+    },
+    {
+      "check": "coin_TNSR_2026-01_h1_c2_identity",
+      "recomputed": 2.6246149298628816,
+      "eval": 2.6246149298628816,
+      "match": true
+    },
+    {
+      "check": "coin_TNSR_2026-01_h2_b1_identity",
+      "recomputed": 0.021858215681217513,
+      "eval": 0.021858215681217513,
+      "match": true
+    },
+    {
+      "check": "coin_TNSR_2026-01_h2_c2_identity",
+      "recomputed": 0.022830226171312046,
+      "eval": 0.022830226171312046,
+      "match": true
+    },
+    {
+      "check": "coin_TRB_2026-01_h1_b1_identity",
+      "recomputed": 1.3698207827182376,
+      "eval": 1.3698207827182376,
+      "match": true
+    },
+    {
+      "check": "coin_TRB_2026-01_h1_c2_identity",
+      "recomputed": 1.0017384844714536,
+      "eval": 1.0017384844714536,
+      "match": true
+    },
+    {
+      "check": "coin_TRB_2026-01_h2_b1_identity",
+      "recomputed": 0.013261520501195351,
+      "eval": 0.013261520501195351,
+      "match": true
+    },
+    {
+      "check": "coin_TRB_2026-01_h2_c2_identity",
+      "recomputed": 0.013451215604780652,
+      "eval": 0.013451215604780652,
+      "match": true
+    },
+    {
+      "check": "coin_TRX_2026-01_h1_b1_identity",
+      "recomputed": 0.8838587945088063,
+      "eval": 0.8838587945088063,
+      "match": true
+    },
+    {
+      "check": "coin_TRX_2026-01_h1_c2_identity",
+      "recomputed": 0.8540597722937799,
+      "eval": 0.8540597722937799,
+      "match": true
+    },
+    {
+      "check": "coin_TRX_2026-01_h2_b1_identity",
+      "recomputed": 0.0412276399851782,
+      "eval": 0.0412276399851782,
+      "match": true
+    },
+    {
+      "check": "coin_TRX_2026-01_h2_c2_identity",
+      "recomputed": 0.046153465770592636,
+      "eval": 0.046153465770592636,
+      "match": true
+    },
+    {
+      "check": "coin_TURBO_2026-01_h1_b1_identity",
+      "recomputed": 1.0880298200924905,
+      "eval": 1.0880298200924905,
+      "match": true
+    },
+    {
+      "check": "coin_TURBO_2026-01_h1_c2_identity",
+      "recomputed": 0.8959392915370881,
+      "eval": 0.8959392915370881,
+      "match": true
+    },
+    {
+      "check": "coin_TURBO_2026-01_h2_b1_identity",
+      "recomputed": 0.02362579919572738,
+      "eval": 0.02362579919572738,
+      "match": true
+    },
+    {
+      "check": "coin_TURBO_2026-01_h2_c2_identity",
+      "recomputed": 0.024796782326818586,
+      "eval": 0.024796782326818586,
+      "match": true
+    },
+    {
+      "check": "coin_UNI_2026-01_h1_b1_identity",
+      "recomputed": 1.3325446101880578,
+      "eval": 1.3325446101880578,
+      "match": true
+    },
+    {
+      "check": "coin_UNI_2026-01_h1_c2_identity",
+      "recomputed": 0.9212277168078087,
+      "eval": 0.9212277168078087,
+      "match": true
+    },
+    {
+      "check": "coin_UNI_2026-01_h2_b1_identity",
+      "recomputed": 0.09003007109876086,
+      "eval": 0.09003007109876086,
+      "match": true
+    },
+    {
+      "check": "coin_UNI_2026-01_h2_c2_identity",
+      "recomputed": 0.0871087408124107,
+      "eval": 0.0871087408124107,
+      "match": true
+    },
+    {
+      "check": "coin_USUAL_2026-01_h1_b1_identity",
+      "recomputed": 0.7213998156844466,
+      "eval": 0.7213998156844466,
+      "match": true
+    },
+    {
+      "check": "coin_USUAL_2026-01_h1_c2_identity",
+      "recomputed": 0.6732720725977464,
+      "eval": 0.6732720725977464,
+      "match": true
+    },
+    {
+      "check": "coin_USUAL_2026-01_h2_b1_identity",
+      "recomputed": 0.026182686080647038,
+      "eval": 0.026182686080647038,
+      "match": true
+    },
+    {
+      "check": "coin_USUAL_2026-01_h2_c2_identity",
+      "recomputed": 0.030584390865244768,
+      "eval": 0.030584390865244768,
+      "match": true
+    },
+    {
+      "check": "coin_VIRTUAL_2026-01_h1_b1_identity",
+      "recomputed": 0.5154114633615889,
+      "eval": 0.5154114633615889,
+      "match": true
+    },
+    {
+      "check": "coin_VIRTUAL_2026-01_h1_c2_identity",
+      "recomputed": 0.4214459850130774,
+      "eval": 0.4214459850130774,
+      "match": true
+    },
+    {
+      "check": "coin_VIRTUAL_2026-01_h2_b1_identity",
+      "recomputed": 0.08992215462790136,
+      "eval": 0.08992215462790136,
+      "match": true
+    },
+    {
+      "check": "coin_VIRTUAL_2026-01_h2_c2_identity",
+      "recomputed": 0.09706272117148729,
+      "eval": 0.09706272117148729,
+      "match": true
+    },
+    {
+      "check": "coin_W_2026-01_h1_b1_identity",
+      "recomputed": 0.7327670764664376,
+      "eval": 0.7327670764664376,
+      "match": true
+    },
+    {
+      "check": "coin_W_2026-01_h1_c2_identity",
+      "recomputed": 0.45630754675664353,
+      "eval": 0.45630754675664353,
+      "match": true
+    },
+    {
+      "check": "coin_W_2026-01_h2_b1_identity",
+      "recomputed": 0.030021943241359764,
+      "eval": 0.030021943241359764,
+      "match": true
+    },
+    {
+      "check": "coin_W_2026-01_h2_c2_identity",
+      "recomputed": 0.03294665856328527,
+      "eval": 0.03294665856328527,
+      "match": true
+    },
+    {
+      "check": "coin_WIF_2026-01_h1_b1_identity",
+      "recomputed": 0.8877344661829909,
+      "eval": 0.8877344661829909,
+      "match": true
+    },
+    {
+      "check": "coin_WIF_2026-01_h1_c2_identity",
+      "recomputed": 0.7209170875471311,
+      "eval": 0.7209170875471311,
+      "match": true
+    },
+    {
+      "check": "coin_WIF_2026-01_h2_b1_identity",
+      "recomputed": 0.09121900046837722,
+      "eval": 0.09121900046837722,
+      "match": true
+    },
+    {
+      "check": "coin_WIF_2026-01_h2_c2_identity",
+      "recomputed": 0.08978616013637616,
+      "eval": 0.08978616013637616,
+      "match": true
+    },
+    {
+      "check": "coin_WLFI_2026-01_h1_b1_identity",
+      "recomputed": 2.597309934855238,
+      "eval": 2.597309934855238,
+      "match": true
+    },
+    {
+      "check": "coin_WLFI_2026-01_h1_c2_identity",
+      "recomputed": 3.092074154825804,
+      "eval": 3.092074154825804,
+      "match": true
+    },
+    {
+      "check": "coin_WLFI_2026-01_h2_b1_identity",
+      "recomputed": 0.061343081579909156,
+      "eval": 0.061343081579909156,
+      "match": true
+    },
+    {
+      "check": "coin_WLFI_2026-01_h2_c2_identity",
+      "recomputed": 0.06201106421603286,
+      "eval": 0.06201106421603286,
+      "match": true
+    },
+    {
+      "check": "coin_XLM_2026-01_h1_b1_identity",
+      "recomputed": 0.5544777833059569,
+      "eval": 0.5544777833059569,
+      "match": true
+    },
+    {
+      "check": "coin_XLM_2026-01_h1_c2_identity",
+      "recomputed": 0.4537115949548096,
+      "eval": 0.4537115949548096,
+      "match": true
+    },
+    {
+      "check": "coin_XLM_2026-01_h2_b1_identity",
+      "recomputed": 0.0424254232627287,
+      "eval": 0.0424254232627287,
+      "match": true
+    },
+    {
+      "check": "coin_XLM_2026-01_h2_c2_identity",
+      "recomputed": 0.046584338488761666,
+      "eval": 0.046584338488761666,
+      "match": true
+    },
+    {
+      "check": "coin_XRP_2026-01_h1_b1_identity",
+      "recomputed": 1.095521257726809,
+      "eval": 1.095521257726809,
+      "match": true
+    },
+    {
+      "check": "coin_XRP_2026-01_h1_c2_identity",
+      "recomputed": 0.8592201277012903,
+      "eval": 0.8592201277012903,
+      "match": true
+    },
+    {
+      "check": "coin_XRP_2026-01_h2_b1_identity",
+      "recomputed": 0.18633819814586985,
+      "eval": 0.18633819814586985,
+      "match": true
+    },
+    {
+      "check": "coin_XRP_2026-01_h2_c2_identity",
+      "recomputed": 0.17641578699760715,
+      "eval": 0.17641578699760715,
+      "match": true
+    },
+    {
+      "check": "coin_YZY_2026-01_h1_b1_identity",
+      "recomputed": 13.882546195285137,
+      "eval": 13.882546195285137,
+      "match": true
+    },
+    {
+      "check": "coin_YZY_2026-01_h1_c2_identity",
+      "recomputed": 92.69168821904913,
+      "eval": 92.69168821904913,
+      "match": true
+    },
+    {
+      "check": "coin_YZY_2026-01_h2_b1_identity",
+      "recomputed": 0.0009724515279262827,
+      "eval": 0.0009724515279262827,
+      "match": true
+    },
+    {
+      "check": "coin_YZY_2026-01_h2_c2_identity",
+      "recomputed": 0.0037438963754607285,
+      "eval": 0.0037438963754607285,
+      "match": true
+    },
+    {
+      "check": "coin_ZEN_2026-01_h1_b1_identity",
+      "recomputed": 0.6041982255740297,
+      "eval": 0.6041982255740297,
+      "match": true
+    },
+    {
+      "check": "coin_ZEN_2026-01_h1_c2_identity",
+      "recomputed": 0.5847034963510673,
+      "eval": 0.5847034963510673,
+      "match": true
+    },
+    {
+      "check": "coin_ZEN_2026-01_h2_b1_identity",
+      "recomputed": 0.05087442391609144,
+      "eval": 0.05087442391609144,
+      "match": true
+    },
+    {
+      "check": "coin_ZEN_2026-01_h2_c2_identity",
+      "recomputed": 0.050454879297825404,
+      "eval": 0.050454879297825404,
+      "match": true
+    },
+    {
+      "check": "coin_ZETA_2026-01_h1_b1_identity",
+      "recomputed": 0.5010848972831128,
+      "eval": 0.5010848972831128,
+      "match": true
+    },
+    {
+      "check": "coin_ZETA_2026-01_h1_c2_identity",
+      "recomputed": 0.4938635972022729,
+      "eval": 0.4938635972022729,
+      "match": true
+    },
+    {
+      "check": "coin_ZETA_2026-01_h2_b1_identity",
+      "recomputed": 0.021230103178679297,
+      "eval": 0.021230103178679297,
+      "match": true
+    },
+    {
+      "check": "coin_ZETA_2026-01_h2_c2_identity",
+      "recomputed": 0.02235877693479902,
+      "eval": 0.02235877693479902,
+      "match": true
+    },
+    {
+      "check": "coin_ZORA_2026-01_h1_b1_identity",
+      "recomputed": 2.0714712319694497,
+      "eval": 2.0714712319694497,
+      "match": true
+    },
+    {
+      "check": "coin_ZORA_2026-01_h1_c2_identity",
+      "recomputed": 3.198150389472633,
+      "eval": 3.198150389472633,
+      "match": true
+    },
+    {
+      "check": "coin_ZORA_2026-01_h2_b1_identity",
+      "recomputed": 0.03873419858650889,
+      "eval": 0.03873419858650889,
+      "match": true
+    },
+    {
+      "check": "coin_ZORA_2026-01_h2_c2_identity",
+      "recomputed": 0.04382737387555229,
+      "eval": 0.04382737387555229,
+      "match": true
+    },
+    {
+      "check": "coin_kBONK_2026-01_h1_b1_identity",
+      "recomputed": 0.9441866683732996,
+      "eval": 0.9441866683732996,
+      "match": true
+    },
+    {
+      "check": "coin_kBONK_2026-01_h1_c2_identity",
+      "recomputed": 0.6770230574144331,
+      "eval": 0.6770230574144331,
+      "match": true
+    },
+    {
+      "check": "coin_kBONK_2026-01_h2_b1_identity",
+      "recomputed": 0.13591884667209642,
+      "eval": 0.13591884667209642,
+      "match": true
+    },
+    {
+      "check": "coin_kBONK_2026-01_h2_c2_identity",
+      "recomputed": 0.1339825433647229,
+      "eval": 0.1339825433647229,
+      "match": true
+    },
+    {
+      "check": "coin_kLUNC_2026-01_h1_b1_identity",
+      "recomputed": 0.4924717789667252,
+      "eval": 0.4924717789667252,
+      "match": true
+    },
+    {
+      "check": "coin_kLUNC_2026-01_h1_c2_identity",
+      "recomputed": 1.1231096765817679,
+      "eval": 1.1231096765817679,
+      "match": true
+    },
+    {
+      "check": "coin_kLUNC_2026-01_h2_b1_identity",
+      "recomputed": 0.01067878529528964,
+      "eval": 0.01067878529528964,
+      "match": true
+    },
+    {
+      "check": "coin_kLUNC_2026-01_h2_c2_identity",
+      "recomputed": 0.012350169405637773,
+      "eval": 0.012350169405637773,
+      "match": true
+    },
+    {
+      "check": "coin_kPEPE_2026-01_h1_b1_identity",
+      "recomputed": 0.48814473769649824,
+      "eval": 0.48814473769649824,
+      "match": true
+    },
+    {
+      "check": "coin_kPEPE_2026-01_h1_c2_identity",
+      "recomputed": 0.5378910901867777,
+      "eval": 0.5378910901867777,
+      "match": true
+    },
+    {
+      "check": "coin_kPEPE_2026-01_h2_b1_identity",
+      "recomputed": 0.18379811203740898,
+      "eval": 0.18379811203740898,
+      "match": true
+    },
+    {
+      "check": "coin_kPEPE_2026-01_h2_c2_identity",
+      "recomputed": 0.18954022188629327,
+      "eval": 0.18954022188629327,
+      "match": true
+    }
+  ]
+}

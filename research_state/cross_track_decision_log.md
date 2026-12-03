@@ -1,6 +1,6 @@
 # CROSS_TRACK_DECISION_LOG (IMMUTABLE FIREWALL)
 
-**Last updated:** 2026-11-01T16:56:00Z
+**Last updated:** 2026-12-03T14:45:01Z
 **Firewall:** Hyperliquid ironflow (Track A/observed) ONLY. NO Binance merge. Modeled != observed.
 
 ## Track A (Observed liquidations, ironflow Hyperliquid)
@@ -54,3 +54,5 @@
 2026-12-03T12:49:28Z | FCLR-SIGNAL-EXISTENCE-01 COMPLETED_VALIDATED NOT_SUPPORTED | Session session_20261203T124928Z; flexible k-NN upper bound vs B1 on 2025-09..2025-11 development blocks. H1 QLIKE reduction -9.16%, H2 Brier reduction -2.17%; materiality not met; independent stdlib recompute 234/234; sealed holdout not opened.
 
 2026-12-03T13:41:47Z | FCLR-SIGNAL-EXISTENCE-02 ACTIVE | Sequential development-block look registered on untouched 2025-12..2026-04 with train through 2025-11, alpha_2=0.05/(2*3), and the same frozen learner class. Gate binder: fclr_signalexist02_* under one fresh post-start session. Sealed holdout remains sealed.
+
+2026-12-03T14:45:01Z | FCLR-SIGNAL-EXISTENCE-02 COMPLETED_VALIDATED NOT_SUPPORTED | Session session_20261203T144501Z; sequential k=2 look on untouched 2025-12..2026-04 development blocks (train through 2025-11). H1 QLIKE reduction -1.69% (CI95 [-33.8%, +19.0%]), H2 Brier reduction -3.21% (CI95 [-4.66%, -1.72%]); materiality floor (>=2%) not met; both CIs include 0 or are on the wrong side; independent stdlib recompute all_checks_match=true (410/410); sealed holdout not opened; firewall intact. The full development panel (2025-05..2026-04) is exhausted for the signal-existence hypothesis. Resume condition: new admissible unauthenticated liquidation/funding source passing rubric OR SSRN H002 access — pre-register new experiment ID before outcome inspection.
