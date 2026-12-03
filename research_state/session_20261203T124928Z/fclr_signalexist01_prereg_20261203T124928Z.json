@@ -1,0 +1,70 @@
+{
+  "campaign": "FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z",
+  "experiment_id": "FCLR-SIGNAL-EXISTENCE-01",
+  "session_utc": "20261203T124928Z",
+  "session_id": "session_20261203T124928Z",
+  "generated_utc": "2026-12-03T12:49:28Z",
+  "phase": "PREREG_SIGNAL_EXISTENCE",
+  "source": "fclr_signalexist01_prereg",
+  "decision_frozen_before_outcomes": true,
+  "frozen_before_outcomes": true,
+  "outcome_data_inspected_before_freeze": false,
+  "freeze_note": "Design (estimand, splits, 2% materiality floor, block-bootstrap 95% CI, Holm family, k-NN upper bound, B1 baselines, seed) was fixed in fclr_signalexist01_eval_*.py before the evaluation was executed; this prereg records that frozen design.",
+  "description": "Outcome-blind pre-registration for FCLR-SIGNAL-EXISTENCE-01: bounds the MAXIMUM achievable out-of-sample skill of ANY funding-conditioned model across BOTH halves of the repository name.",
+  "panel_hash": "3bb778226c3d294cf39b8e94b9e93082559ee2fadd380cfd0e220b1470281cd9",
+  "n_hash_objects": 48,
+  "datasets": [
+    "candles_1h",
+    "funding",
+    "open_interest",
+    "liquidations"
+  ],
+  "coverage_utc": "2025-05-01 .. 2026-04-30",
+  "n_coins_used": 174,
+  "estimand": "cross-fitted non-parametric upper bound vs linear baseline, per-coin and pooled, both halves",
+  "targets": {
+    "H1_volatility": "RV_{t+24} = next-24h realized variance (sum of squared log mark-price returns over t+1..t+24)",
+    "H2_liquidation": "breach_{t+1} = 1{ LIQ_{t+1} > train-only 70th percentile of next-1h liquidation notional }"
+  },
+  "models": {
+    "H1_B1": "RV-only HAR (numpy OLS on rv_trail24, rv_trail5, rv_trail1)",
+    "H1_C2": "cross-fitted k-NN regression (k=10, distance-weighted, train-only standardization) on [funding_signed, |funding|, premium, ema_dist, oi_change, rv_trail24, liq_trail24]",
+    "H2_B1": "train base-rate (constant breach probability)",
+    "H2_C2": "cross-fitted k-NN classifier (k=10, distance-weighted) on the same state"
+  },
+  "metrics": {
+    "H1": "QLIKE",
+    "H2": "Brier"
+  },
+  "split": {
+    "type": "walk-forward chronological",
+    "train": [
+      "2025-05-01T00:00:00Z",
+      "2025-08-31T23:00:00Z"
+    ],
+    "test_blocks": [
+      "2025-09",
+      "2025-10",
+      "2025-11"
+    ],
+    "purge_embargo_h": 48,
+    "non_overlapping": true,
+    "sealed_holdout": "2026-05 .. 2026-10 (NOT OPENED)"
+  },
+  "decision_rule": {
+    "materiality_floor_relative": 0.02,
+    "ci": "cluster bootstrap over coins, 1000 reps, percentile 95%",
+    "multiplicity": "Holm across the 6 declared blocks (H1/H2 x Sep/Oct/Nov)",
+    "rule": "C2 upper bound >= 2% relative reduction AND bootstrap 95% CI excluding 0 AND Holm-significant -> SUPPORTED (learnable structure). Otherwise NOT_SUPPORTED (structural no-signal)."
+  },
+  "seed": 20261203,
+  "artifacts": [
+    "fclr_signalexist01_source_registry_",
+    "fclr_signalexist01_prereg_",
+    "fclr_signalexist01_eval_",
+    "fclr_signalexist01_recompute_",
+    "fclr_signalexist01_evidence_audit_",
+    "evidence_audit_",
+    "trigger_check_"
+  ]
+}

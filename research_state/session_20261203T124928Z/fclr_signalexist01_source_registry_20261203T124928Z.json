@@ -1,0 +1,131 @@
+{
+  "campaign": "FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z",
+  "experiment_id": "FCLR-SIGNAL-EXISTENCE-01",
+  "session_utc": "20261203T124928Z",
+  "session_id": "session_20261203T124928Z",
+  "generated_utc": "2026-12-03T12:49:28Z",
+  "phase": "SOURCE_REGISTRY_SIGNAL_EXISTENCE",
+  "source": "fclr_signalexist01_source_registry",
+  "description": "On-disk source inventory for the ironflow_bulk development panel used by FCLR-SIGNAL-EXISTENCE-01. Inventoried before outcome computation; sha256 sidecars verified.",
+  "datasets": {
+    "candles_1h": {
+      "path": "research_state/data_cache/ironflow_bulk/candles_1h/",
+      "format": "parquet",
+      "months": [
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04"
+      ],
+      "columns": [
+        "market",
+        "coin",
+        "timestamp",
+        "close",
+        "market_class"
+      ],
+      "row_count": 2114749,
+      "sha256_sidecar": true,
+      "filter": "market_class == 'perp'"
+    },
+    "funding": {
+      "path": "research_state/data_cache/ironflow_bulk/funding/",
+      "format": "parquet",
+      "months": [
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04"
+      ],
+      "columns": [
+        "coin",
+        "timestamp",
+        "funding_rate",
+        "premium"
+      ],
+      "row_count": 2206029,
+      "sha256_sidecar": true
+    },
+    "open_interest": {
+      "path": "research_state/data_cache/ironflow_bulk/open_interest/",
+      "format": "parquet",
+      "months": [
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04"
+      ],
+      "columns": [
+        "coin",
+        "timestamp",
+        "mark_price",
+        "oracle_price",
+        "open_interest_usd"
+      ],
+      "row_count": 1886331,
+      "sha256_sidecar": true
+    },
+    "liquidations": {
+      "path": "research_state/data_cache/ironflow_bulk/liquidations/",
+      "format": "parquet",
+      "months": [
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04"
+      ],
+      "columns": [
+        "market",
+        "timestamp",
+        "notional_usd"
+      ],
+      "row_count": 1584308,
+      "sha256_sidecar": true,
+      "normalization": "market 'SYMBOL-PERP' -> coin 'SYMBOL'"
+    }
+  },
+  "coverage_utc": "2025-05-01 .. 2026-04-30",
+  "n_coins_universe": 337,
+  "n_coins_used": 174,
+  "n_hash_objects": 48,
+  "panel_hash": "3bb778226c3d294cf39b8e94b9e93082559ee2fadd380cfd0e220b1470281cd9",
+  "input_integrity": {
+    "sha256_all_match": true,
+    "sha256_verified_bad": 0,
+    "note": "48 sidecar sha256 objects (12 months x 4 datasets) verified; panel_hash is sha256 over the sorted manifest."
+  },
+  "sealed_holdout": "2026-05 .. 2026-10 (NOT OPENED / NOT READ / NOT SCORED)",
+  "network_used": false
+}

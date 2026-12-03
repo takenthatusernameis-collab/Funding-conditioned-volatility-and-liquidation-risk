@@ -1,0 +1,19 @@
+{
+  "experiment_id": "FCLR-SIGNAL-EXISTENCE-01",
+  "verdict": "NOT_SUPPORTED",
+  "h1_reduction": -0.09157201367822794,
+  "h2_reduction": -0.021731690008769823,
+  "h1_ci95": {
+    "lo": -0.159056240942906,
+    "hi": -0.03491917136499904,
+    "p_le0": 1.0
+  },
+  "h2_ci95": {
+    "lo": -0.03269473565996811,
+    "hi": -0.012103344357199668,
+    "p_le0": 1.0
+  },
+  "h1_materiality_met": false,
+  "h2_materiality_met": false,
+  "supported": false
+}
