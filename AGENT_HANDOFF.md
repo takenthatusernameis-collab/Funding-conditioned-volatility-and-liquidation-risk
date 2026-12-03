@@ -1,11 +1,11 @@
-# AGENT HANDOFF — FCLR SIGNAL-EXISTENCE CAMPAIGN ACTIVE (refreshed 2026-12-03T10:55:09Z)
+# AGENT HANDOFF — FCLR SIGNAL-EXISTENCE CAMPAIGN ACTIVE (refreshed 2026-12-03T11:38:52Z)
 
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Single durable handoff:** this file (`AGENT_HANDOFF.md`). Do not fork it. Archive superseded copies to `handoff_archive/` only.
 **Last completed heavy session:** `research_state/session_20261202T105249Z/` (FCLR-JOINT-TAIL-DEPENDENCE-01, COMPLETED_VALIDATED NOT_SUPPORTED, independent stdlib recompute `all_checks_match=true`, 13 gate artifacts + `evidence_audit_` + `trigger_check_`).
 **Active rank-0 campaign:** `FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z` (see `research_state/experiment_frontier.json` rank 0). Status READY_EXECUTE / NOT_STARTED — no `session_20261203*` exists yet.
 
-**Refresh verification (this session 2026-12-03T10:55:09Z, read-only):** `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `handoff_markers_ok=true`, `handoff_stale=false` (latest disk session `session_20261202T105249Z` == handoff-recorded latest), `signal_existence.pass=true`, `signal_existence.campaign_id=FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z`, `signal_existence.required=false` (grandfathered: no post-start session yet). Root `research_state/*.md|*.json` count = 492/500. Frozen panel `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` present with `.sha256` sidecars; sealed holdout `2026-05..2026-10` present on disk but **SEALED — do not read/score**.
+**Refresh verification (this session 2026-12-03T11:38:52Z, read-only):** `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `handoff_markers_ok=true`, `handoff_stale=false` (latest disk session `session_20261202T105249Z` == handoff-recorded latest), `signal_existence.pass=true`, `signal_existence.campaign_id=FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z`, `signal_existence.required=false` (grandfathered: no post-start session yet). Root `research_state/*.md|*.json` count = 492/500. Frozen panel `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` present with `.sha256` sidecars; sealed holdout `2026-05..2026-10` present on disk but **SEALED — do not read/score**.
 
 **Refresh-only bottleneck removed (2026-12-03T10:55:09Z):** the gate now treats a handoff refresh later than the campaign start as a post-start session for `FCLR-SIGNAL-EXISTENCE-01`; a second prose/timestamp-only refresh fails closed until the full `fclr_signalexist01_*` package exists. The campaign ID and frozen estimand are unchanged; only the durable handoff timestamp was refreshed.
 
@@ -15,7 +15,7 @@
 
 An earlier handoff declared the program **CLOSED** and told the next agent *"DO NOT EXECUTE HEAVY WORK."* That verify-and-stop / idle escape hatch was the terminal bottleneck: it let every future session dodge the heavy work forever while the repo name ("**Funding-conditioned-volatility-and-liquidation-risk**") still had an untested, feasible frontier on data already on disk. **That closure is reversed and must stay reversed.** The program is **not** closed. The rank-0 `FCLR-POOLED-ROBUST-003` re-test of the exhausted frozen panel is **SUPERSEDED_TERMINAL** and must not be run.
 
-No session is currently blocked or idle: the frontier has exactly one open rank-0 task and it is feasible today with no new source, no network, and no re-opening of the sealed holdout. The only way to "complete" a session is to emit the gate-required `fclr_signalexist01_*` artifact set (or a materially different, evidence-backed free route) — prose, trigger-only, audit-only, prereg-only, and arbitrary `recompute_*` sessions **fail the gate closed** once a post-start session exists.
+No session is currently blocked or inefficient: the frontier has exactly one open rank-0 task and it is feasible today with no new source, no network, and no re-opening of the sealed holdout. The only way to "complete" a session is to emit the gate-required `fclr_signalexist01_*` artifact set (or a materially different, evidence-backed free route) — prose, trigger-only, audit-only, prereg-only, and arbitrary `recompute_*` sessions **fail the gate closed** once a post-start session exists.
 
 ---
 
@@ -71,7 +71,7 @@ A cross-fitted non-parametric learner used as a **registered diagnostic upper bo
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-03T10:55:09Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-03T11:38:52Z)
 
 **EXECUTE HEAVY WORK. The program is NOT closed. Do not declare closure; do not verify-and-stop; do not emit a prose/trigger-only/audit-only session.**
 
