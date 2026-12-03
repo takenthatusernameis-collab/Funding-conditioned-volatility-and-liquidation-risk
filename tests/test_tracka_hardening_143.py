@@ -1257,6 +1257,74 @@ class TestLiqXsecBroadCampaignGate(unittest.TestCase):
         self.assertTrue(res["pass"], res["failures"])
 
 
+class TestSignalExistenceCampaignGate(unittest.TestCase):
+    """FCLR-SIGNAL-EXISTENCE-01 refresh-only sessions must fail closed."""
+
+    START = "20261203T093835Z"
+
+    def _repo(self, latest_sid="session_20261202T105249Z", refreshed=None):
+        tmp = Path(tempfile.mkdtemp(prefix="fclr143se_"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        repo = tmp / "repo"
+        sdir = repo / "research_state" / latest_sid
+        sdir.mkdir(parents=True)
+        base = repo / "research_state" / "session_20261116T035833Z"
+        base.mkdir()
+        for name in (
+            "rca011_feature_attribution_x.json",
+            "rca011_impl_crosscheck_x.json",
+            "rca011_sealed_bridge_x.md",
+            "prereg_template_trigger_gated_x.json",
+            "program_power_synthesis_x.md",
+        ):
+            (base / name).write_text("x")
+        refresh = refreshed or self.START
+        (repo / "AGENT_HANDOFF.md").write_text(
+            "# AGENT HANDOFF — refreshed {refresh}\n\n"
+            "## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION\n"
+            "Campaign FCLR-SIGNAL-EXISTENCE-01-{start}\n"
+            "Latest session: research_state/{sid}/\n"
+        ).format(refresh=refresh, start=self.START, sid=latest_sid)
+        return repo, sdir
+
+    def _write_family(self, sdir, sid, skip=(), content="x"):
+        for prefix, suffix in gate.SIGNAL_EXISTENCE_REQUIRED:
+            if any(prefix == s for s in skip):
+                continue
+            (sdir / f"{prefix}{sid}{suffix}").write_text(content)
+
+    def test_binder_pins_eval_and_recompute_in_required_set(self):
+        prefixes = [p for p, _ in gate.SIGNAL_EXISTENCE_REQUIRED]
+        self.assertIn("fclr_signalexist01_eval_", prefixes)
+        self.assertIn("fclr_signalexist01_recompute_", prefixes)
+
+    def test_announcement_refresh_is_grandfathered(self):
+        repo, _ = self._repo()
+        res = gate.check(repo)
+        self.assertTrue(res["pass"], res["failures"])
+        self.assertFalse(res["signal_existence"]["required"])
+
+    def test_second_refresh_only_session_fails_closed(self):
+        repo, sdir = self._repo(refreshed="20261203T105509Z")
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertTrue(res["signal_existence"]["refresh_only"])
+        self.assertTrue(res["signal_existence"]["required"])
+        self.assertTrue(any("fclr_signalexist01_eval_" in m
+                            for m in res["signal_existence"]["missing_required_artifacts"]))
+        self.assertTrue(any(f.startswith("SIGNAL_EXISTENCE_ARTIFACTS_MISSING")
+                            for f in res["failures"]))
+
+    def test_post_start_full_heavy_set_passes(self):
+        sid = "session_20261203T110000Z"
+        repo, sdir = self._repo(latest_sid=sid)
+        self._write_family(sdir, sid)
+        res = gate.check(repo)
+        self.assertTrue(res["pass"], res["failures"])
+        self.assertTrue(res["signal_existence"]["required"])
+        self.assertTrue(res["signal_existence"]["pass"])
+
+
 class TestHandoffGateCliContract(unittest.TestCase):
     def test_cli_json_pass_shape(self):
         import subprocess

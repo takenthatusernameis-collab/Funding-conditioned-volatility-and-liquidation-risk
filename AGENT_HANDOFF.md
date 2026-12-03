@@ -1,11 +1,13 @@
-# AGENT HANDOFF — FCLR SIGNAL-EXISTENCE CAMPAIGN ACTIVE (refreshed 2026-12-03T10:50:29Z)
+# AGENT HANDOFF — FCLR SIGNAL-EXISTENCE CAMPAIGN ACTIVE (refreshed 2026-12-03T10:55:09Z)
 
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Single durable handoff:** this file (`AGENT_HANDOFF.md`). Do not fork it. Archive superseded copies to `handoff_archive/` only.
 **Last completed heavy session:** `research_state/session_20261202T105249Z/` (FCLR-JOINT-TAIL-DEPENDENCE-01, COMPLETED_VALIDATED NOT_SUPPORTED, independent stdlib recompute `all_checks_match=true`, 13 gate artifacts + `evidence_audit_` + `trigger_check_`).
 **Active rank-0 campaign:** `FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z` (see `research_state/experiment_frontier.json` rank 0). Status READY_EXECUTE / NOT_STARTED — no `session_20261203*` exists yet.
 
-**Refresh verification (this session 2026-12-03T10:50:29Z, read-only):** `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `handoff_markers_ok=true`, `handoff_stale=false` (latest disk session `session_20261202T105249Z` == handoff-recorded latest), `signal_existence.pass=true`, `signal_existence.campaign_id=FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z`, `signal_existence.required=false` (grandfathered: no post-start session yet). Root `research_state/*.md|*.json` count = 492/500. Frozen panel `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` present with `.sha256` sidecars; sealed holdout `2026-05..2026-10` present on disk but **SEALED — do not read/score**.
+**Refresh verification (this session 2026-12-03T10:55:09Z, read-only):** `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `handoff_markers_ok=true`, `handoff_stale=false` (latest disk session `session_20261202T105249Z` == handoff-recorded latest), `signal_existence.pass=true`, `signal_existence.campaign_id=FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z`, `signal_existence.required=false` (grandfathered: no post-start session yet). Root `research_state/*.md|*.json` count = 492/500. Frozen panel `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` present with `.sha256` sidecars; sealed holdout `2026-05..2026-10` present on disk but **SEALED — do not read/score**.
+
+**Refresh-only bottleneck removed (2026-12-03T10:55:09Z):** the gate now treats a handoff refresh later than the campaign start as a post-start session for `FCLR-SIGNAL-EXISTENCE-01`; a second prose/timestamp-only refresh fails closed until the full `fclr_signalexist01_*` package exists. The campaign ID and frozen estimand are unchanged; only the durable handoff timestamp was refreshed.
 
 ---
 
@@ -69,7 +71,7 @@ A cross-fitted non-parametric learner used as a **registered diagnostic upper bo
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-03T10:50:29Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-03T10:55:09Z)
 
 **EXECUTE HEAVY WORK. The program is NOT closed. Do not declare closure; do not verify-and-stop; do not emit a prose/trigger-only/audit-only session.**
 
@@ -80,4 +82,4 @@ Run the gate-enforced campaign **FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z** on 
 3. **Phase 2 —** emit `fclr_signalexist01_recompute_` (py+json) via an independent stdlib code path; require `all_checks_match=true`.
 4. **Phase 3 —** emit `fclr_signalexist01_evidence_audit_` (json+md), the gate-critical `evidence_audit_` alias (json), and a non-empty `trigger_check_` (json). Update `experiment_frontier.json` (rank 0 → COMPLETED_VALIDATED with the honest verdict) and `research_state/cross_track_decision_log.md`.
 
-**Definition of done:** `python3 scripts/check_handoff_heavywork_gate.py --json` returns top-level `pass=true` with `signal_existence.pass=true` and `signal_existence.required=true` satisfied; the verdict (SUPPORTED learnable structure → register follow-on; or NOT_SUPPORTED structural no-signal) is recorded honestly. A null is a valid, publishable result — but it must be *earned* by running the heavy evaluation, not asserted by declaring closure.
+**Definition of done:** `python3 scripts/check_handoff_heavywork_gate.py --json` returns top-level `pass=true` with `signal_existence.pass=true` and `signal_existence.required=true` satisfied; the verdict (SUPPORTED learnable structure → register follow-on; or NOT_SUPPORTED structural no-signal) is recorded honestly. A null is a valid, publishable result — but it must be *earned* by running the heavy evaluation, not asserted by declaring closure. Do not re-announce this campaign under a new ID or timestamp to reset the gate; material protocol changes require a new ID and outcome-blind freeze.

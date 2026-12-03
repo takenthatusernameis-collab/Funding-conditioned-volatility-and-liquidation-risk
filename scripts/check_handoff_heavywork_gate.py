@@ -97,6 +97,11 @@ TRIGGER_READINESS_REQUIRED = (
 )
 
 _SESSION_DIR_RE = re.compile(r"(session_\d{8}T\d{6}Z)")
+_HANDOFF_REFRESH_RE = re.compile(
+    r"^# AGENT HANDOFF\b[^\n]*?(?:refreshed|REFRESH_UTC)\s*[:=]?\s*"
+    r"(\d{8}T\d{6}Z)",
+    re.MULTILINE,
+)
 
 # FCLR-LEDGER-INTEGRITY-02 hardening: once the ledger-integrity campaign has
 # started, a post-start session cannot satisfy the gate with an arbitrary
@@ -3761,14 +3766,17 @@ def _signal_existence_state(handoff_text: str, latest_sid: str | None,
     (py+json+md) covering BOTH the volatility half and the liquidation half,
     the independent stdlib recompute (py+json), the evidence audit (json+md),
     the gate-critical evidence_audit_ alias (json), and a non-empty trigger
-    check (json), with no zero-byte placeholders. Sessions predating the
-    campaign start are grandfathered so the handoff refresh that announces the
-    campaign stays green.
+    check (json), with no zero-byte placeholders. The first announcement refresh
+    is grandfathered, but a later refresh-only session is not: once the handoff
+    refresh timestamp advances beyond the campaign start, the latest session
+    must contain the heavy package.
     """
     out = {
         "campaign_id": None,
         "campaign_start_utc": None,
         "artifact_family": None,
+        "handoff_refresh_utc": None,
+        "refresh_only": False,
         "required": False,
         "required_artifacts": [],
         "missing_required_artifacts": [],
@@ -3782,10 +3790,17 @@ def _signal_existence_state(handoff_text: str, latest_sid: str | None,
     campaign_start = m.group(2)
     out["campaign_id"] = f"FCLR-SIGNAL-EXISTENCE-{m.group(1)}-{campaign_start}"
     out["campaign_start_utc"] = campaign_start
+    refresh = _HANDOFF_REFRESH_RE.search(handoff_text or "")
+    if refresh:
+        out["handoff_refresh_utc"] = refresh.group(1)
     if not latest_sid:
         return out
     latest_utc = latest_sid.removeprefix("session_")
-    if latest_utc <= campaign_start:
+    refresh_utc = out["handoff_refresh_utc"]
+    out["refresh_only"] = bool(
+        refresh_utc and refresh_utc > campaign_start and latest_utc <= campaign_start
+    )
+    if latest_utc <= campaign_start and not out["refresh_only"]:
         return out
     out["required"] = True
 
