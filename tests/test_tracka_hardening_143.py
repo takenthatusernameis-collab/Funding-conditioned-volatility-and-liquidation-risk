@@ -1268,8 +1268,7 @@ class TestSignalExistenceCampaignGate(unittest.TestCase):
         repo = tmp / "repo"
         sdir = repo / "research_state" / latest_sid
         sdir.mkdir(parents=True)
-        base = repo / "research_state" / "session_20261116T035833Z"
-        base.mkdir()
+        base = sdir
         for name in (
             "rca011_feature_attribution_x.json",
             "rca011_impl_crosscheck_x.json",
@@ -1280,11 +1279,13 @@ class TestSignalExistenceCampaignGate(unittest.TestCase):
             (base / name).write_text("x")
         refresh = refreshed or self.START
         (repo / "AGENT_HANDOFF.md").write_text(
-            "# AGENT HANDOFF — refreshed {refresh}\n\n"
-            "## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION\n"
-            "Campaign FCLR-SIGNAL-EXISTENCE-01-{start}\n"
-            "Latest session: research_state/{sid}/\n"
-        ).format(refresh=refresh, start=self.START, sid=latest_sid)
+            (
+                "# AGENT HANDOFF — refreshed {refresh}\n\n"
+                "## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION\n"
+                "Campaign FCLR-SIGNAL-EXISTENCE-01-{start}\n"
+                "Latest session: research_state/{sid}/\n"
+            ).format(refresh=refresh, start=self.START, sid=latest_sid)
+        )
         return repo, sdir
 
     def _write_family(self, sdir, sid, skip=(), content="x"):
@@ -1323,6 +1324,73 @@ class TestSignalExistenceCampaignGate(unittest.TestCase):
         self.assertTrue(res["pass"], res["failures"])
         self.assertTrue(res["signal_existence"]["required"])
         self.assertTrue(res["signal_existence"]["pass"])
+
+
+class TestSignalExistence02CampaignGate(unittest.TestCase):
+    START = "20261203T134147Z"
+
+    def _repo(self, latest_sid="session_20261203T124928Z", refreshed=None):
+        tmp = Path(tempfile.mkdtemp(prefix="fclr143se02_"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        repo = tmp / "repo"
+        sdir = repo / "research_state" / latest_sid
+        sdir.mkdir(parents=True)
+        base = repo / "research_state" / "session_20261116T035833Z"
+        base.mkdir()
+        for name in (
+            "rca011_feature_attribution_x.json",
+            "rca011_impl_crosscheck_x.json",
+            "rca011_sealed_bridge_x.md",
+            "prereg_template_trigger_gated_x.json",
+            "program_power_synthesis_x.md",
+        ):
+            (base / name).write_text("x")
+        refresh = refreshed or self.START
+        (repo / "AGENT_HANDOFF.md").write_text(
+            (
+                "# AGENT HANDOFF — refreshed {refresh}\n\n"
+                "## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION\n"
+                "Completed FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z\n"
+                "Active FCLR-SIGNAL-EXISTENCE-02-{start}\n"
+                "Latest session: research_state/{sid}/\n"
+            ).format(refresh=refresh, start=self.START, sid=latest_sid)
+        )
+        return repo, sdir
+
+    def _write_01_family(self, sdir, sid):
+        for prefix, suffix in gate.SIGNAL_EXISTENCE_REQUIRED:
+            (sdir / f"{prefix}{sid}{suffix}").write_text("x")
+
+    def _write_02_family(self, sdir, sid):
+        for prefix, suffix in gate.SIGNAL_EXISTENCE_02_REQUIRED:
+            (sdir / f"{prefix}{sid}{suffix}").write_text("x")
+
+    def test_announcement_refresh_is_grandfathered_and_retires_01(self):
+        repo, sdir = self._repo()
+        self._write_01_family(sdir, "20261203T124928Z")
+        res = gate.check(repo)
+        self.assertTrue(res["pass"], res["failures"])
+        self.assertFalse(res["signal_existence"]["required"])
+        self.assertFalse(res["signal_existence_02"]["required"])
+
+    def test_second_refresh_only_session_fails_closed(self):
+        repo, sdir = self._repo(refreshed="20261203T140000Z")
+        self._write_01_family(sdir, "20261203T124928Z")
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertTrue(res["signal_existence_02"]["refresh_only"])
+        self.assertTrue(res["signal_existence_02"]["required"])
+        self.assertTrue(any("fclr_signalexist02_eval_" in m
+                            for m in res["signal_existence_02"]["missing_required_artifacts"]))
+
+    def test_post_start_full_heavy_set_passes(self):
+        sid = "session_20261203T140000Z"
+        repo, sdir = self._repo(latest_sid=sid)
+        self._write_02_family(sdir, sid)
+        res = gate.check(repo)
+        self.assertTrue(res["pass"], res["failures"])
+        self.assertTrue(res["signal_existence_02"]["required"])
+        self.assertTrue(res["signal_existence_02"]["pass"])
 
 
 class TestHandoffGateCliContract(unittest.TestCase):

@@ -50,3 +50,7 @@
 - Decision: CAMPAIGN FCLR-HEAVY-001 COMPLETE. All 6 steps produced artifacts. Track A deepening exhausted within admissible scope. No sealed panels modified. Firewall intact. All outputs hypothetical-only.
 - FINAL STATE: All confirmatory gates resolved. Track A FCLR-010 gate PASSED / overlay HYPOTHETICAL_ONLY; Track C H001 NOT_SUPPORTED (CONFIRMATORY_CLOSED); Track B CLOSED_NEGATIVE; H002 PERMANENT_BLOCK; FCLR-LIQMICRO-002/003 COMPLETE; FCLR-NEXT-002 COMPLETE_NO-GO. Stable closeout point.
 - RESUME CONDITION: new admissible unauthenticated liquidation/funding source passing the rubric (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK) OR SSRN H002 methodology accessible — in either case pre-register a new experiment ID BEFORE outcome inspection. Otherwise no further confirmatory work is warranted.
+
+2026-12-03T12:49:28Z | FCLR-SIGNAL-EXISTENCE-01 COMPLETED_VALIDATED NOT_SUPPORTED | Session session_20261203T124928Z; flexible k-NN upper bound vs B1 on 2025-09..2025-11 development blocks. H1 QLIKE reduction -9.16%, H2 Brier reduction -2.17%; materiality not met; independent stdlib recompute 234/234; sealed holdout not opened.
+
+2026-12-03T13:41:47Z | FCLR-SIGNAL-EXISTENCE-02 ACTIVE | Sequential development-block look registered on untouched 2025-12..2026-04 with train through 2025-11, alpha_2=0.05/(2*3), and the same frozen learner class. Gate binder: fclr_signalexist02_* under one fresh post-start session. Sealed holdout remains sealed.

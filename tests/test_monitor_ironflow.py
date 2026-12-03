@@ -79,17 +79,21 @@ class TestProbeMonthClassification(unittest.TestCase):
         r.read.return_value = body
         return r
 
-    @patch("scripts.monitor_ironflow_liquidations.http_get")
-    def test_200_classified_new_available(self, mock_get):
-        mock_get.return_value = {"ok": True, "status": 200, "headers": {}, "body": b"PAR1", "url": "https://x/events/2026-10.parquet"}
+    @patch("scripts.monitor_ironflow_liquidations.head_probe")
+    @patch("scripts.monitor_ironflow_liquidations.resolve_get")
+    def test_200_classified_new_available(self, mock_resolve, mock_head):
+        mock_head.return_value = {"status": None, "head_ok": False, "headers": {}}
+        mock_resolve.return_value = {"ok": True, "status": 200, "headers": {}, "body": b"PAR1", "url": "https://x/events/2026-10.parquet"}
         res = mon.probe_month("2026-10")
         self.assertEqual(res["events"]["classification"], "NEW_AVAILABLE")
         self.assertEqual(res["events"]["status"], 200)
         self.assertIn("sha256", res["events"])
 
-    @patch("scripts.monitor_ironflow_liquidations.http_get")
-    def test_404_classified_confirmed_absent(self, mock_get):
-        mock_get.return_value = {"ok": False, "status": 404, "headers": {}, "body": b"Entry not found", "url": "https://x/events/2026-11.parquet"}
+    @patch("scripts.monitor_ironflow_liquidations.head_probe")
+    @patch("scripts.monitor_ironflow_liquidations.resolve_get")
+    def test_404_classified_confirmed_absent(self, mock_resolve, mock_head):
+        mock_head.return_value = {"status": None, "head_ok": False, "headers": {}}
+        mock_resolve.return_value = {"ok": False, "status": 404, "headers": {}, "body": b"Entry not found", "url": "https://x/events/2026-11.parquet"}
         res = mon.probe_month("2026-11")
         self.assertEqual(res["events"]["classification"], "CONFIRMED_ABSENT")
         self.assertEqual(res["events"]["status"], 404)

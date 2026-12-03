@@ -354,30 +354,19 @@ class TestNextCampaignStatus(unittest.TestCase):
         self.assertFalse(mf["campaign_feasible_non_overlapping"])
 
 
-    def test_joint_tail_campaign_is_surfaced_as_active_heavy_work(self):
-        """The rank-0 FCLR-JOINT-TAIL-DEPENDENCE campaign must be surfaced.
-
-        The 3-block kline frontier is exhausted, but the joint upper-tail
-        dependence campaign operates on the reusable development panel -- a
-        DIFFERENT estimand. A pre-start session must NOT clear the campaign:
-        only a fresh post-start session that emits the tail-dependence
-        evaluation artifact may. Reporting active_heavy_work=False while the
-        handoff gate still demands a fresh session is the exact failure mode
-        this script exists to prevent.
-        """
-        st = self.mod.joint_tail_dep_campaign_status()
+    def test_signal_existence_campaign_is_surfaced_as_active_heavy_work(self):
+        st = self.mod.signal_existence_campaign_status()
         self.assertTrue(st["active_heavy_work"],
-                        f"joint tail campaign not surfaced as active: {st}")
+                        f"signal-existence campaign not surfaced as active: {st}")
         self.assertIsNotNone(st["campaign_id"])
         self.assertTrue(
-            str(st["campaign_id"]).startswith("FCLR-JOINT-TAIL-DEPENDENCE-"),
+            str(st["campaign_id"]).startswith("FCLR-SIGNAL-EXISTENCE-02-"),
             f"unexpected rank-0 campaign: {st['campaign_id']}",
         )
         self.assertFalse(st["executed"],
-                         "post-start tail eval present but reported active")
+                         "post-start eval present but reported active")
 
-    def test_json_output_includes_joint_tail_status(self):
-        """--json must expose the joint_tail_dep_campaign_status key."""
+    def test_json_output_includes_signal_existence_status(self):
         import json
         import subprocess
         import sys
@@ -387,8 +376,8 @@ class TestNextCampaignStatus(unittest.TestCase):
             capture_output=True, text=True, check=True,
         ).stdout
         data = json.loads(out)
-        self.assertIn("joint_tail_dep_campaign_status", data)
-        self.assertTrue(data["joint_tail_dep_campaign_status"]["active_heavy_work"])
+        self.assertIn("signal_existence_campaign_status", data)
+        self.assertTrue(data["signal_existence_campaign_status"]["active_heavy_work"])
 
 
 if __name__ == "__main__":

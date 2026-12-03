@@ -1047,18 +1047,21 @@ def signal_existence_campaign_status(rs: Path | None = None) -> dict:
     status = (rank0 or {}).get("status")
     program_status = (rank0 or {}).get("program_status")
     campaign_start = None
-    m = re.search(r"(\d{8}T\d{6}Z)$", str(campaign_id or ""))
+    campaign_number = None
+    m = re.search(r"FCLR-SIGNAL-EXISTENCE-(\d+)-(\d{8}T\d{6}Z)$", str(campaign_id or ""))
     if m:
-        campaign_start = m.group(1)
+        campaign_number = m.group(1)
+        campaign_start = m.group(2)
     if campaign_start:
+        artifact_prefix = f"fclr_signalexist{int(campaign_number):02d}_eval_"
         executed = any(
             d.name.removeprefix("session_") > campaign_start
-            and any(d.glob("fclr_signalexist01_eval_*.json"))
+            and any(d.glob(f"{artifact_prefix}*.json"))
             for d in rs.glob("session_*")
             if d.is_dir()
         )
     else:
-        executed = any(rs.glob("session_*/fclr_signalexist01_eval_*.json"))
+        executed = any(rs.glob("session_*/fclr_signalexist*_eval_*.json"))
     active = bool(
         campaign_id
         and str(campaign_id).startswith(SIGNAL_EXISTENCE_CAMPAIGN_PREFIX)
@@ -1094,6 +1097,7 @@ def main() -> None:
     contagion = contagion_campaign_status()
     joint = joint_stress_campaign_status()
     joint_tail = joint_tail_dep_campaign_status()
+    signal = signal_existence_campaign_status()
 
     if args.json:
         print(json.dumps({"actionable_preregs": actionable,
@@ -1107,7 +1111,8 @@ def main() -> None:
                           "vol_oi_campaign_status": vol_oi,
                           "contagion_campaign_status": contagion,
                           "joint_stress_campaign_status": joint,
-                           "joint_tail_dep_campaign_status": joint_tail}, indent=1))
+                          "joint_tail_dep_campaign_status": joint_tail,
+                          "signal_existence_campaign_status": signal}, indent=1))
         return
 
     print("== FROZEN PRE-RESULTS PREREGS WITHOUT AN EVALUATION ARTIFACT ==")
@@ -1255,6 +1260,8 @@ def main() -> None:
         active_campaigns.append(joint["campaign_id"])
     if joint_tail.get("active_heavy_work"):
         active_campaigns.append(joint_tail["campaign_id"])
+    if signal.get("active_heavy_work"):
+        active_campaigns.append(signal["campaign_id"])
     if active_campaigns:
         print("\n  == CAMPAIGN STATUS: executable heavy work REMAINS (rank-0 ACTIVE) ==")
         for cid in active_campaigns:

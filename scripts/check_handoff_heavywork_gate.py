@@ -1154,7 +1154,7 @@ JOINT_TAIL_DEP_REQUIRED = (
 # Sessions predating the campaign start are grandfathered so the handoff
 # refresh that first announces the campaign stays green.
 SIGNAL_EXISTENCE_CAMPAIGN_RE = re.compile(
-    r"FCLR-SIGNAL-EXISTENCE-(\d+)-(\d{8}T\d{6}Z)"
+    r"FCLR-SIGNAL-EXISTENCE-01-(\d{8}T\d{6}Z)"
 )
 SIGNAL_EXISTENCE_REQUIRED = (
     ("fclr_signalexist01_source_registry_", ".json"),
@@ -1168,6 +1168,24 @@ SIGNAL_EXISTENCE_REQUIRED = (
     ("fclr_signalexist01_recompute_", ".json"),
     ("fclr_signalexist01_evidence_audit_", ".json"),
     ("fclr_signalexist01_evidence_audit_", ".md"),
+    ("evidence_audit_", ".json"),
+    ("trigger_check_", ".json"),
+)
+SIGNAL_EXISTENCE_02_CAMPAIGN_RE = re.compile(
+    r"FCLR-SIGNAL-EXISTENCE-02-(\d{8}T\d{6}Z)"
+)
+SIGNAL_EXISTENCE_02_REQUIRED = (
+    ("fclr_signalexist02_source_registry_", ".json"),
+    ("fclr_signalexist02_source_registry_", ".md"),
+    ("fclr_signalexist02_prereg_", ".json"),
+    ("fclr_signalexist02_prereg_", ".md"),
+    ("fclr_signalexist02_eval_", ".py"),
+    ("fclr_signalexist02_eval_", ".json"),
+    ("fclr_signalexist02_eval_", ".md"),
+    ("fclr_signalexist02_recompute_", ".py"),
+    ("fclr_signalexist02_recompute_", ".json"),
+    ("fclr_signalexist02_evidence_audit_", ".json"),
+    ("fclr_signalexist02_evidence_audit_", ".md"),
     ("evidence_audit_", ".json"),
     ("trigger_check_", ".json"),
 )
@@ -3787,9 +3805,12 @@ def _signal_existence_state(handoff_text: str, latest_sid: str | None,
     m = SIGNAL_EXISTENCE_CAMPAIGN_RE.search(handoff_text or "")
     if not m:
         return out
-    campaign_start = m.group(2)
-    out["campaign_id"] = f"FCLR-SIGNAL-EXISTENCE-{m.group(1)}-{campaign_start}"
+    campaign_start = m.group(1)
+    out["campaign_id"] = f"FCLR-SIGNAL-EXISTENCE-01-{campaign_start}"
     out["campaign_start_utc"] = campaign_start
+    if SIGNAL_EXISTENCE_02_CAMPAIGN_RE.search(handoff_text or ""):
+        out["artifact_family"] = "SUPERSEDED_BY_02"
+        return out
     refresh = _HANDOFF_REFRESH_RE.search(handoff_text or "")
     if refresh:
         out["handoff_refresh_utc"] = refresh.group(1)
@@ -3813,6 +3834,71 @@ def _signal_existence_state(handoff_text: str, latest_sid: str | None,
     required = [f"{prefix}<UTC>{suffix}" for prefix, suffix in SIGNAL_EXISTENCE_REQUIRED]
     out["required_artifacts"] = required
     for label, (prefix, suffix) in zip(required, SIGNAL_EXISTENCE_REQUIRED):
+        matches = sorted(
+            f for f in latest_files if f.startswith(prefix) and f.endswith(suffix)
+        )
+        if not matches:
+            out["missing_required_artifacts"].append(label)
+            continue
+        if not any(_nonempty(name) for name in matches):
+            out["empty_required_artifacts"].append(label)
+    out["has_trigger_check"] = any(
+        f.startswith("trigger_check_") and f.endswith(".json") and _nonempty(f)
+        for f in latest_files
+    )
+    out["pass"] = (
+        not out["missing_required_artifacts"]
+        and not out["empty_required_artifacts"]
+        and out["has_trigger_check"]
+    )
+    return out
+
+
+def _signal_existence_02_state(handoff_text: str, latest_sid: str | None,
+                               latest_files: list[str],
+                               latest_dir: Path | None = None) -> dict:
+    out = {
+        "campaign_id": None,
+        "campaign_start_utc": None,
+        "artifact_family": None,
+        "handoff_refresh_utc": None,
+        "refresh_only": False,
+        "required": False,
+        "required_artifacts": [],
+        "missing_required_artifacts": [],
+        "empty_required_artifacts": [],
+        "has_trigger_check": False,
+        "pass": True,
+    }
+    m = SIGNAL_EXISTENCE_02_CAMPAIGN_RE.search(handoff_text or "")
+    if not m:
+        return out
+    campaign_start = m.group(1)
+    out["campaign_id"] = f"FCLR-SIGNAL-EXISTENCE-02-{campaign_start}"
+    out["campaign_start_utc"] = campaign_start
+    refresh = _HANDOFF_REFRESH_RE.search(handoff_text or "")
+    if refresh:
+        out["handoff_refresh_utc"] = refresh.group(1)
+    if not latest_sid:
+        return out
+    latest_utc = latest_sid.removeprefix("session_")
+    refresh_utc = out["handoff_refresh_utc"]
+    out["refresh_only"] = bool(
+        refresh_utc and refresh_utc > campaign_start and latest_utc <= campaign_start
+    )
+    if latest_utc <= campaign_start and not out["refresh_only"]:
+        return out
+    out["required"] = True
+
+    def _nonempty(name: str) -> bool:
+        if not latest_dir or not latest_dir.exists():
+            return False
+        p = latest_dir / name
+        return p.is_file() and p.stat().st_size > 0
+
+    required = [f"{prefix}<UTC>{suffix}" for prefix, suffix in SIGNAL_EXISTENCE_02_REQUIRED]
+    out["required_artifacts"] = required
+    for label, (prefix, suffix) in zip(required, SIGNAL_EXISTENCE_02_REQUIRED):
         matches = sorted(
             f for f in latest_files if f.startswith(prefix) and f.endswith(suffix)
         )
@@ -5188,6 +5274,7 @@ def check(repo: Path = REPO) -> dict:
         "joint_stress_regime": None,
         "joint_tail_dep": None,
         "signal_existence": None,
+        "signal_existence_02": None,
         "gap_tracka": None,
     }
 
@@ -6091,6 +6178,26 @@ def check(repo: Path = REPO) -> dict:
                 if not se["has_trigger_check"]:
                     payload["failures"].append(
                         f"SIGNAL_EXISTENCE_TRIGGER_CHECK_MISSING:{latest_sid}"
+                    )
+
+            se02 = _signal_existence_02_state(
+                text, latest_sid, latest_info["files"], latest_sdir
+            )
+            payload["signal_existence_02"] = se02
+            if se02["required"]:
+                if se02["missing_required_artifacts"]:
+                    payload["failures"].append(
+                        "SIGNAL_EXISTENCE_02_ARTIFACTS_MISSING:"
+                        + ",".join(se02["missing_required_artifacts"])
+                    )
+                if se02["empty_required_artifacts"]:
+                    payload["failures"].append(
+                        "SIGNAL_EXISTENCE_02_ARTIFACTS_EMPTY:"
+                        + ",".join(se02["empty_required_artifacts"])
+                    )
+                if not se02["has_trigger_check"]:
+                    payload["failures"].append(
+                        f"SIGNAL_EXISTENCE_02_TRIGGER_CHECK_MISSING:{latest_sid}"
                     )
 
             # FCLR-JOINT-STRESS-REGIME-01: after the joint funding-conditioned
