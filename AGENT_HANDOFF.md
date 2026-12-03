@@ -1,17 +1,19 @@
-# AGENT HANDOFF — FCLR SIGNAL-EXISTENCE CAMPAIGN ACTIVE (2026-12-03T10:38:09Z)
+# AGENT HANDOFF — FCLR SIGNAL-EXISTENCE CAMPAIGN ACTIVE (refreshed 2026-12-03T10:44:52Z)
 
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
-**Single durable handoff:** this file (`AGENT_HANDOFF.md`). Do not fork it.
+**Single durable handoff:** this file (`AGENT_HANDOFF.md`). Do not fork it. Archive superseded copies to `handoff_archive/` only.
 **Last completed heavy session:** `research_state/session_20261202T105249Z/` (FCLR-JOINT-TAIL-DEPENDENCE-01, COMPLETED_VALIDATED NOT_SUPPORTED, independent stdlib recompute `all_checks_match=true`, 13 gate artifacts + `evidence_audit_` + `trigger_check_`).
-**Active rank-0 campaign:** `FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z` (see `research_state/experiment_frontier.json` rank 0).
+**Active rank-0 campaign:** `FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z` (see `research_state/experiment_frontier.json` rank 0). Status READY_EXECUTE / NOT_STARTED — no `session_20261203*` exists yet.
+
+**Refresh verification (this session, read-only):** `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `signal_existence.pass=true`, `signal_existence.campaign_id=FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z`, `signal_existence.required=false` (grandfathered: no post-start session yet). Root `research_state/*.md|*.json` count = 492/500. Frozen panel `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` present with `.sha256` sidecars; sealed holdout `2026-05..2026-10` present on disk but **SEALED — do not read/score**.
 
 ---
 
-## WHY THIS HANDOFF EXISTS (BOTTLENECK REMOVED)
+## WHY THIS HANDOFF EXISTS (BOTTLENECK REMOVED — KEEP IT REMOVED)
 
-The previous handoff declared the program **CLOSED** and instructed the next agent: *"DO NOT EXECUTE HEAVY WORK."* That was the terminal bottleneck — a verify-and-stop / idle escape hatch that let every future session dodge the heavy work forever while the repo name ("**Funding-conditioned-volatility-and-liquidation-risk**") still had an untested, feasible frontier on data already on disk.
+An earlier handoff declared the program **CLOSED** and told the next agent *"DO NOT EXECUTE HEAVY WORK."* That verify-and-stop / idle escape hatch was the terminal bottleneck: it let every future session dodge the heavy work forever while the repo name ("**Funding-conditioned-volatility-and-liquidation-risk**") still had an untested, feasible frontier on data already on disk. **That closure is reversed and must stay reversed.** The program is **not** closed. The rank-0 `FCLR-POOLED-ROBUST-003` re-test of the exhausted frozen panel is **SUPERSEDED_TERMINAL** and must not be run.
 
-That closure is **reversed**. The program is **not** closed. There is a concrete, heavy, gate-enforced campaign that operates on the frozen `ironflow_bulk` development panel (2025-05..2026-04, ~342 coins) with **no new source, no network, and no re-opening of the sealed holdout**. The rank-0 `FCLR-POOLED-ROBUST-003` entry (which re-tested the exhausted frozen panel) is **demoted to SUPERSEDED_TERMINAL** and must not be run.
+No session is currently blocked or idle: the frontier has exactly one open rank-0 task and it is feasible today with no new source, no network, and no re-opening of the sealed holdout. The only way to "complete" a session is to emit the gate-required `fclr_signalexist01_*` artifact set (or a materially different, evidence-backed free route) — prose, trigger-only, audit-only, prereg-only, and arbitrary `recompute_*` sessions **fail the gate closed** once a post-start session exists.
 
 ---
 
@@ -22,13 +24,13 @@ The name has two halves, and every prior confirmatory campaign tested **one pre-
 1. **Half 1 — Funding-conditioned volatility** (repo name leads with this): next-24h realized-variance QLIKE.
 2. **Half 2 — Liquidation risk** (repo name ends with this): next-hour observed liquidation Brier.
 
-A cross-fitted non-parametric learner used as a **registered diagnostic upper bound** answers both halves in one heavy campaign and tells the program whether to stop (structural no-signal) or to open a new confirmatory direction (learnable structure the linear models missed).
+A cross-fitted non-parametric learner used as a **registered diagnostic upper bound** answers both halves in one heavy campaign and tells the program whether to stop (structural no-signal) or open a new confirmatory direction (learnable structure the linear models missed).
 
 ---
 
 ## FOCUS CAMPAIGN — FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z
 
-**Status:** READY_EXECUTE / ACTIVE. **Gate-enforced** by `scripts/check_handoff_heavywork_gate.py` (`SIGNAL_EXISTENCE_CAMPAIGN_RE`, `_signal_existence_state`, artifact prefix `fclr_signalexist01_`). A post-start session that does not emit the full artifact set **fails the gate closed**.
+**Status:** READY_EXECUTE / ACTIVE. **Gate-enforced** by `scripts/check_handoff_heavywork_gate.py` (`SIGNAL_EXISTENCE_CAMPAIGN_RE` = `FCLR-SIGNAL-EXISTENCE-(\d+)-(\d{8}T\d{6}Z)`, `_signal_existence_state`, artifact prefix `fclr_signalexist01_`, plus `evidence_audit_` alias and `trigger_check_`). A post-start session that does not emit the full artifact set **fails the gate closed**.
 
 **Frozen data (read-only, on disk):** `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` (~342 coins; sha256 sidecars present). Sealed holdout `2026-05..2026-10` stays **SEALED** — do not read/score it.
 
@@ -52,6 +54,7 @@ A cross-fitted non-parametric learner used as a **registered diagnostic upper bo
 - **DO NOT** add root-level `research_state/*.md|*.json` (cap 500; currently 492 — all new artifacts go under `session_<UTC>/`).
 - **DO NOT** threshold-shop after outcomes; **DO NOT** relabel exploratory as confirmatory.
 - **Firewall:** Hyperliquid `ironflow` (Track A / observed) ONLY — no Binance merge; modeled ≠ observed.
+- **Do not** modify `.github/workflows/*` (protected control plane).
 
 ---
 
@@ -62,19 +65,19 @@ A cross-fitted non-parametric learner used as a **registered diagnostic upper bo
 - **Dominant limitation:** estimator class, not data access — the 342-coin panel is complete and on disk.
 - **Concrete falsifying test:** the FCLR-SIGNAL-EXISTENCE-01 upper bound; a <2% cross-fitted oracle reduction falsifies the "learnable structure" hypothesis and confirms structural no-signal.
 - **Highest information gain per free compute:** this campaign (one panel, both halves, no new data).
-- **Exact artifact/command demonstrating progress:** `python3 scripts/check_handoff_heavywork_gate.py --json` → `pass=true` after the session emits the `fclr_signalexist01_*` set; tests: `python3 -m unittest discover -s tests`.
+- **Exact artifact/command demonstrating progress:** `python3 scripts/check_handoff_heavywork_gate.py --json` → `pass=true` with `signal_existence.pass=true` after the session emits the `fclr_signalexist01_*` set; tests: `python3 -m unittest discover -s tests`.
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-03T10:38:09Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-03T10:44:52Z)
 
-**EXECUTE HEAVY WORK. The program is NOT closed.**
+**EXECUTE HEAVY WORK. The program is NOT closed. Do not declare closure; do not verify-and-stop.**
 
-Run the gate-enforced campaign **FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z** on the frozen `ironflow_bulk` development panel (2025-05..2026-04, ~342 coins). Do not re-open the sealed holdout, do not re-run any terminal campaign, do not threshold-shop.
+Run the gate-enforced campaign **FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z** on the frozen `ironflow_bulk` development panel (2025-05..2026-04, ~342 coins). Do not re-open the sealed holdout (2026-05..2026-10), do not re-run any terminal campaign, do not threshold-shop, do not add root-level `research_state` files (root at 492/500).
 
-1. **Phase 0 —** create ONE fresh `research_state/session_<UTC>/`; emit `fclr_signalexist01_source_registry_` (json+md) inventorying the on-disk panel + sha256, and freeze `fclr_signalexist01_prereg_` (json+md) with the outcome-blind estimand, 2% materiality floor, block-bootstrap 95% CI, Holm family, and walk-forward splits — **before computing any outcome**.
+1. **Phase 0 —** create ONE fresh `research_state/session_<UTC>/` (UTC strictly greater than `20261203T093835Z`); emit `fclr_signalexist01_source_registry_` (json+md) inventorying the on-disk panel + sha256, and freeze `fclr_signalexist01_prereg_` (json+md) with the outcome-blind estimand, 2% materiality floor, block-bootstrap 95% CI, Holm family, and walk-forward splits — **before computing any outcome**.
 2. **Phase 1 —** emit the HEAVY `fclr_signalexist01_eval_` triad (py+json+md): cross-fitted non-parametric upper bound vs B1 for **both** the volatility half (next-24h QLIKE) and the liquidation half (next-hour observed Brier), per-coin and pooled, with the frozen decision rule.
 3. **Phase 2 —** emit `fclr_signalexist01_recompute_` (py+json) via an independent stdlib code path; require `all_checks_match=true`.
-4. **Phase 3 —** emit `fclr_signalexist01_evidence_audit_` (json+md), the gate-critical `evidence_audit_` alias (json), and a non-empty `trigger_check_` (json). Update `experiment_frontier.json` and `research_state/cross_track_decision_log.md`.
+4. **Phase 3 —** emit `fclr_signalexist01_evidence_audit_` (json+md), the gate-critical `evidence_audit_` alias (json), and a non-empty `trigger_check_` (json). Update `experiment_frontier.json` (rank 0 → COMPLETED_VALIDATED with the honest verdict) and `research_state/cross_track_decision_log.md`.
 
-**Definition of done:** `python3 scripts/check_handoff_heavywork_gate.py --json` returns `pass=true` with `signal_existence.pass=true`; the verdict (SUPPORTED learnable structure → register follow-on; or NOT_SUPPORTED structural no-signal) is recorded honestly. A null is a valid, publishable result — but it must be *earned* by running the heavy evaluation, not asserted by declaring closure.
+**Definition of done:** `python3 scripts/check_handoff_heavywork_gate.py --json` returns top-level `pass=true` with `signal_existence.pass=true` and `signal_existence.required=true` satisfied; the verdict (SUPPORTED learnable structure → register follow-on; or NOT_SUPPORTED structural no-signal) is recorded honestly. A null is a valid, publishable result — but it must be *earned* by running the heavy evaluation, not asserted by declaring closure.
