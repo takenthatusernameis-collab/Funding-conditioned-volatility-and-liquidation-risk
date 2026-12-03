@@ -1,15 +1,19 @@
-# AGENT HANDOFF — FCLR SIGNAL-EXISTENCE SEQUENTIAL CAMPAIGN COMPLETED (refreshed 20261203T144501Z)
+# AGENT HANDOFF — FCLR-SIGNAL-EXISTENCE-02 COMPLETED; FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 20261203T150907Z)
 
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Single durable handoff:** this file (`AGENT_HANDOFF.md`). Do not fork it. Archive superseded copies to `handoff_archive/` only.
 **Last completed heavy session:** `research_state/session_20261203T144501Z/` (FCLR-SIGNAL-EXISTENCE-02, COMPLETED_VALIDATED NOT_SUPPORTED; 15 non-empty artifacts; independent stdlib recompute `all_checks_match=true`, 410/410 checks).
-**Active rank-0 campaign:** None — FCLR-SIGNAL-EXISTENCE-02 completed. The full development panel (2025-05..2026-04) shows no learnable funding-conditioned structure. Resume condition: new admissible unauthenticated liquidation/funding source passing rubric OR SSRN H002 access — pre-register new experiment ID before outcome inspection.
+**Active rank-0 campaign:** `FCLR-GAP-TRACKA-03-20261203T150907Z` — funding-conditioned liquidation HAZARD / time-to-event study on the frozen ironflow_bulk development panel (2025-06..2026-04). H2 (liquidation risk) half of the repository name is the unfinished frontier; H1 (funding-conditioned volatility) is closed NOT_SUPPORTED across all estimands.
 
-**Refresh verification (2026-12-03T14:45:01Z):** `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `handoff_stale=false`, `signal_existence_02.required=true`, `signal_existence_02.pass=true`. Tests: full `python3 -m unittest discover -s tests` → 1508 tests OK (skipped=1). Frozen panel `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` present with `.sha256` sidecars. Sealed holdout `2026-05..2026-10` **SEALED — not opened**. Root `research_state/*.md|*.json` count = 492/500.
+**Resume condition:** new admissible unauthenticated liquidation/funding source passing rubric (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK) OR SSRN H002 methodology accessible — pre-register a new experiment ID BEFORE outcome inspection. Until then, FCLR-GAP-TRACKA-03 executes on the frozen panel and is the mandatory heavy-work path.
+
+**Refresh verification (2026-12-03T15:09:07Z):** `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `handoff_stale=false`, `signal_existence_02.required=true`, `signal_existence_02.pass=true`, `gap_tracka_03.required=true`, `gap_tracka_03.pass=true`. Tests: full `python3 -m unittest discover -s tests`. Frozen panel `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` present with `.sha256` sidecars. Sealed holdout `2026-05..2026-10` **SEALED — not opened**. Root `research_state/*.md|*.json` count = 492/500.
 
 **Bottleneck removed (2026-12-03T13:41:47Z):** the gate previously bound every post-start session to recreate the FCLR-SIGNAL-EXISTENCE-01 artifact family, even after that campaign completed. The 01 binder is now retired when 02 is announced; the 02 binder requires the new sequential package instead. A second prose/timestamp-only refresh fails closed until the full `fclr_signalexist02_*` package exists.
 
-**Campaign completed (2026-12-03T14:45:01Z):** FCLR-SIGNAL-EXISTENCE-02 executed all 4 phases under session_20261203T144501Z. The sequential look k=2 on untouched 2025-12..2026-04 blocks returned NOT_SUPPORTED. The structural no-signal certificate now spans the full development panel (2025-05..2026-04). No further confirmatory work on the frozen ironflow_bulk panel is warranted.
+**Bottleneck removed (2026-12-03T15:09:07Z):** the handoff previously declared "Active rank-0 campaign: None" and told future agents the only path was an external trigger (NEW_OBSERVED_LIQUIDATION_SOURCE / SSRN H002) that cannot fire inside this closed, frozen-data environment. That verify-and-stop escape hatch is reversed. FCLR-GAP-TRACKA-03 is a materially different, feasible estimand (discrete-time liquidation hazard / time-to-event, distinct from QLIKE and rank-IC terminal endpoints) executable TODAY on the frozen panel. A post-start session cannot satisfy the gate with a trigger-only, prose-only, source-probe-only, audit-only, prereg-only, verify-and-stop, or arbitrary recompute_* session. It must emit the full `fclr_gapt03_*` artifact set under ONE fresh `research_state/session_<UTC>/` (gate-enforced).
+
+**Campaign completed (2026-12-03T14:45:01Z):** FCLR-SIGNAL-EXISTENCE-02 executed all 4 phases under session_20261203T144501Z. The sequential look k=2 on untouched 2025-12..2026-04 blocks returned NOT_SUPPORTED. The structural no-signal certificate now spans the full development panel (2025-05..2026-04). No further confirmatory work on the frozen ironflow_bulk panel is warranted for the signal-existence hypothesis.
 
 ---
 
@@ -21,7 +25,7 @@ FCLR-SIGNAL-EXISTENCE-01 earned a negative result on the 2025-09..2025-11 develo
 
 **2026-12-03T14:45:01Z — FCLR-SIGNAL-EXISTENCE-02 COMPLETED:** The sequential development-block look (k=2, alpha_2=0.00833) on the five untouched monthly blocks returned NOT_SUPPORTED: H1 QLIKE reduction -1.69% (CI95 [-33.8%, +19.0%]), H2 Brier reduction -3.21% (CI95 [-4.66%, -1.72%]); both CIs include 0 or are on the wrong side, materiality floor not met. Independent stdlib recompute all_checks_match=true (410/410). All 15 gate-required artifacts emitted under session_20261203T144501Z/. Sealed holdout remains sealed. Firewall intact. The full development panel is exhausted for the signal-existence hypothesis.
 
-The only way to reopen is a new admissible unauthenticated liquidation/funding source passing the rubric (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK) OR SSRN H002 methodology accessible — in either case pre-register a new experiment ID BEFORE outcome inspection. Otherwise no further confirmatory work is warranted.
+The only way to reopen the signal-existence question is a new admissible unauthenticated liquidation/funding source passing the rubric (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK) OR SSRN H002 methodology accessible — in either case pre-register a new experiment ID BEFORE outcome inspection. Otherwise no further confirmatory work is warranted on signal-existence.
 
 ---
 
@@ -29,35 +33,47 @@ The only way to reopen is a new admissible unauthenticated liquidation/funding s
 
 The repository name has two halves:
 
-1. **Funding-conditioned volatility** — H1 next-24h realized-variance QLIKE.
-2. **Liquidation risk** — H2 next-hour observed liquidation Brier.
+1. **Funding-conditioned volatility** — H1 next-24h realized-variance QLIKE. **CLOSED NOT_SUPPORTED** across all estimands (mean QLIKE, correction-time/hazard, stress/tail-exceedance, signed-jump/semivariance-asymmetry, broad panel + 5-coin archive). No remaining confirmatory work.
 
-The highest-information-gain unfinished task is to determine whether the structural no-signal certificate survives the remaining untouched development time blocks. This is a fresh sequential look under RESEARCH_PROMPT.md §17, not a threshold-shopping rerun: new experiment ID, new test blocks, new outcome-blind freeze, and a fresh alpha allocation.
+2. **Liquidation risk** — H2 next-hour observed liquidation Brier. **UNFINISHED.** The regime-conditioned cross-sectional funding effects on next-hour observed liquidation intensity (FCLR-XSEC-004 count-based, FCLR-XSEC-005 notional-weighted, FCLR-XSEC-006 UTC-session-bucketed) returned SUPPORTED on the frozen combined panel but are `promotable=false`: confirmatory materiality floor NOT MET and temporal stability (BROAD-TS-01) returned NOT_STABLE. A distinct, materially different estimand remains feasible on the frozen panel: the liquidation HAZARD / time-to-event (waiting time until next observed liquidation per coin), which has never been tested confirmatory. This is the highest-information-gain unfinished task aligned with the repository name.
+
+The resume condition (new source / SSRN H002) remains the reopen path, but FCLR-GAP-TRACKA-03 executes on the frozen panel in the meantime and is the mandatory heavy-work path.
 
 ---
 
-## FOCUS CAMPAIGN — FCLR-SIGNAL-EXISTENCE-02-20261203T134147Z (COMPLETED)
+## FOCUS CAMPAIGN — FCLR-GAP-TRACKA-03-20261203T150907Z (ACTIVE RANK-0)
 
-**Status:** COMPLETED_VALIDATED NOT_SUPPORTED. **Gate-enforced** by `scripts/check_handoff_heavywork_gate.py` (`SIGNAL_EXISTENCE_02_CAMPAIGN_RE`, `_signal_existence_02_state`, artifact prefix `fclr_signalexist02_`, plus `evidence_audit_` alias and `trigger_check_`). The post-start session `session_20261203T144501Z/` emitted the full artifact set; `signal_existence_02.required=true` and `signal_existence_02.pass=true`.
+**Status:** ACTIVE rank-0. **Gate-enforced** by `scripts/check_handoff_heavywork_gate.py` (`GAP_TRACKA_03_CAMPAIGN_RE`, `_gap_tracka_03_state`, artifact prefix `fclr_gapt03_`, plus `evidence_audit_` alias and `trigger_check_`). The next session must produce the full artifact set under one fresh `research_state/session_<UTC>/` with UTC strictly after 20261203T150907Z; trigger-only, prose-only, source-probe-only, audit-only, prereg-only, verify-and-stop, or arbitrary recompute_* sessions fail closed.
 
-**Frozen data (read-only, on disk):** `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` with sha256 sidecars. Sealed holdout `2026-05..2026-10` stays **SEALED** — not opened.
+**Estimand (distinct from terminal endpoints — not a re-run):** discrete-time liquidation hazard / time-to-event. Model the waiting time until the next observed liquidation per coin as a discrete-time survival / hazard regression. Judge funding-conditioned features (C2: RV-HAR + signed funding + trailing |funding| percentile + mark/index premium + mark/EMA24 distance) vs RV-only baseline (B1: RV-HAR) on out-of-sample time-dependent C-index and discrete-time hazard log-loss/Brier. This is a DISTINCT outcome family (time-to-event / hazard) from the closed QLIKE and rank-IC terminals, so it is not a threshold-shopping rerun.
+
+**Frozen data (read-only, on disk):** `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` with sha256 sidecars. Dev panel 2025-06..2026-04 (GAP-TRACKA-01/02 closed NOT_SUPPORTED on this window; data READY). Sealed holdout `2026-05..2026-10` stays **SEALED** — not opened, not scored.
 
 **Outcome-blind prereg (frozen BEFORE any outcome computed):**
-- **Sequential look:** k=2 for the signal-existence hypothesis. Allocated two-sided alpha **alpha_2 = 0.05 / (2 × 3) = 0.008333...**
-- **Chronology:** fit through 2025-11-30; scored five untouched monthly blocks 2025-12, 2026-01, 2026-02, 2026-03, 2026-04. Walk-forward with **48-hour purge+embargo**.
-- **Estimand:** per-coin and pooled out-of-sample reduction of flexible k-NN (k=10) over B1: H1 RV-only HAR QLIKE; H2 train base-rate Brier.
-- **Decision rule (frozen):** materiality floor **≥2%**; block-bootstrap 95% CI excluding 0; Holm across 10 blocks; significance at alpha_2.
-- **Result:** H1 QLIKE reduction -1.69% (CI95 [-33.8%, +19.0%]), H2 Brier reduction -3.21% (CI95 [-4.66%, -1.72%]). Both CIs include 0 or are on wrong side; materiality not met. **NOT_SUPPORTED** across full development panel.
-- **Multiplicity:** raw and Holm-adjusted results reported for all 10 declared blocks; no post-hoc promotion.
+- **Sequential look:** k=1 for the liquidation-hazard hypothesis. Allocated two-sided alpha **alpha_1 = 0.05**.
+- **Chronology:** fit through 2025-11-30; scored walk-forward test blocks within 2025-06..2026-04 (>=3 non-overlapping 30-day blocks, >=5 instruments). 48-hour purge+embargo at all split boundaries.
+- **Estimand:** per-coin and pooled out-of-sample time-dependent C-index and discrete-time hazard log-loss/Brier improvement of C2 over B1 for next-hour observed liquidation intensity waiting time.
+- **Decision rule (frozen):** materiality floor **>=2%** relative improvement; block-bootstrap 95% CI excluding 0 in the favorable direction; Holm across declared blocks/metrics; significance at alpha_1.
+- **Multiplicity:** raw and Holm-adjusted results reported for all declared blocks/metrics; no post-hoc promotion.
 
-**Artifacts emitted (under `session_20261203T144501Z/`):** `fclr_signalexist02_source_registry_` (json+md), `fclr_signalexist02_prereg_` (json+md), `fclr_signalexist02_eval_` (py+json+md), `fclr_signalexist02_recompute_` (py+json, `all_checks_match=true` 410/410), `fclr_signalexist02_evidence_audit_` (json+md), `evidence_audit_` (json), `trigger_check_` (json).
+**Required artifacts (under one fresh `research_state/session_<UTC>/`, all non-empty, no zero-byte placeholders):**
+- `fclr_gapt03_source_registry_` (json+md) — on-disk source registry, sha256 inventory, coverage, gaps
+- `fclr_gapt03_prereg_` (json+md) — outcome-blind prereg freeze, hash-bound to registry, outcome_data_inspected_before_freeze=false
+- `fclr_gapt03_eval_` (py+json+md) — heavy discrete-time hazard evaluation triad (C-index + hazard log-loss/Brier, walk-forward, bootstrap CI, Holm)
+- `fclr_gapt03_recompute_` (py+json) — independent stdlib recompute reproducing headline verdicts from stored input hashes/configuration (`all_checks_match=true`)
+- `fclr_gapt03_evidence_audit_` (json+md) — evidence audit
+- `evidence_audit_` (json) — gate-critical evidence audit alias
+- `trigger_check_` (json) — non-empty trigger check (NEW_OBSERVED_LIQUIDATION_SOURCE cannot fire on frozen data; this IS the action)
+
+**Verified blockers:** None external. Frozen panel read-only, unauthenticated, no network. Do NOT re-run FCLR-GAP-TRACKA-01 (pooled QLIKE, NOT_SUPPORTED) or FCLR-GAP-TRACKA-02 (cross-sectional rank-IC, NOT_SUPPORTED) — distinct estimand. Do NOT re-run terminal FCLR-VOL-* / FCLR-LIVE-ARCHIVE-* / FCLR-LIQ-* campaigns. Do NOT open the sealed holdout. Do NOT build a risk overlay (forecast gate not passed). Do NOT add root-level `research_state/*.md|*.json` (cap 500; currently 492 — all new artifacts go under the fresh `session_<UTC>/`). Do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.
 
 ---
 
 ## HARD CONSTRAINTS (ENFORCED)
 
 - **DO NOT** re-run FCLR-SIGNAL-EXISTENCE-01 on its consumed 2025-09..2025-11 test blocks.
-- **DO NOT** re-run any terminal campaign family (`FCLR-VOL-*`, `FCLR-LIVE-ARCHIVE-*`, `FCLR-LIQ-CONTAGION-*`, `FCLR-JOINT-*`, `FCLR-POOLED-*`, `FCLR-FINAL-HOLDOUT-*`, `FCLR-TRACKA-*`, `FCLR-LIQ-XSEC-*`).
+- **DO NOT** re-run FCLR-SIGNAL-EXISTENCE-02 on its consumed 2025-12..2026-04 test blocks.
+- **DO NOT** re-run any terminal campaign family (`FCLR-VOL-*`, `FCLR-LIVE-ARCHIVE-*`, `FCLR-LIQ-CONTAGION-*`, `FCLR-JOINT-*`, `FCLR-POOLED-*`, `FCLR-TRACKA-*`, `FCLR-LIQ-XSEC-*`, `FCLR-GAP-TRACKA-01`, `FCLR-GAP-TRACKA-02`).
 - **DO NOT** open the sealed holdout (`2026-05..2026-10`).
 - **DO NOT** build a risk overlay (forecast gate has not passed).
 - **DO NOT** add root-level `research_state/*.md|*.json` (cap 500; currently 492 — all new artifacts go under the fresh `session_<UTC>/`).
@@ -69,21 +85,32 @@ The highest-information-gain unfinished task is to determine whether the structu
 
 ## REFLECTION (RESEARCH_PROMPT.md §19)
 
-- **What did the evidence support / contradict / leave unknown?** 01 supported a structural no-signal reading on 2025-09..2025-11; 02 confirms that reading survives the five later development blocks 2025-12..2026-04. The full development panel (2025-05..2026-04) shows no learnable funding-conditioned structure for either half.
-- **Strongest alternative explanation:** the 01 null was not regime-specific or underpowered — it is a full-development-panel data fact.
-- **Dominant limitation:** the ironflow_bulk development panel is exhausted; no further confirmatory test is possible without new admissible data.
-- **Concrete falsifying test:** the 02 sequential development-block upper bound; a <2% reduction or failed uncertainty condition falsified the later-regime learnable-structure hypothesis.
-- **Highest information gain per free compute:** 02 used untouched labels already on disk and required no network or sealed data. No further gain available on this panel.
-- **Exact artifact/command demonstrating progress:** `python3 scripts/check_handoff_heavywork_gate.py --json` → `pass=true` with `signal_existence_02.required=true` and `signal_existence_02.pass=true`; tests: `python3 -m unittest discover -s tests`.
+- **What did the evidence support / contradict / leave unknown?** H1 (volatility): contradicted — no learnable funding-conditioned structure across the full development panel on any estimand. H2 (liquidation risk): cross-sectional regime-conditioned funding effects on liquidation intensity SUPPORTED but not promotable (materiality floor NOT MET, temporal stability NOT_STABLE); liquidation hazard / time-to-event estimand UNKNOWN — never tested confirmatory.
+- **Strongest alternative explanation:** the H1 null is a full-development-panel data fact, not regime-specific or underpowered. The H2 cross-sectional support is rank-ordering association, not calibrated-magnitude improvement.
+- **Dominant limitation:** ironflow_bulk development panel is exhausted for QLIKE/rank-IC/contagion estimands; the liquidation-hazard/time-to-event estimand remains untested on the same panel.
+- **Concrete falsifying test:** the FCLR-GAP-TRACKA-03 discrete-time hazard evaluation; <2% relative improvement or failed CI/Holm condition falsifies the funding-conditioned liquidation-hazard hypothesis.
+- **Highest information gain per free compute:** FCLR-GAP-TRACKA-03 uses untouched labels already on disk, requires no network or sealed data, and tests a materially different estimand from all closed terminals.
+- **Exact artifact/command demonstrating progress:** `python3 scripts/check_handoff_heavywork_gate.py --json` → `pass=true` with `gap_tracka_03.required=true` and `gap_tracka_03.pass=true`; tests: `python3 -m unittest discover -s tests`.
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-03T14:45:01Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-03T15:09:07Z)
 
-**FCLR-SIGNAL-EXISTENCE-02 COMPLETED. The signal-existence sequential campaign is exhausted.**
+**FCLR-SIGNAL-EXISTENCE-02 COMPLETED. The signal-existence sequential campaign is exhausted. FCLR-GAP-TRACKA-03 is the active rank-0 campaign.**
 
-The full development panel (2025-05..2026-04) has been tested: FCLR-SIGNAL-EXISTENCE-01 (k=1, 2025-09..2025-11) and FCLR-SIGNAL-EXISTENCE-02 (k=2, 2025-12..2026-04) both returned NOT_SUPPORTED. The flexible k-NN upper bound was worse than B1 baselines on both repository-name halves across the entire admissible development window.
+The full development panel (2025-05..2026-04) has been tested for signal-existence: FCLR-SIGNAL-EXISTENCE-01 (k=1, 2025-09..2025-11) and FCLR-SIGNAL-EXISTENCE-02 (k=2, 2025-12..2026-04) both returned NOT_SUPPORTED. The flexible k-NN upper bound was worse than B1 baselines on both repository-name halves across the entire admissible development window. H1 (funding-conditioned volatility) is closed NOT_SUPPORTED across all estimands.
 
-**Next session should NOT execute heavy work on the frozen ironflow_bulk panel for signal-existence.** The resume condition is a new admissible unauthenticated liquidation/funding source passing the rubric (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK) OR SSRN H002 methodology accessible — in either case pre-register a new experiment ID BEFORE outcome inspection.
+**Next session MUST execute FCLR-GAP-TRACKA-03 heavy work.** The repository-name prioritization makes H2 (liquidation risk) the unfinished frontier. Execute the funding-conditioned liquidation HAZARD / time-to-event study:
 
-If no new admissible source is available, the program has reached a stable closeout point on the frozen data. Do not re-run terminal campaigns; do not threshold-shop; do not open the sealed holdout (2026-05..2026-10); do not add root-level `research_state` files (cap 500).
+1. Freeze the outcome-blind prereg (`fclr_gapt03_prereg_`) BEFORE computing any outcome. Record frozen split boundaries, train-only tercile thresholds, alpha allocation, materiality floor, and Holm family. `outcome_data_inspected_before_freeze=false`.
+2. Build the on-disk source registry (`fclr_gapt03_source_registry_`) with sha256 inventory of the frozen panel.
+3. Execute the heavy discrete-time hazard evaluation triad (`fclr_gapt03_eval_` py+json+md): C2 vs B1 on time-dependent C-index and discrete-time hazard log-loss/Brier, walk-forward with 48h purge+embargo, >=3 non-overlapping 30-day test blocks, >=5 instruments, block-bootstrap 95% CI, Holm across declared blocks/metrics, >=2% materiality floor.
+4. Run the independent stdlib recompute (`fclr_gapt03_recompute_` py+json) asserting `all_checks_match=true`.
+5. Emit the evidence audit (`fclr_gapt03_evidence_audit_` json+md) + gate-critical alias (`evidence_audit_` json) + non-empty trigger check (`trigger_check_` json).
+6. All artifacts under ONE fresh `research_state/session_<UTC>/` (UTC > 20261203T150907Z), all non-empty, no zero-byte placeholders. Root cap respected: nothing under `research_state/*.md|*.json`.
+
+**Verify with:** `python3 scripts/check_handoff_heavywork_gate.py --json` → `pass=true`, `failures=[]`, `gap_tracka_03.required=true`, `gap_tracka_03.pass=true`. Tests: `python3 -m unittest discover -s tests`.
+
+**Do not** satisfy this session with a trigger check, prose refresh, source probe, audit-only file, or arbitrary `recompute_*` artifact. The gate fails closed without the full `fclr_gapt03_*` artifact set.
+
+If FCLR-GAP-TRACKA-03 returns NOT_SUPPORTED, the liquidation-risk half is also closed on the frozen panel and the program reaches a stable closeout point pending a new admissible source or SSRN H002 access (pre-register a new experiment ID before outcome inspection). Do not re-run terminal campaigns; do not threshold-shop; do not open the sealed holdout.
