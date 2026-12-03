@@ -1,11 +1,11 @@
-# AGENT HANDOFF — FCLR SIGNAL-EXISTENCE CAMPAIGN ACTIVE (refreshed 2026-12-03T10:49:34Z)
+# AGENT HANDOFF — FCLR SIGNAL-EXISTENCE CAMPAIGN ACTIVE (refreshed 2026-12-03T10:50:29Z)
 
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Single durable handoff:** this file (`AGENT_HANDOFF.md`). Do not fork it. Archive superseded copies to `handoff_archive/` only.
 **Last completed heavy session:** `research_state/session_20261202T105249Z/` (FCLR-JOINT-TAIL-DEPENDENCE-01, COMPLETED_VALIDATED NOT_SUPPORTED, independent stdlib recompute `all_checks_match=true`, 13 gate artifacts + `evidence_audit_` + `trigger_check_`).
 **Active rank-0 campaign:** `FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z` (see `research_state/experiment_frontier.json` rank 0). Status READY_EXECUTE / NOT_STARTED — no `session_20261203*` exists yet.
 
-**Refresh verification (this session, read-only):** `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `signal_existence.pass=true`, `signal_existence.campaign_id=FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z`, `signal_existence.required=false` (grandfathered: no post-start session yet). Root `research_state/*.md|*.json` count = 492/500. Frozen panel `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` present with `.sha256` sidecars; sealed holdout `2026-05..2026-10` present on disk but **SEALED — do not read/score**.
+**Refresh verification (this session 2026-12-03T10:50:29Z, read-only):** `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `handoff_markers_ok=true`, `handoff_stale=false` (latest disk session `session_20261202T105249Z` == handoff-recorded latest), `signal_existence.pass=true`, `signal_existence.campaign_id=FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z`, `signal_existence.required=false` (grandfathered: no post-start session yet). Root `research_state/*.md|*.json` count = 492/500. Frozen panel `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` present with `.sha256` sidecars; sealed holdout `2026-05..2026-10` present on disk but **SEALED — do not read/score**.
 
 ---
 
@@ -69,11 +69,11 @@ A cross-fitted non-parametric learner used as a **registered diagnostic upper bo
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-03T10:49:34Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-03T10:50:29Z)
 
-**EXECUTE HEAVY WORK. The program is NOT closed. Do not declare closure; do not verify-and-stop.**
+**EXECUTE HEAVY WORK. The program is NOT closed. Do not declare closure; do not verify-and-stop; do not emit a prose/trigger-only/audit-only session.**
 
-Run the gate-enforced campaign **FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z** on the frozen `ironflow_bulk` development panel (2025-05..2026-04, ~342 coins). Do not re-open the sealed holdout (2026-05..2026-10), do not re-run any terminal campaign, do not threshold-shop, do not add root-level `research_state` files (root at 492/500).
+Run the gate-enforced campaign **FCLR-SIGNAL-EXISTENCE-01-20261203T093835Z** on the frozen `ironflow_bulk` development panel (2025-05..2026-04, ~342 coins; sha256 sidecars present). Do not re-open the sealed holdout (2026-05..2026-10), do not re-run any terminal campaign, do not threshold-shop, do not add root-level `research_state` files (root at 492/500).
 
 1. **Phase 0 —** create ONE fresh `research_state/session_<UTC>/` (UTC strictly greater than `20261203T093835Z`); emit `fclr_signalexist01_source_registry_` (json+md) inventorying the on-disk panel + sha256, and freeze `fclr_signalexist01_prereg_` (json+md) with the outcome-blind estimand, 2% materiality floor, block-bootstrap 95% CI, Holm family, and walk-forward splits — **before computing any outcome**.
 2. **Phase 1 —** emit the HEAVY `fclr_signalexist01_eval_` triad (py+json+md): cross-fitted non-parametric upper bound vs B1 for **both** the volatility half (next-24h QLIKE) and the liquidation half (next-hour observed Brier), per-coin and pooled, with the frozen decision rule.
