@@ -1,4 +1,4 @@
-# AGENT HANDOFF — FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 20261204T090314Z)
+# AGENT HANDOFF — FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 20261204T090602Z)
 
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Single durable handoff:** this file (`AGENT_HANDOFF.md`). Do not fork it. Archive superseded copies to `handoff_archive/` only.
@@ -7,7 +7,7 @@
 
 **Resume condition:** new admissible unauthenticated liquidation/funding source passing rubric (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK) OR SSRN H002 methodology accessible — pre-register a new experiment ID BEFORE outcome inspection. Until then, FCLR-GAP-TRACKA-03 executes on the frozen panel and is the mandatory heavy-work path.
 
-**Refresh verification (2026-12-04T07:22:58Z):** `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `handoff_stale=false`, `signal_existence_02.required=false`, `gap_tracka_03.required=false` (no post-start session exists yet, so the binder is grandfathered and will bind the FIRST session whose UTC > 20261203T150907Z), `gap_tracka_03.pass=true`. Control-plane tests `python3 -m unittest tests.test_active_campaign_gate tests.test_next_campaign_status tests.test_gap_tracka_campaign_gate` → `OK` (35 tests). The FULL `python3 -m unittest discover -s tests` additionally requires the declared runtime deps in `requirements.txt` (`numpy`, `pandas`, `scipy`, `pyarrow`, `requests`); in a bare interpreter those modules error at import (ModuleNotFoundError) — install `requirements.txt` before a full-suite run. Frozen panel `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` present with `.sha256` sidecars. Sealed holdout `2026-05..2026-10` **SEALED — not opened**. Root `research_state/*.md|*.json` count = 492/500.
+**Refresh verification (2026-12-04T09:06:02Z):** `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `handoff_stale=false`, `signal_existence_02.required=false`, `gap_tracka_03.required=false` (no post-start session exists yet, so the binder is grandfathered and will bind the FIRST session whose UTC > 20261203T150907Z), `gap_tracka_03.pass=true`. Control-plane tests `python3 -m unittest tests.test_active_campaign_gate tests.test_next_campaign_status tests.test_gap_tracka_campaign_gate` → `OK` (35 tests). The FULL `python3 -m unittest discover -s tests` additionally requires the declared runtime deps in `requirements.txt` (`numpy`, `pandas`, `scipy`, `pyarrow`, `requests`); in a bare interpreter those modules error at import (ModuleNotFoundError) — install `requirements.txt` before a full-suite run. Frozen panel `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` present with `.sha256` sidecars. Sealed holdout `2026-05..2026-10` **SEALED — not opened**. Root `research_state/*.md|*.json` count = 492/500.
 
 **Bottleneck removed (2026-12-04T07:22:58Z):** the machine-readable rank-0 frontier (`research_state/experiment_frontier.json`) still pointed at the COMPLETED `FCLR-SIGNAL-EXISTENCE-02` campaign, so `scripts/next_campaign_status.py` reported `active_heavy_work=false` and three control-plane tests (`test_active_campaign_gate`, two in `test_next_campaign_status`) failed closed — a future agent running the prescribed verification would be blocked by red tests that contradicted this handoff. The frontier rank-0 is now advanced to `FCLR-GAP-TRACKA-03-20261203T150907Z` (READY_EXECUTE / ACTIVE, four NOT_STARTED phases, concrete `next_unfinished_task`), SIGNAL-EXISTENCE-02 is demoted to a completed non-zero rank, `next_campaign_status.py` now surfaces `gap_tracka_03_campaign_status.active_heavy_work=true`, and the stale tests are updated. Significant progress can continue.
 
@@ -135,8 +135,28 @@ Execute the funding-conditioned liquidation HAZARD / time-to-event study — a D
 If FCLR-GAP-TRACKA-03 returns NOT_SUPPORTED, the liquidation-risk half is also closed on the frozen panel and the program reaches a stable closeout point pending a new admissible source (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK) or SSRN H002 methodology access — pre-register a new experiment ID BEFORE outcome inspection. No further confirmatory work is warranted on the exhausted frozen panel.
 ---
 
-## INITIAL TASK MESSAGE — 20261204T090314Z (next agentic work session)
+## INITIAL TASK MESSAGE — 20261204T090602Z (next agentic work session)
 
 **Task:** Execute FCLR-GAP-TRACKA-03 (funding-conditioned liquidation HAZARD / time-to-event) on the frozen ironflow_bulk development panel. Create ONE fresh `research_state/session_<UTC>/` with UTC strictly after `20261203T150907Z` and emit the full `fclr_gapt03_*` artifact set (source_registry, prereg, eval, recompute, evidence_audit + `evidence_audit_` alias, `trigger_check_`). No trigger-only/prose-only/audit-only/prereg-only/verify-and-stop session. Do not open sealed holdout. Do not rerun terminal campaigns. Run gate + control-plane tests after. Heavy work mandatory.
 
-**Resume condition:** new admissible liquidation/funding source passing rubric OR SSRN H002 accessible — pre-register new experiment ID before outcome inspection.
+**MANDATORY ARTIFACTS (all under ONE fresh session_<UTC>/, no zero-byte placeholders):**
+1. `fclr_gapt03_source_registry_*.json/.md` — on-disk sha256 inventory (>=54 files), coverage, gaps; `input_integrity.sha256_all_match=true`
+2. `fclr_gapt03_prereg_*.json/.md` — outcome-blind freeze BEFORE outcomes; `frozen_before_outcomes=true`, `outcome_data_inspected_before_freeze=false`, hash-bound via `source_registry_sha256`, alpha_1=0.05, materiality >=2%, Holm family
+3. `fclr_gapt03_eval_*.py/.json/.md` — heavy discrete-time hazard triad: C2 (RV-HAR + signed funding + trailing |funding| pctl + mark/index premium + mark/EMA24 dist) vs B1 (RV-HAR) on time-dependent C-index + hazard log-loss/Brier; walk-forward, 48h purge+embargo, >=3 non-overlapping 30-day blocks in 2025-06..2026-04, >=5 instruments, block-bootstrap 95% CI, Holm; `holdout_opened=true`, `verdict` in {PROMOTED, NOT_SUPPORTED, INCONCLUSIVE}
+4. `fclr_gapt03_recompute_*.py/.json` — independent stdlib recompute; `all_checks_match=true`
+5. `fclr_gapt03_evidence_audit_*.json/.md` + `evidence_audit_*.json` (gate-critical alias) — `audit_pass=true`, verdict matching eval
+6. `trigger_check_*.json` — non-empty, `external_trigger_required=false`, `trigger_source=FROZEN_IRONFLOW_BULK`
+
+**VERIFICATION (MUST PASS):**
+- `python3 scripts/check_handoff_heavywork_gate.py --json` → `pass=true`, `gap_tracka_03.required=true`, `gap_tracka_03.pass=true`
+- `python3 -m unittest tests.test_active_campaign_gate tests.test_next_campaign_status tests.test_gap_tracka_campaign_gate` → `OK`
+
+**HARD CONSTRAINTS — VIOLATION = GATE FAILURE:**
+- DO NOT re-run FCLR-GAP-TRACKA-01/02 or any terminal campaign (FCLR-VOL-*, FCLR-LIVE-ARCHIVE-*, FCLR-LIQ-*, FCLR-SIGNAL-EXISTENCE-*, FCLR-JOINT-*, FCLR-POOLED-*)
+- DO NOT open sealed holdout (2026-05..2026-10) — SEALED
+- DO NOT build risk overlay (forecast gate not passed)
+- DO NOT add root-level `research_state/*.md|*.json` (cap 500; currently 492)
+- DO NOT threshold-shop after outcomes; DO NOT relabel exploratory as confirmatory
+- Firewall: Hyperliquid `ironflow` (Track A / observed) ONLY — no Binance merge
+
+**Resume condition:** new admissible liquidation/funding source passing rubric (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK) OR SSRN H002 methodology accessible — pre-register new experiment ID BEFORE outcome inspection.
