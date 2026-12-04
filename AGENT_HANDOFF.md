@@ -1,4 +1,4 @@
-# AGENT HANDOFF — FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 2026-12-04T21:01:33Z)
+# AGENT HANDOFF — FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 2026-12-04T21:03:20Z)
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Single durable handoff:** this file (`AGENT_HANDOFF.md`). Do not fork it. Archive superseded copies to `handoff_archive/` only.
 **Last completed heavy session:** `research_state/session_20261203T144501Z/` (FCLR-SIGNAL-EXISTENCE-02, COMPLETED_VALIDATED NOT_SUPPORTED; 15 non-empty artifacts; independent stdlib recompute `all_checks_match=true`, 410/410 checks).
@@ -102,7 +102,7 @@ The resume condition (new source / SSRN H002) remains the reopen path, but FCLR-
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (refreshed 2026-12-04T21:01:33Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (refreshed 2026-12-04T21:03:20Z)
 **Repository-name prioritization (derived from "Funding-conditioned-volatility-and-liquidation-risk"):** H1 (funding-conditioned volatility) is **CLOSED NOT_SUPPORTED** across all estimands over the full development panel (FCLR-SIGNAL-EXISTENCE-01 k=1 on 2025-09..2025-11 and FCLR-SIGNAL-EXISTENCE-02 k=2 on 2025-12..2026-04 both NOT_SUPPORTED; flexible k-NN upper bound worse than B1 on both halves). H2 (liquidation risk) is the **ONLY remaining frontier**. This is not optional.
 
 **Active rank-0 campaign: FCLR-GAP-TRACKA-03-20261203T150907Z.** The machine-readable frontier agrees (rank-0 = READY_EXECUTE / ACTIVE; `python3 scripts/next_campaign_status.py` surfaces `active_heavy_work=true`). The gate (`scripts/check_handoff_heavywork_gate.py`) is GREEN today only because no post-start session exists yet (grandfathered); it will **FAIL CLOSED (`pass=false`)** the instant any `research_state/session_<UTC>/` with UTC > 20261203T150907Z appears without the full `fclr_gapt03_*` artifact set. Trigger-only, prose-only, source-probe-only, audit-only, prereg-only, verify-and-stop, and arbitrary `recompute_*` sessions are REJECTED.
