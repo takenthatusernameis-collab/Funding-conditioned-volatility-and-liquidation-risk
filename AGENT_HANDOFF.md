@@ -1,4 +1,4 @@
-# AGENT HANDOFF — FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 2026-12-04T16:07:43Z)
+# AGENT HANDOFF — FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 2026-12-04T16:50:52Z)
 
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Single durable handoff:** this file (`AGENT_HANDOFF.md`). Do not fork it. Archive superseded copies to `handoff_archive/` only.
@@ -97,7 +97,7 @@ The resume condition (new source / SSRN H002) remains the reopen path, but FCLR-
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (refreshed 2026-12-04T16:07:43Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (refreshed 2026-12-04T16:50:52Z)
 
 **Repository-name prioritization (derived from "Funding-conditioned-volatility-and-liquidation-risk"):** H1 (funding-conditioned volatility) is **CLOSED NOT_SUPPORTED** across all estimands over the full development panel (FCLR-SIGNAL-EXISTENCE-01 k=1 on 2025-09..2025-11 and FCLR-SIGNAL-EXISTENCE-02 k=2 on 2025-12..2026-04 both NOT_SUPPORTED; flexible k-NN upper bound worse than B1 on both halves). H2 (liquidation risk) is the **ONLY remaining frontier**. This is not optional.
 
