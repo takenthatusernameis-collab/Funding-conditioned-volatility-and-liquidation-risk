@@ -133,3 +133,10 @@ Execute the funding-conditioned liquidation HAZARD / time-to-event study — a D
 - Firewall: Hyperliquid `ironflow` (Track A / observed) ONLY — no Binance merge; modeled ≠ observed
 
 If FCLR-GAP-TRACKA-03 returns NOT_SUPPORTED, the liquidation-risk half is also closed on the frozen panel and the program reaches a stable closeout point pending a new admissible source (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK) or SSRN H002 methodology access — pre-register a new experiment ID BEFORE outcome inspection. No further confirmatory work is warranted on the exhausted frozen panel.
+---
+
+## INITIAL TASK MESSAGE — 20261204T081023Z (next agentic work session)
+
+**Task:** Execute FCLR-GAP-TRACKA-03 (funding-conditioned liquidation HAZARD / time-to-event) on the frozen ironflow_bulk development panel. Create ONE fresh `research_state/session_<UTC>/` with UTC strictly after `20261203T150907Z` and emit the full `fclr_gapt03_*` artifact set (source_registry, prereg, eval, recompute, evidence_audit + `evidence_audit_` alias, `trigger_check_`). No trigger-only/prose-only/audit-only/prereg-only/verify-and-stop session. Do not open sealed holdout. Do not rerun terminal campaigns. Run gate + control-plane tests after. Heavy work mandatory.
+
+**Resume condition:** new admissible liquidation/funding source passing rubric OR SSRN H002 accessible — pre-register new experiment ID before outcome inspection.
