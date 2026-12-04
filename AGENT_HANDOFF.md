@@ -95,23 +95,41 @@ The resume condition (new source / SSRN H002) remains the reopen path, but FCLR-
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-04T08:01:13Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-04T08:01:40Z)
 
 **FCLR-SIGNAL-EXISTENCE-02 COMPLETED. The signal-existence sequential campaign is exhausted. FCLR-GAP-TRACKA-03 is the active rank-0 campaign and the machine-readable frontier now agrees (rank-0 = READY_EXECUTE / ACTIVE).**
 
 The full development panel (2025-05..2026-04) has been tested for signal-existence: FCLR-SIGNAL-EXISTENCE-01 (k=1, 2025-09..2025-11) and FCLR-SIGNAL-EXISTENCE-02 (k=2, 2025-12..2026-04) both returned NOT_SUPPORTED. The flexible k-NN upper bound was worse than B1 baselines on both repository-name halves across the entire admissible development window. H1 (funding-conditioned volatility) is closed NOT_SUPPORTED across all estimands.
 
-**Next session MUST execute FCLR-GAP-TRACKA-03 heavy work.** The repository-name prioritization makes H2 (liquidation risk) the unfinished frontier. Execute the funding-conditioned liquidation HAZARD / time-to-event study:
+**REPOSITORY-NAME PRIORITIZATION: "Funding-conditioned-volatility-and-liquidation-risk" — H1 (volatility) is EXHAUSTED. H2 (liquidation risk) is the ONLY remaining frontier. This is not optional.**
 
-1. Freeze the outcome-blind prereg (`fclr_gapt03_prereg_`) BEFORE computing any outcome. Record frozen split boundaries, train-only tercile thresholds, alpha allocation, materiality floor, and Holm family. `outcome_data_inspected_before_freeze=false`; hash-bind to the source registry.
-2. Build the on-disk source registry (`fclr_gapt03_source_registry_`) with sha256 inventory (>=54 files) of the frozen panel; assert `sha256_all_match=true`, `sha256_verified_bad=0`.
-3. Execute the heavy discrete-time hazard evaluation triad (`fclr_gapt03_eval_` py+json+md): C2 vs B1 on time-dependent C-index and discrete-time hazard log-loss/Brier, walk-forward with 48h purge+embargo, >=3 non-overlapping 30-day test blocks, >=5 instruments, block-bootstrap 95% CI, Holm across declared blocks/metrics, >=2% materiality floor. `holdout_opened=true`, concrete `verdict`.
-4. Run the independent stdlib recompute (`fclr_gapt03_recompute_` py+json) asserting `all_checks_match=true`.
-5. Emit the evidence audit (`fclr_gapt03_evidence_audit_` json+md) + gate-critical alias (`evidence_audit_` json) + non-empty trigger check (`trigger_check_` json).
-6. All artifacts under ONE fresh `research_state/session_<UTC>/` (UTC > 20261203T150907Z), all non-empty, no zero-byte placeholders, each machine-readable artifact carrying `experiment_id="FCLR-GAP-TRACKA-03"` and the fresh `session_id`. Root cap respected: nothing under `research_state/*.md|*.json`.
+**Next session MUST execute FCLR-GAP-TRACKA-03 heavy work — NO EXCEPTIONS, NO SUBSTITUTES, NO ESCAPE HATCHES.** The gate (`scripts/check_handoff_heavywork_gate.py`) enforces this: it will FAIL CLOSED (`pass=false`) unless the full `fclr_gapt03_*` artifact set is produced under ONE fresh `research_state/session_<UTC>/` with UTC > 20261203T150907Z. Trigger-only, prose-only, source-probe-only, audit-only, prereg-only, verify-and-stop, or arbitrary `recompute_*` sessions are REJECTED by the gate.
 
-**Verify with:** `python3 scripts/check_handoff_heavywork_gate.py --json` → `pass=true`, `failures=[]`, `gap_tracka_03.required=true`, `gap_tracka_03.pass=true`. Control-plane tests: `python3 -m unittest tests.test_active_campaign_gate tests.test_next_campaign_status tests.test_gap_tracka_campaign_gate` → `OK`. Full suite: install `requirements.txt` first, then `python3 -m unittest discover -s tests`.
+Execute the funding-conditioned liquidation HAZARD / time-to-event study — a DISTINCT estimand from all closed QLIKE/rank-IC terminals:
 
-**Do not** satisfy this session with a trigger check, prose refresh, source probe, audit-only file, or arbitrary `recompute_*` artifact. The gate fails closed without the full `fclr_gapt03_*` artifact set.
+1. **Freeze outcome-blind prereg (`fclr_gapt03_prereg_`) BEFORE any outcome computation.** Record frozen split boundaries, train-only tercile thresholds, alpha_1=0.05 (k=1 sequential look), materiality floor >=2% relative improvement, Holm family. `outcome_data_inspected_before_freeze=false`; hash-bind to source registry via `source_registry_sha256`.
 
-If FCLR-GAP-TRACKA-03 returns NOT_SUPPORTED, the liquidation-risk half is also closed on the frozen panel and the program reaches a stable closeout point pending a new admissible source or SSRN H002 access (pre-register a new experiment ID before outcome inspection). Do not re-run terminal campaigns; do not threshold-shop; do not open the sealed holdout.
+2. **Build on-disk source registry (`fclr_gapt03_source_registry_`)** with sha256 inventory (>=54 files across candles_1h, funding, open_interest, liquidations for 2025-05..2026-04); assert `sha256_all_match=true`, `sha256_verified_bad=0`. Frozen panel is at `research_state/data_cache/ironflow_bulk/` — READ-ONLY, no network.
+
+3. **Execute heavy discrete-time hazard evaluation triad (`fclr_gapt03_eval_` py+json+md):** C2 (RV-HAR + signed funding + trailing |funding| percentile + mark/index premium + mark/EMA24 distance) vs B1 (RV-HAR) on out-of-sample time-dependent C-index and discrete-time hazard log-loss/Brier. Walk-forward with 48h purge+embargo, >=3 non-overlapping 30-day test blocks within 2025-06..2026-04, >=5 instruments, block-bootstrap 95% CI, Holm across declared blocks/metrics, >=2% materiality floor. `holdout_opened=true`, concrete `verdict` in {PROMOTED, NOT_SUPPORTED, INCONCLUSIVE}.
+
+4. **Run independent stdlib recompute (`fclr_gapt03_recompute_` py+json)** reproducing headline verdicts from stored input hashes/configuration — `all_checks_match=true`.
+
+5. **Emit evidence audit (`fclr_gapt03_evidence_audit_` json+md) + gate-critical alias (`evidence_audit_` json, `audit_pass=true`) + non-empty trigger check (`trigger_check_` json, `external_trigger_required=false`, `trigger_source=FROZEN_IRONFLOW_BULK`).**
+
+6. **All artifacts under ONE fresh `research_state/session_<UTC>/` (UTC > 20261203T150907Z), all non-empty, no zero-byte placeholders.** Each machine-readable artifact MUST carry `experiment_id="FCLR-GAP-TRACKA-03"` and the fresh `session_id`. Root cap respected: nothing new under `research_state/*.md|*.json` (currently 492/500).
+
+**VERIFICATION COMMANDS (MUST PASS):**
+- `python3 scripts/check_handoff_heavywork_gate.py --json` → `pass=true`, `failures=[]`, `gap_tracka_03.required=true`, `gap_tracka_03.pass=true`
+- `python3 -m unittest tests.test_active_campaign_gate tests.test_next_campaign_status tests.test_gap_tracka_campaign_gate` → `OK`
+- Full suite (after `pip install -r requirements.txt`): `python3 -m unittest discover -s tests`
+
+**HARD CONSTRAINTS — VIOLATION = GATE FAILURE:**
+- DO NOT re-run FCLR-GAP-TRACKA-01/02 or any terminal campaign (FCLR-VOL-*, FCLR-LIVE-ARCHIVE-*, FCLR-LIQ-*, FCLR-SIGNAL-EXISTENCE-*, FCLR-JOINT-*, FCLR-POOLED-*)
+- DO NOT open the sealed holdout (2026-05..2026-10) — SEALED
+- DO NOT build a risk overlay (forecast gate not passed)
+- DO NOT add root-level `research_state/*.md|*.json` (cap 500)
+- DO NOT threshold-shop after outcomes; DO NOT relabel exploratory as confirmatory
+- Firewall: Hyperliquid `ironflow` (Track A / observed) ONLY — no Binance merge; modeled ≠ observed
+
+If FCLR-GAP-TRACKA-03 returns NOT_SUPPORTED, the liquidation-risk half is also closed on the frozen panel and the program reaches a stable closeout point pending a new admissible source (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK) or SSRN H002 methodology access — pre-register a new experiment ID BEFORE outcome inspection. No further confirmatory work is warranted on the exhausted frozen panel.
