@@ -1,4 +1,4 @@
-# AGENT HANDOFF — FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 2026-12-04T17:57:19Z)
+# AGENT HANDOFF — FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 2026-12-04T18:04:53Z)
 
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Single durable handoff:** this file (`AGENT_HANDOFF.md`). Do not fork it. Archive superseded copies to `handoff_archive/` only.
@@ -6,6 +6,8 @@
 **Active rank-0 campaign:** `FCLR-GAP-TRACKA-03-20261203T150907Z` — funding-conditioned liquidation HAZARD / time-to-event study on the frozen ironflow_bulk development panel (2025-06..2026-04). The H2 (liquidation risk) half of the repository name is the unfinished frontier; H1 (funding-conditioned volatility) is closed NOT_SUPPORTED across all estimands.
 
 **Resume condition:** new admissible unauthenticated liquidation/funding source passing rubric (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK) OR SSRN H002 methodology accessible — pre-register a new experiment ID BEFORE outcome inspection. Until then, FCLR-GAP-TRACKA-03 executes on the frozen panel and is the mandatory heavy-work path.
+
+**Refresh verification (2026-12-04T18:04:53Z):** re-verified end-to-end at this timestamp — `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `handoff_stale=false`; control-plane tests `python3 -m unittest tests.test_active_campaign_gate tests.test_next_campaign_status tests.test_gap_tracka_campaign_gate` → `OK`. Working tree clean. Frontier rank-0 = `FCLR-GAP-TRACKA-03-20261203T150907Z` READY_EXECUTE / ACTIVE. Next session must emit the full `fclr_gapt03_*` artifact set under one fresh `research_state/session_<UTC>/` with UTC strictly after 20261203T150907Z. No bottlenecks; heavy-work path mandatory.
 
 **Refresh verification (2026-12-04T17:57:19Z):** re-verified end-to-end at this timestamp — `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `handoff_stale=false`, `signal_existence_02.required=false`, `gap_tracka_03.required=false` (no post-start session exists yet — latest session dir is `session_20261203T144501Z`, which predates the campaign start — so the binder is grandfathered and will bind the FIRST session whose UTC > 20261203T150907Z), `gap_tracka_03.pass=true`. Control-plane tests `python3 -m unittest tests.test_active_campaign_gate tests.test_next_campaign_status tests.test_gap_tracka_campaign_gate` → `OK` (35 tests). Root `research_state/*.md|*.json` = 492/500 (8 slots headroom; all new artifacts go under the fresh `session_<UTC>/`). Working tree clean at refresh (verified `git status --short` empty after the test run). Frontier rank-0 = `FCLR-GAP-TRACKA-03-20261203T150907Z` READY_EXECUTE / ACTIVE.
 
