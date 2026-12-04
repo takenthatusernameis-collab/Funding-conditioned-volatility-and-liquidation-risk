@@ -1,4 +1,4 @@
-# AGENT HANDOFF — FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 2026-12-04T16:50:52Z)
+# AGENT HANDOFF — FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 2026-12-04T16:54:21Z)
 
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Single durable handoff:** this file (`AGENT_HANDOFF.md`). Do not fork it. Archive superseded copies to `handoff_archive/` only.
@@ -7,7 +7,9 @@
 
 **Resume condition:** new admissible unauthenticated liquidation/funding source passing rubric (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK) OR SSRN H002 methodology accessible — pre-register a new experiment ID BEFORE outcome inspection. Until then, FCLR-GAP-TRACKA-03 executes on the frozen panel and is the mandatory heavy-work path.
 
-**Refresh verification (2026-12-04T16:07:43Z):** `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `handoff_stale=false`, `signal_existence_02.required=false`, `gap_tracka_03.required=false` (no post-start session exists yet — latest session dir is `session_20261203T144501Z`, which predates the campaign start — so the binder is grandfathered and will bind the FIRST session whose UTC > 20261203T150907Z), `gap_tracka_03.pass=true`. Control-plane tests `python3 -m unittest tests.test_active_campaign_gate tests.test_next_campaign_status tests.test_gap_tracka_campaign_gate` → `OK` (35 tests). Root `research_state/*.md|*.json` = 492/500 (8 slots headroom; all new artifacts go under the fresh `session_<UTC>/`).
+**Refresh verification (2026-12-04T16:54:21Z):** `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `handoff_stale=false`, `signal_existence_02.required=false`, `gap_tracka_03.required=false` (no post-start session exists yet — latest session dir is `session_20261203T144501Z`, which predates the campaign start — so the binder is grandfathered and will bind the FIRST session whose UTC > 20261203T150907Z), `gap_tracka_03.pass=true`. Control-plane tests `python3 -m unittest tests.test_active_campaign_gate tests.test_next_campaign_status tests.test_gap_tracka_campaign_gate` → `OK` (35 tests). Root `research_state/*.md|*.json` = 492/500 (8 slots headroom; all new artifacts go under the fresh `session_<UTC>/`). Working tree clean at refresh.
+
+**Bottleneck removed (2026-12-04T16:54:21Z):** the required eval field `holdout_opened=true` was ambiguous next to the hard ban on opening the sealed final holdout. It is now explicitly defined as the gate-required walk-forward evaluation holdout only; `2026-05..2026-10` remains SEALED and must not be read or scored. This removes the false choice between failing the gate and violating the holdout seal.
 
 **Bottleneck removed (2026-12-04T16:07:43Z):** running the prescribed full-suite verification (`python3 -m unittest discover -s tests`) mutates the tracked file `research_state/ironflow_fastpath_cache.json` (one-line content-hash churn), leaving the working tree dirty. A future agent that runs the gate/tests and then commits or branches from a dirty tree can trip spurious `git`/gate confusion and stall. This refresh restored the file (`git checkout -- research_state/ironflow_fastpath_cache.json`) so the tree is CLEAN (`git status --short` empty) for the next session. Mitigation for the next session: after `python3 -m unittest discover -s tests`, ALWAYS run `git checkout -- research_state/ironflow_fastpath_cache.json` before any git or gate operation. This is a recurring, self-inflicted bottleneck — do not leave it in place.
 
@@ -61,7 +63,7 @@ The resume condition (new source / SSRN H002) remains the reopen path, but FCLR-
 **Required artifacts (under one fresh `research_state/session_<UTC>/`, all non-empty, no zero-byte placeholders; machine-readable content is validated by the gate):**
 1. `fclr_gapt03_source_registry_` (json+md) — on-disk source registry, sha256 inventory (>=54 files), coverage, gaps; `input_integrity.sha256_all_match=true`, `sha256_verified_bad=0`
 2. `fclr_gapt03_prereg_` (json+md) — outcome-blind prereg freeze, hash-bound to registry (`source_registry_sha256`), `frozen_before_outcomes=true`, `outcome_data_inspected_before_freeze=false`, `design.kind` walk_forward, positive `materiality_floor_rel`
-3. `fclr_gapt03_eval_` (py+json+md) — heavy discrete-time hazard evaluation triad (C-index + hazard log-loss/Brier, walk-forward, bootstrap CI, Holm); `status` in {CONFIRMATORY_COMPLETE, NOT_SUPPORTED, PROMOTED, INCONCLUSIVE}, `holdout_opened=true`, `n_events>=1`, `metrics.{baseline,candidate}.brier|log_loss`, `verdict` in {PROMOTED, NOT_SUPPORTED, INCONCLUSIVE}
+3. `fclr_gapt03_eval_` (py+json+md) — heavy discrete-time hazard evaluation triad (C-index + hazard log-loss/Brier, walk-forward, bootstrap CI, Holm); `status` in {CONFIRMATORY_COMPLETE, NOT_SUPPORTED, PROMOTED, INCONCLUSIVE}, `holdout_opened=true` (walk-forward evaluation holdout only; the sealed final holdout remains unopened), `n_events>=1`, `metrics.{baseline,candidate}.brier|log_loss`, `verdict` in {PROMOTED, NOT_SUPPORTED, INCONCLUSIVE}
 4. `fclr_gapt03_recompute_` (py+json) — independent stdlib recompute reproducing headline verdicts from stored input hashes/configuration (`all_checks_match=true`)
 5. `fclr_gapt03_evidence_audit_` (json+md) — evidence audit (`audit_pass=true`, `unresolved_blockers=[]`, verdict matching eval)
 6. `evidence_audit_` (json) — gate-critical evidence audit alias (verdict matching, `audit_pass=true`)
@@ -97,7 +99,7 @@ The resume condition (new source / SSRN H002) remains the reopen path, but FCLR-
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (refreshed 2026-12-04T16:50:52Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (refreshed 2026-12-04T16:54:21Z)
 
 **Repository-name prioritization (derived from "Funding-conditioned-volatility-and-liquidation-risk"):** H1 (funding-conditioned volatility) is **CLOSED NOT_SUPPORTED** across all estimands over the full development panel (FCLR-SIGNAL-EXISTENCE-01 k=1 on 2025-09..2025-11 and FCLR-SIGNAL-EXISTENCE-02 k=2 on 2025-12..2026-04 both NOT_SUPPORTED; flexible k-NN upper bound worse than B1 on both halves). H2 (liquidation risk) is the **ONLY remaining frontier**. This is not optional.
 
