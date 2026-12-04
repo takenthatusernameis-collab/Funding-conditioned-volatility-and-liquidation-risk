@@ -1,4 +1,4 @@
-# INITIAL TASK MESSAGE — 2026-12-04T23:00:51Z
+# INITIAL TASK MESSAGE — 2026-12-04T23:01:11Z
 ## Next agentic work session: execute FCLR-GAP-TRACKA-03 heavy-work path on frozen ironflow_bulk panel (discrete-time liquidation hazard / time-to-event). Produce the full `fclr_gapt03_*` artifact set under one fresh `research_state/session_<UTC>/` (UTC > 20261203T150907Z). Trigger-only/prose-only/audit-only/verify-and-stop sessions fail closed. Sealed holdout 2026-05..2026-10 stays sealed. No bottlenecks; heavy work mandatory.
 
 ---
