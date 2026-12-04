@@ -1,4 +1,4 @@
-# AGENT HANDOFF — FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 20261204T090933Z)
+# AGENT HANDOFF — FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 20261204T100327Z)
 
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Single durable handoff:** this file (`AGENT_HANDOFF.md`). Do not fork it. Archive superseded copies to `handoff_archive/` only.
@@ -7,7 +7,7 @@
 
 **Resume condition:** new admissible unauthenticated liquidation/funding source passing rubric (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK) OR SSRN H002 methodology accessible — pre-register a new experiment ID BEFORE outcome inspection. Until then, FCLR-GAP-TRACKA-03 executes on the frozen panel and is the mandatory heavy-work path.
 
-**Refresh verification (2026-12-04T09:09:33Z):** `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `handoff_stale=false`, `signal_existence_02.required=false`, `gap_tracka_03.required=false` (no post-start session exists yet, so the binder is grandfathered and will bind the FIRST session whose UTC > 20261203T150907Z), `gap_tracka_03.pass=true`. Control-plane tests `python3 -m unittest tests.test_active_campaign_gate tests.test_next_campaign_status tests.test_gap_tracka_campaign_gate` → `OK` (35 tests). The FULL `python3 -m unittest discover -s tests` additionally requires the declared runtime deps in `requirements.txt` (`numpy`, `pandas`, `scipy`, `pyarrow`, `requests`); in a bare interpreter those modules error at import (ModuleNotFoundError) — install `requirements.txt` before a full-suite run. Frozen panel `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` present with `.sha256` sidecars. Sealed holdout `2026-05..2026-10` **SEALED — not opened**. Root `research_state/*.md|*.json` count = 492/500.
+**Refresh verification (2026-12-04T10:03:27Z):** `python3 scripts/check_handoff_heavywork_gate.py --json` → top-level `pass=true`, `failures=[]`, `handoff_stale=false`, `signal_existence_02.required=false`, `gap_tracka_03.required=false` (no post-start session exists yet, so the binder is grandfathered and will bind the FIRST session whose UTC > 20261203T150907Z), `gap_tracka_03.pass=true`. Control-plane tests `python3 -m unittest tests.test_active_campaign_gate tests.test_next_campaign_status tests.test_gap_tracka_campaign_gate` → `OK` (35 tests). The FULL `python3 -m unittest discover -s tests` additionally requires the declared runtime deps in `requirements.txt` (`numpy`, `pandas`, `scipy`, `pyarrow`, `requests`); in a bare interpreter those modules error at import (ModuleNotFoundError) — install `requirements.txt` before a full-suite run. Frozen panel `research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet` present with `.sha256` sidecars. Sealed holdout `2026-05..2026-10` **SEALED — not opened**. Root `research_state/*.md|*.json` count = 492/500.
 
 **Bottleneck removed (2026-12-04T07:22:58Z):** the machine-readable rank-0 frontier (`research_state/experiment_frontier.json`) still pointed at the COMPLETED `FCLR-SIGNAL-EXISTENCE-02` campaign, so `scripts/next_campaign_status.py` reported `active_heavy_work=false` and three control-plane tests (`test_active_campaign_gate`, two in `test_next_campaign_status`) failed closed — a future agent running the prescribed verification would be blocked by red tests that contradicted this handoff. The frontier rank-0 is now advanced to `FCLR-GAP-TRACKA-03-20261203T150907Z` (READY_EXECUTE / ACTIVE, four NOT_STARTED phases, concrete `next_unfinished_task`), SIGNAL-EXISTENCE-02 is demoted to a completed non-zero rank, `next_campaign_status.py` now surfaces `gap_tracka_03_campaign_status.active_heavy_work=true`, and the stale tests are updated. Significant progress can continue.
 
@@ -95,7 +95,7 @@ The resume condition (new source / SSRN H002) remains the reopen path, but FCLR-
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-04T08:15:39Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-04T10:03:27Z)
 
 **FCLR-SIGNAL-EXISTENCE-02 COMPLETED. The signal-existence sequential campaign is exhausted. FCLR-GAP-TRACKA-03 is the active rank-0 campaign and the machine-readable frontier now agrees (rank-0 = READY_EXECUTE / ACTIVE).**
 
@@ -135,7 +135,7 @@ Execute the funding-conditioned liquidation HAZARD / time-to-event study — a D
 If FCLR-GAP-TRACKA-03 returns NOT_SUPPORTED, the liquidation-risk half is also closed on the frozen panel and the program reaches a stable closeout point pending a new admissible source (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK) or SSRN H002 methodology access — pre-register a new experiment ID BEFORE outcome inspection. No further confirmatory work is warranted on the exhausted frozen panel.
 ---
 
-## INITIAL TASK MESSAGE — 20261204T090933Z (next agentic work session)
+## INITIAL TASK MESSAGE — 20261204T100327Z (next agentic work session)
 
 **Task:** Execute FCLR-GAP-TRACKA-03 (funding-conditioned liquidation HAZARD / time-to-event) on the frozen ironflow_bulk development panel. Create ONE fresh `research_state/session_<UTC>/` with UTC strictly after `20261203T150907Z` and emit the full `fclr_gapt03_*` artifact set (source_registry, prereg, eval, recompute, evidence_audit + `evidence_audit_` alias, `trigger_check_`). No trigger-only/prose-only/audit-only/prereg-only/verify-and-stop session. Do not open sealed holdout. Do not rerun terminal campaigns. Run gate + control-plane tests after. Heavy work mandatory.
 
