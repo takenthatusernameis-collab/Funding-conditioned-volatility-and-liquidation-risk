@@ -355,12 +355,12 @@ class TestNextCampaignStatus(unittest.TestCase):
 
 
     def test_signal_existence_campaign_is_surfaced_as_active_heavy_work(self):
-        st = self.mod.signal_existence_campaign_status()
+        st = self.mod.gap_tracka_03_campaign_status()
         self.assertTrue(st["active_heavy_work"],
-                        f"signal-existence campaign not surfaced as active: {st}")
+                        f"gap-tracka-03 campaign not surfaced as active: {st}")
         self.assertIsNotNone(st["campaign_id"])
         self.assertTrue(
-            str(st["campaign_id"]).startswith("FCLR-SIGNAL-EXISTENCE-02-"),
+            str(st["campaign_id"]).startswith("FCLR-GAP-TRACKA-03-"),
             f"unexpected rank-0 campaign: {st['campaign_id']}",
         )
         self.assertFalse(st["executed"],
@@ -376,8 +376,8 @@ class TestNextCampaignStatus(unittest.TestCase):
             capture_output=True, text=True, check=True,
         ).stdout
         data = json.loads(out)
-        self.assertIn("signal_existence_campaign_status", data)
-        self.assertTrue(data["signal_existence_campaign_status"]["active_heavy_work"])
+        self.assertIn("gap_tracka_03_campaign_status", data)
+        self.assertTrue(data["gap_tracka_03_campaign_status"]["active_heavy_work"])
 
 
 if __name__ == "__main__":
