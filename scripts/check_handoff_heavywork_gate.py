@@ -4672,6 +4672,10 @@ def _gap_tracka_state(handoff_text: str, latest_sid: str | None,
         return out
     campaign_num = int(m.group(1))
     campaign_start = m.group(2)
+    # Skip campaign 03 — it has its own special validation (_gap_tracka_03_state)
+    # with different artifact requirements (includes source registry).
+    if campaign_num == 3:
+        return out
     out["campaign_id"] = f"FCLR-GAP-TRACKA-{campaign_num:02d}-{campaign_start}"
     out["campaign_start_utc"] = campaign_start
     if not latest_sid:
@@ -4718,9 +4722,9 @@ def _gap_tracka_state(handoff_text: str, latest_sid: str | None,
         )
 
     tag = f"gapt{campaign_num:02d}"
-    campaign_id = f"FCLR-GAP-TRACKA-{campaign_num:02d}"
+    campaign_id = out.get("campaign_id", f"FCLR-GAP-TRACKA-{campaign_num:02d}")
     family = tuple(
-        (prefix.replace("fclr_gapt01_", f"fclr_{tag}_"), suffix)
+        (prefix.replace(f"fclr_gapt{campaign_num:02d}_", f"fclr_{tag}_"), suffix)
         for prefix, suffix in GAP_TRACKA_REQUIRED
     )
     required = [f"{prefix}<UTC>{suffix}" for prefix, suffix in family]
@@ -4922,7 +4926,7 @@ def _gap_tracka_03_state(handoff_text: str, latest_sid: str | None,
         return hashlib.sha256(p.read_bytes()).hexdigest()
 
     tag = "gapt03"
-    campaign_id = "FCLR-GAP-TRACKA-03"
+    campaign_id = out.get("campaign_id", "FCLR-GAP-TRACKA-03")
     family = tuple(
         (prefix.replace("fclr_gapt03_", f"fclr_{tag}_"), suffix)
         for prefix, suffix in GAP_TRACKA_03_REQUIRED
