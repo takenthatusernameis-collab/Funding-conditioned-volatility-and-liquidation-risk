@@ -1,4 +1,4 @@
-# AGENT HANDOFF — refreshed 20261205T181549Z
+# AGENT HANDOFF — refreshed 20261205T181844Z
 
 ## PROJECT STATE SNAPSHOT
 
@@ -22,11 +22,11 @@
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-05T18:15:49Z. This section is the single durable initial task for the next session. Read it in full before any action.**
+**Message timestamp (UTC): 2026-12-05T18:18:44Z. This section is the single durable initial task for the next session. Read it in full before any action.**
 
-### PRIMARY DIRECTIVE: MONITOR FOR NEW ADMISSIBLE SOURCES ONLY
+### NEXT FOCUS CAMPAIGN: NEW-ADMISSIBLE-SOURCE HUNT (FCLR-NEXT-SOURCE-VERIFY)
 
-**The program is closed on ALL currently admissible frozen data.** No heavy confirmatory campaign can be launched on the existing ironflow_bulk or Binance archives — every estimand has been tested and returned `NOT_SUPPORTED` with independent stdlib recompute verification (`all_checks_match=true`).
+The repository name is `Funding-conditioned-volatility-and-liquidation-risk` — both halves (funding-conditioned volatility AND liquidation risk) are **CLOSED** on all currently admissible frozen data. No heavy confirmatory campaign can be launched on the existing ironflow_bulk or Binance archives — every estimand has been tested and returned `NOT_SUPPORTED` with independent stdlib recompute verification (`all_checks_match=true`).
 
 **The ONLY honest path forward** is detecting and validating a **NEW admissible free data source** that meets the rubric:
 
@@ -39,18 +39,39 @@
 ✓ Not a subset/superset of already-tested ironflow_bulk (Hyperliquid) or Binance public archive
 ```
 
-**Do NOT**:
+This is the single next focus campaign. Future agents must execute it (source hunt → deep review → pre-register → heavy confirmatory) OR verify green and stop. They may not idle on exhausted frozen data, re-run terminal campaigns, threshold-shop, relabel exploratory as confirmatory, build a risk overlay, or flood root-level `research_state/` files.
+
+### EXECUTION PLAN (run in order)
+
+**Step 1 — Hunt candidate sources (unauthenticated only):**
+```bash
+python scripts/hunt_alternative_liquidation_sources.py
+```
+Writes `research_state/alt_source_scan_latest.json` and `research_state/data_source_registry_alt_hunt.json`. Reuses the persisted URL probe cache (`research_state/url_probe_cache.json`) so no URL is re-probed within its 6h TTL — repeated blocked sessions do not re-enumerate or re-probe.
+
+**Step 2 — Deep-review any candidate passing the initial rubric:**
+```bash
+python scripts/deep_review_alt_sources.py
+```
+Writes `research_state/alt_source_deep_review_latest.md`. Reuses hunt's shared URL probe cache; cache hits cost zero network I/O.
+
+**Step 3 — Gate check (MUST PASS before any heavy-work claim):**
+```bash
+python scripts/check_handoff_heavywork_gate.py --json
+```
+Exit 0 = PASS. Verifies the handoff exists with this section, the latest session carries forward a complete bundle + fresh evidence audit + quantitative artifact, and `research_state/` root md+json count ≤ 500.
+
+**Step 4 — Branch on outcome:**
+- **New source passes rubric**: Pre-register a new experiment ID **BEFORE** outcome inspection (outcome-blind freeze mandatory). Then execute the heavy 3-block confirmatory evaluation under ONE fresh `research_state/session_<UTC>/` emitting the full artifact set: source registry + verified-download evidence, outcome-blind prereg freeze, evaluation triad (py/json/md), independent stdlib recompute (py/json), evidence audit (json/md), gate-critical `evidence_audit_` alias (json), non-empty `trigger_check_` (json). No zero-byte placeholders.
+- **No new source found**: Verify green and stop — this is the correct terminal state. The gate passes because rank-0 is `COMPLETED_VALIDATED` with `program_status COMPLETE` and no active hardening campaign requires new artifacts.
+
+### DO NOT
 - Re-run any terminal campaign (all FCLR-*, GAP-TRACKA-*, LIVE-ARCHIVE-*, VOL-*, LIQ-* are `COMPLETED_VALIDATED NOT_SUPPORTED`)
 - Threshold-shop after outcomes (materiality floor 2%, Holm family-wise, bootstrap CI excluding zero — all frozen)
 - Relabel exploratory as confirmatory
 - Add root-level `research_state/*.md|*.json` (cap 500 enforced by `test_tracka_hardening_125`)
 - Build a risk overlay (forecast gate not passed on ANY panel)
-
-**Do**:
-- Run `scripts/hunt_alternative_liquidation_sources.py` (or equivalent) to enumerate candidate sources
-- Run `scripts/deep_review_alt_sources.py` for any candidate passing initial rubric
-- If a new source passes rubric: **pre-register new experiment ID BEFORE outcome inspection** (outcome-blind freeze mandatory)
-- If no new source found: **verify green and stop** — the gate (`scripts/check_handoff_heavywork_gate.py`) will pass because rank-0 is `COMPLETED_VALIDATED` with `program_status COMPLETE`
+- Re-open or re-score the sealed holdout (2026-05..2026-10 — INSPECTED AND EXHAUSTED. DO NOT RE-READ.)
 
 ---
 
