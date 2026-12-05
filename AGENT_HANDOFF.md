@@ -1,9 +1,9 @@
-# INITIAL TASK MESSAGE — 2026-12-05T02:56:39Z
+# INITIAL TASK MESSAGE — 2026-12-05T02:58:06Z
 ## Next agentic work session: execute FCLR-GAP-TRACKA-03 heavy-work path on frozen ironflow_bulk panel (discrete-time liquidation HAZARD / time-to-event). Produce the full `fclr_gapt03_*` artifact set under one fresh `research_state/session_<UTC>/` (UTC > 20261203T150907Z). Trigger-only/prose-only/audit-only/verify-and-stop sessions fail closed. Sealed holdout 2026-05..2026-10 stays sealed. No bottlenecks; heavy work mandatory.
 
 ---
 
-# AGENT HANDOFF — FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 2026-12-05T02:56:39Z)
+# AGENT HANDOFF — FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 2026-12-05T02:58:06Z)
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Single durable handoff:** this file (`AGENT_HANDOFF.md`). Do not fork it. Archive superseded copies to `handoff_archive/` only.
 **Last completed heavy session:** `research_state/session_20261203T144501Z/` (FCLR-SIGNAL-EXISTENCE-02, COMPLETED_VALIDATED NOT_SUPPORTED; 15 non-empty artifacts; independent stdlib recompute `all_checks_match=true`, 410/410 checks).
