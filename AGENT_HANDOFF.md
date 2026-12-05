@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-05T16:03:58Z (REFRESHED)
+# AGENT HANDOFF — 2026-12-05T16:59:42Z (REFRESHED)
 
 ## CONTEXT
 Repository: **Funding-conditioned-volatility-and-liquidation-risk**
@@ -83,7 +83,7 @@ Any future work MUST be:
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 - Last completed session: `session_20261205T094534Z` (FCLR-GAP-TRACKA-03-20261203T150907Z, NOT_SUPPORTED verdict).
-- Timestamp of this handoff: **2026-12-05T16:03:58Z**.
+- Timestamp of this handoff: **2026-12-05T16:59:42Z**.
 - **Program status: CLOSED.** No confirmatory campaigns remain. Both halves of the repo name — "funding-conditioned volatility" AND "liquidation risk" — have been exhaustively tested on all admissible free data. Every confirmatory path returned NOT_SUPPORTED.
 - Bottlenecks resolved: experiment_frontier.json rank-0 entry updated to COMPLETED_VALIDATED/NOT_SUPPORTED; test_next_campaign_status.py all 24 passing; heavywork gate `pass: true`, `reason_code: "OK"`, `failures: []`. No blocked/inefficient sessions remain. Root `research_state/*.md|*.json` count: 492 / cap 500 (headroom: 8). pytest: 1551 passed, 1 skipped.
 - Next session dir (if doing exploratory work): `research_state/session_<UTC>/` — must be a NEW UTC timestamp > `20261205T094534Z`.
