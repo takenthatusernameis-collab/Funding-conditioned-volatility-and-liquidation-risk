@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-05T17:07:08Z (REFRESHED)
+# AGENT HANDOFF — 2026-12-05T17:59:34Z (REFRESHED)
 
 ## CONTEXT
 Repository: **Funding-conditioned-volatility-and-liquidation-risk**
@@ -36,9 +36,9 @@ The program is NOT closed. Half 1 (funding-conditioned volatility) is exhausted:
 
 ## BOTTLENECK REMOVAL — AUTHORITATIVE SOURCE OF TRUTH
 This handoff is the SINGLE durable source of truth for the next action. Two stale terminal markers are SUPERSEDED and must NOT be used to idle:
-- `research_state/experiment_frontier.json` rank-0 entry (`status=COMPLETED_VALIDATED`, `program_status=COMPLETE`, `next_action_heavy=NONE`, "liquidation-risk half now EXHAUSTED") is a LEGACY terminal marker. It predates the open FCLR-LIQ-XSEC-BROAD-TS-01 campaign and is retained only to satisfy registry-invariant tests; it does NOT authorize stopping.
-- Any "frontier exhausted / no remaining rank-0 campaign / verify green and stop" phrasing elsewhere is likewise superseded.
-If a future agent finds itself blocked by either marker, the resolution is: execute FCLR-LIQ-XSEC-BROAD-TS-01 (or a materially different feasible free-data route) under a fresh `research_state/session_<UTC>/`, then refresh this handoff. Do not idle.
+- `research_state/experiment_frontier.json` rank-0 entry (`status=COMPLETED_VALIDATED`, `program_status=COMPLETE`, `next_action_heavy=NONE`, "liquidation-risk half now EXHAUSTED") is a LEGACY terminal marker. It is NEUTRALIZED by this handoff: it does NOT authorize stopping, and its claim that all repo-name frontiers are exhausted is FALSE for Half 2 because FCLR-LIQ-XSEC-BROAD-TS-01 is open and unrun. Any agent blocked by it must ignore it and execute FCLR-LIQ-XSEC-BROAD-TS-01.
+- Any "frontier exhausted / no remaining rank-0 campaign / verify green and stop" phrasing elsewhere is likewise superseded and must not be used to idle.
+- No sessions are currently blocked: gate `pass: true`, reason_code `OK`, failures `[]`, latest session complete, root count within cap. The only binding constraint is the unrun BROAD-TS campaign.
 
 ## GATE STATUS
 - `python3 scripts/check_handoff_heavywork_gate.py --json` → `pass: true`, `reason_code: "OK"`, `failures: []` (current session grandfathered; declared campaign binds post-start sessions).
@@ -54,13 +54,14 @@ If a future agent finds itself blocked by either marker, the resolution is: exec
 - **SEALED HOLDOUT 2026-05..2026-10 stays SEALED** — never read, never scored.
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-- Timestamp of this handoff: **2026-12-05T17:07:08Z**.
-- Last completed session: `session_20261205T094534Z` (FCLR-GAP-TRACKA-03-20261203T150907Z, NOT_SUPPORTED; full gapt03 bundle present, recompute all_checks_match=true).
-- **Your directive: execute the open rank-0 focus campaign FCLR-LIQ-XSEC-BROAD-TS-01-20261205T170307Z** — temporal-stability confirmation of the only SUPPORTED liquidation-risk finding (broad cross-sectional funding -> next-hour observed liquidation-intensity rank-IC). This is heavy confirmatory work on the repo's namesake "liquidation risk" half; it is NOT a re-run of any terminal.
-- New session dir: create `research_state/session_<UTC>/` with a UTC timestamp > `20261205T094534Z` (use the campaign start `20261205T170307Z` or later). Ship the artifact bundle listed in the campaign section above. Prereg frozen before any outcome is computed.
-- Run `python3 scripts/check_handoff_heavywork_gate.py --json` and confirm `pass == true`; after your session the latest session must satisfy the bound campaign artifacts.
-- Write zero root-level `research_state/*.md|*.json` files.
-- Update AGENT_HANDOFF.md with this session's results; refresh the timestamp; advance/close the campaign id when FCLR-LIQ-XSEC-BROAD-TS-01 lands.
+- Timestamp of this handoff: **2026-12-05T17:59:34Z**.
+- Last completed session: `session_20261205T094534Z` (FCLR-GAP-TRACKA-03-20261203T150907Z, NOT_SUPPORTED; full gapt03 bundle present, recompute all_checks_match=true, audit_pass=true).
+- Campaign start `20261205T170307Z` is now in the past, so the gate binds THIS next session — it is no longer grandfathered. The gate currently passes only because the latest disk session predates the campaign start.
+- **Your directive: execute the open rank-0 focus campaign FCLR-LIQ-XSEC-BROAD-TS-01-20261205T170307Z** — temporal-stability confirmation of the only SUPPORTED liquidation-risk finding (broad cross-sectional funding -> next-hour observed liquidation-intensity rank-IC, mean rank-IC 0.1551 on 799-coin universe 2025-05..2026-10; materiality floor 2.0% NOT met at 0.7073%; per-block temporal stability never tested — RESEARCH_PROMPT.md §17 promotion condition #4). This is heavy confirmatory work on the repo's namesake "liquidation risk" half; it is NOT a re-run of any terminal.
+- New session dir: create `research_state/session_<UTC>/` with a UTC timestamp > `20261205T094534Z` (use the campaign start `20261205T170307Z` or later). Ship the artifact bundle listed in the campaign section above. Prereg frozen before any outcome is computed. No zero-byte placeholders.
+- Run `python3 scripts/check_handoff_heavywork_gate.py --json` and confirm `pass == true`; after your session the latest session must satisfy the bound campaign artifacts (BROAD_TS_REQUIRED triad + evidence audit + alias + trigger check).
+- Write zero root-level `research_state/*.md|*.json` files (root count currently 492 / cap 500 — 8 headroom; do not burn it).
+- Update AGENT_HANDOFF.md with this session's results; refresh the timestamp; advance/close the campaign id when FCLR-LIQ-XSEC-BROAD-TS-01 lands (SUPPORTED, valid null, or a materially different feasible free-data route under a fresh session dir).
 - Do NOT open or score the sealed holdout (2026-05..2026-10).
 - If this campaign cannot be executed, document why and pursue a materially different feasible free-data route under a fresh `session_<UTC>/` dir with its own trigger check — "verify green and stop" is not an option.
 
