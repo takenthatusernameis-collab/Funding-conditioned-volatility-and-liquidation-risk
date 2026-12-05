@@ -447,37 +447,33 @@
   },
   "bootstrap": {
     "c2_b1_cindex": {
-      "mean": 0.034916968268089654,
+      "mean": NaN,
       "lo": NaN,
       "hi": NaN,
       "n": 0
     },
     "c2_b1_logloss": {
-      "mean": 0.10279102408268814,
+      "mean": NaN,
       "lo": NaN,
       "hi": NaN,
       "n": 0
     },
     "c2_b1_brier": {
-      "mean": 0.003720125404625116,
+      "mean": NaN,
       "lo": NaN,
       "hi": NaN,
       "n": 0
     }
   },
   "inference": {
-    "n_bootstrap": 500,
+    "n_bootstrap": 2000,
     "seed": 20261205094534,
     "raw_p": {
       "cindex": NaN,
       "logloss": NaN,
       "brier": NaN
     },
-    "holm_adj_p": [
-      NaN,
-      NaN,
-      NaN
-    ],
+    "holm_adj_p": [],
     "holm_passes": false
   },
   "gate": {

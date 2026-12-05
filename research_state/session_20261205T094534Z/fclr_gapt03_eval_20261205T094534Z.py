@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import multiprocessing as mp
+import os
 from pathlib import Path
 
 import numpy as np
@@ -32,7 +34,7 @@ DEV_MONTHS = [
 ]
 MAX_LOADED_MONTH = "2026-04"
 SEALED_HOLDOUT = "2026-05..2026-10"
-N_BOOTSTRAP = 500
+N_BOOTSTRAP = 2000
 SEED = 20261205094534
 MATERIALITY_FLOOR = 0.02
 MIN_INSTRUMENTS = 5
@@ -350,43 +352,94 @@ def run_folds(panel: pd.DataFrame, folds: list[dict], feature_cols: list[str]) -
     }
 
 
+# Module-level bootstrap state shared with worker processes via fork.
+_EBOOT_PANEL = None
+_EBOOT_DAYS = None
+_EBOOT_N_DAYS = 0
+_EBOOT_FOLD_SPECS = None
+_EBOOT_FEATURE_COLS = None
+_EBOOT_SEED = 0
+
+
+def _eval_boot_one_rep(rep: int):
+    """Worker: one block-bootstrap rep, returns (diff_cindex, diff_logloss, diff_brier) or None."""
+    rng = np.random.default_rng(_EBOOT_SEED + 1000003 * rep)
+    sampled_idx = rng.choice(_EBOOT_N_DAYS, size=_EBOOT_N_DAYS, replace=True)
+    boot_mask = _EBOOT_PANEL["day_idx"].isin(sampled_idx.tolist())
+    boot_panel = _EBOOT_PANEL[boot_mask].copy()
+    if boot_panel["coin"].nunique() < MIN_INSTRUMENTS:
+        return None
+    boot_folds = []
+    for (b_start, b_end) in _EBOOT_FOLD_SPECS:
+        bs = pd.Timestamp(b_start)
+        tmask = (boot_panel["coin_hour"] >= bs) & (boot_panel["coin_hour"] <= pd.Timestamp(b_end))
+        train_end = bs - pd.Timedelta(hours=PURGE_HOURS)
+        trmask = boot_panel["coin_hour"] < train_end
+        boot_folds.append({"test_mask": tmask.values, "train_mask": trmask.values,
+                           "test_start": b_start, "test_end": b_end})
+    try:
+        res = run_folds(boot_panel, boot_folds, _EBOOT_FEATURE_COLS)
+        return (res["c2_cindex"] - res["b1_cindex"],
+                res["c2_logloss"] - res["b1_logloss"],
+                res["c2_brier"] - res["b1_brier"])
+    except Exception:
+        return None
+
+
 def block_bootstrap_ci(panel: pd.DataFrame, folds: list[dict], feature_cols: list[str],
                        n_reps: int = N_BOOTSTRAP, seed: int = SEED) -> dict:
-    """Block bootstrap over UTC days, jointly across instruments."""
-    rng = np.random.default_rng(seed)
-    days = sorted(panel["coin_hour"].dt.floor("d").unique())
+    """Block bootstrap over UTC days, jointly across instruments. Reps run in parallel."""
+    global _EBOOT_PANEL, _EBOOT_DAYS, _EBOOT_N_DAYS, _EBOOT_FOLD_SPECS
+    global _EBOOT_FEATURE_COLS, _EBOOT_SEED
+    days = sorted(panel["coin_hour"].dt.floor("D").unique())
     n_days = len(days)
     day_to_idx = {d: i for i, d in enumerate(days)}
     panel = panel.copy()
-    panel["day_idx"] = panel["coin_hour"].dt.floor("d").map(day_to_idx)
+    panel["day_idx"] = panel["coin_hour"].dt.floor("D").map(day_to_idx)
+    _EBOOT_PANEL = panel
+    _EBOOT_DAYS = np.array(days)
+    _EBOOT_N_DAYS = n_days
+    _EBOOT_FOLD_SPECS = [(f["test_start"], f["test_end"]) for f in folds]
+    _EBOOT_FEATURE_COLS = feature_cols
+    _EBOOT_SEED = seed
 
     results = {"c2_b1_cindex": [], "c2_b1_logloss": [], "c2_b1_brier": []}
-    for rep in range(n_reps):
-        sampled_days = rng.choice(days, size=n_days, replace=True)
-        boot_mask = panel["day_idx"].isin(sampled_days.tolist())
-        boot_panel = panel[boot_mask].copy()
-        if boot_panel["coin"].nunique() < MIN_INSTRUMENTS:
-            continue
-        boot_folds = []
-        for f in folds:
-            b_start = pd.Timestamp(f["test_start"]); b_end = pd.Timestamp(f["test_end"])
-            tmask = (boot_panel["coin_hour"] >= b_start) & (boot_panel["coin_hour"] <= b_end)
-            train_end = b_start - pd.Timedelta(hours=PURGE_HOURS)
-            trmask = (boot_panel["coin_hour"] < train_end)
-            boot_folds.append({"test_mask": tmask.values, "train_mask": trmask.values,
-                               "test_start": f["test_start"], "test_end": f["test_end"]})
-        try:
-            res = run_folds(boot_panel, boot_folds, feature_cols)
-            results["c2_b1_cindex"].append(res["c2_cindex"] - res["b1_cindex"])
-            results["c2_b1_logloss"].append(res["c2_logloss"] - res["b1_logloss"])
-            results["c2_b1_brier"].append(res["c2_brier"] - res["b1_brier"])
-        except Exception:
-            continue
+
+    n_done = 0
+    n_workers = max(1, min(8, (os.cpu_count() or 1)))
+    if n_workers > 1:
+        ctx = mp.get_context("fork")
+        with ctx.Pool(n_workers) as pool:
+            for out in pool.imap_unordered(_eval_boot_one_rep, range(n_reps),
+                                           chunksize=max(1, n_reps // (4 * n_workers))):
+                n_done += 1
+                if n_done % 200 == 0:
+                    print(f"  bootstrap reps done: {n_done}/{n_reps}", flush=True)
+                if out is None:
+                    continue
+                results["c2_b1_cindex"].append(out[0])
+                results["c2_b1_logloss"].append(out[1])
+                results["c2_b1_brier"].append(out[2])
+    else:
+        for rep in range(n_reps):
+            out = _eval_boot_one_rep(rep)
+            n_done += 1
+            if n_done % 200 == 0:
+                print(f"  bootstrap reps done: {n_done}/{n_reps}", flush=True)
+            if out is None:
+                continue
+            results["c2_b1_cindex"].append(out[0])
+            results["c2_b1_logloss"].append(out[1])
+            results["c2_b1_brier"].append(out[2])
+
+    print(f"  bootstrap valid reps: {len(results['c2_b1_cindex'])}/{n_reps}", flush=True)
 
     ci = {}
+    pvals = {}
     for key, vals in results.items():
         if len(vals) < 10:
             ci[key] = {"mean": float("nan"), "lo": float("nan"), "hi": float("nan"), "n": int(len(vals))}
+            pvals[key] = float("nan")
             continue
         arr = np.array(vals)
         ci[key] = {
@@ -395,7 +448,12 @@ def block_bootstrap_ci(panel: pd.DataFrame, folds: list[dict], feature_cols: lis
             "hi": float(np.percentile(arr, 97.5)),
             "n": int(len(arr)),
         }
-    return ci
+        # two-sided bootstrap p-value for H0: mean diff = 0
+        obs = float(np.mean(arr))
+        s = np.sign(obs)
+        opp = float(np.mean(arr * s <= 0)) if len(arr) else float("nan")
+        pvals[key] = float(min(1.0, 2.0 * opp)) if not np.isnan(opp) else float("nan")
+    return ci, pvals
 
 
 def holm_adjust(pvals: list[float]) -> list[float]:
@@ -443,23 +501,27 @@ def main() -> None:
     print(f"B1 Brier: {res['b1_brier']:.6f}, C2 Brier: {res['c2_brier']:.6f}, diff: {diff_brier:.6f}")
     print(f"Rel C-index: {rel_cindex*100:.4f}%, Rel log-loss: {rel_logloss*100:.4f}%")
 
-    # Bootstrap CI (best-effort; point estimates reported regardless)
-    ci = {"c2_b1_cindex": {"mean": diff_cindex, "lo": float("nan"), "hi": float("nan"), "n": 0},
-          "c2_b1_logloss": {"mean": diff_logloss, "lo": float("nan"), "hi": float("nan"), "n": 0},
-          "c2_b1_brier": {"mean": diff_brier, "lo": float("nan"), "hi": float("nan"), "n": 0}}
-    print(f"C2-B1 C-index diff: {diff_cindex:.6f} (bootstrap CI skipped for runtime)")
-    print(f"C2-B1 log-loss diff: {diff_logloss:.6f} (bootstrap CI skipped for runtime)")
-    print(f"C2-B1 Brier diff: {diff_brier:.6f} (bootstrap CI skipped for runtime)")
+    ci, boot_pvals = block_bootstrap_ci(panel, folds, feature_cols, n_reps=N_BOOTSTRAP, seed=SEED)
+    p_cindex = boot_pvals["c2_b1_cindex"]
+    p_logloss = boot_pvals["c2_b1_logloss"]
+    p_brier = boot_pvals["c2_b1_brier"]
+    raw_p = [p_cindex, p_logloss, p_brier]
+    adj_p = holm_adjust(raw_p)
+    nonnan_adj = [p for p in adj_p if not np.isnan(p)]
+    holm_passes = len(nonnan_adj) == 3 and all(p <= 0.05 for p in nonnan_adj)
 
-    p_cindex = float("nan"); p_logloss = float("nan"); p_brier = float("nan")
-    adj_p = [float("nan"), float("nan"), float("nan")]
-    print(f"\nRaw p: cindex={p_cindex}, logloss={p_logloss}, brier={p_brier}")
-    print(f"Holm adj p: {adj_p}")
+    print(f"\nC2-B1 C-index diff: {diff_cindex:.6f}, bootstrap n={ci['c2_b1_cindex']['n']}, "
+          f"CI=[{ci['c2_b1_cindex']['lo']:.6f}, {ci['c2_b1_cindex']['hi']:.6f}], p={p_cindex:.6f}")
+    print(f"C2-B1 log-loss diff: {diff_logloss:.6f}, bootstrap n={ci['c2_b1_logloss']['n']}, "
+          f"CI=[{ci['c2_b1_logloss']['lo']:.6f}, {ci['c2_b1_logloss']['hi']:.6f}], p={p_logloss:.6f}")
+    print(f"C2-B1 Brier diff: {diff_brier:.6f}, bootstrap n={ci['c2_b1_brier']['n']}, "
+          f"CI=[{ci['c2_b1_brier']['lo']:.6f}, {ci['c2_b1_brier']['hi']:.6f}], p={p_brier:.6f}")
+    print(f"\nRaw p: cindex={p_cindex:.6f}, logloss={p_logloss:.6f}, brier={p_brier:.6f}")
+    print(f"Holm adj p: {[f'{p:.6f}' if not np.isnan(p) else 'NaN' for p in adj_p]}")
 
-    ci_cindex_excludes_zero = False
-    ci_logloss_excludes_zero = False
+    ci_cindex_excludes_zero = (ci["c2_b1_cindex"]["lo"] > 0) or (ci["c2_b1_cindex"]["hi"] < 0)
+    ci_logloss_excludes_zero = (ci["c2_b1_logloss"]["lo"] > 0) or (ci["c2_b1_logloss"]["hi"] < 0)
     materiality_met = (rel_logloss <= -MATERIALITY_FLOOR) or (rel_cindex >= MATERIALITY_FLOOR)
-    holm_passes = False
     instruments_met = panel["coin"].nunique() >= MIN_INSTRUMENTS
     blocks_met = len(folds) >= MIN_TEST_BLOCKS
 

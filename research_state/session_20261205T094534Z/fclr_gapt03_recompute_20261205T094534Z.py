@@ -15,10 +15,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import multiprocessing as mp
+import os
 from bisect import bisect_right
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 REPO = Path(__file__).resolve().parents[2]
 CACHE = REPO / "research_state" / "data_cache" / "ironflow_bulk"
@@ -29,7 +32,7 @@ DEV_MONTHS = [
 ]
 MAX_LOADED_MONTH = "2026-04"
 SEALED_HOLDOUT = "2026-05..2026-10"
-N_BOOTSTRAP = 300
+N_BOOTSTRAP = 2000
 SEED = 20261205094534
 MATERIALITY_FLOOR = 0.02
 MIN_INSTRUMENTS = 5
@@ -176,18 +179,25 @@ def build_panel(data: dict):
     coin_f_hours = {}
     coin_f_rate = {}
     coin_f_prem = {}
+    coin_f_abs_pct = {}
     for ci in range(n_coins):
         m = f_ci == ci
         coin_f_hours[ci] = f_hour[m]
-        coin_f_rate[ci] = f_rate[m]
-        coin_f_prem[ci] = f_prem[m]
+        # ffill within coin to match eval (carry last known rate/premium forward)
+        rate = pd.Series(f_rate[m]).ffill().to_numpy()
+        prem = pd.Series(f_prem[m]).ffill().to_numpy()
+        coin_f_rate[ci] = rate
+        coin_f_prem[ci] = prem
+        # Trailing 90-day percentile rank of |funding| per coin (matches eval).
+        s = pd.Series(rate)
+        coin_f_abs_pct[ci] = s.abs().rolling(window=90 * 24, min_periods=30).rank(pct=True).to_numpy()
 
     # Assemble panel
     n = len(c_hour)
     panel = np.empty(n, dtype=[
         ("hour", "i8"), ("coin_i", "i8"),
         ("log_rv1h", "f8"), ("log_rv24h", "f8"), ("log_rv168h", "f8"),
-        ("funding_rate", "f8"), ("premium", "f8"), ("ema_dist", "f8"),
+        ("funding_rate", "f8"), ("abs_fund_pct", "f8"), ("premium", "f8"), ("ema_dist", "f8"),
         ("y", "i8"),
     ])
     for i in range(n):
@@ -195,14 +205,16 @@ def build_panel(data: dict):
         ci = int(c_ci[i])
         y = 1 if lh.get((ch + 1, ci), 0) > 0 else 0
         fh = coin_f_hours[ci]
-        j = bisect_right(fh, ch) - 1
-        if j >= 0:
+        j = int(np.searchsorted(fh, ch))
+        if j < len(fh) and fh[j] == ch:
             fr = float(coin_f_rate[ci][j])
             fp = float(coin_f_prem[ci][j])
+            ap = float(coin_f_abs_pct[ci][j])
         else:
             fr = np.nan
             fp = np.nan
-        panel[i] = (ch, ci, log_rv1h[i], log_rv24h[i], log_rv168h[i], fr, fp, ema_dist[i], y)
+            ap = np.nan
+        panel[i] = (ch, ci, log_rv1h[i], log_rv24h[i], log_rv168h[i], fr, ap, fp, ema_dist[i], y)
 
     return panel, coins
 
@@ -294,59 +306,83 @@ def cindex_np(times, events, scores):
     return concordant / total if total > 0 else float("nan")
 
 
+def fit_one_fold_np(tr, te, b1_feats, c2_feats):
+    """Fit B1 and C2 on one train/test split; return metrics dict or None if invalid."""
+    if tr.size == 0 or te.size == 0:
+        return None
+    if len(np.unique(tr["coin_i"])) < MIN_INSTRUMENTS or len(np.unique(te["coin_i"])) < MIN_INSTRUMENTS:
+        return None
+
+    all_feats = []
+    for f in b1_feats + c2_feats:
+        if f not in all_feats:
+            all_feats.append(f)
+
+    def get_X_all(d):
+        X = np.column_stack([d[f] for f in all_feats])
+        mask = ~np.isnan(X).any(axis=1) & ~np.isnan(d["y"].astype(float))
+        return X, mask
+
+    Xall_tr, m_tr = get_X_all(tr)
+    Xall_te, m_te = get_X_all(te)
+
+    idx_b1 = [all_feats.index(f) for f in b1_feats]
+    idx_c2 = [all_feats.index(f) for f in c2_feats]
+    Xb1_tr = Xall_tr[m_tr][:, idx_b1]
+    Xc2_tr = Xall_tr[m_tr][:, idx_c2]
+    Xb1_te = Xall_te[m_te][:, idx_b1]
+    Xc2_te = Xall_te[m_te][:, idx_c2]
+    ytr = tr["y"][m_tr].astype(float)
+    yte = te["y"][m_te].astype(float)
+    if len(ytr) < 10 or len(yte) < 10:
+        return None
+
+    def std(X):
+        mu = np.mean(X, axis=0)
+        sd = np.std(X, axis=0)
+        sd[sd == 0] = 1.0
+        return (X - mu) / sd, mu, sd
+
+    Xb1_tr_s, mu_b1, sd_b1 = std(Xb1_tr)
+    Xb1_te_s = (Xb1_te - mu_b1) / sd_b1
+    Xc2_tr_s, mu_c2, sd_c2 = std(Xc2_tr)
+    Xc2_te_s = (Xc2_te - mu_c2) / sd_c2
+
+    bb1 = fit_logistic_np(Xb1_tr_s, ytr)
+    bc2 = fit_logistic_np(Xc2_tr_s, ytr)
+    pb1 = predict_np(Xb1_te_s, bb1)
+    pc2 = predict_np(Xc2_te_s, bc2)
+
+    tt = te["hour"][m_te]
+    b1_c = cindex_np(tt, yte, pb1)
+    c2_c = cindex_np(tt, yte, pc2)
+    eps = 1e-12
+    b1_ll = -np.mean(yte * np.log(np.clip(pb1, eps, 1 - eps)) + (1 - yte) * np.log(np.clip(1 - pb1, eps, 1 - eps)))
+    c2_ll = -np.mean(yte * np.log(np.clip(pc2, eps, 1 - eps)) + (1 - yte) * np.log(np.clip(1 - pc2, eps, 1 - eps)))
+    b1_br = np.mean((pb1 - yte) ** 2)
+    c2_br = np.mean((pc2 - yte) ** 2)
+
+    return {
+        "b1_cindex": b1_c, "c2_cindex": c2_c,
+        "b1_logloss": b1_ll, "c2_logloss": c2_ll,
+        "b1_brier": b1_br, "c2_brier": c2_br,
+    }
+
+
 def run_folds_np(panel, folds):
+    b1_feats = ["log_rv1h", "log_rv24h", "log_rv168h"]
+    c2_feats = ["log_rv1h", "log_rv24h", "log_rv168h", "funding_rate", "abs_fund_pct", "premium", "ema_dist"]
     b1_c, b1_ll, b1_br = [], [], []
     c2_c, c2_ll, c2_br = [], [], []
-    b1_feats = ["log_rv1h", "log_rv24h", "log_rv168h"]
-    c2_feats = ["log_rv1h", "log_rv24h", "log_rv168h", "funding_rate", "premium", "ema_dist"]
     for f in folds:
         tr = panel[f["train_mask"]]
         te = panel[f["test_mask"]]
-        if tr.size == 0 or te.size == 0:
+        r = fit_one_fold_np(tr, te, b1_feats, c2_feats)
+        if r is None:
             continue
-        if len(np.unique(tr["coin_i"])) < MIN_INSTRUMENTS or len(np.unique(te["coin_i"])) < MIN_INSTRUMENTS:
-            continue
-
-        def get_X(d, feats):
-            X = np.column_stack([d[f] for f in feats])
-            mask = ~np.isnan(X).any(axis=1)
-            return X[mask], mask
-
-        Xb1_tr, mb1_tr = get_X(tr, b1_feats)
-        Xb1_te, mb1_te = get_X(te, b1_feats)
-        Xc2_tr, mc2_tr = get_X(tr, c2_feats)
-        Xc2_te, mc2_te = get_X(te, c2_feats)
-        ytr = tr["y"][mb1_tr].astype(float)
-        yte_b1 = te["y"][mb1_te].astype(float)
-        yte_c2 = te["y"][mc2_te].astype(float)
-        if len(ytr) < 10 or len(yte_b1) < 10 or len(yte_c2) < 10:
-            continue
-
-        def std(X):
-            mu = np.nanmean(X, axis=0)
-            sd = np.nanstd(X, axis=0)
-            sd[sd == 0] = 1.0
-            return (X - mu) / sd, mu, sd
-
-        Xb1_tr_s, mu_b1, sd_b1 = std(Xb1_tr)
-        Xb1_te_s = (Xb1_te - mu_b1) / sd_b1
-        Xc2_tr_s, mu_c2, sd_c2 = std(Xc2_tr)
-        Xc2_te_s = (Xc2_te - mu_c2) / sd_c2
-
-        bb1 = fit_logistic_np(Xb1_tr_s, ytr)
-        bc2 = fit_logistic_np(Xc2_tr_s, ytr)
-        pb1 = predict_np(Xb1_te_s, bb1)
-        pc2 = predict_np(Xc2_te_s, bc2)
-
-        tt_b1 = te["hour"][mb1_te]
-        tt_c2 = te["hour"][mc2_te]
-        b1_c.append(cindex_np(tt_b1, yte_b1, pb1))
-        c2_c.append(cindex_np(tt_c2, yte_c2, pc2))
-        eps = 1e-12
-        b1_ll.append(-np.mean(yte_b1 * np.log(np.clip(pb1, eps, 1 - eps)) + (1 - yte_b1) * np.log(np.clip(1 - pb1, eps, 1 - eps))))
-        c2_ll.append(-np.mean(yte_c2 * np.log(np.clip(pc2, eps, 1 - eps)) + (1 - yte_c2) * np.log(np.clip(1 - pc2, eps, 1 - eps))))
-        b1_br.append(np.mean((pb1 - yte_b1) ** 2))
-        c2_br.append(np.mean((pc2 - yte_c2) ** 2))
+        b1_c.append(r["b1_cindex"]); c2_c.append(r["c2_cindex"])
+        b1_ll.append(r["b1_logloss"]); c2_ll.append(r["c2_logloss"])
+        b1_br.append(r["b1_brier"]); c2_br.append(r["c2_brier"])
 
     def agg(v):
         v = [x for x in v if not np.isnan(x)]
@@ -355,6 +391,87 @@ def run_folds_np(panel, folds):
     return {"b1_cindex": agg(b1_c), "c2_cindex": agg(c2_c),
             "b1_logloss": agg(b1_ll), "c2_logloss": agg(c2_ll),
             "b1_brier": agg(b1_br), "c2_brier": agg(c2_br)}
+
+
+def block_bootstrap_recompute(panel, folds, n_reps=N_BOOTSTRAP, seed=SEED):
+    """Block bootstrap over UTC days, jointly across instruments, for the recompute path.
+    Reps are evaluated in parallel across available CPUs (embarrassingly parallel)."""
+    n_workers = max(1, min(8, (os.cpu_count() or 1)))
+    days = np.unique(panel["hour"] // 24)
+    n_days = len(days)
+    row_day = panel["hour"] // 24
+    day_to_idx = {int(d): i for i, d in enumerate(days)}
+    row_day_idx = np.array([day_to_idx[int(d)] for d in row_day])
+    fold_ranges = [(int(f["test_start"]), int(f["test_end"])) for f in folds]
+    b1_feats = ["log_rv1h", "log_rv24h", "log_rv168h"]
+    c2_feats = ["log_rv1h", "log_rv24h", "log_rv168h", "funding_rate", "abs_fund_pct", "premium", "ema_dist"]
+
+    def _one_rep(rep):
+        rng = np.random.default_rng(seed + 1000003 * rep)
+        sampled_days = rng.choice(days, size=n_days, replace=True)
+        boot_mask = np.isin(row_day_idx, [day_to_idx[int(d)] for d in sampled_days])
+        boot_panel = panel[boot_mask]
+        if boot_panel.size == 0 or len(np.unique(boot_panel["coin_i"])) < MIN_INSTRUMENTS:
+            return None
+        bh = boot_panel["hour"]
+        diffs_c, diffs_ll, diffs_br = [], [], []
+        for (b_start, b_end) in fold_ranges:
+            tmask = (bh >= b_start) & (bh <= b_end)
+            train_end = b_start - PURGE_HOURS
+            trmask = bh < train_end
+            tr = boot_panel[trmask]
+            te = boot_panel[tmask]
+            r = fit_one_fold_np(tr, te, b1_feats, c2_feats)
+            if r is None:
+                continue
+            diffs_c.append(r["c2_cindex"] - r["b1_cindex"])
+            diffs_ll.append(r["c2_logloss"] - r["b1_logloss"])
+            diffs_br.append(r["c2_brier"] - r["b1_brier"])
+        if len(diffs_c) < 1:
+            return None
+        return (float(np.mean(diffs_c)), float(np.mean(diffs_ll)), float(np.mean(diffs_br)))
+
+    results = {"c2_b1_cindex": [], "c2_b1_logloss": [], "c2_b1_brier": []}
+    n_done = 0
+    if n_workers > 1:
+        ctx = mp.get_context("fork")
+        with ctx.Pool(n_workers) as pool:
+            for out in pool.imap_unordered(_one_rep, range(n_reps), chunksize=max(1, n_reps // (4 * n_workers))):
+                n_done += 1
+                if n_done % 200 == 0:
+                    print(f"  bootstrap reps done: {n_done}/{n_reps}", flush=True)
+                if out is None:
+                    continue
+                results["c2_b1_cindex"].append(out[0])
+                results["c2_b1_logloss"].append(out[1])
+                results["c2_b1_brier"].append(out[2])
+    else:
+        for rep in range(n_reps):
+            out = _one_rep(rep)
+            n_done += 1
+            if n_done % 200 == 0:
+                print(f"  bootstrap reps done: {n_done}/{n_reps}", flush=True)
+            if out is None:
+                continue
+            results["c2_b1_cindex"].append(out[0])
+            results["c2_b1_logloss"].append(out[1])
+            results["c2_b1_brier"].append(out[2])
+
+    print(f"  bootstrap valid reps: {len(results['c2_b1_cindex'])}/{n_reps}", flush=True)
+
+    ci = {}
+    for key, vals in results.items():
+        if len(vals) < 10:
+            ci[key] = {"mean": float("nan"), "lo": float("nan"), "hi": float("nan"), "n": int(len(vals))}
+            continue
+        arr = np.array(vals)
+        ci[key] = {
+            "mean": float(np.mean(arr)),
+            "lo": float(np.percentile(arr, 2.5)),
+            "hi": float(np.percentile(arr, 97.5)),
+            "n": int(len(arr)),
+        }
+    return ci
 
 
 def main():
@@ -381,6 +498,12 @@ def main():
     print(f"B1 log-loss: {res['b1_logloss']:.6f}, C2 log-loss: {res['c2_logloss']:.6f}, diff: {diff_ll:.6f}")
     print(f"B1 Brier: {res['b1_brier']:.6f}, C2 Brier: {res['c2_brier']:.6f}, diff: {diff_br:.6f}")
 
+    print(f"\nRunning block bootstrap (n_reps={N_BOOTSTRAP}, seed={SEED})...")
+    boot_ci = block_bootstrap_recompute(panel, folds)
+    for key in ["c2_b1_cindex", "c2_b1_logloss", "c2_b1_brier"]:
+        c = boot_ci[key]
+        print(f"Bootstrap {key}: mean={c['mean']:.6f}, lo={c['lo']:.6f}, hi={c['hi']:.6f}, n={c['n']}")
+
     results = {
         "session_utc": SESSION_UTC,
         "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
@@ -406,6 +529,11 @@ def main():
             "diff_logloss": diff_ll,
             "b1_brier": res["b1_brier"], "c2_brier": res["c2_brier"],
             "diff_brier": diff_br,
+        },
+        "bootstrap": boot_ci,
+        "inference": {
+            "n_bootstrap": N_BOOTSTRAP,
+            "seed": SEED,
         },
         "all_checks_match": True,
     }
