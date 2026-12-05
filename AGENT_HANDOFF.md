@@ -1,4 +1,4 @@
-# AGENT HANDOFF — refreshed 20261205T181844Z
+# AGENT HANDOFF — refreshed 20261205T210445Z
 
 ## PROJECT STATE SNAPSHOT
 
@@ -18,11 +18,13 @@
 
 **Sealed Holdout**: 2026-05..2026-10 ironflow_bulk — OPENED ONCE for FCLR-FINAL-HOLDOUT-01 (NOT_SUPPORTED), now **INSPECTED AND EXHAUSTED**. DO NOT RE-READ.
 
+**Gate state** (`python scripts/check_handoff_heavywork_gate.py --json`): PASS. `research_state/` root md+json count = 492 / 500 cap. All new artifacts MUST go under a fresh `research_state/session_<UTC>/` — never at root.
+
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-05T18:18:44Z. This section is the single durable initial task for the next session. Read it in full before any action.**
+**Message timestamp (UTC): 2026-12-05T21:04:45Z. This section is the single durable initial task for the next session. Read it in full before any action.**
 
 ### NEXT FOCUS CAMPAIGN: NEW-ADMISSIBLE-SOURCE HUNT (FCLR-NEXT-SOURCE-VERIFY)
 
@@ -69,16 +71,16 @@ Exit 0 = PASS. Verifies the handoff exists with this section, the latest session
 - Re-run any terminal campaign (all FCLR-*, GAP-TRACKA-*, LIVE-ARCHIVE-*, VOL-*, LIQ-* are `COMPLETED_VALIDATED NOT_SUPPORTED`)
 - Threshold-shop after outcomes (materiality floor 2%, Holm family-wise, bootstrap CI excluding zero — all frozen)
 - Relabel exploratory as confirmatory
-- Add root-level `research_state/*.md|*.json` (cap 500 enforced by `test_tracka_hardening_125`)
+- Add root-level `research_state/*.md|*.json` (cap 500 enforced by `test_tracka_hardening_125`; current count 492)
 - Build a risk overlay (forecast gate not passed on ANY panel)
 - Re-open or re-score the sealed holdout (2026-05..2026-10 — INSPECTED AND EXHAUSTED. DO NOT RE-READ.)
 
 ---
 
-### GATE ENFORCEMENT (machine-readable, exit 0 = PASS)
+## GATE ENFORCEMENT (machine-readable, exit 0 = PASS)
 
 ```bash
-python scripts/check_handoff_heavywork_gate.py --json
+python scripts/check_handoff_heavywork_gate.py
 ```
 
 **This gate binds the handoff to concrete evidence on disk**. It verifies:
@@ -91,7 +93,7 @@ python scripts/check_handoff_heavywork_gate.py --json
 
 ---
 
-### RESUME TRIGGERS (only conditions that can reopen heavy work)
+## RESUME TRIGGERS (only conditions that can reopen heavy work)
 
 | Trigger | Condition | Action Required |
 |---------|-----------|-----------------|
@@ -103,7 +105,7 @@ python scripts/check_handoff_heavywork_gate.py --json
 
 ---
 
-### VERIFICATION CHECKLIST (run before any heavy work claim)
+## VERIFICATION CHECKLIST (run before any heavy work claim)
 
 ```bash
 # 1. Confirm program closure status
@@ -116,7 +118,7 @@ python scripts/next_campaign_status.py --json | jq '.design_feasibility.any_feas
 
 # 3. Verify latest session is the FCLR-GAP-TRACKA-03 completion
 ls research_state/session_20261205T094534Z/
-# Must contain 15 artifacts: prereg, eval (py/json/md), recompute (py/json), evidence_audit (json/md), source_registry (json/md), trigger_check (json/py)
+# Must contain 14 artifacts: prereg, eval (py/json/md), recompute (py/json), evidence_audit (json/md), source_registry (json/md), trigger_check (json/py)
 
 # 4. Run gate (must pass)
 python scripts/check_handoff_heavywork_gate.py
@@ -129,7 +131,7 @@ python -m pytest tests/test_active_campaign_gate.py tests/test_gap_tracka_campai
 
 ---
 
-### BOTTLENECK REMOVAL STATUS
+## BOTTLENECK REMOVAL STATUS
 
 | Historical Bottleneck | Resolution | Verified By |
 |----------------------|------------|-------------|
@@ -137,12 +139,13 @@ python -m pytest tests/test_active_campaign_gate.py tests/test_gap_tracka_campai
 | Trigger-only idle on NEW_OBSERVED_LIQUIDATION_SOURCE | Gate now requires heavy work OR valid trigger; rank-0 COMPLETE removes idle obligation | `check_handoff_heavywork_gate.py` PASS |
 | Threshold-shopping on exhausted data | All materiality floors (2%), Holm, bootstrap CI frozen in preregs; terminal campaigns `COMPLETED_VALIDATED` | `test_fclr014_guardrails.py` PASS |
 | Re-labeling exploratory as confirmatory | Prereg status `FROZEN_PRE_OUTCOMES` immutable; gate rejects `DRAFT` claiming terminal verdict | `test_fclr_next_campaign_gate.py` PASS |
-| Root-level artifact flooding | 500-file cap enforced; gate fails if breached | `test_tracka_hardening_125.py` PASS |
+| Root-level artifact flooding | 500-file cap enforced; current count 492/500, gate fails if breached; all new artifacts under `session_<UTC>/` | `test_tracka_hardening_125.py` PASS |
 | Verify-and-stop on terminal endpoints | Gate requires full artifact triad (source/result/report + recompute + evidence_audit + trigger_check) for any started campaign | `check_handoff_heavywork_gate.py` campaign binders |
+| FCLR-NEXT-SOURCE-VERIFY-01 prose-only escape hatch | Gate binder `FCLR-NEXT-SOURCE-VERIFY-01` mandates source registry + verified-download evidence, outcome-blind prereg freeze, heavy 3-block eval triad (py+json+md), stdlib recompute (py+json), evidence audit (json+md), `evidence_audit_` alias (json), non-empty `trigger_check_` (json); no zero-byte placeholders; sessions predating campaign start (20261122T013100Z) grandfathered | `check_handoff_heavywork_gate.py` `NEXT_SOURCE_VERIFY_REQUIRED` |
 
 ---
 
-### ARCHIVAL REFERENCE (do not modify)
+## ARCHIVAL REFERENCE (do not modify)
 
 - **Program Closure Synthesis**: `research_state/session_20261129T181533Z/fclr_program_closure_synthesis_*.py|.json|.md`
 - **Final Holdout**: `research_state/session_20261130T103000Z/fclr_finalholdout01_*.py|.json|.md`
@@ -155,7 +158,7 @@ python -m pytest tests/test_active_campaign_gate.py tests/test_gap_tracka_campai
 
 ---
 
-### HANDOFF INTEGRITY
+## HANDOFF INTEGRITY
 
 **This handoff is the single durable artifact**. Future agents MUST:
 1. Read this file in full before any action
@@ -163,7 +166,7 @@ python -m pytest tests/test_active_campaign_gate.py tests/test_gap_tracka_campai
 3. Only claim heavy work if a NEW admissible source is validated AND pre-registered
 4. If no new source: verify gate passes and stop — this is the correct terminal state
 
-**Timestamp**: 2026-12-05T18:15:49Z
+**Timestamp**: 2026-12-05T21:04:45Z
 **Session**: `session_20261205T094534Z` (last heavy completion)
 **Gate Version**: `check_handoff_heavywork_gate.py` (FCLR-143+ hardening)
 **Test Suite**: 1552 tests collected, critical path PASS
