@@ -51,12 +51,11 @@ Both defective scripts were fixed per the verified defect list:
      +6.52% C-index; exceeds 2% materiality floor). Eval computes `abs_fund_pct`
      correctly.
 
-**In-flight**: eval bootstrap (N=2000 reps × 10 folds × ~336 coins) is RUNNING in
-background (PID 32084 shell wrapper; worker PIDs ~32091/32110 at ~90% CPU).
-Estimated remaining: several hours (each rep ≈ 39s single-fold-equivalent;
-parallelized 4×). Output will overwrite
+**In-flight**: eval bootstrap restarted 2026-12-05T22:47Z (previous PID 32084 died;
+new background process bgp_24863a0e, PID 35769). N=2000 reps × 10 folds × ~336
+coins. Output will overwrite
 `research_state/session_20261205T094534Z/fclr_gapt03_eval_20261205T094534Z.json`
-+ `.md` on completion.
++ `.md` on completion. Do NOT reduce reps.
 
 ---
 
@@ -142,5 +141,5 @@ python3 -c "import json; d=json.load(open('research_state/session_20261205T09453
 
 **Next agent: confirm the background eval bootstrap (PID 32084) has completed, verify the eval JSON/MD contains a valid >= 2000-rep bootstrap CI, Holm-adjusted p-values, and the gate verdict (PASS/FAIL). Then investigate the recompute C2 separation so recompute and eval point estimates agree. Report PASS/FAIL with CI, materiality, and Holm p-values. Do not defer. Do not wait for triggers. The data is frozen, the protocol is frozen — the heavy bootstrap is the remaining work.**
 
-**Timestamp**: 2026-12-05T22:45:00Z
+**Timestamp**: 2026-12-05T22:47:00Z
 **Session**: `session_20261205T094534Z`
