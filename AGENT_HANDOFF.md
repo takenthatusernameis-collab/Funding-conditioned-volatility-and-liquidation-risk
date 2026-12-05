@@ -58,3 +58,7 @@ After FCLR-GAP-TRACKA-03 completes, the gate-enforced focus campaign ladder requ
 
 ## IMMEDIATE NEXT ACTION
 Start a fresh session with UTC > 20261203T150907Z and execute **Phase 0**: source registry + outcome-blind pre-registration for FCLR-GAP-TRACKA-03. The frozen ironflow_bulk development panel (2025-06..2026-04) is on disk with sha256 sidecars verified. No blockers.
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
+Session: session_20261203T144501Z
+Timestamp: 2026-12-05T07:45:47Z
+Task: Execute FCLR-GAP-TRACKA-03 Phase 0 — source registry + outcome-blind pre-registration on frozen ironflow_bulk development panel (2025-06..2026-04). Emit fclr_gapt03_* artifacts under research_state/session_<UTC>/ with UTC > 20261203T150907Z. Sealed holdout 2026-05..2026-10 must remain sealed.
