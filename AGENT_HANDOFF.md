@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-05T17:03:07Z (REFRESHED)
+# AGENT HANDOFF — 2026-12-05T17:05:20Z (REFRESHED)
 
 ## CONTEXT
 Repository: **Funding-conditioned-volatility-and-liquidation-risk**
@@ -13,11 +13,11 @@ Broad-panel (342-coin ironflow_bulk) confirmatory arms all closed NOT_SUPPORTED:
 FCLR-VOL-BROAD-01/02 (mean RV QLIKE), FCLR-VOL-CORR-01 (correction-time/hazard), FCLR-VOL-STRESS-01 (tail-exceedance), FCLR-VOL-JUMP-01 (signed-jump/semivariance-asymmetry), FCLR-VOL-OI-01 (OI + observed-liquidation). Binance 5-symbol FCLR-LIVE-ARCHIVE-01..08 all NOT_SUPPORTED. No remaining rank-0 volatility route on admissible free data.
 
 ### Half 2 — Liquidation risk (ONE OPEN THREAD — the unfinished repo-name frontier)
-NOT_SUPPORTED: FCLR-LIQ-CONTAGION-001 (contagion forecast-skill), FCLR-JOINT-STRESS-REGIME-01, FCLR-JOINT-TAIL-DEPENDENCE-01 (Holm fails), FCLR-GAP-TRACKA-03 (discrete-time hazard, just completed, session_20261205T094534Z), FCLR-SIGNAL-EXISTENCE-01/02 (oracle upper bound).
+NOT_SUPPORTED: FCLR-LIQ-CONTAGION-001 (contagion forecast-skill), FCLR-JOINT-STRESS-REGIME-01, FCLR-JOINT-TAIL-DEPENDENCE-01 (Holm fails), FCLR-GAP-TRACKA-03 (discrete-time hazard, completed session_20261205T094534Z), FCLR-SIGNAL-EXISTENCE-01/02 (oracle upper bound).
 **OPEN: FCLR-LIQ-XSEC-BROAD-01 (session_20261123T085507Z) returned SUPPORTED_GENERALIZATION (broad 799-coin universe 2025-05..2026-10, mean rank-IC 0.1551) but the 2.0% materiality floor was NOT met (0.7073%) and TEMPORAL STABILITY of the per-block rank-IC series was never tested (RESEARCH_PROMPT.md §17 promotion condition #4). This is the only SUPPORTED liquidation-risk finding and the next focus campaign.**
 
 ## OPEN RANK-0 FOCUS CAMPAIGN — FCLR-LIQ-XSEC-BROAD-TS-01
-Campaign id: **FCLR-LIQ-XSEC-BROAD-TS-01-20261205T170307Z** (start UTC `20261205T170307Z`, = this handoff).
+Campaign id: **FCLR-LIQ-XSEC-BROAD-TS-01-20261205T170307Z** (start UTC `20261205T170307Z`).
 Question: does the broad cross-sectional funding -> next-hour observed liquidation-intensity association survive a rolling-window temporal-stability test (rank-IC stable across time blocks, not dominated by one block)?
 Artifacts required (gate-bound, under `research_state/session_<UTC>/` (UTC = campaign start `20261205T170307Z` or later), NO root-level files):
 - `fclr_liqxsecbroad01_ts_prereg_<UTC>.json` + `.md` — outcome-blind, frozen BEFORE any outcome computed; design kind temporal-stability / rolling walk-forward.
@@ -48,7 +48,7 @@ The program is NOT closed. Half 1 (funding-conditioned volatility) is exhausted:
 - **SEALED HOLDOUT 2026-05..2026-10 stays SEALED** — never read, never scored.
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-- Timestamp of this handoff: **2026-12-05T17:03:07Z**.
+- Timestamp of this handoff: **2026-12-05T17:05:20Z**.
 - Last completed session: `session_20261205T094534Z` (FCLR-GAP-TRACKA-03-20261203T150907Z, NOT_SUPPORTED; full gapt03 bundle present, recompute all_checks_match=true).
 - **Your directive: execute the open rank-0 focus campaign FCLR-LIQ-XSEC-BROAD-TS-01-20261205T170307Z** — temporal-stability confirmation of the only SUPPORTED liquidation-risk finding (broad cross-sectional funding -> next-hour observed liquidation-intensity rank-IC). This is heavy confirmatory work on the repo's namesake "liquidation risk" half; it is NOT a re-run of any terminal.
 - New session dir: create `research_state/session_<UTC>/` with a UTC timestamp > `20261205T094534Z` (use the campaign start `20261205T170307Z` or later). Ship the artifact bundle listed in the campaign section above. Prereg frozen before any outcome is computed.
