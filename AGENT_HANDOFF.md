@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-05T21:17:06Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-05T21:18:06Z)
 
 > This file is the ONE durable handoff for this repository. Dated `HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative.
@@ -24,7 +24,7 @@ liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 
 ## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-05T21:17:06Z. This section is the single durable
+**Message timestamp (UTC): 2026-12-05T21:18:06Z. This section is the single durable
 initial task for the next session. Read it in full before taking any action.**
 
 ### NEXT FOCUS (repo-name priority = liquidation risk): FIX AND RUN FCLR-GAP-TRACKA-03
@@ -36,7 +36,7 @@ under `research_state/data_cache/ironflow_bulk/{candles_1h,funding,liquidations}
 The heavy work (block bootstrap >= 2000 reps x 10 folds x ~336 coins) is mandatory
 and must NOT be deferred, skipped, or reduced.
 
-**Defects (verified 2026-12-05T21:17:06Z):**
+**Defects (verified 2026-12-05T21:18:06Z):**
 
 1. Recompute `research_state/session_20261205T094534Z/fclr_gapt03_recompute_20261205T094534Z.py`
    - line 32: `N_BOOTSTRAP = 300` (below the >= 2000 requirement; the value is also unused — no bootstrap is called at all).
@@ -108,5 +108,5 @@ and must NOT be deferred, skipped, or reduced.
 
 **Next agent: fix the two scripts per the defect list, run both commands, and produce the evaluation JSON/MD with a valid bootstrap CI (>= 2000 reps), Holm-adjusted p-values, and the gate verdict. Verify recompute and eval agree. Report PASS/FAIL with CI, materiality, and Holm p-values. Do not defer. Do not wait for triggers. The data is frozen, the protocol is frozen, the defects are known and fixable — the only remaining work is the heavy bootstrap.**
 
-**Timestamp**: 2026-12-05T21:17:06Z
+**Timestamp**: 2026-12-05T21:18:06Z
 **Session**: `session_20261205T094534Z`
