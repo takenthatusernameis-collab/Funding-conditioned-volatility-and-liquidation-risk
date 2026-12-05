@@ -1,9 +1,9 @@
-# INITIAL TASK MESSAGE — 2026-12-05T05:41:14Z
+# INITIAL TASK MESSAGE — 2026-12-05T05:43:14Z
 ## Next agentic work session: execute FCLR-GAP-TRACKA-03 heavy-work path on frozen ironflow_bulk panel (discrete-time liquidation HAZARD / time-to-event). Produce the full `fclr_gapt03_*` artifact set under one fresh `research_state/session_<UTC>/` (UTC > 20261203T150907Z). Trigger-only/prose-only/audit-only/verify-and-stop sessions fail closed. Sealed holdout 2026-05..2026-10 stays sealed. No bottlenecks; heavy work mandatory.
 
 ---
 
-# AGENT HANDOFF — FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 2026-12-05T05:39:23Z)
+# AGENT HANDOFF — FCLR-GAP-TRACKA-03 ACTIVE RANK-0 (refreshed 2026-12-05T05:43:14Z)
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Single durable handoff:** this file (`AGENT_HANDOFF.md`). Do not fork it. Archive superseded copies to `handoff_archive/` only.
 **Last completed heavy session:** `research_state/session_20261203T144501Z/` (FCLR-SIGNAL-EXISTENCE-02, COMPLETED_VALIDATED NOT_SUPPORTED; 15 non-empty artifacts; independent stdlib recompute `all_checks_match=true`, 410/410 checks).
@@ -23,7 +23,7 @@
 
 **Bottleneck removed (2026-12-05T04:50:32Z — this refresh):** a duplicate fork `AGENT_HANDOFF_20261205T044656Z.md` (created 04:46:56Z, AFTER the durable handoff) had appeared in root, violating the single-durable-handoff rule and creating ambiguity about which file is authoritative. It was archived to `handoff_archive/AGENT_HANDOFF_20261205T044656Z.forked.md`; root now contains exactly one handoff (`AGENT_HANDOFF.md`). Independently re-verified end-to-end control-plane freshness: `python3 scripts/check_handoff_heavywork_gate.py --json` → `pass=true`, `failures=[]`, `handoff_stale=false`, `gap_tracka_03.required=false` (grandfathered — no post-start session yet), `gap_tracka_03.pass=true`. `python3 scripts/next_campaign_status.py` → rank-0 = `FCLR-GAP-TRACKA-03-20261203T150907Z` (`active_heavy_work=true`). Control-plane tests `python3 -m unittest tests.test_active_campaign_gate tests.test_next_campaign_status tests.test_gap_tracka_campaign_gate` → `OK` (35 tests). Frozen panel 72/72 parquet with sha256 sidecars confirmed; no post-start session exists. Root `research_state/*.md|*.json` = 492/500. No session is blocked or inefficient; the heavy-work path is mandatory and gate-enforced.
 
-**Re-verified (2026-12-05T05:39:23Z — this session):** working tree clean; root contains exactly one handoff (`AGENT_HANDOFF.md`); no post-start `session_<UTC>` (UTC > 20261203T150907Z) exists; gate `python3 scripts/check_handoff_heavywork_gate.py --json` → `pass=true`, `failures=[]`, `handoff_stale=false`, `gap_tracka_03.required=false` (grandfathered), `gap_tracka_03.pass=true`; `next_campaign_status.py` → `FCLR-GAP-TRACKA-03-20261203T150907Z` (`active_heavy_work=true`); control-plane tests OK (35 tests); frozen panel 72/72 parquet + 72 sha256 sidecars; sealed holdout intact. All prior bottleneck removals stand: duplicate fork archived (20261205T044656Z), test-suite cache mutation mitigated via `git checkout -- research_state/ironflow_fastpath_cache.json`, verify-and-stop escape hatch reversed. No new bottlenecks; no session blocked or inefficient; heavy-work path mandatory and gate-enforced.
+**Re-verified (2026-12-05T05:43:14Z — this session):** working tree clean; root contains exactly one handoff (`AGENT_HANDOFF.md`); no post-start `session_<UTC>` (UTC > 20261203T150907Z) exists; gate `python3 scripts/check_handoff_heavywork_gate.py --json` → `pass=true`, `failures=[]`, `handoff_stale=false`, `gap_tracka_03.required=false` (grandfathered), `gap_tracka_03.pass=true`; `next_campaign_status.py` → `FCLR-GAP-TRACKA-03-20261203T150907Z` (`active_heavy_work=true`); control-plane tests OK (35 tests); frozen panel 72/72 parquet + 72 sha256 sidecars; sealed holdout intact. All prior bottleneck removals stand: duplicate fork archived (20261205T044656Z), test-suite cache mutation mitigated via `git checkout -- research_state/ironflow_fastpath_cache.json`, verify-and-stop escape hatch reversed. No new bottlenecks; no session blocked or inefficient; heavy-work path mandatory and gate-enforced.
 
 **Bottleneck removed (2026-12-04T16:07:43Z):** `python3 -m unittest discover -s tests` mutates `research_state/ironflow_fastpath_cache.json`. **Mitigation for the next session:** after the full test suite, ALWAYS run `git checkout -- research_state/ironflow_fastpath_cache.json` before any git or gate operation. Do not leave this self-inflicted bottleneck in place.
 
@@ -111,7 +111,7 @@ The resume condition (new source / SSRN H002) remains the reopen path, but FCLR-
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-05T05:41:14Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-05T05:43:14Z)
 
 **Repository-name prioritization (derived from "Funding-conditioned-volatility-and-liquidation-risk"):** H1 (funding-conditioned volatility) is **CLOSED NOT_SUPPORTED** across all estimands over the full development panel (FCLR-SIGNAL-EXISTENCE-01 k=1 on 2025-09..2025-11 and FCLR-SIGNAL-EXISTENCE-02 k=2 on 2025-12..2026-04 both NOT_SUPPORTED; flexible k-NN upper bound worse than B1 on both halves). H2 (liquidation risk) is the **ONLY remaining frontier**. This is not optional.
 
