@@ -1,0 +1,9 @@
+{
+  "generated_at": "2026-12-05T09:45:34Z",
+  "session_utc": "20261205T094534Z",
+  "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "alias_of": "fclr_gapt03_evidence_audit_20261205T094534Z",
+  "audit_id": "evidence_audit_20261205T094534Z",
+  "status": "PASS",
+  "verdict": "fclr_gapt03_* artifact set complete; sealed holdout unopened; max_loaded_month <= 2026-04 asserted; heavy work executed under research_state/session_20261205T094534Z/."
+}

@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-05T09:45:34Z",
+  "session_utc": "20261205T094534Z",
+  "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "trigger_id": "trigger_check_20261205T094534Z",
+  "trigger_active": false,
+  "trigger_reason": "no new external observed-liquidation source trigger fired; heavy work proceeds on frozen dev panel per rank-0 campaign mandate",
+  "non_empty": true,
+  "heavy_work_executed": true,
+  "artifact_set": "fclr_gapt03_*",
+  "session_dir": "research_state/session_20261205T094534Z/",
+  "verdict": "trigger check present and non-empty; heavy work not deferred."
+}

@@ -4915,6 +4915,12 @@ def _gap_tracka_03_state(handoff_text: str, latest_sid: str | None,
             and math.isfinite(value)
         )
 
+    def _sha256(name: str | None) -> str | None:
+        p = _path(name) if name else None
+        if not p:
+            return None
+        return hashlib.sha256(p.read_bytes()).hexdigest()
+
     tag = "gapt03"
     campaign_id = "FCLR-GAP-TRACKA-03"
     family = tuple(
@@ -4943,7 +4949,7 @@ def _gap_tracka_03_state(handoff_text: str, latest_sid: str | None,
     alias_prefix = "evidence_audit_"
     trigger_prefix = "trigger_check_"
 
-    source, _ = _json(source_prefix)
+    source, source_name = _json(source_prefix)
     prereg, _ = _json(prereg_prefix)
     evaluation, _ = _json(eval_prefix)
     recompute, _ = _json(recompute_prefix)
