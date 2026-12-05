@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-05T08:48:37Z (REFRESHED)
+# AGENT HANDOFF — 2026-12-05T08:52:12Z (REFRESHED)
 
 ## CONTEXT
 Repository: **Funding-conditioned-volatility-and-liquidation-risk**
@@ -59,9 +59,9 @@ Each is a different estimand (RESEARCH_PROMPT.md §14). The 3-block kline fronti
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 - Last completed session: `session_20261203T144501Z`.
 - Next session dir: `research_state/session_<UTC>/` with **UTC > 20261203T150907Z**.
-- Timestamp of this handoff: **2026-12-05T08:48:37Z**.
+- Timestamp of this handoff: **2026-12-05T08:52:12Z**.
 - Campaign: **FCLR-GAP-TRACKA-03-20261203T150907Z** (rank-0, the liquidation-risk half of the repo name).
-- Task: Execute FCLR-GAP-TRACKA-03 Phase 0 → Phase 4 on the frozen ironflow_bulk development panel (2025-06..2026-04; 2025-05 warm-up only). Estimand C2 (RV-HAR + signed funding + trailing |funding| percentile + mark/index premium + mark/EMA24 distance) vs B1 (RV-HAR) on out-of-sample time-dependent C-index and discrete-time hazard log-loss/Brier. Walk-forward with 48h purge+embargo, ≥3 non-overlapping 30-day test blocks, ≥5 instruments, block-bootstrap 95% CI, Holm, ≥2% materiality floor. Emit the complete `fclr_gapt03_*` artifact set under `research_state/session_<UTC>/` (UTC > 20261203T150907Z): source_registry (json+md, sha256 sidecars), prereg (json+md, frozen before outcomes), eval (py+json+md), recompute (py+json, independent stdlib), evidence_audit (json+md), trigger_check (json+py).
+- Task: Execute FCLR-GAP-TRACKA-03 Phase 0 → Phase 4 on the frozen ironflow_bulk development panel (2025-06..2026-04; 2025-05 warm-up only). Estimand C2 (RV-HAR + signed funding + trailing \|funding\| percentile + mark/index premium + mark/EMA24 distance) vs B1 (RV-HAR) on out-of-sample time-dependent C-index and discrete-time hazard log-loss/Brier. Walk-forward with 48h purge+embargo, ≥3 non-overlapping 30-day test blocks, ≥5 instruments, block-bootstrap 95% CI, Holm, ≥2% materiality floor. Emit the complete `fclr_gapt03_*` artifact set under `research_state/session_<UTC>/` (UTC > 20261203T150907Z): source_registry (json+md, sha256 sidecars), prereg (json+md, frozen before outcomes), eval (py+json+md), recompute (py+json, independent stdlib), evidence_audit (json+md), trigger_check (json+py).
 - **Hard guard:** every eval/recompute script MUST assert `max_loaded_month <= "2026-04"` before computing any target. Loading any 2026-05..2026-10 row is a SEALED-HOLDOUT BREACH and fails the evidence audit.
 - Gate binding: once a session dir exists after 20261203T150907Z, `scripts/check_handoff_heavywork_gate.py` requires all `fclr_gapt03_*` artifacts plus a non-empty trigger_check in the latest session; trigger-only / prose-only / audit-only / prereg-only / verify-and-stop sessions fail closed. Future agents cannot dodge this heavy work.
 - After GAP-TRACKA-03 completes, run the gate-enforced focus ladder in order: (1) FCLR-JOINT-TAIL-DEPENDENCE-01, (2) FCLR-JOINT-STRESS-REGIME-01, (3) FCLR-LIQ-CONTAGION-001, (4) FCLR-VOL-OI-01, (5) FCLR-SIGNAL-EXISTENCE-02 — each a distinct estimand on the same reusable development panel.
@@ -73,3 +73,5 @@ Each is a different estimand (RESEARCH_PROMPT.md §14). The 3-block kline fronti
 4. Run `python3 scripts/check_handoff_heavywork_gate.py --json` and confirm `overall.pass == true` and `gap_tracka_03.pass == true` with `required == true`.
 5. Write zero root-level `research_state/*.md|*.json` files.
 6. Update AGENT_HANDOFF.md with this session's results and the next task.
+
+(End of file - total 75 lines)
