@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-05T14:57:54Z (REFRESHED)
+# AGENT HANDOFF — 2026-12-05T14:58:57Z (REFRESHED)
 
 ## CONTEXT
 Repository: **Funding-conditioned-volatility-and-liquidation-risk**
@@ -83,14 +83,15 @@ Any future work MUST be:
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 - Last completed session: `session_20261205T094534Z` (FCLR-GAP-TRACKA-03-20261203T150907Z, NOT_SUPPORTED verdict).
-- Timestamp of this handoff: **2026-12-05T14:57:54Z**.
-- **Program status: CLOSED.** No confirmatory campaigns remain.
-- Bottlenecks resolved: experiment_frontier.json rank-0 entry updated to COMPLETED_VALIDATED/NOT_SUPPORTED; test_next_campaign_status.py all 24 passing; heavywork gate pass=true. No blocked/inefficient sessions remain.
+- Timestamp of this handoff: **2026-12-05T14:58:57Z**.
+- **Program status: CLOSED.** No confirmatory campaigns remain. Both halves of the repo name — "funding-conditioned volatility" AND "liquidation risk" — have been exhaustively tested on all admissible free data. Every confirmatory path returned NOT_SUPPORTED.
+- Bottlenecks resolved: experiment_frontier.json rank-0 entry updated to COMPLETED_VALIDATED/NOT_SUPPORTED; test_next_campaign_status.py all 24 passing; heavywork gate `pass: true`, `reason_code: "OK"`, `failures: []`. No blocked/inefficient sessions remain. Root `research_state/*.md|*.json` count: 492 / cap 500 (headroom: 8).
 - Next session dir (if doing exploratory work): `research_state/session_<UTC>/` — must be a NEW UTC timestamp > `20261205T094534Z`.
 - If directed to do exploratory work: label it honestly as exploratory with no confirmatory claims. Respect the sealed holdout (2026-05..2026-10) — it has been opened once and is now exhausted.
 - Run `python3 scripts/check_handoff_heavywork_gate.py --json` and confirm `overall.pass == true`.
 - Write zero root-level `research_state/*.md|*.json` files.
 - Update AGENT_HANDOFF.md with this session's results.
+- Do NOT create a new rank-0 confirmatory campaign on exhausted data. Do NOT re-run any terminal campaign. Do NOT threshold-shop or relabel exploratory as confirmatory.
 
 ## FINAL NOTE FOR FUTURE AGENTS
 **The repository name promised two things: funding-conditioned volatility AND liquidation risk. Both have been tested to exhaustion on all admissible free data. Every confirmatory path returned NOT_SUPPORTED. The program is closed.**
