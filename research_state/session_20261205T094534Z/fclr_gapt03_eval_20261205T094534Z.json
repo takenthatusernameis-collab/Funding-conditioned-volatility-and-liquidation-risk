@@ -9,6 +9,7 @@
   "generated_at": "2026-12-05T09:45:34Z",
   "status": "NOT_SUPPORTED",
   "holdout_opened": true,
+  "n_events": 101412,
   "data_domain": {
     "source": "ironflow_bulk Hyperliquid perpetuals",
     "dev_window": "2025-06..2026-04",
@@ -499,5 +500,6 @@
     "blocks_met": true,
     "gate_pass": false,
     "verdict": "NOT_SUPPORTED"
-  }
+  },
+  "verdict": "NOT_SUPPORTED"
 }

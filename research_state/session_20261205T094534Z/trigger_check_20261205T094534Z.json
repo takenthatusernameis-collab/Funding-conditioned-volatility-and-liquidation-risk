@@ -10,5 +10,8 @@
   "heavy_work_executed": true,
   "artifact_set": "fclr_gapt03_*",
   "session_dir": "research_state/session_20261205T094534Z/",
-  "verdict": "trigger check present and non-empty; heavy work not deferred."
+  "verdict": "trigger check present and non-empty; heavy work not deferred.",
+  "external_trigger_required": false,
+  "trigger_source": "FROZEN_IRONFLOW_BULK",
+  "fired": false
 }

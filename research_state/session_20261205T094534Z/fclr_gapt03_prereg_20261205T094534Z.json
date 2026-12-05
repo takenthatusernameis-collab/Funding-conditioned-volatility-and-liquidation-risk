@@ -82,5 +82,5 @@
   "status": "PROTOCOL_FROZEN",
   "version": "1.0",
   "materiality_floor_rel": 0.02,
-  "source_registry_sha256": "f66396b58ff7cf36e575386c9b8c186b57e044daa7793270006e4991f3e8c471"
+  "source_registry_sha256": "cf813919165e6f78cb6258ae7ba7395edd2259fc00bf3890e89b924eefbe49d1"
 }

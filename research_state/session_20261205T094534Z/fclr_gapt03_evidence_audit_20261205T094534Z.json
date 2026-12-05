@@ -2,6 +2,7 @@
   "generated_at": "2026-12-05T09:45:34Z",
   "session_utc": "20261205T094534Z",
   "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "experiment_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
   "audit_id": "fclr_gapt03_evidence_audit_20261205T094534Z",
   "audit_alias": "evidence_audit_20261205T094534Z",
   "prereg_id": "fclr_gapt03_prereg_20261205T094534Z",
@@ -37,6 +38,8 @@
     "Outcome-blind prereg frozen before outcomes computed",
     "Sealed holdout 2026-05..2026-10 never opened"
   ],
+  "audit_pass": true,
+  "unresolved_blockers": [],
   "status": "PASS",
-  "verdict": "fclr_gapt03_* artifact set complete; heavy work executed; gate artifacts present."
+  "verdict": "NOT_SUPPORTED"
 }

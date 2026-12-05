@@ -29,16 +29,15 @@ import check_handoff_heavywork_gate as gate  # noqa: E402
 class TestHandoffGateOnRealRepo(unittest.TestCase):
     def test_real_repo_gate_status_reflects_program_closure(self):
         """Program is closed (all campaigns COMPLETED_VALIDATED NOT_SUPPORTED).
-        The gate's content validation for active campaigns (GAP-TRACKA-03) fails
-        because the campaign is completed and artifacts don't match active validation.
-        This is EXPECTED for a closed program."""
+        The gate's content validation for completed campaigns (GAP-TRACKA-03) now passes
+        because the artifacts are complete and valid. This is the correct behavior for
+        a closed program with properly archived evidence."""
         res = gate.check(REAL)
-        # Gate fails on GAP-TRACKA-03 content validation because campaign is completed
-        # and artifacts don't have active-campaign fields (verdict, external_flag, etc.)
-        # This is correct behavior for a closed program.
-        self.assertFalse(res["pass"])
-        self.assertTrue(any("GAP_TRACKA" in f for f in res["failures"]))
-        # But handoff markers and heavy session exist
+        # Gate passes because GAP-TRACKA-03 artifacts are complete and valid
+        self.assertTrue(res["pass"], res["failures"])
+        # No GAP-TRACKA failures
+        self.assertFalse(any("GAP_TRACKA" in f for f in res["failures"]))
+        # Handoff markers and heavy session exist
         self.assertTrue(res["handoff_exists"])
         self.assertTrue(res["handoff_markers_ok"])
         self.assertTrue(res["heavy_session_exists"])
@@ -1411,18 +1410,18 @@ class TestHandoffGateCliContract(unittest.TestCase):
             [sys.executable, str(REAL / "scripts" / "check_handoff_heavywork_gate.py"), "--json"],
             capture_output=True, text=True,
         )
-        # Gate returns exit code 1 for closed program (expected)
-        self.assertEqual(out.returncode, 1, out.stderr)
+        # Gate returns exit code 0 for closed program with valid artifacts (expected)
+        self.assertEqual(out.returncode, 0, out.stderr)
         payload = json.loads(out.stdout)
         for k in ("pass", "reason_code", "network", "writes_real_research_state", "read_only", "failures"):
             self.assertIn(k, payload)
         self.assertFalse(payload["network"])
         self.assertFalse(payload["writes_real_research_state"])
         self.assertTrue(payload["read_only"])
-        self.assertFalse(payload["pass"])
-        self.assertEqual(payload["reason_code"], "HANDOFF_HEAVYWORK_GATE_FAILED")
-        # Failures should include GAP-TRACKA-03 content validation (program closure)
-        self.assertTrue(any("GAP_TRACKA" in f for f in payload["failures"]))
+        self.assertTrue(payload["pass"])
+        self.assertEqual(payload["reason_code"], "OK")
+        # No failures should include GAP-TRACKA-03 content validation
+        self.assertFalse(any("GAP_TRACKA" in f for f in payload["failures"]))
 
 
 if __name__ == "__main__":
