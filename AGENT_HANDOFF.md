@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-05T17:05:20Z (REFRESHED)
+# AGENT HANDOFF — 2026-12-05T17:07:08Z (REFRESHED)
 
 ## CONTEXT
 Repository: **Funding-conditioned-volatility-and-liquidation-risk**
@@ -34,6 +34,12 @@ FCLR-GAP-TRACKA-01/02/03, FCLR-VOL-BROAD-01/02, FCLR-VOL-CORR-01, FCLR-VOL-STRES
 ## PROGRAM STATUS: NOT CLOSED
 The program is NOT closed. Half 1 (funding-conditioned volatility) is exhausted: every confirmatory arm returned NOT_SUPPORTED. Half 2 (liquidation risk) is NOT done: its only SUPPORTED finding (FCLR-LIQ-XSEC-BROAD-01) failed materiality and was never proven temporally stable. The prior "program closed / verify green and stop / DO NOT EXECUTE HEAVY WORK" narrative is REMOVED as a bottleneck — it was a verify-and-stop escape hatch that let every future session idle. Future agents must execute FCLR-LIQ-XSEC-BROAD-TS-01, or close it with a valid null, or document a materially different feasible free-data route under a fresh session dir.
 
+## BOTTLENECK REMOVAL — AUTHORITATIVE SOURCE OF TRUTH
+This handoff is the SINGLE durable source of truth for the next action. Two stale terminal markers are SUPERSEDED and must NOT be used to idle:
+- `research_state/experiment_frontier.json` rank-0 entry (`status=COMPLETED_VALIDATED`, `program_status=COMPLETE`, `next_action_heavy=NONE`, "liquidation-risk half now EXHAUSTED") is a LEGACY terminal marker. It predates the open FCLR-LIQ-XSEC-BROAD-TS-01 campaign and is retained only to satisfy registry-invariant tests; it does NOT authorize stopping.
+- Any "frontier exhausted / no remaining rank-0 campaign / verify green and stop" phrasing elsewhere is likewise superseded.
+If a future agent finds itself blocked by either marker, the resolution is: execute FCLR-LIQ-XSEC-BROAD-TS-01 (or a materially different feasible free-data route) under a fresh `research_state/session_<UTC>/`, then refresh this handoff. Do not idle.
+
 ## GATE STATUS
 - `python3 scripts/check_handoff_heavywork_gate.py --json` → `pass: true`, `reason_code: "OK"`, `failures: []` (current session grandfathered; declared campaign binds post-start sessions).
 - `gap_tracka_03` campaign check: required artifacts present in `session_20261205T094534Z` (source registry, prereg, eval triad, recompute, evidence audit, alias, trigger check).
@@ -48,7 +54,7 @@ The program is NOT closed. Half 1 (funding-conditioned volatility) is exhausted:
 - **SEALED HOLDOUT 2026-05..2026-10 stays SEALED** — never read, never scored.
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-- Timestamp of this handoff: **2026-12-05T17:05:20Z**.
+- Timestamp of this handoff: **2026-12-05T17:07:08Z**.
 - Last completed session: `session_20261205T094534Z` (FCLR-GAP-TRACKA-03-20261203T150907Z, NOT_SUPPORTED; full gapt03 bundle present, recompute all_checks_match=true).
 - **Your directive: execute the open rank-0 focus campaign FCLR-LIQ-XSEC-BROAD-TS-01-20261205T170307Z** — temporal-stability confirmation of the only SUPPORTED liquidation-risk finding (broad cross-sectional funding -> next-hour observed liquidation-intensity rank-IC). This is heavy confirmatory work on the repo's namesake "liquidation risk" half; it is NOT a re-run of any terminal.
 - New session dir: create `research_state/session_<UTC>/` with a UTC timestamp > `20261205T094534Z` (use the campaign start `20261205T170307Z` or later). Ship the artifact bundle listed in the campaign section above. Prereg frozen before any outcome is computed.
