@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-05T08:47:37Z (REFRESHED)
+# AGENT HANDOFF — 2026-12-05T08:48:37Z (REFRESHED)
 
 ## CONTEXT
 Repository: **Funding-conditioned-volatility-and-liquidation-risk**
@@ -59,7 +59,7 @@ Each is a different estimand (RESEARCH_PROMPT.md §14). The 3-block kline fronti
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 - Last completed session: `session_20261203T144501Z`.
 - Next session dir: `research_state/session_<UTC>/` with **UTC > 20261203T150907Z**.
-- Timestamp of this handoff: **2026-12-05T08:47:37Z**.
+- Timestamp of this handoff: **2026-12-05T08:48:37Z**.
 - Campaign: **FCLR-GAP-TRACKA-03-20261203T150907Z** (rank-0, the liquidation-risk half of the repo name).
 - Task: Execute FCLR-GAP-TRACKA-03 Phase 0 → Phase 4 on the frozen ironflow_bulk development panel (2025-06..2026-04; 2025-05 warm-up only). Estimand C2 (RV-HAR + signed funding + trailing |funding| percentile + mark/index premium + mark/EMA24 distance) vs B1 (RV-HAR) on out-of-sample time-dependent C-index and discrete-time hazard log-loss/Brier. Walk-forward with 48h purge+embargo, ≥3 non-overlapping 30-day test blocks, ≥5 instruments, block-bootstrap 95% CI, Holm, ≥2% materiality floor. Emit the complete `fclr_gapt03_*` artifact set under `research_state/session_<UTC>/` (UTC > 20261203T150907Z): source_registry (json+md, sha256 sidecars), prereg (json+md, frozen before outcomes), eval (py+json+md), recompute (py+json, independent stdlib), evidence_audit (json+md), trigger_check (json+py).
 - **Hard guard:** every eval/recompute script MUST assert `max_loaded_month <= "2026-04"` before computing any target. Loading any 2026-05..2026-10 row is a SEALED-HOLDOUT BREACH and fails the evidence audit.
