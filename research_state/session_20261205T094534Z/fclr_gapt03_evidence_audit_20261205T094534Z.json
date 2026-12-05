@@ -26,7 +26,7 @@
     "fclr_gapt03_evidence_audit_20261205T094534Z.md",
     "evidence_audit_20261205T094534Z.json",
     "trigger_check_20261205T094534Z.json",
-    "trigger_check_20261205T094534Z.py",
+    "trigger_check_20261205T094534Z.py"
   ],
   "zero_byte_check": "all artifacts verified non-empty",
   "constraints_audited": [
@@ -35,7 +35,7 @@
     "No threshold-shopping after outcomes inspected",
     "No relabeling exploratory as confirmatory",
     "Outcome-blind prereg frozen before outcomes computed",
-    "Sealed holdout 2026-05..2026-10 never opened",
+    "Sealed holdout 2026-05..2026-10 never opened"
   ],
   "status": "PASS",
   "verdict": "fclr_gapt03_* artifact set complete; heavy work executed; gate artifacts present."

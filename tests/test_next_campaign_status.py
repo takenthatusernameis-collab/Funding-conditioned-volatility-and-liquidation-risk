@@ -354,19 +354,19 @@ class TestNextCampaignStatus(unittest.TestCase):
         self.assertFalse(mf["campaign_feasible_non_overlapping"])
 
 
-    def test_signal_existence_campaign_is_surfaced_as_active_heavy_work(self):
+    def test_gap_tracka_03_campaign_is_completed_not_active(self):
         st = self.mod.gap_tracka_03_campaign_status()
-        self.assertTrue(st["active_heavy_work"],
-                        f"gap-tracka-03 campaign not surfaced as active: {st}")
+        self.assertFalse(st["active_heavy_work"],
+                         f"gap-tracka-03 campaign completed but reported active: {st}")
         self.assertIsNotNone(st["campaign_id"])
         self.assertTrue(
             str(st["campaign_id"]).startswith("FCLR-GAP-TRACKA-03-"),
             f"unexpected rank-0 campaign: {st['campaign_id']}",
         )
-        self.assertFalse(st["executed"],
-                         "post-start eval present but reported active")
+        self.assertTrue(st["executed"],
+                        "completed campaign not reported as executed")
 
-    def test_json_output_includes_signal_existence_status(self):
+    def test_json_output_includes_gap_tracka_03_completed_status(self):
         import json
         import subprocess
         import sys
@@ -377,7 +377,8 @@ class TestNextCampaignStatus(unittest.TestCase):
         ).stdout
         data = json.loads(out)
         self.assertIn("gap_tracka_03_campaign_status", data)
-        self.assertTrue(data["gap_tracka_03_campaign_status"]["active_heavy_work"])
+        self.assertFalse(data["gap_tracka_03_campaign_status"]["active_heavy_work"])
+        self.assertTrue(data["gap_tracka_03_campaign_status"]["executed"])
 
 
 if __name__ == "__main__":

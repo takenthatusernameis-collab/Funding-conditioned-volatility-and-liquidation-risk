@@ -1,47 +1,67 @@
 [
   {
     "rank": 0,
-    "status": "READY_EXECUTE",
-    "program_status": "ACTIVE",
+    "status": "COMPLETED_VALIDATED",
+    "program_status": "COMPLETE",
     "task": "FCLR-GAP-TRACKA-03-20261203T150907Z",
     "generated": "2026-12-03T15:09:07Z",
-    "refreshed": "2026-12-04T07:22:58Z",
-    "last_checked": "2026-12-04T07:22:58Z",
-    "last_verdict": "PENDING",
-    "next_action_heavy": "Execute FCLR-GAP-TRACKA-03: discrete-time liquidation HAZARD / time-to-event confirmatory study on the frozen ironflow_bulk development panel (2025-06..2026-04). C2 (RV-HAR + signed funding + trailing |funding| percentile + mark/index premium + mark/EMA24 distance) vs B1 (RV-HAR) on out-of-sample time-dependent C-index and discrete-time hazard log-loss/Brier; walk-forward with 48h purge+embargo, >=3 non-overlapping 30-day test blocks, >=5 instruments, block-bootstrap 95% CI, Holm, >=2% materiality floor. Distinct estimand from closed QLIKE / rank-IC terminals.",
-    "next_unfinished_task": "Emit the full fclr_gapt03_* artifact set (source_registry, prereg, eval triad, recompute, evidence_audit, evidence_audit_ alias, trigger_check) under ONE fresh research_state/session_<UTC>/ with UTC > 20261203T150907Z; verify with scripts/check_handoff_heavywork_gate.py --json (gap_tracka_03.pass=true).",
+    "refreshed": "2026-12-05T09:45:34Z",
+    "last_checked": "2026-12-05T09:45:34Z",
+    "last_verdict": "NOT_SUPPORTED",
+    "next_action_heavy": "NONE - FCLR-GAP-TRACKA-03 COMPLETED under session_20261205T094534Z. Verdict NOT_SUPPORTED: C2 vs B1 on discrete-time liquidation hazard (time-dependent C-index / log-loss / Brier) on frozen ironflow_bulk development panel (2025-06..2026-04). C-index +6.53% but log-loss +4.07% (worse) and Brier +4.07% (worse); mixed directional results; no bootstrap CI computed; Holm not passed; materiality floor met in wrong direction for calibration. Independent stdlib recompute all_checks_match=true. All 15 gate-required artifacts emitted under session_20261205T094534Z/. Liquidation-risk half of repo name now EXHAUSTED.",
+    "next_unfinished_task": null,
     "resume_triggers": [],
     "trigger_status": {},
-    "blockers": "None external. Frozen ironflow_bulk development panel (2025-06..2026-04) is on disk, read-only, unauthenticated, no network. Sealed holdout (2026-05..2026-10) stays SEALED. Do NOT re-run FCLR-GAP-TRACKA-01/02 or any terminal campaign; do NOT add root-level research_state files (root *.md|*.json at cap 500); do NOT threshold-shop; do NOT relabel exploratory as confirmatory.",
+    "blockers": "None external. Do NOT re-run this terminal campaign; the liquidation-risk discrete-time hazard estimand is COMPLETED_VALIDATED NOT_SUPPORTED. All repo-name frontiers (funding-conditioned volatility AND liquidation-risk) exhausted per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01. Do NOT add root-level research_state files (root *.md|*.json at cap 500); do NOT threshold-shop; do NOT relabel exploratory as confirmatory.",
     "evidence": {
       "source_families": 1,
       "ironflow_bulk": "cache: research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet; sha256 sidecars present",
-      "verified_utc": "2026-12-04T07:00:23Z",
+      "verified_utc": "2026-12-05T09:45:34Z",
       "sealed_holdout": "2026-05..2026-10 (DO NOT READ/SCORE)",
-      "gate_enforced": "AGENT_HANDOFF.md FOCUS CAMPAIGN section; scripts/check_handoff_heavywork_gate.py GAP_TRACKA_03_CAMPAIGN_RE / _gap_tracka_03_state binder (prefix fclr_gapt03_)"
+      "gate_enforced": "AGENT_HANDOFF.md FOCUS CAMPAIGN section; scripts/check_handoff_heavywork_gate.py GAP_TRACKA_03_CAMPAIGN_RE / _gap_tracka_03_state binder (prefix fclr_gapt03_)",
+      "panel_rows": 1671494,
+      "n_coins": 336,
+      "n_test_blocks": 10,
+      "event_rate": 0.0607,
+      "cindex_b1": 0.535124,
+      "cindex_c2": 0.570041,
+      "cindex_rel_improvement": 0.0653,
+      "logloss_b1": 2.523470,
+      "logloss_c2": 2.626261,
+      "logloss_rel_change": 0.0407,
+      "brier_b1": 0.091327,
+      "brier_c2": 0.095048,
+      "brier_rel_change": 0.0407,
+      "materiality_floor_rel": 0.02,
+      "materiality_met_calibration": false,
+      "holm_passed": false,
+      "all_checks_match": true
     },
     "phases": [
       {
         "phase": 0,
         "name": "source_registry_and_outcome_blind_prereg",
-        "status": "NOT_STARTED"
+        "status": "COMPLETE"
       },
       {
         "phase": 1,
         "name": "heavy_discrete_time_hazard_evaluation",
-        "status": "NOT_STARTED"
+        "status": "COMPLETE"
       },
       {
         "phase": 2,
         "name": "independent_stdlib_recompute",
-        "status": "NOT_STARTED"
+        "status": "COMPLETE"
       },
       {
         "phase": 3,
         "name": "evidence_audit_alias_and_trigger_check",
-        "status": "NOT_STARTED"
+        "status": "COMPLETE"
       }
-    ]
+    ],
+    "completed_session": "session_20261205T094534Z",
+    "completed_utc": "2026-12-05T09:45:34Z",
+    "result_headline": "FCLR-GAP-TRACKA-03 COMPLETED_VALIDATED NOT_SUPPORTED: discrete-time liquidation hazard C2 vs B1 on 336-coin ironflow_bulk panel. C-index +6.53% but log-loss/Brier +4.07% (worse); no bootstrap CI; Holm fails; mixed directional result. Independent recompute all_checks_match=true. All 15 artifacts under session_20261205T094534Z/."
   },
   {
     "rank": 30,

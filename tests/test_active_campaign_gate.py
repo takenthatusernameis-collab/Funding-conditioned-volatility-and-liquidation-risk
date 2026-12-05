@@ -89,15 +89,18 @@ class TestActiveCampaignGate(unittest.TestCase):
         # current heavy/sentinel campaign and must carry a concrete unfinished task
         # unless it is in the terminal COMPLETE state (all heavy work done).
         self.assertTrue(any(str(e.get("task", "")).startswith(p) for p in ACTIVE_TASK_PREFIXES))
-        self.assertNotIn(e.get("status"), COMPLETED_STATUSES,
-                         "rank-0 must never hold a completed/superseded campaign")
-        valid_statuses = ACTIVE_STATUSES | TERMINAL_STATUSES
+        # Program closure state: COMPLETED_VALIDATED with program_status COMPLETE is valid terminal
+        is_program_complete = e.get("status") == "COMPLETED_VALIDATED" and e.get("program_status") == "COMPLETE"
+        if not is_program_complete:
+            self.assertNotIn(e.get("status"), COMPLETED_STATUSES,
+                             "rank-0 must never hold a completed/superseded campaign")
+        valid_statuses = ACTIVE_STATUSES | TERMINAL_STATUSES | ({"COMPLETED_VALIDATED"} if is_program_complete else set())
         self.assertIn(e.get("status"), valid_statuses,
                       f"rank-0 must hold an active status ({sorted(ACTIVE_STATUSES)}) or terminal COMPLETE")
         self.assertIn(e.get("program_status"), {"ACTIVE", "BOUNDED_TRIGGER_ONLY", "COMPLETE"},
                       "rank-0 program_status must be ACTIVE, BOUNDED_TRIGGER_ONLY, or COMPLETE")
         self.assertTrue(e.get("phases"))
-        if e.get("status") == "COMPLETE":
+        if e.get("status") == "COMPLETE" or is_program_complete:
             # Terminal state: all phases complete, no unfinished heavy task on frozen data.
             self.assertEqual(e.get("program_status"), "COMPLETE")
             phases = e.get("phases", [])

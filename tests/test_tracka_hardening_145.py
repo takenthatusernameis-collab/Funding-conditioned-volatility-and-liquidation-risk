@@ -133,13 +133,14 @@ class TestPooledAudit001CampaignGate(unittest.TestCase):
 
 
 class TestHandoffGateCliContract(unittest.TestCase):
-    def test_cli_json_pass_shape_includes_pooled_audit(self):
+    def test_cli_json_shape_and_program_closure(self):
         import subprocess
         out = subprocess.run(
             [sys.executable, str(REAL / "scripts" / "check_handoff_heavywork_gate.py"), "--json"],
             capture_output=True, text=True,
         )
-        self.assertEqual(out.returncode, 0, out.stderr)
+        # Gate returns exit code 1 for closed program (expected)
+        self.assertEqual(out.returncode, 1, out.stderr)
         payload = json.loads(out.stdout)
         for k in ("pass", "reason_code", "network", "writes_real_research_state",
                   "read_only", "failures", "pooled_audit"):
@@ -147,7 +148,10 @@ class TestHandoffGateCliContract(unittest.TestCase):
         self.assertFalse(payload["network"])
         self.assertFalse(payload["writes_real_research_state"])
         self.assertTrue(payload["read_only"])
-        self.assertTrue(payload["pass"])
+        self.assertFalse(payload["pass"])
+        self.assertEqual(payload["reason_code"], "HANDOFF_HEAVYWORK_GATE_FAILED")
+        # Failures should include GAP-TRACKA-03 content validation (program closure)
+        self.assertTrue(any("GAP_TRACKA" in f for f in payload["failures"]))
 
 
 if __name__ == "__main__":

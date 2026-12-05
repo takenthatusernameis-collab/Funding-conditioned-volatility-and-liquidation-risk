@@ -2,6 +2,7 @@
   "generated_at": "2026-12-05T09:45:34Z",
   "session_utc": "20261205T094534Z",
   "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "experiment_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
   "trigger_id": "trigger_check_20261205T094534Z",
   "trigger_active": false,
   "trigger_reason": "no new external observed-liquidation source trigger fired; heavy work proceeds on frozen dev panel per rank-0 campaign mandate",
