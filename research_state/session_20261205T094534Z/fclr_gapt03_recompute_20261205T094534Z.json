@@ -1,7 +1,6 @@
 {
   "session_utc": "20261205T094534Z",
   "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
-  "experiment_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
   "recompute_id": "fclr_gapt03_recompute_20261205T094534Z",
   "generated_at": "2026-12-05T09:45:34Z",
   "method": "independent stdlib/numpy recompute; vectorized rolling/EMA/ffill (no pandas DataFrame core)",

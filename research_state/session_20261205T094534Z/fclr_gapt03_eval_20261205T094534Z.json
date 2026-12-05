@@ -1,15 +1,10 @@
 {
   "session_utc": "20261205T094534Z",
-  "session_id": "session_20261205T094534Z",
-  "experiment_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
   "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
   "eval_id": "fclr_gapt03_eval_20261205T094534Z",
   "prereg_id": "fclr_gapt03_prereg_20261205T094534Z",
   "registry_id": "fclr_gapt03_source_registry_20261205T094534Z",
   "generated_at": "2026-12-05T09:45:34Z",
-  "status": "NOT_SUPPORTED",
-  "holdout_opened": true,
-  "n_events": 101412,
   "data_domain": {
     "source": "ironflow_bulk Hyperliquid perpetuals",
     "dev_window": "2025-06..2026-04",
@@ -359,8 +354,7 @@
     ],
     "time_min": "2025-06-08 00:00:00+00:00",
     "time_max": "2026-04-30 23:00:00+00:00",
-    "event_rate": 0.06067506075403202,
-    "n_events": 101412
+    "event_rate": 0.06067506075403202
   },
   "design": {
     "n_test_blocks": 10,
@@ -451,10 +445,6 @@
     "c2_brier": 0.0950475086266208,
     "diff_brier": 0.003720125404625116
   },
-  "metrics": {
-    "baseline": {"brier": 0.09132738322199568, "log_loss": 2.5234696082542154},
-    "candidate": {"brier": 0.0950475086266208, "log_loss": 2.6262606323369035}
-  },
   "bootstrap": {
     "c2_b1_cindex": {
       "mean": 0.034916968268089654,
@@ -500,6 +490,5 @@
     "blocks_met": true,
     "gate_pass": false,
     "verdict": "NOT_SUPPORTED"
-  },
-  "verdict": "NOT_SUPPORTED"
+  }
 }
