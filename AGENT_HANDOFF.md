@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-05T22:45:00Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-05T23:07:06Z)
 
 > This file is the ONE durable handoff for this repository. Dated `HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative.
@@ -51,17 +51,16 @@ Both defective scripts were fixed per the verified defect list:
      +6.52% C-index; exceeds 2% materiality floor). Eval computes `abs_fund_pct`
      correctly.
 
-**In-flight**: eval bootstrap restarted 2026-12-05T22:47Z (previous PID 32084 died;
-new background process bgp_24863a0e, PID 35769). N=2000 reps × 10 folds × ~336
+**In-flight**: eval bootstrap running (bgp_24863a0e, PID 35769). N=2000 reps × 10 folds × ~336
 coins. Output will overwrite
 `research_state/session_20261205T094534Z/fclr_gapt03_eval_20261205T094534Z.json`
-+ `.md` on completion. Do NOT reduce reps.
++ `.md` on completion. Do NOT reduce reps. Eval JSON currently shows NaN CI (bootstrap in progress); next session must re-check completion.
 
 ---
 
 ## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-05T21:18:30Z. This section is the single durable
+**Message timestamp (UTC): 2026-12-05T23:07:06Z. This section is the single durable
 initial task for the next session. Read it in full before taking any action.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The ONLY remaining work is
@@ -141,5 +140,5 @@ python3 -c "import json; d=json.load(open('research_state/session_20261205T09453
 
 **Next agent: confirm the background eval bootstrap (PID 32084) has completed, verify the eval JSON/MD contains a valid >= 2000-rep bootstrap CI, Holm-adjusted p-values, and the gate verdict (PASS/FAIL). Then investigate the recompute C2 separation so recompute and eval point estimates agree. Report PASS/FAIL with CI, materiality, and Holm p-values. Do not defer. Do not wait for triggers. The data is frozen, the protocol is frozen — the heavy bootstrap is the remaining work.**
 
-**Timestamp**: 2026-12-05T22:47:00Z
+**Timestamp**: 2026-12-05T23:07:06Z
 **Session**: `session_20261205T094534Z`
