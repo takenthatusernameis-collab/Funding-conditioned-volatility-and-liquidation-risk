@@ -1,4 +1,4 @@
-# INITIAL TASK MESSAGE — 2026-12-05T05:39:23Z
+# INITIAL TASK MESSAGE — 2026-12-05T05:41:14Z
 ## Next agentic work session: execute FCLR-GAP-TRACKA-03 heavy-work path on frozen ironflow_bulk panel (discrete-time liquidation HAZARD / time-to-event). Produce the full `fclr_gapt03_*` artifact set under one fresh `research_state/session_<UTC>/` (UTC > 20261203T150907Z). Trigger-only/prose-only/audit-only/verify-and-stop sessions fail closed. Sealed holdout 2026-05..2026-10 stays sealed. No bottlenecks; heavy work mandatory.
 
 ---
@@ -111,7 +111,7 @@ The resume condition (new source / SSRN H002) remains the reopen path, but FCLR-
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-05T05:39:23Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-05T05:41:14Z)
 
 **Repository-name prioritization (derived from "Funding-conditioned-volatility-and-liquidation-risk"):** H1 (funding-conditioned volatility) is **CLOSED NOT_SUPPORTED** across all estimands over the full development panel (FCLR-SIGNAL-EXISTENCE-01 k=1 on 2025-09..2025-11 and FCLR-SIGNAL-EXISTENCE-02 k=2 on 2025-12..2026-04 both NOT_SUPPORTED; flexible k-NN upper bound worse than B1 on both halves). H2 (liquidation risk) is the **ONLY remaining frontier**. This is not optional.
 
