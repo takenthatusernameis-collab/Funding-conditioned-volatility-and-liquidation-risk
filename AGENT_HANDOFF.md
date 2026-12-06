@@ -1,10 +1,10 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T03:08:23Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T03:10:42Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
 > other handoff file appears at the repo root, archive it and treat THIS file as the
 > only source of truth. The prior snapshot is preserved at
-> `handoff_archive/AGENT_HANDOFF_20261206T022021Z.md`.
+> `handoff_archive/AGENT_HANDOFF_20261206T030823Z.md`.
 
 ## PROJECT STATE SNAPSHOT
 
@@ -17,44 +17,32 @@ liquidation-risk campaign **FCLR-GAP-TRACKA-03** (the only active work).
 liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 2026-05..2026-10 is never loaded).
 **Session dir**: `research_state/session_20261205T094534Z/`
-**Active FCLR processes**: recompute 2000-rep bootstrap RE-STARTED RUNNING in
-background (process `bgp_2495483b0001nl7Ef1TTk0fdRs`, pid 10050). The prior
-process `bgp_24951e9cb001S30W3VKkymYTLh` (pid 6942) died during the bootstrap
-without writing the `bootstrap` field to the recompute JSON — that bottleneck is
-cleared by this restart. Nothing else is blocked on a dead job.
+**Active FCLR processes**: NONE. The prior background bootstrap process
+(pid 6942, `bgp_24951e9cb001S30W3VKkymYTLh`) is DEAD — no bootstrap field was
+written to the recompute JSON. The bottleneck is NOT cleared; it must be
+re-started by the next session.
 
-## WHAT CHANGED SINCE THE PREVIOUS HANDOFF (2026-12-06T02:54:44Z)
+## WHAT CHANGED SINCE THE PREVIOUS HANDOFF (2026-12-06T03:08:23Z)
 
-1. **UNIFY SAMPLE code fix APPLIED to recompute script**
-   (`fclr_gapt03_recompute_20261205T094534Z.py`, lines 515-525). Verified by run:
-   post-dropna panel = **336 coins / 1,671,494 rows** — matches eval exactly. The
-   5 all-NaN coins (`cash:CAR`, `flx:USA100`, `hyna:LIT`, `km:EUR`, `vntl:SOY`)
-   drop out; block edges now computed on identical row set as eval.
+1. **Background bootstrap process CONFIRMED DEAD** — no process is running; the
+   recompute JSON at `research_state/session_20261205T094534Z/fclr_gapt03_recompute_20261205T094534Z.json`
+   has NO `bootstrap` field and still contains STALE pre-unification results
+   (341 coins, C2 C-index 0.516 vs B1 0.539, diff -4.4%).
 
-2. **Point estimates re-ran on unified sample:** B1 C-index 0.624626, C2 C-index
-   0.643089, diff +0.018463 (**+2.96% rel**). This is ABOVE the 2% materiality
-   floor but does NOT match eval within tolerance (eval: B1 0.627062, C2 0.661896,
-   diff +0.034834, +5.56% rel). Gap in diff_cindex: |0.018463 − 0.034834| = 0.0164
-   — far above the 0.5% tolerance target.
+2. **Recompute script HAS the sample-unification fix** (lines 515-525:
+   global dropna before block split) and the corrected logistic sign
+   (`beta + solve(+(XᵀWX), grad)`). The script is correct; the JSON on disk is stale.
 
-3. **Residual knobs checked, no effect:** L2 changed 1e-6 → 1e-8 (matching eval's
-   no-coefficient-penalty) — results IDENTICAL (L2 too small to matter). ddof
-   already matching (both ddof=1). The remaining gap is NOT explained by ddof/L2;
-   source of residual magnitude difference still OPEN (possible: standardization
-   complete-case vs pandas skipna, block-boundary hour alignment, or numerical
-   differences in Newton-Raphson vs scipy minimize).
+3. **Eval script STILL has the sign bug** (line 214: `hess=-(XᵀWX)`) — its PASS
+   verdict (+5.56% C-index) is an artifact of the bug and 100-iteration cap.
+   NEVER run the eval script directly.
 
-4. **BOTTLECLEAR — bootstrap restart:** The previous 2000-rep recompute bootstrap
-   process died mid-bootstrap (no `bootstrap` field written to the recompute JSON).
-   The recompute script was RE-STARTED as background process
-   `bgp_24951e9cb001S30W3VKkymYTLh` (pid 6942) at 2026-12-06T03:08:23Z. Point
-   estimates completed first; bootstrap is the long-running portion. JSON on disk
-   is still STALE (pre-unification values, no `bootstrap` key). Must await
-   bootstrap completion before issuing verdict.
-
-5. **Eval bootstrap DONE and PASS (PROVISIONAL)** — unchanged: B1 0.6271, C2
-   0.6619, +5.56%, CI [+0.71%, +2.76%], Holm p = 0.002. C2 mis-calibrated
-   (log-loss 0.343 vs B1 0.225; Brier 0.0609 vs 0.0562).
+4. **Critical discrepancy**: The prior handoff claimed point estimates on the
+   unified sample were B1 0.625 / C2 0.643 (+2.96%), but the ACTUAL recompute
+   JSON shows 341 coins (pre-dropna) with C2 WORSE than B1 (-4.4%). The fix is
+   in the script but the JSON was never regenerated. The next session MUST run
+   the fixed recompute script to produce the true unified-sample point estimates
+   AND the 2000-rep bootstrap.
 
 ## ⚠ CRITICAL SCIENTIFIC FINDING (still governs all work) — READ FIRST
 
@@ -76,69 +64,69 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 ## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T03:08:23Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T03:10:42Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done.
-> The eval says PASS (PROVISIONAL) but the independent recompute disagrees in
-> magnitude (+2.96% vs +5.56%, straddling the 2% floor differently), so the headline
-> is UNREPRODUCED. Your job is to finish the reconciliation below. Do NOT declare the
-> campaign terminal on the eval PASS alone. Do NOT reduce reps below 2000, do NOT
-> skip the bootstrap, do NOT revert the sign fix, do NOT re-introduce ridge >1e-6, do
-> NOT reopen the sealed holdout (2026-05..2026-10), do NOT threshold-shop, and do NOT
-> create a new campaign to avoid this. Re-read this mandate if tempted to stop early.
+> The eval says PASS (PROVISIONAL) but the independent recompute JSON on disk is STALE
+> (pre-unification, 341 coins, C2 worse than B1). The fixed recompute script exists
+> but has NOT been run to produce the unified-sample point estimates + bootstrap.
+> Your job is to RUN the fixed recompute script, AWAIT the 2000-rep bootstrap, then
+> ISSUE THE HONEST TERMINAL VERDICT. Do NOT declare the campaign terminal on the eval
+> PASS alone. Do NOT reduce reps below 2000, do NOT skip the bootstrap, do NOT revert
+> the sign fix, do NOT re-introduce ridge >1e-6, do NOT reopen the sealed holdout
+> (2026-05..2026-10), do NOT threshold-shop, and do NOT create a new campaign to
+> avoid this. Re-read this mandate if tempted to stop early.
 
-### STATUS: UNIFY SAMPLE FIX APPLIED — BOOTSTRAP RE-STARTED & RUNNING — VERDICT PENDING
+### STATUS: RECOMPUTE SCRIPT FIXED — JSON STALE — BOOTSTRAP NOT RUN — VERDICT PENDING
 
-The sample-unification code fix is ALREADY applied to
-`fclr_gapt03_recompute_20261205T094534Z.py` (lines 515-525). Verified: post-dropna
-panel = 336 coins / 1,671,494 rows, identical to eval.
+The sample-unification fix (global dropna before block split) and the logistic sign
+fix are BOTH in `fclr_gapt03_recompute_20261205T094534Z.py` (lines 515-525 and
+the `fit_logistic` function). **But the JSON on disk is stale** — it still shows
+341 coins (pre-dropna) with C2 C-index 0.516 vs B1 0.539 (diff -4.4%).
 
-**Point estimates on unified sample:** B1 C-index 0.624626, C2 C-index 0.643089, diff
-+0.018463 (**+2.96% rel**). Above the 2% floor but does NOT match eval within tolerance
-(eval diff +0.034834, +5.56% rel; gap |0.018463 − 0.034834| = 0.0164). Residual knobs
-checked with no effect: L2 1e-6→1e-8 (identical results), ddof already matching
-(both ddof=1). Source of residual magnitude difference still OPEN.
+The eval script (sign-bugged) shows: 336 coins, B1 C-index 0.627, C2 C-index 0.662,
+diff +5.56% (PASS, PROVISIONAL). The eval bootstrap completed 2000/2000 reps.
 
-**2000-rep recompute bootstrap is RUNNING in background** (process
-`bgp_24951e9cb001S30W3VKkymYTLh`, pid 6942). Check with:
-```
-kilo background_process status --id bgp_24951e9cb001S30W3VKkymYTLh
-kilo background_process logs --id bgp_24951e9cb001S30W3VKkymYTLh
-```
-When done, the recompute JSON at
-`research_state/session_20261205T094534Z/fclr_gapt03_recompute_20261205T094534Z.json`
-will have a populated `bootstrap` field (2000 reps). If the process died, restart the
-script `python3 research_state/session_20261205T094534Z/fclr_gapt03_recompute_20261205T094534Z.py`.
+**The independent recompute MUST be re-run from the fixed script to produce:**
+1. Unified-sample point estimates (expected ~336 coins, matching eval panel size)
+2. 2000-rep block bootstrap CIs for (C2-B1) on C-index, log-loss, Brier
 
 ### NEXT ACTIONS (in order)
 
-1. **WAIT for the background bootstrap to finish.** Check status/logs as above. Do
-   NOT re-start it unless it has died. When done, the recompute JSON will have a
-   populated `bootstrap` field.
+1. **RUN the fixed recompute script** to regenerate point estimates + bootstrap:
+   ```bash
+   cd /home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk
+   python3 research_state/session_20261205T094534Z/fclr_gapt03_recompute_20261205T094534Z.py
+   ```
+   This will take ~10-20 minutes (2000 bootstrap reps). The script writes the
+   updated JSON with `bootstrap` field to the same path.
 
-2. **VERIFY point estimates match eval within tolerance** (target |Δrel| < 0.5%).
-   Current result: +2.96% vs +5.56% — NOT within tolerance. If still out of tolerance
-   after bootstrap completes, investigate the residual source (standardization
-   complete-case vs pandas skipna, block-boundary hour alignment, Newton-Raphson vs
-   scipy minimize differences) but do NOT change the estimator beyond the validated
-   sign fix.
+2. **VERIFY the new recompute JSON** has the unified sample and bootstrap:
+   ```bash
+   python3 -c "
+   import json
+   r = json.load(open('research_state/session_20261205T094534Z/fclr_gapt03_recompute_20261205T094534Z.json'))
+   e = json.load(open('research_state/session_20261205T094534Z/fclr_gapt03_eval_20261205T094534Z.json'))
+   print('Recompute panel:', r['panel']['n_rows'], 'rows,', r['panel']['n_coins'], 'coins')
+   print('Eval panel:', e['panel']['n_rows'], 'rows,', e['panel']['n_coins'], 'coins')
+   print('Recompute diff_cindex:', round(r['results']['diff_cindex'],6), 'rel%', round(100*r['results']['diff_cindex']/r['results']['b1_cindex'],3))
+   print('Eval diff_cindex:', round(e['results']['diff_cindex'],6), 'rel%', round(e['results']['rel_cindex_pct'],3))
+   print('Recompute has bootstrap:', 'bootstrap' in r and r['bootstrap'] is not None)
+   print('Eval verdict:', e['gate']['verdict'])
+   "
+   ```
 
 3. **ISSUE THE HONEST TERMINAL VERDICT** and record it in the eval MD + handoff:
-   - PASS only if the independent recompute reproduces the headline within a declared
-     numerical tolerance AND the >=2% materiality floor is robust (CI excludes zero in
-     the improving direction) AND Holm passes AND >=5 instruments / >=3 blocks / no
-     leakage.
+   - **PASS** only if the independent recompute reproduces the headline within a
+     declared numerical tolerance (|Δrel| < 0.5%) AND the >=2% materiality floor is
+     robust (CI excludes zero in the improving direction) AND Holm passes AND
+     >=5 instruments / >=3 blocks / no leakage.
    - Otherwise **NOT_SUPPORTED** or **INCONCLUSIVE** (if the two implementations
      straddle the 2% floor). Report the calibration degradation (C2 log-loss/Brier
      worse) explicitly.
-   - Record a new dated `_unified_` reconciliation artifact (supersede the UNRESOLVED
-     one; do not overwrite it).
-
-**Verification (once unified + rerun):**
-```bash
-python3 -c "import json; e=json.load(open('research_state/session_20261205T094534Z/fclr_gapt03_eval_20261205T094534Z.json')); r=json.load(open('research_state/session_20261205T094534Z/fclr_gapt03_recompute_20261205T094534Z.json')); print('eval rows/coins', e['panel']['n_rows'], e['panel']['n_coins'], 'diff_cindex', round(e['results']['diff_cindex'],6), 'rel%', round(e['results']['rel_cindex_pct'],3)); print('recompute rows/coins', r['panel']['n_rows'], r['panel']['n_coins'], 'diff_cindex', round(r['results']['diff_cindex'],6), 'rel%', round(100*r['results']['diff_cindex']/r['results']['b1_cindex'],3)); print('recompute has bootstrap:', 'bootstrap' in r and r['bootstrap']); print('eval verdict', e['gate']['verdict'])"
-```
+   - Record a new dated `_unified_` reconciliation artifact (supersede the
+     UNRESOLVED one; do not overwrite it).
 
 **Acceptance gate (frozen pre-registration — ALL must pass):**
 - 95% CI for paired C2-B1 difference excludes zero in the improving direction.
@@ -147,9 +135,8 @@ python3 -c "import json; e=json.load(open('research_state/session_20261205T09453
 - >=5 instruments (336 post-unification) and >=3 non-overlapping 30-day blocks (10).
 - No unresolved leakage/source/label/timestamp defects.
 - Bootstrap replicates >=2000.
-- **Recompute and eval point estimates agree within tolerance (CURRENTLY FAILING —
-  +2.96% vs +5.56% after sample unification; root cause identified = sample mismatch,
-  FIX APPLIED but residual magnitude gap remains UNRESOLVED).**
+- **Recompute and eval point estimates agree within tolerance (CURRENTLY UNKNOWN —
+  must run fixed recompute script first).**
 
 **DO NOT**: re-run terminal campaigns; threshold-shop; relabel exploratory as
 confirmatory; reopen the sealed holdout (2026-05..2026-10); build a risk overlay;
@@ -171,10 +158,9 @@ reduce bootstrap reps below 2000; revert the sign fix; run the eval script direc
   `*_recompute_pointest_reconciliation_*.json` (eval-vs-recompute). Maintain this
   pattern; add a dated `_unified_` reconciliation artifact when the sample is unified.
 - **Signal (corrected, UNREPRODUCED)**: eval C2 C-index 0.662 vs B1 0.627 (+5.56%)
-  but C2 log-loss 0.343 vs B1 0.225 (worse calibration); recompute (post-unification)
-  C2 0.643 vs B1 0.625 (+2.96%, above floor but not matching eval). The disagreement
-  is the current dominant uncertainty; sample-unification fix is applied but residual
-  magnitude gap persists.
+  but C2 log-loss 0.343 vs B1 0.225 (worse calibration); recompute JSON is STALE
+  (pre-unification, shows C2 WORSE). The fixed recompute script must be run to
+  resolve the true unified-sample result.
 - **State hygiene (secondary)**: `research_state/` has ~657 entries (97 `session_*`
   dirs) vs soft cap 500 — prune stale non-session artifacts (many superseded
   `tracka_fwd_vol_panel_*.parquet` / `tracka_vol_fullhist_panel_*.parquet`) when
@@ -183,22 +169,17 @@ reduce bootstrap reps below 2000; revert the sign fix; run the eval script direc
 
 ---
 
-**Next agent: the corrected 2000-rep eval bootstrap is DONE (verdict PASS,
-PROVISIONAL). The independent recompute DISAGREES in magnitude (+2.96% vs +5.56%
-post-unification), so the headline is UNREPRODUCED. Root cause PINPOINTED and FIX
-APPLIED: both implementations now run on identical 336-coin / 1,671,494-row panel
-(global dropna before block split). Residual magnitude gap remains (+2.96% vs +5.56%,
-not within 0.5% tolerance); L2 and ddof checked with no effect. 2000-rep recompute
-bootstrap is RUNNING in background (process `bgp_24951e9cb001S30W3VKkymYTLh`) — await
-completion, verify point estimates, then ISSUE THE HONEST VERDICT (PASS only if
-reproduced within tolerance and materiality robust; else NOT_SUPPORTED/INCONCLUSIVE).
-Report CI, materiality, Holm p, and the calibration degradation. Do not defer, do not
-reduce reps, do not revert the sign fix, do not run the eval directly, do not reopen
-the holdout. The data and protocol are frozen — finishing the reconciliation is the
-only remaining heavy work.**
+**Next agent: the fixed recompute script exists with sample-unification + sign fix,
+but the JSON on disk is STALE (pre-unification, 341 coins, C2 worse than B1). The
+background bootstrap process is DEAD. You MUST run the fixed recompute script to
+produce unified-sample point estimates + 2000-rep bootstrap, then ISSUE THE HONEST
+VERDICT (PASS only if reproduced within tolerance and materiality robust; else
+NOT_SUPPORTED/INCONCLUSIVE). Report CI, materiality, Holm p, and the calibration
+degradation. Do not defer, do not reduce reps, do not revert the sign fix, do not
+run the eval directly, do not reopen the holdout. The data and protocol are frozen
+— finishing the reconciliation is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T03:08:23Z
+**Timestamp**: 2026-12-06T03:10:42Z
 **Session**: `session_20261205T094534Z` (eval bootstrap DONE 2000/2000 PASS PROVISIONAL;
-recompute sample-unification FIX APPLIED + point estimates run +2.96%; 2000-rep
-recompute bootstrap RUNNING in background; reconciliation UNRESOLVED — recompute
-+2.96% vs eval +5.56%, not within tolerance)
+recompute script FIXED with sample-unification + sign fix; JSON STALE — must rerun
+script to produce unified-sample results + 2000-rep bootstrap; verdict PENDING)
