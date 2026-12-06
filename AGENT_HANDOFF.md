@@ -1,9 +1,9 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T06:00:51Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T06:01:21Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
 > other handoff file appears at the repo root, archive it and treat THIS file as the
-> only source of truth. Root handoff hygiene verified 2026-12-06T05:59:06Z: the only
+> only source of truth. Root handoff hygiene verified 2026-12-06T06:00:30Z: the only
 > root handoff file is `AGENT_HANDOFF.md`; root `research_state/*.md+*.json` count = 492/500.
 
 ## PROJECT STATE SNAPSHOT
@@ -64,7 +64,7 @@ code **descended** the log-likelihood. Consequences (all verified empirically):
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T06:00:51Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T06:01:21Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done and
@@ -196,7 +196,7 @@ degradation. Do not defer, do not reduce reps, do not revert the sign fix, do no
 the eval directly, do not reopen the holdout. The data and protocol are frozen —
 finishing the reconciliation + verdict is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T06:00:51Z
+**Timestamp**: 2026-12-06T06:01:21Z
 **Session**: `session_20261205T094534Z` (recompute 2000-rep bootstrap DONE 2026-12-06T05:51:59Z,
 `has bootstrap=True`, `all_checks_match=True`, n=2000, experiment_id PATCHED = campaign_id;
 handoff gate GREEN exit 0 reason=OK; test_tracka_hardening_143 GREEN 80 tests; eval schema
