@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T00:34:14Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T01:09:39Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -53,8 +53,8 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
    - background_process id `bgp_248a916ca001iLuLpqz0afzXcL`, **status: ready, lifetime: persistent**
    - parent PID **48251**, workers **48290-48293** — all **ALIVE**, ~94% CPU each,
      ~29 min CPU over ~31 min elapsed at 00:34:14Z (genuinely computing, NOT stalled).
-   - **Progress: 500/2000 reps (25%)**; measured **~26.6 reps/min**; **ETA ~56 min**
-     (≈ 01:30 UTC) for the remaining 1500 reps.
+   - **Progress: 1500/2000 reps (75%)**; measured **~26.6 reps/min**; **ETA ~19 min**
+     (≈ 01:28 UTC) for the remaining 500 reps.
    - NOTE on apparent "stale" checkpoint: `chunksize = 1500//16 = 93`, so results return
      in coarse ~14-min batches. A checkpoint mtime that lags is EXPECTED, not a stall —
      confirm liveness with `ps` (workers R at ~94% CPU), not just the checkpoint mtime.
@@ -151,8 +151,8 @@ need sealed-holdout data.
 
 **Next agent: the CORRECTED (sign-fixed, valid MLE) >=2000-rep bootstrap is RUNNING as a
 PERSISTENT background process (id `bgp_248a916ca001iLuLpqz0afzXcL`, PID 48251 + workers
-48290-48293 confirmed ALIVE at 2026-12-06T00:34:14Z, ~26.6 reps/min) and checkpointed at
-500/2000 (ETA ~56 min). Check `done`; if <2000 and the process died, RE-INVOKE the same
+48290-48293 confirmed ALIVE at 2026-12-06T01:09:39Z, ~26.6 reps/min) and checkpointed at
+1500/2000 (ETA ~19 min). Check `done`; if <2000 and the process died, RE-INVOKE the same
 resume command (do not restart, do not reduce reps, do not revert the sign fix, do not
 create a new campaign) until done==2000, then verify the eval JSON/MD has a non-NaN
 >=2000-rep bootstrap CI, Holm-adjusted p-values, and an explicit PASS/FAIL gate verdict.
@@ -160,5 +160,5 @@ Then apply the same sign fix (lines 254-255) to the recompute and re-run so it a
 Report PASS/FAIL with CI, materiality, and Holm p-values. Do not defer. The data is frozen,
 the protocol is frozen — finishing the corrected bootstrap is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T00:34:14Z
+**Timestamp**: 2026-12-06T01:09:39Z
 **Session**: `session_20261205T094534Z` (corrected resumable runner, persistent bg id `bgp_248a916ca001iLuLpqz0afzXcL`, PID 48251)
