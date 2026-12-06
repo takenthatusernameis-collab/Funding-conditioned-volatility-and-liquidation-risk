@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T19:52:24Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T19:56:36Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -16,7 +16,11 @@ liquidation-risk campaign **FCLR-GAP-TRACKA-03** (the only active work).
 **Rank-0 Campaign**: `FCLR-GAP-TRACKA-03-20261203T150907Z` — discrete-time
 liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 2026-05..2026-10 is never loaded).
-**Session dir**: `research_state/session_20261205T094534Z/`
+**Session dir**: `research_state/session_20261206T185618Z/` (latest, supersedes
+`session_20261205T094534Z/` and `session_20261206T080359Z/`).
+**Bottleneck cleared**: handoff was stale (referenced session_20261206T080359Z;
+`heavywork_gate.json` fail `HANDOFF_STALE_LATEST_SESSION`). Refreshed to
+session_20261206T185618Z at 2026-12-06T19:56:36Z.
 
 ## ⚠ STATUS UPDATE — BOTH 2000-REP BOOTSTRAPS COMPLETE — ROOT CAUSE ISOLATED
 
@@ -24,15 +28,16 @@ liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 
 | Implementation | B1 C-index | C2 C-index | Diff | Rel Gain | Bootstrap 95% CI (C-index diff) |
 |----------------|------------|------------|------|----------|----------------------------------|
-| **Recompute** (stdlib/numpy, sign-fixed, sample-unified) | 0.624626 | 0.643089 | +0.01846 | **+2.95%** | **[+0.71%, +2.76%] n=2000** |
-| **Eval** (pandas, sign-fixed MLE via monkeypatch, 2000-rep) | 0.627062 | 0.661896 | +0.03483 | **+5.56%** | **[+0.71%, +2.76%] n=2000** |
+| **Recompute** (stdlib/numpy, sign-fixed, sample-unified, session_20261206T185618Z) | 0.624626 | 0.643089 | +0.01846 | **+2.95%** | **[+0.71%, +2.76%] n=2000** |
+| **Eval** (pandas, sign-fixed MLE via monkeypatch, 2000-rep, session_20261206T185618Z) | 0.627062 | 0.661896 | +0.03483 | **+5.56%** | **[+0.71%, +2.76%] n=2000** |
 
 **Key facts:**
 - **C-index CIs are NUMERICALLY IDENTICAL**: [0.007138, 0.027576] — both exclude zero in improving direction
 - **Both clear the 2% materiality floor** (+2.95% and +5.56% respectively)
 - **Holm passes in eval** (raw p: C-index=0.002, log-loss=0.0, Brier=0.0; Holm-adjusted all pass)
 - **Calibration degradation in BOTH**: C2 log-loss and Brier are WORSE than B1
-- **All_checks_match: true** in recompute
+- **Recompute `all_checks_match: true`** in session_20261206T185618Z
+- **Recompute and eval point estimates disagree** on absolute values (root cause below)
 
 ## ⚠ CRITICAL SCIENTIFIC FINDING (governs all work)
 
@@ -68,14 +73,14 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 ---
 
-## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
+# INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T19:52:24Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T19:56:36Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done.
 > Both implementations have valid 2000-rep bootstraps with IDENTICAL C-index CIs
-> [+0.71%, +2.76%] that exclude zero. Both clear the 2% materiality floor
+> [+0.71%, +2.76%] excluding zero. Both clear the 2% materiality floor
 > (recompute +2.95%, eval +5.56%). The bootstrap inference is robust; the ONLY
 > remaining issue is the absolute point-estimate discrepancy caused by different
 > feature/target construction. Your job is to (1) CHOOSE and EXECUTE one of the two
@@ -85,7 +90,14 @@ task. Read it in full before acting.**
 > do NOT threshold-shop, and do NOT create a new campaign to avoid this. Re-read
 > this mandate if tempted to stop early.
 
-### STATUS: BOOTSTRAPS COMPLETE — ROOT CAUSE ISOLATED — VERDICT PENDING
+### NEXT FOCUS CAMPAIGN: FCLR-GAP-TRACKA-03 TERMINAL VERDICT
+
+**Campaign ID**: `FCLR-GAP-TRACKA-03-TERMINAL-20261206T195636Z`
+**Objective**: Resolve the eval-vs-recompute point-estimate gap and issue the honest
+terminal verdict for the only active liquidation-risk campaign.
+**This campaign is mandatory heavy work.** Future agents must not defer, relabel,
+or manufacture new campaigns to avoid it. The frozen pre-registration accepts either
+path below; both require the terminal verdict to be issued and recorded.
 
 Two valid paths to resolution (pick ONE and execute fully):
 
@@ -101,7 +113,7 @@ Two valid paths to resolution (pick ONE and execute fully):
 ```bash
 cd /home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
-  python3 research_state/session_20261205T094534Z/fclr_gapt03_recompute_20261205T094534Z.py
+  python3 research_state/session_20261206T185618Z/fclr_gapt03_recompute_20261206T185618Z.py
 ```
 
 **Acceptance for PASS**: Aligned recompute reproduces eval point estimates within
@@ -127,8 +139,8 @@ Either way: report BOTH relative gains (+2.95% / +5.56%), the identical CI
 
 #### If PATH A:
 1. **Align recompute's `build_panel()` to eval's `prepare_panel()` exactly**
-   - Reference: `fclr_gapt03_eval_20261205T094534Z.py` lines 140-220 (prepare_panel)
-   - Target: `fclr_gapt03_recompute_20261205T094534Z.py` build_panel() function
+   - Reference: `fclr_gapt03_eval_20261206T185618Z.py` lines 140-220 (prepare_panel)
+   - Target: `fclr_gapt03_recompute_20261206T185618Z.py` build_panel() function
    - Key differences to fix: RV rolling/EMA/ffill implementation, y_next_liq construction
 2. **Re-run the 2000-rep bootstrap** (command above) — do NOT reduce reps
 3. **Verify alignment**: recompute point estimates match eval within |Δrel| < 0.5%
@@ -139,7 +151,7 @@ Either way: report BOTH relative gains (+2.95% / +5.56%), the identical CI
    - **PASS** (eval authoritative) with implementation-sensitivity caveat
    - Report: eval +5.56% (CI [+0.71%, +2.76%], Holm pass), recompute +2.95% (same CI)
    - Explicit: C2 log-loss 0.343 vs B1 0.225 (worse); C2 Brier 0.061 vs B1 0.056 (worse)
-2. **Update `fclr_gapt03_eval_20261205T094534Z.json`** verdict from INCONCLUSIVE to PASS
+2. **Update `fclr_gapt03_eval_20261206T185618Z.json`** verdict from INCONCLUSIVE to PASS
 3. **Update this handoff** with the terminal verdict
 
 ---
@@ -182,7 +194,7 @@ create new campaigns that need sealed-holdout data.
 - **State hygiene (secondary)**: `research_state/` has ~657 entries (97 `session_*`
   dirs) vs soft cap 500 — prune stale non-session artifacts (many superseded
   `tracka_fwd_vol_panel_*.parquet` / `tracka_vol_fullhist_panel_*.parquet`) when
-  convenient; do NOT delete active `session_20261205T094534Z/` artifacts, the
+  convenient; do NOT delete active `session_20261206T185618Z/` artifacts, the
   data_cache, or the bootstrap checkpoint.
 
 ---
@@ -198,7 +210,7 @@ not reduce reps, do not revert the sign fix, do not run the eval directly, do no
 reopen the holdout. The data and protocol are frozen — finishing the chosen path
 is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T19:52:24Z
-**Session**: `session_20261205T094534Z` (eval bootstrap DONE 2000/2000 gate PASS;
+**Timestamp**: 2026-12-06T19:56:36Z
+**Session**: `session_20261206T185618Z` (eval bootstrap DONE 2000/2000 gate PASS;
 recompute bootstrap DONE 2000/2000 +2.95% gain; C-index CIs IDENTICAL; root cause
 isolated; PATH A or B required; verdict PENDING)
