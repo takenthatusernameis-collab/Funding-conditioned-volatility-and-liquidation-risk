@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T13:41:19Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T13:44:38Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > / `INITIAL_TASK_MESSAGE_*.md` / `NEXT_SESSION_TASK_*.md` snapshots are archived under
@@ -22,7 +22,7 @@ liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 2026-05..2026-10 is never loaded).
 **Session dir**: `research_state/session_20261205T094534Z/`
 
-## ✅ STATUS — ROOT CAUSE CORRECTED (2026-12-06T13:41:19Z); VERDICT STILL PENDING
+## ✅ STATUS — ROOT CAUSE CORRECTED (2026-12-06T13:44:38Z); VERDICT STILL PENDING
 
 The previous handoff (13:37:42Z) claimed the eval-vs-recompute gap was a **sample /
 feature+target construction divergence** proven by a per-fold diagnostic showing
@@ -41,7 +41,7 @@ scripts this session:
 - Full panel: eval `build_panel()` = **336 coins / 1,671,494 rows**; recompute full =
   **336 coins / 1,671,494 rows**. Identical.
 
-### Evidence snapshot (verified 2026-12-06T13:41:19Z)
+### Evidence snapshot (verified 2026-12-06T13:44:38Z)
 
 - **Eval** (`fclr_gapt03_eval_20261205T094534Z.json`, frozen prereg, correct sign):
   B1 C-index 0.627062 / C2 0.661896 / **diff +0.034834 = +5.555%**, gate **PASS**,
@@ -92,7 +92,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 ## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T13:41:19Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T13:44:38Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done. The
@@ -184,7 +184,7 @@ create new campaigns that need sealed-holdout data.
 
 ## NEXT FOCUS CAMPAIGN (so future agents can never avoid heavy work)
 
-**Campaign ID: `FCLR-GAP-TRACKA-03-CLOSURE-20261206T134119Z`** (continuation of the only
+**Campaign ID: `FCLR-GAP-TRACKA-03-CLOSURE-20261206T134438Z`** (continuation of the only
 rank-0 liquidation-risk campaign; NOT a new data campaign, NOT a holdout campaign).
 
 **Definition of Done — a session FAILS if any box is unchecked:**
@@ -212,7 +212,7 @@ to a new campaign" is explicitly forbidden.
 
 | Bottleneck | Removal |
 |---|---|
-| **"19-vs-172 coin / y_mean divergence proves sample-construction difference"** (prev handoff headline) | CORRECTED 2026-12-06T13:41:19Z. It was a positional-mask bug in the per-fold diagnostic (`panel[mask]` on coin-sorted panel vs coin_hour-sorted masks). Correct application: identical coins (172/173/174/178) and identical y_mean. Do NOT chase a phantom sample-construction problem. |
+| **"19-vs-172 coin / y_mean divergence proves sample-construction difference"** (prev handoff headline) | CORRECTED 2026-12-06T13:44:38Z. It was a positional-mask bug in the per-fold diagnostic (`panel[mask]` on coin-sorted panel vs coin_hour-sorted masks). Correct application: identical coins (172/173/174/178) and identical y_mean. Do NOT chase a phantom sample-construction problem. |
 | Per-fold diagnostic `..._130000Z.{py,json}` `eval_rows_full`/`per_fold` coin & y_mean fields | KNOWN-BUGGY. Fix per Action 1; write a NEW `_unified_` artifact; preserve the old one. |
 | "Recompute JSON may be stale (pre-sign-fix)" | WITHDRAWN. Re-ran 2026-12-06: reproduces the live JSON exactly (correct sign, +2.95%, 2000-rep bootstrap). |
 | Old reconciliation `+1.94% / 1,728,195 rows / 341 coins` (UNRESOLVED) | SUPERSEDED. Post-dropna recompute = 1,671,494 / 336 = eval. Cite `..._unified_20261206T125819Z.json`. |
@@ -257,7 +257,7 @@ degradation. Do not defer, do not reduce reps, do not revert the sign fix, do no
 eval directly, do not reopen the holdout. The data and protocol are frozen — finishing the
 corrected diagnostic + verdict is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T13:41:19Z
+**Timestamp**: 2026-12-06T13:44:38Z
 **Session**: `session_20261205T094534Z` (eval bootstrap DONE 2000/2000 gate PASS;
 recompute bootstrap DONE 2000/2000 +2.95% — reproduced 2026-12-06, NOT stale; sample
 IDENTICAL (336 coins / 1,671,494 rows; per-fold coins & y_mean match); C-index CIs
