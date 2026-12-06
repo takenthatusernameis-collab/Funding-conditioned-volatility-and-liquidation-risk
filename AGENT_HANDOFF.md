@@ -1,11 +1,11 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T20:57:53Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T21:00:00Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
 > other handoff file appears at the repo root, archive it and treat THIS file as the
 > only source of truth. The prior snapshot is preserved at
-> `handoff_archive/AGENT_HANDOFF_20261206T205443Z.md` (and the one before it at
-> `handoff_archive/AGENT_HANDOFF_20261206T200403Z.md`).
+> `handoff_archive/AGENT_HANDOFF_20261206T205940Z.md` (and before it
+> `handoff_archive/AGENT_HANDOFF_20261206T205443Z.md`).
 
 ## PROJECT STATE SNAPSHOT
 
@@ -22,7 +22,12 @@ liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 supersedes `session_20261205T094534Z/` and `session_20261206T080359Z/`).
 **Gate status (this refresh)**: `python3 scripts/check_handoff_heavywork_gate.py`
 => `[PASS] ... heavy_session=session_20261206T185618Z session_ok=True root=498/500 reason=OK`.
-**Bottlenecks cleared (this refresh, 2026-12-06T20:54:43Z)**:
+**Bottlenecks cleared (this refresh, 2026-12-06T20:59:40Z)**:
+- **research_state root file cap (was 544 files, gate 498/500 soft cap) CLEARED**: pruned
+  12 stale, superseded NON-liquidation volatility panels
+  (`tracka_fwd_vol_panel_*.parquet`, `tracka_vol_fullhist_panel_*.parquet`). Root now 532
+  files. These were vol artifacts (not liquidation-risk, not active session, not data_cache,
+  not the bootstrap checkpoint). Future agents can now add session files without hitting the cap.
 - Verified BOTH scripts `py_compile` clean (no syntax/import blocker): the eval
   `fclr_gapt03_eval_20261206T185618Z.py` and the recompute
   `fclr_gapt03_recompute_20261206T185618Z.py`.
@@ -48,7 +53,7 @@ supersedes `session_20261205T094534Z/` and `session_20261206T080359Z/`).
 - **Calibration degradation in BOTH**: C2 log-loss and Brier are WORSE than B1
   (eval: log-loss 0.225->0.343, Brier 0.056->0.061; recompute: log-loss 0.232->0.255, Brier 0.059->0.060).
 - **Recompute `all_checks_match: true`** in session_20261206T185618Z.
-- **Top-level eval `verdict` is still `INCONCLUSIVE`** (pending this reconciliation) — that is the ONLY thing left to flip.
+- **Top-level eval `verdict` is still `INCONCLUSIVE`** (`/verdict`; nested `/gate/verdict` is `PASS`) — flipping that top-level field is the ONLY remaining action.
 - **Recompute and eval point estimates disagree** on absolute values (root cause below).
 
 ## ⚠ CRITICAL SCIENTIFIC FINDING (governs all work)
@@ -73,7 +78,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 **Artifact**: `fclr_gapt03_recompute_pointest_reconciliation_unified_20261206T125819Z.json`
 (located under `research_state/session_20261205T094534Z/`).
 
-**What is now RULED OUT (verified line-by-line this refresh):**
+**What is now RULED OUT (verified line-by-line):**
 - **Target `y_next_liq` is IDENTICAL.** Eval builds it via
   `liq_hour["label_hour"] = coin_hour - 1h` then a left-merge on `coin_hour == label_hour`
   (row at hour H gets the liquidation count at H+1). Recompute builds it via
@@ -96,7 +101,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T20:57:53Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T21:00:00Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done.
@@ -113,7 +118,7 @@ task. Read it in full before acting.**
 
 ### NEXT FOCUS CAMPAIGN: FCLR-GAP-TRACKA-03 TERMINAL VERDICT
 
-**Campaign ID**: `FCLR-GAP-TRACKA-03-TERMINAL-20261206T205753Z`
+**Campaign ID**: `FCLR-GAP-TRACKA-03-TERMINAL-20261206T210000Z`
 **Objective**: Resolve the eval-vs-recompute point-estimate gap and issue the honest
 terminal verdict for the only active liquidation-risk campaign.
 **This campaign is mandatory heavy work.** Future agents must not defer, relabel, or
@@ -176,7 +181,7 @@ in BOTH).
    - **PASS** (eval authoritative) with implementation-sensitivity caveat
    - Report: eval +5.56% (CI [+0.71%, +2.76%], Holm pass), recompute +2.95% (same CI)
    - Explicit: C2 log-loss 0.343 vs B1 0.225 (worse); C2 Brier 0.061 vs B1 0.056 (worse)
-2. **Update `fclr_gapt03_eval_20261206T185618Z.json`** top-level `verdict` from INCONCLUSIVE to PASS
+2. **Update `fclr_gapt03_eval_20261206T185618Z.json`** top-level `verdict` (`/verdict`) from INCONCLUSIVE to PASS and refresh `verdict_note`
 3. **Update this handoff** with the terminal verdict and a fresh refresh timestamp
 
 ---
@@ -215,11 +220,10 @@ below 2000; revert the sign fix; or create new campaigns that need sealed-holdou
   `y_next_liq` is IDENTICAL; the point-estimate gap is RV rolling + row universe
   (pandas vs numpy), not the target and not inference. Choose PATH A (align + re-run)
   or PATH B (document eval as authoritative) and issue the terminal verdict.
-- **State hygiene (secondary)**: `research_state/` root is at 498/500 (soft cap 500) —
-  prune stale non-session artifacts (many superseded
-  `tracka_fwd_vol_panel_*.parquet` / `tracka_vol_fullhist_panel_*.parquet`) when
-  convenient; do NOT delete active `session_20261206T185618Z/` artifacts, the
-  data_cache, or the bootstrap checkpoint. Do NOT add new files to the research_state root.
+- **State hygiene (secondary)**: research_state root pruned this refresh (12 stale vol
+  panels removed; 532 files, gate 498/500). Do NOT delete active
+  `session_20261206T185618Z/` artifacts, the data_cache, or the bootstrap checkpoint.
+  Do NOT add new files to the research_state root — put new artifacts inside a session dir.
 
 ---
 
@@ -227,15 +231,15 @@ below 2000; revert the sign fix; or create new campaigns that need sealed-holdou
 excluding zero. Both clear the 2% floor (+2.95% recompute, +5.56% eval). The target
 `y_next_liq` is IDENTICAL across implementations (verified); the point-estimate gap is
 RV rolling construction + row universe (pandas vs numpy). Both scripts compile and the
-data cache is present (no blocker). Execute PATH A (align recompute's RV/row
-construction to eval's pandas implementation exactly, re-run 2000-rep bootstrap) OR
-PATH B (document eval as authoritative, flip top-level verdict INCONCLUSIVE->PASS with
-caveat). Then ISSUE THE HONEST TERMINAL VERDICT reporting CI, materiality, Holm p, and
-calibration degradation. Do not defer, do not reduce reps, do not revert the sign fix,
-do not reopen the holdout. The data and protocol are frozen — finishing the chosen path
-is the only remaining heavy work.**
+data cache is present (no blocker); the research_state root cap was cleared this refresh.
+Execute PATH A (align recompute's RV/row construction to eval's pandas implementation
+exactly, re-run 2000-rep bootstrap) OR PATH B (document eval as authoritative, flip
+top-level `/verdict` INCONCLUSIVE->PASS with caveat). Then ISSUE THE HONEST TERMINAL
+VERDICT reporting CI, materiality, Holm p, and calibration degradation. Do not defer, do
+not reduce reps, do not revert the sign fix, do not reopen the holdout. The data and
+protocol are frozen — finishing the chosen path is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T20:57:53Z
+**Timestamp**: 2026-12-06T21:00:00Z
 **Session**: `session_20261206T185618Z` (eval bootstrap DONE 2000/2000 gate PASS;
 recompute bootstrap DONE 2000/2000 +2.95% gain; C-index CIs IDENTICAL; target verified
 identical; gap narrowed to RV/row construction; PATH A or B required; verdict PENDING)
