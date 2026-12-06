@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T01:10:30Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T01:13:23Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -40,7 +40,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
   floor), but C2 is worse-calibrated (higher log-loss/Brier). The decisive >=2000-rep
   bootstrap on the CORRECTED estimator decides the gate.
 
-## BOTTLENECK REMOVAL — VERIFIED LIVE STATE (2026-12-06T01:11:09Z)
+## BOTTLENECK REMOVAL — VERIFIED LIVE STATE (2026-12-06T01:13:23Z)
 
 1. **Sign-bug fixed** in a resumable runner; frozen eval script left untouched:
    `research_state/session_20261205T094534Z/fclr_gapt03_bootstrap_resume_20261205T094534Z.py`
@@ -64,12 +64,12 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 ## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T01:11:09Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T01:13:23Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The only remaining work is the
 > >=2000-rep block bootstrap on the frozen dev panel, on the CORRECTED (valid) estimator.
-> It is heavy (~56 min remaining) and MANDATORY. Do NOT defer, do NOT reduce reps below
+> It is heavy (~56 min total) and MANDATORY. Do NOT defer, do NOT reduce reps below
 > 2000, do NOT skip the bootstrap "for runtime", do NOT declare the campaign terminal
 > without a valid non-NaN >=2000-rep bootstrap CI + Holm p-values, and do NOT create a new
 > campaign to avoid this. The estimator bug is FIXED and the run is resumable and ALIVE —
@@ -150,7 +150,7 @@ need sealed-holdout data.
 
 **Next agent: the CORRECTED (sign-fixed, valid MLE) >=2000-rep bootstrap is RUNNING as a
 PERSISTENT background process (id `bgp_248a916ca001iLuLpqz0afzXcL`, PID 48234 + workers
-confirmed ALIVE at 2026-12-06T01:11:09Z, 26.8 reps/min, 1500/2000 done) and checkpointed at
+confirmed ALIVE at 2026-12-06T01:13:23Z, ~94% CPU each, 1500/2000 done) and checkpointed at
 1500/2000 (ETA ~19 min). Check `done`; if <2000 and the process died, RE-INVOKE the same
 resume command (do not restart, do not reduce reps, do not revert the sign fix, do not
 create a new campaign) until done==2000, then verify the eval JSON/MD has a non-NaN
@@ -159,5 +159,5 @@ Then apply the same sign fix (lines 254-255) to the recompute and re-run so it a
 Report PASS/FAIL with CI, materiality, and Holm p-values. Do not defer. The data is frozen,
 the protocol is frozen — finishing the corrected bootstrap is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T01:11:09Z
-**Session**: `session_20261205T094534Z` (corrected resumable runner, persistent bg id `bgp_248a916ca001iLuLpqz0afzXcL`, PID 48234, workers alive at 26.8 reps/min, 1500/2000 done)
+**Timestamp**: 2026-12-06T01:13:23Z
+**Session**: `session_20261205T094534Z` (corrected resumable runner, persistent bg id `bgp_248a916ca001iLuLpqz0afzXcL`, PID 48234, workers alive at ~94% CPU each, 1500/2000 done)
