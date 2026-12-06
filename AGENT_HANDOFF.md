@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T20:54:43Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T20:56:47Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -96,7 +96,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T20:54:43Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T20:56:47Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done.
@@ -113,7 +113,7 @@ task. Read it in full before acting.**
 
 ### NEXT FOCUS CAMPAIGN: FCLR-GAP-TRACKA-03 TERMINAL VERDICT
 
-**Campaign ID**: `FCLR-GAP-TRACKA-03-TERMINAL-20261206T205443Z`
+**Campaign ID**: `FCLR-GAP-TRACKA-03-TERMINAL-20261206T205647Z`
 **Objective**: Resolve the eval-vs-recompute point-estimate gap and issue the honest
 terminal verdict for the only active liquidation-risk campaign.
 **This campaign is mandatory heavy work.** Future agents must not defer, relabel, or
@@ -235,7 +235,7 @@ calibration degradation. Do not defer, do not reduce reps, do not revert the sig
 do not reopen the holdout. The data and protocol are frozen — finishing the chosen path
 is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T20:54:43Z
+**Timestamp**: 2026-12-06T20:56:47Z
 **Session**: `session_20261206T185618Z` (eval bootstrap DONE 2000/2000 gate PASS;
 recompute bootstrap DONE 2000/2000 +2.95% gain; C-index CIs IDENTICAL; target verified
 identical; gap narrowed to RV/row construction; both scripts compile; PATH A or B
