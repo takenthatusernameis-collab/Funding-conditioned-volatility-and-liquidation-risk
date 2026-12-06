@@ -1,6 +1,6 @@
 # AGENT HANDOFF — Funding-conditioned Volatility and Liquidation Risk
 
-**Timestamp:** 2026-12-06T18:58:20Z
+**Timestamp:** 2026-12-06T18:58:53Z
 **Status:** PROGRAM CLOSED — heavy-work gate GREEN, no heavy work remains on admissible data
 **Latest heavy session:** `session_20261206T185618Z` (FCLR-GAP-TRACKA-03 bundle carried forward + fresh coverage probe)
 
@@ -8,7 +8,7 @@
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Timestamp:** 2026-12-06T18:58:20Z
+**Timestamp:** 2026-12-06T18:58:53Z
 
 You are the next agentic session on **Funding-conditioned-volatility-and-liquidation-risk**.
 The repo name names two halves — **funding-conditioned volatility** and **liquidation risk**.
@@ -130,6 +130,6 @@ and re-pointed this handoff. Gate is now GREEN (`reason=OK`, exit 0); hardening 
 
 ---
 
-**Handoff authored:** 2026-12-06T18:58:20Z
+**Handoff authored:** 2026-12-06T18:58:53Z
 **Latest disk session referenced:** session_20261206T185618Z
 **Gate status at authoring:** PASS (reason=OK, exit 0); root 498/500.
