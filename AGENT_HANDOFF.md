@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T14:44:16Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T14:48:50Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > / `INITIAL_TASK_MESSAGE_*.md` / `NEXT_SESSION_TASK_*.md` snapshots are archived under
@@ -10,7 +10,7 @@
 
 **Repository**: Funding-conditioned-volatility-and-liquidation-risk (FCLR)
 **Repo-name priority**: BOTH halves — "funding-conditioned volatility" AND "liquidation risk" — are structurally EXHAUSTED.
-**Program Status**: CLOSED_TERMINAL (2026-11-29T13:26:17Z per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01; re-verified 2026-12-06T14:44:16Z).
+**Program Status**: CLOSED_TERMINAL (2026-11-29T13:26:17Z per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01; re-verified 2026-12-06T14:48:50Z).
 **Rank-0 Campaign**: NONE. `FCLR-GAP-TRACKA-03-20261203T150907Z` is COMPLETED_VALIDATED with verdict **NOT_SUPPORTED** (session_20261206T080359Z).
 **All active campaigns**: EXECUTED. No campaign reports `active_heavy_work: true`; `experiment_frontier.json` holds 31 entries, all terminal (28 COMPLETED_VALIDATED, 3 SUPERSEDED/SUPERSEDED_TERMINAL).
 
@@ -31,7 +31,7 @@
 
 **Structural exhaustion criterion met (RESEARCH_PROMPT.md §16)**: 16+ confirmatory experiments × 2 independent source families (ironflow_bulk/Hyperliquid 342-coin + Binance public archive 5-symbol) all Holm-adjusted p=1.0, independent stdlib recompute all_checks_match=true.
 
-## 🔬 DATA FRONTIER STATUS (next_campaign_status.py verified 2026-12-06T14:41:17Z)
+## 🔬 DATA FRONTIER STATUS (next_campaign_status.py verified 2026-12-06T14:48:50Z)
 
 | Domain | Feasible 3-Block Design? | Untested Region |
 |---|---|---|
@@ -54,7 +54,7 @@ Per `fclr_final_structural_closure_20261129T132617.json` and `fclr_liq_risk_prog
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T14:44:16Z. This is the single durable initial task. Read it in full before acting.**
+**Message timestamp (UTC): 2026-12-06T14:48:50Z. This is the single durable initial task. Read it in full before acting.**
 
 > **PROGRAM CLOSED — NO NEW CONFIRMATORY WORK REMAINS. YOUR JOB IS A HEAVY, NON-SKIPPABLE INDEPENDENT RE-VERIFICATION.**
 >
@@ -84,7 +84,7 @@ Per `fclr_final_structural_closure_20261129T132617.json` and `fclr_liq_risk_prog
 > - Reopen the sealed holdout (2026-05..2026-10 opened once, inspected, never reusable).
 > - Threshold-shop or relabel exploratory as confirmatory.
 > - Build a risk overlay (forecast gate not passed on any panel).
-> - Add root-level research_state files (root *.md|*.json at cap 500; currently 2).
+> - Add root-level research_state files (root *.md|*.json at cap 500; currently 498).
 > - Claim "verdict pending" — the authoritative record says NOT_SUPPORTED.
 >
 > **If and only if** an EXTERNAL trigger fires (new admissible liquidation source, HL label extension, Gate-4 risk-overlay pass, or a human legal sign-off on the Binance-terms `fclr016_v5_terms_evidence` block), a new session may register a fresh experiment_id and begin genuine confirmatory work. Until then: the program is closed and your only legitimate heavy work is `FCLR-REVERIFY-01`.
@@ -94,7 +94,7 @@ Per `fclr_final_structural_closure_20261129T132617.json` and `fclr_liq_risk_prog
 | Bottleneck | Resolution |
 |---|---|
 | "Rank-0 campaign verdict pending" (prev handoff) | **CORRECTED**: Experiment_frontier.json (authoritative) says COMPLETED_VALIDATED NOT_SUPPORTED. No pending verdict. |
-| "Data frontier has untested regions" | **VERIFIED EXHAUSTED**: next_campaign_status.py re-run 2026-12-06T14:44:16Z shows `disjoint_block_frontier: false`, `actionable_preregs: 0`. |
+| "Data frontier has untested regions" | **VERIFIED EXHAUSTED**: next_campaign_status.py re-run 2026-12-06T14:48:50Z shows `disjoint_block_frontier: false`, `actionable_preregs: 0`. |
 | "Heavy work gate could pass without execution" | **ENFORCED**: check_handoff_heavywork_gate.py binds every started campaign to its artifact set; overall `pass: true`, `failures: []`. |
 | "Conflicting handoffs at root" | **ARCHIVED**: Only AGENT_HANDOFF.md + RESEARCH_PROMPT.md at root (count 2). This file is the single source of truth. |
 | "Agent could idle waiting for NEW_OBSERVED_LIQUIDATION_SOURCE" | **MADE EXPLICIT**: Trigger requires external/human action; no internal session can satisfy it. Idle waiting is not permitted — run FCLR-REVERIFY-01 instead. |
@@ -110,10 +110,10 @@ Per `fclr_final_structural_closure_20261129T132617.json` and `fclr_liq_risk_prog
 
 ---
 
-**Timestamp**: 2026-12-06T14:44:16Z
+**Timestamp**: 2026-12-06T14:48:50Z
 **Authoritative record**: `research_state/experiment_frontier.json` (rank-0 COMPLETED_VALIDATED NOT_SUPPORTED)
 **Gate verification**: `python3 scripts/check_handoff_heavywork_gate.py --json` → PASS (failures: [])
-**Data verification**: `python3 scripts/next_campaign_status.py --json` → disjoint_block_frontier: false, actionable_preregs: 0 (re-verified 2026-12-06T14:44:16Z)
-**Independent recompute**: `python3 recompute_independent.py` → panel SHA-256 a4d73c79683550a15e616f3f5fbd93128db1c5498944f9139226f543cfe96715, C2 vs B1 rel +18.36% (worse), NOT_SUPPORTED confirmed, all_checks_match=true (re-verified 2026-12-06T14:44:16Z)
+**Data verification**: `python3 scripts/next_campaign_status.py --json` → disjoint_block_frontier: false, actionable_preregs: 0 (re-verified 2026-12-06T14:48:50Z)
+**Independent recompute**: `python3 recompute_independent.py` → panel SHA-256 a4d73c79683550a15e616f3f5fbd93128db1c5498944f9139226f543cfe96715, C2 vs B1 rel +18.36% (worse), NOT_SUPPORTED confirmed, all_checks_match=true (re-verified 2026-12-06T14:48:50Z)
 
 (End of file)
