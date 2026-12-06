@@ -25,7 +25,7 @@ import pandas as pd
 
 REPO = Path(__file__).resolve().parents[2]
 CACHE = REPO / "research_state" / "data_cache" / "ironflow_bulk"
-SESSION_UTC = "20261205T094534Z"
+SESSION_UTC = "20261206T215938Z"
 DEV_MONTHS = [
     "2025-06", "2025-07", "2025-08", "2025-09", "2025-10",
     "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04",
@@ -106,117 +106,113 @@ def rolling_sum_vec(x: np.ndarray, w: int) -> np.ndarray:
 
 
 def build_panel(data: dict):
+    """Build the coin-hour panel from dev months only.
+
+    Mirrors eval's prepare_panel() exactly: pandas groupby rolling for RV
+    features, left-merge funding on exact coin_hour, left-merge next-hour liq,
+    then dropna on feature_cols + y. The resulting panel is converted to the
+    numpy structured array consumed by the downstream (independent) recompute
+    path so the two implementations share one row universe / feature build.
+    """
     c_ts, c_coin, c_close, c_mc = data["c_ts"], data["c_coin"], data["c_close"], data["c_mc"]
     f_ts, f_coin, f_rate, f_prem = data["f_ts"], data["f_coin"], data["f_rate"], data["f_prem"]
     l_ts, l_market = data["l_ts"], data["l_market"]
 
-    perp = c_mc == "perp"
-    c_ts, c_coin, c_close = c_ts[perp], c_coin[perp], c_close[perp]
+    # Candles -> DataFrame
+    candles = pd.DataFrame({
+        "timestamp": c_ts,
+        "coin": c_coin,
+        "close": c_close.astype(np.float64),
+        "market_class": c_mc,
+    })
+    candles = candles[candles["market_class"] == "perp"].copy()
+    candles["coin_hour"] = candles["timestamp"].dt.floor("h")
 
-    coins = np.unique(c_coin)
+    # Funding -> DataFrame
+    funding = pd.DataFrame({
+        "timestamp": f_ts,
+        "coin": f_coin,
+        "funding_rate": f_rate.astype(np.float64),
+        "premium": f_prem.astype(np.float64),
+    })
+    funding["coin_hour"] = funding["timestamp"].dt.floor("h")
+
+    # Liquidations -> DataFrame
+    liq = pd.DataFrame({
+        "timestamp": l_ts,
+        "market": l_market,
+    })
+    liq["coin"] = liq["market"].str.replace("-PERP", "", regex=False)
+    liq["coin_hour"] = liq["timestamp"].dt.floor("h")
+
+    # ---------- Features ----------
+    candles = candles.sort_values(["coin", "coin_hour"]).reset_index(drop=True)
+    candles["log_ret"] = np.log(candles["close"]).groupby(candles["coin"]).diff()
+    sq = candles["log_ret"].pow(2)
+    candles["rv1h"] = sq.groupby(candles["coin"]).rolling(1).sum().reset_index(level=0, drop=True).values
+    candles["rv24h"] = sq.groupby(candles["coin"]).rolling(24).sum().reset_index(level=0, drop=True).values
+    candles["rv168h"] = sq.groupby(candles["coin"]).rolling(168).sum().reset_index(level=0, drop=True).values
+    candles["log_rv1h"] = np.log(candles["rv1h"] + 1e-12)
+    candles["log_rv24h"] = np.log(candles["rv24h"] + 1e-12)
+    candles["log_rv168h"] = np.log(candles["rv168h"] + 1e-12)
+
+    candles["ema24"] = candles["close"].groupby(candles["coin"]).transform(
+        lambda s: s.ewm(span=24, adjust=False).mean()
+    )
+    candles["ema_dist"] = candles["close"] / candles["ema24"] - 1.0
+
+    funding = funding.sort_values(["coin", "coin_hour"]).reset_index(drop=True)
+    funding["funding_rate"] = funding.groupby("coin")["funding_rate"].ffill()
+    funding["premium"] = funding.groupby("coin")["premium"].ffill()
+    funding["abs_fund"] = funding["funding_rate"].abs()
+    funding["abs_fund_pct"] = funding.groupby("coin")["abs_fund"].transform(
+        lambda s: s.rolling(90 * 24, min_periods=30).rank(pct=True)
+    )
+
+    # ---------- Merge ----------
+    panel = candles.merge(
+        funding[["coin_hour", "coin", "funding_rate", "premium", "abs_fund_pct"]],
+        on=["coin_hour", "coin"], how="left",
+    )
+
+    # ---------- Target: next-hour observed liquidation ----------
+    liq_hour = (
+        liq.groupby(["coin_hour", "coin"])
+        .size()
+        .reset_index(name="liq_count")
+    )
+    liq_hour["label_hour"] = liq_hour["coin_hour"] - pd.Timedelta(hours=1)
+    panel = panel.merge(
+        liq_hour[["label_hour", "coin", "liq_count"]],
+        left_on=["coin_hour", "coin"],
+        right_on=["label_hour", "coin"],
+        how="left",
+    )
+    panel["y_next_liq"] = panel["liq_count"].fillna(0).gt(0).astype(int)
+
+    panel = panel.sort_values(["coin", "coin_hour"]).reset_index(drop=True)
+
+    feature_cols = ["log_rv1h", "log_rv24h", "log_rv168h",
+                    "funding_rate", "abs_fund_pct", "premium", "ema_dist"]
+    keep = ["coin_hour", "coin", "y_next_liq"] + feature_cols
+    panel = panel[keep].dropna(subset=["coin_hour", "coin"] + feature_cols + ["y_next_liq"])
+
+    # ---------- Convert to numpy structured array for downstream recompute ----------
+    coins = np.unique(panel["coin"].values)
     coin_index = {c: i for i, c in enumerate(coins)}
-    n_coins = len(coins)
-
-    c_hour = hour_of_ts(c_ts)
-    f_hour = hour_of_ts(f_ts)
-    l_coin = np.array([str(x).replace("-PERP", "") for x in l_market])
-    l_hour = hour_of_ts(l_ts)
-
-    # Restrict funding to coins in candles
-    f_mask = np.array([c in coin_index for c in f_coin])
-    f_ts, f_coin, f_rate, f_prem, f_hour = f_ts[f_mask], f_coin[f_mask], f_rate[f_mask], f_prem[f_mask], f_hour[f_mask]
-
-    # Sort candles by coin, hour
-    c_ci = np.array([coin_index[c] for c in c_coin])
-    c_order = np.lexsort((c_hour, c_ci))
-    c_ts, c_coin, c_close, c_hour, c_ci = (c_ts[c_order], c_coin[c_order], c_close[c_order],
-                                           c_hour[c_order], c_ci[c_order])
-
-    # Log returns per coin (vectorized)
-    log_ret = np.full(len(c_close), np.nan)
-    log_ret[1:] = np.log(c_close[1:]) - np.log(c_close[:-1])
-    coin_change = c_coin[1:] != c_coin[:-1]
-    log_ret[1:][coin_change] = np.nan
-
-    sq = log_ret ** 2
-    rv1h = rolling_sum_vec(sq, 1)
-    rv24h = rolling_sum_vec(sq, 24)
-    rv168h = rolling_sum_vec(sq, 168)
-    log_rv1h = np.log(rv1h + 1e-12)
-    log_rv24h = np.log(rv24h + 1e-12)
-    log_rv168h = np.log(rv168h + 1e-12)
-
-    # EMA24 per coin (vectorized per coin via loop over coins, not rows)
-    ema24 = np.full(len(c_close), np.nan)
-    alpha = 2.0 / (25.0)
-    for ci in range(n_coins):
-        mask = c_ci == ci
-        idx = np.where(mask)[0]
-        closes = c_close[idx]
-        ema = np.empty(len(closes))
-        ema[0] = closes[0]
-        for j in range(1, len(closes)):
-            ema[j] = alpha * closes[j] + (1 - alpha) * ema[j - 1]
-        ema24[idx] = ema
-    ema_dist = c_close / ema24 - 1.0
-
-    # Funding per coin: sort by coin, hour; build lookup arrays
-    f_ci = np.array([coin_index[c] for c in f_coin])
-    f_order = np.lexsort((f_hour, f_ci))
-    f_ts, f_coin, f_rate, f_prem, f_hour, f_ci = (f_ts[f_order], f_coin[f_order], f_rate[f_order],
-                                                   f_prem[f_order], f_hour[f_order], f_ci[f_order])
-
-    # Liquidation counts per coin-hour
-    l_ci = np.array([coin_index.get(c, -1) for c in l_coin])
-    valid_l = l_ci >= 0
-    l_hour, l_ci = l_hour[valid_l], l_ci[valid_l]
-    lh = {}
-    for i in range(len(l_hour)):
-        key = (int(l_hour[i]), int(l_ci[i]))
-        lh[key] = lh.get(key, 0) + 1
-
-    # Per-coin funding arrays for searchsorted
-    coin_f_hours = {}
-    coin_f_rate = {}
-    coin_f_prem = {}
-    coin_f_abs_pct = {}
-    for ci in range(n_coins):
-        m = f_ci == ci
-        coin_f_hours[ci] = f_hour[m]
-        # ffill within coin to match eval (carry last known rate/premium forward)
-        rate = pd.Series(f_rate[m]).ffill().to_numpy()
-        prem = pd.Series(f_prem[m]).ffill().to_numpy()
-        coin_f_rate[ci] = rate
-        coin_f_prem[ci] = prem
-        # Trailing 90-day percentile rank of |funding| per coin (matches eval).
-        s = pd.Series(rate)
-        coin_f_abs_pct[ci] = s.abs().rolling(window=90 * 24, min_periods=30).rank(pct=True).to_numpy()
-
-    # Assemble panel
-    n = len(c_hour)
-    panel = np.empty(n, dtype=[
+    n = len(panel)
+    out = np.empty(n, dtype=[
         ("hour", "i8"), ("coin_i", "i8"),
         ("log_rv1h", "f8"), ("log_rv24h", "f8"), ("log_rv168h", "f8"),
         ("funding_rate", "f8"), ("abs_fund_pct", "f8"), ("premium", "f8"), ("ema_dist", "f8"),
         ("y", "i8"),
     ])
-    for i in range(n):
-        ch = int(c_hour[i])
-        ci = int(c_ci[i])
-        y = 1 if lh.get((ch + 1, ci), 0) > 0 else 0
-        fh = coin_f_hours[ci]
-        j = int(np.searchsorted(fh, ch))
-        if j < len(fh) and fh[j] == ch:
-            fr = float(coin_f_rate[ci][j])
-            fp = float(coin_f_prem[ci][j])
-            ap = float(coin_f_abs_pct[ci][j])
-        else:
-            fr = np.nan
-            fp = np.nan
-            ap = np.nan
-        panel[i] = (ch, ci, log_rv1h[i], log_rv24h[i], log_rv168h[i], fr, ap, fp, ema_dist[i], y)
-
-    return panel, coins
+    out["hour"] = ((panel["coin_hour"] - pd.Timestamp("1970-01-01")).dt.total_seconds() // 3600).astype("i8").to_numpy()
+    out["coin_i"] = np.array([coin_index[c] for c in panel["coin"].values], dtype="i8")
+    for fc in feature_cols:
+        out[fc] = panel[fc].values.astype(np.float64)
+    out["y"] = panel["y_next_liq"].values.astype("i8")
+    return out, coins
 
 
 def split_blocks(panel: np.ndarray):
@@ -243,19 +239,17 @@ def split_blocks(panel: np.ndarray):
 
 
 def fit_logistic_np(X: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Match eval's fit_logistic exactly: Newton-Raphson, correct sign (+H^-1 g),
+    no coefficient L2 penalty (only the inherent solve)."""
     n, k = X.shape
     X_int = np.column_stack([np.ones(n), X])
     beta = np.zeros(k + 1)
-    # Match eval's fit_logistic: no coefficient L2 penalty, +1e-8 hess ridge only
-    pen = np.eye(k + 1) * 1e-8
-    pen[0, 0] = 0.0  # do not penalize intercept
     for _ in range(100):
         z = np.clip(X_int @ beta, -50, 50)
         p = 1.0 / (1.0 + np.exp(-z))
         w = p * (1 - p)
-        grad = X_int.T @ (y - p) - pen @ beta
-        hess = (X_int.T * w) @ X_int + pen
-        hess += np.eye(k + 1) * 1e-8
+        grad = X_int.T @ (y - p)
+        hess = (X_int.T * w) @ X_int
         step = np.linalg.solve(hess, grad)
         beta_new = beta + step
         if np.max(np.abs(beta_new - beta)) < 1e-8:
@@ -547,7 +541,7 @@ def main():
         "session_utc": SESSION_UTC,
         "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
         "recompute_id": "fclr_gapt03_recompute_20261205T094534Z",
-        "generated_at": "2026-12-05T09:45:34Z",
+        "generated_at": "2026-12-06T21:59:38Z",
         "method": "independent stdlib/numpy recompute; vectorized rolling/EMA/ffill (no pandas DataFrame core)",
         "data_domain": {
             "dev_window": "2025-06..2026-04",
