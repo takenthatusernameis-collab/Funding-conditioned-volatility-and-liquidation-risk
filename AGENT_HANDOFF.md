@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T21:58:17Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T22:07:00Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -23,7 +23,7 @@ liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 **Latest / authoritative session dir**: `research_state/session_20261206T185618Z/`
 (newest on disk; supersedes `session_20261205T094534Z/`, `session_20261206T080359Z/`,
 and the thin `session_20261206T15*`/`session_20261206T145*` dirs — see BOTTLENECKS).
-**Gate status (this refresh, verified 2026-12-06T21:53:48Z)**:
+**Gate status (this refresh, verified 2026-12-06T22:03:00Z)**:
 `python3 scripts/check_handoff_heavywork_gate.py`
 => `[PASS] ... heavy_session=session_20261206T185618Z session_ok=True root=498/500 reason=OK`.
 Per-campaign: only `gap_tracka_03` is `required=True` and it is `pass=True`
@@ -37,6 +37,14 @@ Per-campaign: only `gap_tracka_03` is `required=True` and it is `pass=True`
   (`hess = (X_int.T * w) @ X_int`, positive definite) — eval runs standalone.
 - Recompute `all_checks_match: true`; evidence audit `audit_pass: true`,
   `unresolved_blockers: []`; trigger `fired: false`.
+- **Both 2000-rep bootstraps COMPLETE** (eval: 2000/2000 valid, recompute: 2000/2000 valid).
+- **C-index CIs NUMERICALLY IDENTICAL**: [0.007138, 0.027576] — both exclude zero in the improving direction.
+- **Both clear the 2% materiality floor**: recompute +2.95% (rel C-index), eval +5.56% (rel C-index).
+- **Holm passes in eval** (raw p: C-index=0.002, log-loss=0.0, Brier=0.0; Holm-adjusted all pass). `gate.gate_pass=True`, `gate.verdict=PASS`.
+- **Calibration degradation in BOTH**: C2 log-loss and Brier are WORSE than B1 (eval: log-loss 0.225->0.343, Brier 0.056->0.061; recompute: log-loss 0.232->0.255, Brier 0.059->0.060).
+- **Target `y_next_liq` IDENTICAL** (verified via reconciliation artifact).
+- **Point-estimate gap narrowed to**: RV rolling (pandas groupby.rolling vs numpy `rolling_sum_vec`) + row universe/dropna order.
+- **Top-level eval `verdict` is `INCONCLUSIVE`** (`/verdict`; nested `/gate/verdict` is `PASS`) — flipping that (PATH B) or aligning point estimates (PATH A) is the ONLY remaining action.
 
 ## BOTTLENECKS CLEARED / INEFFICIENT SESSIONS (this refresh)
 
@@ -115,7 +123,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T21:57:00Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T22:07:00Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done.
@@ -132,7 +140,7 @@ task. Read it in full before acting.**
 
 ### NEXT FOCUS CAMPAIGN: FCLR-GAP-TRACKA-03 TERMINAL VERDICT
 
-**Campaign ID**: `FCLR-GAP-TRACKA-03-TERMINAL-20261206T215400Z`
+**Campaign ID**: `FCLR-GAP-TRACKA-03-TERMINAL-20261206T220700Z`
 **Objective**: Resolve the eval-vs-recompute point-estimate gap and issue the honest
 terminal verdict for the only active liquidation-risk campaign.
 **This campaign is mandatory heavy work.** Future agents must not defer, relabel, or
@@ -254,7 +262,7 @@ degradation. Do not defer, do not reduce reps, do not revert the sign fix, do no
 the holdout, do not add root files. The data and protocol are frozen — finishing the chosen
 path is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T21:57:00Z
+**Timestamp**: 2026-12-06T22:07:00Z
 **Session**: `session_20261206T185618Z` (eval bootstrap DONE 2000/2000 gate PASS;
 recompute bootstrap DONE 2000/2000 +2.95% gain; C-index CIs IDENTICAL; target verified
 identical; gap narrowed to RV/row construction; PATH A or B required; verdict PENDING)
