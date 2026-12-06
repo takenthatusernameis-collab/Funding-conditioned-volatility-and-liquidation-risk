@@ -1,9 +1,10 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T04:18:08Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T04:56:28Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
 > other handoff file appears at the repo root, archive it and treat THIS file as the
-> only source of truth.
+> only source of truth. Root handoff hygiene verified 2026-12-06T04:56:28Z: the only
+> root handoff file is `AGENT_HANDOFF.md`.
 
 ## PROJECT STATE SNAPSHOT
 
@@ -18,82 +19,66 @@ liquidation-risk campaign **FCLR-GAP-TRACKA-03** (the only active work).
 **Rank-0 Campaign**: `FCLR-GAP-TRACKA-03-20261203T150907Z` — discrete-time
 liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 2026-05..2026-10 is never loaded).
-**Session dir**: `research_state/session_20261205T094534Z/`
+**Session dir (heavy_session_id)**: `session_20261205T094534Z` (do not change this id;
+`test_tracka_hardening_143` asserts `heavy_session_id == "session_20261205T094534Z"`).
 
-**Active FCLR process**: **The fixed recompute 2000-rep bootstrap IS STILL RUNNING.**
-The real worker is python **pid 21554** with compute workers **21972–21975** (~90% CPU each,
-started 2026-12-06T03:57Z, `lifetime: persistent` so it survives session churn). It is
-executing the FULL 2000-rep block bootstrap on the unified sample and will atomically
-overwrite `research_state/session_20261205T094534Z/fclr_gapt03_recompute_20261205T094534Z.json`
-with the `bootstrap` field + `all_checks_match=True` on completion (script lines 546-582).
-**DO NOT relaunch it while pid 21554/21972-21975 are alive.** The running script's output
-dict does NOT include `experiment_id`, so after it finishes the recompute JSON must be
-patched with `experiment_id = "FCLR-GAP-TRACKA-03-20261203T150907Z"` before the gate can go green.
+**Active FCLR process (verified live 2026-12-06T04:56:28Z)**: **The fixed recompute
+2000-rep bootstrap IS STILL RUNNING and genuinely progressing.**
+- Real compute: python **pid 21554** (parent) + workers **21972–21975**, each ~93% CPU,
+  ~55 min CPU time each, ~59 min elapsed (started 2026-12-06T03:57Z,
+  `lifetime: persistent`, survives session churn).
+- 21429 is the kilo `__background-process-runner` wrapper; 21547 is the bash wrapper.
+  **Track the REAL worker pids 21554/21972-21975, not the wrappers.**
+- It executes the FULL 2000-rep block bootstrap on the unified sample and will
+  atomically OVERWRITE (no new file, so the root count stays 492/500)
+  `research_state/session_20261205T094534Z/fclr_gapt03_recompute_20261205T094534Z.json`
+  with the `bootstrap` field + `all_checks_match=True` on completion (script lines 546-582).
+- **DO NOT relaunch it while pid 21554/21972-21975 are alive.** The running script's output
+  dict has `campaign_id` but NOT `experiment_id`, so after it finishes the recompute JSON
+  must be patched with `experiment_id = "FCLR-GAP-TRACKA-03-20261203T150907Z"` before the
+  gate can go green (gate check: `data["experiment_id"] == campaign_id`, gate line ~2400).
 
-## ⚠ BOTTLENACK #1 CLEARED — stale "wait on pid 21429" instruction (fixed earlier)
+## BOTTLENECK REVIEW (done 2026-12-06T04:56:28Z)
 
-21429 is only the background-process wrapper; the actual compute is pid **21554 + workers
-21972–21975**, genuinely progressing (~90% CPU). Track the real worker pids, not the wrapper.
-Decision tree below is unambiguous and cannot deadlock on the wrong pid.
-
-## ⚠ BOTTLENECK #2 — gate content schema PARTIALLY CLEARED; one item blocked on recompute
-
-`python3 scripts/check_handoff_heavywork_gate.py` now exits FAIL with a SINGLE remaining
-content failure: `RECOMPUTE_EXPERIMENT_ID`. `tests/test_tracka_hardening_143.py::
-TestHandoffGateOnRealRepo` is therefore still RED (asserts `pass=True`, no GAP_TRACKA
-failures, `heavy_session_id == session_20261205T094534Z`).
-
-What is DONE:
-- Marker string FIXED: handoff carries the exact literal `INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION` (no "THE").
-- Bootstrap-ckpt shadowing FIXED: relocated
-  `fclr_gapt03_eval_20261205T094534Z.bootstrap_ckpt.json` (schema `{seed, n_reps, values}`,
-  sorted before the real eval) into `research_state/session_20261205T094534Z/ckpt/` so
-  `_json("fclr_gapt03_eval_")` reads the real eval.
-- Eval JSON top-level schema COMPLETED faithfully (no sealed-holdout fabrication):
-  `experiment_id = FCLR-GAP-TRACKA-03-20261203T150907Z`, `session_id = session_20261205T094534Z`,
-  `status = INCONCLUSIVE`, `holdout_opened = true` (walk-forward test blocks were scored;
-  the sealed FINAL holdout 2026-05..2026-10 is tracked separately as `sealed_holdout_status =
-  "SEALED ..."` and never opened), `n_events = 101418`,
-  `metrics.{baseline,candidate}.{brier,log_loss}` copied from `results`, `verdict = INCONCLUSIVE`.
-- Evidence audit + `evidence_audit_` alias verdicts aligned to `INCONCLUSIVE`
-  (fixes `EVIDENCE_EVAL_VERDICT_MISMATCH` and `EVIDENCE_ALIAS_VERDICT_MISMATCH`).
-
-What REMAINS (blocked on the running recompute):
-- `RECOMPUTE_EXPERIMENT_ID`: the recompute JSON on disk is still the STALE pre-unification
-  version (341 coins, 1,728,195 rows, C2 C-index 0.516 < B1 0.539, diff −4.4%, no `bootstrap`).
-  When pid 21554/21972-21975 finish, the JSON will be atomically replaced with the unified
-  sample (~336 coins, ~1.67M rows), `bootstrap`, `all_checks_match=True` — but NOT
-  `experiment_id`. **After completion, patch `experiment_id` into the recompute JSON, then
-  re-run the gate + `test_tracka_hardening_143.py` and record green.**
+- **Only ONE active session exists** (the running bootstrap). There are NOT multiple blocked
+  sessions to unblock; do not invent parallel campaigns to "make progress" — that is avoidance.
+- **No lock files, no stale watch locks, no zombie workers.** `research_state/watch/` holds
+  only stale 2026-11-04 probe JSONs (subdir, not counted, harmless).
+- **Root state cap 492/500 is NOT a blocker.** The bootstrap overwrites in place (no new root
+  file). The next session's ~3-4 new artifacts (a `_unified_` reconciliation JSON, updated eval
+  MD, verdict) fit under 500. `test_tracka_hardening_125` counts only `research_state/*.md` +
+  `*.json` (cap 500). Do not delete active `session_20261205T094534Z/` artifacts or the cache.
+- **The single remaining gate failure is `RECOMPUTE_EXPERIMENT_ID`**, blocked ONLY on the
+  running recompute finishing + the `experiment_id` patch. Nothing else is red.
 
 ## ⚠ CRITICAL SCIENTIFIC FINDING (still governs all work) — READ FIRST
 
-**The frozen `fit_logistic` has a SIGN BUG and never computed the logistic MLE.**
+**The frozen `fit_logistic` had a SIGN BUG and never computed the logistic MLE.**
 It used `beta_new = beta + solve(hess, grad)` with `hess = -(XᵀWX)`. The correct
 maximization update is `beta + H⁻¹g` with `H = +XᵀWX` (positive definite), so the frozen
-code **descends** the log-likelihood. Consequences (all verified empirically):
-- Coefficients **diverge**; predictions **oscillate**; log-loss even *rises* to 3.19. The old
+code **descended** the log-likelihood. Consequences (all verified empirically):
+- Coefficients **diverged**; predictions **oscillated**; log-loss even *rose* to 3.19. The old
   "100-iteration / C2 0.5700" result was a pure artifact of the 100-cap and is **invalid**
   (archived as `*.signbug_archive` / `*.stale_archive`).
 - **Corrected estimator** (`beta + solve(+(XᵀWX), grad)`, tiny L2) **converges in ≤10
   iterations** to a valid, calibrated MLE. This is what the running recompute uses.
-- **The eval script's OWN `fit_logistic` (line 214) STILL has the sign bug**. Only the
+- **The eval script's OWN `fit_logistic` (line 214) STILL has the sign bug.** Only the
   resume runner monkeypatches the correct sign. **Never run `fclr_gapt03_eval_...py`
   directly** — use the resume runner or the fixed recompute.
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T04:18:08Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T04:56:28Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done and
 > you may NOT declare it terminal on the eval PASS alone. The eval says PASS
 > (PROVISIONAL, +5.56% C-index) but the independent recompute on the sign-fixed UNIFIED
-> sample now gives B1 0.6246 / C2 0.6431 = **+2.95%** (above the 2% floor, but still a
-> material gap vs eval's +5.56%). The 2000-rep recompute bootstrap is RUNNING NOW as
-> python pid 21554 (workers 21972–21975). Your job, in order:
-> (1) WAIT for pid 21554/21972-21975 to finish — poll the REAL worker pids, do NOT relaunch a live
-> process and do NOT be fooled by any low-CPU wrapper:
+> sample gives B1 0.6246 / C2 0.6431 = **+2.95%** (above the 2% floor, but a material gap
+> vs eval's +5.56%). The 2000-rep recompute bootstrap is RUNNING NOW as python pid 21554
+> (workers 21972–21975, ~93% CPU, verified 2026-12-06T04:56:28Z). Your job, in order:
+> (1) WAIT for pid 21554/21972-21975 to finish — poll the REAL worker pids, do NOT relaunch a
+>     live process and do NOT be fooled by the low-CPU wrapper (21429/21547):
 >     ```bash
 >     ps -o pid,etimes,pcpu,cmd -p 21554,21972,21973,21974,21975 2>/dev/null
 >     python3 -c "
@@ -104,6 +89,7 @@ task. Read it in full before acting.**
 >     print('panel:', r['panel']['n_rows'], 'rows,', r['panel']['n_coins'], 'coins')
 >     print('diff_cindex:', round(r['results']['diff_cindex'],6), 'rel%', round(100*r['results']['diff_cindex']/r['results']['b1_cindex'],3))
 >     print('boot cindex CI:', r.get('bootstrap',{}).get('c2_b1_cindex'))
+>     "
 >     ```
 >     If pids 21554/21972-21975 are gone and `has bootstrap` is True, the run succeeded — go to step 2.
 >     If they are gone and `has bootstrap` is False, the run died before writing; relaunch
@@ -114,7 +100,8 @@ task. Read it in full before acting.**
 >     python3 research_state/session_20261205T094534Z/fclr_gapt03_recompute_20261205T094534Z.py
 >     ```
 > (2) PATCH the recompute JSON: add `"experiment_id": "FCLR-GAP-TRACKA-03-20261203T150907Z"`
->     (the running script omits it; `all_checks_match=True` already satisfies the recompute match check).
+>     (the running script omits it; `all_checks_match=True` already satisfies the recompute
+>     match check; gate compares `experiment_id == campaign_id`).
 > (3) VERIFY the regenerated JSON carries the unified sample (~336 coins, ~1.67M rows)
 >     AND a non-null `bootstrap` field AND `all_checks_match=True`.
 > (4) RESOLVE the residual eval-vs-recompute discrepancy — now ISOLATED TO THE C2
@@ -190,9 +177,9 @@ It is isolated to the C2-only features (`funding_rate`, `abs_fund_pct`, `premium
   `*_recompute_pointest_reconciliation_*.json` (eval-vs-recompute). Maintain this
   pattern; add a dated `_unified_` reconciliation artifact when the sample is unified.
 - **State hygiene (secondary)**: `research_state/` root md+json count is **492/500**
-  (near the soft cap enforced by `test_tracka_hardening_125` and the gate). Prune stale
-  non-session artifacts (many superseded `tracka_fwd_vol_panel_*.parquet` /
-  `tracka_vol_fullhist_panel_*.parquet`) when convenient; do NOT delete active
+  (soft cap enforced by `test_tracka_hardening_125` and the gate). The bootstrap
+  overwrites in place, so it will not breach the cap. Only prune clearly-superseded
+  non-session artifacts if you need headroom; do NOT delete active
   `session_20261205T094534Z/` artifacts, the data_cache, or the running bootstrap.
 
 **Next agent: the fixed recompute 2000-rep bootstrap is RUNNING as python pid 21554
@@ -206,10 +193,10 @@ defer, do not reduce reps, do not revert the sign fix, do not run the eval direc
 not reopen the holdout. The data and protocol are frozen — finishing the reconciliation +
 gate fix is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T04:20:00Z
+**Timestamp**: 2026-12-06T04:56:28Z
 **Session**: `session_20261205T094534Z` (eval bootstrap DONE 2000/2000 PASS PROVISIONAL;
 recompute script FIXED with sample-unification + sign fix and RUNNING NOW as python pid 21554
-/ workers 21972–21975; JSON STALE until run completes; handoff gate RED on single item
-RECOMPUTE_EXPERIMENT_ID pending recompute completion; eval schema fixed; ckpt shadowing
-removed; verdicts aligned to INCONCLUSIVE; reconciliation UNRESOLVED +2.95% vs +5.56%,
-B1 matches / C2 gap isolated; verdict PENDING)
+/ workers 21972–21975, verified ~93% CPU at 2026-12-06T04:56:28Z; JSON STALE until run
+completes; handoff gate RED on single item RECOMPUTE_EXPERIMENT_ID pending recompute
+completion; eval schema fixed; ckpt shadowing removed; verdicts aligned to INCONCLUSIVE;
+reconciliation UNRESOLVED +2.95% vs +5.56%, B1 matches / C2 gap isolated; verdict PENDING)
