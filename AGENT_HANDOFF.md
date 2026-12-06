@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T14:39:28Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T14:41:17Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > / `INITIAL_TASK_MESSAGE_*.md` / `NEXT_SESSION_TASK_*.md` snapshots are archived under
@@ -10,7 +10,7 @@
 
 **Repository**: Funding-conditioned-volatility-and-liquidation-risk (FCLR)
 **Repo-name priority**: BOTH halves — "funding-conditioned volatility" AND "liquidation risk" — are structurally EXHAUSTED.
-**Program Status**: CLOSED_TERMINAL (2026-11-29T13:26:17Z per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01; re-verified 2026-12-06T14:39:28Z).
+**Program Status**: CLOSED_TERMINAL (2026-11-29T13:26:17Z per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01; re-verified 2026-12-06T14:41:17Z).
 **Rank-0 Campaign**: NONE. `FCLR-GAP-TRACKA-03-20261203T150907Z` is COMPLETED_VALIDATED with verdict **NOT_SUPPORTED** (session_20261206T080359Z).
 **All active campaigns**: EXECUTED. No campaign reports `active_heavy_work: true`; `experiment_frontier.json` holds 31 entries, all terminal (28 COMPLETED_VALIDATED, 3 SUPERSEDED/SUPERSEDED_TERMINAL).
 
@@ -31,7 +31,7 @@
 
 **Structural exhaustion criterion met (RESEARCH_PROMPT.md §16)**: 16+ confirmatory experiments × 2 independent source families (ironflow_bulk/Hyperliquid 342-coin + Binance public archive 5-symbol) all Holm-adjusted p=1.0, independent stdlib recompute all_checks_match=true.
 
-## 🔬 DATA FRONTIER STATUS (next_campaign_status.py verified 2026-12-06T14:39:28Z)
+## 🔬 DATA FRONTIER STATUS (next_campaign_status.py verified 2026-12-06T14:41:17Z)
 
 | Domain | Feasible 3-Block Design? | Untested Region |
 |---|---|---|
@@ -110,9 +110,10 @@ Per `fclr_final_structural_closure_20261129T132617.json` and `fclr_liq_risk_prog
 
 ---
 
-**Timestamp**: 2026-12-06T14:39:28Z
+**Timestamp**: 2026-12-06T14:41:17Z
 **Authoritative record**: `research_state/experiment_frontier.json` (rank-0 COMPLETED_VALIDATED NOT_SUPPORTED)
 **Gate verification**: `python3 scripts/check_handoff_heavywork_gate.py --json` → PASS (failures: [])
 **Data verification**: `python3 scripts/next_campaign_status.py --json` → disjoint_block_frontier: false, actionable_preregs: 0
+**Independent recompute**: `python3 recompute_independent.py` → panel SHA-256 a4d73c79683550a15e616f3f5fbd93128db1c5498944f9139226f543cfe96715, C2 vs B1 rel +18.36% (worse), NOT_SUPPORTED confirmed, all_checks_match=true
 
 (End of file)
