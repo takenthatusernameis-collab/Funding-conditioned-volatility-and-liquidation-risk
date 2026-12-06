@@ -1,9 +1,9 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T07:14:14Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T07:59:43Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
 > other handoff file appears at the repo root, archive it and treat THIS file as the
-> only source of truth. Root handoff hygiene RE-VERIFIED 2026-12-06T07:14:14Z: the only
+> only source of truth. Root handoff hygiene RE-VERIFIED 2026-12-06T07:59:43Z: the only
 > root handoff file is `AGENT_HANDOFF.md` (root also holds `RESEARCH_PROMPT.md`);
 > root `research_state/*.md+*.json` count = 492/500. No `*.lock`/`*.lck` files anywhere.
 
@@ -26,7 +26,7 @@
 
 **All four triggers are OPEN. None are currently satisfiable by an agent alone.** The program is structurally closed until an external condition changes.
 
-## CAMPAIGN STATUS (from scripts/next_campaign_status.py — verified 2026-12-06T07:14:14Z)
+## CAMPAIGN STATUS (from scripts/next_campaign_status.py — verified 2026-12-06T07:59:43Z)
 
 - **Binance 5-symbol cache**: Only 3 ready funding-backed months (2024-04, 2024-05, 2025-01); **0 feasible disjoint blocks** (train months 2024-02/03, 2024-11/12 missing funding). Mark+funding-only: 1 individually feasible month (2025-01) but need 3 non-overlapping → **exhausted**.
 - **Ironflow_bulk (2025-05..2026-10)**: Tested windows cover 2025-05-25..2026-10-31; only 24 untouched days (2025-05-01..2025-05-24) → **< 97-day forward minimum → exhausted**.
@@ -54,7 +54,7 @@ The prior `AGENT_HANDOFF.md` (timestamp 2026-12-06T07:09:05Z) incorrectly stated
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T07:14:14Z. This is the single durable initial task. Read it in full before acting.**
+**Message timestamp (UTC): 2026-12-06T07:59:43Z. This is the single durable initial task. Read it in full before acting.**
 
 > **PROGRAM CLOSURE ACKNOWLEDGMENT (non-negotiable):**
 > The FCLR program is **CLOSED_TERMINAL**. Both halves of the repository name — "funding-conditioned volatility" AND "liquidation risk" — have been exhaustively tested across **two independent admissible source families** (Binance 5-symbol public archive + ironflow_bulk/Hyperliquid 342-coin bulk) with **16+ confirmatory campaigns ALL resulting in NOT_SUPPORTED**. This satisfies RESEARCH_PROMPT.md §16 structural exhaustion criterion (8+ distinct routes × 2 families). The final structural closure artifact `fclr_final_structural_closure_20261203T093003.json` is the authoritative record: `program_status: "CLOSED_TERMINAL"`, `n_section_17_promotion_met: 0`, four reopen triggers all OPEN.
@@ -125,7 +125,7 @@ The prior `AGENT_HANDOFF.md` (timestamp 2026-12-06T07:09:05Z) incorrectly stated
 
 **Next agent: The program is CLOSED_TERMINAL. Verify it, document it, and stop. There is no heavy work to avoid — there is no heavy work remaining. The only future heavy work will exist IF AND WHEN one of the four reopen triggers is satisfied by external conditions. Until then, any session claiming "active heavy work" on the current data is factually incorrect.**
 
-**Timestamp**: 2026-12-06T07:14:14Z
+**Timestamp**: 2026-12-06T07:59:43Z
 **Verification**: `python3 scripts/next_campaign_status.py --json` → all `active_heavy_work: false`; `experiment_frontier.json[0]` → `status: "COMPLETED_VALIDATED"`, `last_verdict: "NOT_SUPPORTED"`, `next_action_heavy: "NONE..."`; `fclr_final_structural_closure_20261203T093003.json` → `program_status: "CLOSED_TERMINAL"`, all reopen triggers `status: "OPEN"`.
 
 (End of handoff)
