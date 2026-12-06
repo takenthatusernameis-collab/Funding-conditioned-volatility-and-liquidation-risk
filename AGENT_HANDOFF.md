@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T12:36:23Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T12:42:00Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -98,7 +98,7 @@ diagnosis leads, in priority order:
 
 ## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T12:36:23Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T12:42:00Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done.
@@ -188,6 +188,17 @@ create new campaigns that need sealed-holdout data.
 
 ---
 
+## BOTTLENECK REMOVAL (so progress continues)
+
+| Bottleneck | Removal |
+|---|---|
+| `fclr_gapt03_eval_*.py` line 214 still has the sign bug (`hess=-(XᵀWX)` → descends) | Never run eval directly. Always use the resume runner (`fclr_gapt03_bootstrap_resume_*.py`) which monkeypatches the correct sign, or use the fixed recompute (`fit_logistic_np`, `hess=+(XᵀWX)`). |
+| Recompute JSON may be stale (pre-sign-fix, ~19s, bootstrap skipped) | Re-run `fclr_gapt03_recompute_20261205T094534Z.py` first (Action 2) before trusting any recompute number. |
+| Reconciliation artifact is UNRESOLVED; duplicate/archived handoffs claimed COMPLETE | Ignore archived handoffs. Record a NEW dated `_unified_` reconciliation artifact; do not overwrite the UNRESOLVED one. |
+| No terminal verdict | Issue verdict only after Action 3-5 complete; do not declare COMPLETE early. |
+
+---
+
 ## CONTEXT FOR FUTURE SESSIONS
 
 - **Repo-name priority**: liquidation risk first. GAP-TRACKA-03 is the only active
@@ -223,7 +234,7 @@ not reduce reps, do not revert the sign fix, do not run the eval directly, do no
 the holdout. The data and protocol are frozen — finishing the reconciliation is the only
 remaining heavy work.**
 
-**Timestamp**: 2026-12-06T12:36:23Z
+**Timestamp**: 2026-12-06T12:42:00Z
 **Session**: `session_20261205T094534Z` (eval bootstrap DONE 2000/2000 gate PASS;
 recompute bootstrap DONE 2000/2000 +2.95% gain but possibly pre-sign-fix stale;
 C-index CIs IDENTICAL; point-estimate reconciliation NEEDED; verdict PENDING; L2
