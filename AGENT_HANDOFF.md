@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T00:38:00Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T00:31:04Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` snapshots are archived
 > under `handoff_archive/` and are NOT authoritative. If any other handoff file appears
@@ -60,24 +60,33 @@ bootstrap is now running on the CORRECTED estimator.
    `...eval_...json.signbug_archive`, `...recompute_...json.stale_archive`. Buggy
    checkpoint deleted (its values must never mix with the corrected run).
 
-**RUNNING NOW**: persistent background bootstrap (`BOOT_CHUNK=50 python3 research_state/session_20261205T094534Z/fclr_gapt03_bootstrap_resume_20261205T094534Z.py`) — parent PID 48234 with worker children (alive, confirmed via `background_process list`).
-Measured throughput ≈ **26.6 reps/min** (4 workers) ⇒ full 2000 reps ≈ **~75 min**. It is resumable, so it accumulates across sessions via the checkpoint (harness commits the workspace between sessions).
-**Current progress (2026-12-06T00:38:00Z): checkpoint at 500/2000 reps (25% complete), accumulating. ~60 min remaining at ~26.6 reps/min. Do NOT start a second copy; the existing PID 48234 (and its worker children) are ALIVE and must be allowed to continue. Re-invoke the SAME resume command only if the process dies.**
+**RUNNING NOW**: persistent background bootstrap
+(`BOOT_CHUNK=50 python3 research_state/session_20261205T094534Z/fclr_gapt03_bootstrap_resume_20261205T094534Z.py`)
+— parent PID 48251 with worker children PIDs 48290-48293 (confirmed ALIVE via `ps`
+at 2026-12-06T00:31:04Z).
+Measured throughput ≈ **26.6 reps/min** (4 workers) ⇒ full 2000 reps ≈ **~75 min**,
+~60 min remaining at current 500/2000. It is resumable, so it accumulates across
+sessions via the checkpoint (harness commits the workspace between sessions).
+**Current progress (2026-12-06T00:31:04Z): checkpoint at 500/2000 reps (25%
+complete), accumulating. ~60 min remaining at ~26.6 reps/min. Do NOT start a second
+copy; PID 48251 (and workers 48290-48293) are ALIVE and must be allowed to continue.
+Re-invoke the SAME resume command only if the process dies.**
 
 ---
 
 ## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T00:38:00Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T00:31:04Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The only remaining work is the
 > >=2000-rep block bootstrap on the frozen dev panel, now on the CORRECTED (valid)
-> estimator. It is heavy (~75 min remaining) and MANDATORY. Do NOT defer, do NOT reduce reps below
-> 2000, do NOT skip the bootstrap "for runtime", do NOT declare the campaign terminal
-> without a valid non-NaN >=2000-rep bootstrap CI + Holm p-values, and do NOT create a
-> new campaign to avoid this. The estimator bug is FIXED and the run is resumable — your
-> job is to CONTINUE it, not restart it. Re-read this mandate if tempted to stop early.
+> estimator. It is heavy (~60 min remaining) and MANDATORY. Do NOT defer, do NOT reduce
+> reps below 2000, do NOT skip the bootstrap "for runtime", do NOT declare the campaign
+> terminal without a valid non-NaN >=2000-rep bootstrap CI + Holm p-values, and do NOT
+> create a new campaign to avoid this. The estimator bug is FIXED and the run is
+> resumable — your job is to CONTINUE it, not restart it. Re-read this mandate if
+> tempted to stop early.
 
 ### NEXT FOCUS (repo-name priority = liquidation risk): FINISH THE CORRECTED BOOTSTRAP
 
@@ -86,19 +95,23 @@ task. Read it in full before acting.**
    cd /home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk
    # checkpoint progress:
    python3 -c "import json; c=json.load(open('research_state/session_20261205T094534Z/fclr_gapt03_eval_20261205T094534Z.bootstrap_ckpt.json')); print('done',sum(1 for v in c['values'] if v is not None),'/',c['n_reps'])"
+   # confirm the live process is still running (do NOT start a 2nd copy if alive):
+   ps aux | grep fclr_gapt03_bootstrap_resume | grep -v grep
    # final verdict (only meaningful once done==2000):
    python3 -c "import json; d=json.load(open('research_state/session_20261205T094534Z/fclr_gapt03_eval_20261205T094534Z.json')); print('verdict',d['gate']['verdict'],'valid',d['inference'].get('valid_reps')); print('boot',d['bootstrap'])"
    ```
    - If `done == 2000` → heavy work DONE; record verdict (CI, materiality, Holm p) & stop.
-   - If `done < 2000` → **RE-INVOKE the SAME resume command** (resumes from checkpoint,
-     does NOT start over), as a persistent background process:
+   - If `done < 2000` AND the process (PID 48251 / workers 48290-48293) is still ALIVE
+     → let it continue; do nothing, do NOT start a second copy.
+   - If `done < 2000` AND the process has DIED → **RE-INVOKE the SAME resume command**
+     (resumes from checkpoint, does NOT start over), as a persistent background process:
      ```bash
      BOOT_CHUNK=50 python3 research_state/session_20261205T094534Z/fclr_gapt03_bootstrap_resume_20261205T094534Z.py
      ```
-      Repeat until `done == 2000`. **Do NOT start a 2nd copy** if PID 48234
-      (or a child) is alive — check `background_process list` / `ps`. Do NOT reduce reps or change the
-      estimator (the sign fix is the validated correction; do not re-introduce ridge >1e-6
-      or revert the sign).
+     Repeat until `done == 2000`. **Do NOT start a 2nd copy** if PID 48251 (or a
+     child) is alive — check `ps` / `background_process list`. Do NOT reduce reps or
+     change the estimator (the sign fix is the validated correction; do not re-introduce
+     ridge >1e-6 or revert the sign).
 
 2. **Recompute (secondary, SAME sign bug):** `fclr_gapt03_recompute_*.py` shares the
    sign-bug pattern and its JSON is stale (opposite sign). Apply the identical sign fix
@@ -146,14 +159,14 @@ need sealed-holdout data.
 ---
 
 **Next agent: the CORRECTED (sign-fixed, valid MLE) >=2000-rep bootstrap is RUNNING
-(PID 48234 confirmed ALIVE at 2026-12-06T00:38:00Z, ~26.6 reps/min) and checkpointed
-at 500/2000. Check `done`; if <2000, RE-INVOKE the same resume command
-(do not restart, do not reduce reps, do not revert the sign fix, do not create a new
-campaign) until done==2000, then verify the eval JSON/MD has a non-NaN >=2000-rep
+(PID 48251 confirmed ALIVE at 2026-12-06T00:31:04Z, ~26.6 reps/min) and checkpointed
+at 500/2000. Check `done`; if <2000 and the process died, RE-INVOKE the same resume
+command (do not restart, do not reduce reps, do not revert the sign fix, do not create a
+new campaign) until done==2000, then verify the eval JSON/MD has a non-NaN >=2000-rep
 bootstrap CI, Holm-adjusted p-values, and an explicit PASS/FAIL gate verdict. Then apply
 the same sign fix to the recompute and re-run so it agrees. Report PASS/FAIL with CI,
 materiality, and Holm p-values. Do not defer. The data is frozen, the protocol is frozen —
 finishing the corrected bootstrap is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T00:38:00Z
-**Session**: `session_20261205T094534Z` (corrected resumable runner PID 48234)
+**Timestamp**: 2026-12-06T00:31:04Z
+**Session**: `session_20261205T094534Z` (corrected resumable runner PID 48251)
