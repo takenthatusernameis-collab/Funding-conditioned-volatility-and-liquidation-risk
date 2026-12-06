@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T11:38:58Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T11:42:36Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -65,7 +65,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 ## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T11:38:58Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T11:42:36Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done.
@@ -89,11 +89,35 @@ in the bootstrap inference. The relative C-index gains straddle: recompute +2.95
 (clears floor) vs eval +5.56%.
 
 **Diagnosis leads (in order):**
-1. **Eligible-row / dropna differences** — eval uses `panel.dropna(subset=feature_cols + ["y_next_liq"])` globally before block split; recompute numpy path applies `~np.isnan(X).any(axis=1)` per feature set inside `get_X()`. The global dropna was added to recompute at lines 515-525 — verify it matches eval exactly.
-2. **Target `y_next_liq` construction** — next-hour observed liquidation, notional weighting, coin-id `-PERP` normalization. Compare `build_panel()` in recompute vs `prepare_panel()` in eval.
-3. **Time-dependent C-index tie/censoring handling** — both use `cindex_np` but verify identical implementation.
-4. **Fold split / 48h purge boundary** — both should have 10 blocks, same boundaries. Verify `test_start`/`test_end` match exactly.
-5. **Standardization ddof** (pandas ddof=1 vs numpy ddof=0) and L2 (1e-8 eval vs 1e-6 recompute) — minor but may contribute.
+
+1. **Eligible-row / dropna — ALREADY APPLIED in recompute.** Global dropna over the 7
+   feature cols + `y` before block split is at `fclr_gapt03_recompute_20261205T094534Z.py:515-525`;
+   post-dropna panel is 1,671,494 rows / 336 coins / event_rate 0.06067506075403202, which
+   matches the eval panel exactly. Verify eval's `prepare_panel()`
+   `dropna(subset=["coin_hour","coin"]+feature_cols+["y_next_liq"])` (`eval.py:157-158`)
+   yields the identical row set (same coins, same event rate, same n_rows).
+
+2. **L2 regularization — CONFIRMED difference, prime suspect.** The eval/resume runner
+   uses `fit_logistic_fixed` with `l2=1e-6` (recorded `"l2": 1e-06` in the eval JSON;
+   `fclr_gapt03_bootstrap_resume_20261205T094534Z.py:65`). The recompute `fit_logistic_np`
+   uses coefficient ridge `1e-8` plus hess ridge `1e-8`
+   (`fclr_gapt03_recompute_20261205T094534Z.py:249-258`). Test whether aligning L2 closes
+   the C2 gap (eval C2 0.6619 vs recompute C2 0.6431; B1 gap is smaller: 0.6271 vs 0.6246).
+
+3. **Target `y_next_liq` construction.** Eval: `panel["liq_count"].fillna(0).gt(0).astype(int)`
+   (`eval.py:151`); recompute `build_panel()` `y` construction — compare `build_panel()`
+   vs `prepare_panel()`. Notional weighting / coin-id `-PERP` normalization matches on both
+   (`eval.py:102`, `recompute.py:122`).
+
+4. **Time-dependent C-index tie/censoring handling.** Both use `cindex_np`/`c_index_event`;
+   verify identical tie=0.5 and at-risk-set (`tj >= ti`) semantics.
+
+5. **Fold split / 48h purge boundary.** Both 10 blocks; verify `test_start`/`test_end`
+   match exactly (eval fold boundaries recorded in eval JSON `design.blocks`; recompute
+   `split_blocks`).
+
+6. **Standardization ddof — matches, deprioritize.** Recompute uses `np.std(..., ddof=1)`
+   (`recompute.py:347`); eval uses pandas `.std()` (ddof=1) (`eval.py:234`).
 
 ### NEXT ACTIONS (in order)
 
@@ -188,9 +212,10 @@ worse in both). Do not defer, do not reduce reps, do not revert the sign fix, do
 run the eval directly, do not reopen the holdout. The data and protocol are frozen —
 finishing the reconciliation is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T11:38:58Z
+**Timestamp**: 2026-12-06T11:42:36Z
 **Session**: `session_20261205T094534Z` (eval bootstrap DONE 2000/2000 gate PASS;
 recompute bootstrap DONE 2000/2000 +2.95% gain; C-index CIs IDENTICAL; point-estimate
-reconciliation NEEDED; verdict PENDING)
+reconciliation NEEDED; verdict PENDING; L2=1e-6(eval) vs 1e-8(recompute) flagged as prime
+suspect; dropna lead #1 already applied in recompute)
 
 (End of file)
