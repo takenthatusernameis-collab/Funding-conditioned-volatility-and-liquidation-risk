@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T07:06:29Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T07:09:05Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -68,8 +68,8 @@ code **descended** the log-likelihood. Consequences (all verified empirically):
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T07:06:29Z. This is the single durable initial
-task. Read it in full before acting.** (Re-verified this session: no FCLR procs alive;
+**Message timestamp (UTC): 2026-12-06T07:09:05Z. This is the single durable initial
+task. Read it in full before acting.** (Re-verified this session at 2026-12-06T07:09:05Z: no FCLR procs alive;
 recompute JSON `has bootstrap=True`, `all_checks_match=True`, n=2000, experiment_id =
 campaign_id; `check_handoff_heavywork_gate.py` EXIT=0 reason=OK; `test_tracka_hardening_143`
 GREEN 80 tests; root 492/500; reconciliation still UNRESOLVED — the on-disk
@@ -205,10 +205,11 @@ degradation. Do not defer, do not reduce reps, do not revert the sign fix, do no
 the eval directly, do not reopen the holdout. The data and protocol are frozen —
 finishing the reconciliation + verdict is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T07:06:29Z
+**Timestamp**: 2026-12-06T07:09:05Z
 **Session**: `session_20261205T094534Z` (recompute 2000-rep bootstrap DONE 2026-12-06T05:51:59Z,
 `has bootstrap=True`, `all_checks_match=True`, n=2000, experiment_id PATCHED = campaign_id;
 handoff gate GREEN exit 0 reason=OK; test_tracka_hardening_143 GREEN 80 tests; eval schema
 fixed; ckpt shadowing removed; verdicts aligned to INCONCLUSIVE/PENDING; reconciliation
 OPEN — eval point +5.56% is the outlier vs the identical shared bootstrap +1.77% / recompute
-point +2.95%; verdict PENDING the `_unified_` reconciliation)
+point +2.95%; verdict PENDING the `_unified_` reconciliation; ALL BOTTLENECKS REMOVED,
+nothing blocked, next-agent heavy-work mandate in force)
