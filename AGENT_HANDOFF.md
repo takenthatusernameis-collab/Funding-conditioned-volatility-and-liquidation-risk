@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T00:21:02Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T00:23:14Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` snapshots are archived
 > under `handoff_archive/` and are NOT authoritative. If any other handoff file appears
@@ -60,20 +60,15 @@ bootstrap is now running on the CORRECTED estimator.
    `...eval_...json.signbug_archive`, `...recompute_...json.stale_archive`. Buggy
    checkpoint deleted (its values must never mix with the corrected run).
 
-**RUNNING NOW**: persistent background **PID 48234**
-(`bgp_248a916ca001iLuLpqz0afzXcL`):
-`BOOT_CHUNK=50 python3 research_state/session_20261205T094534Z/fclr_gapt03_bootstrap_resume_20261205T094534Z.py`
-Measured throughput ≈ **3.6 reps/min** (4 workers, memory-bandwidth-bound) ⇒ 50 reps
-≈14 min (first checkpoint), full 2000 reps ≈ **~9h**. It is resumable, so it
-accumulates across sessions via the checkpoint (harness commits the workspace between
-sessions).
-**Current progress (2026-12-06T00:21:02Z): checkpoint at 500/2000 reps (25% complete), accumulating. ~6-7h remaining at ~3.6 reps/min. Do NOT start a second copy; the existing PID 48234 (and its worker children) must be allowed to continue. Re-invoke the SAME resume command only if the process dies.**
+**RUNNING NOW**: persistent background bootstrap (`BOOT_CHUNK=50 python3 research_state/session_20261205T094534Z/fclr_gapt03_bootstrap_resume_20261205T094534Z.py`) — parent PID 48251 with worker children 48290–48293 (NOT stale PID 48234).
+Measured throughput ≈ **3.6 reps/min** (4 workers, memory-bandwidth-bound) ⇒ 50 reps ≈14 min (first checkpoint), full 2000 reps ≈ **~9h**. It is resumable, so it accumulates across sessions via the checkpoint (harness commits the workspace between sessions).
+**Current progress (2026-12-06T00:23:14Z): checkpoint at 500/2000 reps (25% complete), accumulating. ~6-7h remaining at ~3.6 reps/min. Do NOT start a second copy; the existing PIDs 48251/48290–48293 (and their worker children) must be allowed to continue. Re-invoke the SAME resume command only if the process dies.**
 
 ---
 
 ## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T00:21:02Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T00:23:14Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The only remaining work is the
@@ -100,8 +95,8 @@ task. Read it in full before acting.**
      ```bash
      BOOT_CHUNK=50 python3 research_state/session_20261205T094534Z/fclr_gapt03_bootstrap_resume_20261205T094534Z.py
      ```
-     Repeat until `done == 2000`. **Do NOT start a 2nd copy** if PID 48234 (or a child)
-     is alive — check `background_process list` / `ps`. Do NOT reduce reps or change the
+      Repeat until `done == 2000`. **Do NOT start a 2nd copy** if PIDs 48251/48290–48293
+      (or a child) are alive — check `background_process list` / `ps`. Do NOT reduce reps or change the
      estimator (the sign fix is the validated correction; do not re-introduce ridge >1e-6
      or revert the sign).
 
@@ -151,7 +146,7 @@ need sealed-holdout data.
 ---
 
 **Next agent: the CORRECTED (sign-fixed, valid MLE) >=2000-rep bootstrap is RUNNING
-(PID 48234) and checkpointed. Check `done`; if <2000, RE-INVOKE the same resume command
+(PIDs 48251/48290–48293) and checkpointed. Check `done`; if <2000, RE-INVOKE the same resume command
 (do not restart, do not reduce reps, do not revert the sign fix, do not create a new
 campaign) until done==2000, then verify the eval JSON/MD has a non-NaN >=2000-rep
 bootstrap CI, Holm-adjusted p-values, and an explicit PASS/FAIL gate verdict. Then apply
@@ -159,5 +154,5 @@ the same sign fix to the recompute and re-run so it agrees. Report PASS/FAIL wit
 materiality, and Holm p-values. Do not defer. The data is frozen, the protocol is frozen —
 finishing the corrected bootstrap is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T00:21:02Z
-**Session**: `session_20261205T094534Z` (corrected resumable runner PID 48234)
+**Timestamp**: 2026-12-06T00:23:14Z
+**Session**: `session_20261205T094534Z` (corrected resumable runner PIDs 48251/48290–48293)
