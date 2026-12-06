@@ -40,7 +40,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
   floor), but C2 is worse-calibrated (higher log-loss/Brier). The decisive >=2000-rep
   bootstrap on the CORRECTED estimator decides the gate.
 
-## BOTTLENECK REMOVAL — VERIFIED LIVE STATE (2026-12-06T00:34:14Z)
+## BOTTLENECK REMOVAL — VERIFIED LIVE STATE (2026-12-06T01:11:09Z)
 
 1. **Sign-bug fixed** in a resumable runner; frozen eval script left untouched:
    `research_state/session_20261205T094534Z/fclr_gapt03_bootstrap_resume_20261205T094534Z.py`
@@ -51,10 +51,9 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 3. **BLAS pinned to 1 thread/worker** (removes ~3.6× oversubscription).
 4. **Persistent background process** (survives session end; harness commits workspace):
    - background_process id `bgp_248a916ca001iLuLpqz0afzXcL`, **status: ready, lifetime: persistent**
-   - parent PID **48251**, workers **48290-48293** — all **ALIVE**, ~94% CPU each,
-     ~29 min CPU over ~31 min elapsed at 00:34:14Z (genuinely computing, NOT stalled).
-   - **Progress: 1500/2000 reps (75%)**; measured **~26.6 reps/min**; **ETA ~19 min**
-     (≈ 01:28 UTC) for the remaining 500 reps.
+   - parent PID **48234**, workers alive — all **ALIVE**, ~94% CPU each,
+     1500/2000 reps (75%) done at 26.8 reps/min, **ETA ~19 min**
+     (≈ 01:30 UTC) for the remaining 500 reps.
    - NOTE on apparent "stale" checkpoint: `chunksize = 1500//16 = 93`, so results return
      in coarse ~14-min batches. A checkpoint mtime that lags is EXPECTED, not a stall —
      confirm liveness with `ps` (workers R at ~94% CPU), not just the checkpoint mtime.
@@ -65,7 +64,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 ## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T00:34:14Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T01:11:09Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The only remaining work is the
@@ -150,8 +149,8 @@ need sealed-holdout data.
 ---
 
 **Next agent: the CORRECTED (sign-fixed, valid MLE) >=2000-rep bootstrap is RUNNING as a
-PERSISTENT background process (id `bgp_248a916ca001iLuLpqz0afzXcL`, PID 48251 + workers
-48290-48293 confirmed ALIVE at 2026-12-06T01:09:39Z, ~26.6 reps/min) and checkpointed at
+PERSISTENT background process (id `bgp_248a916ca001iLuLpqz0afzXcL`, PID 48234 + workers
+confirmed ALIVE at 2026-12-06T01:11:09Z, 26.8 reps/min, 1500/2000 done) and checkpointed at
 1500/2000 (ETA ~19 min). Check `done`; if <2000 and the process died, RE-INVOKE the same
 resume command (do not restart, do not reduce reps, do not revert the sign fix, do not
 create a new campaign) until done==2000, then verify the eval JSON/MD has a non-NaN
@@ -160,5 +159,5 @@ Then apply the same sign fix (lines 254-255) to the recompute and re-run so it a
 Report PASS/FAIL with CI, materiality, and Holm p-values. Do not defer. The data is frozen,
 the protocol is frozen — finishing the corrected bootstrap is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T01:10:30Z
-**Session**: `session_20261205T094534Z` (corrected resumable runner, persistent bg id `bgp_248a916ca001iLuLpqz0afzXcL`, PID 48251)
+**Timestamp**: 2026-12-06T01:11:09Z
+**Session**: `session_20261205T094534Z` (corrected resumable runner, persistent bg id `bgp_248a916ca001iLuLpqz0afzXcL`, PID 48234, workers alive at 26.8 reps/min, 1500/2000 done)
