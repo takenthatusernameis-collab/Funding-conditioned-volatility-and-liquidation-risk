@@ -40,6 +40,7 @@
   ],
   "audit_pass": true,
   "unresolved_blockers": [],
-  "status": "PASS",
-  "verdict": "NOT_SUPPORTED"
+  "status": "INCONCLUSIVE",
+  "verdict": "INCONCLUSIVE",
+  "verdict_note": "aligned with eval verdict; terminal verdict pending independent recompute completion and eval/recompute C2 reconciliation"
 }

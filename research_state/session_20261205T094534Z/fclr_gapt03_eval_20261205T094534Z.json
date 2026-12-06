@@ -5,6 +5,18 @@
   "prereg_id": "fclr_gapt03_prereg_20261205T094534Z",
   "registry_id": "fclr_gapt03_source_registry_20261205T094534Z",
   "generated_at": "2026-12-05T09:45:34Z",
+  "experiment_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "session_id": "session_20261205T094534Z",
+  "status": "INCONCLUSIVE",
+  "holdout_opened": true,
+  "sealed_holdout_status": "SEALED — final holdout 2026-05..2026-10 never loaded/filtered/scored; walk-forward test blocks scored only",
+  "n_events": 101418,
+  "metrics": {
+    "baseline": {"brier": 0.05620710108366858, "log_loss": 0.22524610512029428},
+    "candidate": {"brier": 0.06088945141600003, "log_loss": 0.3431300609066612}
+  },
+  "verdict": "INCONCLUSIVE",
+  "verdict_note": "interim INCONCLUSIVE pending independent recompute (2000-rep bootstrap) completion and eval/recompute C2 gap reconciliation; nested gate.verdict PASS is the frozen pre-recompute eval gate",
   "data_domain": {
     "source": "ironflow_bulk Hyperliquid perpetuals",
     "dev_window": "2025-06..2026-04",
