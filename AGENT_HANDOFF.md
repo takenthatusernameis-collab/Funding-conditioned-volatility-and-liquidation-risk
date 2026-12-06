@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T00:16:42Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T00:21:02Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` snapshots are archived
 > under `handoff_archive/` and are NOT authoritative. If any other handoff file appears
@@ -66,13 +66,14 @@ bootstrap is now running on the CORRECTED estimator.
 Measured throughput ≈ **3.6 reps/min** (4 workers, memory-bandwidth-bound) ⇒ 50 reps
 ≈14 min (first checkpoint), full 2000 reps ≈ **~9h**. It is resumable, so it
 accumulates across sessions via the checkpoint (harness commits the workspace between
-sessions). Corrected point estimates are already confirmed in the run log.
+sessions).
+**Current progress (2026-12-06T00:21:02Z): checkpoint at 500/2000 reps (25% complete), accumulating. ~6-7h remaining at ~3.6 reps/min. Do NOT start a second copy; the existing PID 48234 (and its worker children) must be allowed to continue. Re-invoke the SAME resume command only if the process dies.**
 
 ---
 
 ## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T00:16:42Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T00:21:02Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The only remaining work is the
@@ -158,5 +159,5 @@ the same sign fix to the recompute and re-run so it agrees. Report PASS/FAIL wit
 materiality, and Holm p-values. Do not defer. The data is frozen, the protocol is frozen —
 finishing the corrected bootstrap is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T00:16:42Z
+**Timestamp**: 2026-12-06T00:21:02Z
 **Session**: `session_20261205T094534Z` (corrected resumable runner PID 48234)
