@@ -152,7 +152,7 @@ The confirmatory research program for **Funding-conditioned volatility and liqui
 
  ## 8. INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
- **Timestamp:** 2026-12-06T15:54:16Z
+ **Timestamp:** 2026-12-06T15:55:14Z
  **Status:** PROGRAM EXHAUSTED — NO HEAVY WORK REMAINS ON CURRENT DATA
 
  **MANDATORY ACTIONS FOR THE NEXT SESSION:**
@@ -169,6 +169,7 @@ The confirmatory research program for **Funding-conditioned volatility and liqui
     - `hyperliquid_bulk_frontier.any_feasible: false`
     - `hyperliquid_extended_frontier.any_feasible: false`
     - All `active_heavy_work: false` (vol_oi, contagion, joint_stress, joint_tail_dep, signal_existence, gap_tracka_03)
+    - `experiment_frontier.json` rank-0: `task: "FCLR-GAP-TRACKA-03-20261203T150907Z"`, `status: "COMPLETED_VALIDATED"`, `program_status: "COMPLETE"`, `last_verdict: "NOT_SUPPORTED"`
 
  2. **Read the closure synthesis:**
     ```bash
@@ -188,12 +189,15 @@ The confirmatory research program for **Funding-conditioned volatility and liqui
     - **New admissible unauthenticated data source** on disk passing rubric (≥5 symbols, ≥3 non-overlapping 30-day blocks, documented completeness, license OK, sha256 sidecars, provenance registry) — CURRENTLY NOT MET
     - **SSRN H002 methodology access** — PERMANENTLY BLOCKED (HTTP 403)
 
- **EVIDENCE OF EXHAUSTION (from next_campaign_status.py --json at 2026-12-06T15:50:20Z):**
+ 6. **Latest re-verification session on disk:** `research_state/session_20261206T154128Z/` (FCLR-REVERIFY-01, 2026-12-06T15:41:28Z). Confirmed all gates exhausted; `all_checks_match` NOT_SUPPORTED verdict confirmed (C2 vs B1 worse by +18.36% QLIKE). The only legitimate heavy work for any future session is re-execution of FCLR-REVERIFY-01, or registration of a new `experiment_id` only if an external resumption trigger fires.
+
+ **EVIDENCE OF EXHAUSTION (from next_campaign_status.py --json at 2026-12-06T15:55:14Z):**
  - Binance 5-symbol: 3 ready months (2024-04, 2024-05, 2025-01) but **0 feasible disjoint blocks** (train months missing/unfunded), **no contiguous run ≥127 days**
  - Ironflow_bulk development panel (2025-05..2026-04): **EXHAUSTED** — every month tested by multiple campaigns
  - Ironflow_bulk sealed holdout (2026-05..2026-10): **PERMANENTLY SEALED** — opened once by FCLR-FINAL-HOLDOUT-01 → NOT_SUPPORTED, cannot be re-read
  - Hyperliquid extended (candles+funding+events): Usable months 2025-11..2026-10 fall **inside sealed holdout** — DO NOT READ/SCORE
  - All 14+ confirmatory campaigns across 2 source families → **ALL NOT_SUPPORTED**
+ - Root artifact count: 498/500 (cap respected); no root-level artifact flood
 
  **The repository name "Funding-conditioned-volatility-and-liquidation-risk" names TWO halves. Both halves are EXHAUSTED.**
  - Half 1 (Funding-conditioned volatility): 16+ confirmatory experiments × 2 source families → ALL NOT_SUPPORTED
@@ -206,6 +210,7 @@ The confirmatory research program for **Funding-conditioned volatility and liqui
  ---
 
  **Handoff authored:** 2026-12-06T15:44:43Z
- **Updated with initial task message:** 2026-12-06T15:54:16Z
+ **Updated with initial task message:** 2026-12-06T15:55:14Z
+ **Latest disk session referenced:** session_20261206T154128Z (FCLR-REVERIFY-01)
  **Next session MUST run gate checks before any action.**
  **No heavy work remains. Do not manufacture it.**
