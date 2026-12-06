@@ -246,8 +246,8 @@ def fit_logistic_np(X: np.ndarray, y: np.ndarray) -> np.ndarray:
     n, k = X.shape
     X_int = np.column_stack([np.ones(n), X])
     beta = np.zeros(k + 1)
-    # Match eval's fit_logistic_fixed: L2=1e-6 on coefficients only, +1e-8 on hess
-    pen = np.eye(k + 1) * 1e-6
+    # Match eval's fit_logistic: no coefficient L2 penalty, +1e-8 hess ridge only
+    pen = np.eye(k + 1) * 1e-8
     pen[0, 0] = 0.0  # do not penalize intercept
     for _ in range(100):
         z = np.clip(X_int @ beta, -50, 50)
