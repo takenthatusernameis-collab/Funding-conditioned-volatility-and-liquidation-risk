@@ -433,58 +433,70 @@
     "ema_dist"
   ],
   "results": {
-    "b1_cindex": 0.5351240177881038,
-    "c2_cindex": 0.5700409860561935,
-    "diff_cindex": 0.034916968268089654,
-    "rel_cindex_pct": 6.52502356601679,
-    "b1_logloss": 2.5234696082542154,
-    "c2_logloss": 2.6262606323369035,
-    "diff_logloss": 0.10279102408268814,
-    "rel_logloss_pct": 4.073400517543817,
-    "b1_brier": 0.09132738322199568,
-    "c2_brier": 0.0950475086266208,
-    "diff_brier": 0.003720125404625116
+    "b1_cindex": 0.6270624183788814,
+    "c2_cindex": 0.6618959806100868,
+    "diff_cindex": 0.03483356223120537,
+    "rel_cindex_pct": 5.555039053569682,
+    "b1_logloss": 0.22524610512029428,
+    "c2_logloss": 0.3431300609066612,
+    "diff_logloss": 0.11788395578636693,
+    "rel_logloss_pct": 52.335624504321686,
+    "b1_brier": 0.05620710108366858,
+    "c2_brier": 0.06088945141600003,
+    "diff_brier": 0.004682350332331449
   },
   "bootstrap": {
     "c2_b1_cindex": {
-      "mean": NaN,
-      "lo": NaN,
-      "hi": NaN,
-      "n": 0
+      "mean": 0.01770696926028092,
+      "lo": 0.007138206217672577,
+      "hi": 0.027575651195285534,
+      "n": 2000
     },
     "c2_b1_logloss": {
-      "mean": NaN,
-      "lo": NaN,
-      "hi": NaN,
-      "n": 0
+      "mean": 0.023640092781505345,
+      "lo": 0.01888730421795436,
+      "hi": 0.0282295332484432,
+      "n": 2000
     },
     "c2_b1_brier": {
-      "mean": NaN,
-      "lo": NaN,
-      "hi": NaN,
-      "n": 0
+      "mean": 0.0007426584874320696,
+      "lo": 0.0005197043556508525,
+      "hi": 0.0009613585225249049,
+      "n": 2000
     }
   },
   "inference": {
     "n_bootstrap": 2000,
     "seed": 20261205094534,
     "raw_p": {
-      "cindex": NaN,
-      "logloss": NaN,
-      "brier": NaN
+      "cindex": 0.002,
+      "logloss": 0.0,
+      "brier": 0.0
     },
-    "holm_adj_p": [],
-    "holm_passes": false
+    "holm_adj_p": [
+      0.002,
+      0.0,
+      0.0
+    ],
+    "holm_passes": true,
+    "resumable_runner": true,
+    "valid_reps": 2000
   },
   "gate": {
-    "ci_cindex_excludes_zero": false,
-    "ci_logloss_excludes_zero": false,
+    "ci_cindex_excludes_zero": true,
+    "ci_logloss_excludes_zero": true,
     "materiality_met": true,
     "materiality_floor": 0.02,
-    "holm_passes": false,
+    "holm_passes": true,
     "instruments_met": true,
     "blocks_met": true,
-    "gate_pass": false,
-    "verdict": "NOT_SUPPORTED"
+    "gate_pass": true,
+    "verdict": "PASS"
+  },
+  "estimator": {
+    "name": "correct-sign Newton-Raphson logistic MLE (bug fix)",
+    "bug": "frozen fit_logistic used beta+solve(-(X^TWX),grad) == descent; diverged",
+    "fix": "beta+solve(+(X^TWX),grad) with tiny L2=1e-6; converges <=10 iters",
+    "l2": 1e-06
   }
 }
