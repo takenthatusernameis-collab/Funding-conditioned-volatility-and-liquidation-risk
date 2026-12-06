@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T12:58:19Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T12:59:44Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -21,7 +21,7 @@ liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 2026-05..2026-10 is never loaded).
 **Session dir**: `research_state/session_20261205T094534Z/`
 
-## ✅ STATUS — ROOT CAUSE ISOLATED (2026-12-06T12:58:19Z); VERDICT STILL PENDING
+## ✅ STATUS — ROOT CAUSE ISOLATED (2026-12-06T12:59:44Z); VERDICT STILL PENDING
 
 The eval-vs-recompute point-estimate discrepancy is **fully diagnosed**. It is NOT a
 stale recompute, NOT the estimator, NOT the C-index, NOT ddof, NOT the fold split, and
@@ -94,7 +94,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 ## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T12:58:19Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T12:59:44Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done. The
@@ -138,7 +138,7 @@ task. Read it in full before acting.**
 
 3. **RE-ISSUE THE PER-FOLD DIAGNOSTIC** against the aligned recompute and record a NEW
    dated `_unified_` reconciliation artifact (do not overwrite the UNRESOLVED one or the
-   2026-12-06T12:58:19Z one). Confirm the point estimates now agree within tolerance.
+   2026-12-06T12:59:44Z one). Confirm the point estimates now agree within tolerance.
 
 4. **ISSUE THE HONEST TERMINAL VERDICT** and record it in the eval MD + handoff:
    - **PASS** only if the aligned independent recompute reproduces the headline within a
@@ -231,7 +231,7 @@ robustness check. Do not defer, do not reduce reps, do not revert the sign fix, 
 the eval directly, do not reopen the holdout. The data and protocol are frozen —
 finishing the alignment + verdict is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T12:58:19Z
+**Timestamp**: 2026-12-06T12:59:44Z
 **Session**: `session_20261205T094534Z` (eval bootstrap DONE 2000/2000 gate PASS;
 recompute bootstrap DONE 2000/2000 +2.95% — reproduced 2026-12-06, NOT stale; C-index
 CIs IDENTICAL; ROOT CAUSE = feature+target construction pandas-vs-numpy; per-fold
