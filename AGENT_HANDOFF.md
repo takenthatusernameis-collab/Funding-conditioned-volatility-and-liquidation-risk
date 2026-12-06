@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T07:05:39Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T07:06:29Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -68,7 +68,7 @@ code **descended** the log-likelihood. Consequences (all verified empirically):
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T07:05:39Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T07:06:29Z. This is the single durable initial
 task. Read it in full before acting.** (Re-verified this session: no FCLR procs alive;
 recompute JSON `has bootstrap=True`, `all_checks_match=True`, n=2000, experiment_id =
 campaign_id; `check_handoff_heavywork_gate.py` EXIT=0 reason=OK; `test_tracka_hardening_143`
@@ -148,7 +148,7 @@ and still cites the OLD 341-coin/+1.94% sample, so a NEW dated `_unified_` artif
 > (2026-05..2026-10); do NOT threshold-shop; and do NOT create a new campaign to avoid
 > this. Re-read this mandate if tempted to stop early.
 
-### STATUS: RECOMPUTE DONE (2026-12-06T05:51:59Z) — GATE GREEN — VERDICT PENDING (reconcile C2 first; re-verified 2026-12-06T07:05:39Z)
+### STATUS: RECOMPUTE DONE (2026-12-06T05:51:59Z) — GATE GREEN — VERDICT PENDING (reconcile C2 first; re-verified 2026-12-06T07:06:29Z)
 ### Only remaining heavy work = the `_unified_` reconciliation + honest terminal verdict.
 
 Authoritative sign-fixed recompute on the UNIFIED sample (bootstrap COMPLETE, n=2000):
@@ -205,7 +205,7 @@ degradation. Do not defer, do not reduce reps, do not revert the sign fix, do no
 the eval directly, do not reopen the holdout. The data and protocol are frozen —
 finishing the reconciliation + verdict is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T07:05:39Z
+**Timestamp**: 2026-12-06T07:06:29Z
 **Session**: `session_20261205T094534Z` (recompute 2000-rep bootstrap DONE 2026-12-06T05:51:59Z,
 `has bootstrap=True`, `all_checks_match=True`, n=2000, experiment_id PATCHED = campaign_id;
 handoff gate GREEN exit 0 reason=OK; test_tracka_hardening_143 GREEN 80 tests; eval schema
