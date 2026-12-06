@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T20:04:03Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T20:07:32Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -81,7 +81,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T20:04:03Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T20:07:32Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done.
@@ -214,7 +214,7 @@ reporting CI, materiality, Holm p, and calibration degradation. Do not defer, do
 not reduce reps, do not revert the sign fix, do not reopen the holdout. The data and
 protocol are frozen — finishing the chosen path is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T20:04:03Z
+**Timestamp**: 2026-12-06T20:07:32Z
 **Session**: `session_20261206T185618Z` (eval bootstrap DONE 2000/2000 gate PASS;
 recompute bootstrap DONE 2000/2000 +2.95% gain; C-index CIs IDENTICAL; root cause
 isolated; eval sign bug FIXED at line 214; PATH A or B required; verdict PENDING)
