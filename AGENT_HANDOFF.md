@@ -1,10 +1,10 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T04:02:14Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T04:03:20Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
 > other handoff file appears at the repo root, archive it and treat THIS file as the
 > only source of truth. The prior snapshot is preserved at
-> `handoff_archive/AGENT_HANDOFF_20261206T035723Z.md`.
+> `handoff_archive/AGENT_HANDOFF_20261206T040214Z.md`.
 
 ## PROJECT STATE SNAPSHOT
 
@@ -21,20 +21,19 @@ liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 2026-05..2026-10 is never loaded).
 **Session dir**: `research_state/session_20261205T094534Z/`
 **Active FCLR process**: **The fixed recompute 2000-rep bootstrap IS RUNNING NOW.**
-Wrapper pid **21429**; the real worker is python **pid 21554** with compute
-workers **21972–21975** (all ~88% CPU, started 2026-12-06T03:57Z, `lifetime:
-persistent` so it survives session churn). It is executing the FULL 2000-rep block
-bootstrap on the unified sample and will atomically overwrite
-`research_state/session_20261205T094534Z/fclr_gapt03_recompute_20261205T094534Z.json`
+The real worker is python **pid 21554** with compute workers **21972–21975** (all ~90% CPU,
+started 2026-12-06T03:57Z, `lifetime: persistent` so it survives session churn). It is
+executing the FULL 2000-rep block bootstrap on the unified sample and will atomically
+overwrite `research_state/session_20261205T094534Z/fclr_gapt03_recompute_20261205T094534Z.json`
 with the `bootstrap` field + `all_checks_match` on completion (script lines 573-582).
-**DO NOT relaunch it while pid 21554 is alive.**
+**DO NOT relaunch it while pid 21554/21972-21975 are alive.**
 
-## ⚠ BOTTLENECK #1 CLEARED — stale "wait on pid 21429" instruction (the change this session)
+## ⚠ BOTTLENECK #1 CLEARED — stale "wait on pid 21429" instruction (fixed this session)
 
 The previous handoff (03:58:00Z) told the next session to "WAIT for pid 21429" and
 treated 21429 as the compute process. Verified at 04:02Z: **21429 is only the
 background-process wrapper**; the actual compute is pid **21554 + workers
-21972–21975**, and it is genuinely progressing (~88% CPU). A future session that
+21972–21975**, and it is genuinely progressing (~90% CPU). A future session that
 `ps`'d only 21429 and saw a low-CPU wrapper could wrongly conclude the run was
 stalled/dead and either wait forever or relaunch a duplicate. **The fix: track the
 real worker pids (21554/21972-21975), not the wrapper.** Decision tree is in step 1
@@ -101,7 +100,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T04:02:14Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T04:03:20Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done and
@@ -109,9 +108,9 @@ task. Read it in full before acting.**
 > (PROVISIONAL, +5.56% C-index) but the independent recompute on the sign-fixed UNIFIED
 > sample now gives B1 0.6246 / C2 0.6431 = **+2.95%** (above the 2% floor, but still a
 > material gap vs eval's +5.56%). The 2000-rep recompute bootstrap is RUNNING NOW as
-> python pid 21554 (wrapper 21429, workers 21972–21975). Your job, in order:
-> (1) WAIT for pid 21554 to finish — poll the REAL worker pids, do NOT relaunch a live
-> process and do NOT be fooled by the low-CPU wrapper 21429;
+> python pid 21554 (workers 21972–21975). Your job, in order:
+> (1) WAIT for pid 21554/21972-21975 to finish — poll the REAL worker pids, do NOT relaunch a live
+> process and do NOT be fooled by any low-CPU wrapper;
 > (2) VERIFY the regenerated JSON carries the unified sample (~336 coins, ~1.67M rows)
 > AND a non-null `bootstrap` field AND `all_checks_match=True`;
 > (3) RESOLVE the residual eval-vs-recompute discrepancy — now ISOLATED TO THE C2
@@ -163,7 +162,7 @@ and L2 (1e-8 eval vs 1e-6 recompute) — minor.
 ### NEXT ACTIONS (in order)
 
 1. **WAIT for the running recompute — do NOT relaunch a live process.** Poll the REAL
-   worker pids (not just the wrapper):
+   worker pids (not just any wrapper):
    ```bash
    ps -o pid,etimes,pcpu,cmd -p 21554,21972,21973,21974,21975 2>/dev/null
    python3 -c "
@@ -251,8 +250,8 @@ the sign fix; run the eval script directly (sign bug at line 214); fabricate
 ---
 
 **Next agent: the fixed recompute 2000-rep bootstrap is RUNNING as python pid 21554
-(workers 21972–21975; wrapper 21429 is NOT the compute process — do not relaunch a live
-run). When it finishes, the JSON will carry the unified-sample point estimates + bootstrap.
+(workers 21972–21975; the background wrapper pid 21429 is gone — do not wait on it). When
+it finishes, the JSON will carry the unified-sample point estimates + bootstrap.
 Reconcile the residual eval (+5.56%) vs recompute (+2.95%) C2-only discrepancy to a declared
 tolerance, FIX the GAP-TRACKA-03 gate content schema without fabricating the sealed-holdout
 state (so the handoff gate + test_tracka_hardening_143 go green), then ISSUE THE HONEST
@@ -262,7 +261,7 @@ degradation. Do not defer, do not reduce reps, do not revert the sign fix, do no
 eval directly, do not reopen the holdout. The data and protocol are frozen — finishing the
 reconciliation + gate fix is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T04:02:14Z
+**Timestamp**: 2026-12-06T04:03:20Z
 **Session**: `session_20261205T094534Z` (eval bootstrap DONE 2000/2000 PASS PROVISIONAL;
 recompute script FIXED with sample-unification + sign fix and RUNNING NOW as python pid 21554
 / workers 21972–21975; JSON STALE until run completes; handoff gate RED — marker FIXED,
