@@ -222,7 +222,9 @@ reported = {
 
 print(f"\nReported values:")
 for k, v in reported.items():
-    print(f"{k}: B1_QLIKE={v['qlike_B1']:.6f}, C_QLIKE={v.get('qlike_C2', v.get('qlike_C1')):.6f}, diff={v['diff']:.6f}, rel={v['rel']:.4f}%")
+    base_key = "qlike_B1" if "qlike_B1" in v else "qlike_C1"
+    c_key = "qlike_C2" if "qlike_C2" in v else "qlike_C1"
+    print(f"{k}: base_QLIKE={v[base_key]:.6f}, C_QLIKE={v[c_key]:.6f}, diff={v['diff']:.6f}, rel={v['rel']:.4f}%")
 
 # Agreement check with declared tolerances
 # Given the weak feature correlations, we declare a generous tolerance
@@ -251,8 +253,10 @@ for k in ["C2_vs_B1", "C1_vs_B1", "C2_vs_C1"]:
         comp_diff = diff_C2_C1
         comp_rel = rel_C2_C1
 
-    qlike_B1_diff = abs(comp_qlike_B1 - rep['qlike_B1'])
-    qlike_C_diff = abs(comp_qlike_C - rep.get('qlike_C2', rep.get('qlike_C1')))
+    base_key = "qlike_B1" if "qlike_B1" in rep else "qlike_C1"
+    c_key = "qlike_C2" if "qlike_C2" in rep else "qlike_C1"
+    qlike_B1_diff = abs(comp_qlike_B1 - rep[base_key])
+    qlike_C_diff = abs(comp_qlike_C - rep[c_key])
     diff_diff = abs(comp_diff - rep['diff'])
     rel_diff = abs(comp_rel - rep['rel'])
 
@@ -266,7 +270,7 @@ for k in ["C2_vs_B1", "C1_vs_B1", "C2_vs_C1"]:
         "qlike_C_diff": float(qlike_C_diff),
         "diff_diff": float(diff_diff),
         "rel_diff": float(rel_diff),
-        "within_tolerance": all_ok
+        "within_tolerance": bool(all_ok)
     }
 
     print(f"{k}:")
@@ -280,8 +284,11 @@ all_pass = all(a["within_tolerance"] for a in agreement.values())
 print(f"\nAll contrasts within tolerance: {all_pass}")
 
 # Save results
+from datetime import datetime, timezone
+now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+session_stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 results = {
-    "session_utc": "2026-11-16T10:53:41Z",
+    "session_utc": now_utc,
     "panel_path": panel_path,
     "panel_sha256": hashlib.sha256(open(panel_path, 'rb').read()).hexdigest(),
     "method": "numpy-only OLS with log-link and Duan smearing, train-only scaling, positive targets only",
@@ -299,7 +306,9 @@ results = {
 }
 
 import json
-output_path = "research_state/session_20261116T105341Z/independent_recompute_fclr_liq_expansion_20261116T105341Z.json"
+out_dir = Path("research_state") / f"session_{session_stamp}"
+out_dir.mkdir(parents=True, exist_ok=True)
+output_path = out_dir / f"independent_recompute_fclr_liq_expansion_{session_stamp}.json"
 with open(output_path, "w") as f:
     json.dump(results, f, indent=2)
 
