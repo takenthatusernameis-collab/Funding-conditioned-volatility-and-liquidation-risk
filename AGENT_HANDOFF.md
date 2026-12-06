@@ -1,9 +1,9 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T05:05:18Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T05:03:55Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
 > other handoff file appears at the repo root, archive it and treat THIS file as the
-> only source of truth. Root handoff hygiene verified 2026-12-06T05:05:18Z: the only
+> only source of truth. Root handoff hygiene verified 2026-12-06T05:03:55Z: the only
 > root handoff file is `AGENT_HANDOFF.md`.
 
 ## PROJECT STATE SNAPSHOT
@@ -22,10 +22,10 @@ liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 **Session dir (heavy_session_id)**: `session_20261205T094534Z` (do not change this id;
 `test_tracka_hardening_143` asserts `heavy_session_id == "session_20261205T094534Z"`).
 
-**Active FCLR process (verified live 2026-12-06T05:05:18Z)**: **The fixed recompute
- 2000-rep bootstrap IS STILL RUNNING and genuinely progressing.**
+**Active FCLR process (verified live 2026-12-06T05:03:55Z)**: **The fixed recompute
+  2000-rep bootstrap IS STILL RUNNING and genuinely progressing.**
 - Real compute: python **pid 21554** (parent) + workers **21972–21975**, each ~93% CPU,
-  ~65 min CPU time each, ~69 min elapsed (started 2026-12-06T03:57Z,
+  ~65 min CPU time each, ~67 min elapsed (started 2026-12-06T03:57Z,
   `lifetime: persistent`, survives session churn).
 - 21429 is the kilo `__background-process-runner` wrapper; 21547 is the bash wrapper.
   **Track the REAL worker pids 21554/21972-21975, not the wrappers.**
@@ -68,7 +68,7 @@ code **descended** the log-likelihood. Consequences (all verified empirically):
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T05:05:18Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T05:03:55Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done and
@@ -193,10 +193,10 @@ defer, do not reduce reps, do not revert the sign fix, do not run the eval direc
 not reopen the holdout. The data and protocol are frozen — finishing the reconciliation +
 gate fix is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T05:05:18Z
+**Timestamp**: 2026-12-06T05:03:55Z
 **Session**: `session_20261205T094534Z` (eval bootstrap DONE 2000/2000 PASS PROVISIONAL;
 recompute script FIXED with sample-unification + sign fix and RUNNING NOW as python pid 21554
-/ workers 21972–21975, verified ~93% CPU at 2026-12-06T05:05:18Z, ~69 min elapsed; JSON STALE until run
+/ workers 21972–21975, verified ~93% CPU at 2026-12-06T05:03:55Z, ~67 min elapsed; JSON STALE until run
 completes; handoff gate RED on single item RECOMPUTE_EXPERIMENT_ID pending recompute
 completion; eval schema fixed; ckpt shadowing removed; verdicts aligned to INCONCLUSIVE;
 reconciliation UNRESOLVED +2.95% vs +5.56%, B1 matches / C2 gap isolated; verdict PENDING)
