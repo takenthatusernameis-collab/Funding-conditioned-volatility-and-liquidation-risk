@@ -393,6 +393,47 @@ def run_folds_np(panel, folds):
             "b1_brier": agg(b1_br), "c2_brier": agg(c2_br)}
 
 
+_BOOT_CTX = {}
+
+
+def _bootstrap_one_rep(rep):
+    """Module-level worker (picklable). Reads fork-inherited context from _BOOT_CTX.
+    Numerically identical to the former local closure; enables multiprocessing."""
+    ctx = _BOOT_CTX
+    seed = ctx["seed"]
+    days = ctx["days"]
+    n_days = ctx["n_days"]
+    row_day_idx = ctx["row_day_idx"]
+    day_to_idx = ctx["day_to_idx"]
+    fold_ranges = ctx["fold_ranges"]
+    b1_feats = ctx["b1_feats"]
+    c2_feats = ctx["c2_feats"]
+    panel = ctx["panel"]
+    rng = np.random.default_rng(seed + 1000003 * rep)
+    sampled_days = rng.choice(days, size=n_days, replace=True)
+    boot_mask = np.isin(row_day_idx, [day_to_idx[int(d)] for d in sampled_days])
+    boot_panel = panel[boot_mask]
+    if boot_panel.size == 0 or len(np.unique(boot_panel["coin_i"])) < MIN_INSTRUMENTS:
+        return None
+    bh = boot_panel["hour"]
+    diffs_c, diffs_ll, diffs_br = [], [], []
+    for (b_start, b_end) in fold_ranges:
+        tmask = (bh >= b_start) & (bh <= b_end)
+        train_end = b_start - PURGE_HOURS
+        trmask = bh < train_end
+        tr = boot_panel[trmask]
+        te = boot_panel[tmask]
+        r = fit_one_fold_np(tr, te, b1_feats, c2_feats)
+        if r is None:
+            continue
+        diffs_c.append(r["c2_cindex"] - r["b1_cindex"])
+        diffs_ll.append(r["c2_logloss"] - r["b1_logloss"])
+        diffs_br.append(r["c2_brier"] - r["b1_brier"])
+    if len(diffs_c) < 1:
+        return None
+    return (float(np.mean(diffs_c)), float(np.mean(diffs_ll)), float(np.mean(diffs_br)))
+
+
 def block_bootstrap_recompute(panel, folds, n_reps=N_BOOTSTRAP, seed=SEED):
     """Block bootstrap over UTC days, jointly across instruments, for the recompute path.
     Reps are evaluated in parallel across available CPUs (embarrassingly parallel)."""
@@ -406,37 +447,19 @@ def block_bootstrap_recompute(panel, folds, n_reps=N_BOOTSTRAP, seed=SEED):
     b1_feats = ["log_rv1h", "log_rv24h", "log_rv168h"]
     c2_feats = ["log_rv1h", "log_rv24h", "log_rv168h", "funding_rate", "abs_fund_pct", "premium", "ema_dist"]
 
-    def _one_rep(rep):
-        rng = np.random.default_rng(seed + 1000003 * rep)
-        sampled_days = rng.choice(days, size=n_days, replace=True)
-        boot_mask = np.isin(row_day_idx, [day_to_idx[int(d)] for d in sampled_days])
-        boot_panel = panel[boot_mask]
-        if boot_panel.size == 0 or len(np.unique(boot_panel["coin_i"])) < MIN_INSTRUMENTS:
-            return None
-        bh = boot_panel["hour"]
-        diffs_c, diffs_ll, diffs_br = [], [], []
-        for (b_start, b_end) in fold_ranges:
-            tmask = (bh >= b_start) & (bh <= b_end)
-            train_end = b_start - PURGE_HOURS
-            trmask = bh < train_end
-            tr = boot_panel[trmask]
-            te = boot_panel[tmask]
-            r = fit_one_fold_np(tr, te, b1_feats, c2_feats)
-            if r is None:
-                continue
-            diffs_c.append(r["c2_cindex"] - r["b1_cindex"])
-            diffs_ll.append(r["c2_logloss"] - r["b1_logloss"])
-            diffs_br.append(r["c2_brier"] - r["b1_brier"])
-        if len(diffs_c) < 1:
-            return None
-        return (float(np.mean(diffs_c)), float(np.mean(diffs_ll)), float(np.mean(diffs_br)))
+    _BOOT_CTX.clear()
+    _BOOT_CTX.update({
+        "seed": seed, "days": days, "n_days": n_days, "row_day_idx": row_day_idx,
+        "day_to_idx": day_to_idx, "fold_ranges": fold_ranges,
+        "b1_feats": b1_feats, "c2_feats": c2_feats, "panel": panel,
+    })
 
     results = {"c2_b1_cindex": [], "c2_b1_logloss": [], "c2_b1_brier": []}
     n_done = 0
     if n_workers > 1:
         ctx = mp.get_context("fork")
         with ctx.Pool(n_workers) as pool:
-            for out in pool.imap_unordered(_one_rep, range(n_reps), chunksize=max(1, n_reps // (4 * n_workers))):
+            for out in pool.imap_unordered(_bootstrap_one_rep, range(n_reps), chunksize=max(1, n_reps // (4 * n_workers))):
                 n_done += 1
                 if n_done % 200 == 0:
                     print(f"  bootstrap reps done: {n_done}/{n_reps}", flush=True)
@@ -447,7 +470,7 @@ def block_bootstrap_recompute(panel, folds, n_reps=N_BOOTSTRAP, seed=SEED):
                 results["c2_b1_brier"].append(out[2])
     else:
         for rep in range(n_reps):
-            out = _one_rep(rep)
+            out = _bootstrap_one_rep(rep)
             n_done += 1
             if n_done % 200 == 0:
                 print(f"  bootstrap reps done: {n_done}/{n_reps}", flush=True)

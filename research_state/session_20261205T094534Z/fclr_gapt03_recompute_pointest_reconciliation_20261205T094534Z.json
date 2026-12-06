@@ -1,0 +1,46 @@
+{
+  "artifact": "fclr_gapt03_recompute_pointest_reconciliation_20261205T094534Z",
+  "session_utc": "20261205T094534Z",
+  "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "generated_at": "2026-12-06T02:13:14Z",
+  "purpose": "Independent-recomputation reconciliation evidence. The frozen recompute JSON (fclr_gapt03_recompute_20261205T094534Z.json) was STALE (held pre-sign-fix values with the OPPOSITE sign: C2 cindex 0.5157 < B1 0.5394). The recompute SCRIPT was sign-fixed at 2026-12-06T01:18Z (line 254 hess=+(X^T W X), line 255 beta+ solve(hess,grad)) but never re-run. This artifact records the FIXED recompute POINT ESTIMATES (bootstrap skipped, ~19s) so the sign is no longer in question, and documents a NEW blocking discrepancy vs the eval headline.",
+  "fixed_recompute_point_estimates": {
+    "method": "run_folds_np on frozen dev panel 2025-06..2026-04 (1,728,195 rows, 341 coins, 10 test blocks, 48h purge); sign-fixed fit_logistic_np; numpy standardization (ddof=0); L2=1e-6",
+    "b1_cindex": 0.617613,
+    "c2_cindex": 0.629612,
+    "diff_cindex": 0.011999,
+    "rel_cindex_pct": 1.943,
+    "b1_logloss": 0.231585,
+    "c2_logloss": 0.245675,
+    "diff_logloss": 0.014089,
+    "b1_brier": 0.059194,
+    "c2_brier": 0.059554,
+    "diff_brier": 0.00036
+  },
+  "eval_headline_for_comparison": {
+    "source": "fclr_gapt03_eval_20261205T094534Z.json (corrected sign-fixed MLE, 2000-rep bootstrap)",
+    "b1_cindex": 0.627062,
+    "c2_cindex": 0.661896,
+    "diff_cindex": 0.034834,
+    "rel_cindex_pct": 5.555,
+    "b1_logloss": 0.225246,
+    "c2_logloss": 0.343130,
+    "b1_brier": 0.056207,
+    "c2_brier": 0.060889,
+    "verdict": "PASS",
+    "cindex_ci": {"lo": 0.007138, "hi": 0.027576, "mean": 0.017707, "n": 2000}
+  },
+  "reconciliation_status": "UNRESOLVED",
+  "finding": "Both implementations now have the CORRECT sign (C2 cindex > B1 cindex; C2 worse on log-loss/Brier). BUT the MAGNITUDE disagrees materially: eval relative C-index gain +5.56% (clears the 2% floor) vs fixed recompute +1.94% (BELOW the 2% floor). The independent recomputation therefore does NOT reproduce the eval headline within tolerance, so acceptance condition 'recompute and eval point estimates agree' is NOT satisfied. The eval PASS verdict is PROVISIONAL until reconciled.",
+  "diagnosis_leads": [
+    "B1 alone differs (eval 0.6271 vs recompute 0.6176) and B1 uses only log_rv1h/24h/168h, so the gap is NOT caused by funding/price features.",
+    "Feature NAMES match exactly: ['log_rv1h','log_rv24h','log_rv168h','funding_rate','abs_fund_pct','premium','ema_dist'].",
+    "Likely causes to check, in order: (1) eligible-row / dropna differences (eval drops NaN across all feature cols + target; recompute numpy path may retain/propagate NaN differently); (2) target y_next_liq vs y construction (next-hour observed liquidation, notional weighting, coin-id normalization '-PERP'); (3) time-dependent C-index definition and tie/censoring handling (eval cindex_np vs recompute cindex_np); (4) fold split / purge boundary differences; (5) standardization ddof (pandas ddof=1 vs numpy ddof=0) and L2 (1e-8 eval vs 1e-6 recompute) - minor.",
+    "DO NOT run fclr_gapt03_eval_20261205T094534Z.py directly: its own fit_logistic (line 214) STILL has the sign bug (hess=-(X^T W X)). Only the resume runner monkeypatches the correct sign. Use the resume runner or the fixed recompute."
+  ],
+  "heavy_work_required": [
+    "Reconcile eval vs recompute to within a declared numerical tolerance (identify the exact definitional/sample difference; make the independent recompute match the frozen prereg estimand).",
+    "Re-run the FULL 2000-rep block bootstrap on the reconciled authoritative implementation (the background recompute run bgp_249208a45001OPac7t9OF8AyrR regenerates the JSON on the CURRENT sample; re-run again if reconciliation changes the sample).",
+    "Issue the honest terminal verdict: PASS only if the independent recompute reproduces the headline within tolerance AND the materiality floor is robust; otherwise NOT_SUPPORTED / INCONCLUSIVE. Report the calibration degradation (C2 log-loss/Brier worse) explicitly."
+  ]
+}
