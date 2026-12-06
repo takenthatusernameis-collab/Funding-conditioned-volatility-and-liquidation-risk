@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T23:02:55Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T23:05:03Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -19,8 +19,7 @@ liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 2026-05..2026-10 is never loaded/filtered/scored).
 **Latest session dir**: `research_state/session_20261206T185618Z/` (newest on disk;
 supersedes `session_20261205T094534Z/` and `session_20261206T080359Z/`).
-**Gate status (this refresh)**: `python3 scripts/check_handoff_heavywork_gate.py`
-=> `[PASS] ... heavy_session=session_20261206T185618Z session_ok=True root=498/500 reason=OK`.
+**Gate status (this refresh)**: `python3 scripts/check_handoff_heavywork_gate.py` => `[PASS] ... heavy_session=session_20261206T185618Z session_ok=True root=498/500 reason=OK` (re-verified 2026-12-06T23:05:03Z).
 **Bottlenecks cleared (this refresh, 2026-12-06T20:59:40Z)**:
 - **research_state root file cap (was 544 files, gate 498/500 soft cap) CLEARED**: pruned
   12 stale, superseded NON-liquidation volatility panels
@@ -100,7 +99,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T23:02:55Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T23:05:03Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done.
@@ -117,7 +116,7 @@ task. Read it in full before acting.**
 
 ### NEXT FOCUS CAMPAIGN: FCLR-GAP-TRACKA-03 TERMINAL VERDICT
 
-**Campaign ID**: `FCLR-GAP-TRACKA-03-TERMINAL-20261206T225908Z`
+**Campaign ID**: `FCLR-GAP-TRACKA-03-TERMINAL-20261206T230503Z`
 **Objective**: Resolve the eval-vs-recompute point-estimate gap and issue the honest
 terminal verdict for the only active liquidation-risk campaign.
 **This campaign is mandatory heavy work.** Future agents must not defer, relabel, or
@@ -238,7 +237,7 @@ VERDICT reporting CI, materiality, Holm p, and calibration degradation. Do not d
 not reduce reps, do not revert the sign fix, do not reopen the holdout. The data and
 protocol are frozen — finishing the chosen path is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T23:02:55Z
+**Timestamp**: 2026-12-06T23:05:03Z
 **Session**: `session_20261206T185618Z` (eval bootstrap DONE 2000/2000 gate PASS;
 recompute bootstrap DONE 2000/2000 +2.95% gain; C-index CIs IDENTICAL; target verified
 identical; gap narrowed to RV/row construction; PATH A or B required; verdict PENDING)
