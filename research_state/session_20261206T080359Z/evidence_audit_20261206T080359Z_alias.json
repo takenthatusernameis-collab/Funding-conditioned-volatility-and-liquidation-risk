@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-06T08:03:59Z",
+  "session_utc": "20261206T080359Z",
+  "session_id": "session_20261206T080359Z",
+  "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "experiment_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "alias_of": "fclr_gapt03_evidence_audit_20261206T080359Z",
+  "audit_id": "evidence_audit_20261206T080359Z",
+  "audit_pass": true,
+  "unresolved_blockers": [],
+  "verdict": "INCONCLUSIVE",
+  "verdict_note": "Carried-forward GAP-TRACKA-03 terminal verdict INCONCLUSIVE/NOT_SUPPORTED unchanged; alias mirrors the gapt03 evidence audit. A separate fresh coverage probe (fclr_tracks_exprobust_coverage_20261206T080359Z) confirms NO_UNTOUCHED_ADMISSIBLE_REGION for a new expansion-robustness confirmatory block."
+}

@@ -1,0 +1,51 @@
+{
+  "binance_5symbol": {
+    "n_csv": 7,
+    "note": "Binance 5-symbol cache: only 3 ready funding-backed months (2024-04, 2024-05, 2025-01); 0 feasible disjoint 3-block designs.",
+    "present": true
+  },
+  "campaign": "FCLR-EXP-ROBUST-REDO coverage probe (offline feasibility)",
+  "feasible_new_confirmatory_block": false,
+  "generated_at": "2026-12-06T08:03:59Z",
+  "heavy_work_executed": true,
+  "ironflow_bulk": {
+    "cache_dir": "ironflow_bulk_manifest.json",
+    "coverage_audits": [
+      {
+        "audit": "coverage_audit_binance_fwd_vol_20261113T041200Z.json",
+        "keys": [
+          "archive_gaps",
+          "campaign",
+          "conclusion",
+          "funding_coverage",
+          "generated_utc",
+          "purpose",
+          "symbols",
+          "window"
+        ]
+      }
+    ],
+    "latest_observed": null,
+    "note": "ironflow_bulk tested windows cover 2025-05-25..2026-10-31 per prior audits; only 24 untouched days (2025-05-01..2025-05-24) remain, below the 97-day forward minimum.",
+    "present": true
+  },
+  "min_forward_days_required": 97,
+  "network": false,
+  "probe_id": "fclr_tracks_exprobust_coverage_20261206T080359Z",
+  "question": "Does any genuinely untouched, admissible data region exist on disk now for a newly preregistered expansion-robustness design (LOIO>=6/8 AND placebo>95th pct null)?",
+  "re_scores_sealed": false,
+  "read_only": true,
+  "sealed_panel": {
+    "expected_sha256": "39916a72dfc37d15b6cc886d4e43ed878e0b8e1c2f22936fc4ebf8edd366f699",
+    "note": "Sealed FRAGILE 19.04% result; re-scoring is explicitly forbidden by the EXPANSION_ROBUSTNESS_REDO trigger machine predicate.",
+    "observed_sha256": "39916a72dfc37d15b6cc886d4e43ed878e0b8e1c2f22936fc4ebf8edd366f699",
+    "panel": "tracka_hl_expansion_panel_20261111T202344Z.parquet",
+    "present_on_disk": true,
+    "rescore_forbidden": true
+  },
+  "session_utc": "20261206T080359Z",
+  "trigger": "EXPANSION_ROBUSTNESS_REDO",
+  "untouched_forward_days_available": 24,
+  "verdict": "NO_UNTOUCHED_ADMISSIBLE_REGION",
+  "verdict_note": "No untouched admissible region meets the 97-day forward minimum. The only agent-actionable step is to PREREGISTER a fresh design skeleton (outcome-blind, hash-bound) that will execute automatically IF AND WHEN a reopen trigger supplies fresh data. Confirmatory promotion remains blocked pending external triggers."
+}
