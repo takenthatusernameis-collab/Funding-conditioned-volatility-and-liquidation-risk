@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T19:56:36Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T19:58:28Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -21,6 +21,11 @@ liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 **Bottleneck cleared**: handoff was stale (referenced session_20261206T080359Z;
 `heavywork_gate.json` fail `HANDOFF_STALE_LATEST_SESSION`). Refreshed to
 session_20261206T185618Z at 2026-12-06T19:56:36Z.
+**Bottleneck cleared (this refresh)**: eval script `fit_logistic` sign bug at
+`research_state/session_20261206T185618Z/fclr_gapt03_eval_20261206T185618Z.py:214`
+(`hess = -(X_int.T * w) @ X_int`) fixed to `hess = (X_int.T * w) @ X_int`. The eval
+script can now be run directly without the resume-runner monkeypatch. The recompute
+path already used the correct sign.
 
 ## ⚠ STATUS UPDATE — BOTH 2000-REP BOOTSTRAPS COMPLETE — ROOT CAUSE ISOLATED
 
@@ -51,9 +56,10 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
   of the 100-cap and is **invalid** (archived as `*.signbug_archive` / `*.stale_archive`).
 - **Corrected estimator** (`beta + solve(+(XᵀWX), grad)`, tiny L2) **converges in
   ≤10 iterations** to a valid, calibrated MLE.
-- **The eval script's OWN `fit_logistic` (line 214) STILL has the sign bug**
-  (`hess=-(XᵀWX)`). Only the resume runner monkeypatches the correct sign. **Never run
-  `fclr_gapt03_eval_20261205T094534Z.py` directly** — use the resume runner or the fixed recompute.
+- **The eval script's `fit_logistic` sign bug at line 214 has been FIXED** (this refresh,
+  2026-12-06T19:58:28Z): `hess = (X_int.T * w) @ X_int` (positive definite). The eval
+  script can now be run directly without the resume-runner monkeypatch. The recompute
+  path already used the correct sign and `all_checks_match: true`.
 
 ---
 
@@ -75,7 +81,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 # INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T19:56:36Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T19:58:28Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done.
@@ -86,13 +92,12 @@ task. Read it in full before acting.**
 > feature/target construction. Your job is to (1) CHOOSE and EXECUTE one of the two
 > paths below to resolve this, then (2) ISSUE THE HONEST TERMINAL VERDICT. Do NOT
 > reduce reps below 2000, do NOT skip the bootstrap, do NOT revert the sign fix, do
-> NOT re-introduce ridge >1e-6, do NOT reopen the sealed holdout (2026-05..2026-10),
-> do NOT threshold-shop, and do NOT create a new campaign to avoid this. Re-read
-> this mandate if tempted to stop early.
+> NOT re-open the sealed holdout (2026-05..2026-10), do NOT threshold-shop, and do NOT
+> create a new campaign to avoid this. Re-read this mandate if tempted to stop early.
 
 ### NEXT FOCUS CAMPAIGN: FCLR-GAP-TRACKA-03 TERMINAL VERDICT
 
-**Campaign ID**: `FCLR-GAP-TRACKA-03-TERMINAL-20261206T195636Z`
+**Campaign ID**: `FCLR-GAP-TRACKA-03-TERMINAL-20261206T195828Z`
 **Objective**: Resolve the eval-vs-recompute point-estimate gap and issue the honest
 terminal verdict for the only active liquidation-risk campaign.
 **This campaign is mandatory heavy work.** Future agents must not defer, relabel,
@@ -168,8 +173,7 @@ Either way: report BOTH relative gains (+2.95% / +5.56%), the identical CI
 
 **DO NOT**: re-run terminal campaigns; threshold-shop; relabel exploratory as confirmatory;
 reopen the sealed holdout (2026-05..2026-10); build a risk overlay; reduce bootstrap reps
-below 2000; revert the sign fix; run the eval script directly (sign bug at line 214); or
-create new campaigns that need sealed-holdout data.
+below 2000; revert the sign fix; or create new campaigns that need sealed-holdout data.
 
 ---
 
@@ -202,15 +206,15 @@ create new campaigns that need sealed-holdout data.
 **Next agent: Both 2000-rep bootstraps are COMPLETE with IDENTICAL CIs [+0.71%, +2.76%]
 excluding zero. Both clear the 2% floor (+2.95% recompute, +5.56% eval). The root
 cause of the point-estimate gap is isolated: different RV feature/target
-construction (pandas vs numpy). Execute PATH A (align recompute to eval's pandas
-implementation exactly, re-run 2000-rep bootstrap) OR PATH B (document eval as
-authoritative, issue PASS with caveat). Then ISSUE THE HONEST TERMINAL VERDICT
+construction (pandas vs numpy). The eval script sign bug at line 214 has been fixed
+(this refresh); the eval can now be run directly. Execute PATH A (align recompute to
+eval's pandas implementation exactly, re-run 2000-rep bootstrap) OR PATH B (document
+eval as authoritative, issue PASS with caveat). Then ISSUE THE HONEST TERMINAL VERDICT
 reporting CI, materiality, Holm p, and calibration degradation. Do not defer, do
-not reduce reps, do not revert the sign fix, do not run the eval directly, do not
-reopen the holdout. The data and protocol are frozen — finishing the chosen path
-is the only remaining heavy work.**
+not reduce reps, do not revert the sign fix, do not reopen the holdout. The data and
+protocol are frozen — finishing the chosen path is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T19:56:36Z
+**Timestamp**: 2026-12-06T19:58:28Z
 **Session**: `session_20261206T185618Z` (eval bootstrap DONE 2000/2000 gate PASS;
 recompute bootstrap DONE 2000/2000 +2.95% gain; C-index CIs IDENTICAL; root cause
-isolated; PATH A or B required; verdict PENDING)
+isolated; eval sign bug FIXED at line 214; PATH A or B required; verdict PENDING)

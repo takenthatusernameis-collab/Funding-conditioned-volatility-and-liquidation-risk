@@ -211,7 +211,7 @@ def fit_logistic(X: np.ndarray, y: np.ndarray) -> np.ndarray:
         p = 1.0 / (1.0 + np.exp(-z))
         w = p * (1.0 - p)
         grad = X_int.T @ (y - p)
-        hess = -(X_int.T * w) @ X_int
+        hess = (X_int.T * w) @ X_int
         hess += np.eye(k + 1) * 1e-8
         step = np.linalg.solve(hess, grad)
         beta_new = beta + step
