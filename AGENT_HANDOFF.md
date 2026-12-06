@@ -1,10 +1,10 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T20:03:37Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T20:04:03Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
 > other handoff file appears at the repo root, archive it and treat THIS file as the
 > only source of truth. The prior snapshot is preserved at
-> `handoff_archive/AGENT_HANDOFF_20261206T113500Z.md`.
+> `handoff_archive/AGENT_HANDOFF_20261206T200403Z.md`.
 
 ## PROJECT STATE SNAPSHOT
 
@@ -46,7 +46,7 @@ path already used the correct sign.
 
 ## ⚠ CRITICAL SCIENTIFIC FINDING (governs all work)
 
-**The frozen `fit_logistic` has a SIGN BUG and never computed the logistic MLE.**
+**The frozen `fit_logistic` had a SIGN BUG and never computed the logistic MLE.**
 It used `beta_new = beta + solve(hess, grad)` with `hess = -(XᵀWX)`. The correct
 maximization update is `beta - H⁻¹g` with `H = +XᵀWX` (positive definite), so the
 frozen code **descends** the log-likelihood. Consequences (all verified empirically):
@@ -81,7 +81,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T19:58:28Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T20:04:03Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done.
@@ -97,7 +97,7 @@ task. Read it in full before acting.**
 
 ### NEXT FOCUS CAMPAIGN: FCLR-GAP-TRACKA-03 TERMINAL VERDICT
 
-**Campaign ID**: `FCLR-GAP-TRACKA-03-TERMINAL-20261206T195828Z`
+**Campaign ID**: `FCLR-GAP-TRACKA-03-TERMINAL-20261206T200403Z`
 **Objective**: Resolve the eval-vs-recompute point-estimate gap and issue the honest
 terminal verdict for the only active liquidation-risk campaign.
 **This campaign is mandatory heavy work.** Future agents must not defer, relabel,
@@ -214,7 +214,7 @@ reporting CI, materiality, Holm p, and calibration degradation. Do not defer, do
 not reduce reps, do not revert the sign fix, do not reopen the holdout. The data and
 protocol are frozen — finishing the chosen path is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T19:58:28Z
+**Timestamp**: 2026-12-06T20:04:03Z
 **Session**: `session_20261206T185618Z` (eval bootstrap DONE 2000/2000 gate PASS;
 recompute bootstrap DONE 2000/2000 +2.95% gain; C-index CIs IDENTICAL; root cause
 isolated; eval sign bug FIXED at line 214; PATH A or B required; verdict PENDING)
