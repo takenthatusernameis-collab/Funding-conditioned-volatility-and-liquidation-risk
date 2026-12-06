@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T04:03:20Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T04:07:41Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -100,7 +100,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T04:03:20Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T04:07:41Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done and
