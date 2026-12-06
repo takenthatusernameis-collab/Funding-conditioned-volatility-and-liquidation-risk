@@ -1,0 +1,89 @@
+{
+ "artifact": "recompute_exp_robust_redo_power",
+ "experiment_id": "FCLR-EXP-ROBUST-REDO-20261206T104124Z",
+ "generated_utc": "2026-12-06T10:42:37Z",
+ "session_utc": "20261206T104124Z",
+ "outcome_blind": true,
+ "reads_outcomes": false,
+ "reads_parquet": false,
+ "network": false,
+ "design_constants": {
+  "n_loio_subsets": 8,
+  "loio_min_pass": 6,
+  "n_test_blocks": 10,
+  "n_coins": 342,
+  "materiality_rel_pct": 2.0,
+  "n_permutations": 2000,
+  "bootstrap_reps": 2000,
+  "alpha": 0.05
+ },
+ "data_availability_gate": {
+  "coverage_probe": "fclr_tracks_exprobust_coverage_20261206T080359Z.json",
+  "feasible_new_confirmatory_block": false,
+  "verdict": "NO_UNTOUCHED_ADMISSIBLE_REGION",
+  "untouched_forward_days_available": 24,
+  "min_forward_days_required": 97
+ },
+ "gate_A_loio_power": {
+  "gate": "LOIO >= 6 of 8",
+  "overall_target_power": 0.8,
+  "per_subset_power_required": 0.801403,
+  "per_subset_power_curve_overall_pass_prob": {
+   "p=0.5": 0.144531,
+   "p=0.6": 0.315395,
+   "p=0.7": 0.551774,
+   "p=0.75": 0.678543,
+   "p=0.8": 0.796918,
+   "p=0.85": 0.894787,
+   "p=0.9": 0.961908,
+   "p=0.95": 0.994212
+  },
+  "note": "Each leave-one-instrument-out subset must independently clear the primary + materiality + CI gate with probability >= per_subset_power_required for the LOIO gate to pass with 80% overall power."
+ },
+ "gate_B_placebo_power": {
+  "gate": "placebo/permutation true effect > 95th percentile of null",
+  "test": "one-sided, alpha=0.05, normal approximation to the permutation null",
+  "standardized_effect_required_d": 2.486475,
+  "formula": "MDE_raw = (z_0.95 + z_0.80) * null_std = 2.4865 * null_std",
+  "null_std_source": "measured at execution time from the 2000-permutation null (NOT available pre-outcomes)",
+  "interpretation": "The true C2-vs-B1 relative reduction must exceed the null p95 by ~2.49 null standard deviations to be detected with 80% power. If the true effect sits inside the null spread (as the prior FRAGILE 19.04% vs null p95 21.10% did), power is low and the honest verdict stays FRAGILE.",
+  "prior_frailty": "prior true 19.04% < null p95 21.10% => standardized effect negative => gate B was not met"
+ },
+ "primary_paired_power": {
+  "gate": "paired C2-vs-B1 relative reduction, materiality >= 2%",
+  "test": "two-sided 95% CI excludes zero, 80% power",
+  "n_effective_blocks": 10,
+  "formula": "MDE_abs = (z_0.975 + z_0.80) * sigma_diff / sqrt(n_eff) = 2.8016 * sigma_diff / sqrt(10)",
+  "sigma_diff_source": "paired per-block difference std, measured at execution (NOT available pre-outcomes)",
+  "materiality_floor_rel_pct": 2.0,
+  "note": "The design is adequately powered for the 2% floor only if sigma_diff is small relative to the baseline QLIKE level; the exact MDE is fixed once sigma_diff is measured on the fresh forward region."
+ },
+ "alpha_spending_schedule": [
+  {
+   "k": 1,
+   "alpha_k": 0.025
+  },
+  {
+   "k": 2,
+   "alpha_k": 0.00833333
+  },
+  {
+   "k": 3,
+   "alpha_k": 0.00416667
+  },
+  {
+   "k": 4,
+   "alpha_k": 0.0025
+  },
+  {
+   "k": 5,
+   "alpha_k": 0.00166667
+  },
+  {
+   "k": 6,
+   "alpha_k": 0.00119048
+  }
+ ],
+ "verdict": "ADEQUATE_POWER_PENDING_DATA",
+ "verdict_note": "Prospective design power is characterized. The realized MDE and power depend on sigma_diff / null_std, which are only measurable on a fresh untouched forward region. Confirmatory execution remains blocked by the data_availability_gate (NO_UNTOUCHED_ADMISSIBLE_REGION)."
+}

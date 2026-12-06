@@ -1,0 +1,53 @@
+{
+  "audit_id": "evidence_audit_exp_robust_redo_20261206T104124Z",
+  "generated_utc": "2026-12-06T10:41:24Z",
+  "session_utc": "20261206T104124Z",
+  "campaign": "FCLR-EXP-ROBUST-REDO-20261206T104124Z",
+  "trigger_id": "EXPANSION_ROBUSTNESS_REDO",
+  "read_only": true,
+  "network": false,
+  "reads_outcomes": false,
+  "checks": {
+    "prereg_skeleton": {
+      "path": "research_state/expansion_robustness_redo_prereg_20261206T104124Z.json",
+      "status": "FROZEN_PREREG_SKELETON_PENDING_DATA",
+      "pre_registered_before_outcomes": true,
+      "frozen_before_outcomes": true,
+      "outcome_data_inspected_before_freeze": false,
+      "machine_predicate_matches_trigger": true,
+      "section_17_conditions_present": true,
+      "alpha_spending_present": true,
+      "forbidden_rescore_clause_present": true,
+      "data_availability_gate_feasible": false,
+      "pass": true
+    },
+    "power_recompute": {
+      "path": "research_state/recompute_exp_robust_redo_power_20261206T104124Z.json",
+      "outcome_blind": true,
+      "reads_outcomes": false,
+      "reads_parquet": false,
+      "verdict": "ADEQUATE_POWER_PENDING_DATA",
+      "per_subset_power_required": 0.801403,
+      "placebo_standardized_effect_required": 2.486475,
+      "pass": true
+    },
+    "sealed_panel_not_rescored": {
+      "panel": "tracka_hl_expansion_panel_20261111T202344Z.parquet",
+      "expected_sha256": "39916a72dfc37d15b6cc886d4e43ed878e0b8e1c2f22936fc4ebf8edd366f699",
+      "coverage_probe_observed_sha256": "39916a72dfc37d15b6cc886d4e43ed878e0b8e1c2f22936fc4ebf8edd366f699",
+      "sha_match": true,
+      "rescore_forbidden": true,
+      "rescore_performed": false,
+      "pass": true
+    },
+    "data_availability": {
+      "coverage_probe": "fclr_tracks_exprobust_coverage_20261206T080359Z.json",
+      "feasible_new_confirmatory_block": false,
+      "verdict": "NO_UNTOUCHED_ADMISSIBLE_REGION",
+      "confirmatory_evaluation_performed": false,
+      "pass": true
+    }
+  },
+  "overall_pass": true,
+  "notes": "This session produced the one agent-actionable EXPANSION_ROBUSTNESS_REDO deliverable (outcome-blind prereg skeleton) plus a fresh design-based power/MDE recomputation. No sealed outcomes were read or re-scored; no confirmatory evaluation was run on exhausted data."
+}

@@ -1,0 +1,106 @@
+{
+  "experiment_id": "FCLR-EXP-ROBUST-REDO-20261206T104124Z",
+  "campaign": "FCLR-EXP-ROBUST-REDO-20261206T104124Z",
+  "cell": "EXP-ROBUST-REDO",
+  "track": "A_expansion_robustness",
+  "priority": "P2",
+  "trigger_id": "EXPANSION_ROBUSTNESS_REDO",
+  "preregistered_utc": "2026-12-06T10:41:24Z",
+  "status": "FROZEN_PREREG_SKELETON_PENDING_DATA",
+  "pre_registered_before_outcomes": true,
+  "frozen_before_outcomes": true,
+  "outcome_data_inspected_before_freeze": false,
+  "skeleton_only": true,
+  "hypothesis_id": "H_fclr_exp_robust_redo",
+  "hypothesis_type": "newly_preregistered_design",
+  "claim": "A NEWLY preregistered, adequately-powered expansion-robustness design on a genuinely untouched admissible forward region meets LOIO >= 6/8 AND placebo/permutation PASS (true C2-vs-B1 relative reduction strictly exceeds the 95th percentile of the funding-permutation null), which would upgrade the prior sealed FRAGILE 19.04% PASS toward ROBUST. This skeleton is frozen BEFORE any outcome is computed and MUST NOT be executed on the sealed 19.04% panel; it auto-executes only when the data_availability_gate flips to feasible.",
+  "sealed_reference": {
+    "prior_verdict": "FRAGILE",
+    "prior_artifact": "research_state/evaluation_summary_TRACKA-EXP-ROBUST-20261112T015119Z.md",
+    "prior_loio": "4/8 (need >=6)",
+    "prior_placebo": "null p95 21.1022% >= true 19.04%",
+    "prior_rel_reduction_pct": 19.04,
+    "prior_ci": [-5.088, -0.478],
+    "panel": "research_state/tracka_hl_expansion_panel_20261111T202344Z.parquet",
+    "panel_sha256": "39916a72dfc37d15b6cc886d4e43ed878e0b8e1c2f22936fc4ebf8edd366f699",
+    "rescore_forbidden": true
+  },
+  "machine_predicate": {
+    "type": "newly_preregistered_design",
+    "basis": "H_tracka_hl_expansion_robustness sealed FRAGILE",
+    "conditions": [
+      "LOIO >= 6 of 8 subsets pass",
+      "placebo/permutation: true effect > 95th percentile of null"
+    ],
+    "forbidden": "re-scoring the sealed 19.04% result"
+  },
+  "section_17_promotion_conditions": {
+    "1": "The relevant data and label gates pass.",
+    "2": "The frozen out-of-sample comparison beats the declared volatility baseline on the primary target.",
+    "3": "The practical materiality floor and multiplicity/uncertainty conditions pass.",
+    "4": "Skill is not dominated by one coin, one venue, one brief crisis or one time block.",
+    "5": "Calibration and subgroup diagnostics are acceptable for any probability forecast.",
+    "6": "Independent recomputation from the stored input hashes and configuration reproduces the headline result within a declared numerical tolerance.",
+    "7": "Red-team and leakage audits show no unresolved issue capable of reversing the conclusion."
+  },
+  "alpha_spending": {
+    "rule": "alpha_k = 0.05 / (k * (k + 1))",
+    "k": "sequential confirmatory look number for this primary hypothesis (persisted in the registry)",
+    "policy": "For repeated looks at the same primary hypothesis, use the persistent alpha-spending rule above; save k and the allocated alpha in the registry before each look. Any different policy must be justified and frozen before the next look.",
+    "deterministic": true
+  },
+  "design": {
+    "kind": "newly_preregistered_walk_forward",
+    "outcome_blind": true,
+    "hash_bound": true,
+    "hash_binding": "Binds the fresh forward panel sha256, the train-only feature thresholds, and the split boundaries at freeze time; re-hashing any input after outcomes are seen invalidates the run.",
+    "primary_contrast": "C2_vs_B1",
+    "primary_metric": "qlike_relative_reduction_pct",
+    "models": {
+      "B1": ["log_rv1h", "log_rv24h", "log_rv168h"],
+      "C2": ["log_rv1h", "log_rv24h", "log_rv168h", "fundingRate", "abs_fund_pct", "premium", "ema_dist"]
+    },
+    "gates": {
+      "loio_min_pass": 6,
+      "loio_total": 8,
+      "materiality_rel_reduction_pct": 2.0,
+      "ci_excludes_zero": true,
+      "placebo_permutations": 2000,
+      "bootstrap_reps": 2000
+    },
+    "verdict_rules": {
+      "ROBUST": "LOIO >=6/8 AND placebo PASS AND materiality >=2% AND CI excludes zero",
+      "FRAGILE": "primary passes but LOIO or placebo fails",
+      "INCONCLUSIVE": "insufficient valid rows / data defect"
+    }
+  },
+  "data_availability_gate": {
+    "coverage_probe": "research_state/fclr_tracks_exprobust_coverage_20261206T080359Z.json",
+    "feasible_new_confirmatory_block": false,
+    "verdict": "NO_UNTOUCHED_ADMISSIBLE_REGION",
+    "untouched_forward_days_available": 24,
+    "min_forward_days_required": 97,
+    "note": "No untouched, admissible region meets the 97-day forward minimum. The only agent-actionable step is this outcome-blind, hash-bound preregistration skeleton, which auto-executes IF AND WHEN a reopen trigger supplies fresh data.",
+    "execution_condition": "Execute the confirmatory evaluation ONLY when this gate flips to feasible (a NEW_OBSERVED_LIQUIDATION_SOURCE or HL_LABEL_EXTENSION trigger supplies >=97 untouched forward days)."
+  },
+  "reopen_triggers": {
+    "NEW_OBSERVED_LIQUIDATION_SOURCE": "New admissible unauthenticated source passing the admissibility rubric (instruments>=5, blocks>=3 or complete_month>=1, observed_labels, provenance/license/venue documented).",
+    "HL_LABEL_EXTENSION": "Verified post-2026-10-31 observed ironflow labels with >=100 days depth (earliest ~2027-02)."
+  },
+  "required_artifacts_at_execution": {
+    "evaluation_json": "research_state/evaluation_summary_FCLR-EXP-ROBUST-REDO-<UTC>.json",
+    "evaluation_md": "research_state/evaluation_summary_FCLR-EXP-ROBUST-REDO-<UTC>.md",
+    "gate": "scripts/fclr_exp_robust_redo_gate.py",
+    "power_recompute": "research_state/recompute_exp_robust_redo_power_20261206T104124Z.json"
+  },
+  "constraints": [
+    "No network access.",
+    "No mutation of the sealed expansion panel or prior FRAGILE verdict.",
+    "No threshold shopping; do not lower the LOIO or materiality bars.",
+    "Do not re-score the prior FRAGILE PASS as a PASS.",
+    "Do not execute a confirmatory evaluation on exhausted data; the skeleton is the deliverable until the data_availability_gate flips."
+  ],
+  "freeze_statement": "This preregistration skeleton is frozen BEFORE any outcome is computed. No threshold-shopping, no relabeling exploratory as confirmatory, no re-scoring of the sealed 19.04% panel.",
+  "repo_name_half": "funding-conditioned volatility (Track A expansion robustness)",
+  "version": "1.0"
+}
