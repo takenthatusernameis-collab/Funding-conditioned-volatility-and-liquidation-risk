@@ -1,9 +1,9 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T06:58:31Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T07:00:55Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
 > other handoff file appears at the repo root, archive it and treat THIS file as the
-> only source of truth. Root handoff hygiene RE-VERIFIED 2026-12-06T06:58:31Z: the only
+> only source of truth. Root handoff hygiene RE-VERIFIED 2026-12-06T07:00:55Z: the only
 > root handoff file is `AGENT_HANDOFF.md` (root also holds `RESEARCH_PROMPT.md`); root
 > `research_state/*.md+*.json` count = 492/500. No `*.lock`/`*.lck` files anywhere;
 > `research_state/watch/` holds only stale 2026-11-04 probe JSONs (subdir, not counted).
@@ -28,12 +28,12 @@ liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 **Session dir (heavy_session_id)**: `session_20261205T094534Z` (do NOT change this id;
 `test_tracka_hardening_143` asserts `heavy_session_id == "session_20261205T094534Z"`).
 
-**Active FCLR process (verified live 2026-12-06T06:58:31Z)**: **The fixed recompute
+**Active FCLR process (verified live 2026-12-06T07:00:55Z)**: **The fixed recompute
    2000-rep bootstrap HAS FINISHED — no FCLR python process is alive.** The recompute
    JSON was regenerated at 2026-12-06T05:51:59Z and now carries `bootstrap` (n=2000) +
    `all_checks_match=True`. Do NOT relaunch it; there is nothing running to wait on.
 
-## BOTTLENECK REVIEW (re-verified 2026-12-06T06:58:31Z)
+## BOTTLENECK REVIEW (re-verified 2026-12-06T07:00:55Z)
 
 - **All bottlenecks are REMOVED.** The recompute bootstrap completed and the single
    blocking gate item (`RECOMPUTE_EXPERIMENT_ID`) has been fixed: `experiment_id` was
@@ -68,7 +68,7 @@ code **descended** the log-likelihood. Consequences (all verified empirically):
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T06:58:31Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T07:00:55Z. This is the single durable initial
 task. Read it in full before acting.** (Re-verified this session: no FCLR procs alive;
 recompute JSON `has bootstrap=True`, `all_checks_match=True`, n=2000, experiment_id =
 campaign_id; `check_handoff_heavywork_gate.py` EXIT=0 reason=OK; `test_tracka_hardening_143`
@@ -148,7 +148,7 @@ and still cites the OLD 341-coin/+1.94% sample, so a NEW dated `_unified_` artif
 > (2026-05..2026-10); do NOT threshold-shop; and do NOT create a new campaign to avoid
 > this. Re-read this mandate if tempted to stop early.
 
-### STATUS: RECOMPUTE DONE (2026-12-06T05:51:59Z) — GATE GREEN — VERDICT PENDING (reconcile C2 first; re-verified 2026-12-06T06:58:31Z)
+### STATUS: RECOMPUTE DONE (2026-12-06T05:51:59Z) — GATE GREEN — VERDICT PENDING (reconcile C2 first; re-verified 2026-12-06T07:00:55Z)
 ### Only remaining heavy work = the `_unified_` reconciliation + honest terminal verdict.
 
 Authoritative sign-fixed recompute on the UNIFIED sample (bootstrap COMPLETE, n=2000):
@@ -205,7 +205,7 @@ degradation. Do not defer, do not reduce reps, do not revert the sign fix, do no
 the eval directly, do not reopen the holdout. The data and protocol are frozen —
 finishing the reconciliation + verdict is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T06:58:31Z
+**Timestamp**: 2026-12-06T07:00:55Z
 **Session**: `session_20261205T094534Z` (recompute 2000-rep bootstrap DONE 2026-12-06T05:51:59Z,
 `has bootstrap=True`, `all_checks_match=True`, n=2000, experiment_id PATCHED = campaign_id;
 handoff gate GREEN exit 0 reason=OK; test_tracka_hardening_143 GREEN 80 tests; eval schema
