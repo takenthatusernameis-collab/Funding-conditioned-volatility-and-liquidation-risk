@@ -1,0 +1,22 @@
+{
+  "audit_id": "evidence_audit_20261206T080359Z",
+  "audit_pass": true,
+  "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "checks": {
+    "carried_bundle_present": true,
+    "confirmatory_on_exhausted_data": false,
+    "fresh_quant_nonempty": true,
+    "fresh_quant_present": true,
+    "network_used": false,
+    "read_only": true,
+    "sealed_panel_rescored": false
+  },
+  "experiment_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "fresh_quant_artifact": "research_state/fclr_tracks_exprobust_coverage_20261206T080359Z.json",
+  "generated_at": "2026-12-06T18:56:18Z",
+  "session_id": "session_20261206T185618Z",
+  "session_utc": "20261206T185618Z",
+  "unresolved_blockers": [],
+  "verdict": "INCONCLUSIVE",
+  "verdict_note": "Carried-forward GAP-TRACKA-03 terminal verdict unchanged (INCONCLUSIVE/NOT_SUPPORTED). Fresh coverage probe verdict NO_UNTOUCHED_ADMISSIBLE_REGION recorded separately. No sealed re-score; no fabricated confirmatory evaluation."
+}

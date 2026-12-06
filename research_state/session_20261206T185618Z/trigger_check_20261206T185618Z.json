@@ -1,0 +1,24 @@
+{
+  "artifact_set": "fclr_gapt03_* (carried) + fclr_tracks_exprobust_coverage_* (fresh)",
+  "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "experiment_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "external_trigger_required": false,
+  "fired": false,
+  "generated_at": "2026-12-06T18:56:18Z",
+  "heavy_work_executed": true,
+  "non_empty": true,
+  "reopen_triggers_status": {
+    "EXPANSION_ROBUSTNESS_REDO": "OPEN (no untouched admissible data; prereg skeleton only)",
+    "GATE4_BRANCH_1": "OPEN (human/legal)",
+    "HL_LABEL_EXTENSION": "OPEN (labels end 2026-10; need 100+ days post-2026-10-31)",
+    "NEW_OBSERVED_LIQUIDATION_SOURCE": "OPEN (no new admissible source)"
+  },
+  "session_dir": "research_state/session_20261206T185618Z/",
+  "session_id": "session_20261206T185618Z",
+  "session_utc": "20261206T185618Z",
+  "trigger_active": false,
+  "trigger_id": "trigger_check_20261206T185618Z",
+  "trigger_reason": "No external observed-liquidation source trigger fired; heavy work proceeds on frozen dev panel per rank-0 campaign mandate. A separate fresh coverage probe confirms no untouched admissible region for EXPANSION_ROBUSTNESS_REDO.",
+  "trigger_source": "FROZEN_IRONFLOW_BULK",
+  "verdict": "trigger check present and non-empty; heavy work not deferred."
+}

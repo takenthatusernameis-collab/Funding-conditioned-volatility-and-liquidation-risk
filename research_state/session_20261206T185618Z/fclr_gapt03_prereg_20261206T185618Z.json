@@ -1,0 +1,90 @@
+{
+  "acceptance_gate": {
+    "blocks": ">=3 non-overlapping 30-day test blocks",
+    "ci_excludes_zero": "two-sided 95% CI for paired C2-B1 difference excludes zero in improving direction",
+    "holm": "Holm-adjusted p passes across declared family",
+    "instruments": ">=5 instruments represented",
+    "leakage": "no unresolved leakage, source, label, or timestamp defect",
+    "materiality": "relative improvement >= 2%"
+  },
+  "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "data_domain": {
+    "dev_window": "2025-06..2026-04",
+    "labels": "observed Hyperliquid liquidation events (notional_usd-weighted, position_side long/short), not modeled boundary breaches",
+    "max_loaded_month_assert": "2026-04",
+    "sealed_holdout": "2026-05..2026-10 SEALED, never read or scored",
+    "source": "ironflow_bulk frozen panel (Hyperliquid perpetuals)",
+    "warmup_month": "2025-05 (lookback only)"
+  },
+  "design": {
+    "kind": "walk_forward",
+    "purge_embargo": "48 hours purge + embargo at all split boundaries",
+    "test_blocks": ">=3 non-overlapping 30-day test blocks within 2025-06..2026-04"
+  },
+  "distinct_from": "QLIKE mean-realized-variance terminals (FCLR-VOL-BROAD-01, FCLR-011, etc.) and correction-time hazard (FCLR-VOL-CORR-01); this is a next-hour observed-liquidation discrete-time hazard estimand.",
+  "estimand": "C2 (RV-HAR + signed funding + trailing |funding| percentile + mark/index premium + mark/EMA24 distance) vs B1 (RV-HAR) on out-of-sample time-dependent C-index and discrete-time hazard log-loss / Brier for next-hour observed liquidation.",
+  "estimand_family": "liquidation_risk_discrete_time_hazard",
+  "experiment_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "features": {
+    "B1_features": [
+      "log_rv1h",
+      "log_rv24h",
+      "log_rv168h"
+    ],
+    "C2_features": "B1 + signed funding + trailing abs(funding) 90-day percentile + mark/index premium + mark/EMA24 distance",
+    "computed_causal": "all features computed per coin-hour from data ending no later than forecast timestamp t",
+    "ema_dist": "mark price / 24-hour exponential moving average - 1, EMA from prior/current fully closed bars only",
+    "funding_extremeness": "percentile rank of abs(funding) vs preceding 90 calendar days only; require >=30 valid historical funding observations before emitting percentile",
+    "missing_data": "missing features remain missing; no zero-fill or forward-fill to make models comparable",
+    "premium": "mark price / index price - 1, valid contemporaneous alignment under frozen tolerance"
+  },
+  "freeze_statement": "This pre-registration is frozen BEFORE any outcome is computed. No threshold-shopping, no relabeling exploratory as confirmatory.",
+  "frozen_before_outcomes": true,
+  "generated_at": "2026-12-05T09:45:34Z",
+  "inference": {
+    "materiality_floor": ">=2% relative improvement (C-index or log-loss/Brier reduction) required; interval must support improvement",
+    "multiple_testing": "Holm familywise-error correction across declared metric family",
+    "sensitivity": "leave-one-instrument-out, regime/time-block stability",
+    "uncertainty": "block bootstrap resampling complete UTC time blocks jointly across instruments, >=2000 deterministic-seed replicates"
+  },
+  "materiality_floor_rel": 0.02,
+  "metrics": {
+    "contrast": "paired C2 vs B1 on identical eligible rows and forecast origins",
+    "primary": "out-of-sample time-dependent C-index (concordance between predicted hazard and observed event time)",
+    "secondary": "discrete-time hazard log-loss, Brier score"
+  },
+  "model": {
+    "B1": "RV-HAR baseline: log_rv1h, log_rv24h, log_rv168h",
+    "C2": "B1 + signed funding + abs funding percentile + mark/index premium + mark/EMA24 distance",
+    "family": "discrete-time hazard logistic regression (complementary log-log link), OLS-free fixed-form",
+    "fitting": "fixed-form, no regularization, no model-family search, no hyperparameter tuning",
+    "standardization": "training-only means and standard deviations; zero-variance columns handled pre-registered"
+  },
+  "outcome_data_inspected_before_freeze": false,
+  "prereg_id": "fclr_gapt03_prereg_20261205T094534Z",
+  "preregistered_utc": "2026-12-05T09:45:34Z",
+  "repo_name_half": "liquidation risk",
+  "session_id": "session_20261206T185618Z",
+  "session_utc": "20261206T185618Z",
+  "source_registry_sha256": "1fbdf26772150916730a829cd896a8602edbe2f83143e5d8066abe5e48f409ae",
+  "splits": {
+    "boundaries": "determined from data availability alone, stored in preregistration before outcomes",
+    "design": "walk-forward, chronological",
+    "purge_embargo": "48 hours purge + embargo at all split boundaries",
+    "test_blocks": ">=3 non-overlapping 30-day test blocks within 2025-06..2026-04",
+    "train_val": "chronological development/training from remaining dev months"
+  },
+  "status": "PROTOCOL_FROZEN",
+  "target": {
+    "definition": "next-hour observed liquidation intensity event (binary: >=1 observed liquidation for coin in hour t+1)",
+    "horizon": "1 hour ahead (t+1)",
+    "label_source": "observed ironflow liquidation events, notional_usd-weighted",
+    "long_short": "long and short position_side labels kept separate where reported"
+  },
+  "universe": {
+    "instrument_selection": "ex-ante top label-activity coins from cached ironflow, excluding sealed months; no cherry-picking after outcomes",
+    "min_instruments": 5,
+    "selection_rule": "eligible coins with observed liquidation labels and funding/candle coverage across all dev months 2025-06..2026-04"
+  },
+  "version": "1.0"
+}
