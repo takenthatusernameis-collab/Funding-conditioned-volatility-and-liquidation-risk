@@ -150,6 +150,62 @@ The confirmatory research program for **Funding-conditioned volatility and liqui
 
 ---
 
-**Handoff authored:** 2026-12-06T15:44:43Z
-**Next session MUST run gate checks before any action.**
-**No heavy work remains. Do not manufacture it.**
+ ## 8. INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
+
+ **Timestamp:** 2026-12-06T15:50:20Z
+ **Status:** PROGRAM EXHAUSTED — NO HEAVY WORK REMAINS ON CURRENT DATA
+
+ **MANDATORY ACTIONS FOR THE NEXT SESSION:**
+
+ 1. **Run the gate checks FIRST (no exceptions):**
+    ```bash
+    python3 scripts/next_campaign_status.py --json
+    python3 scripts/check_handoff_heavywork_gate.py
+    ```
+    Both MUST confirm:
+    - `actionable_preregs: []`
+    - `disjoint_block_frontier.campaign_feasible: false`
+    - `markfund_frontier.campaign_feasible_non_overlapping: false`
+    - `hyperliquid_bulk_frontier.any_feasible: false`
+    - `hyperliquid_extended_frontier.any_feasible: false`
+    - All `active_heavy_work: false` (vol_oi, contagion, joint_stress, joint_tail_dep, signal_existence, gap_tracka_03)
+
+ 2. **Read the closure synthesis:**
+    ```bash
+    cat research_state/fclr_final_structural_closure_20261125T161908.md
+    cat research_state/final_synthesis_report.md
+    ```
+
+ 3. **Verify experiment_frontier.json rank-0 status:**
+    ```bash
+    jq '.[0] | {task, status, program_status, last_verdict, completed_utc}' research_state/experiment_frontier.json
+    ```
+    Must show: `status: "COMPLETED_VALIDATED"`, `program_status: "COMPLETE"`, `last_verdict: "NOT_SUPPORTED"`, task: `FCLR-GAP-TRACKA-03-20261203T150907Z`
+
+ 4. **If ALL above confirm EXHAUSTION:** Your ONLY valid action is to **ACKNOWLEDGE CLOSURE** and **DO NOTHING ELSE**. Any attempt to manufacture heavy work on exhausted data is a protocol violation (§17: no re-test of sealed data; no threshold-shopping; no relabeling exploratory as confirmatory).
+
+ 5. **Resumption conditions (NON-NEGOTIABLE):** Future heavy work is ONLY admissible if ONE is met:
+    - **New admissible unauthenticated data source** on disk passing rubric (≥5 symbols, ≥3 non-overlapping 30-day blocks, documented completeness, license OK, sha256 sidecars, provenance registry) — CURRENTLY NOT MET
+    - **SSRN H002 methodology access** — PERMANENTLY BLOCKED (HTTP 403)
+
+ **EVIDENCE OF EXHAUSTION (from next_campaign_status.py --json at 2026-12-06T15:50:20Z):**
+ - Binance 5-symbol: 3 ready months (2024-04, 2024-05, 2025-01) but **0 feasible disjoint blocks** (train months missing/unfunded), **no contiguous run ≥127 days**
+ - Ironflow_bulk development panel (2025-05..2026-04): **EXHAUSTED** — every month tested by multiple campaigns
+ - Ironflow_bulk sealed holdout (2026-05..2026-10): **PERMANENTLY SEALED** — opened once by FCLR-FINAL-HOLDOUT-01 → NOT_SUPPORTED, cannot be re-read
+ - Hyperliquid extended (candles+funding+events): Usable months 2025-11..2026-10 fall **inside sealed holdout** — DO NOT READ/SCORE
+ - All 14+ confirmatory campaigns across 2 source families → **ALL NOT_SUPPORTED**
+
+ **The repository name "Funding-conditioned-volatility-and-liquidation-risk" names TWO halves. Both halves are EXHAUSTED.**
+ - Half 1 (Funding-conditioned volatility): 16+ confirmatory experiments × 2 source families → ALL NOT_SUPPORTED
+ - Half 2 (Liquidation risk): Track A structurally blocked; Track B modeled boundary breaches NOT_SUPPORTED; Track C liquidation contagion/hazard NOT_SUPPORTED
+
+ **No confirmatory evidence exists that funding-conditioned features improve out-of-sample volatility or liquidation-stress forecasting beyond baselines under frozen, pre-registered protocols on admissible free data.**
+
+ **This program is CLOSED. The next session's only duty is to verify closure and stop.**
+
+ ---
+
+ **Handoff authored:** 2026-12-06T15:44:43Z
+ **Updated with initial task message:** 2026-12-06T15:50:20Z
+ **Next session MUST run gate checks before any action.**
+ **No heavy work remains. Do not manufacture it.**
