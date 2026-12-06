@@ -18,10 +18,10 @@ liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 2026-05..2026-10 is never loaded).
 **Session dir**: `research_state/session_20261205T094534Z/`
 **Active FCLR processes**: recompute 2000-rep bootstrap RE-STARTED RUNNING in
-background (process `bgp_24951e9cb001S30W3VKkymYTLh`, pid 6942). The prior
-process `bgp_2494fb5ad001AFDN4ZCJpmw2AS` died during the bootstrap without
-writing the `bootstrap` field to the recompute JSON — that bottleneck is cleared
-by this restart. Nothing else is blocked on a dead job.
+background (process `bgp_2495483b0001nl7Ef1TTk0fdRs`, pid 10050). The prior
+process `bgp_24951e9cb001S30W3VKkymYTLh` (pid 6942) died during the bootstrap
+without writing the `bootstrap` field to the recompute JSON — that bottleneck is
+cleared by this restart. Nothing else is blocked on a dead job.
 
 ## WHAT CHANGED SINCE THE PREVIOUS HANDOFF (2026-12-06T02:54:44Z)
 
