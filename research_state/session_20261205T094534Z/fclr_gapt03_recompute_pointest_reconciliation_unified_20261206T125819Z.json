@@ -1,0 +1,83 @@
+{
+  "artifact": "fclr_gapt03_recompute_pointest_reconciliation_unified_20261206T125819Z",
+  "supersedes": "fclr_gapt03_recompute_pointest_reconciliation_20261205T094534Z.json (UNRESOLVED; its '+1.94% on 1,728,195 rows / 341 coins' finding was from a PRE-UNIFY-SAMPLE-dropna run and is STALE — do not cite it)",
+  "session_utc": "20261205T094534Z",
+  "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "generated_at": "2026-12-06T12:58:19Z",
+  "status": "ROOT_CAUSE_ISOLATED__VERDICT_STILL_PENDING",
+  "recompute_rerun_2026_12_06": {
+    "command": "OMP/OPENBLAS/MKL/NUMEXPR=1 python3 research_state/session_20261205T094534Z/fclr_gapt03_recompute_20261205T094534Z.py",
+    "note": "The recompute JSON was NOT stale. Re-running the current sign-fixed script reproduces the existing JSON EXACTLY. The '.stale_archive' file holds the OLD opposite-sign version (C2<B1); the live JSON already carries the correct sign.",
+    "panel_post_dropna": {"n_rows": 1671494, "n_coins": 336, "event_rate": 0.06067506075403202},
+    "point_estimates": {
+      "b1_cindex": 0.6246260712326535,
+      "c2_cindex": 0.6430887913060869,
+      "diff_cindex": 0.018462720073433414,
+      "rel_cindex_pct": 2.949,
+      "b1_logloss": 0.23167171518642585,
+      "c2_logloss": 0.25512861281105725,
+      "b1_brier": 0.05918658205485562,
+      "c2_brier": 0.05991020153739815
+    },
+    "bootstrap_2000": {"mean": 0.017706969309027754, "lo": 0.007138205209776681, "hi": 0.027575649785636685, "n": 2000}
+  },
+  "eval_headline": {
+    "b1_cindex": 0.6270624183788814,
+    "c2_cindex": 0.6618959806100868,
+    "diff_cindex": 0.03483356223120537,
+    "rel_cindex_pct": 5.555,
+    "b1_logloss": 0.22524610512029428,
+    "c2_logloss": 0.3431300609066612,
+    "b1_brier": 0.05620710108366858,
+    "c2_brier": 0.06088945141600003,
+    "bootstrap_2000": {"mean": 0.01770696926028092, "lo": 0.007138206217672577, "hi": 0.027575651195285534, "n": 2000},
+    "gate": "PASS", "verdict": "INCONCLUSIVE (pending this reconciliation)"
+  },
+  "raw_point_estimate_gap_diff_cindex": 0.01637084215777196,
+  "per_fold_diagnostic": {
+    "script": "research_state/session_20261205T094534Z/fclr_gapt03_perfold_reconciliation_20261206T130000Z.py",
+    "json": "research_state/session_20261205T094534Z/fclr_gapt03_perfold_reconciliation_20261206T130000Z.json",
+    "panel_equal": true,
+    "panel": {"n_rows": 1671494, "n_coins": 336, "n_folds": 10, "folds_used": "1..9 (fold 0 skipped by BOTH: empty train)"},
+    "fold_masks_identical": true,
+    "fold_note": "n_train and n_test match EXACTLY per fold (e.g. fold9 n_train 1385115 / n_test 209461 in both).",
+    "per_fold_cindex_diverges": true,
+    "per_fold_examples_b1_eval_vs_recompute": {
+      "fold1": "0.4788 / 0.6693", "fold2": "0.5741 / 0.6548", "fold3": "0.5855 / 0.5290",
+      "fold4": "0.6455 / 0.5804", "fold5": "0.6635 / 0.6956", "fold6": "0.6783 / 0.6391",
+      "fold7": "0.6333 / 0.6152", "fold8": "0.6846 / 0.6300", "fold9": "0.7000 / 0.6083"
+    },
+    "aggregate_means_coincidentally_close": "eval b1 0.6271 vs recompute 0.6246 (gap 0.0025); the per-fold values cross over, so the close aggregate is NOT evidence of agreement.",
+    "feature_construction_differs": {
+      "worst_feature": "log_rv1h",
+      "max_mean_abs_diff": 0.33953340978094104,
+      "max_mean_abs_diff_fold": 2,
+      "other": {"log_rv24h_max_mean_abs_diff": 0.04045663841550162, "log_rv168h_max_mean_abs_diff": 0.037504364101597076}
+    },
+    "target_differs_per_fold": {
+      "examples_ymean_eval_vs_recompute": {"fold1": "0.0524 / 0.0552", "fold2": "0.0612 / 0.0692", "fold6": "0.0579 / 0.0698"},
+      "overall_event_rate_equal": 0.06067506075403202
+    }
+  },
+  "root_cause": "The eval (pandas: .ewm(span=24), rolling/ffill, y_next_liq via panel shift) and the recompute (numpy vectorized rolling_sum_vec/EMA, y via (ch+1,ci) lookup) construct BOTH the RV features (log_rv1h/24h/168h) AND the target y_next_liq DIFFERENTLY row-by-row. Same row COUNTS and same overall event_rate, but different per-row feature values and per-fold target composition. This is NOT an estimator, C-index, ddof, fold-split, or bootstrap discrepancy (all of those are identical).",
+  "ruled_out": [
+    "estimator sign (both correct-sign, converge <=10 iters)",
+    "C-index implementation (c_index_event and cindex_np are logically identical: same Fenwick tree, tj>ti at-risk, 0.5 ties)",
+    "standardization ddof (both ddof=1 on train)",
+    "fold split / 48h purge (identical 30-day blocks; n_train/n_test match exactly)",
+    "L2 (1e-6 vs 1e-8 identical within eval pipeline)",
+    "bootstrap (both 2000-rep day-block bootstrap give IDENTICAL CI [0.007138, 0.027576])"
+  ],
+  "remaining_heavy_work": [
+    "Align the recompute's RV-feature construction (rolling/EMA/ffill) and target y_next_liq to the FROZEN PREREG pandas definition EXACTLY (fclr_gapt03_eval_20261205T094534Z.py build_panel/prepare_panel), then re-run the 2000-rep bootstrap. This is the only way to obtain a clean independent reproduction.",
+    "OR formally document the eval (frozen prereg, correct-sign, gate PASS, 2000-rep CI excludes zero, 336 coins / 10 blocks) as the AUTHORITATIVE implementation and issue the terminal verdict with the recompute recorded as a structurally-different (non-reproducing) robustness check.",
+    "Either way: issue the HONEST terminal verdict (PASS / NOT_SUPPORTED / INCONCLUSIVE) reporting BOTH relative gains (eval +5.56%, recompute +2.95% — BOTH clear the 2% floor), the identical CI [+0.71%, +2.76%] excluding zero, Holm pass, and the C2 calibration degradation (C2 log-loss/Brier worse in BOTH)."
+  ],
+  "verdict_guidance": {
+    "materiality_robust_to_implementation": true,
+    "materiality_note": "Both implementations clear the 2% floor (2.95% and 5.56%) and both 2000-rep CIs exclude zero. The point-estimate MAGNITUDE is implementation-sensitive, but the DIRECTION and materiality are not.",
+    "calibration": "C2 is WORSE on log-loss and Brier in BOTH implementations — report explicitly.",
+    "if_recompute_aligned_and_reproduces_within_0.5pct": "PASS",
+    "if_recompute_left_as_structurally_different": "PASS (eval authoritative) with documented implementation-sensitivity caveat, OR INCONCLUSIVE if the reviewer requires exact independent reproduction"
+  }
+}

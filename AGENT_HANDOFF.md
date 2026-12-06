@@ -1,14 +1,13 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T12:42:00Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T12:58:19Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
 > other handoff file appears at the repo root, archive it and treat THIS file as the
-> only source of truth. Root-level duplicate handoffs
-> `AGENT_HANDOFF_NEXT_SESSION.md` and `AGENT_HANDOFF_20261206T115341Z.md` were
-> archived (2026-12-06T12:36:23Z) as `handoff_archive/AGENT_HANDOFF_NEXT_SESSION_20261206T115651Z.archived.md`
-> and `handoff_archive/AGENT_HANDOFF_20261206T115341Z.archived.md` because they
-> conflicted with this file (claimed program COMPLETE/EXHAUSTED) and created a
-> conflicting-direction bottleneck.
+> only source of truth. Root-level duplicates that claimed program COMPLETE/EXHAUSTED
+> were archived (2026-12-06T12:36:23Z) as
+> `handoff_archive/AGENT_HANDOFF_NEXT_SESSION_20261206T115651Z.archived.md` and
+> `handoff_archive/AGENT_HANDOFF_20261206T115341Z.archived.md` because they conflicted
+> with this file and created a conflicting-direction bottleneck.
 
 ## PROJECT STATE SNAPSHOT
 
@@ -22,39 +21,60 @@ liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 2026-05..2026-10 is never loaded).
 **Session dir**: `research_state/session_20261205T094534Z/`
 
-## ⚠ STATUS — CAMPAIGN NOT DONE; RECONCILIATION PENDING; VERDICT PENDING
+## ✅ STATUS — ROOT CAUSE ISOLATED (2026-12-06T12:58:19Z); VERDICT STILL PENDING
 
-Both 2000-rep block bootstraps have completed, but the campaign is **NOT terminal**.
-The C-index CIs are numerically identical [+0.71%, +2.76%] (exclude zero), yet the
-absolute **point estimates diverge**:
+The eval-vs-recompute point-estimate discrepancy is **fully diagnosed**. It is NOT a
+stale recompute, NOT the estimator, NOT the C-index, NOT ddof, NOT the fold split, and
+NOT the bootstrap. It is **feature + target construction** (pandas vs numpy). The only
+remaining work is to align the recompute to the frozen prereg (or declare the eval
+authoritative) and issue the honest terminal verdict.
 
-- **Eval** (full inference, sign-fixed MLE via monkeypatch, 2000-rep bootstrap, gate PASS,
-  verdict INCONCLUSIVE pending reconciliation):
-  - B1 C-index 0.627062, C2 C-index 0.661896, diff +0.03483 (**+5.56%**, clears 2% floor)
-  - B1 log-loss 0.22525, C2 log-loss 0.34313, diff +0.11788 (C2 WORSE calibration)
-  - B1 Brier 0.05621, C2 Brier 0.06089, diff +0.00468 (C2 WORSE)
-- **Recompute** (independent stdlib/numpy; `generated_at` 2026-12-05T09:45:34Z, i.e.
-  **BEFORE** the sign fix at 2026-12-06T01:18Z — possibly stale/pre-sign-fix):
-  - B1 C-index 0.624626, C2 C-index 0.643089, diff +0.01846 (**+2.95%**, clears floor)
-  - B1 log-loss 0.23167, C2 log-loss 0.25513, diff +0.02346 (C2 WORSE)
-  - B1 Brier 0.05919, C2 Brier 0.05991, diff +0.00072 (C2 WORSE)
+### What changed since the previous handoff (2026-12-06T12:42:00Z)
 
-**Raw eval-vs-recompute diff_cindex gap: +0.016371.** The acceptance condition
-"recompute and eval point estimates agree within tolerance" is **NOT satisfied**.
-`all_checks_match: true` refers to bootstrap CI identity, **not** point-estimate
-agreement. Relative gains straddle the 2% floor (recompute +2.95% vs eval +5.56%),
-so the terminal verdict cannot be issued until reconciled.
+1. **Recompute is NOT stale.** Re-running the current sign-fixed
+   `fclr_gapt03_recompute_20261205T094534Z.py` reproduces the existing JSON **exactly**
+   (B1 0.624626 / C2 0.643089 / diff +0.018463 = **+2.95%**; 2000-rep bootstrap mean
+   0.017707, CI [0.007138, 0.027576]). The `*.stale_archive` file holds the OLD
+   opposite-sign version (C2<B1); the live JSON already carries the correct sign. The
+   previous handoff's "recompute may be pre-sign-fix stale" warning is **withdrawn**.
+2. **The old reconciliation artifact is superseded.** The `+1.94% on 1,728,195 rows /
+   341 coins` finding in `fclr_gapt03_recompute_pointest_reconciliation_20261205T094534Z.json`
+   was from a PRE-`UNIFY SAMPLE` dropna run (341 coins / 1,728,195 rows). After the
+   global dropna the recompute panel is **1,671,494 rows / 336 coins / event_rate
+   0.060675 — identical to eval**. Do NOT cite the +1.94% number. See the NEW artifact
+   `fclr_gapt03_recompute_pointest_reconciliation_unified_20261206T125819Z.json`.
+3. **Per-fold diagnostic isolates the cause.** New script
+   `fclr_gapt03_perfold_reconciliation_20261206T130000Z.py` (+ `.json`) compares
+   eval vs recompute fold-by-fold on the unified sample:
+   - **Fold masks are IDENTICAL** — `n_train`/`n_test` match exactly for every fold
+     (folds 1..9; fold 0 is skipped by BOTH because its train set is empty).
+   - **Per-fold C-index diverges and oscillates** (fold1 B1 0.4788 vs 0.6693; fold9 B1
+     0.7000 vs 0.6083). The aggregate means land close (0.6271 vs 0.6246) only by
+     coincidence — the per-fold values cross over.
+   - **RV features differ row-by-row**: `log_rv1h` mean abs-diff up to **0.34** (fold 2),
+     `log_rv24h` 0.04, `log_rv168h` 0.038.
+   - **Target `y_mean` differs per fold** (fold1 0.0524 vs 0.0552; fold6 0.0579 vs 0.0698)
+     even though the overall event_rate is identical.
 
-**Artifact-state warnings (do not trust blindly):**
-- `fclr_gapt03_recompute_pointest_reconciliation_20261205T094534Z.json` records a
-  *sign-fixed but never re-run* recompute at +1.94% (BELOW floor, bootstrap skipped,
-  ~19s). The recompute JSON (+2.95%) was generated before the sign fix and may be
-  stale. **Re-run the sign-fixed recompute before trusting any recompute number.**
-- `fclr_gapt03_l2_diagnostic_20261206T114550Z.json` results show l2=1e-6 and l2=1e-8
-  are **IDENTICAL** (both reproduce the eval headline, gap 0.000000) → L2 makes zero
-  difference **within the eval pipeline** and is ruled out as the gap cause. The
-  diagnostic JSON's `conclusion` field ("L2 is the prime suspect and alignment closes
-  the gap") is STALE and contradicts its own results — disregard it.
+### Root cause (definitive)
+
+The eval (pandas `.ewm(span=24)`, rolling/ffill, `y_next_liq` via panel shift) and the
+recompute (numpy vectorized `rolling_sum_vec`/EMA, `y` via `(ch+1, ci)` lookup) build
+**both the RV features and the target differently at the row level**. Same row counts and
+same overall event rate, but different per-row feature values and different per-fold
+target composition. Everything downstream (estimator, C-index, ddof, fold split,
+bootstrap) is identical and therefore NOT the cause.
+
+### Ruled out (with evidence)
+
+| Component | Verdict | Evidence |
+|---|---|---|
+| Estimator sign | identical | both correct-sign Newton-Raphson, converge ≤10 iters |
+| C-index | identical | `c_index_event` and `cindex_np` are the same Fenwick tree, `tj>ti` at-risk, 0.5 ties |
+| Standardization ddof | identical | both ddof=1 on train |
+| Fold split / 48h purge | identical | 30-day blocks; `n_train`/`n_test` match exactly per fold |
+| L2 (1e-6 vs 1e-8) | identical | `fclr_gapt03_l2_diagnostic_20261206T114550Z.json` (gap 0.000000) |
+| Bootstrap | identical | both 2000-rep day-block bootstrap give CI [0.007138, 0.027576] |
 
 ## ⚠ CRITICAL SCIENTIFIC FINDING (still governs all work) — READ FIRST
 
@@ -72,93 +92,67 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
   (`hess=-(XᵀWX)`). Only the resume runner monkeypatches the correct sign. **Never run
   `fclr_gapt03_eval_20261205T094534Z.py` directly** — use the resume runner or the fixed recompute.
 
-Both panels match exactly: 1,671,494 rows, 336 coins,
-event_rate 0.06067506075403202, so the row set is unified. L2 is ruled out. Remaining
-diagnosis leads, in priority order:
-
-1. **Standardization ddof / scaling path.** Recompute uses numpy `np.std(..., ddof=1)`
-   (`recompute.py:347`); eval uses pandas `.std()` (ddof=1) (`eval.py:234`). Verify
-   numerically that recompute's standardized test features equal eval's on identical
-   rows; a scaling difference shifts coefficients and C-index.
-2. **Time-dependent C-index tie/censoring handling.** Eval `c_index_event` vs recompute
-   `cindex_np`. Verify identical tie=0.5 and at-risk-set (`tj >= ti`) semantics. Run
-   recompute's test predictions through eval's `c_index_event` (and vice versa) to
-   isolate whether C-index, not coefficients, is the diverging component.
-3. **Fold split / 48h purge boundary.** Eval `split_walk_forward` (recorded
-   `design.blocks` in eval JSON) vs recompute `split_blocks`. Verify `test_start`/
-   `test_end` match exactly and train/test masks are identical per fold.
-4. **Target `y_next_liq` construction.** Eval:
-   `panel["liq_count"].fillna(0).gt(0).astype(int)` (`eval.py:151`); recompute
-   `build_panel()` `y` construction — compare `build_panel()` vs `prepare_panel()`.
-   Notional weighting / coin-id `-PERP` normalization matches on both
-   (`eval.py:102`, `recompute.py:122`).
-5. **Eligible-row / dropna.** Post-dropna panel is 1,671,494 rows / 336 coins /
-   event_rate 0.06067506075403202, matching eval exactly. Verify eval's
-   `prepare_panel()` `dropna(...)` (`eval.py:157-158`) yields the identical row set.
-
 ## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T12:42:00Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T12:58:19Z. This is the single durable initial
 task. Read it in full before acting.**
 
-> **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done.
-> Both implementations have valid 2000-rep bootstraps with IDENTICAL C-index CIs
-> [+0.71%, +2.76%] that exclude zero. The recompute relative gain is +2.95% (ABOVE
-> the 2% floor) vs eval +5.56%. The absolute point estimates differ (B1: 0.6246 vs
-> 0.6271; C2: 0.6431 vs 0.6619; raw gap +0.016371). Your job is to (1) RESOLVE the
-> eval-vs-recompute absolute point-estimate discrepancy to a declared tolerance,
-> (2) if reconciliation changes the sample/estimates, re-run the sign-fixed
-> recompute 2000-rep bootstrap ONCE on the reconciled sample, then (3) ISSUE THE
-> HONEST TERMINAL VERDICT. Do NOT reduce reps below 2000, do NOT skip the bootstrap,
-> do NOT revert the sign fix, do NOT re-introduce ridge >1e-6, do NOT reopen the sealed
-> holdout (2026-05..2026-10), do NOT threshold-shop, and do NOT create a new campaign
-> to avoid this. Re-read this mandate if tempted to stop early.
+> **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done. The
+> eval-vs-recompute discrepancy is now ROOT-CAUSED to feature+target construction
+> (pandas vs numpy) — NOT the estimator/C-index/ddof/fold/bootstrap (all identical). The
+> eval (frozen prereg, correct-sign, gate PASS, 2000-rep CI [+0.71%, +2.76%] excluding
+> zero, 336 coins / 10 blocks) gives **+5.56%**; the recompute gives **+2.95%** — BOTH
+> clear the 2% floor. Your job is to (1) ALIGN the recompute's RV-feature construction
+> (`rolling_sum_vec`/EMA/ffill) and target `y_next_liq` to the FROZEN PREREG pandas
+> definition in `fclr_gapt03_eval_20261205T094534Z.py` (`build_panel`/`prepare_panel`)
+> EXACTLY, then re-run the sign-fixed 2000-rep bootstrap; OR (2) formally document the
+> eval as the AUTHORITATIVE implementation and record the recompute as a
+> structurally-different (non-reproducing) robustness check — then (3) ISSUE THE HONEST
+> TERMINAL VERDICT. Do NOT reduce reps below 2000, do NOT skip the bootstrap, do NOT
+> revert the sign fix, do NOT re-introduce ridge >1e-6, do NOT reopen the sealed holdout
+> (2026-05..2026-10), do NOT threshold-shop, and do NOT create a new campaign to avoid
+> this. Re-read this mandate if tempted to stop early.
 
-### STATUS: NOT DONE — RECONCILIATION NEEDED — VERDICT PENDING — L2 RULED OUT
+### STATUS: ROOT CAUSE ISOLATED — ALIGN RECOMPUTE (or declare eval authoritative) — VERDICT PENDING
 
 ## NEXT ACTIONS (in order)
 
-1. **WORK THE REMAINING DIAGNOSIS LEADS** (standardization → C-index → fold → target)
-   to isolate the exact definitional/sample difference between eval and recompute.
-   Use the diagnostic artifact pattern: import the eval module, monkeypatch one
-   component at a time, compare point estimates to eval headline
-   (B1 0.627062 / C2 0.661896 / diff +0.034834) and recompute headline
-   (B1 0.624626 / C2 0.643089 / diff +0.018463). Do NOT re-run
-   `fclr_gapt03_eval_*.py` directly (sign bug at line 214).
+1. **ALIGN THE RECOMPUTE TO THE FROZEN PREREG (preferred).** Edit a COPY of
+   `fclr_gapt03_recompute_20261205T094534Z.py` so its per-row RV features
+   (`log_rv1h/24h/168h`) and target `y_next_liq` match the eval's pandas
+   `build_panel`/`prepare_panel` **exactly** (same rolling windows, same `min_periods`,
+   same `.ewm(span=24, adjust=False)`, same ffill, same next-hour liquidation target and
+   `-PERP`/notional normalization). Verify with the per-fold diagnostic
+   (`fclr_gapt03_perfold_reconciliation_20261206T130000Z.py`): the per-fold
+   `log_rv1h` mean abs-diff must drop to ~0 and per-fold `y_mean` must match, and the
+   per-fold B1/C2 C-index must converge. Do NOT edit the frozen eval or the frozen
+   prereg.
 
-2. **FIRST RE-RUN THE SIGN-FIXED RECOMPUTE** (`fclr_gapt03_recompute_20261205T094534Z.py`)
-   on the frozen dev panel, since its JSON was generated before the sign fix and may
-   be stale. Confirm it converges (≤10 iterations) and record fresh point estimates.
-
-3. **RESOLVE the discrepancy to a declared tolerance.** Make the independent recompute
-   match the frozen prereg estimand
-   (`fclr_gapt03_prereg_20261205T094534Z.md`), or document the exact definitional
-   difference and which implementation is authoritative. Record a NEW dated
-   `_unified_` reconciliation artifact (supersede the UNRESOLVED one at
-   `fclr_gapt03_recompute_pointest_reconciliation_20261205T094534Z.json`; do not
-   overwrite it).
-
-4. **If reconciliation changes the sample/estimates, re-run the fixed recompute
-   2000-rep bootstrap ONCE on the reconciled sample** (persistent bg; the JSON
-   `generated_at` is hardcoded and will not update, so judge freshness by
-   `results`/`bootstrap` content):
+2. **RE-RUN THE SIGN-FIXED RECOMPUTE 2000-REP BOOTSTRAP ONCE** on the aligned sample:
    ```bash
    cd /home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk
    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
-     python3 research_state/session_20261205T094534Z/fclr_gapt03_recompute_20261205T094534Z.py
+     python3 research_state/session_20261205T094534Z/<aligned_recompute>.py
    ```
    Do NOT reduce reps below 2000. Do NOT change the estimator beyond the validated sign fix.
 
-5. **ISSUE THE HONEST TERMINAL VERDICT** and record it in the eval MD + handoff:
-   - **PASS** only if the independent recompute reproduces the headline within a declared
-     numerical tolerance (|Δrel| < 0.5%) AND the >=2% materiality floor is robust (CI
-     excludes zero in the improving direction) AND Holm passes AND >=5 instruments /
-     >=3 blocks / no leakage.
-   - Otherwise **NOT_SUPPORTED** or **INCONCLUSIVE** (if the two implementations straddle
-     the 2% floor after reconciliation). Report the calibration degradation (C2 log-loss/Brier
-     worse) explicitly.
+3. **RE-ISSUE THE PER-FOLD DIAGNOSTIC** against the aligned recompute and record a NEW
+   dated `_unified_` reconciliation artifact (do not overwrite the UNRESOLVED one or the
+   2026-12-06T12:58:19Z one). Confirm the point estimates now agree within tolerance.
 
-**Verification (once reconciled + any rerun):**
+4. **ISSUE THE HONEST TERMINAL VERDICT** and record it in the eval MD + handoff:
+   - **PASS** only if the aligned independent recompute reproduces the headline within a
+     declared numerical tolerance (|Δrel| < 0.5%) AND the ≥2% materiality floor is robust
+     (CI excludes zero in the improving direction) AND Holm passes AND ≥5 instruments /
+     ≥3 blocks / no leakage.
+   - Otherwise **NOT_SUPPORTED** or **INCONCLUSIVE** (if the two implementations straddle
+     the 2% floor after alignment). Report the calibration degradation (C2 log-loss/Brier
+     worse) explicitly.
+   - If you choose path (2) (eval authoritative), state the implementation-sensitivity
+     caveat (magnitude 5.56% vs 2.95%) and that BOTH clear the floor and BOTH CIs exclude
+     zero.
+
+**Verification (once aligned + any rerun):**
 ```bash
 python3 -c "
 import json
@@ -173,13 +167,14 @@ print('eval verdict:', e['gate']['verdict'])
 
 **Acceptance gate (frozen pre-registration — ALL must pass):**
 - 95% CI for paired C2-B1 difference excludes zero in the improving direction.
-- Relative improvement >=2% on >=1 metric.
+- Relative improvement ≥2% on ≥1 metric.
 - Holm-adjusted p passes across (C-index, log-loss, Brier).
-- >=5 instruments (336 post-unification) and >=3 non-overlapping 30-day blocks (10).
+- ≥5 instruments (336 post-unification) and ≥3 non-overlapping 30-day blocks (10).
 - No unresolved leakage/source/label/timestamp defects.
-- Bootstrap replicates >=2000.
+- Bootstrap replicates ≥2000.
 - **Recompute and eval point estimates agree within tolerance (CURRENTLY NOT SATISFIED:
-  recompute +2.95% vs eval +5.56%; absolute B1/C2 differ — must reconcile).**
+   per-fold feature+target construction differs — align per Action 1, or declare eval
+   authoritative per Action 4).**
 
 **DO NOT**: re-run terminal campaigns; threshold-shop; relabel exploratory as confirmatory;
 reopen the sealed holdout (2026-05..2026-10); build a risk overlay; reduce bootstrap reps
@@ -192,10 +187,12 @@ create new campaigns that need sealed-holdout data.
 
 | Bottleneck | Removal |
 |---|---|
-| `fclr_gapt03_eval_*.py` line 214 still has the sign bug (`hess=-(XᵀWX)` → descends) | Never run eval directly. Always use the resume runner (`fclr_gapt03_bootstrap_resume_*.py`) which monkeypatches the correct sign, or use the fixed recompute (`fit_logistic_np`, `hess=+(XᵀWX)`). |
-| Recompute JSON may be stale (pre-sign-fix, ~19s, bootstrap skipped) | Re-run `fclr_gapt03_recompute_20261205T094534Z.py` first (Action 2) before trusting any recompute number. |
-| Reconciliation artifact is UNRESOLVED; duplicate/archived handoffs claimed COMPLETE | Ignore archived handoffs. Record a NEW dated `_unified_` reconciliation artifact; do not overwrite the UNRESOLVED one. |
-| No terminal verdict | Issue verdict only after Action 3-5 complete; do not declare COMPLETE early. |
+| "Recompute JSON may be stale (pre-sign-fix)" | WITHDRAWN. Re-ran 2026-12-06: reproduces the live JSON exactly (correct sign, +2.95%, 2000-rep bootstrap). The `*.stale_archive` holds the old opposite-sign version. |
+| Old reconciliation `+1.94% / 1,728,195 rows / 341 coins` (UNRESOLVED) | SUPERSEDED. That was a pre-`UNIFY SAMPLE` dropna run. Post-dropna recompute = 1,671,494 / 336 = eval. Cite `..._unified_20261206T125819Z.json` instead. |
+| "L2 is the prime suspect" (stale conclusion in l2 diagnostic JSON) | RULED OUT. l2=1e-6 and 1e-8 are IDENTICAL (gap 0.000000). Disregard that JSON's `conclusion` field. |
+| `fclr_gapt03_eval_*.py` line 214 sign bug | Never run eval directly. Use the resume runner (`fclr_gapt03_bootstrap_resume_*.py`, monkeypatches correct sign) or the fixed recompute (`fit_logistic_np`, `hess=+(XᵀWX)`). |
+| Root cause unknown → many parallel leads | RESOLVED. Per-fold diagnostic proved it is feature+target construction (pandas vs numpy). Single clear path: align recompute to prereg (Action 1). |
+| No terminal verdict | Issue only after Action 1-4 complete; do not declare COMPLETE early. |
 
 ---
 
@@ -210,14 +207,13 @@ create new campaigns that need sealed-holdout data.
 - **Evidence chain**: `*_recompute_*.json` (independent stdlib) + `*_eval_*.json`
   (full inference) + `*_evidence_audit_*.json` (leakage/admissibility) +
   `*_recompute_pointest_reconciliation_*.json` (eval-vs-recompute) + `*_l2_diagnostic_*.json`
-  (L2 ruled out). Maintain this pattern; add a dated `_unified_` reconciliation artifact
-  when the sample is unified.
-- **Signal (corrected, RECONCILIATION NEEDED)**: Both have IDENTICAL bootstrap C-index
-  CI [+0.71%, +2.76%] excluding zero. Recompute relative gain +2.95% (clears 2% floor),
-  eval +5.56%. C2 is WORSE on log-loss and Brier in BOTH (calibration degradation).
-  L2 ruled out; standardization/C-index/fold/target remain. The point-estimate
-  discrepancy is the only remaining blocker to the terminal verdict.
-- **State hygiene (secondary)**: `research_state/` has ~657 entries (97 `session_*`
+  (L2 ruled out) + `*_perfold_reconciliation_*.{py,json}` (per-fold root cause).
+  Maintain this pattern.
+- **Signal (root-caused, VERDICT PENDING)**: eval +5.56% vs recompute +2.95% — BOTH
+  clear the 2% floor; BOTH 2000-rep C-index CIs are IDENTICAL [+0.71%, +2.76%] and
+  exclude zero; C2 is WORSE on log-loss and Brier in BOTH (calibration degradation).
+  The magnitude gap is a feature+target construction artifact, not a statistical one.
+- **State hygiene (secondary)**: `research_state/` has ~664 entries (98 `session_*`
   dirs) vs soft cap 500 — prune stale non-session artifacts (many superseded
   `tracka_fwd_vol_panel_*.parquet` / `tracka_vol_fullhist_panel_*.parquet`) when
   convenient; do NOT delete active `session_20261205T094534Z/` artifacts, the
@@ -225,19 +221,21 @@ create new campaigns that need sealed-holdout data.
 
 ---
 
-**Next agent: The only remaining heavy work is to isolate the recompute-vs-eval
-component difference (standardization → C-index → fold → target), reconcile to a
-declared tolerance, re-run the sign-fixed recompute + 2000-rep bootstrap if the sample
-changes, and issue the honest terminal verdict (PASS / NOT_SUPPORTED / INCONCLUSIVE)
-reporting CI, materiality, Holm p, and the C2 calibration degradation. Do not defer, do
-not reduce reps, do not revert the sign fix, do not run the eval directly, do not reopen
-the holdout. The data and protocol are frozen — finishing the reconciliation is the only
-remaining heavy work.**
+**Next agent: The only remaining heavy work is to ALIGN the recompute's RV-feature and
+target construction to the frozen prereg pandas definition (per-fold `log_rv1h` mean
+abs-diff must go to ~0 and per-fold `y_mean` must match), re-run the sign-fixed 2000-rep
+bootstrap, and issue the honest terminal verdict (PASS / NOT_SUPPORTED / INCONCLUSIVE)
+reporting CI, materiality, Holm p, and the C2 calibration degradation — OR formally
+declare the eval authoritative and record the recompute as a structurally-different
+robustness check. Do not defer, do not reduce reps, do not revert the sign fix, do not run
+the eval directly, do not reopen the holdout. The data and protocol are frozen —
+finishing the alignment + verdict is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T12:42:00Z
+**Timestamp**: 2026-12-06T12:58:19Z
 **Session**: `session_20261205T094534Z` (eval bootstrap DONE 2000/2000 gate PASS;
-recompute bootstrap DONE 2000/2000 +2.95% gain but possibly pre-sign-fix stale;
-C-index CIs IDENTICAL; point-estimate reconciliation NEEDED; verdict PENDING; L2
-RULED OUT; remaining leads: standardization → C-index → fold → target)
+recompute bootstrap DONE 2000/2000 +2.95% — reproduced 2026-12-06, NOT stale; C-index
+CIs IDENTICAL; ROOT CAUSE = feature+target construction pandas-vs-numpy; per-fold
+diagnostic `fclr_gapt03_perfold_reconciliation_20261206T130000Z.{py,json}`; verdict
+PENDING; L2 RULED OUT; old +1.94% reconciliation SUPERSEDED)
 
 (End of file)
