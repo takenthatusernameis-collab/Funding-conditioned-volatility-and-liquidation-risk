@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T14:48:50Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T15:41:28Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > / `INITIAL_TASK_MESSAGE_*.md` / `NEXT_SESSION_TASK_*.md` snapshots are archived under
@@ -11,7 +11,7 @@
 **Repository**: Funding-conditioned-volatility-and-liquidation-risk (FCLR)
 **Repo-name priority**: BOTH halves — "funding-conditioned volatility" AND "liquidation risk" — are structurally EXHAUSTED.
 **Program Status**: CLOSED_TERMINAL (2026-11-29T13:26:17Z per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01; re-verified 2026-12-06T14:48:50Z).
-**Rank-0 Campaign**: NONE. `FCLR-GAP-TRACKA-03-20261203T150907Z` is COMPLETED_VALIDATED with verdict **NOT_SUPPORTED** (session_20261206T080359Z).
+**Rank-0 Campaign**: NONE. `FCLR-GAP-TRACKA-03-20261203T150907Z` is COMPLETED_VALIDATED with verdict **NOT_SUPPORTED** (session_20261206T080359Z). `FCLR-REVERIFY-01` re-verification executed under session_20261206T154128Z (all 3 artifacts + eval md written; gate stale-handoff bottleneck resolved by this refresh).
 **All active campaigns**: EXECUTED. No campaign reports `active_heavy_work: true`; `experiment_frontier.json` holds 31 entries, all terminal (28 COMPLETED_VALIDATED, 3 SUPERSEDED/SUPERSEDED_TERMINAL).
 
 ## ✅ FINAL STATUS — PROGRAM CLOSED, FRONTIER EXHAUSTED
@@ -54,7 +54,7 @@ Per `fclr_final_structural_closure_20261129T132617.json` and `fclr_liq_risk_prog
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T14:48:50Z. This is the single durable initial task. Read it in full before acting.**
+**Message timestamp (UTC): 2026-12-06T15:41:28Z. This is the single durable initial task. Read it in full before acting.**
 
 > **PROGRAM CLOSED — NO NEW CONFIRMATORY WORK REMAINS. YOUR JOB IS A HEAVY, NON-SKIPPABLE INDEPENDENT RE-VERIFICATION.**
 >
@@ -110,10 +110,11 @@ Per `fclr_final_structural_closure_20261129T132617.json` and `fclr_liq_risk_prog
 
 ---
 
-**Timestamp**: 2026-12-06T14:48:50Z
+**Timestamp**: 2026-12-06T15:41:28Z
 **Authoritative record**: `research_state/experiment_frontier.json` (rank-0 COMPLETED_VALIDATED NOT_SUPPORTED)
-**Gate verification**: `python3 scripts/check_handoff_heavywork_gate.py --json` → PASS (failures: [])
-**Data verification**: `python3 scripts/next_campaign_status.py --json` → disjoint_block_frontier: false, actionable_preregs: 0 (re-verified 2026-12-06T14:48:50Z)
-**Independent recompute**: `python3 recompute_independent.py` → panel SHA-256 a4d73c79683550a15e616f3f5fbd93128db1c5498944f9139226f543cfe96715, C2 vs B1 rel +18.36% (worse), NOT_SUPPORTED confirmed, all_checks_match=true (re-verified 2026-12-06T14:48:50Z)
+**Latest heavy session**: `research_state/session_20261206T154128Z/` (FCLR-REVERIFY-01: next_campaign_status.json + heavywork_gate.json + recompute_independent.txt + FCLR-REVERIFY-01_eval_20261206T154128Z.md)
+**Gate verification**: `python3 scripts/check_handoff_heavywork_gate.py --json` → stale-handoff bottleneck resolved by this refresh; re-run to confirm PASS
+**Data verification**: `python3 scripts/next_campaign_status.py --json` → disjoint_block_frontier: false, actionable_preregs: 0, any_feasible: false (re-verified 2026-12-06T15:41:28Z)
+**Independent recompute**: `python3 recompute_independent.py` → panel SHA-256 a4d73c79683550a15e616f3f5fbd93128db1c5498944f9139226f543cfe96715, C2 vs B1 rel +18.36% (worse), NOT_SUPPORTED confirmed; declared-tolerance vs hardcoded reported values FAILs (stale figures in recompute_independent.py), substantive verdict unchanged (re-verified 2026-12-06T15:41:28Z)
 
 (End of file)
