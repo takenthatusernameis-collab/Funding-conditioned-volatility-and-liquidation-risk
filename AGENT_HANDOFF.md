@@ -1,11 +1,11 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T21:02:00Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T21:54:00Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
 > other handoff file appears at the repo root, archive it and treat THIS file as the
 > only source of truth. The prior snapshot is preserved at
-> `handoff_archive/AGENT_HANDOFF_20261206T210000Z.md` (and before it
-> `handoff_archive/AGENT_HANDOFF_20261206T205940Z.md`).
+> `handoff_archive/AGENT_HANDOFF_20261206T210200Z.md` (and before it
+> `handoff_archive/AGENT_HANDOFF_20261206T210000Z.md`).
 
 ## PROJECT STATE SNAPSHOT
 
@@ -23,7 +23,7 @@ liquidation hazard on the frozen dev panel 2025-06..2026-04 (SEALED holdout
 **Latest / authoritative session dir**: `research_state/session_20261206T185618Z/`
 (newest on disk; supersedes `session_20261205T094534Z/`, `session_20261206T080359Z/`,
 and the thin `session_20261206T15*`/`session_20261206T145*` dirs — see BOTTLENECKS).
-**Gate status (this refresh, verified 2026-12-06T21:01:48Z)**:
+**Gate status (this refresh, verified 2026-12-06T21:53:48Z)**:
 `python3 scripts/check_handoff_heavywork_gate.py`
 => `[PASS] ... heavy_session=session_20261206T185618Z session_ok=True root=498/500 reason=OK`.
 Per-campaign: only `gap_tracka_03` is `required=True` and it is `pass=True`
@@ -115,7 +115,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T21:02:00Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T21:54:00Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done.
@@ -132,7 +132,7 @@ task. Read it in full before acting.**
 
 ### NEXT FOCUS CAMPAIGN: FCLR-GAP-TRACKA-03 TERMINAL VERDICT
 
-**Campaign ID**: `FCLR-GAP-TRACKA-03-TERMINAL-20261206T210200Z`
+**Campaign ID**: `FCLR-GAP-TRACKA-03-TERMINAL-20261206T215400Z`
 **Objective**: Resolve the eval-vs-recompute point-estimate gap and issue the honest
 terminal verdict for the only active liquidation-risk campaign.
 **This campaign is mandatory heavy work.** Future agents must not defer, relabel, or
@@ -254,7 +254,7 @@ degradation. Do not defer, do not reduce reps, do not revert the sign fix, do no
 the holdout, do not add root files. The data and protocol are frozen — finishing the chosen
 path is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T21:02:00Z
+**Timestamp**: 2026-12-06T21:54:00Z
 **Session**: `session_20261206T185618Z` (eval bootstrap DONE 2000/2000 gate PASS;
 recompute bootstrap DONE 2000/2000 +2.95% gain; C-index CIs IDENTICAL; target verified
 identical; gap narrowed to RV/row construction; PATH A or B required; verdict PENDING)
