@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T13:45:12Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T14:37:47Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > / `INITIAL_TASK_MESSAGE_*.md` / `NEXT_SESSION_TASK_*.md` snapshots are archived under
@@ -54,7 +54,7 @@ Per `fclr_final_structural_closure_20261129T132617.json` and `fclr_liq_risk_prog
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T13:45:12Z. This is the single durable initial task. Read it in full before acting.**
+**Message timestamp (UTC): 2026-12-06T14:37:47Z. This is the single durable initial task. Read it in full before acting.**
 
 > **PROGRAM CLOSED — NO HEAVY WORK REMAINS.**
 >
@@ -102,7 +102,7 @@ Per `fclr_final_structural_closure_20261129T132617.json` and `fclr_liq_risk_prog
 
 ---
 
-**Timestamp**: 2026-12-06T13:45:12Z
+**Timestamp**: 2026-12-06T14:37:47Z
 **Authoritative record**: `research_state/experiment_frontier.json` (rank-0 COMPLETED_VALIDATED NOT_SUPPORTED)
 **Gate verification**: `python3 scripts/check_handoff_heavywork_gate.py --json` → PASS
 **Data verification**: `python3 scripts/next_campaign_status.py --json` → no feasible blocks in any domain
