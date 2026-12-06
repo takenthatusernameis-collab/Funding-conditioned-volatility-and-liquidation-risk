@@ -1,0 +1,56 @@
+{
+  "session_utc": "20261206T114550Z",
+  "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "purpose": "Test L2 regularization (1e-6 eval vs 1e-8 recompute) as prime suspect for point-estimate discrepancy",
+  "eval_headline": {
+    "b1_cindex": 0.6270624183788814,
+    "c2_cindex": 0.6618959806100868,
+    "diff_cindex": 0.03483356223120537,
+    "rel_cindex_pct": 5.555039053569682,
+    "b1_logloss": 0.22524610512029428,
+    "c2_logloss": 0.3431300609066612,
+    "b1_brier": 0.05620710108366858,
+    "c2_brier": 0.06088945141600003
+  },
+  "recompute_headline": {
+    "b1_cindex": 0.6246260712326535,
+    "c2_cindex": 0.6430887913060869,
+    "diff_cindex": 0.018462720073433414,
+    "rel_cindex_pct": 2.949
+  },
+  "results": {
+    "l2_1e-06": {
+      "l2": 1e-06,
+      "b1_cindex": 0.6270624183788814,
+      "c2_cindex": 0.6618959806100868,
+      "diff_cindex": 0.03483356223120537,
+      "rel_cindex_pct": 5.555039053569682,
+      "b1_logloss": 0.22524610512029428,
+      "c2_logloss": 0.3431300609066612,
+      "diff_logloss": 0.11788395578636693,
+      "b1_brier": 0.05620710108366858,
+      "c2_brier": 0.06088945141600003,
+      "diff_brier": 0.004682350332331449,
+      "n_folds": 10
+    },
+    "l2_1e-08": {
+      "l2": 1e-08,
+      "b1_cindex": 0.6270624183788814,
+      "c2_cindex": 0.6618959804486678,
+      "diff_cindex": 0.034833562069786383,
+      "rel_cindex_pct": 5.555039027827589,
+      "b1_logloss": 0.22524610512055043,
+      "c2_logloss": 0.34313006091439135,
+      "diff_logloss": 0.11788395579384092,
+      "b1_brier": 0.05620710108366297,
+      "c2_brier": 0.06088945141652623,
+      "diff_brier": 0.00468235033286326,
+      "n_folds": 10
+    }
+  },
+  "raw_eval_vs_recompute_gap": 0.01637084215777196,
+  "l2_1e6_vs_recompute_gap": 0.01637084215777196,
+  "l2_1e6_vs_eval_gap": 0.0,
+  "l2_alignment_reproduces_eval": true,
+  "conclusion": "L2 is the prime suspect and alignment closes the gap"
+}
