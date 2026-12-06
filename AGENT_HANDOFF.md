@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T01:20:00Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T01:25:00Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
