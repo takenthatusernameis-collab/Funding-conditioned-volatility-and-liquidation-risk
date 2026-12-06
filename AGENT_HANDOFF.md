@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T01:09:39Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T01:10:30Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -160,5 +160,5 @@ Then apply the same sign fix (lines 254-255) to the recompute and re-run so it a
 Report PASS/FAIL with CI, materiality, and Holm p-values. Do not defer. The data is frozen,
 the protocol is frozen — finishing the corrected bootstrap is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T01:09:39Z
+**Timestamp**: 2026-12-06T01:10:30Z
 **Session**: `session_20261205T094534Z` (corrected resumable runner, persistent bg id `bgp_248a916ca001iLuLpqz0afzXcL`, PID 48251)
