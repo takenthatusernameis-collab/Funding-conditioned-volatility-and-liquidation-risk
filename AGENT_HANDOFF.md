@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T00:31:04Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T00:32:46Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` snapshots are archived
 > under `handoff_archive/` and are NOT authoritative. If any other handoff file appears
@@ -63,11 +63,11 @@ bootstrap is now running on the CORRECTED estimator.
 **RUNNING NOW**: persistent background bootstrap
 (`BOOT_CHUNK=50 python3 research_state/session_20261205T094534Z/fclr_gapt03_bootstrap_resume_20261205T094534Z.py`)
 — parent PID 48251 with worker children PIDs 48290-48293 (confirmed ALIVE via `ps`
-at 2026-12-06T00:31:04Z).
+at 2026-12-06T00:32:46Z).
 Measured throughput ≈ **26.6 reps/min** (4 workers) ⇒ full 2000 reps ≈ **~75 min**,
 ~60 min remaining at current 500/2000. It is resumable, so it accumulates across
 sessions via the checkpoint (harness commits the workspace between sessions).
-**Current progress (2026-12-06T00:31:04Z): checkpoint at 500/2000 reps (25%
+**Current progress (2026-12-06T00:32:46Z): checkpoint at 500/2000 reps (25%
 complete), accumulating. ~60 min remaining at ~26.6 reps/min. Do NOT start a second
 copy; PID 48251 (and workers 48290-48293) are ALIVE and must be allowed to continue.
 Re-invoke the SAME resume command only if the process dies.**
@@ -76,7 +76,7 @@ Re-invoke the SAME resume command only if the process dies.**
 
 ## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T00:31:04Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T00:32:46Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The only remaining work is the
@@ -159,7 +159,7 @@ need sealed-holdout data.
 ---
 
 **Next agent: the CORRECTED (sign-fixed, valid MLE) >=2000-rep bootstrap is RUNNING
-(PID 48251 confirmed ALIVE at 2026-12-06T00:31:04Z, ~26.6 reps/min) and checkpointed
+(PID 48251 confirmed ALIVE at 2026-12-06T00:32:46Z, ~26.6 reps/min) and checkpointed
 at 500/2000. Check `done`; if <2000 and the process died, RE-INVOKE the same resume
 command (do not restart, do not reduce reps, do not revert the sign fix, do not create a
 new campaign) until done==2000, then verify the eval JSON/MD has a non-NaN >=2000-rep
@@ -168,5 +168,5 @@ the same sign fix to the recompute and re-run so it agrees. Report PASS/FAIL wit
 materiality, and Holm p-values. Do not defer. The data is frozen, the protocol is frozen —
 finishing the corrected bootstrap is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T00:31:04Z
+**Timestamp**: 2026-12-06T00:32:46Z
 **Session**: `session_20261205T094534Z` (corrected resumable runner PID 48251)
