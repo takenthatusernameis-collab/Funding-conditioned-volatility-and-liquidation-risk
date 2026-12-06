@@ -79,7 +79,7 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
 
 ---
 
-# INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
+# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
 **Message timestamp (UTC): 2026-12-06T19:58:28Z. This is the single durable initial
 task. Read it in full before acting.**
