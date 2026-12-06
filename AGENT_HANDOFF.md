@@ -1,10 +1,11 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T13:00:14Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T13:37:42Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
-> snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
-> other handoff file appears at the repo root, archive it and treat THIS file as the
-> only source of truth. Root-level duplicates that claimed program COMPLETE/EXHAUSTED
-> were archived (2026-12-06T12:36:23Z) as
+> / `INITIAL_TASK_MESSAGE_*.md` / `NEXT_SESSION_TASK_*.md` snapshots are archived under
+> `handoff_archive/` and are NOT authoritative. If any other handoff/task file appears at
+> the repo root, archive it under `handoff_archive/` and treat THIS file as the only source
+> of truth. Root-level duplicates that claimed program COMPLETE/EXHAUSTED were archived
+> (2026-12-06T12:36:23Z) as
 > `handoff_archive/AGENT_HANDOFF_NEXT_SESSION_20261206T115651Z.archived.md` and
 > `handoff_archive/AGENT_HANDOFF_20261206T115341Z.archived.md` because they conflicted
 > with this file and created a conflicting-direction bottleneck.
@@ -29,32 +30,22 @@ NOT the bootstrap. It is **feature + target construction** (pandas vs numpy). Th
 remaining work is to align the recompute to the frozen prereg (or declare the eval
 authoritative) and issue the honest terminal verdict.
 
-### What changed since the previous handoff (2026-12-06T12:42:00Z)
+### Evidence snapshot (verified 2026-12-06T13:37:42Z)
 
-1. **Recompute is NOT stale.** Re-running the current sign-fixed
-   `fclr_gapt03_recompute_20261205T094534Z.py` reproduces the existing JSON **exactly**
-   (B1 0.624626 / C2 0.643089 / diff +0.018463 = **+2.95%**; 2000-rep bootstrap mean
-   0.017707, CI [0.007138, 0.027576]). The `*.stale_archive` file holds the OLD
-   opposite-sign version (C2<B1); the live JSON already carries the correct sign. The
-   previous handoff's "recompute may be pre-sign-fix stale" warning is **withdrawn**.
-2. **The old reconciliation artifact is superseded.** The `+1.94% on 1,728,195 rows /
-   341 coins` finding in `fclr_gapt03_recompute_pointest_reconciliation_20261205T094534Z.json`
-   was from a PRE-`UNIFY SAMPLE` dropna run (341 coins / 1,728,195 rows). After the
-   global dropna the recompute panel is **1,671,494 rows / 336 coins / event_rate
-   0.060675 — identical to eval**. Do NOT cite the +1.94% number. See the NEW artifact
-   `fclr_gapt03_recompute_pointest_reconciliation_unified_20261206T125819Z.json`.
-3. **Per-fold diagnostic isolates the cause.** New script
-   `fclr_gapt03_perfold_reconciliation_20261206T130000Z.py` (+ `.json`) compares
-   eval vs recompute fold-by-fold on the unified sample:
-   - **Fold masks are IDENTICAL** — `n_train`/`n_test` match exactly for every fold
-     (folds 1..9; fold 0 is skipped by BOTH because its train set is empty).
-   - **Per-fold C-index diverges and oscillates** (fold1 B1 0.4788 vs 0.6693; fold9 B1
-     0.7000 vs 0.6083). The aggregate means land close (0.6271 vs 0.6246) only by
-     coincidence — the per-fold values cross over.
-   - **RV features differ row-by-row**: `log_rv1h` mean abs-diff up to **0.34** (fold 2),
-     `log_rv24h` 0.04, `log_rv168h` 0.038.
-   - **Target `y_mean` differs per fold** (fold1 0.0524 vs 0.0552; fold6 0.0579 vs 0.0698)
-     even though the overall event_rate is identical.
+- **Eval** (`fclr_gapt03_eval_20261205T094534Z.json`, frozen prereg, correct sign):
+  B1 C-index 0.627062 / C2 0.661896 / **diff +0.034834 = +5.555%**, gate **PASS**,
+  2000-rep bootstrap C-index CI **[+0.007138, +0.027576]** (excludes zero),
+  Holm passes (raw p cindex 0.002, logloss/brier 0.0).
+- **Recompute** (`fclr_gapt03_recompute_20261205T094534Z.json`, independent stdlib,
+  correct sign, reproduced EXACTLY on 2026-12-06): B1 0.624626 / C2 0.643089 /
+  **diff +0.018463 = +2.949%**, 2000-rep bootstrap present.
+- **Both clear the 2% floor**; both C-index CIs are IDENTICAL and exclude zero; C2 is
+  WORSE on log-loss and Brier in BOTH (calibration degradation).
+- **Per-fold diagnostic** (`fclr_gapt03_perfold_reconciliation_20261206T130000Z.{py,json}`):
+  fold `n_train`/`n_test` row counts are IDENTICAL for folds 1..9 (fold 0 skipped by
+  both, empty train), but per-fold `n_train_coins` diverges (eval 19 vs recompute 172 at
+  fold1) and per-fold `log_rv1h` mean abs-diff reaches ~0.34, per-fold `y_mean` differs —
+  proving the row-level feature+target construction is the sole cause.
 
 ### Root cause (definitive)
 
@@ -69,7 +60,7 @@ bootstrap) is identical and therefore NOT the cause.
 
 | Component | Verdict | Evidence |
 |---|---|---|
-| Estimator sign | identical | both correct-sign Newton-Raphson, converge ≤10 iters |
+| Estimator sign | identical | both correct-sign Newton-Raphson, converge <=10 iters |
 | C-index | identical | `c_index_event` and `cindex_np` are the same Fenwick tree, `tj>ti` at-risk, 0.5 ties |
 | Standardization ddof | identical | both ddof=1 on train |
 | Fold split / 48h purge | identical | 30-day blocks; `n_train`/`n_test` match exactly per fold |
@@ -87,14 +78,14 @@ frozen code **descends** the log-likelihood. Consequences (all verified empirica
   even *rises* to 3.19. The old "100-iteration / C2 0.5700" result was a pure artifact
   of the 100-cap and is **invalid** (archived as `*.signbug_archive` / `*.stale_archive`).
 - **Corrected estimator** (`beta + solve(+(XᵀWX), grad)`, tiny L2) **converges in
-  ≤10 iterations** to a valid, calibrated MLE.
+  <=10 iterations** to a valid, calibrated MLE.
 - **The eval script's OWN `fit_logistic` (line 214) STILL has the sign bug**
   (`hess=-(XᵀWX)`). Only the resume runner monkeypatches the correct sign. **Never run
   `fclr_gapt03_eval_20261205T094534Z.py` directly** — use the resume runner or the fixed recompute.
 
 ## INITIAL TASK MESSAGE FOR THE NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T13:00:14Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-06T13:37:42Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done. The
@@ -142,9 +133,9 @@ task. Read it in full before acting.**
 
 4. **ISSUE THE HONEST TERMINAL VERDICT** and record it in the eval MD + handoff:
    - **PASS** only if the aligned independent recompute reproduces the headline within a
-     declared numerical tolerance (|Δrel| < 0.5%) AND the ≥2% materiality floor is robust
-     (CI excludes zero in the improving direction) AND Holm passes AND ≥5 instruments /
-     ≥3 blocks / no leakage.
+     declared numerical tolerance (|Δrel| < 0.5%) AND the >=2% materiality floor is robust
+     (CI excludes zero in the improving direction) AND Holm passes AND >=5 instruments /
+     >=3 blocks / no leakage.
    - Otherwise **NOT_SUPPORTED** or **INCONCLUSIVE** (if the two implementations straddle
      the 2% floor after alignment). Report the calibration degradation (C2 log-loss/Brier
      worse) explicitly.
@@ -167,11 +158,11 @@ print('eval verdict:', e['gate']['verdict'])
 
 **Acceptance gate (frozen pre-registration — ALL must pass):**
 - 95% CI for paired C2-B1 difference excludes zero in the improving direction.
-- Relative improvement ≥2% on ≥1 metric.
+- Relative improvement >=2% on >=1 metric.
 - Holm-adjusted p passes across (C-index, log-loss, Brier).
-- ≥5 instruments (336 post-unification) and ≥3 non-overlapping 30-day blocks (10).
+- >=5 instruments (336 post-unification) and >=3 non-overlapping 30-day blocks (10).
 - No unresolved leakage/source/label/timestamp defects.
-- Bootstrap replicates ≥2000.
+- Bootstrap replicates >=2000.
 - **Recompute and eval point estimates agree within tolerance (CURRENTLY NOT SATISFIED:
    per-fold feature+target construction differs — align per Action 1, or declare eval
    authoritative per Action 4).**
@@ -183,6 +174,28 @@ create new campaigns that need sealed-holdout data.
 
 ---
 
+## NEXT FOCUS CAMPAIGN (so future agents can never avoid heavy work)
+
+**Campaign ID: `FCLR-GAP-TRACKA-03-CLOSURE-20261206T133742Z`** (continuation of the only
+rank-0 liquidation-risk campaign; NOT a new data campaign, NOT a holdout campaign).
+
+**Definition of Done — a session FAILS if any box is unchecked:**
+- [ ] Recompute RV features + target aligned to frozen prereg (per-fold `log_rv1h`
+      mean abs-diff ~0; per-fold `y_mean` matches; per-fold B1/C2 C-index converges).
+- [ ] Sign-fixed 2000-rep bootstrap re-run on the aligned sample (reps >= 2000).
+- [ ] New dated `_unified_` reconciliation artifact written (old ones preserved).
+- [ ] Terminal verdict (PASS / NOT_SUPPORTED / INCONCLUSIVE) written to eval MD + this
+      handoff, reporting CI, materiality, Holm p, and C2 calibration degradation.
+- [ ] This handoff refreshed with the verdict and a new timestamp.
+
+**If the alignment path is genuinely infeasible** (e.g., the two construction pipelines
+cannot be reconciled without touching frozen artifacts), the ONLY acceptable alternative
+is Action 4 path (2): formally declare the eval authoritative, record the recompute as a
+structurally-different robustness check, and still issue the terminal verdict. "Kick the
+can to a new campaign" is explicitly forbidden.
+
+---
+
 ## BOTTLENECK REMOVAL (so progress continues)
 
 | Bottleneck | Removal |
@@ -191,8 +204,10 @@ create new campaigns that need sealed-holdout data.
 | Old reconciliation `+1.94% / 1,728,195 rows / 341 coins` (UNRESOLVED) | SUPERSEDED. That was a pre-`UNIFY SAMPLE` dropna run. Post-dropna recompute = 1,671,494 / 336 = eval. Cite `..._unified_20261206T125819Z.json` instead. |
 | "L2 is the prime suspect" (stale conclusion in l2 diagnostic JSON) | RULED OUT. l2=1e-6 and 1e-8 are IDENTICAL (gap 0.000000). Disregard that JSON's `conclusion` field. |
 | `fclr_gapt03_eval_*.py` line 214 sign bug | Never run eval directly. Use the resume runner (`fclr_gapt03_bootstrap_resume_*.py`, monkeypatches correct sign) or the fixed recompute (`fit_logistic_np`, `hess=+(XᵀWX)`). |
-| Root cause unknown → many parallel leads | RESOLVED. Per-fold diagnostic proved it is feature+target construction (pandas vs numpy). Single clear path: align recompute to prereg (Action 1). |
+| Root cause unknown -> many parallel leads | RESOLVED. Per-fold diagnostic proved it is feature+target construction (pandas vs numpy). Single clear path: align recompute to prereg (Action 1). |
+| Conflicting root handoffs claiming COMPLETE/EXHAUSTED | ARCHIVED 2026-12-06T12:36:23Z under `handoff_archive/`. This file is the single source of truth. |
 | No terminal verdict | Issue only after Action 1-4 complete; do not declare COMPLETE early. |
+| State hygiene: `research_state/` ~664 entries (98 `session_*` dirs) vs soft cap 500 | SECONDARY. Prune stale non-session artifacts (superseded `tracka_fwd_vol_panel_*.parquet` / `tracka_vol_fullhist_panel_*.parquet`) when convenient; do NOT delete active `session_20261205T094534Z/` artifacts, the data_cache, or the bootstrap checkpoint. |
 
 ---
 
@@ -213,11 +228,6 @@ create new campaigns that need sealed-holdout data.
   clear the 2% floor; BOTH 2000-rep C-index CIs are IDENTICAL [+0.71%, +2.76%] and
   exclude zero; C2 is WORSE on log-loss and Brier in BOTH (calibration degradation).
   The magnitude gap is a feature+target construction artifact, not a statistical one.
-- **State hygiene (secondary)**: `research_state/` has ~664 entries (98 `session_*`
-  dirs) vs soft cap 500 — prune stale non-session artifacts (many superseded
-  `tracka_fwd_vol_panel_*.parquet` / `tracka_vol_fullhist_panel_*.parquet`) when
-  convenient; do NOT delete active `session_20261205T094534Z/` artifacts, the
-  data_cache, or the bootstrap checkpoint.
 
 ---
 
@@ -231,7 +241,7 @@ robustness check. Do not defer, do not reduce reps, do not revert the sign fix, 
 the eval directly, do not reopen the holdout. The data and protocol are frozen —
 finishing the alignment + verdict is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T13:00:14Z
+**Timestamp**: 2026-12-06T13:37:42Z
 **Session**: `session_20261205T094534Z` (eval bootstrap DONE 2000/2000 gate PASS;
 recompute bootstrap DONE 2000/2000 +2.95% — reproduced 2026-12-06, NOT stale; C-index
 CIs IDENTICAL; ROOT CAUSE = feature+target construction pandas-vs-numpy; per-fold
