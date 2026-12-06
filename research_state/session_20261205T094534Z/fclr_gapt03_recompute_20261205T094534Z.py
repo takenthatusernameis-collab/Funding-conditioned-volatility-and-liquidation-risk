@@ -246,13 +246,18 @@ def fit_logistic_np(X: np.ndarray, y: np.ndarray) -> np.ndarray:
     n, k = X.shape
     X_int = np.column_stack([np.ones(n), X])
     beta = np.zeros(k + 1)
+    # Match eval's fit_logistic_fixed: L2=1e-6 on coefficients only, +1e-8 on hess
+    pen = np.eye(k + 1) * 1e-6
+    pen[0, 0] = 0.0  # do not penalize intercept
     for _ in range(100):
         z = np.clip(X_int @ beta, -50, 50)
         p = 1.0 / (1.0 + np.exp(-z))
         w = p * (1 - p)
-        grad = X_int.T @ (y - p)
-        hess = +(X_int.T * w) @ X_int + np.eye(k + 1) * 1e-6
-        beta_new = beta + np.linalg.solve(hess, grad)
+        grad = X_int.T @ (y - p) - pen @ beta
+        hess = (X_int.T * w) @ X_int + pen
+        hess += np.eye(k + 1) * 1e-8
+        step = np.linalg.solve(hess, grad)
+        beta_new = beta + step
         if np.max(np.abs(beta_new - beta)) < 1e-8:
             beta = beta_new
             break
@@ -337,16 +342,15 @@ def fit_one_fold_np(tr, te, b1_feats, c2_feats):
     if len(ytr) < 10 or len(yte) < 10:
         return None
 
-    def std(X):
-        mu = np.mean(X, axis=0)
-        sd = np.std(X, axis=0)
-        sd[sd == 0] = 1.0
-        return (X - mu) / sd, mu, sd
+    # SHARED standardization: compute means/stds on ALL features from training data
+    mu_all = np.mean(Xall_tr[m_tr], axis=0)
+    sd_all = np.std(Xall_tr[m_tr], axis=0, ddof=1)
+    sd_all[sd_all == 0] = 1.0
 
-    Xb1_tr_s, mu_b1, sd_b1 = std(Xb1_tr)
-    Xb1_te_s = (Xb1_te - mu_b1) / sd_b1
-    Xc2_tr_s, mu_c2, sd_c2 = std(Xc2_tr)
-    Xc2_te_s = (Xc2_te - mu_c2) / sd_c2
+    Xb1_tr_s = (Xb1_tr - mu_all[idx_b1]) / sd_all[idx_b1]
+    Xb1_te_s = (Xb1_te - mu_all[idx_b1]) / sd_all[idx_b1]
+    Xc2_tr_s = (Xc2_tr - mu_all[idx_c2]) / sd_all[idx_c2]
+    Xc2_te_s = (Xc2_te - mu_all[idx_c2]) / sd_all[idx_c2]
 
     bb1 = fit_logistic_np(Xb1_tr_s, ytr)
     bc2 = fit_logistic_np(Xc2_tr_s, ytr)
@@ -505,8 +509,20 @@ def main():
     data = load_all()
     print("Building panel (vectorized numpy path)...")
     panel, coins = build_panel(data)
-    print(f"Panel rows: {len(panel)}, coins: {len(coins)}")
-    print(f"Event rate: {panel['y'].mean():.6f}")
+    print(f"Panel rows (pre-dropna): {len(panel)}, coins: {len(coins)}")
+    print(f"Event rate (pre-dropna): {panel['y'].mean():.6f}")
+
+    # UNIFY SAMPLE: apply global dropna BEFORE block splitting to match eval
+    # Drop rows where ANY of the 7 feature cols OR y is NaN
+    feature_cols = ["log_rv1h", "log_rv24h", "log_rv168h", "funding_rate", "abs_fund_pct", "premium", "ema_dist"]
+    keep_mask = ~np.isnan(panel["y"])
+    for fc in feature_cols:
+        keep_mask &= ~np.isnan(panel[fc])
+    panel = panel[keep_mask]
+    # Rebuild coins from surviving rows
+    coins = np.unique(panel["coin_i"])
+    print(f"Panel rows (post-dropna): {len(panel)}, coins: {len(coins)}")
+    print(f"Event rate (post-dropna): {panel['y'].mean():.6f}")
 
     folds = split_blocks(panel)
     print(f"Test blocks: {len(folds)}")
