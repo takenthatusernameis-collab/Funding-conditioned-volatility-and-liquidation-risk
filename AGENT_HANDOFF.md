@@ -8,6 +8,29 @@
 
 ---
 
+# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
+**Message timestamp (UTC): 2026-12-07T12:16:16Z**
+
+> **FOCUS CAMPAIGN: FCLR-LIQ-RISK-RECALIBRATION-07 — train-only recalibration layer for the C2 liquidation-hazard model.**
+>
+> The discrimination signal is PROMOTED (C-index CI [+0.71%, +2.76%] excludes zero) but C2 is MIS-CALIBRATED (log-loss 0.343 vs B1 0.225, Brier 0.061 vs 0.056, ECE 0.035 vs 0.015). Decision: **DEPLOY_WITH_RECALIBRATION**. Do NOT deploy as-is. Do NOT fall back to B1.
+>
+> **Your task (heavy work, mandatory):** Implement a train-only recalibration layer fitted on development data only and applied to out-of-sample forecasts, comparing three methods:
+> 1. Platt logistic (sigmoid)
+> 2. PAVA isotonic regression
+> 3. Base-rate offset
+> Emit eval + independent stdlib recompute artifacts, bootstrap CIs (n≥2000) for log-loss/Brier/ECE/C-index, Holm-adjusted p-values, decision-curve net benefit, and update experiment_frontier.json rank 0. Sealed holdout 2026-05..2026-10 must NOT be opened. Dev window only: 2025-06..2026-04. Panel: 336 coins from research_state/data_cache/ironflow_bulk (no new data acquisition).
+>
+> **Do NOT:**
+> - Re-run the terminal 2000-rep bootstrap for FCLR-GAP-TRACKA-03 discrimination.
+> - Reopen the sealed holdout.
+> - Revert the fit_logistic sign fix.
+> - Create escape-hatch campaigns (Track 1/2/3 instrument expansion retired).
+>
+> **Verification:** `python3 scripts/check_handoff_heavywork_gate.py` must PASS; tests 56/56 PASS.
+
+---
+
 ## 📋 EXECUTIVE SUMMARY
 
 The rank-0 liquidation-risk campaign **FCLR-GAP-TRACKA-03** discrimination is **TERMINAL PROMOTED** (C-index CI [+0.71%, +2.76%] excluding zero; +5.56% relative gain over B1 RV-HAR baseline; Holm-adjusted p passes; 336 coins; 10 non-overlapping 30-day blocks; 2000-rep walk-forward block bootstrap; independent stdlib recompute `all_checks_match: true`). The sealed holdout (2026-05..2026-10) was never opened.
