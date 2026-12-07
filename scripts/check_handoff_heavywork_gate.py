@@ -1065,6 +1065,40 @@ GAP_TRACKA_03_REQUIRED = (
     ("trigger_check_", ".json"),
 )
 
+# FCLR-GAP-TRACKA-03-CALIBRATION-DECISION hardening: FCLR-GAP-TRACKA-03 is
+# TERMINAL PROMOTED on DISCRIMINATION (C-index), but C2 calibration DEGRADES vs
+# B1 in BOTH implementations (candidate log-loss and Brier are WORSE). The prior
+# handoff announced a "deployment-readiness calibration / decision-curve"
+# follow-up campaign in prose only and did NOT bind it in this gate, so a future
+# session could satisfy the gate with a trigger-only, audit-only, or arbitrary
+# recompute_* session and skip the heavy calibration work forever -- the exact
+# verify-and-stop bottleneck this gate exists to remove. This binder closes it:
+# once the campaign starts, a post-start session cannot satisfy the gate without
+# the outcome-blind calibration prereg freeze (frozen BEFORE outcomes), the heavy
+# calibration + decision-curve evaluation triad (train-only Platt/PAVA/base-rate
+# recalibration, OOS ECE/Brier/log-loss + decision-curve net benefit, 2000-rep
+# walk-forward block bootstrap with Holm), the independent stdlib recompute
+# (all_checks_match=true), the calibration evidence audit, the gate-critical
+# evidence_audit_ alias, and a non-empty trigger check, with no zero-byte
+# placeholders and with content checks that fail closed. Sessions predating the
+# campaign start are grandfathered so this handoff refresh stays green.
+GAP_TRACKA_03_CALIB_CAMPAIGN_RE = re.compile(
+    r"FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-(\d{8}T\d{6}Z)"
+)
+GAP_TRACKA_03_CALIB_REQUIRED = (
+    ("fclr_gapt03_calib_prereg_", ".json"),
+    ("fclr_gapt03_calib_prereg_", ".md"),
+    ("fclr_gapt03_calib_eval_", ".py"),
+    ("fclr_gapt03_calib_eval_", ".json"),
+    ("fclr_gapt03_calib_eval_", ".md"),
+    ("fclr_gapt03_calib_recompute_", ".py"),
+    ("fclr_gapt03_calib_recompute_", ".json"),
+    ("fclr_gapt03_calib_evidence_audit_", ".json"),
+    ("fclr_gapt03_calib_evidence_audit_", ".md"),
+    ("evidence_audit_", ".json"),
+    ("trigger_check_", ".json"),
+)
+
 # FCLR-FINAL-HOLDOUT-01 hardening: the FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 closure
 # declared program_status COMPLETE / CONFIRMATORY_COMPLETE and set holdout_opened
 # true, but every one of the 16 confirmatory experiments ran on the DEVELOPMENT
@@ -1248,6 +1282,7 @@ NEW_QUANT_PREFIXES = (
     "fclr_voljump",         # FCLR-VOL-JUMP broad-panel funding-conditioned signed-jump / semivariance-asymmetry artifacts
     "fclr_voloi",           # FCLR-VOL-OI broad-panel open-interest + observed-liquidation funding-conditioned volatility artifacts
     "fclr_gapt",            # FCLR-GAP-TRACKA observed-liquidation confirmatory campaign artifacts
+    "fclr_gapt03_calib",    # FCLR-GAP-TRACKA-03-CALIBRATION-DECISION deployment-readiness artifacts
     "fclr_finalholdout",    # FCLR-FINAL-HOLDOUT sealed final-holdout confirmatory campaign artifacts
 "fclr_jointstress", # FCLR-JOINT-STRESS-REGIME joint vol∧liq stress-regime transition artifacts
     "fclr_jointtail", # FCLR-JOINT-TAIL-DEPENDENCE joint upper-tail dependence + conditional exceedance artifacts
@@ -5112,6 +5147,224 @@ def _gap_tracka_03_state(handoff_text: str, latest_sid: str | None,
     return out
 
 
+def _gap_tracka_03_calib_state(handoff_text: str, latest_sid: str | None,
+                               latest_files: list[str],
+                               latest_dir: Path | None = None) -> dict:
+    """Return FCLR-GAP-TRACKA-03-CALIBRATION-DECISION non-avoidance state.
+
+    FCLR-GAP-TRACKA-03 is TERMINAL PROMOTED on discrimination, but C2
+    calibration degrades vs B1 in both implementations. This campaign is the
+    mandatory deployment-readiness follow-up. After it starts, a post-start
+    session cannot satisfy the gate with a trigger-only, prose-only,
+    source-probe-only, audit-only, prereg-only, verify-and-stop, or arbitrary
+    recompute_* session. It must emit the outcome-blind calibration prereg
+    freeze, the heavy calibration + decision-curve evaluation triad, the
+    independent stdlib recompute (all_checks_match=true), the calibration
+    evidence audit, the gate-critical evidence_audit_ alias, and a non-empty
+    trigger check, with no zero-byte placeholders and content checks that fail
+    closed. Sessions predating the campaign start are grandfathered.
+
+    The generic ``evidence_audit_`` alias and ``trigger_check_`` are shared with
+    the parent FCLR-GAP-TRACKA-03 binder (which pins their experiment_id to the
+    parent campaign); here they are required for presence/non-emptiness only, so
+    the two binders never demand contradictory experiment_id values from one file.
+    """
+    out = {
+        "campaign_id": None,
+        "campaign_start_utc": None,
+        "required": False,
+        "required_artifacts": [],
+        "missing_required_artifacts": [],
+        "empty_required_artifacts": [],
+        "content_failures": [],
+        "has_trigger_check": False,
+        "pass": True,
+    }
+    m = GAP_TRACKA_03_CALIB_CAMPAIGN_RE.search(handoff_text or "")
+    if not m:
+        return out
+    campaign_start = m.group(1)
+    out["campaign_id"] = f"FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-{campaign_start}"
+    out["campaign_start_utc"] = campaign_start
+    if not latest_sid:
+        return out
+    latest_utc = latest_sid.removeprefix("session_")
+    if latest_utc <= campaign_start:
+        return out
+    out["required"] = True
+
+    def _path(name: str) -> Path | None:
+        if not latest_dir or not latest_dir.exists():
+            return None
+        p = latest_dir / name
+        return p if p.is_file() else None
+
+    def _nonempty(name: str) -> bool:
+        p = _path(name)
+        return bool(p and p.stat().st_size > 0)
+
+    def _matches(prefix: str, suffix: str) -> list[str]:
+        return sorted(
+            f for f in latest_files if f.startswith(prefix) and f.endswith(suffix)
+        )
+
+    def _json(prefix: str) -> tuple[dict | None, str | None]:
+        for name in _matches(prefix, ".json"):
+            p = _path(name)
+            if not p:
+                continue
+            try:
+                value = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                continue
+            if isinstance(value, dict):
+                return value, name
+        return None, None
+
+    def _number(value: object) -> bool:
+        return (
+            isinstance(value, (int, float))
+            and not isinstance(value, bool)
+            and math.isfinite(value)
+        )
+
+    required = [f"{prefix}<UTC>{suffix}" for prefix, suffix in GAP_TRACKA_03_CALIB_REQUIRED]
+    out["required_artifacts"] = required
+    for label, (prefix, suffix) in zip(required, GAP_TRACKA_03_CALIB_REQUIRED):
+        hits = _matches(prefix, suffix)
+        if not hits:
+            out["missing_required_artifacts"].append(label)
+        elif not any(_nonempty(name) for name in hits):
+            out["empty_required_artifacts"].append(label)
+    out["has_trigger_check"] = any(
+        f.startswith("trigger_check_") and f.endswith(".json") and _nonempty(f)
+        for f in latest_files
+    )
+
+    campaign_id = out["campaign_id"]
+    prereg, _ = _json("fclr_gapt03_calib_prereg_")
+    evaluation, _ = _json("fclr_gapt03_calib_eval_")
+    recompute, _ = _json("fclr_gapt03_calib_recompute_")
+    evidence, _ = _json("fclr_gapt03_calib_evidence_audit_")
+
+    # The four campaign-specific JSON artifacts must belong to this campaign and
+    # the latest session (the shared alias/trigger are exempt; see docstring).
+    for label, data in (
+        ("PREREG", prereg),
+        ("EVAL", evaluation),
+        ("RECOMPUTE", recompute),
+        ("EVIDENCE", evidence),
+    ):
+        if data is None:
+            out["content_failures"].append(f"{label}_JSON_INVALID")
+            continue
+        if data.get("experiment_id") != campaign_id:
+            out["content_failures"].append(f"{label}_EXPERIMENT_ID")
+        session_matches = data.get("session_id") == latest_sid or (
+            data.get("session_utc") == latest_utc
+        )
+        if not session_matches:
+            out["content_failures"].append(f"{label}_SESSION_ID")
+
+    # Prereg: outcome-blind, frozen before outcomes, walk-forward design, a
+    # declared materiality floor, and a non-empty recalibrator + decision rule.
+    if prereg is not None:
+        if prereg.get("frozen_before_outcomes") is not True and prereg.get(
+            "decision_frozen_before_outcomes"
+        ) is not True:
+            out["content_failures"].append("PREREG_NOT_FROZEN")
+        if prereg.get("outcome_data_inspected_before_freeze") is not False:
+            out["content_failures"].append("PREREG_OUTCOME_INSPECTION_FLAG")
+        design = prereg.get("design")
+        if not isinstance(design, dict) or "walk_forward" not in str(
+            design.get("kind", "")
+        ):
+            out["content_failures"].append("PREREG_WALK_FORWARD")
+        floor = prereg.get("materiality_floor_rel", prereg.get("materiality_floor"))
+        if not _number(floor) or floor <= 0:
+            out["content_failures"].append("PREREG_MATERIALITY")
+        recalibrators = prereg.get("recalibrators")
+        if not isinstance(recalibrators, list) or not recalibrators:
+            out["content_failures"].append("PREREG_RECALIBRATORS")
+        if not str(prereg.get("decision_rule", "")).strip():
+            out["content_failures"].append("PREREG_DECISION_RULE")
+
+    # Evaluation: completed run with a concrete deployment decision and the
+    # calibration metrics (ECE/Brier/log-loss) for baseline and candidate.
+    if evaluation is not None:
+        if evaluation.get("status") not in {
+            "CONFIRMATORY_COMPLETE",
+            "PROMOTED",
+            "NOT_SUPPORTED",
+            "INCONCLUSIVE",
+            "DEPLOY_AS_IS",
+            "DEPLOY_WITH_RECALIBRATION",
+            "FALL_BACK_TO_B1",
+        }:
+            out["content_failures"].append("EVAL_STATUS")
+        verdict = str(evaluation.get("verdict", "")).upper()
+        if verdict not in {
+            "DEPLOY_AS_IS",
+            "DEPLOY_WITH_RECALIBRATION",
+            "FALL_BACK_TO_B1",
+            "PROMOTED",
+            "NOT_SUPPORTED",
+            "INCONCLUSIVE",
+        }:
+            out["content_failures"].append("EVAL_VERDICT")
+        if str(evaluation.get("decision", "")).upper() not in {
+            "DEPLOY_AS_IS",
+            "DEPLOY_WITH_RECALIBRATION",
+            "FALL_BACK_TO_B1",
+        }:
+            out["content_failures"].append("EVAL_DECISION")
+        n_events = evaluation.get("n_events", evaluation.get("n_forecasts"))
+        if not isinstance(n_events, int) or n_events < 1:
+            out["content_failures"].append("EVAL_EVENT_COUNT")
+        metrics = evaluation.get("metrics")
+        if not isinstance(metrics, dict) or not {"baseline", "candidate"}.issubset(
+            metrics
+        ):
+            out["content_failures"].append("EVAL_METRICS_MODELS")
+        else:
+            for model in ("baseline", "candidate"):
+                entry = metrics.get(model)
+                if not isinstance(entry, dict):
+                    out["content_failures"].append(f"EVAL_{model.upper()}_METRICS")
+                    continue
+                for key in ("brier", "log_loss", "ece"):
+                    value = entry.get(key)
+                    if not _number(value) or value < 0:
+                        out["content_failures"].append(
+                            f"EVAL_{model.upper()}_{key.upper()}"
+                        )
+        if not isinstance(evaluation.get("decision_curve"), dict):
+            out["content_failures"].append("EVAL_DECISION_CURVE")
+
+    # Recompute: the independent result must explicitly match the canonical run.
+    if recompute is not None:
+        if recompute.get("all_checks_match") is not True:
+            out["content_failures"].append("RECOMPUTE_NOT_MATCHED")
+
+    # Audit: explicit verdict, passing, no unresolved blockers, verdict matches
+    # the evaluation's deployment decision/verdict.
+    if evidence is not None:
+        if evidence.get("audit_pass") is not True:
+            out["content_failures"].append("EVIDENCE_AUDIT_NOT_PASSING")
+        if evidence.get("unresolved_blockers") != []:
+            out["content_failures"].append("EVIDENCE_AUDIT_BLOCKERS")
+        if evidence.get("verdict") != (evaluation or {}).get("verdict"):
+            out["content_failures"].append("EVIDENCE_EVAL_VERDICT_MISMATCH")
+
+    out["pass"] = (
+        not out["missing_required_artifacts"]
+        and not out["empty_required_artifacts"]
+        and not out["content_failures"]
+        and out["has_trigger_check"]
+    )
+    return out
+
+
 def _final_holdout_state(handoff_text: str, latest_sid: str | None,
                          latest_files: list[str],
                          latest_dir: Path | None = None) -> dict:
@@ -6632,6 +6885,43 @@ def check(repo: Path = REPO) -> dict:
                 if not g03["has_trigger_check"]:
                     payload["failures"].append(
                         f"GAP_TRACKA_03_TRIGGER_CHECK_MISSING:{latest_sid}"
+                    )
+
+            # FCLR-GAP-TRACKA-03-CALIBRATION-DECISION: FCLR-GAP-TRACKA-03 is
+            # TERMINAL PROMOTED on discrimination but C2 calibration degrades vs
+            # B1. After the deployment-readiness calibration campaign starts, a
+            # post-start session cannot satisfy the gate with a trigger-only,
+            # prose-only, source-probe-only, audit-only, prereg-only,
+            # verify-and-stop, or arbitrary recompute_* session. It must emit the
+            # outcome-blind calibration prereg freeze + heavy calibration /
+            # decision-curve evaluation triad + independent stdlib recompute
+            # (all_checks_match=true) + calibration evidence audit + gate-critical
+            # evidence_audit_ alias + non-empty trigger check. Zero-byte
+            # placeholders and non-conforming JSON fail closed. Sessions predating
+            # the campaign start are grandfathered.
+            g03c = _gap_tracka_03_calib_state(
+                text, latest_sid, latest_info["files"], latest_sdir
+            )
+            payload["gap_tracka_03_calib"] = g03c
+            if g03c["required"]:
+                if g03c["missing_required_artifacts"]:
+                    payload["failures"].append(
+                        "GAP_TRACKA_03_CALIB_ARTIFACTS_MISSING:"
+                        + ",".join(g03c["missing_required_artifacts"])
+                    )
+                if g03c["empty_required_artifacts"]:
+                    payload["failures"].append(
+                        "GAP_TRACKA_03_CALIB_ARTIFACTS_EMPTY:"
+                        + ",".join(g03c["empty_required_artifacts"])
+                    )
+                if g03c["content_failures"]:
+                    payload["failures"].append(
+                        "GAP_TRACKA_03_CALIB_CONTENT_INVALID:"
+                        + ",".join(g03c["content_failures"])
+                    )
+                if not g03c["has_trigger_check"]:
+                    payload["failures"].append(
+                        f"GAP_TRACKA_03_CALIB_TRIGGER_CHECK_MISSING:{latest_sid}"
                     )
 
             # FCLR-FINAL-HOLDOUT-01: after the sealed final-holdout confirmatory

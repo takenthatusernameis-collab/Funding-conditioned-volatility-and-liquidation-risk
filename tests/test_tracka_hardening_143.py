@@ -43,7 +43,7 @@ class TestHandoffGateOnRealRepo(unittest.TestCase):
         self.assertTrue(res["heavy_session_exists"])
         self.assertEqual(res["heavy_session_missing"], [])
         self.assertLessEqual(res["root_count"], res["root_count_cap"])
-        self.assertEqual(res["heavy_session_id"], "session_20261205T094534Z")
+        self.assertEqual(res["heavy_session_id"], "session_20261206T185618Z")
 
     def test_real_repo_handoff_has_markers(self):
         res = gate.check(REAL)
