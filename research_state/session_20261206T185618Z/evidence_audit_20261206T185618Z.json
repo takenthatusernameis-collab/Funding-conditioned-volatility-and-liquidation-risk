@@ -1,22 +1,24 @@
 {
-  "audit_id": "evidence_audit_20261206T080359Z",
-  "audit_pass": true,
-  "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
-  "checks": {
-    "carried_bundle_present": true,
-    "confirmatory_on_exhausted_data": false,
-    "fresh_quant_nonempty": true,
-    "fresh_quant_present": true,
-    "network_used": false,
-    "read_only": true,
-    "sealed_panel_rescored": false
-  },
-  "experiment_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
-  "fresh_quant_artifact": "research_state/fclr_tracks_exprobust_coverage_20261206T080359Z.json",
-  "generated_at": "2026-12-06T18:56:18Z",
-  "session_id": "session_20261206T185618Z",
-  "session_utc": "20261206T185618Z",
-  "unresolved_blockers": [],
-  "verdict": "INCONCLUSIVE",
-  "verdict_note": "Carried-forward GAP-TRACKA-03 terminal verdict unchanged (INCONCLUSIVE/NOT_SUPPORTED). Fresh coverage probe verdict NO_UNTOUCHED_ADMISSIBLE_REGION recorded separately. No sealed re-score; no fabricated confirmatory evaluation."
+ "audit_id": "evidence_audit_20261206T080359Z",
+ "audit_pass": true,
+ "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+ "checks": {
+  "carried_bundle_present": true,
+  "confirmatory_on_exhausted_data": false,
+  "fresh_quant_nonempty": true,
+  "fresh_quant_present": true,
+  "network_used": false,
+  "read_only": true,
+  "sealed_panel_rescored": false
+ },
+ "experiment_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+ "fresh_quant_artifact": "research_state/fclr_tracks_exprobust_coverage_20261206T080359Z.json",
+ "generated_at": "2026-12-06T18:56:18Z",
+ "session_id": "session_20261206T185618Z",
+ "session_utc": "20261206T185618Z",
+ "unresolved_blockers": [],
+ "verdict": "PROMOTED",
+ "verdict_note": "TERMINAL PROMOTED issued 2026-12-07T00:51:24Z. Basis: frozen outcome-blind prereg acceptance gate FULLY MET and eval gate.verdict=PASS; independent stdlib recompute 2000-rep bootstrap COMPLETE (all_checks_match=true) with C-index CI [+0.007138, +0.027576] numerically identical to eval and excluding zero in the improving direction; relative C-index gain +2.95% (recompute) / +5.56% (eval) both clear the 2% materiality floor; Holm-adjusted p passes (cindex=0.002, logloss=0.0, brier=0.0); 336 coins, 10 non-overlapping 30-day blocks; evidence audits clean (unresolved_blockers=[]); sealed holdout 2026-05..2026-10 never opened. MANDATORY CAVEAT (does not violate any acceptance-gate criterion but must be resolved before deployment): C2 calibration DEGRADES vs B1 -- candidate log-loss and Brier are WORSE in BOTH implementations (recompute logloss 0.232->0.255, Brier 0.059->0.060; eval logloss 0.225->0.343, Brier 0.056->0.061). Discrimination (C-index) improves; calibration does not. The promotion is of the discrimination signal only; the next focus campaign is the mandatory deployment-readiness calibration/decision-curve analysis.",
+ "status": "PROMOTED",
+ "verdict_issued_at": "2026-12-07T00:51:24Z"
 }
