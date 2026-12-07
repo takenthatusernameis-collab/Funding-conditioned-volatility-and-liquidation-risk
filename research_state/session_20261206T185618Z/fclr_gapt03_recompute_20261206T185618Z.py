@@ -503,20 +503,8 @@ def main():
     data = load_all()
     print("Building panel (vectorized numpy path)...")
     panel, coins = build_panel(data)
-    print(f"Panel rows (pre-dropna): {len(panel)}, coins: {len(coins)}")
-    print(f"Event rate (pre-dropna): {panel['y'].mean():.6f}")
-
-    # UNIFY SAMPLE: apply global dropna BEFORE block splitting to match eval
-    # Drop rows where ANY of the 7 feature cols OR y is NaN
-    feature_cols = ["log_rv1h", "log_rv24h", "log_rv168h", "funding_rate", "abs_fund_pct", "premium", "ema_dist"]
-    keep_mask = ~np.isnan(panel["y"])
-    for fc in feature_cols:
-        keep_mask &= ~np.isnan(panel[fc])
-    panel = panel[keep_mask]
-    # Rebuild coins from surviving rows
-    coins = np.unique(panel["coin_i"])
-    print(f"Panel rows (post-dropna): {len(panel)}, coins: {len(coins)}")
-    print(f"Event rate (post-dropna): {panel['y'].mean():.6f}")
+    print(f"Panel rows (post-pandas-dropna): {len(panel)}, coins: {len(coins)}")
+    print(f"Event rate (post-pandas-dropna): {panel['y'].mean():.6f}")
 
     folds = split_blocks(panel)
     print(f"Test blocks: {len(folds)}")
