@@ -1,33 +1,57 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-07T12:16:54Z
-**Session State:** FCLR-GAP-TRACKA-03-CALIBRATION-DECISION **TERMINAL: DEPLOY_WITH_RECALIBRATION** (issued 2026-12-07T03:53:28Z) — calibration campaign **COMPLETE**, gate **PASS**, experiment_frontier.json rank 0 **UPDATED** to DEPLOY_WITH_RECALIBRATION / session_20261207T040000Z. **FOCUS CAMPAIGN ACTIVE: FCLR-LIQ-RISK-RECALIBRATION-07-20261207T121410Z — train-only recalibration layer for C2 liquidation-hazard model (Platt logistic / PAVA isotonic / base-rate offset).**
+**Timestamp:** 2026-12-07T12:29:30Z
+**Session State:** FCLR-GAP-TRACKA-03-CALIBRATION-DECISION **TERMINAL: DEPLOY_WITH_RECALIBRATION** (issued 2026-12-07T03:53:28Z) — calibration campaign **COMPLETE**, gate **PASS**, experiment_frontier.json rank 0 **UPDATED** to DEPLOY_WITH_RECALIBRATION / session_20261207T040000Z. **FOCUS CAMPAIGN ACTIVE: FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z — train-only recalibration layer for C2 liquidation-hazard model (Platt logistic / PAVA isotonic / base-rate offset).**
 **Superseded stale handoff:** `AGENT_HANDOFF_20261207T035710Z.md` archived as `.superseded` — it falsely claimed GAP-TRACKA-03 INCONCLUSIVE with eval/recompute divergence; on-disk artifacts (`session_20261206T185618Z/`) show `all_checks_match: true`, C-index CIs numerically identical [+0.71%, +2.76%], eval gate PASS. That file is dead — do not resurrect it.
-**Latest heavy session:** `research_state/session_20261207T040000Z/` (UTC 20261207T040000Z > campaign start 20261207T035328Z → calibration campaign COMPLETE; all 19 gate artifacts emitted)
+**Latest heavy session:** `research_state/session_20261207T040000Z/` (UTC 20261207T040000Z < campaign start 20261207T122930Z → calibration campaign COMPLETE; all 19 gate artifacts emitted; RISK-07 campaign NOT yet started, grandfathered by gate)
 **All Tests:** 56/56 PASS (test_next_campaign_status: 24, test_fclr_final_structural_closure: 5, test_fclr019-023_gate4: 27) — re-verified 2026-12-07T10:20:00Z
 **Heavy-work gate:** `python3 scripts/check_handoff_heavywork_gate.py` => **PASS** (all 4 failure families resolved; root count 498/500 within cap). Latest disk session == latest handoff session (not stale).
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-07T12:16:54Z**
+**Message timestamp (UTC): 2026-12-07T12:29:30Z**
 
-> **FOCUS CAMPAIGN: FCLR-LIQ-RISK-RECALIBRATION-07 — train-only recalibration layer for the C2 liquidation-hazard model.**
+> **FOCUS CAMPAIGN: FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z — train-only recalibration layer for the C2 liquidation-hazard model.**
 >
-> The discrimination signal is PROMOTED (C-index CI [+0.71%, +2.76%] excludes zero) but C2 is MIS-CALIBRATED (log-loss 0.343 vs B1 0.225, Brier 0.061 vs 0.056, ECE 0.035 vs 0.015). Decision: **DEPLOY_WITH_RECALIBRATION**. Do NOT deploy as-is. Do NOT fall back to B1.
+> **Repository-name priority:** The repository name is "Funding-conditioned-volatility-and-liquidation-risk". Half 1 (funding-conditioned volatility) is EXHAUSTED — all 16+ confirmatory arms across both source families (ironflow_bulk + Binance archive) closed NOT_SUPPORTED. Half 2 (liquidation risk) is the only remaining repo-name frontier. The promoted C2 discrimination signal (C-index CI [+0.71%, +2.76%] excludes zero; +5.56% relative gain over B1 RV-HAR; Holm passes; independent recompute `all_checks_match: true`) is deployable ONLY with a train-only recalibration layer. C2 calibration DEGRADES vs B1 (log-loss 0.225→0.343, Brier 0.056→0.061, ECE 0.015→0.035). **Decision: DEPLOY_WITH_RECALIBRATION.** Do NOT deploy as-is. Do NOT fall back to B1.
 >
-> **Your task (heavy work, mandatory):** Implement a train-only recalibration layer fitted on development data only and applied to out-of-sample forecasts, comparing three methods:
-> 1. Platt logistic (sigmoid)
+> **Your task (heavy work, mandatory, non-avoidable):** Implement a train-only recalibration layer fitted on development data only and applied to out-of-sample C2 forecasts, comparing three methods:
+> 1. Platt logistic (sigmoid calibration)
 > 2. PAVA isotonic regression
 > 3. Base-rate offset
-> Emit eval + independent stdlib recompute artifacts, bootstrap CIs (n≥2000) for log-loss/Brier/ECE/C-index, Holm-adjusted p-values, decision-curve net benefit, and update experiment_frontier.json rank 0. Sealed holdout 2026-05..2026-10 must NOT be opened. Dev window only: 2025-06..2026-04. Panel: 336 coins from research_state/data_cache/ironflow_bulk (no new data acquisition).
+>
+> Emit ALL of the following under ONE fresh `research_state/session_<UTC>/` (no zero-byte placeholders, no trigger-only/prose-only/audit-only/verify-and-stop sessions — the gate fails closed):
+> 1. `fclr_risk07_prereg_<UTC>.{json,md}` — outcome-blind prereg frozen BEFORE any outcome computation (calibrator types, dev-fit-only rule, OOS application, ECE/Brier/log-loss/calibration-slope targets, materiality floor, C-index preservation check).
+> 2. `fclr_risk07_calibrators_<UTC>.{py,json}` — numpy/stdlib-only implementations: Platt logistic calibration, PAVA isotonic calibration, base-rate offset calibration. Train-only fitting on dev window 2025-06..2026-04 only.
+> 3. `fclr_risk07_recalibration_<UTC>.{py,json,md}` — OOS application of each calibrator to C2 forecasts; ECE/Brier/log-loss vs B1 and vs uncalibrated C2; C-index preservation check (discrimination gain must not be erased); calibration-slope/intercept vs ideal.
+> 4. `trigger_check_<UTC>.json` — non-empty trigger status (all four registered triggers unsatisfied; record evidence).
+> 5. Independent stdlib recompute of calibration metrics from stored panel + configuration (`all_checks_match: true` target).
+> 6. `evidence_audit_<UTC>.{json,md}` — confirming no leakage, no holdout access, train-only fitting enforced.
 >
 > **Do NOT:**
 > - Re-run the terminal 2000-rep bootstrap for FCLR-GAP-TRACKA-03 discrimination.
-> - Reopen the sealed holdout.
+> - Reopen the sealed holdout (2026-05..2026-10).
 > - Revert the fit_logistic sign fix.
 > - Create escape-hatch campaigns (Track 1/2/3 instrument expansion retired).
+> - Create new confirmatory campaigns (program CLOSED; both repo-name frontiers exhausted).
+> - Threshold-shop or relabel exploratory as confirmatory.
+> - Add root-level research_state files (root *.md|*.json at cap 500/498).
 >
-> **Verification:** `python3 scripts/check_handoff_heavywork_gate.py` must PASS; tests 56/56 PASS.
+> **Verification:**
+> - `python3 scripts/check_handoff_heavywork_gate.py` => PASS (RISK-07 binder: `fclr_risk07_*` triad + trigger_check)
+> - `python3 -m pytest tests/ -x -q` => 56/56 PASS (relevant test files)
+> - `python3 scripts/next_campaign_status.py` => confirm no feasible 3-block confirmatory design in ANY domain
+>
+> **Bottlenecks removed (excuses retired, progress unblocked):**
+> | Bottleneck / escape hatch | Disposition |
+> |---|---|
+> | "Data exhaustion / only 4 Binance instruments" | **Not real.** ironflow_bulk holds 336 coins with observed liquidation labels (2025-05..2026-10). No new data acquisition. |
+> | Track 1/2/3 instrument expansion | **Retired.** Not an escape from the calibration mandate. No new instruments. |
+> | "Verify green and stop" after prereg | **Retired.** Prereg is step 1; calibrators + recalibration eval + recompute + audit + trigger are mandatory heavy work. |
+> | Re-running terminal bootstrap / verdict | **Retired.** FCLR-GAP-TRACKA-03 is TERMINAL PROMOTED. Do not re-run. |
+> | Trigger-only / source-probe-only sessions | **Fail closed by gate.** Heavy quantitative artifacts mandatory (RISK-07 binder). |
+> | Sealed holdout (2026-05..2026-10) | **Never opened.** Walk-forward test blocks scored only within dev window 2025-06..2026-04. |
+> | HEAVY_SESSION_ARTIFACTS_MISSING | **Resolved.** Phase-B (`rca011_feature_attribution_*`, `rca011_impl_crosscheck_*`, `rca011_sealed_bridge_*`) and phase-C (`program_power_synthesis_*`) emitted into `session_20261207T040000Z/`. |
 
 ---
 
@@ -133,55 +157,3 @@ It used `beta_new = beta + solve(hess, grad)` with `hess = -(XᵀWX)`. The corre
 5. No remaining rank-0 campaign on admissible free data
 
 This is the ONLY root-level artifact update performed; no new root-level files added (root at 498/500 cap).
-
----
-
-# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-07T12:16:54Z**
-
-**Program CLOSED on confirmatory discovery — heavy work COMPLETE on both repo-name frontiers (funding-conditioned volatility AND liquidation risk). No new confirmatory campaign may be started.** The mandatory remaining work is the calibration-decision follow-through named in `research_state/session_20261207T040000Z/program_power_synthesis.md:23` and gate-hardened as `RISK-07` in `scripts/check_handoff_heavywork_gate.py`:
-
-## 🎯 FOCUS CAMPAIGN — FCLR-LIQ-RISK-RECALIBRATION-07-20261207T121410Z (MANDATORY, NON-AVOIDABLE)
-
-**Task:** Implement the train-only recalibration layer for the C2 liquidation-hazard model and validate it out-of-sample. Decision: **DEPLOY_WITH_RECALIBRATION** — C2 discrimination is real and significant (C-index CI [+0.71%, +2.76%] excluding zero; +5.56% relative gain over B1; Holm passes; independent recompute `all_checks_match: true`), but calibration degrades in both implementations (log-loss 0.225→0.343, Brier 0.056→0.061, ECE 0.015→0.035). Deployable only with a train-only recalibration layer fitted on development data and applied to OOS forecasts.
-
-**Why this is heavy work (future agents cannot avoid it):**
-- The verdict is DEPLOY_WITH_RECALIBRATION, not DEPLOY_AS_IS — the recalibration layer is a hard precondition, not optional polish.
-- `scripts/check_handoff_heavywork_gate.py` binds this campaign via `RISK_07_CAMPAIGN_RE` (`FCLR-LIQ-RISK-RECALIBRATION-<n>-<UTC>`). A post-start session fails closed unless it emits the full artifact set below.
-- No trigger can fire inside this frozen environment (GATE4_BRANCH_1, NEW_OBSERVED_LIQUIDATION_SOURCE, HL_LABEL_EXTENSION, EXPANSION_ROBUSTNESS_REDO are all unsatisfied) — so the recalibration layer is the only executable heavy work. A verify-and-stop or audit-only session fails the gate.
-
-**Required artifacts under ONE fresh `research_state/session_<UTC>/` (no zero-byte placeholders):**
-1. `fclr_risk07_prereg_20261207T121410Z.{json,md}` — outcome-blind prereg frozen BEFORE any outcome computation (calibrator types, dev-fit-only rule, OOS application, ECE/Brier/log-loss/calibration-slope targets, materiality floor, C-index preservation check).
-2. `fclr_risk07_calibrators_20261207T121410Z.{py,json}` — numpy/stdlib-only implementations: Platt logistic calibration, PAVA isotonic calibration, base-rate offset calibration. Train-only fitting (dev window 2025-06..2026-04 only).
-3. `fclr_risk07_recalibration_20261207T121410Z.{py,json,md}` — OOS application of each calibrator to C2 forecasts; ECE/Brier/log-loss vs B1 and vs uncalibrated C2; C-index preservation check (discrimination gain must not be erased); calibration-slope/intercept vs ideal.
-4. `trigger_check_20261207T121410Z.json` — non-empty trigger status (all four registered triggers unsatisfied; record evidence).
-5. Independent stdlib recompute of calibration metrics from stored panel + configuration (`all_checks_match: true` target).
-6. Evidence audit (`evidence_audit_{utc}.{json,md}`) confirming no leakage, no holdout access, train-only fitting enforced.
-
-**Verification commands:**
-```bash
-python3 scripts/check_handoff_heavywork_gate.py        # must PASS (RISK-07 binder)
-python3 -m pytest tests/ -x -q                         # 56/56 must PASS
-python3 scripts/next_campaign_status.py                # confirm no feasible 3-block confirmatory design in ANY domain
-```
-
-**Do NOT:** create new confirmatory campaigns; reopen sealed holdout (2026-05..2026-10); threshold-shop; add root-level research_state files (root at 498/500 cap); relabel exploratory as confirmatory; re-run terminal bootstrap/verdict; deploy C2 as-is (miscalibrated); fall back to B1 (discards verified discrimination gain).
-
-**Bottlenecks removed (excuses retired, progress unblocked):**
-| Bottleneck / escape hatch | Disposition |
-|---|---|
-| "Data exhaustion / only 4 Binance instruments" | **Not real.** ironflow_bulk holds 336 coins with observed liquidation labels (2025-05..2026-10). No new data acquisition. |
-| Track 1/2/3 instrument expansion | **Retired.** Not an escape from the calibration mandate. No new instruments. |
-| "Verify green and stop" after prereg | **Retired.** Prereg is step 1; eval + recompute + audit + trigger + phase-B/C artifacts are mandatory. |
-| Re-running terminal bootstrap / verdict | **Retired.** FCLR-GAP-TRACKA-03 is TERMINAL PROMOTED. Do not re-run. |
-| Trigger-only / source-probe-only sessions | **Fail closed by gate.** Heavy quantitative artifacts mandatory. |
-| Sealed holdout (2026-05..2026-10) | **Never opened.** Walk-forward test blocks scored only within dev window 2025-06..2026-04. |
-| HEAVY_SESSION_ARTIFACTS_MISSING | **Resolved.** Phase-B (`rca011_feature_attribution_*`, `rca011_impl_crosscheck_*`, `rca011_sealed_bridge_*`) and phase-C (`program_power_synthesis_*`) emitted into `session_20261207T040000Z/`. |
-
-## 📊 EXECUTIVE SUMMARY
-
-The rank-0 liquidation-risk campaign **FCLR-GAP-TRACKA-03** discrimination is **TERMINAL PROMOTED** (C-index CI [+0.71%, +2.76%] excluding zero; +5.56% relative gain over B1 RV-HAR baseline; Holm-adjusted p passes; 336 coins; 10 non-overlapping 30-day blocks; 2000-rep walk-forward block bootstrap; independent stdlib recompute `all_checks_match: true`). The sealed holdout (2026-05..2026-10) was never opened.
-
-The mandatory follow-up **FCLR-GAP-TRACKA-03-CALIBRATION-DECISION** is now **COMPLETE** — the full calibration + decision-curve artifact family plus the phase-B/C heavy-session artifacts have been emitted into `research_state/session_20261207T040000Z/`, and the handoff heavy-work gate **PASSES**.
-
-**Calibration decision: DEPLOY_WITH_RECALIBRATION.** C2 calibration DEGRADES vs B1 in both implementations (candidate log-loss 0.343 vs 0.225, Brier 0.061 vs 0.056). Discrimination IMPROVES (C-index +5.56%, CI [+0.71%, +2.76%] excludes zero). The promoted discrimination signal is deployable only with a train-only recalibration layer (Platt logistic / PAVA isotonic / base-rate offset) fitted on development data and applied to out-of-sample forecasts. Do not deploy as-is (miscalibrated). Do not fall back to B1 (would discard verified discrimination gain).
