@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-07T01:49:18Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-07T01:55:07Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -73,7 +73,7 @@ correct sign (`all_checks_match: true`). Do NOT revert the sign fix.
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-07T01:49:18Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-07T01:55:07Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** FCLR-GAP-TRACKA-03 is
@@ -89,7 +89,7 @@ task. Read it in full before acting.**
 
 ### NEXT FOCUS CAMPAIGN: FCLR-GAP-TRACKA-03 DEPLOYMENT-READINESS CALIBRATION (PATH A — MANDATORY, GATE-BOUND)
 
-**Campaign ID**: `FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T014918Z`
+**Campaign ID**: `FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T015507Z`
 **Gate binder**: `scripts/check_handoff_heavywork_gate.py::_gap_tracka_03_calib_state`
 (regression: `tests/test_tracka_hardening_146.py`).
 **Objective**: Decide whether the promoted C2 liquidation-hazard signal is deployable
@@ -111,7 +111,7 @@ forward the full `fclr_gapt03_*` parent family (source_registry json+md, prereg 
 eval py+json+md, recompute py+json, evidence_audit json+md, the `evidence_audit_` alias
 json, and a non-empty `trigger_check_` json) so the parent FCLR-GAP-TRACKA-03 binder
 stays satisfied. Then ADD the calibration family below. Every JSON must carry
-`experiment_id = "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T014918Z"` and
+`experiment_id = "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T015507Z"` and
 `session_id`/`session_utc` matching the new session. No zero-byte placeholders.
 
 1. `fclr_gapt03_calib_prereg_*.json` + `*.md` — outcome-blind freeze, with:
@@ -193,7 +193,7 @@ audit + alias + trigger check, record the deploy / recalibrate / fall-back decis
 refresh this handoff. The data and protocol are frozen — the calibration decision is the
 only remaining heavy work, and the gate now fails closed if you skip it.**
 
-**Timestamp**: 2026-12-07T01:49:18Z
+**Timestamp**: 2026-12-07T01:55:07Z
 **Session**: `session_20261206T185618Z` (eval gate PASS, verdict PROMOTED; recompute
 bootstrap DONE 2000/2000, all_checks_match=true, C-index CIs IDENTICAL [+0.71%, +2.76%];
 calibration degradation recorded; next campaign CALIBRATION-DECISION mandatory and
