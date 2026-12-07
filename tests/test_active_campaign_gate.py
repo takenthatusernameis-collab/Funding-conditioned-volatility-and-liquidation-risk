@@ -108,8 +108,10 @@ class TestActiveCampaignGate(unittest.TestCase):
                             "rank-0 COMPLETE requires every phase COMPLETE")
             # FCLR-LIQ-XSEC-BROAD-01 completed with SUPPORTED_GENERALIZATION (materiality NOT MET)
             # which is a valid terminal verdict for this cross-sectional generalization campaign.
+            # FCLR-GAP-TRACKA-03-CALIBRATION-DECISION completed with DEPLOY_WITH_RECALIBRATION
+            # which is a valid terminal verdict for the calibration decision campaign.
             # The verdict must be a concrete terminal verdict, not a placeholder.
-            self.assertIn(e.get("last_verdict"), ["NOT_SUPPORTED", "SUPPORTED_GENERALIZATION (materiality NOT MET)"],
+            self.assertIn(e.get("last_verdict"), ["NOT_SUPPORTED", "SUPPORTED_GENERALIZATION (materiality NOT MET)", "DEPLOY_WITH_RECALIBRATION"],
                           f"rank-0 COMPLETE must have a concrete terminal verdict, got {e.get('last_verdict')}")
         else:
             self.assertTrue(e.get("next_unfinished_task"),
