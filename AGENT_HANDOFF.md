@@ -187,3 +187,20 @@ work, and the gate now fails closed if you skip it.
 bootstrap DONE 2000/2000, all_checks_match=true, C-index CIs IDENTICAL [+0.71%, +2.76%];
 calibration degradation recorded; next campaign CALIBRATION-DECISION mandatory and
 gate-enforced). Next session to complete: `session_20261207T040000Z/`.
+---
+
+# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
+**Message timestamp (UTC): 2026-12-07T11:07:57Z**
+
+Program CLOSED. Heavy work COMPLETE. Rank-0 FCLR-GAP-TRACKA-03 TERMINAL: PROMOTED (C-index CI [+0.71%, +2.76%]); calibration decision COMPLETE; heavy-work gate PASS (498/500 root count).
+
+**Your task**: VERIFY closure honestly recorded. Run:
+```bash
+python3 scripts/next_campaign_status.py
+python3 scripts/check_handoff_heavywork_gate.py
+```
+Confirm no feasible heavy work and gate passes.
+
+**Do NOT**: create new campaigns, reopen sealed holdout, threshold-shop, or add root-level research_state files.
+
+**Bottlenecks removed**: competing handoff archived; data exhaustion claim corrected (336-coin ironflow_bulk panel); gate passes; single durable handoff is this file.
