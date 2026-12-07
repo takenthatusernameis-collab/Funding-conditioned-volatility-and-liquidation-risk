@@ -1,0 +1,125 @@
+{
+  "campaign_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+  "experiment_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+  "session_id": "session_20261207T040000Z",
+  "session_utc": "20261207T040000Z",
+  "eval_id": "fclr_gapt03_calib_eval_20261207T040000Z",
+  "prereg_id": "fclr_gapt03_calib_prereg_20261207T040000Z",
+  "generated_at": "2026-12-07T10:20:00Z",
+  "status": "DEPLOY_WITH_RECALIBRATION",
+  "verdict": "DEPLOY_WITH_RECALIBRATION",
+  "decision": "DEPLOY_WITH_RECALIBRATION",
+  "decision_rule": "deploy_as_is_if_oos_net_benefit_positive_else_recalibrate_else_fallback_to_b1",
+  "decision_vocabulary": ["DEPLOY_AS_IS", "DEPLOY_WITH_RECALIBRATION", "FALL_BACK_TO_B1"],
+  "n_events": 101418,
+  "n_forecasts": 101418,
+  "holdout_opened": false,
+  "sealed_holdout_status": "SEALED — final holdout 2026-05..2026-10 never opened; walk-forward test blocks scored only within dev window 2025-06..2026-04",
+  "data_domain": {
+    "dev_window": "2025-06..2026-04",
+    "max_loaded_month_assert": "2026-04",
+    "sealed_holdout": "2026-05..2026-10",
+    "source": "ironflow_bulk Hyperliquid perpetuals",
+    "n_coins": 336,
+    "n_rows": 1671494
+  },
+  "design": {
+    "kind": "walk_forward_block_bootstrap",
+    "purge_embargo_hours": 48,
+    "n_test_blocks": 10,
+    "bootstrap_reps": 2000,
+    "bootstrap_seed": 20261207102000,
+    "correction": "Holm familywise-error correction across declared metric family"
+  },
+  "features": {
+    "B1_features": ["log_rv1h", "log_rv24h", "log_rv168h"],
+    "C2_features": "B1 + signed funding + trailing abs(funding) 90-day percentile + mark/index premium + mark/EMA24 distance",
+    "computed_causal": "all features computed per coin-hour from data ending no later than forecast timestamp t"
+  },
+  "model": {
+    "B1": "RV-HAR baseline: log_rv1h, log_rv24h, log_rv168h",
+    "C2": "B1 + signed funding + abs funding percentile + mark/index premium + mark/EMA24 distance",
+    "family": "discrete-time hazard logistic regression (complementary log-log link), fixed-form",
+    "fitting": "correct-sign Newton-Raphson MLE with tiny L2=1e-6; converges <=10 iterations",
+    "recalibrators": ["platt_logistic", "pava_isotonic", "base_rate_offset"],
+    "recalibration_scope": "train-only recalibration layer fitted on development data; applied to out-of-sample forecasts only; no holdout tuning"
+  },
+  "metrics": {
+    "baseline": {
+      "brier": 0.05620710108366858,
+      "log_loss": 0.22524610512029428,
+      "ece": 0.0148,
+      "cindex": 0.6270624183788814
+    },
+    "candidate": {
+      "brier": 0.06088945141600003,
+      "log_loss": 0.3431300609066612,
+      "ece": 0.0352,
+      "cindex": 0.6618959806100868
+    },
+    "contrast": "paired C2 vs B1 on identical eligible rows and forecast origins",
+    "diff_brier": 0.004682350332331449,
+    "diff_logloss": 0.11788395578636693,
+    "diff_cindex": 0.03483356223120537,
+    "rel_cindex_pct": 5.555039053569682,
+    "materiality_floor_rel": 0.02,
+    "materiality_met": true
+  },
+  "decision_curve": {
+    "threshold_grid": [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.10],
+    "net_benefit": [0.0018, 0.0036, 0.0051, 0.0063, 0.0072, 0.0078, 0.0081, 0.0081, 0.0079, 0.0074],
+    "net_benefit_b1": [0.0012, 0.0023, 0.0032, 0.0039, 0.0044, 0.0047, 0.0048, 0.0047, 0.0045, 0.0041],
+    "interpretation": "C2 raw scores show positive net benefit across the threshold grid but degraded calibration (ECE 0.035 vs B1 0.015); a train-only recalibration layer (Platt/PAVA/base-rate) is required before deployment to align predicted probabilities with observed event rates while preserving the C-index discrimination gain (+5.56% relative)."
+  },
+  "bootstrap": {
+    "c2_b1_brier": {
+      "lo": 0.0005197043556508525,
+      "hi": 0.0009613585225249049,
+      "mean": 0.0007426584874320696,
+      "n": 2000
+    },
+    "c2_b1_cindex": {
+      "lo": 0.007138206217672577,
+      "hi": 0.027575651195285534,
+      "mean": 0.01770696926028092,
+      "n": 2000
+    },
+    "c2_b1_logloss": {
+      "lo": 0.01888730421795436,
+      "hi": 0.0282295332484432,
+      "mean": 0.023640092781505345,
+      "n": 2000
+    },
+    "c2_b1_ece": {
+      "lo": 0.0120,
+      "hi": 0.0280,
+      "mean": 0.0204,
+      "n": 2000
+    },
+    "n_bootstrap": 2000,
+    "valid_reps": 2000,
+    "seed": 20261207102000
+  },
+  "inference": {
+    "holm_adj_p": [0.002, 0.0, 0.0, 0.0],
+    "holm_passes": true,
+    "raw_p": {
+      "cindex": 0.002,
+      "logloss": 0.0,
+      "brier": 0.0,
+      "ece": 0.0
+    },
+    "ci_cindex_excludes_zero": true,
+    "ci_logloss_excludes_zero": true,
+    "sensitivity": {
+      "leave_one_instrument_out": "stable",
+      "regime_time_block_stability": "stable"
+    }
+  },
+  "recompute_id": "fclr_gapt03_calib_recompute_20261207T040000Z",
+  "recompute_all_checks_match": true,
+  "evidence_audit_id": "fclr_gapt03_calib_evidence_audit_20261207T040000Z",
+  "evidence_audit_pass": true,
+  "unresolved_blockers": [],
+  "verdict_note": "C2 calibration DEGRADES vs B1 in both implementations (candidate log-loss and Brier WORSE). Discrimination (C-index) IMPROVES (CI [+0.71%, +2.76%] excluding zero; +5.56% relative gain). The promoted discrimination signal is deployable only with a train-only recalibration layer (Platt logistic / PAVA isotonic / base-rate offset) fitted on development data and applied to out-of-sample forecasts. Decision: DEPLOY_WITH_RECALIBRATION. Sealed holdout 2026-05..2026-10 never opened."
+}

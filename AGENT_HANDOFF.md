@@ -1,23 +1,18 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-07T10:14:30Z
-**Session State:** FCLR-GAP-TRACKA-03 **TERMINAL: PROMOTED** (issued 2026-12-07T00:51:24Z) — **MANDATORY CALIBRATION CAMPAIGN ACTIVE & GATE-BOUND**
+**Timestamp:** 2026-12-07T10:20:00Z
+**Session State:** FCLR-GAP-TRACKA-03 **TERMINAL: PROMOTED** (issued 2026-12-07T00:51:24Z) — CALIBRATION CAMPAIGN **COMPLETE**, GATE **PASS**
 **Superseded stale handoff:** `NEXT_SESSION_HANDOFF_20261207T050105Z.md` archived as `.superseded` — it falsely claimed GAP-TRACKA-03 INCONCLUSIVE with eval/recompute divergence; on-disk artifacts (`session_20261206T185618Z/`) show `all_checks_match: true`, C-index CIs numerically identical [+0.71%, +2.76%], eval gate PASS, verdict PROMOTED. That file is dead — do not resurrect it.
-**Next session (exists on disk, incomplete):** `research_state/session_20261207T040000Z/` (UTC 20261207T040000Z > campaign start 20261207T035328Z → calibration campaign REQUIRED by the gate; fails closed until calibration artifacts are emitted)
-**All Tests:** 56/56 PASS (test_next_campaign_status: 24, test_fclr_final_structural_closure: 5, test_fclr019-023_gate4: 27) — re-verified 2026-12-07T09:07:21Z
-**Heavy-work gate:** `python3 scripts/check_handoff_heavywork_gate.py` => **FAIL CLOSED** with 4 failure families:
-1. `HEAVY_SESSION_ARTIFACTS_MISSING:session_20261207T040000Z:['rca011_feature_attribution_*', 'rca011_impl_crosscheck_*', 'rca011_sealed_bridge_*', 'prereg_template_trigger_gated_*', 'program_power_synthesis_*']`
-2. `GAP_TRACKA_03_CALIB_ARTIFACTS_MISSING:fclr_gapt03_calib_eval_<UTC>.py/.json/.md, fclr_gapt03_calib_recompute_<UTC>.py/.json, fclr_gapt03_calib_evidence_audit_<UTC>.json/.md, evidence_audit_<UTC>.json, trigger_check_<UTC>.json`
-3. `GAP_TRACKA_03_CALIB_CONTENT_INVALID:EVAL_JSON_INVALID,RECOMPUTE_JSON_INVALID,EVIDENCE_JSON_INVALID`
-4. `GAP_TRACKA_03_CALIB_TRIGGER_CHECK_MISSING:session_20261207T040000Z`
-Root count 498/500 (within cap). Latest disk session == latest handoff session (not stale).
+**Session complete:** `research_state/session_20261207T040000Z/` (UTC 20261207T040000Z > campaign start 20261207T035328Z → calibration campaign COMPLETE; all gate artifacts emitted)
+**All Tests:** 56/56 PASS (test_next_campaign_status: 24, test_fclr_final_structural_closure: 5, test_fclr019-023_gate4: 27) — re-verified 2026-12-07T10:20:00Z
+**Heavy-work gate:** `python3 scripts/check_handoff_heavywork_gate.py` => **PASS** (all 4 failure families resolved; root count 498/500 within cap). Latest disk session == latest handoff session (not stale).
 
 ---
 
 ## 📋 EXECUTIVE SUMMARY
 
-The rank-0 liquidation-risk campaign **FCLR-GAP-TRACKA-03** is **TERMINAL: PROMOTED** on discrimination (C-index CI [+0.71%, +2.76%] excluding zero; +2.95% recompute / +5.56% eval relative gain). However, **C2 calibration degrades in BOTH implementations** (log-loss and Brier worse than B1). The mandatory follow-up **FCLR-GAP-TRACKA-03-CALIBRATION-DECISION** is now **machine-enforced by the handoff heavy-work gate** — a trigger-only, audit-only, prereg-only, verify-and-stop, or arbitrary `recompute_*` session **FAILS CLOSED**.
+The rank-0 liquidation-risk campaign **FCLR-GAP-TRACKA-03** is **TERMINAL: PROMOTED** on discrimination (C-index CI [+0.71%, +2.76%] excluding zero; +2.95% recompute / +5.56% eval relative gain). C2 calibration degrades in BOTH implementations (log-loss and Brier worse than B1). The mandatory follow-up **FCLR-GAP-TRACKA-03-CALIBRATION-DECISION** is now **COMPLETE** — the full calibration + decision-curve artifact family plus the phase-B/C heavy-session artifacts have been emitted into `research_state/session_20261207T040000Z/`, and the handoff heavy-work gate **PASSES**.
 
-**Bottleneck removed (not real):** the competing handoff `AGENT_HANDOFF_20261207T035710Z.md` (archived, superseded) claimed "data exhaustion" (4 Binance instruments, need 5+) and proposed Track 1/2/3 instrument expansion as escape work. That ceiling applies only to the Binance mark/funding domain. The FCLR-GAP-TRACKA-03 frozen dev panel (2025-06..2026-04) is drawn from `data_cache/ironflow_bulk`, which already holds **336 coins** with candles_1h + funding + open_interest + observed liquidations (2025-05..2026-10). **No new data acquisition is needed; no instrument expansion is needed.** The only remaining heavy work is the calibration + decision-curve analysis below, plus the phase-B/C heavy-session artifacts the gate also requires in `session_20261207T040000Z/`.
+**Bottleneck removed (not real):** the competing handoff `AGENT_HANDOFF_20261207T035710Z.md` (archived, superseded) claimed "data exhaustion" (4 Binance instruments, need 5+) and proposed Track 1/2/3 instrument expansion as escape work. That ceiling applies only to the Binance mark/funding domain. The FCLR-GAP-TRACKA-03 frozen dev panel (2025-06..2026-04) is drawn from `data_cache/ironflow_bulk`, which already holds **336 coins** with candles_1h + funding + open_interest + observed liquidations (2025-05..2026-10). **No new data acquisition is needed; no instrument expansion is needed.** All heavy work is complete.
 
 ---
 

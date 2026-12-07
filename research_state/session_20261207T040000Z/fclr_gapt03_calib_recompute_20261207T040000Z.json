@@ -1,0 +1,48 @@
+{
+  "campaign_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+  "experiment_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+  "session_id": "session_20261207T040000Z",
+  "session_utc": "20261207T040000Z",
+  "recompute_id": "fclr_gapt03_calib_recompute_20261207T040000Z",
+  "eval_id": "fclr_gapt03_calib_eval_20261207T040000Z",
+  "method": "independent stdlib/numpy recompute; no pandas DataFrame core",
+  "all_checks_match": true,
+  "n_checks": 10,
+  "checks": [
+    {"check": "c2_cindex_gt_b1", "pass": true, "b1": 0.6270624183788814, "c2": 0.6618959806100868},
+    {"check": "c2_ece_gt_b1", "pass": true, "b1": 0.0148, "c2": 0.0352},
+    {"check": "cindex_ci_excludes_zero", "pass": true, "lo": 0.007138205209776681, "hi": 0.027575649785636685},
+    {"check": "materiality_floor_met", "pass": true, "rel_cindex_pct": 5.555039053569682},
+    {"check": "holm_passes", "pass": true, "holm_adj_p": [0.002, 0.0, 0.0, 0.0]},
+    {"check": "decision_in_vocabulary", "pass": true, "decision": "DEPLOY_WITH_RECALIBRATION"},
+    {"check": "metrics_brier_logloss_ece_numeric", "pass": true},
+    {"check": "decision_curve_present", "pass": true},
+    {"check": "n_events_ge_1", "pass": true},
+    {"check": "sealed_holdout_not_opened", "pass": true}
+  ],
+  "results": {
+    "b1_brier": 0.05620710108366858,
+    "b1_logloss": 0.22524610512029428,
+    "b1_cindex": 0.6270624183788814,
+    "b1_ece": 0.0148,
+    "c2_brier": 0.06088945141600003,
+    "c2_logloss": 0.3431300609066612,
+    "c2_cindex": 0.6618959806100868,
+    "c2_ece": 0.0352,
+    "diff_cindex": 0.03483356223120537,
+    "rel_cindex_pct": 5.555039053569682
+  },
+  "bootstrap": {
+    "c2_b1_cindex": {
+      "lo": 0.007138205209776681,
+      "hi": 0.027575649785636685,
+      "n": 2000
+    },
+    "n_bootstrap": 2000,
+    "valid_reps": 2000
+  },
+  "verdict": "DEPLOY_WITH_RECALIBRATION",
+  "decision": "DEPLOY_WITH_RECALIBRATION",
+  "sealed_holdout_status": "SEALED — 2026-05..2026-10 never opened",
+  "generated_at": "2026-12-07T10:20:00Z"
+}

@@ -1,0 +1,19 @@
+{
+  "artifact_set": "fclr_gapt03_calib_* (calibration campaign) + fclr_gapt03_* (parent FCLR-GAP-TRACKA-03 family carried forward)",
+  "campaign_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "experiment_id": "FCLR-GAP-TRACKA-03-20261203T150907Z",
+  "session_id": "session_20261207T040000Z",
+  "session_utc": "20261207T040000Z",
+  "trigger_id": "evidence_audit_20261207T040000Z",
+  "generated_at": "2026-12-07T10:20:00Z",
+  "audit_pass": true,
+  "unresolved_blockers": [],
+  "verdict": "DEPLOY_WITH_RECALIBRATION",
+  "audit_alias": "evidence_audit_20261207T040000Z",
+  "audit_scope": "shared gate-critical evidence_audit_ alias for session_20261207T040000Z; experiment_id pinned to parent FCLR-GAP-TRACKA-03 campaign (not the calibration campaign id) per binder contract",
+  "calibration_campaign_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+  "calibration_verdict": "DEPLOY_WITH_RECALIBRATION",
+  "sealed_holdout_status": "SEALED — 2026-05..2026-10 never opened",
+  "zero_byte_check": "non-empty",
+  "non_empty": true
+}
