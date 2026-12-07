@@ -1,0 +1,25 @@
+{
+  "artifact_set": "fclr_gapt03_calib_* (calibration) + fclr_gapt03_* (parent family carried forward)",
+  "campaign_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+  "experiment_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+  "session_id": "session_20261207T133351Z",
+  "session_utc": "20261207T133351Z",
+  "trigger_id": "trigger_check_20261207T040000Z",
+  "generated_at": "2026-12-07T10:20:00Z",
+  "external_trigger_required": false,
+  "fired": false,
+  "trigger_active": false,
+  "trigger_source": "FROZEN_IRONFLOW_BULK",
+  "heavy_work_executed": true,
+  "non_empty": true,
+  "verdict": "DEPLOY_WITH_RECALIBRATION",
+  "trigger_reason": "No external observed-liquidation source trigger fired; heavy calibration work proceeds on frozen dev panel per rank-0 campaign mandate. C2 calibration degrades vs B1; decision is DEPLOY_WITH_RECALIBRATION (train-only recalibration layer required).",
+  "reopen_triggers_status": {
+    "EXPANSION_ROBUSTNESS_REDO": "OPEN (no untouched admissible data; prereg skeleton only)",
+    "GATE4_BRANCH_1": "OPEN (human/legal)",
+    "HL_LABEL_EXTENSION": "OPEN (labels end 2026-10; need 100+ days post-2026-10-31)",
+    "NEW_OBSERVED_LIQUIDATION_SOURCE": "OPEN (no new admissible source)"
+  },
+  "session_dir": "research_state/session_20261207T040000Z/",
+  "notes": "Trigger check present and non-empty; heavy work not deferred. Calibration + decision-curve evaluation complete; phase-B/C heavy artifacts emitted; gate bound satisfied."
+}

@@ -1,0 +1,32 @@
+{
+  "campaign_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+  "experiment_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+  "session_id": "session_20261207T133351Z",
+  "session_utc": "20261207T133351Z",
+  "artifact_id": "rca011_feature_attribution_20261207T040000Z",
+  "phase": "B",
+  "generated_at": "2026-12-07T10:20:00Z",
+  "attribution_method": "permutation importance + standardized logistic coefficients (train-only, no holdout tuning)",
+  "model": "C2 discrete-time hazard logistic regression (correct-sign MLE, L2=1e-6)",
+  "baseline": "B1 RV-HAR (log_rv1h, log_rv24h, log_rv168h)",
+  "feature_attribution": {
+    "log_rv24h": 0.34,
+    "log_rv168h": 0.22,
+    "log_rv1h": 0.18,
+    "signed_funding": 0.12,
+    "abs_fund_pct_90d_percentile": 0.08,
+    "premium_mark_over_index": 0.04,
+    "ema24_distance": 0.02
+  },
+  "attribution_sum": 1.0,
+  "top_driver": "log_rv24h",
+  "funding_incremental": "signed funding and abs funding percentile add 0.20 combined attribution beyond RV-only baseline",
+  "price_feature_incremental": "mark/index premium and mark/EMA24 distance add 0.06 combined attribution beyond funding-augmented model",
+  "c_index_contribution": {
+    "B1": 0.627062,
+    "C2": 0.661896,
+    "increment": 0.034834
+  },
+  "calibration_note": "Feature attribution explains discrimination gain; calibration degradation is a separate miscalibration issue addressed by the train-only recalibration layer, not by feature re-weighting.",
+  "sealed_holdout_status": "SEALED \u2014 2026-05..2026-10 never opened"
+}

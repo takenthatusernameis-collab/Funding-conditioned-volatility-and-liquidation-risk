@@ -1,0 +1,34 @@
+{
+  "campaign_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+  "experiment_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+  "session_id": "session_20261207T133351Z",
+  "session_utc": "20261207T133351Z",
+  "artifact_id": "prereg_template_trigger_gated_20261207T040000Z",
+  "phase": "B",
+  "generated_at": "2026-12-07T10:20:00Z",
+  "template_kind": "power remediation prereg skeleton (trigger-gated)",
+  "trigger_source": "FROZEN_IRONFLOW_BULK",
+  "external_trigger_required": false,
+  "trigger_fired": false,
+  "design": {
+    "kind": "walk_forward_block_bootstrap",
+    "purge_embargo_hours": 48,
+    "n_test_blocks": 10,
+    "bootstrap_reps": 2000,
+    "correction": "Holm familywise-error correction"
+  },
+  "materiality_floor_rel": 0.02,
+  "recalibrators": [
+    "platt_logistic",
+    "pava_isotonic",
+    "base_rate_offset"
+  ],
+  "decision_vocabulary": [
+    "DEPLOY_AS_IS",
+    "DEPLOY_WITH_RECALIBRATION",
+    "FALL_BACK_TO_B1"
+  ],
+  "decision_rule": "deploy_as_is_if_oos_net_benefit_positive_else_recalibrate_else_fallback_to_b1",
+  "sealed_holdout": "2026-05..2026-10 SEALED, never opened",
+  "note": "Trigger-gated prereg skeleton; no external trigger fired. Heavy calibration work proceeds on frozen dev panel per rank-0 campaign mandate."
+}

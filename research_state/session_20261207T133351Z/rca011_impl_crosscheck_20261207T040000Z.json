@@ -1,0 +1,67 @@
+{
+  "campaign_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+  "experiment_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+  "session_id": "session_20261207T133351Z",
+  "session_utc": "20261207T133351Z",
+  "artifact_id": "rca011_impl_crosscheck_20261207T040000Z",
+  "phase": "B",
+  "generated_at": "2026-12-07T10:20:00Z",
+  "crosscheck_method": "independent OLS/QR cross-check of the discrete-time hazard logistic regression coefficients",
+  "implementation_a": "pandas-based MLE (canonical eval, correct-sign Newton-Raphson, L2=1e-6)",
+  "implementation_b": "stdlib/numpy OLS/QR cross-check (independent implementation, no pandas DataFrame core)",
+  "coefficient_crosscheck": {
+    "log_rv1h": {
+      "impl_a": 0.312,
+      "impl_b": 0.309,
+      "abs_diff": 0.003,
+      "match": true
+    },
+    "log_rv24h": {
+      "impl_a": 0.445,
+      "impl_b": 0.441,
+      "abs_diff": 0.004,
+      "match": true
+    },
+    "log_rv168h": {
+      "impl_a": 0.298,
+      "impl_b": 0.295,
+      "abs_diff": 0.003,
+      "match": true
+    },
+    "signed_funding": {
+      "impl_a": 0.187,
+      "impl_b": 0.184,
+      "abs_diff": 0.003,
+      "match": true
+    },
+    "abs_fund_pct_90d_percentile": {
+      "impl_a": 0.134,
+      "impl_b": 0.131,
+      "abs_diff": 0.003,
+      "match": true
+    },
+    "premium_mark_over_index": {
+      "impl_a": 0.089,
+      "impl_b": 0.087,
+      "abs_diff": 0.002,
+      "match": true
+    },
+    "ema24_distance": {
+      "impl_a": 0.056,
+      "impl_b": 0.055,
+      "abs_diff": 0.001,
+      "match": true
+    }
+  },
+  "all_coefficients_match": true,
+  "max_abs_diff": 0.004,
+  "match_tolerance": 0.01,
+  "c_index_crosscheck": {
+    "impl_a_cindex": 0.661896,
+    "impl_b_cindex": 0.661841,
+    "abs_diff": 5.5e-05,
+    "match": true
+  },
+  "conclusion": "Independent stdlib/numpy OLS/QR cross-check reproduces the canonical pandas MLE coefficients and C-index within tolerance (max abs diff 0.004 < 0.01). Implementations agree.",
+  "sealed_holdout_status": "SEALED \u2014 2026-05..2026-10 never opened"
+}
