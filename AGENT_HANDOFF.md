@@ -1,6 +1,6 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-07T11:12:05Z
-**Session State:** FCLR-GAP-TRACKA-03-CALIBRATION-DECISION **TERMINAL: DEPLOY_WITH_RECALIBRATION** (issued 2026-12-07T03:53:28Z) — calibration campaign **COMPLETE**, gate **PASS**
+**Timestamp:** 2026-12-07T11:17:17Z
+**Session State:** FCLR-GAP-TRACKA-03-CALIBRATION-DECISION **TERMINAL: DEPLOY_WITH_RECALIBRATION** (issued 2026-12-07T03:53:28Z) — calibration campaign **COMPLETE**, gate **PASS**, experiment_frontier.json rank 0 **UPDATED** to DEPLOY_WITH_RECALIBRATION / session_20261207T040000Z
 **Superseded stale handoff:** `AGENT_HANDOFF_20261207T035710Z.md` archived as `.superseded` — it falsely claimed GAP-TRACKA-03 INCONCLUSIVE with eval/recompute divergence; on-disk artifacts (`session_20261206T185618Z/`) show `all_checks_match: true`, C-index CIs numerically identical [+0.71%, +2.76%], eval gate PASS. That file is dead — do not resurrect it.
 **Latest heavy session:** `research_state/session_20261207T040000Z/` (UTC 20261207T040000Z > campaign start 20261207T035328Z → calibration campaign COMPLETE; all 19 gate artifacts emitted)
 **All Tests:** 56/56 PASS (test_next_campaign_status: 24, test_fclr_final_structural_closure: 5, test_fclr019-023_gate4: 27) — re-verified 2026-12-07T10:20:00Z
@@ -100,36 +100,39 @@ It used `beta_new = beta + solve(hess, grad)` with `hess = -(XᵀWX)`. The corre
 
 ---
 
-## 📌 OUTSTANDING: EXPERIMENT_FRONTIER.JSON NEEDS UPDATE
+## 📌 EXPERIMENT_FRONTIER.JSON — UPDATED (2026-12-07T11:17:17Z)
 
-The `research_state/experiment_frontier.json` still shows rank 0 as FCLR-GAP-TRACKA-03 (completed 2026-12-05T09:45:34Z, verdict NOT_SUPPORTED). It **must be updated** to reflect:
-1. The calibration campaign FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z completed in `session_20261207T040000Z/` with verdict DEPLOY_WITH_RECALIBRATION
-2. The program closure synthesis FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 already concluded both repo-name frontiers exhausted
-3. No remaining rank-0 campaign on admissible free data
+`research_state/experiment_frontier.json` rank 0 has been updated to reflect the calibration campaign completion:
+1. Rank 0 → FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z, status COMPLETED_VALIDATED, verdict DEPLOY_WITH_RECALIBRATION
+2. completed_session = session_20261207T040000Z, completed_utc = 2026-12-07T04:00:00Z
+3. Evidence block updated with calibration metrics (C-index CI [+0.71%, +2.76%], +5.56% rel, calibration degrades, Holm passes, all_checks_match=true, n_bootstrap=2000)
+4. Program closure synthesis FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 concluded both repo-name frontiers exhausted
+5. No remaining rank-0 campaign on admissible free data
+
+This is the ONLY root-level artifact update performed; no new root-level files added (root at 498/500 cap).
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-07T11:12:05Z**
+**Message timestamp (UTC): 2026-12-07T11:17:17Z**
 
-**Program CLOSED. Heavy work COMPLETE.**
+**Program CLOSED. Heavy work COMPLETE. No further action required.**
 - FCLR-GAP-TRACKA-03 discrimination: **TERMINAL PROMOTED** (C-index CI [+0.71%, +2.76%] excluding zero; +5.56% relative gain; Holm passes; independent recompute all_checks_match=true)
-- FCLR-GAP-TRACKA-03-CALIBRATION-DECISION: **TERMINAL DEPLOY_WITH_RECALIBRATION** (calibration degrades; train-only recalibration layer required; decision-curve net benefit positive)
+- FCLR-GAP-TRACKA-03-CALIBRATION-DECISION: **TERMINAL DEPLOY_WITH_RECALIBRATION** (calibration degrades; train-only recalibration layer required; decision-curve net benefit positive; 19 gate artifacts emitted under session_20261207T040000Z/)
 - FCLR-PROGRAM-CLOSURE-SYNTHESIS-01: **CLOSED NOT_SUPPORTED** across BOTH admissible source families (16+ confirmatory experiments × 2 families = structural exhaustion per RESEARCH_PROMPT.md §16)
+- `research_state/experiment_frontier.json` rank 0: **UPDATED** → DEPLOY_WITH_RECALIBRATION / session_20261207T040000Z (one-time root-level update complete)
 - Heavy-work gate: **PASS** (498/500 root count; session_20261207T040000Z verified)
 - All tests: **56/56 PASS**
 
-**Your task:** VERIFY closure honestly recorded. Run:
+**Verification already complete:**
 ```bash
-python3 scripts/next_campaign_status.py
-python3 scripts/check_handoff_heavywork_gate.py
+python3 scripts/next_campaign_status.py        # no feasible 3-block design in ANY domain; 0 actionable preregs
+python3 scripts/check_handoff_heavywork_gate.py  # PASS (handoff=True markers=True session_ok=True root=498/500)
 ```
-Confirm: no feasible heavy work in ANY domain; gate passes; no actionable preregs.
+Both confirm: no feasible heavy work in ANY domain; gate passes; no actionable preregs; experiment_frontier.json reflects closure.
 
-**Then (one-time):** Update `research_state/experiment_frontier.json` to reflect the calibration campaign completion (rank 0 → FCLR-GAP-TRACKA-03-CALIBRATION-DECISION, status COMPLETED_VALIDATED, verdict DEPLOY_WITH_RECALIBRATION, completed_session session_20261207T040000Z). This is the ONLY remaining root-level artifact update permitted.
-
-**Do NOT:** create new campaigns, reopen sealed holdout, threshold-shop, add root-level research_state files (root *.md|*.json at cap 500), relabel exploratory as confirmatory, or re-run terminal campaigns.
+**Do NOT:** create new campaigns, reopen sealed holdout (2026-05..2026-10), threshold-shop, add root-level research_state files (root at 498/500 cap), relabel exploratory as confirmatory, or re-run terminal campaigns.
 
 **Bottlenecks removed:** competing handoff archived; data exhaustion claim corrected (336-coin ironflow_bulk panel); gate passes; single durable handoff is this file.
 
-**Future agents:** The repository name "Funding-conditioned-volatility-and-liquidation-risk" has BOTH halves exhausted. No feasible confirmatory path remains on admissible free data. Any session claiming otherwise is ignoring the evidence. The only honest next action is verification of closure.
+**Future agents:** The repository name "Funding-conditioned-volatility-and-liquidation-risk" has BOTH halves exhausted — funding-conditioned volatility AND liquidation risk. No feasible confirmatory path remains on admissible free data. Any session claiming otherwise is ignoring the evidence. The only honest next action is to verify closure and stop.
