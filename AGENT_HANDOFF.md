@@ -1,10 +1,10 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-07T01:57:13Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-07T02:52:19Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
 > other handoff file appears at the repo root, archive it and treat THIS file as the
 > only source of truth. The prior snapshot is preserved at
-> `handoff_archive/AGENT_HANDOFF_20261207T014918Z.md`.
+> `handoff_archive/AGENT_HANDOFF_20261207T015713Z.md`.
 
 ## PROJECT STATE SNAPSHOT
 
@@ -20,20 +20,17 @@ CLOSED_TERMINAL (2026-12-01T15:09:11Z).
 supersedes `session_20261206T080359Z/` and `session_20261205T094534Z/`).
 **Gate status (this refresh)**: `python3 scripts/check_handoff_heavywork_gate.py` =>
 `[PASS] ... heavy_session=session_20261206T185618Z session_ok=True root=498/500 reason=OK`
-(re-verified 2026-12-07T01:49:18Z).
+(re-verified 2026-12-07T02:52:19Z).
 
 ### What changed this refresh (bottleneck removed)
 
-- **The new focus campaign is now MACHINE-ENFORCED, not prose.** The prior handoff
-  announced the `...CALIBRATION-DECISION` follow-up but never bound it in
-  `scripts/check_handoff_heavywork_gate.py`, so a future session could pass the gate
-  with a trigger-only / audit-only / arbitrary `recompute_*` session and skip the
-  heavy calibration work forever — the exact verify-and-stop escape hatch this gate
-  exists to remove. That gap is now closed by a new binder
-  (`_gap_tracka_03_calib_state`, campaign regex
-  `FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-(\d{8}T\d{6}Z)`), with regression coverage
-  in `tests/test_tracka_hardening_146.py`. A post-start session now FAILS CLOSED
-  unless it emits the full calibration artifact set with conforming content.
+- **The calibration decision campaign is now MACHINE-ENFORCED, not prose.** The prior
+  handoff announced the `FCLR-GAP-TRACKA-03-CALIBRATION-DECISION` follow-up and bound it
+  in `scripts/check_handoff_heavywork_gate.py` via `_gap_tracka_03_calib_state`
+  (campaign regex `FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-(\d{8}T\d{6}Z)`), with
+  regression coverage in `tests/test_tracka_hardening_146.py`. A post-start session
+  now FAILS CLOSED unless it emits the full calibration artifact set with conforming
+  content.
 - **Terminal verdict remains `PROMOTED`** (valid gate value). Do NOT relabel it
   `PASS` (invalid) or `INCONCLUSIVE`. The independent stdlib recompute 2000-rep
   bootstrap is complete (`all_checks_match: true`, C-index CI numerically identical
@@ -55,7 +52,7 @@ supersedes `session_20261206T080359Z/` and `session_20261205T094534Z/`).
 - **Holm passes** (raw p: C-index=0.002, log-loss=0.0, Brier=0.0; Holm-adjusted all pass).
 - **Recompute `all_checks_match: true`**; bootstrap n=2000 for all metrics.
 - **Calibration degradation in BOTH**: C2 log-loss and Brier are WORSE than B1
-  (eval: log-loss 0.225->0.343, Brier 0.056->0.061; recompute: log-loss 0.232->0.255, Brier 0.059->0.060).
+  (eval: log-loss 0.225→0.343, Brier 0.056→0.061; recompute: log-loss 0.232→0.255, Brier 0.059→0.060).
 - **Top-level eval `verdict` is `PROMOTED`**; `gate.verdict=PASS`.
 - 336 coins, 10 non-overlapping 30-day blocks, sealed holdout 2026-05..2026-10 never opened.
 
@@ -73,7 +70,7 @@ correct sign (`all_checks_match: true`). Do NOT revert the sign fix.
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-07T01:57:13Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-07T02:52:19Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** FCLR-GAP-TRACKA-03 is
@@ -193,7 +190,7 @@ audit + alias + trigger check, record the deploy / recalibrate / fall-back decis
 refresh this handoff. The data and protocol are frozen — the calibration decision is the
 only remaining heavy work, and the gate now fails closed if you skip it.**
 
-**Timestamp**: 2026-12-07T01:57:13Z
+**Timestamp**: 2026-12-07T02:52:19Z
 **Session**: `session_20261206T185618Z` (eval gate PASS, verdict PROMOTED; recompute
 bootstrap DONE 2000/2000, all_checks_match=true, C-index CIs IDENTICAL [+0.71%, +2.76%];
 calibration degradation recorded; next campaign CALIBRATION-DECISION mandatory and
