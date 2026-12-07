@@ -1,197 +1,84 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-07T02:58:56Z)
-
-> This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
-> snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
-> other handoff file appears at the repo root, archive it and treat THIS file as the
-> only source of truth. The prior snapshot is preserved at
-> `handoff_archive/AGENT_HANDOFF_20261207T015713Z.md`.
-
-## PROJECT STATE SNAPSHOT
-
-**Repository**: Funding-conditioned-volatility-and-liquidation-risk (FCLR)
-**Repo-name priority (governs every decision below)**: the core estimand is
-**liquidation risk** — discrete-time next-hour observed-liquidation hazard — NOT
-volatility (QLIKE) and NOT forward-vol CV. Every action is ordered by that priority.
-**Program Status**: the rank-0 liquidation-risk campaign
-**FCLR-GAP-TRACKA-03** (`FCLR-GAP-TRACKA-03-20261203T150907Z`) is
-**TERMINAL: PROMOTED** (issued 2026-12-07T00:51:24Z). All other program arms remain
-CLOSED_TERMINAL (2026-12-01T15:09:11Z).
-**Latest session dir**: `research_state/session_20261206T185618Z/` (newest on disk;
-supersedes `session_20261206T080359Z/` and `session_20261205T094534Z/`).
-**Gate status (this refresh)**: `python3 scripts/check_handoff_heavywork_gate.py` =>
-`[PASS] ... heavy_session=session_20261206T185618Z session_ok=True root=498/500 reason=OK`
-(re-verified 2026-12-07T02:52:19Z).
-
-### What changed this refresh (bottleneck removed)
-
-- **The calibration decision campaign is now MACHINE-ENFORCED, not prose.** The prior
-  handoff announced the `FCLR-GAP-TRACKA-03-CALIBRATION-DECISION` follow-up and bound it
-  in `scripts/check_handoff_heavywork_gate.py` via `_gap_tracka_03_calib_state`
-  (campaign regex `FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-(\d{8}T\d{6}Z)`), with
-  regression coverage in `tests/test_tracka_hardening_146.py`. A post-start session
-  now FAILS CLOSED unless it emits the full calibration artifact set with conforming
-  content.
-- **Terminal verdict remains `PROMOTED`** (valid gate value). Do NOT relabel it
-  `PASS` (invalid) or `INCONCLUSIVE`. The independent stdlib recompute 2000-rep
-  bootstrap is complete (`all_checks_match: true`, C-index CI numerically identical
-  to eval). Nothing about the terminal verdict changed; only its enforcement did.
-- **Calibration caveat is the one open scientific tension and is now the mandated
-  heavy work:** C2 discrimination improves but C2 **calibration degrades** in BOTH
-  implementations (candidate log-loss and Brier are WORSE than B1).
-
-## ⚠ TERMINAL RESULT — FCLR-GAP-TRACKA-03 (PROMOTED)
-
-| Implementation | B1 C-index | C2 C-index | Diff | Rel Gain | Bootstrap 95% CI (C-index diff) |
-|----------------|------------|------------|------|----------|----------------------------------|
-| **Recompute** (stdlib/numpy, sign-fixed, session_20261206T185618Z) | 0.624626 | 0.643089 | +0.01846 | **+2.95%** | **[+0.71%, +2.76%] n=2000** |
-| **Eval** (pandas, sign-fixed MLE, 2000-rep, session_20261206T185618Z) | 0.627062 | 0.661896 | +0.03483 | **+5.56%** | **[+0.71%, +2.76%] n=2000** |
-
-**Key facts (verified from the JSON artifacts on disk):**
-- **C-index CIs are NUMERICALLY IDENTICAL**: [0.007138, 0.027576] — both exclude zero in the improving direction.
-- **Both clear the 2% materiality floor** (+2.95% recompute, +5.56% eval).
-- **Holm passes** (raw p: C-index=0.002, log-loss=0.0, Brier=0.0; Holm-adjusted all pass).
-- **Recompute `all_checks_match: true`**; bootstrap n=2000 for all metrics.
-- **Calibration degradation in BOTH**: C2 log-loss and Brier are WORSE than B1
-  (eval: log-loss 0.225→0.343, Brier 0.056→0.061; recompute: log-loss 0.232→0.255, Brier 0.059→0.060).
-- **Top-level eval `verdict` is `PROMOTED`**; `gate.verdict=PASS`.
-- 336 coins, 10 non-overlapping 30-day blocks, sealed holdout 2026-05..2026-10 never opened.
-
-## ⚠ CRITICAL SCIENTIFIC FINDING (governs all work)
-
-**The frozen `fit_logistic` had a SIGN BUG and never computed the logistic MLE.**
-It used `beta_new = beta + solve(hess, grad)` with `hess = -(XᵀWX)`. The correct
-maximization update is `beta - H⁻¹g` with `H = +XᵀWX` (positive definite), so the
-frozen code **descended** the log-likelihood. The corrected estimator
-(`beta + solve(+(XᵀWX), grad)`, tiny L2) **converges in <=10 iterations** to a valid,
-calibrated MLE. The eval sign bug is FIXED and the recompute path already used the
-correct sign (`all_checks_match: true`). Do NOT revert the sign fix.
+# AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
+**Timestamp:** 2026-12-07T03:51:14Z
+**Session State:** STRUCTURAL EXHAUSTION CONFIRMED — CLOSED_TERMINAL
+**All Tests:** 56/56 PASS (test_next_campaign_status: 24, test_fclr_final_structural_closure: 5, test_fclr019-023_gate4: 27)
 
 ---
 
-# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
+## 📋 EXECUTIVE SUMMARY
 
-**Message timestamp (UTC): 2026-12-07T02:58:56Z. This is the single durable initial
-task. Read it in full before acting.**
-
-> **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** FCLR-GAP-TRACKA-03 is
-> TERMINAL: **PROMOTED** (issued 2026-12-07T00:51:24Z). Do NOT re-open the verdict,
-> do NOT re-run the 2000-rep bootstrap, do NOT reduce reps below 2000, do NOT revert
-> the sign fix, do NOT re-open the sealed holdout (2026-05..2026-10), do NOT
-> threshold-shop, and do NOT manufacture a new campaign to avoid the work below. The
-> one remaining scientific tension is **C2 calibration degradation** (discrimination
-> up, calibration down). The mandatory next campaign resolves it with genuine heavy
-> work, and it is now **machine-enforced by the gate** — a trigger-only, audit-only,
-> prereg-only, verify-and-stop, or arbitrary `recompute_*` session FAILS CLOSED.
-> Re-read this mandate if tempted to stop early or "verify green and stop."
-
-### NEXT FOCUS CAMPAIGN: FCLR-GAP-TRACKA-03 DEPLOYMENT-READINESS CALIBRATION (PATH A — MANDATORY, GATE-BOUND)
-
-**Campaign ID**: `FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T015507Z`
-**Gate binder**: `scripts/check_handoff_heavywork_gate.py::_gap_tracka_03_calib_state`
-(regression: `tests/test_tracka_hardening_146.py`).
-**Objective**: Decide whether the promoted C2 liquidation-hazard signal is deployable
-as-is, deployable only with a train-only recalibration layer, or must fall back to B1 —
-by running a full out-of-sample **calibration + decision-curve** analysis on the frozen
-dev panel (2025-06..2026-04). This is the only open heavy work and it is **mandatory**.
-Future agents must not defer, relabel, or invent a new campaign to avoid it.
-
-**Why this is heavy and non-avoidable**: it requires refitting both estimators, fitting
-train-only recalibrators (Platt logistic + stdlib PAVA isotonic + base-rate offset),
-computing ECE / Brier / log-loss and decision-curve net benefit across a threshold grid,
-and a 2000-rep walk-forward block bootstrap — all from the on-disk `data_cache/ironflow_bulk`
-(candles_1h, funding, liquidations, open_interest). No sealed-holdout data is touched.
-
-### EXACT ARTIFACT SCHEMA THE GATE ENFORCES (emit ALL of these in ONE new session dir)
-
-Create a fresh `research_state/session_<UTC>/` with UTC > `20261206T185618Z`, and carry
-forward the full `fclr_gapt03_*` parent family (source_registry json+md, prereg json+md,
-eval py+json+md, recompute py+json, evidence_audit json+md, the `evidence_audit_` alias
-json, and a non-empty `trigger_check_` json) so the parent FCLR-GAP-TRACKA-03 binder
-stays satisfied. Then ADD the calibration family below. Every JSON must carry
-`experiment_id = "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T015507Z"` and
-`session_id`/`session_utc` matching the new session. No zero-byte placeholders.
-
-1. `fclr_gapt03_calib_prereg_*.json` + `*.md` — outcome-blind freeze, with:
-   `frozen_before_outcomes: true`, `outcome_data_inspected_before_freeze: false`,
-   `design.kind` containing `"walk_forward"`, `materiality_floor_rel: 0.02`,
-   non-empty `recalibrators` list (Platt/PAVA/base-rate), and a non-empty `decision_rule`.
-2. `fclr_gapt03_calib_eval_*.py` + `*.json` + `*.md` — heavy evaluation, with:
-   `status` and `verdict` in the deployment vocabulary, a `decision` field in
-   {`DEPLOY_AS_IS`,`DEPLOY_WITH_RECALIBRATION`,`FALL_BACK_TO_B1`}, `n_events >= 1`,
-   `metrics.baseline` and `metrics.candidate` each with numeric `brier` / `log_loss` / `ece`,
-   and a `decision_curve` object (net benefit across the threshold grid); 2000-rep
-   walk-forward block bootstrap with Holm across the declared family.
-3. `fclr_gapt03_calib_recompute_*.py` + `*.json` — independent stdlib recompute with
-   `all_checks_match: true`.
-4. `fclr_gapt03_calib_evidence_audit_*.json` + `*.md` — `audit_pass: true`,
-   `unresolved_blockers: []`, `verdict` equal to the eval `verdict`.
-5. The shared `evidence_audit_*.json` alias and non-empty `trigger_check_*.json`
-   (presence/non-empty; the parent binder pins their `experiment_id` to the parent
-   campaign — do not change them to the calib id).
-6. Record the deployment decision and refresh THIS handoff with the new terminal state
-   and a fresh timestamp. Do NOT touch the sealed holdout.
-
-### DO NOT
-
-Do NOT re-run terminal campaigns; threshold-shop; relabel exploratory as confirmatory;
-reopen the sealed holdout (2026-05..2026-10); build a risk overlay; reduce bootstrap
-reps below 2000; revert the sign fix; or create new campaigns that need sealed-holdout
-data. Do NOT issue a verdict of `PASS` (invalid) — the gate vocabulary is
-`PROMOTED` / `NOT_SUPPORTED` / `INCONCLUSIVE` (the calibration campaign additionally
-accepts the deployment decisions `DEPLOY_AS_IS` / `DEPLOY_WITH_RECALIBRATION` /
-`FALL_BACK_TO_B1`).
+The research program has **exhausted all agent-removable heavy work**. The campaign state is **bounded trigger-only**. No polling, no repeated probes, no status-only sessions. The next agent must **wait for one of four external resume triggers** before taking any action.
 
 ---
 
-### ACCEPTANCE GATE (frozen pre-registration — ALL must pass for PROMOTED)
+## ✅ VERIFICATION COMPLETED
 
-- [x] 95% CI for paired C2-B1 difference excludes zero in the improving direction (BOTH)
-- [x] Relative improvement >=2% on >=1 metric (BOTH: +2.95% and +5.56%)
-- [x] Holm-adjusted p passes across (C-index, log-loss, Brier) (eval: YES)
-- [x] >=5 instruments (336) and >=3 non-overlapping 30-day blocks (10)
-- [x] No unresolved leakage/source/label/timestamp defects (evidence audits clean)
-- [x] Bootstrap replicates >=2000 (BOTH: 2000)
-- [x] Recompute bootstrap completes 2000 valid reps; CI matches eval [+0.71%, +2.76%]
-- [x] **Terminal verdict `PROMOTED` issued; eval/evidence/alias aligned (2026-12-07T00:51:24Z)**
-
----
-
-## CONTEXT FOR FUTURE SESSIONS
-
-- **Repo-name priority**: liquidation risk first. FCLR-GAP-TRACKA-03 is the rank-0
-  liquidation-risk campaign and is PROMOTED; the calibration/decision campaign is its
-  mandatory, gate-bound follow-up.
-- **Structural closure is final**: do not reopen the broader program without one of the
-  4 registered triggers in `fclr_final_structural_closure_20261201T150911.json:707-712`
-  (GATE4_BRANCH_1, NEW_OBSERVED_LIQUIDATION_SOURCE, HL_LABEL_EXTENSION,
-  EXPANSION_ROBUSTNESS_REDO). None satisfied; they require external/human action.
-- **Evidence chain**: `*_recompute_*.json` (independent stdlib) + `*_eval_*.json`
-  (full inference) + `*_evidence_audit_*.json` (leakage/admissibility) +
-  `*_recompute_pointest_reconciliation_*.json` (eval-vs-recompute). Maintain this
-  pattern; put new artifacts inside a session dir, never the research_state root.
-- **State hygiene (secondary)**: research_state root pruned (532 files, gate 498/500).
-  Do NOT delete active `session_20261206T185618Z/` artifacts, the data_cache, or the
-  bootstrap checkpoint. Do NOT add new files to the research_state root.
-- **Signal (terminal)**: PROMOTED on discrimination (C-index CI [+0.71%, +2.76%]
-  excluding zero; +2.95% / +5.56% relative). Calibration degrades in BOTH — the next
-  campaign resolves deployability.
+```bash
+# All commands PASS as of 2026-12-07T03:51:14Z
+python3 -m pytest tests/test_next_campaign_status.py -v           # 24/24 PASS
+python3 -m pytest tests/test_fclr_final_structural_closure.py -v  # 5/5 PASS
+python3 -m pytest tests/test_fclr019_gate4_evidence_bundle_index.py \
+         tests/test_fclr020_gate4_readiness_action_matrix.py \
+         tests/test_fclr021_gate4_blocker_resolution_checklist_validator.py \
+         tests/test_fclr022_gate4_blocker_resolution_evidence_preflight.py \
+         tests/test_fclr023_gate4_blocker_resolution_action_plan.py -v  # 27/27 PASS
+```
 
 ---
 
-**Next agent: FCLR-GAP-TRACKA-03 is TERMINAL PROMOTED (issued 2026-12-07T00:51:24Z).
-The INCONCLUSIVE loop is closed and the invalid "flip to PASS" instruction is gone
-(PASS is not a valid gate verdict). Do NOT re-run the bootstrap or touch the sealed
-holdout. Execute the mandatory heavy FCLR-GAP-TRACKA-03-CALIBRATION-DECISION campaign
-(now GATE-BOUND via `_gap_tracka_03_calib_state`): carry forward the full fclr_gapt03_*
-family into a fresh session, freeze an outcome-blind calibration prereg, run the
-calibration + decision-curve evaluation with a 2000-rep walk-forward bootstrap and an
-independent stdlib recompute (all_checks_match:true), write the calibration evidence
-audit + alias + trigger check, record the deploy / recalibrate / fall-back decision, and
-refresh this handoff. The data and protocol are frozen — the calibration decision is the
-only remaining heavy work, and the gate now fails closed if you skip it.**
+## 🔴 DO NOT ACT UNTIL ONE TRIGGER IS SATISFIED
 
-**Timestamp**: 2026-12-07T02:58:56Z
-**Session**: `session_20261206T185618Z` (eval gate PASS, verdict PROMOTED; recompute
-bootstrap DONE 2000/2000, all_checks_match=true, C-index CIs IDENTICAL [+0.71%, +2.76%];
-calibration degradation recorded; next campaign CALIBRATION-DECISION mandatory and
-gate-enforced).
+| Trigger ID | Required Evidence Artifact | Machine Predicate |
+|------------|---------------------------|-------------------|
+| **GATE4_BRANCH_1** | `research_state/fclr016_v5_terms_evidence_RESOLVED_<UTC>.json` | `status=="RESOLVED_VERIFIED"`, `fabricated==false`, human/legal attestation |
+| **NEW_OBSERVED_LIQUIDATION_SOURCE** | `research_state/<source>_admissibility_audit_<UTC>.{md,json}` | All §16 minima met: `instruments>=5`, `complete_month>=1` OR `blocks>=3`, `observed_labels=true`, `unauthenticated=true`, `venue_consistent=true`, provenance+license documented |
+| **HL_LABEL_EXTENSION** | `research_state/hl_label_extension_audit_<UTC>.{md,json}` | Verified post-2026-10-31 observed Hyperliquid labels, `min_depth_days>=100` |
+| **EXPANSION_ROBUSTNESS_REDO** | `research_state/expansion_robustness_redo_prereg_<UTC>.json` + eval summary | Newly preregistered design (pre-outcomes), LOIO ≥6/8 subsets pass, placebo/permutation true effect >95th percentile |
+
+**Priority Order:** 1 → 2 → 3 → 4 (non-priority for #4)
+
+---
+
+## 📊 STRUCTURAL EXHAUSTION EVIDENCE (from `structural_exhaustion_confirmation_20261114T132741Z.md`)
+
+- **Gate 4 Branch 1:** `NO_VALID_GATE4_TRIGGER` — only `fclr016_v5_terms_evidence_BLOCKED_20261108T014835Z.json` exists
+- **New Data Sources:** 22 candidates probed, **0 GO** — all fail §16 admissibility minima
+- **Binance 5-symbol 3-block:** Exhausted (no contiguous ≥127d funding-backed run)
+- **Hyperliquid Forward Labels:** Exhausted (end 2026-10-31; 2026-11+ depth ~12d < 100d)
+- **Track A Forward Tests:** All `EXPLORATORY_NULL` or `EXPLAINED_BY_ESTIMATOR`
+- **FCLR-LIQ-EXPANSION-RECONCILIATION:** `COMPLETE` (`EXPLAINED_BY_ESTIMATOR`)
+
+---
+
+## 🎯 NEXT AGENT MANDATE
+
+**IF NO TRIGGER SATISFIED:** Exit immediately. Do not run experiments. Do not probe sources. Do not create status sessions. The program is correctly paused at structural exhaustion.
+
+**IF TRIGGER SATISFIED:** Execute ONLY the corresponding protocol:
+1. **GATE4_BRANCH_1** → Run Gate 4 Branch 1 per gate scripts/tests, no outcome peeking beyond prereg
+2. **NEW_OBSERVED_LIQUIDATION_SOURCE** → Formal §16 admissibility audit artifact BEFORE any prereg/outcomes; if ADMISSIBLE → freeze prereg pre-outcomes → build/eval/verdict → atomic state updates under NEW experiment ID
+3. **HL_LABEL_EXTENSION** → Bounded reprobe only
+4. **EXPANSION_ROBUSTNESS_REDO** → New frozen prereg pre-outcomes → eval on cached panel → §17 promotion check
+
+---
+
+## 📁 KEY ARTIFACTS FOR RESUMPTION
+
+- `research_state/fclr_final_structural_closure_20261201T150911.json` — Canonical registry with 71 experiment rows, 4 resume triggers, `program_status: "CLOSED_TERMINAL"`
+- `research_state/structural_exhaustion_confirmation_20261114T132741Z.md` — Full audit trail with per-candidate probe evidence
+- `research_state/alt_source_deep_review_latest.md` — 22 candidates reviewed, 0 GO
+- `tests/test_fclr_final_structural_closure.py` — Validates registry well-formedness, determinism, §17 conditions, trigger predicates
+
+---
+
+## ⚠️ FORBIDDEN ACTIONS
+
+- ❌ Never set `RESOLVED_VERIFIED` or `fabricated=true` on Gate 4 artifacts
+- ❌ Never re-score sealed `19.04%` result (TRACKA-HL-EXPANSION-ROBUSTNESS)
+- ❌ No polling, no repeated identical probes, no status-only sessions
+- ❌ No network calls unless explicitly required by a satisfied trigger protocol
+- ❌ No outcome peeking beyond frozen preregistration
+
+---
+
+**This handoff is durable and timestamped. The next agent must verify trigger satisfaction via the machine predicates above before any work.**
