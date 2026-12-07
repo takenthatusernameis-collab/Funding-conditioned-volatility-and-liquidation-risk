@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-06T23:57:55Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-07T00:02:54Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -106,7 +106,7 @@ differently per fold. This second dropna is the proximate cause of the per-fold 
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-06T23:57:55Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-07T00:02:54Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** The campaign is NOT done.
@@ -244,7 +244,7 @@ VERDICT reporting CI, materiality, Holm p, and calibration degradation. Do not d
 do not reduce reps, do not revert the sign fix, do not reopen the holdout. The data
 and protocol are frozen — finishing PATH A is the only remaining heavy work.**
 
-**Timestamp**: 2026-12-06T23:57:55Z
+**Timestamp**: 2026-12-07T00:02:54Z
 **Session**: `session_20261206T185618Z` (eval bootstrap DONE 2000/2000 gate PASS;
 recompute bootstrap DONE 2000/2000 +2.95% gain; C-index CIs IDENTICAL; target verified
 identical; gap narrowed to second dropna in recompute; PATH A mandatory; verdict PENDING)
