@@ -1,4 +1,4 @@
-# AGENT HANDOFF — single durable handoff (refreshed 2026-12-07T02:52:19Z)
+# AGENT HANDOFF — single durable handoff (refreshed 2026-12-07T02:57:13Z)
 
 > This file is the ONE durable handoff. Dated `HANDOFF_*.md` / `AGENT_HANDOFF_*.md`
 > snapshots are archived under `handoff_archive/` and are NOT authoritative. If any
@@ -70,7 +70,7 @@ correct sign (`all_checks_match: true`). Do NOT revert the sign fix.
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-07T02:52:19Z. This is the single durable initial
+**Message timestamp (UTC): 2026-12-07T02:57:13Z. This is the single durable initial
 task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** FCLR-GAP-TRACKA-03 is
@@ -190,7 +190,7 @@ audit + alias + trigger check, record the deploy / recalibrate / fall-back decis
 refresh this handoff. The data and protocol are frozen — the calibration decision is the
 only remaining heavy work, and the gate now fails closed if you skip it.**
 
-**Timestamp**: 2026-12-07T02:52:19Z
+**Timestamp**: 2026-12-07T02:57:13Z
 **Session**: `session_20261206T185618Z` (eval gate PASS, verdict PROMOTED; recompute
 bootstrap DONE 2000/2000, all_checks_match=true, C-index CIs IDENTICAL [+0.71%, +2.76%];
 calibration degradation recorded; next campaign CALIBRATION-DECISION mandatory and
