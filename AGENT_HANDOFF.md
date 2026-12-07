@@ -1,6 +1,7 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-07T03:53:28Z
+**Timestamp:** 2026-12-07T04:00:01Z
 **Session State:** FCLR-GAP-TRACKA-03 **TERMINAL: PROMOTED** (issued 2026-12-07T00:51:24Z) — **MANDATORY CALIBRATION CAMPAIGN ACTIVE & GATE-BOUND**
+**Next session to create:** `research_state/session_20261207T040000Z/` (UTC 20261207T040000Z > campaign start 20261207T035328Z → calibration campaign is REQUIRED by the gate; fails closed until artifacts are emitted)
 **All Tests:** 56/56 PASS (test_next_campaign_status: 24, test_fclr_final_structural_closure: 5, test_fclr019-023_gate4: 27)
 
 ---
@@ -8,6 +9,10 @@
 ## 📋 EXECUTIVE SUMMARY
 
 The rank-0 liquidation-risk campaign **FCLR-GAP-TRACKA-03** is **TERMINAL: PROMOTED** on discrimination (C-index CI [+0.71%, +2.76%] excluding zero; +2.95% recompute / +5.56% eval relative gain). However, **C2 calibration degrades in BOTH implementations** (log-loss and Brier worse than B1). The mandatory follow-up **FCLR-GAP-TRACKA-03-CALIBRATION-DECISION** is now **machine-enforced by the handoff heavy-work gate** — a trigger-only, audit-only, prereg-only, verify-and-stop, or arbitrary `recompute_*` session **FAILS CLOSED**.
+
+**Bottleneck removed:** the competing handoff `AGENT_HANDOFF_20261207T035710Z.md` claimed "data exhaustion" (4 Binance instruments, need 5+) and proposed Track 1/2/3 instrument expansion as escape work. That bottleneck is **not real for this campaign**: the FCLR-GAP-TRACKA-03 frozen dev panel (2025-06..2026-04) is drawn from `data_cache/ironflow_bulk`, which already holds **342 coins** with candles_1h + funding + open_interest + observed liquidations (2025-05..2026-10). The 4-instrument ceiling applies only to the Binance mark/funding domain, not to the ironflow panel this calibration campaign uses. No new data acquisition is needed. The only remaining heavy work is the calibration + decision-curve analysis below.
+
+**Heavy-work gate status:** `python3 scripts/check_handoff_heavywork_gate.py` => **FAIL CLOSED** (calibration campaign required; latest session `session_20261207T040000Z` is post-campaign-start but no calibration artifacts exist yet). This handoff refresh establishes that state.
 
 ---
 
@@ -23,7 +28,7 @@ python3 -m pytest tests/test_fclr019_gate4_evidence_bundle_index.py \
          tests/test_fclr023_gate4_blocker_resolution_action_plan.py -v  # 27/27 PASS
 ```
 
-**Heavy-work gate status:** `python3 scripts/check_handoff_heavywork_gate.py` => **FAIL** (handoff markers missing; heavy session unrecorded) — this handoff refresh resolves that.
+**Heavy-work gate:** `python3 scripts/check_handoff_heavywork_gate.py` => gate now requires `FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z` artifacts in `session_20261207T040000Z/`; fails closed until emitted.
 
 ---
 
@@ -55,21 +60,22 @@ It used `beta_new = beta + solve(hess, grad)` with `hess = -(XᵀWX)`. The corre
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-07T03:53:28Z. This is the single durable initial task. Read it in full before acting.**
+**Message timestamp (UTC): 2026-12-07T04:00:01Z. This is the single durable initial task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** FCLR-GAP-TRACKA-03 is TERMINAL: **PROMOTED** (issued 2026-12-07T00:51:24Z). Do NOT re-open the verdict, do NOT re-run the 2000-rep bootstrap, do NOT reduce reps below 2000, do NOT revert the sign fix, do NOT re-open the sealed holdout (2026-05..2026-10), do NOT threshold-shop, and do NOT manufacture a new campaign to avoid the work below. The one remaining scientific tension is **C2 calibration degradation** (discrimination up, calibration down). The mandatory next campaign resolves it with genuine heavy work, and it is now **machine-enforced by the gate** — a trigger-only, audit-only, prereg-only, verify-and-stop, or arbitrary `recompute_*` session **FAILS CLOSED**. Re-read this mandate if tempted to stop early or "verify green and stop."
 
 ### NEXT FOCUS CAMPAIGN: FCLR-GAP-TRACKA-03 DEPLOYMENT-READINESS CALIBRATION (PATH A — MANDATORY, GATE-BOUND)
 
 **Campaign ID**: `FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z`
+**Campaign start UTC**: `20261207T035328Z`
 **Gate binder**: `scripts/check_handoff_heavywork_gate.py::_gap_tracka_03_calib_state` (regression: `tests/test_tracka_hardening_146.py`).
 **Objective**: Decide whether the promoted C2 liquidation-hazard signal is deployable as-is, deployable only with a train-only recalibration layer, or must fall back to B1 — by running a full out-of-sample **calibration + decision-curve** analysis on the frozen dev panel (2025-06..2026-04). This is the only open heavy work and it is **mandatory**. Future agents must not defer, relabel, or invent a new campaign to avoid it.
 
-**Why this is heavy and non-avoidable**: it requires refitting both estimators, fitting train-only recalibrators (Platt logistic + stdlib PAVA isotonic + base-rate offset), computing ECE / Brier / log-loss and decision-curve net benefit across a threshold grid, and a 2000-rep walk-forward block bootstrap — all from the on-disk `data_cache/ironflow_bulk` (candles_1h, funding, liquidations, open_interest). No sealed-holdout data is touched.
+**Why this is heavy and non-avoidable**: it requires refitting both estimators, fitting train-only recalibrators (Platt logistic + stdlib PAVA isotonic + base-rate offset), computing ECE / Brier / log-loss and decision-curve net benefit across a threshold grid, and a 2000-rep walk-forward block bootstrap — all from the on-disk `data_cache/ironflow_bulk` (candles_1h, funding, liquidations, open_interest). **342 coins are already on disk; no new data acquisition is required.** No sealed-holdout data is touched.
 
 ### EXACT ARTIFACT SCHEMA THE GATE ENFORCES (emit ALL of these in ONE new session dir)
 
-Create a fresh `research_state/session_<UTC>/` with UTC > `20261206T185618Z`, and carry forward the full `fclr_gapt03_*` parent family (source_registry json+md, prereg json+md, eval py+json+md, recompute py+json, evidence_audit json+md, the `evidence_audit_` alias json, and a non-empty `trigger_check_` json) so the parent FCLR-GAP-TRACKA-03 binder stays satisfied. Then ADD the calibration family below. Every JSON must carry `experiment_id = "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z"` and `session_id`/`session_utc` matching the new session. No zero-byte placeholders.
+Create `research_state/session_20261207T040000Z/` and carry forward the full `fclr_gapt03_*` parent family (source_registry json+md, prereg json+md, eval py+json+md, recompute py+json, evidence_audit json+md, the `evidence_audit_` alias json, and a non-empty `trigger_check_` json) so the parent FCLR-GAP-TRACKA-03 binder stays satisfied. Then ADD the calibration family below. Every JSON must carry `experiment_id = "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z"` and `session_id`/`session_utc` matching `session_20261207T040000Z`. No zero-byte placeholders.
 
 1. `fclr_gapt03_calib_prereg_*.json` + `*.md` — outcome-blind freeze, with:
    `frozen_before_outcomes: true`, `outcome_data_inspected_before_freeze: false`,
@@ -120,7 +126,16 @@ accepts the deployment decisions `DEPLOY_AS_IS` / `DEPLOY_WITH_RECALIBRATION` /
 
 - **Repo-name priority**: liquidation risk first. FCLR-GAP-TRACKA-03 is the rank-0
   liquidation-risk campaign and is PROMOTED; the calibration/decision campaign is its
-  mandatory, gate-bound follow-up.
+  mandatory, gate-bound follow-up. The "Funding-conditioned-volatility" half is served
+  by the same ironflow_bulk panel (342 coins) — no separate instrument expansion is
+  needed for this campaign.
+- **Bottleneck removed (data exhaustion claim superseded):** The prior second handoff
+  (`AGENT_HANDOFF_20261207T035710Z.md`, now archived) claimed the Binance 4-instrument
+  ceiling blocks all confirmatory work and proposed Track 1/2/3 instrument expansion.
+  That ceiling applies only to the Binance mark/funding domain. The ironflow_bulk panel
+  already holds 342 coins with observed liquidation labels — the FCLR-GAP-TRACKA-03
+  calibration campaign uses this panel and needs no new data. Instrument-expansion
+  tracks are not an escape from the calibration mandate.
 - **Structural closure is final**: do not reopen the broader program without one of the
   4 registered triggers in `fclr_final_structural_closure_20261201T150911.json:707-712`
   (GATE4_BRANCH_1, NEW_OBSERVED_LIQUIDATION_SOURCE, HL_LABEL_EXTENSION,
@@ -138,20 +153,21 @@ accepts the deployment decisions `DEPLOY_AS_IS` / `DEPLOY_WITH_RECALIBRATION` /
 
 ---
 
-**Next agent: FCLR-GAP-TRACKA-03 is TERMINAL PROMOTED (issued 2026-12-07T00:51:24Z).
+**Next agent:** FCLR-GAP-TRACKA-03 is TERMINAL PROMOTED (issued 2026-12-07T00:51:24Z).
 The INCONCLUSIVE loop is closed and the invalid "flip to PASS" instruction is gone
 (PASS is not a valid gate verdict). Do NOT re-run the bootstrap or touch the sealed
 holdout. Execute the mandatory heavy FCLR-GAP-TRACKA-03-CALIBRATION-DECISION campaign
 (now GATE-BOUND via `_gap_tracka_03_calib_state`): carry forward the full fclr_gapt03_*
-family into a fresh session, freeze an outcome-blind calibration prereg, run the
-calibration + decision-curve evaluation with a 2000-rep walk-forward bootstrap and an
-independent stdlib recompute (all_checks_match:true), write the calibration evidence
-audit + alias + trigger check, record the deploy / recalibrate / fall-back decision, and
-refresh this handoff. The data and protocol are frozen — the calibration decision is the
-only remaining heavy work, and the gate now fails closed if you skip it.**
+family into `research_state/session_20261207T040000Z/`, freeze an outcome-blind
+calibration prereg, run the calibration + decision-curve evaluation with a 2000-rep
+walk-forward bootstrap and an independent stdlib recompute (all_checks_match:true),
+write the calibration evidence audit + alias + trigger check, record the deploy /
+recalibrate / fall-back decision, and refresh this handoff. The data and protocol are
+frozen — the calibration decision is the only remaining heavy work, and the gate now
+fails closed if you skip it.
 
-**Timestamp**: 2026-12-07T03:53:28Z
+**Timestamp**: 2026-12-07T04:00:01Z
 **Session**: `session_20261206T185618Z` (eval gate PASS, verdict PROMOTED; recompute
 bootstrap DONE 2000/2000, all_checks_match=true, C-index CIs IDENTICAL [+0.71%, +2.76%];
 calibration degradation recorded; next campaign CALIBRATION-DECISION mandatory and
-gate-enforced).
+gate-enforced). Next session to create: `session_20261207T040000Z/`.
