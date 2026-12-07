@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-07T13:18:22Z
+**Timestamp:** 2026-12-07T13:27:37Z
 **Session State:** FCLR-GAP-TRACKA-03-CALIBRATION-DECISION **TERMINAL: DEPLOY_WITH_RECALIBRATION** (issued 2026-12-07T03:53:28Z) — calibration campaign **COMPLETE**, gate **PASS**, experiment_frontier.json rank 0 **UPDATED** to DEPLOY_WITH_RECALIBRATION / session_20261207T040000Z. **FOCUS CAMPAIGN ACTIVE: FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z — train-only recalibration layer for C2 liquidation-hazard model (Platt logistic / PAVA isotonic / base-rate offset).**
 **Superseded stale handoff:** `AGENT_HANDOFF_20261207T035710Z.md` archived as `.superseded` — it falsely claimed GAP-TRACKA-03 INCONCLUSIVE with eval/recompute divergence; on-disk artifacts (`session_20261206T185618Z/`) show `all_checks_match: true`, C-index CIs numerically identical [+0.71%, +2.76%], eval gate PASS. That file is dead — do not resurrect it.
 **Latest heavy session:** `research_state/session_20261207T040000Z/` (UTC 20261207T040000Z < campaign start 20261207T122930Z → calibration campaign COMPLETE; all 19 gate artifacts emitted; RISK-07 campaign NOT yet started, grandfathered by gate)
@@ -9,7 +9,7 @@
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-07T13:18:22Z**
+**Message timestamp (UTC): 2026-12-07T13:27:37Z**
 
 > **FOCUS CAMPAIGN: FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z — train-only recalibration layer for the C2 liquidation-hazard model.**
 >
