@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-07T09:23:30Z
+**Timestamp:** 2026-12-07T10:11:31Z
 **Session State:** FCLR-GAP-TRACKA-03 **TERMINAL: PROMOTED** (issued 2026-12-07T00:51:24Z) — **MANDATORY CALIBRATION CAMPAIGN ACTIVE & GATE-BOUND**
 **Superseded stale handoff:** `NEXT_SESSION_HANDOFF_20261207T050105Z.md` archived as `.superseded` — it falsely claimed GAP-TRACKA-03 INCONCLUSIVE with eval/recompute divergence; on-disk artifacts (`session_20261206T185618Z/`) show `all_checks_match: true`, C-index CIs numerically identical [+0.71%, +2.76%], eval gate PASS, verdict PROMOTED. That file is dead — do not resurrect it.
 **Next session (exists on disk, incomplete):** `research_state/session_20261207T040000Z/` (UTC 20261207T040000Z > campaign start 20261207T035328Z → calibration campaign REQUIRED by the gate; fails closed until calibration artifacts are emitted)
