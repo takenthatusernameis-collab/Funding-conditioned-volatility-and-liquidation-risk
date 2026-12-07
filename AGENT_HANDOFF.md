@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-07T04:56:42Z
+**Timestamp:** 2026-12-07T04:59:42Z
 **Session State:** FCLR-GAP-TRACKA-03 **TERMINAL: PROMOTED** (issued 2026-12-07T00:51:24Z) — **MANDATORY CALIBRATION CAMPAIGN ACTIVE & GATE-BOUND**
 **Next session (exists on disk, incomplete):** `research_state/session_20261207T040000Z/` (UTC 20261207T040000Z > campaign start 20261207T035328Z → calibration campaign REQUIRED by the gate; fails closed until calibration artifacts are emitted)
 **All Tests:** 56/56 PASS (test_next_campaign_status: 24, test_fclr_final_structural_closure: 5, test_fclr019-023_gate4: 27) — re-verified 2026-12-07T04:56:42Z
@@ -73,7 +73,7 @@ It used `beta_new = beta + solve(hess, grad)` with `hess = -(XᵀWX)`. The corre
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-07T04:56:42Z. This is the single durable initial task. Read it in full before acting.**
+**Message timestamp (UTC): 2026-12-07T04:59:42Z. This is the single durable initial task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** FCLR-GAP-TRACKA-03 is TERMINAL: **PROMOTED** (issued 2026-12-07T00:51:24Z). Do NOT re-open the verdict, do NOT re-run the 2000-rep bootstrap, do NOT reduce reps below 2000, do NOT revert the sign fix, do NOT re-open the sealed holdout (2026-05..2026-10), do NOT threshold-shop, and do NOT manufacture a new campaign to avoid the work below. The one remaining scientific tension is **C2 calibration degradation** (discrimination up, calibration down). The mandatory next campaign resolves it with genuine heavy work, and it is now **machine-enforced by the gate** — a trigger-only, audit-only, prereg-only, verify-and-stop, or arbitrary `recompute_*` session **FAILS CLOSED**. Re-read this mandate if tempted to stop early or "verify green and stop."
 
@@ -168,7 +168,7 @@ record the deploy / recalibrate / fall-back decision, and refresh this handoff. 
 data and protocol are frozen — the calibration decision is the only remaining heavy
 work, and the gate now fails closed if you skip it.
 
-**Timestamp**: 2026-12-07T04:56:42Z
+**Timestamp**: 2026-12-07T04:59:42Z
 **Session**: `session_20261206T185618Z` (eval gate PASS, verdict PROMOTED; recompute
 bootstrap DONE 2000/2000, all_checks_match=true, C-index CIs IDENTICAL [+0.71%, +2.76%];
 calibration degradation recorded; next campaign CALIBRATION-DECISION mandatory and
