@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-07T09:16:43Z
+**Timestamp:** 2026-12-07T09:23:00Z
 **Session State:** FCLR-GAP-TRACKA-03 **TERMINAL: PROMOTED** (issued 2026-12-07T00:51:24Z) — **MANDATORY CALIBRATION CAMPAIGN ACTIVE & GATE-BOUND**
 **Superseded stale handoff:** `NEXT_SESSION_HANDOFF_20261207T050105Z.md` archived as `.superseded` — it falsely claimed GAP-TRACKA-03 INCONCLUSIVE with eval/recompute divergence; on-disk artifacts (`session_20261206T185618Z/`) show `all_checks_match: true`, C-index CIs numerically identical [+0.71%, +2.76%], eval gate PASS, verdict PROMOTED. That file is dead — do not resurrect it.
 **Next session (exists on disk, incomplete):** `research_state/session_20261207T040000Z/` (UTC 20261207T040000Z > campaign start 20261207T035328Z → calibration campaign REQUIRED by the gate; fails closed until calibration artifacts are emitted)
@@ -79,7 +79,7 @@ It used `beta_new = beta + solve(hess, grad)` with `hess = -(XᵀWX)`. The corre
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-07T09:16:43Z. This is the single durable initial task. Read it in full before acting.**
+**Message timestamp (UTC): 2026-12-07T09:23:00Z. This is the single durable initial task. Read it in full before acting.**
 
 > **ANTI-AVOIDANCE HEAVY-WORK MANDATE (non-negotiable):** FCLR-GAP-TRACKA-03 is TERMINAL: **PROMOTED** (issued 2026-12-07T00:51:24Z). Do NOT re-open the verdict, do NOT re-run the 2000-rep bootstrap, do NOT reduce reps below 2000, do NOT revert the sign fix, do NOT re-open the sealed holdout (2026-05..2026-10), do NOT threshold-shop, do NOT manufacture a new campaign to avoid the work below, and do NOT trust `NEXT_SESSION_HANDOFF_20261207T050105Z.md` — it is archived as `.superseded` and falsely claims INCONCLUSIVE. On-disk artifacts prove PROMOTED: eval gate PASS, independent stdlib recompute `all_checks_match: true`, C-index CI [+0.71%, +2.76%] identical across both implementations and excluding zero. The one remaining scientific tension is **C2 calibration degradation** (discrimination up, calibration down). The mandatory next campaign resolves it with genuine heavy work, and it is now **machine-enforced by the gate** — a trigger-only, audit-only, prereg-only, verify-and-stop, or arbitrary `recompute_*` session **FAILS CLOSED**. Re-read this mandate if tempted to stop early or "verify green and stop."
 
@@ -187,7 +187,7 @@ record the deploy / recalibrate / fall-back decision, and refresh this handoff. 
 data and protocol are frozen — the calibration decision is the only remaining heavy
 work, and the gate now fails closed if you skip it.
 
-**Timestamp**: 2026-12-07T09:16:43Z
+**Timestamp**: 2026-12-07T09:23:00Z
 **Session**: `session_20261206T185618Z` (eval gate PASS, verdict PROMOTED; recompute
 bootstrap DONE 2000/2000, all_checks_match=true, C-index CIs IDENTICAL [+0.71%, +2.76%];
 calibration degradation recorded; next campaign CALIBRATION-DECISION mandatory and
