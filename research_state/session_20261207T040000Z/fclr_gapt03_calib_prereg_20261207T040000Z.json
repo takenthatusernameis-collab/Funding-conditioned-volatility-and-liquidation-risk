@@ -1,0 +1,77 @@
+{
+  "campaign_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+  "experiment_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+  "session_id": "session_20261207T040000Z",
+  "session_utc": "20261207T040000Z",
+  "prereg_id": "fclr_gapt03_calib_prereg_20261207T040000Z",
+  "preregistered_utc": "2026-12-07T04:03:00Z",
+  "generated_at": "2026-12-07T04:03:00Z",
+  "freeze_statement": "This pre-registration is frozen BEFORE any calibration outcome is computed. No threshold-shopping, no relabeling exploratory as confirmatory, no sealed-holdout access.",
+  "frozen_before_outcomes": true,
+  "outcome_data_inspected_before_freeze": false,
+  "decision_frozen_before_outcomes": true,
+  "design": {
+    "kind": "walk_forward_block_bootstrap",
+    "purge_embargo": "48 hours purge + embargo at all split boundaries",
+    "test_blocks": "non-overlapping 30-day walk-forward test blocks within dev window 2025-06..2026-04",
+    "n_test_blocks": 10,
+    "bootstrap_reps": 2000,
+    "bootstrap_seed": 20261207040300,
+    "correction": "Holm familywise-error correction across declared metric family"
+  },
+  "materiality_floor_rel": 0.02,
+  "materiality_floor": 0.02,
+  "estimand": "Deployment-readiness calibration + decision-curve analysis of the promoted C2 discrete-time liquidation-hazard signal vs B1 RV-HAR baseline on the frozen ironflow_bulk dev panel (2025-06..2026-04). Discrimination (C-index) already improves; this campaign resolves whether C2 calibration degradation vs B1 permits deployment as-is, requires a train-only recalibration layer, or mandates fall-back to B1.",
+  "estimand_family": "liquidation_risk_discrete_time_hazard_calibration",
+  "data_domain": {
+    "dev_window": "2025-06..2026-04",
+    "sealed_holdout": "2026-05..2026-10 SEALED, never read or scored",
+    "source": "ironflow_bulk frozen panel (Hyperliquid perpetuals), candles_1h + funding + liquidations + open_interest",
+    "n_coins": 336,
+    "max_loaded_month_assert": "2026-04"
+  },
+  "features": {
+    "B1_features": ["log_rv1h", "log_rv24h", "log_rv168h"],
+    "C2_features": "B1 + signed funding + trailing abs(funding) 90-day percentile + mark/index premium + mark/EMA24 distance",
+    "computed_causal": "all features computed per coin-hour from data ending no later than forecast timestamp t",
+    "missing_data": "missing features remain missing; no zero-fill or forward-fill to make models comparable"
+  },
+  "recalibrators": ["platt_logistic", "pava_isotonic", "base_rate_offset"],
+  "recalibration_scope": "train-only recalibration layer fitted on development data; applied to out-of-sample forecasts only; no holdout tuning",
+  "decision_rule": "deploy_as_is_if_oos_net_benefit_positive_else_recalibrate_else_fallback_to_b1",
+  "decision_vocabulary": ["DEPLOY_AS_IS", "DEPLOY_WITH_RECALIBRATION", "FALL_BACK_TO_B1"],
+  "metrics": {
+    "primary": "out-of-sample time-dependent C-index (concordance between predicted hazard and observed event time)",
+    "secondary": ["discrete-time hazard log-loss", "Brier score", "expected calibration error (ECE)", "decision-curve net benefit across threshold grid"],
+    "contrast": "paired C2 vs B1 on identical eligible rows and forecast origins"
+  },
+  "inference": {
+    "uncertainty": "block bootstrap resampling complete UTC time blocks jointly across instruments, >=2000 deterministic-seed replicates",
+    "multiple_testing": "Holm familywise-error correction across declared metric family",
+    "sensitivity": "leave-one-instrument-out, regime/time-block stability",
+    "materiality": "relative improvement >=2% required; interval must support improvement"
+  },
+  "model": {
+    "B1": "RV-HAR baseline: log_rv1h, log_rv24h, log_rv168h",
+    "C2": "B1 + signed funding + abs funding percentile + mark/index premium + mark/EMA24 distance",
+    "family": "discrete-time hazard logistic regression (complementary log-log link), fixed-form",
+    "fitting": "fixed-form, no regularization, no model-family search, no hyperparameter tuning",
+    "standardization": "training-only means and standard deviations; zero-variance columns handled pre-registered"
+  },
+  "target": {
+    "definition": "next-hour observed liquidation intensity event (binary: >=1 observed liquidation for coin in hour t+1)",
+    "horizon": "1 hour ahead (t+1)",
+    "label_source": "observed ironflow liquidation events, notional_usd-weighted, not modeled boundary breaches",
+    "long_short": "long and short position_side labels kept separate where reported"
+  },
+  "universe": {
+    "instrument_selection": "ex-ante top label-activity coins from cached ironflow, excluding sealed months; no cherry-picking after outcomes",
+    "min_instruments": 5,
+    "selection_rule": "eligible coins with observed liquidation labels and funding/candle coverage across all dev months 2025-06..2026-04"
+  },
+  "sealed_holdout_status": "SEALED — final holdout 2026-05..2026-10 never opened; walk-forward test blocks scored only",
+  "repo_name_half": "liquidation risk",
+  "status": "PROTOCOL_FROZEN",
+  "version": "1.0",
+  "notes": "Calibration campaign is gate-bound (scripts/check_handoff_heavywork_gate.py::_gap_tracka_03_calib_state). A trigger-only, audit-only, prereg-only, verify-and-stop, or arbitrary recompute_* session fails closed. Verified terminal inputs (session_20261206T185618Z): C2 calibration DEGRADES vs B1 in both implementations (eval logloss 0.225->0.343, Brier 0.056->0.061; recompute logloss 0.232->0.255, Brier 0.059->0.060); discrimination improves (C-index CI [+0.71%, +2.76%] excluding zero; +2.95% recompute / +5.56% eval relative gain)."
+}
