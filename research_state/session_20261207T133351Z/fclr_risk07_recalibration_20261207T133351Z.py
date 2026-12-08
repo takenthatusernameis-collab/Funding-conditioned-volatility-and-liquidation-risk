@@ -552,12 +552,12 @@ def _eval_boot_one_rep(rep: int):
     if boot_panel["coin"].nunique() < MIN_INSTRUMENTS:
         return None
     boot_folds = []
-    for (b_start, b_end) in _EBOOT_FOLD_SPECS:
+    for i, (b_start, b_end) in enumerate(_EBOOT_FOLD_SPECS):
         bs = pd.Timestamp(b_start)
         tmask = (boot_panel["coin_hour"] >= bs) & (boot_panel["coin_hour"] <= pd.Timestamp(b_end))
         train_end = bs - pd.Timedelta(hours=PURGE_HOURS)
         trmask = boot_panel["coin_hour"] < train_end
-        boot_folds.append({"test_mask": tmask.values, "train_mask": trmask.values,
+        boot_folds.append({"fold": i, "test_mask": tmask.values, "train_mask": trmask.values,
                            "test_start": b_start, "test_end": b_end})
     try:
         res = run_folds_with_calibration(boot_panel, boot_folds)
