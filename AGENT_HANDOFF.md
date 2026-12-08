@@ -1,8 +1,9 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-08T20:02:21Z
-**Session State:** FCLR-LIQ-RISK-RECALIBRATION-07 **ACTIVE — BOOTSTRAP RUNNING**. Latest disk session == latest handoff session == `research_state/session_20261207T133351Z/`.
+**Timestamp:** 2026-12-08T20:29:50Z
+**Session State:** FCLR-LIQ-RISK-RECALIBRATION-07 **ACTIVE — RECALIBRATION BOOTSTRAP RUNNING IN BACKGROUND (persistent, pid 26585)**. Latest disk session == latest handoff session == `research_state/session_20261207T133351Z/`.
 **Root count:** 498/500 (at cap — do not add root-level research_state *.md|*.json).
-**Heavy-work gate:** `python3 scripts/check_handoff_heavywork_gate.py` => **FAIL** — only `RISK_07_ARTIFACTS_MISSING: fclr_risk07_recalibration_<UTC>.json, .md` remains. Everything else passes (session_ok=True, root=498/500).
+**Heavy-work gate:** `python3 scripts/check_handoff_heavywork_gate.py` => **FAIL** — only `RISK_07_ARTIFACTS_MISSING: fclr_risk07_recalibration_<UTC>.json, .md` remains. Everything else passes (session_ok=True, root=498/500). The recalibration script was extended to also emit the `.md` report; the background job will emit both artifacts when the 2000-rep block bootstrap completes.
+
 **Environment status:**
 1. numpy/pandas/scipy/pyarrow/requests **INSTALLED** (requirements.txt satisfied).
 2. ironflow_bulk data cache **PRESENT** at `research_state/data_cache/ironflow_bulk/` — monthly parquet files for `candles_1h/`, `funding/`, `liquidations/` covering 2025-05..2026-10 (336 coins, 18 months). Dev panel 2025-06..2026-04 available; sealed holdout 2026-05..2026-10 never opened.
@@ -10,15 +11,15 @@
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-08T20:02:21Z**
+**Message timestamp (UTC): 2026-12-08T20:29:50Z**
 
 > **Repository-name priority:** "Funding-conditioned-volatility-and-liquidation-risk". Half 1 (funding-conditioned volatility) is EXHAUSTED — all 16+ confirmatory arms across both source families closed NOT_SUPPORTED. Half 2 (liquidation risk) is the only remaining repo-name frontier. The promoted C2 discrimination signal (C-index CI [+0.71%, +2.76%] excludes zero; +5.56% relative gain over B1 RV-HAR; Holm passes; independent recompute all_checks_match: true) is deployable ONLY with a train-only recalibration layer. C2 calibration DEGRADES vs B1 (log-loss 0.225→0.343, Brier 0.056→0.061, ECE 0.015→0.035). **Decision: DEPLOY_WITH_RECALIBRATION.** Do NOT deploy as-is. Do NOT fall back to B1.
 >
 > **FOCUS CAMPAIGN: FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z — train-only recalibration layer for the C2 liquidation-hazard model.**
 >
-> **Current status:** The recalibration pipeline `fclr_risk07_recalibration_20261207T133351Z.py` has been running since ~08:23Z. Walk-forward folds (10 non-overlapping 30-day blocks, 48h purge+embargo, 336 coins, 1.67M rows) **COMPLETED**. The 2000-rep block bootstrap (4 workers) is **STILL RUNNING** (129+ min CPU per worker as of 12:20Z). No output artifacts emitted yet.
+> **Current status:** The recalibration pipeline `fclr_risk07_recalibration_20261207T133351Z.py` is running as a **persistent background job (pid 26585)**. Walk-forward folds (10 non-overlapping 30-day blocks, 48h purge+embargo, 336 coins) completed in a prior session. The 2000-rep block bootstrap (4 workers) is **IN PROGRESS** in the background. No output artifacts emitted yet.
 >
-> **Walk-forward metrics (pooled over 10 test blocks):**
+> **Prior walk-forward reference metrics (pooled over 10 test blocks; to be refreshed by the background job):**
 > - B1: C-index=0.633558, Brier=0.056373, LogLoss=0.225022, ECE=0.003000, CalSlope=0.7703
 > - C2 (uncalibrated): C-index=0.653606, Brier=0.062741, LogLoss=0.384586, ECE=0.009053, CalSlope=0.0199
 > - C2_PLATT: identical to uncalibrated C2 (no improvement)
@@ -27,12 +28,26 @@
 >
 > **PAVA isotonic calibration** preserves C-index gain (+2.4% relative vs B1) while dramatically improving calibration (LogLoss 0.229 vs 0.385, ECE 0.007 vs 0.009). Platt and base-rate offset had no effect.
 >
-> **Your task (mandatory, non-avoidable):** Wait for the running bootstrap to complete, then verify the two RISK-07 binder artifacts are emitted under `research_state/session_20261207T133351Z/`:
-> 1. `fclr_risk07_recalibration_20261207T133351Z.json` — OOS application of each calibrator; ECE/Brier/log-loss vs B1 and vs uncalibrated C2; C-index preservation; calibration-slope/intercept; bootstrap CI; Holm; verdict.
-> 2. `fclr_risk07_recalibration_20261207T133351Z.md` — human-readable report with decision (`DEPLOY_WITH_RECALIBRATION_PAVA` or `FALL_BACK_TO_B1`).
+> **Your task (mandatory, non-avoidable):**
+> 1. Confirm the background recalibration job (pid 26585) is still running or has completed:
+>    ```bash
+>    kilo process status <id>   # or: ps aux | grep fclr_risk07_recalibration
+>    ```
+>    Wait until worker processes terminate and no `fclr_risk07_recalibration` python process remains.
+> 2. Verify the two RISK-07 binder artifacts are emitted and non-empty under `research_state/session_20261207T133351Z/`:
+>    - `fclr_risk07_recalibration_20261207T133351Z.json` — OOS application of each calibrator; ECE/Brier/log-loss vs B1 and vs uncalibrated C2; C-index preservation; calibration-slope/intercept; bootstrap CI; Holm; verdict.
+>    - `fclr_risk07_recalibration_20261207T133351Z.md` — human-readable report with decision (`DEPLOY_WITH_RECALIBRATION_PAVA` or `FALL_BACK_TO_B1`).
+> 3. Run the gate until PASS:
+>    ```bash
+>    python3 scripts/check_handoff_heavywork_gate.py
+>    ```
+> 4. Confirm program closure:
+>    ```bash
+>    python3 scripts/next_campaign_status.py
+>    ```
 >
 > **Do NOT:**
-> - Kill the running bootstrap (4 workers at PIDs 18519-18522, ~129 min CPU each).
+> - Kill the background recalibration job (pid 26585).
 > - Re-run the terminal 2000-rep bootstrap for FCLR-GAP-TRACKA-03 discrimination.
 > - Reopen the sealed holdout (2026-05..2026-10).
 > - Revert the fit_logistic sign fix.
@@ -52,7 +67,7 @@
 
 The rank-0 liquidation-risk campaign **FCLR-GAP-TRACKA-03** discrimination is **TERMINAL PROMOTED** (C-index CI [+0.71%, +2.76%] excluding zero; +5.56% relative gain over B1 RV-HAR baseline; Holm-adjusted p passes; 336 coins; 10 non-overlapping 30-day blocks; 2000-rep walk-forward block bootstrap; independent stdlib recompute `all_checks_match: true`). The sealed holdout (2026-05..2026-10) was never opened.
 
-The mandatory follow-up **FCLR-GAP-TRACKA-03-CALIBRATION-DECISION** verdict is **DEPLOY_WITH_RECALIBRATION**, but the recalibration-layer artifacts (`fclr_risk07_recalibration_<UTC>.json/.md`) have NOT yet been emitted — the bootstrap is running. `session_20261207T040000Z/` holds the prior calibration + decision-curve artifact family plus phase-B/C heavy-session artifacts, now consolidated into `session_20261207T133351Z/`. The handoff heavy-work gate FAILS solely on the missing recalibration outputs.
+The mandatory follow-up **FCLR-GAP-TRACKA-03-CALIBRATION-DECISION** verdict is **DEPLOY_WITH_RECALIBRATION**, but the recalibration-layer artifacts (`fclr_risk07_recalibration_<UTC>.json/.md`) have NOT yet been emitted — the bootstrap is running in the background (pid 26585). `session_20261207T040000Z/` holds the prior calibration + decision-curve artifact family plus phase-B/C heavy-session artifacts, now consolidated into `session_20261207T133351Z/`. The handoff heavy-work gate FAILS solely on the missing recalibration outputs.
 
 **Calibration decision (preliminary from walk-forward): DEPLOY_WITH_RECALIBRATION_PAVA.** C2 calibration DEGRADES vs B1 (candidate log-loss 0.385 vs 0.225, Brier 0.063 vs 0.056, ECE 0.009 vs 0.003). Discrimination IMPROVES (C-index +3.16% absolute, +5.56% relative). PAVA isotonic calibration restores calibration (LogLoss 0.229, ECE 0.007, CalSlope 0.545) while preserving most discrimination gain (C-index 0.649 vs 0.654 uncalibrated). Final decision requires bootstrap CI + Holm.
 
@@ -77,20 +92,22 @@ The frozen `fit_logistic` had a SIGN BUG and never computed the logistic MLE. It
 | HEAVY_SESSION_ARTIFACTS_MISSING (rca011 phase-B + phase-C) | Resolved — emitted into session_20261207T133351Z/ (consolidated from session_20261207T040000Z). |
 | GAP_TRACKA_03_CALIB + trigger_check artifacts | Resolved — present in session_20261207T133351Z/. |
 | Two scattered sessions (T040000Z vs T133351Z) | Resolved — single latest heavy session session_20261207T133351Z/. |
+| RISK-07 recalibration bootstrap not emitting artifacts | **IN PROGRESS** — persistent background job pid 26585 will emit `fclr_risk07_recalibration_20261207T133351Z.json` + `.md`. |
 
 ---
 
 ## 📌 EXPERIMENT_FRONTIER.JSON — NOTE
 
-`research_state/experiment_frontier.json` rank 0 reads `COMPLETED_VALIDATED` / `next_unfinished_task: null` / program CLOSED (refreshed 2026-12-07T04:00:00Z). That claim is now **stale relative to the gate**: `check_handoff_heavywork_gate.py` FAILS on the missing `fclr_risk07_recalibration_<UTC>.json/.md`. Do not edit the root-level frontier (root at cap 500/498). Treat this AGENT_HANDOFF.md as the source of truth: program closed, both repo-name frontiers exhausted, no remaining rank-0 confirmatory campaign on admissible free data; the only remaining work is the RISK-07 recalibration-layer emission above.
+`research_state/experiment_frontier.json` rank 0 reads `COMPLETED_VALIDATED` / `next_unfinished_task: null` / program CLOSED (refreshed 2026-12-07T04:00:00Z). That claim is now **stale relative to the gate**: `check_handoff_heavywork_gate.py` FAILS on the missing `fclr_risk07_recalibration_<UTC>.json/.md`. Do not edit the root-level frontier (root at cap 500/498). Treat this AGENT_HANDOFF.md as the source of truth: program closed, both repo-name frontiers exhausted, no remaining rank-0 confirmatory campaign on admissible free data; the only remaining work is the RISK-07 recalibration-layer emission above (background job pid 26585).
 
 ---
 
 ## 🔧 IMMEDIATE NEXT STEPS FOR NEXT SESSION
 
-1. **Check if bootstrap completed and artifacts emitted:**
+1. **Check if the background recalibration job completed and artifacts emitted:**
    ```bash
    ls -la research_state/session_20261207T133351Z/fclr_risk07_recalibration_20261207T133351Z.*
+   ps aux | grep fclr_risk07_recalibration
    ```
 
 2. **If artifacts exist, verify non-empty and run gate:**
@@ -98,11 +115,7 @@ The frozen `fit_logistic` had a SIGN BUG and never computed the logistic MLE. It
    python3 scripts/check_handoff_heavywork_gate.py
    ```
 
-3. **If bootstrap still running, wait and re-check:**
-   ```bash
-   ps aux | grep fclr_risk07_recalibration
-   # Wait for worker PIDs 18519-18522 to terminate
-   ```
+3. **If bootstrap still running, wait and re-check** (background job pid 26585 is persistent; it outlives this session).
 
 4. **Confirm program closure:**
    ```bash

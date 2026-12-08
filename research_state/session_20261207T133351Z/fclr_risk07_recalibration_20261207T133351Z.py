@@ -828,7 +828,120 @@ def main() -> dict:
         json.dump(results, f, indent=2)
     print(f"\nResults saved to {out_path}")
 
+    md_path = out_dir / f"fclr_risk07_recalibration_{SESSION_UTC}.md"
+    write_markdown_report(results, md_path)
+    print(f"Report saved to {md_path}")
+
     return results
+
+
+def write_markdown_report(results: dict, out_path) -> None:
+    """Human-readable recalibration decision report."""
+    m = results["metrics"]
+    inf = results["inference"]
+    dd = results["data_domain"]
+    design = results["design"]
+    ci = results["bootstrap"]
+
+    def fmt(v, nd=6):
+        if v is None or (isinstance(v, float) and (v != v)):
+            return "nan"
+        return f"{float(v):.{nd}f}"
+
+    lines = []
+    lines.append(f"# {results['campaign_id']} — Train-Only Recalibration Layer (OOS)")
+    lines.append("")
+    lines.append(f"- **Campaign ID:** {results['campaign_id']}")
+    lines.append(f"- **Session:** {results['session_id']} ({results['session_utc']})")
+    lines.append(f"- **Generated at:** {results['generated_at']}")
+    lines.append(f"- **Status:** {results['status']}")
+    lines.append(f"- **Verdict:** {results['verdict']}")
+    lines.append(f"- **Decision:** {results['decision']}")
+    lines.append(f"- **Best calibrator:** {results['best_calibrator']}")
+    lines.append(f"- **Holdout opened:** {results['holdout_opened']}")
+    lines.append(f"- **Independent recompute all_checks_match:** {results['recompute_all_checks_match']}")
+    lines.append(f"- **Evidence audit pass:** {results['evidence_audit_pass']}")
+    lines.append("")
+    lines.append("## Decision")
+    lines.append("")
+    lines.append(f"**{results['decision']}** — best calibrator `{results['best_calibrator']}` selected by lowest ECE subject to C-index preservation vs uncalibrated C2.")
+    lines.append("")
+    lines.append("## Data domain")
+    lines.append("")
+    lines.append(f"- **Dev window:** {dd['dev_window']}")
+    lines.append(f"- **Sealed holdout:** {dd['sealed_holdout']} (never opened)")
+    lines.append(f"- **Max loaded month assert:** {dd['max_loaded_month_assert']}")
+    lines.append(f"- **Source:** {dd['source']}")
+    lines.append(f"- **Coins:** {dd['n_coins']}")
+    lines.append(f"- **Rows:** {dd['n_rows']}")
+    lines.append("")
+    lines.append("## Design")
+    lines.append("")
+    lines.append(f"- **Kind:** {design['kind']}")
+    lines.append(f"- **Purge+embargo hours:** {design['purge_embargo_hours']}")
+    lines.append(f"- **Test blocks:** {design['n_test_blocks']}")
+    lines.append(f"- **Bootstrap reps:** {design['bootstrap_reps']}")
+    lines.append(f"- **Bootstrap seed:** {design['bootstrap_seed']}")
+    lines.append(f"- **Correction:** {design['correction']}")
+    lines.append("")
+    lines.append("## Metrics (pooled over walk-forward test blocks)")
+    lines.append("")
+    lines.append("| Model | C-index | Brier | LogLoss | ECE | CalSlope |")
+    lines.append("|---|---|---|---|---|---|")
+    rows = [
+        ("B1 (RV-HAR baseline)", m["baseline"]),
+        ("C2 uncalibrated", m["candidate_uncalibrated"]),
+        ("C2_PLATT", m["candidate_platt"]),
+        ("C2_PAVA", m["candidate_pava"]),
+        ("C2_BASE_RATE", m["candidate_base_rate"]),
+    ]
+    for name, mm in rows:
+        lines.append(f"| {name} | {fmt(mm['cindex'])} | {fmt(mm['brier'])} | {fmt(mm['log_loss'])} | {fmt(mm['ece'])} | {fmt(mm['cal_slope'])} |")
+    lines.append("")
+    lines.append("## C-index preservation (recalibrated C2 vs uncalibrated C2, tolerance -0.005)")
+    lines.append("")
+    for cal, preserved in m["cindex_preservation"].items():
+        lines.append(f"- **{cal}:** preserved={preserved}")
+    lines.append(f"- **Materiality floor (rel):** {m['materiality_floor_rel']}")
+    lines.append("")
+    lines.append("## Bootstrap 95% CI and Holm-adjusted inference")
+    lines.append("")
+    lines.append("| Metric | Diff mean | CI lo | CI hi | Raw p | Holm adj p | n |")
+    lines.append("|---|---|---|---|---|---|---|")
+    key_order = [
+        "c2_vs_b1_cindex", "c2_vs_b1_brier", "c2_vs_b1_log_loss", "c2_vs_b1_ece",
+        "c2_pava_vs_b1_cindex", "c2_pava_vs_b1_brier", "c2_pava_vs_b1_log_loss", "c2_pava_vs_b1_ece",
+        "c2_platt_vs_b1_cindex", "c2_platt_vs_b1_brier", "c2_platt_vs_b1_log_loss", "c2_platt_vs_b1_ece",
+        "c2_base_rate_vs_b1_cindex", "c2_base_rate_vs_b1_brier", "c2_base_rate_vs_b1_log_loss", "c2_base_rate_vs_b1_ece",
+        "c2_pava_vs_c2_cindex", "c2_pava_vs_c2_brier", "c2_pava_vs_c2_log_loss", "c2_pava_vs_c2_ece",
+    ]
+    for km in key_order:
+        if km not in ci:
+            continue
+        c = ci[km]
+        raw_p = inf["raw_p"].get(km, float("nan"))
+        adj_p = inf["holm_adj_p"].get(km, float("nan"))
+        lines.append(f"| {km} | {fmt(c['mean'])} | {fmt(c['lo'])} | {fmt(c['hi'])} | {fmt(raw_p)} | {fmt(adj_p)} | {c['n']} |")
+    lines.append("")
+    lines.append(f"- **Holm passes:** {inf['holm_passes']}")
+    lines.append(f"- **Bootstrap n_bootstrap:** {inf['n_bootstrap']}, seed: {inf['seed']}")
+    lines.append("")
+    lines.append("## Sealed holdout")
+    lines.append("")
+    lines.append(results["sealed_holdout_status"])
+    lines.append("")
+    lines.append("## Unresolved blockers")
+    lines.append("")
+    if results["unresolved_blockers"]:
+        for b in results["unresolved_blockers"]:
+            lines.append(f"- {b}")
+    else:
+        lines.append("- none")
+    lines.append("")
+    lines.append("---")
+    lines.append("This report is outcome-bound to the preregistered FCLR-LIQ-RISK-RECALIBRATION-07 protocol. The sealed final holdout (2026-05..2026-10) was never opened; all walk-forward test blocks were scored within the dev window 2025-06..2026-04.")
+
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
