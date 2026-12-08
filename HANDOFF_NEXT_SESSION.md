@@ -1,10 +1,10 @@
 # HANDOFF: Next Agentic Work Session
-**Timestamp:** 2026-12-08T23:42:36Z
+**Timestamp:** 2026-12-08T23:48:53Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Priority Campaign:** FCLR-LIQ-RISK-RECALIBRATION-07 (running, artifacts pending)
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-Message timestamp (UTC): 2026-12-08T23:42:36Z
+Message timestamp (UTC): 2026-12-08T23:48:53Z
 
 Repository-name priority: "Funding-conditioned-volatility-and-liquidation-risk". Half 1 (funding-conditioned volatility) EXHAUSTED — all 16+ confirmatory arms closed NOT_SUPPORTED. Half 2 (liquidation risk) is the only remaining frontier. Promoted C2 discrimination (C-index CI [+0.71%,+2.76%] excludes zero; +5.56% relative; Holm passes; recompute all_checks_match true) deployable ONLY with train-only recalibration. C2 calibration DEGRADES vs B1 (log-loss 0.225→0.343, Brier 0.056→0.061, ECE 0.015→0.035). Decision: DEPLOY_WITH_RECALIBRATION. Do NOT deploy as-is. Do NOT fall back to B1.
 

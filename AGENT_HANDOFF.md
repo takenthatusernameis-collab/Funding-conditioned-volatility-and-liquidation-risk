@@ -1,12 +1,12 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-08T23:42:36Z
-**Session State:** FCLR-LIQ-RISK-RECALIBRATION-07 **ACTIVE — RECALIBRATION BOOTSTRAP STILL RUNNING (persistent, pid 26720/python + 4 workers pids 60568-60571)**. Verified running at 2026-12-08T23:42:36Z; main job ~3h00m elapsed at ~57% CPU, 4 workers at ~90% CPU each (~1h12m elapsed). Gate still FAILS only on RISK-07 artifacts. Latest disk session == latest handoff session == `research_state/session_20261207T133351Z/`. **Root count:** 498/500 (at cap — do not add root-level research_state *.md|*.json).
+**Timestamp:** 2026-12-08T23:48:53Z
+**Session State:** FCLR-LIQ-RISK-RECALIBRATION-07 **ACTIVE — RECALIBRATION BOOTSTRAP STILL RUNNING (persistent, pid 26720/python + 4 workers pids 60568-60571)**. Verified running at 2026-12-08T23:48:53Z; main job ~1h44m elapsed at ~55% CPU, 4 workers at ~91% CPU each (~79m elapsed). Gate still FAILS only on RISK-07 artifacts. Latest disk session == latest handoff session == `research_state/session_20261207T133351Z/`. **Root count:** 498/500 (at cap — do not add root-level research_state *.md|*.json).
 **Heavy-work gate:** `python3 scripts/check_handoff_heavywork_gate.py` => **FAIL** — only `RISK_07_ARTIFACTS_MISSING: fclr_risk07_recalibration_<UTC>.json, .md` remains. Everything else passes (session_ok=True, root=498/500). The recalibration script will emit both `.json` and `.md` when the 2000-rep block bootstrap completes.
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-08T23:42:36Z**
+**Message timestamp (UTC): 2026-12-08T23:48:53Z**
 
 > **Repository-name priority:** "Funding-conditioned-volatility-and-liquidation-risk". Half 1 (funding-conditioned volatility) is EXHAUSTED — all 16+ confirmatory arms across both source families closed NOT_SUPPORTED. Half 2 (liquidation risk) is the only remaining repo-name frontier. The promoted C2 discrimination signal (C-index CI [+0.71%, +2.76%] excludes zero; +5.56% relative gain over B1 RV-HAR; Holm passes; independent recompute all_checks_match: true) is deployable ONLY with a train-only recalibration layer. C2 calibration DEGRADES vs B1 (log-loss 0.225→0.343, Brier 0.056→0.061, ECE 0.015→0.035). **Decision: DEPLOY_WITH_RECALIBRATION.** Do NOT deploy as-is. Do NOT fall back to B1.
 >
@@ -113,7 +113,7 @@ The only remaining bottleneck is the running bootstrap itself. The next session'
    python3 scripts/check_handoff_heavywork_gate.py
    ```
 
-3. **If bootstrap still running, wait and re-check** (background job pid 26720 is persistent; it outlives this session; ~3h00m elapsed at 2026-12-08T23:42:36Z).
+3. **If bootstrap still running, wait and re-check** (background job pid 26720 is persistent; it outlives this session; ~1h44m elapsed at 2026-12-08T23:48:53Z).
 
 4. **Confirm program closure:**
    ```bash
