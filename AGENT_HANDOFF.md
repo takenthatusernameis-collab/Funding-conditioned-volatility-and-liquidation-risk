@@ -1,8 +1,7 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-08T12:20:00Z
+**Timestamp:** 2026-12-08T20:02:21Z
 **Session State:** FCLR-LIQ-RISK-RECALIBRATION-07 **ACTIVE — BOOTSTRAP RUNNING**. Latest disk session == latest handoff session == `research_state/session_20261207T133351Z/`.
 **Root count:** 498/500 (at cap — do not add root-level research_state *.md|*.json).
-**All Tests:** `pytest` not installed in this environment; last verified 56/56 PASS at 2026-12-07T10:20:00Z. Re-run when pytest is available.
 **Heavy-work gate:** `python3 scripts/check_handoff_heavywork_gate.py` => **FAIL** — only `RISK_07_ARTIFACTS_MISSING: fclr_risk07_recalibration_<UTC>.json, .md` remains. Everything else passes (session_ok=True, root=498/500).
 **Environment status:**
 1. numpy/pandas/scipy/pyarrow/requests **INSTALLED** (requirements.txt satisfied).
@@ -11,7 +10,7 @@
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-08T12:20:00Z**
+**Message timestamp (UTC): 2026-12-08T20:02:21Z**
 
 > **Repository-name priority:** "Funding-conditioned-volatility-and-liquidation-risk". Half 1 (funding-conditioned volatility) is EXHAUSTED — all 16+ confirmatory arms across both source families closed NOT_SUPPORTED. Half 2 (liquidation risk) is the only remaining repo-name frontier. The promoted C2 discrimination signal (C-index CI [+0.71%, +2.76%] excludes zero; +5.56% relative gain over B1 RV-HAR; Holm passes; independent recompute all_checks_match: true) is deployable ONLY with a train-only recalibration layer. C2 calibration DEGRADES vs B1 (log-loss 0.225→0.343, Brier 0.056→0.061, ECE 0.015→0.035). **Decision: DEPLOY_WITH_RECALIBRATION.** Do NOT deploy as-is. Do NOT fall back to B1.
 >
