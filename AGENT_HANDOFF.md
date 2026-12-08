@@ -1,6 +1,6 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-08T21:10:27Z
-**Session State:** FCLR-LIQ-RISK-RECALIBRATION-07 **ACTIVE — RECALIBRATION BOOTSTRAP RUNNING IN BACKGROUND (persistent, pid 26720/python)**. Verified running at 2026-12-08T21:10:27Z (~29 min elapsed at 100% CPU); gate still FAILS only on RISK-07 artifacts. Latest disk session == latest handoff session == `research_state/session_20261207T133351Z/`.**Root count:** 498/500 (at cap — do not add root-level research_state *.md|*.json).
+**Timestamp:** 2026-12-08T21:13:46Z
+**Session State:** FCLR-LIQ-RISK-RECALIBRATION-07 **ACTIVE — RECALIBRATION BOOTSTRAP RUNNING IN BACKGROUND (persistent, pid 26720/python)**. Verified running at 2026-12-08T21:13:46Z (~31 min elapsed at 100% CPU); gate still FAILS only on RISK-07 artifacts. Latest disk session == latest handoff session == `research_state/session_20261207T133351Z/`.**Root count:** 498/500 (at cap — do not add root-level research_state *.md|*.json).
 **Heavy-work gate:** `python3 scripts/check_handoff_heavywork_gate.py` => **FAIL** — only `RISK_07_ARTIFACTS_MISSING: fclr_risk07_recalibration_<UTC>.json, .md` remains. Everything else passes (session_ok=True, root=498/500). The recalibration script was extended to also emit the `.md` report; the background job will emit both artifacts when the 2000-rep block bootstrap completes.
 
 ---
