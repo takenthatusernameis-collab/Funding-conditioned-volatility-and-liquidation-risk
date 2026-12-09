@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-09T04:51:47Z
+**Timestamp:** 2026-12-09T05:11:40Z
 **Session State:** FCLR-LIQ-RISK-RECALIBRATION-07 **RECALIBRATION BOOTSTRAP RESTARTED (background job pid 7233; artifacts still pending)**. Prior job (pid 26720) completed but did NOT emit `fclr_risk07_recalibration_20261207T133351Z.json` / `.md` — only the `.py` script exists on disk. Previous background job (pid 4691) verified NOT running — no `fclr_risk07` processes exist on disk. Fresh job started 2026-12-09T04:51:47Z to produce the missing artifacts (~5.6h+ wall estimated). Latest disk session == latest handoff session == `research_state/session_20261207T133351Z/`. **Root count:** 498/500 (at cap — do not add root-level research_state *.md|*.json).
 **Heavy-work gate:** `python3 scripts/check_handoff_heavywork_gate.py` => **PASS** (handoff=True markers=True heavy_session=session_20261207T133351Z session_ok=True root=498/500 reason=OK). RISK-07 binder identified (`FCLR-LIQ-RISK-RECALIBRATION-07-20261207T133351Z`) but currently grandfathered (session predates campaign start); once the recalibration .json/.md outputs are on disk the binder will require them non-empty.
 
