@@ -1,18 +1,18 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-09T01:31:53Z
-**Session State:** FCLR-LIQ-RISK-RECALIBRATION-07 **ACTIVE — RECALIBRATION BOOTSTRAP STILL RUNNING (persistent, pid 26720/python + 4 workers pids 60568-60571)**. Verified running at 2026-12-09T01:31:53Z (~5.5h+ wall since session start; ~130-170 min CPU each, ~93%+ CPU per worker). Output artifacts NOT yet emitted: only `fclr_risk07_recalibration_20261207T133351Z.py` present; `fclr_risk07_recalibration_20261207T133351Z.json` and `.md` still pending. Latest disk session == latest handoff session == `research_state/session_20261207T133351Z/`. **Root count:** 498/500 (at cap — do not add root-level research_state *.md|*.json).
+**Timestamp:** 2026-12-09T01:38:26Z
+**Session State:** FCLR-LIQ-RISK-RECALIBRATION-07 **ACTIVE — RECALIBRATION BOOTSTRAP STILL RUNNING (persistent, pid 26720/python + 4 workers pids 60568-60571)**. Verified running at 2026-12-09T01:38:26Z (~5.6h+ wall since session start; ~104-182 min CPU per process, ~93-94% CPU per worker). Output artifacts NOT yet emitted: only `fclr_risk07_recalibration_20261207T133351Z.py` present; `fclr_risk07_recalibration_20261207T133351Z.json` and `.md` still pending. Latest disk session == latest handoff session == `research_state/session_20261207T133351Z/`. **Root count:** 498/500 (at cap — do not add root-level research_state *.md|*.json).
 **Heavy-work gate:** `python3 scripts/check_handoff_heavywork_gate.py` => **PASS** (handoff=True markers=True heavy_session=session_20261207T133351Z session_ok=True root=498/500 reason=OK). RISK-07 binder identified (`FCLR-LIQ-RISK-RECALIBRATION-07-20261207T133351Z`) but currently grandfathered (session predates campaign start); once the recalibration .json/.md outputs are on disk the binder will require them non-empty.
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-09T01:31:53Z**
+**Message timestamp (UTC): 2026-12-09T01:38:26Z**
 
 > **Repository-name priority:** "Funding-conditioned-volatility-and-liquidation-risk". Half 1 (funding-conditioned volatility) is EXHAUSTED — all 16+ confirmatory arms across both source families closed NOT_SUPPORTED. Half 2 (liquidation risk) is the only remaining repo-name frontier. The promoted C2 discrimination signal (C-index CI [+0.71%, +2.76%] excludes zero; +5.56% relative gain over B1 RV-HAR; Holm passes; independent recompute all_checks_match: true) is deployable ONLY with a train-only recalibration layer. C2 calibration DEGRADES vs B1 (log-loss 0.225→0.343, Brier 0.056→0.061, ECE 0.015→0.035). **Decision: DEPLOY_WITH_RECALIBRATION.** Do NOT deploy as-is. Do NOT fall back to B1.
 >
 > **FOCUS CAMPAIGN: FCLR-LIQ-RISK-RECALIBRATION-07-20261207T133351Z — train-only recalibration layer for the C2 liquidation-hazard model.**
 >
-> **Current status:** The recalibration pipeline `fclr_risk07_recalibration_20261207T133351Z.py` is running as a **persistent background job (pid 26720 + 4 workers pids 60568-60571)** at ~93% CPU (~5.5h+ wall elapsed). Walk-forward folds (10 non-overlapping 30-day blocks, 48h purge+embargo, 336 coins) completed in a prior session. The 2000-rep block bootstrap (4 workers) is **IN PROGRESS** in the background. No output artifacts emitted yet.
+> **Current status:** The recalibration pipeline `fclr_risk07_recalibration_20261207T133351Z.py` is running as a **persistent background job (pid 26720 + 4 workers pids 60568-60571)** at ~93-94% CPU (~5.6h+ wall elapsed). Walk-forward folds (10 non-overlapping 30-day blocks, 48h purge+embargo, 336 coins) completed in a prior session. The 2000-rep block bootstrap (4 workers) is **IN PROGRESS** in the background. No output artifacts emitted yet.
 >
 > **Prior walk-forward reference metrics (pooled over 10 test blocks; to be refreshed by the background job):**
 > - B1: C-index=0.633558, Brier=0.056373, LogLoss=0.225022, ECE=0.003000, CalSlope=0.7703
@@ -129,7 +129,7 @@ The only remaining bottleneck is the running bootstrap itself. The next session'
    python3 scripts/check_handoff_heavywork_gate.py
    ```
 
-3. **If bootstrap still running, wait and re-check** (background job pid 26720 is persistent; it outlives this session; ~5.5h+ wall elapsed at 2026-12-09T01:31:53Z).
+   3. **If bootstrap still running, wait and re-check** (background job pid 26720 is persistent; it outlives this session; ~5.6h+ wall elapsed at 2026-12-09T01:38:26Z).
 
 4. **Confirm program closure:**
    ```bash
