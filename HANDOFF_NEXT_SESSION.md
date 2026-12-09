@@ -1,12 +1,12 @@
 # HANDOFF: Next Agentic Work Session
-**Timestamp:** 2026-12-09T00:53:10Z
+**Timestamp:** 2026-12-09T01:07:43Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Priority Campaign:** FCLR-LIQ-RISK-RECALIBRATION-07 (running, artifacts pending)
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-Message timestamp (UTC): 2026-12-09T00:53:10Z
+Message timestamp (UTC): 2026-12-09T01:07:43Z
 
-Repository-name priority: "Funding-conditioned-volatility-and-liquidation-risk". Half 1 (funding-conditioned volatility) EXHAUSTED — all 16+ confirmatory arms closed NOT_SUPPORTED. Half 2 (liquidation risk) is the only remaining frontier. Promoted C2 discrimination (C-index CI [+0.71%,+2.76%] excludes zero; +5.56% relative; Holm passes; recompute all_checks_match true) deployable ONLY with train-only recalibration. C2 calibration DEGRADES vs B1 (log-loss 0.225→0.343, Brier 0.056→0.061, ECE 0.015→0.035). Decision: DEPLOY_WITH_RECALIBRATION. Do NOT deploy as-is. Do NOT fall back to B1.
+Repository-name priority: "Funding-conditioned-volatility-and-liquidation-risk". Half 1 (funding-conditioned volatility) EXHAUSTED — all 16+ confirmatory arms closed NOT_SUPPORTED. Half 2 (liquidation risk) is the only remaining repo-name frontier. Promoted C2 discrimination (C-index CI [+0.71%,+2.76%] excludes zero; +5.56% relative; Holm passes; recompute all_checks_match true) deployable ONLY with train-only recalibration. C2 calibration DEGRADES vs B1 (log-loss 0.225→0.343, Brier 0.056→0.061, ECE 0.015→0.035). Decision: DEPLOY_WITH_RECALIBRATION. Do NOT deploy as-is. Do NOT fall back to B1.
 
 FOCUS CAMPAIGN: FCLR-LIQ-RISK-RECALIBRATION-07 — train-only recalibration layer for C2 liquidation-hazard model.
 
@@ -35,7 +35,7 @@ Verification: gate PASS (RISK-07 binder present & non-empty); `next_campaign_sta
 
 Current blockers: RISK-07 artifacts missing (bootstrap running, ~5h+ wall elapsed). No other blockers. Root count 498/500.
 
-Bottleneck removed 2026-12-08T23:24:13Z: duplicate redundant recalibration process pid 79060 terminated to free CPU/memory; primary job pid 26720 + workers 60568-60571 retained. Do not kill primary.
+Bottleneck removed 2026-12-08T23:24:13Z: duplicate redundant recalibration process pid 79060 terminated to free CPU/memory; primary job pid 26720 + workers 60568-60571 retained. Do not kill primary. No duplicate bottleneck remains; the only remaining gate is the running bootstrap itself, which must complete before artifacts can be verified.
 
 # NEXT FOCUS CAMPAIGN (post-RISK-07 closure)
 Upon RISK-07 gate PASS and program closure confirmation, the next mandatory heavy campaign is:
@@ -67,6 +67,6 @@ The gate `check_handoff_heavywork_gate.py` binds this via `PROGRAM_CLOSURE_CAMPA
 - `research_state/experiment_frontier.json` (rank-0 campaign tracking)
 - `research_state/evidence_audit_20261207T133351Z.json` (session evidence audit)
 
-The background job has consumed ~104 minutes (main) / ~148 minutes (workers) CPU and should complete soon. DO NOT INTERRUPT.
+The background job has consumed ~104 minutes (main) / ~153 minutes (workers) CPU and should complete soon. DO NOT INTERRUPT.
 
 (End of file)
