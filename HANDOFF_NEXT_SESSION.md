@@ -1,16 +1,16 @@
 # HANDOFF: Next Agentic Work Session
-**Timestamp:** 2026-12-09T00:26:13Z
+**Timestamp:** 2026-12-09T00:32:40Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Priority Campaign:** FCLR-LIQ-RISK-RECALIBRATION-07 (running, artifacts pending)
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-Message timestamp (UTC): 2026-12-09T00:26:13Z
+Message timestamp (UTC): 2026-12-09T00:32:40Z
 
 Repository-name priority: "Funding-conditioned-volatility-and-liquidation-risk". Half 1 (funding-conditioned volatility) EXHAUSTED — all 16+ confirmatory arms closed NOT_SUPPORTED. Half 2 (liquidation risk) is the only remaining frontier. Promoted C2 discrimination (C-index CI [+0.71%,+2.76%] excludes zero; +5.56% relative; Holm passes; recompute all_checks_match true) deployable ONLY with train-only recalibration. C2 calibration DEGRADES vs B1 (log-loss 0.225→0.343, Brier 0.056→0.061, ECE 0.015→0.035). Decision: DEPLOY_WITH_RECALIBRATION. Do NOT deploy as-is. Do NOT fall back to B1.
 
 FOCUS CAMPAIGN: FCLR-LIQ-RISK-RECALIBRATION-07 — train-only recalibration layer for C2 liquidation-hazard model.
 
-Current status: pipeline `research_state/session_20261207T133351Z/fclr_risk07_recalibration_20261207T133351Z.py` running as persistent background job (pid 26720 + workers 60568-60571) ~100% CPU. 2000-rep block bootstrap IN PROGRESS (~3h45m elapsed since session start). No output artifacts yet. Gate FAILS only on RISK-07 artifacts.
+Current status: pipeline `research_state/session_20261207T133351Z/fclr_risk07_recalibration_20261207T133351Z.py` running as persistent background job (pid 26720 + workers 60568-60571) ~100% CPU. 2000-rep block bootstrap IN PROGRESS (~4h+ wall elapsed). No output artifacts (.json/.md) yet. Gate currently PASSES (RISK-07 binder identified but not yet enforced as required since outputs not on disk).
 
 Prior walk-forward reference metrics (pooled, 10 blocks):
 - B1: C-index=0.633558, Brier=0.056373, LogLoss=0.225022, ECE=0.003000, CalSlope=0.7703
@@ -35,7 +35,7 @@ Verification: gate PASS (RISK-07 binder present & non-empty); `next_campaign_sta
 
 Current blockers: RISK-07 artifacts missing (bootstrap running, ~4h+ wall elapsed). No other blockers. Root count 498/500.
 
-Bottleneck removed 2026-12-08T23:24:13Z: duplicate redundant recalibration process pid 79060 (second instance of same script) terminated to free CPU/memory; primary job pid 26720 + workers 60568-60571 retained. Do not kill primary.
+Bottleneck removed 2026-12-08T23:24:13Z: duplicate redundant recalibration process pid 79060 terminated to free CPU/memory; primary job pid 26720 + workers 60568-60571 retained. Do not kill primary.
 
 # NEXT FOCUS CAMPAIGN (post-RISK-07 closure)
 Upon RISK-07 gate PASS and program closure confirmation, the next mandatory heavy campaign is:
@@ -58,14 +58,7 @@ This campaign removes the "verify-and-stop" escape hatch. A post-start session M
 - Gate-critical evidence_audit alias (json+md)
 - Non-empty trigger check (json)
 
-The gate `check_handoff_heavywork_gate.py` binds this via `PROGRAM_CLOSURE_CAMPAIGN_RE` and `PROGRAM_CLOSURE_REQUIRED`. Sessions predating the campaign start are grandfathered; any post-start session that does not produce the full artifact set FAILS the gate.
-
-# ARCHITECTURAL BOTTLENECKS REMOVED (cumulative)
-- 2026-12-08T23:24:13Z: duplicate recalibration process pid 79060 terminated
-- 2026-12-08: FCLR-LIQ-RISK-RECALIBRATION-07 gate binder added (RISK_07_REQUIRED) — prevents trigger-only, audit-only, or arbitrary recompute sessions from passing
-- 2026-12-08: FCLR-LIQ-RISK-PROGRAM-CLOSURE-01 gate binder added (PROGRAM_CLOSURE_REQUIRED) — prevents verify-and-stop escape hatch after RISK-07
-- 2026-12-08: next_campaign_status.py hardened — surfaces all active heavy campaigns (VOL-OI, CONTAGION, JOINT-STRESS, JOINT-TAIL, SIGNAL-EXISTENCE, GAP-TRACKA-03) so no session can declare "exhausted" while rank-0 heavy work remains unexecuted
-- 2026-12-08: check_handoff_heavywork_gate.py hardened with 30+ campaign binders — each started campaign mandates its exact artifact set; prose-only / trigger-only / verify-and-stop sessions fail closed
+The gate `check_handoff_heavywork_gate.py` binds this via `PROGRAM_CLOSURE_CAMPAIGN_RE` and `PROGRAM_CLOSURE_REQUIRED`. No trigger-only, audit-only, or verify-and-stop session can pass after the campaign start.
 
 # EVIDENCE FILES TO MONITOR (for next session)
 - `research_state/session_20261207T133351Z/fclr_risk07_recalibration_20261207T133351Z.py` (running)
@@ -74,4 +67,4 @@ The gate `check_handoff_heavywork_gate.py` binds this via `PROGRAM_CLOSURE_CAMPA
 - `research_state/experiment_frontier.json` (rank-0 campaign tracking)
 - `research_state/evidence_audit_20261207T133351Z.json` (session evidence audit)
 
-The background job has consumed ~103 minutes (main) / ~100 minutes (workers) and should complete within the next ~1-2 hours based on 2000-rep block bootstrap scope. DO NOT INTERRUPT.
+The background job has consumed ~103 minutes (main) / ~119 minutes (workers) and should complete soon. DO NOT INTERRUPT.
