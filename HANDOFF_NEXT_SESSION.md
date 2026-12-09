@@ -1,16 +1,16 @@
 # HANDOFF: Next Agentic Work Session
-**Timestamp:** 2026-12-09T00:41:28Z
+**Timestamp:** 2026-12-09T00:53:10Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Priority Campaign:** FCLR-LIQ-RISK-RECALIBRATION-07 (running, artifacts pending)
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-Message timestamp (UTC): 2026-12-09T00:41:28Z
+Message timestamp (UTC): 2026-12-09T00:53:10Z
 
 Repository-name priority: "Funding-conditioned-volatility-and-liquidation-risk". Half 1 (funding-conditioned volatility) EXHAUSTED — all 16+ confirmatory arms closed NOT_SUPPORTED. Half 2 (liquidation risk) is the only remaining frontier. Promoted C2 discrimination (C-index CI [+0.71%,+2.76%] excludes zero; +5.56% relative; Holm passes; recompute all_checks_match true) deployable ONLY with train-only recalibration. C2 calibration DEGRADES vs B1 (log-loss 0.225→0.343, Brier 0.056→0.061, ECE 0.015→0.035). Decision: DEPLOY_WITH_RECALIBRATION. Do NOT deploy as-is. Do NOT fall back to B1.
 
 FOCUS CAMPAIGN: FCLR-LIQ-RISK-RECALIBRATION-07 — train-only recalibration layer for C2 liquidation-hazard model.
 
-Current status: pipeline `research_state/session_20261207T133351Z/fclr_risk07_recalibration_20261207T133351Z.py` running as persistent background job (pid 26720 + workers 60568-60571) ~100% CPU. 2000-rep block bootstrap IN PROGRESS (~4h+ wall elapsed). No output artifacts (.json/.md) yet. Gate currently PASSES (RISK-07 binder identified but not yet enforced as required since outputs not on disk).
+Current status: pipeline `research_state/session_20261207T133351Z/fclr_risk07_recalibration_20261207T133351Z.py` running as persistent background job (pid 26720 + workers 60568-60571) ~100% CPU. 2000-rep block bootstrap IN PROGRESS (~5h+ wall elapsed since Dec 08 ~20:00). No output artifacts (.json/.md) yet. Gate currently PASSES (RISK-07 binder identified but grandfathered since session predates campaign; outputs not on disk).
 
 Prior walk-forward reference metrics (pooled, 10 blocks):
 - B1: C-index=0.633558, Brier=0.056373, LogLoss=0.225022, ECE=0.003000, CalSlope=0.7703
@@ -22,7 +22,7 @@ Prior walk-forward reference metrics (pooled, 10 blocks):
 PAVA isotonic preserves C-index gain (+2.4% relative vs B1) while restoring calibration (LogLoss 0.229 vs 0.385, ECE 0.007 vs 0.009).
 
 Mandatory task (non-avoidable):
-1. Confirm background job still running or completed: `ps aux | grep fclr_risk07_recalibration`. Wait until workers terminate. DO NOT kill.
+1. Confirm background job still running or completed: `ps aux | grep fclr_risk07`. Wait until workers terminate. DO NOT kill.
 2. Verify two artifacts emitted and non-empty under `research_state/session_20261207T133351Z/`:
    - `fclr_risk07_recalibration_20261207T133351Z.json`
    - `fclr_risk07_recalibration_20261207T133351Z.md`
@@ -33,7 +33,7 @@ Do NOT: kill job; re-run terminal bootstrap; reopen sealed holdout (2026-05..202
 
 Verification: gate PASS (RISK-07 binder present & non-empty); `next_campaign_status.py` confirms no feasible 3-block confirmatory design (program closed).
 
-Current blockers: RISK-07 artifacts missing (bootstrap running, ~4h+ wall elapsed). No other blockers. Root count 498/500.
+Current blockers: RISK-07 artifacts missing (bootstrap running, ~5h+ wall elapsed). No other blockers. Root count 498/500.
 
 Bottleneck removed 2026-12-08T23:24:13Z: duplicate redundant recalibration process pid 79060 terminated to free CPU/memory; primary job pid 26720 + workers 60568-60571 retained. Do not kill primary.
 
@@ -67,6 +67,6 @@ The gate `check_handoff_heavywork_gate.py` binds this via `PROGRAM_CLOSURE_CAMPA
 - `research_state/experiment_frontier.json` (rank-0 campaign tracking)
 - `research_state/evidence_audit_20261207T133351Z.json` (session evidence audit)
 
-The background job has consumed ~103 minutes (main) / ~119 minutes (workers) and should complete soon. DO NOT INTERRUPT.
+The background job has consumed ~104 minutes (main) / ~148 minutes (workers) CPU and should complete soon. DO NOT INTERRUPT.
 
 (End of file)
