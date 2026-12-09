@@ -1,18 +1,18 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-08T23:48:53Z
-**Session State:** FCLR-LIQ-RISK-RECALIBRATION-07 **ACTIVE — RECALIBRATION BOOTSTRAP STILL RUNNING (persistent, pid 26720/python + 4 workers pids 60568-60571)**. Verified running at 2026-12-08T23:48:53Z; main job ~1h44m elapsed at ~55% CPU, 4 workers at ~91% CPU each (~79m elapsed). Gate still FAILS only on RISK-07 artifacts. Latest disk session == latest handoff session == `research_state/session_20261207T133351Z/`. **Root count:** 498/500 (at cap — do not add root-level research_state *.md|*.json).
+**Timestamp:** 2026-12-09T00:26:13Z
+**Session State:** FCLR-LIQ-RISK-RECALIBRATION-07 **ACTIVE — RECALIBRATION BOOTSTRAP STILL RUNNING (persistent, pid 26720/python + 4 workers pids 60568-60571)**. Verified running at 2026-12-09T00:26:13Z (~4h+ wall since session start; ~103-114 min CPU each, ~91%+ CPU per worker). Gate still FAILS only on RISK-07 artifacts. Latest disk session == latest handoff session == `research_state/session_20261207T133351Z/`. **Root count:** 498/500 (at cap — do not add root-level research_state *.md|*.json).
 **Heavy-work gate:** `python3 scripts/check_handoff_heavywork_gate.py` => **FAIL** — only `RISK_07_ARTIFACTS_MISSING: fclr_risk07_recalibration_<UTC>.json, .md` remains. Everything else passes (session_ok=True, root=498/500). The recalibration script will emit both `.json` and `.md` when the 2000-rep block bootstrap completes.
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-08T23:48:53Z**
+**Message timestamp (UTC): 2026-12-09T00:26:13Z**
 
 > **Repository-name priority:** "Funding-conditioned-volatility-and-liquidation-risk". Half 1 (funding-conditioned volatility) is EXHAUSTED — all 16+ confirmatory arms across both source families closed NOT_SUPPORTED. Half 2 (liquidation risk) is the only remaining repo-name frontier. The promoted C2 discrimination signal (C-index CI [+0.71%, +2.76%] excludes zero; +5.56% relative gain over B1 RV-HAR; Holm passes; independent recompute all_checks_match: true) is deployable ONLY with a train-only recalibration layer. C2 calibration DEGRADES vs B1 (log-loss 0.225→0.343, Brier 0.056→0.061, ECE 0.015→0.035). **Decision: DEPLOY_WITH_RECALIBRATION.** Do NOT deploy as-is. Do NOT fall back to B1.
 >
-> **FOCUS CAMPAIGN: FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z — train-only recalibration layer for the C2 liquidation-hazard model.**
+> **FOCUS CAMPAIGN: FCLR-LIQ-RISK-RECALIBRATION-07-20261207T133351Z — train-only recalibration layer for the C2 liquidation-hazard model.**
 >
-> **Current status:** The recalibration pipeline `fclr_risk07_recalibration_20261207T133351Z.py` is running as a **persistent background job (pid 26720 + 4 workers pids 60568-60571)** at ~100% CPU (~3h00m elapsed at time of this handoff). Walk-forward folds (10 non-overlapping 30-day blocks, 48h purge+embargo, 336 coins) completed in a prior session. The 2000-rep block bootstrap (4 workers) is **IN PROGRESS** in the background. No output artifacts emitted yet.
+> **Current status:** The recalibration pipeline `fclr_risk07_recalibration_20261207T133351Z.py` is running as a **persistent background job (pid 26720 + 4 workers pids 60568-60571)** at ~100% CPU (~4h+ wall elapsed). Walk-forward folds (10 non-overlapping 30-day blocks, 48h purge+embargo, 336 coins) completed in a prior session. The 2000-rep block bootstrap (4 workers) is **IN PROGRESS** in the background. No output artifacts emitted yet.
 >
 > **Prior walk-forward reference metrics (pooled over 10 test blocks; to be refreshed by the background job):**
 > - B1: C-index=0.633558, Brier=0.056373, LogLoss=0.225022, ECE=0.003000, CalSlope=0.7703
@@ -58,6 +58,22 @@
 
 ---
 
+# POST-RISK-07 CAMPAIGN (unlocks after gate PASS + program closure confirmation)
+
+Upon RISK-07 gate PASS, the next mandatory heavy campaign is **FCLR-LIQ-RISK-PROGRAM-CLOSURE-01** — formal program closure + complete negative-results synthesis per RESEARCH_PROMPT.md §13/§19/§20. Emit under one fresh `session_<UTC>/` with NO zero-byte placeholders:
+- Outcome-blind closure protocol freeze (json+md)
+- Complete negative-results synthesis report (json+md)
+- Frontier exhaustion audit (json+md)
+- Negative-results preservation record (json+md)
+- Quantitative meta-analysis triad (py+json+md) with Holm family-wise meta-analysis, effect-size forest, per-estimand verdict table
+- Independent stdlib recompute (py+json)
+- Gate-critical evidence_audit alias (json+md)
+- Non-empty trigger check (json)
+
+The gate `check_handoff_heavywork_gate.py` binds this via `PROGRAM_CLOSURE_CAMPAIGN_RE` and `PROGRAM_CLOSURE_REQUIRED`. No trigger-only, audit-only, or verify-and-stop session can pass after the campaign start. The confirmatory liquidation-risk program has exhausted all feasible paths on the frozen ironflow_bulk panel: Track A STRUCTURALLY_BLOCKED; Track B NOT_SUPPORTED; Track C NOT_SUPPORTED; Cross-sectional SUPPORTED_GENERALIZATION but NOT_STABLE + materiality floor NOT_MET.
+
+---
+
 ## 📋 EXECUTIVE SUMMARY
 
 The rank-0 liquidation-risk campaign **FCLR-GAP-TRACKA-03** discrimination is **TERMINAL PROMOTED** (C-index CI [+0.71%, +2.76%] excluding zero; +5.56% relative gain over B1 RV-HAR baseline; Holm-adjusted p passes; 336 coins; 10 non-overlapping 30-day blocks; 2000-rep walk-forward block bootstrap; independent stdlib recompute `all_checks_match: true`). The sealed holdout (2026-05..2026-10) was never opened.
@@ -87,7 +103,7 @@ The frozen `fit_logistic` had a SIGN BUG and never computed the logistic MLE. It
 | HEAVY_SESSION_ARTIFACTS_MISSING (rca011 phase-B + phase-C) | Resolved — emitted into session_20261207T133351Z/ (consolidated from session_20261207T040000Z). |
 | GAP_TRACKA_03_CALIB + trigger_check artifacts | Resolved — present in session_20261207T133351Z/. |
 | Two scattered sessions (T040000Z vs T133351Z) | Resolved — single latest heavy session session_20261207T133351Z/. |
-| RISK-07 recalibration bootstrap not emitting artifacts | **IN PROGRESS** — persistent background job pid 26720 (~2h53m at ~100% CPU) will emit `fclr_risk07_recalibration_20261207T133351Z.json` + `.md`. |
+| RISK-07 recalibration bootstrap not emitting artifacts | **IN PROGRESS** — persistent background job pid 26720 (~4h+ wall) will emit `fclr_risk07_recalibration_20261207T133351Z.json` + `.md`. |
 | Duplicate redundant recalibration process pid 79060 | TERMINATED 2026-12-08T23:24:13Z — freed CPU/memory; primary job retained. |
 
 The only remaining bottleneck is the running bootstrap itself. The next session's sole obligation is to wait for it, verify the two artifacts, run the gate to PASS, and confirm program closure. No new campaign, no source probe, no audit-only session can substitute.
@@ -113,7 +129,7 @@ The only remaining bottleneck is the running bootstrap itself. The next session'
    python3 scripts/check_handoff_heavywork_gate.py
    ```
 
-3. **If bootstrap still running, wait and re-check** (background job pid 26720 is persistent; it outlives this session; ~1h44m elapsed at 2026-12-08T23:48:53Z).
+3. **If bootstrap still running, wait and re-check** (background job pid 26720 is persistent; it outlives this session; ~4h+ wall elapsed at 2026-12-09T00:26:13Z).
 
 4. **Confirm program closure:**
    ```bash

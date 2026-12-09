@@ -1,10 +1,10 @@
 # HANDOFF: Next Agentic Work Session
-**Timestamp:** 2026-12-09T00:19:21Z
+**Timestamp:** 2026-12-09T00:26:13Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Priority Campaign:** FCLR-LIQ-RISK-RECALIBRATION-07 (running, artifacts pending)
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-Message timestamp (UTC): 2026-12-09T00:19:21Z
+Message timestamp (UTC): 2026-12-09T00:26:13Z
 
 Repository-name priority: "Funding-conditioned-volatility-and-liquidation-risk". Half 1 (funding-conditioned volatility) EXHAUSTED — all 16+ confirmatory arms closed NOT_SUPPORTED. Half 2 (liquidation risk) is the only remaining frontier. Promoted C2 discrimination (C-index CI [+0.71%,+2.76%] excludes zero; +5.56% relative; Holm passes; recompute all_checks_match true) deployable ONLY with train-only recalibration. C2 calibration DEGRADES vs B1 (log-loss 0.225→0.343, Brier 0.056→0.061, ECE 0.015→0.035). Decision: DEPLOY_WITH_RECALIBRATION. Do NOT deploy as-is. Do NOT fall back to B1.
 
@@ -33,7 +33,7 @@ Do NOT: kill job; re-run terminal bootstrap; reopen sealed holdout (2026-05..202
 
 Verification: gate PASS (RISK-07 binder present & non-empty); `next_campaign_status.py` confirms no feasible 3-block confirmatory design (program closed).
 
-Current blockers: RISK-07 artifacts missing (bootstrap running, ~3h45m elapsed). No other blockers. Root count 498/500.
+Current blockers: RISK-07 artifacts missing (bootstrap running, ~4h+ wall elapsed). No other blockers. Root count 498/500.
 
 Bottleneck removed 2026-12-08T23:24:13Z: duplicate redundant recalibration process pid 79060 (second instance of same script) terminated to free CPU/memory; primary job pid 26720 + workers 60568-60571 retained. Do not kill primary.
 
