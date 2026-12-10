@@ -1,15 +1,15 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-10T08:43:17Z
-**Session State:** Program CLOSED_TERMINAL per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 (both repo-name frontiers exhausted). Gate `python3 scripts/check_handoff_heavywork_gate.py` => **FAIL** (RISK_07_ARTIFACTS_MISSING: `fclr_risk07_recalibration_<UTC>.json`, `fclr_risk07_recalibration_<UTC>.md`). The recalibration script `fclr_risk07_recalibration_20261207T133351Z.py` exists in `research_state/session_20261207T133351Z/` and **IS CURRENTLY RUNNING** (PID 5918 started 08:05Z, ~44 min elapsed at 100% CPU). `python3 scripts/next_campaign_status.py` => "no feasible 3-block design in ANY domain" — program CLOSED. Root count: 498/500 (at cap — do not add root-level research_state *.md|*.json).
+**Timestamp:** 2026-12-10T08:52:39Z
+**Session State:** Program CLOSED_TERMINAL per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 (both repo-name frontiers exhausted). Gate `python3 scripts/check_handoff_heavywork_gate.py` => **FAIL** (RISK_07_ARTIFACTS_MISSING: `fclr_risk07_recalibration_<UTC>.json`, `fclr_risk07_recalibration_<UTC>.md`). The recalibration script `fclr_risk07_recalibration_20261207T133351Z.py` exists in `research_state/session_20261207T133351Z/` and **IS CURRENTLY RUNNING** (PID 5918 started 08:05Z, ~47 min elapsed at 100% CPU). `python3 scripts/next_campaign_status.py` => "no feasible 3-block design in ANY domain" — program CLOSED. Root count: 498/500 (at cap — do not add root-level research_state *.md|*.json).
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-10T08:43:17Z**
+**Message timestamp (UTC): 2026-12-10T08:52:39Z**
 
 > **Repository-name priority:** "Funding-conditioned-volatility-and-liquidation-risk". Both halves EXHAUSTED — 16+ confirmatory arms across two source families (ironflow_bulk/Hyperliquid 342-coin + Binance 5-symbol) all closed NOT_SUPPORTED per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01. The FCLR-GAP-TRACKA-03 discrimination campaign is TERMINAL PROMOTED (C-index CI [+0.71%, +2.76%] excludes zero; +5.56% relative gain over B1 RV-HAR; Holm passes; independent stdlib recompute all_checks_match: true; 336 coins; 10 blocks; 2000-rep bootstrap; sealed holdout 2026-05..2026-10 never opened). The mandatory follow-up FCLR-GAP-TRACKA-03-CALIBRATION-DECISION verdict is **DEPLOY_WITH_RECALIBRATION** (C2 calibration degrades vs B1: log-loss 0.225→0.343, Brier 0.056→0.061, ECE 0.015→0.035; discrimination improves).
 >
-> **CURRENT STATE:** The RISK-07 recalibration campaign binder (`FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z`) is enforced by `check_handoff_heavywork_gate.py`. The required artifacts `fclr_risk07_recalibration_20261207T133351Z.json` and `fclr_risk07_recalibration_20261207T133351Z.md` are **NOT YET EMITTED**. The script `fclr_risk07_recalibration_20261207T133351Z.py` exists in `research_state/session_20261207T133351Z/` and **IS ACTIVELY RUNNING** (visible process: PID 5918 at 100% CPU, started ~08:05Z, ~44 min elapsed). The 2000-rep block bootstrap is the bottleneck and prints progress every 200 reps.
+> **CURRENT STATE:** The RISK-07 recalibration campaign binder (`FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z`) is enforced by `check_handoff_heavywork_gate.py`. The required artifacts `fclr_risk07_recalibration_20261207T133351Z.json` and `fclr_risk07_recalibration_20261207T133351Z.md` are **NOT YET EMITTED**. The script `fclr_risk07_recalibration_20261207T133351Z.py` exists in `research_state/session_20261207T133351Z/` and **IS ACTIVELY RUNNING** (visible process: PID 5918 at 100% CPU, started ~08:05Z, ~47 min elapsed). The 2000-rep block bootstrap is the bottleneck and prints progress every 200 reps.
 >
 > **Your task (mandatory, non-avoidable):**
 > 1. **Verify the running recalibration script completes and emits the two missing gate-required artifacts:**
@@ -70,7 +70,7 @@ The gate `check_handoff_heavywork_gate.py` binds this via `PROGRAM_CLOSURE_CAMPA
 
 The rank-0 liquidation-risk campaign **FCLR-GAP-TRACKA-03** discrimination is **TERMINAL PROMOTED** (C-index CI [+0.71%, +2.76%] excluding zero; +5.56% relative gain over B1 RV-HAR baseline; Holm-adjusted p passes; 336 coins; 10 non-overlapping 30-day blocks; 2000-rep walk-forward block bootstrap; independent stdlib recompute `all_checks_match: true`). The sealed holdout (2026-05..2026-10) was never opened.
 
-The mandatory follow-up **FCLR-GAP-TRACKA-03-CALIBRATION-DECISION** verdict is **DEPLOY_WITH_RECALIBRATION**, but the RISK-07 recalibration-layer artifacts (`fclr_risk07_recalibration_<UTC>.json/.md`) have NOT been emitted — the script exists and **IS CURRENTLY RUNNING** (2000-rep block bootstrap, ~44 min elapsed for PID 5918 at 100% CPU). The handoff heavy-work gate currently FAILS (RISK_07_ARTIFACTS_MISSING).
+The mandatory follow-up **FCLR-GAP-TRACKA-03-CALIBRATION-DECISION** verdict is **DEPLOY_WITH_RECALIBRATION**, but the RISK-07 recalibration-layer artifacts (`fclr_risk07_recalibration_<UTC>.json/.md`) have NOT been emitted — the script exists and **IS CURRENTLY RUNNING** (2000-rep block bootstrap, ~47 min elapsed for PID 5918 at 100% CPU). The handoff heavy-work gate currently FAILS (RISK_07_ARTIFACTS_MISSING).
 
 **Calibration decision (from walk-forward reference): DEPLOY_WITH_RECALIBRATION_PAVA.** C2 calibration DEGRADES vs B1 (candidate log-loss 0.385 vs 0.225, Brier 0.063 vs 0.056, ECE 0.009 vs 0.003). Discrimination IMPROVES (C-index +3.16% absolute, +5.56% relative). PAVA isotonic calibration restores calibration (LogLoss ~0.229, ECE ~0.007, CalSlope ~0.545) while preserving most discrimination gain (C-index ~0.649 vs 0.654 uncalibrated). Final decision requires the recalibration script's bootstrap CI + Holm output.
 
@@ -95,7 +95,7 @@ The frozen `fit_logistic` had a SIGN BUG and never computed the logistic MLE. It
 | HEAVY_SESSION_ARTIFACTS_MISSING (rca011 phase-B + phase-C) | Resolved — emitted into session_20261207T133351Z/ (consolidated from session_20261207T040000Z). |
 | GAP_TRACKA_03_CALIB + trigger_check artifacts | Resolved — present in session_20261207T133351Z/. |
 | Two scattered sessions (T040000Z vs T133351Z) | Resolved — single latest heavy session session_20261207T133351Z/. |
-| RISK-07 recalibration script exists but never executed | **IN PROGRESS** — the .py script is running (PID 5918 ~44 min at 100% CPU, 2000-rep block bootstrap). Must complete to emit .json + .md. |
+| RISK-07 recalibration script exists but never executed | **IN PROGRESS** — the .py script is running (PID 5918 ~47 min at 100% CPU, 2000-rep block bootstrap). Must complete to emit .json + .md. |
 
 The only remaining bottleneck is the completing recalibration script. The next session's sole obligation is to verify completion, ensure the two artifacts emit, run the gate to PASS, confirm program closure, then execute FCLR-LIQ-RISK-PROGRAM-CLOSURE-01. No new campaign, no source probe, no audit-only session can substitute.
 
