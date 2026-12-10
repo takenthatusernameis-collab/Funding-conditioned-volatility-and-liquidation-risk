@@ -746,6 +746,44 @@ NEXT_SOURCE_DISCOVERY_02_REQUIRED = (
     ("trigger_check_", ".json"),
 )
 
+# FCLR-VOL-BACKFILL-01 hardening: the 2026-12-10 discovery sweep
+# (session_20261210T125815Z) established that the disjoint-block frontier is
+# blocked by a *local backfill gap*, not source absence: Binance Vision
+# fundingRate monthly zips for 2024-01..03 exist upstream (HEAD 200) for all
+# 5 symbols, and premiumIndex/indexPrice daily 1h zips for the missing
+# 2024-11..12 train cells exist upstream at
+# daily/{kind}/{sym}/1h/{sym}-1h-{date}.zip. The DISCOVERY-02 binder above
+# would otherwise force every future session to re-probe the same 8 dead
+# liquidation endpoints -- which the handoff itself forbids ("re-probing the
+# identical endpoint with no new evidence is not progress"). This binder
+# supersedes DISCOVERY-02 and mandates the materially different heavy work on
+# the repository's lead pillar (funding-conditioned volatility): backfill the
+# exact missing cells, recompute the frontier, freeze an outcome-blind prereg,
+# and run the disjoint-block confirmatory evaluation (or the honest PILOT
+# branch) in ONE fresh session. Trigger-only/prose-only/probe-only/backfill-
+# only/prereg-only/verify-and-stop sessions fail closed. Sessions at or before
+# the campaign start are grandfathered so the announcing refresh stays green.
+VOL_BACKFILL_CAMPAIGN_RE = re.compile(r"FCLR-VOL-BACKFILL-(\d+)-(\d{8}T\d{6}Z)")
+VOL_BACKFILL_FRONTIER_RE = re.compile(r"FCLR-VOL-BACKFILL-01-(\d{8}T\d{6}Z)")
+VOL_BACKFILL_REQUIRED = (
+    ("fclr_volbackfill01_backfill_manifest_", ".json"),
+    ("fclr_volbackfill01_backfill_manifest_", ".md"),
+    ("fclr_volbackfill01_frontier_recompute_", ".py"),
+    ("fclr_volbackfill01_frontier_recompute_", ".json"),
+    ("fclr_volbackfill01_frontier_recompute_", ".md"),
+    ("fclr_volbackfill01_prereg_", ".json"),
+    ("fclr_volbackfill01_prereg_", ".md"),
+    ("fclr_volbackfill01_eval_", ".py"),
+    ("fclr_volbackfill01_eval_", ".json"),
+    ("fclr_volbackfill01_eval_", ".md"),
+    ("fclr_volbackfill01_recompute_", ".py"),
+    ("fclr_volbackfill01_recompute_", ".json"),
+    ("fclr_volbackfill01_evidence_audit_", ".json"),
+    ("fclr_volbackfill01_evidence_audit_", ".md"),
+    ("evidence_audit_", ".json"),
+    ("trigger_check_", ".json"),
+)
+
 # FCLR-VOL-BROAD-01 hardening: the repository name leads with
 # "Funding-conditioned-volatility", yet every leakage-robust volatility null
 # (FCLR-011, FCLR-PANEL-FE-001) was established on a 5-coin panel. The broad
@@ -2369,6 +2407,7 @@ def _next_source_discovery_02_state(handoff_text: str, latest_sid: str | None,
         "has_trigger_check": False,
         "has_evidence_audit_alias": False,
         "pass": True,
+        "superseded_by": None,
     }
     m = NEXT_SOURCE_DISCOVERY_02_FRONTIER_RE.search(handoff_text or "")
     if not m:
@@ -2376,6 +2415,14 @@ def _next_source_discovery_02_state(handoff_text: str, latest_sid: str | None,
     campaign_start = m.group(1)
     out["campaign_id"] = f"FCLR-NEXT-SOURCE-DISCOVERY-02-{campaign_start}"
     out["campaign_start_utc"] = campaign_start
+    # FCLR-VOL-BACKFILL-01 supersedes this binder: its sweep already executed
+    # (session_20261210T125815Z, 0/8 pass), so forcing a re-probe of the same
+    # endpoints is the bottleneck the successor campaign removes. The
+    # successor binder (vol_backfill) enforces the replacement heavy work.
+    sup = VOL_BACKFILL_FRONTIER_RE.search(handoff_text or "")
+    if sup:
+        out["superseded_by"] = f"FCLR-VOL-BACKFILL-01-{sup.group(1)}"
+        return out
     if not latest_sid:
         return out
     latest_utc = latest_sid.removeprefix("session_")
@@ -2392,6 +2439,81 @@ def _next_source_discovery_02_state(handoff_text: str, latest_sid: str | None,
     required = [f"{prefix}<UTC>{suffix}" for prefix, suffix in NEXT_SOURCE_DISCOVERY_02_REQUIRED]
     out["required_artifacts"] = required
     for label, (prefix, suffix) in zip(required, NEXT_SOURCE_DISCOVERY_02_REQUIRED):
+        matches = sorted(
+            f for f in latest_files if f.startswith(prefix) and f.endswith(suffix)
+        )
+        if not matches:
+            out["missing_required_artifacts"].append(label)
+            continue
+        if not any(_nonempty(name) for name in matches):
+            out["empty_required_artifacts"].append(label)
+    out["has_trigger_check"] = any(
+        f.startswith("trigger_check_") and f.endswith(".json") and _nonempty(f)
+        for f in latest_files
+    )
+    out["has_evidence_audit_alias"] = any(
+        f.startswith("evidence_audit_") and f.endswith(".json") and _nonempty(f)
+        for f in latest_files
+    )
+    out["pass"] = (
+        not out["missing_required_artifacts"]
+        and not out["empty_required_artifacts"]
+        and out["has_trigger_check"]
+        and out["has_evidence_audit_alias"]
+    )
+    return out
+
+
+def _vol_backfill_state(handoff_text: str, latest_sid: str | None,
+                        latest_files: list[str],
+                        latest_dir: Path | None = None) -> dict:
+    """Return FCLR-VOL-BACKFILL-01 non-avoidance state.
+
+    Once this campaign starts, a post-start session cannot satisfy the gate
+    without, in ONE fresh session_<UTC>/ with no zero-byte placeholders: the
+    backfill manifest (json+md, sha256-verified downloads), the frontier
+    recompute triad (py+json+md), the outcome-blind prereg (json+md), the
+    heavy disjoint-block evaluation triad (py+json+md), the independent
+    recompute (py+json), the evidence audit (json+md), the gate-critical
+    evidence_audit_ alias (json), and a non-empty trigger check (json).
+    Backfill-only or prereg-only sessions fail closed: the evaluation must
+    run in the same session (confirmatory if >=3 feasible blocks, else the
+    honest PILOT/INCONCLUSIVE-shortfall branch on the feasible subset).
+    Sessions at or before the campaign start are grandfathered.
+    """
+    out = {
+        "campaign_id": None,
+        "campaign_start_utc": None,
+        "required": False,
+        "required_artifacts": [],
+        "missing_required_artifacts": [],
+        "empty_required_artifacts": [],
+        "has_trigger_check": False,
+        "has_evidence_audit_alias": False,
+        "pass": True,
+    }
+    m = VOL_BACKFILL_FRONTIER_RE.search(handoff_text or "")
+    if not m:
+        return out
+    campaign_start = m.group(1)
+    out["campaign_id"] = f"FCLR-VOL-BACKFILL-01-{campaign_start}"
+    out["campaign_start_utc"] = campaign_start
+    if not latest_sid:
+        return out
+    latest_utc = latest_sid.removeprefix("session_")
+    if latest_utc <= campaign_start:
+        return out
+    out["required"] = True
+
+    def _nonempty(name: str) -> bool:
+        if not latest_dir or not latest_dir.exists():
+            return False
+        p = latest_dir / name
+        return p.is_file() and p.stat().st_size > 0
+
+    required = [f"{prefix}<UTC>{suffix}" for prefix, suffix in VOL_BACKFILL_REQUIRED]
+    out["required_artifacts"] = required
+    for label, (prefix, suffix) in zip(required, VOL_BACKFILL_REQUIRED):
         matches = sorted(
             f for f in latest_files if f.startswith(prefix) and f.endswith(suffix)
         )
@@ -5947,6 +6069,7 @@ def check(repo: Path = REPO) -> dict:
         "program_closure": None,
         "program_closure_synthesis": None,
         "next_source_discovery_02": None,
+        "vol_backfill": None,
         "vol_broad": None,
         "vol_corr": None,
         "vol_stress": None,
@@ -6694,6 +6817,36 @@ def check(repo: Path = REPO) -> dict:
                 if not nsd2["has_evidence_audit_alias"]:
                     payload["failures"].append(
                         f"NEXT_SOURCE_DISCOVERY_02_EVIDENCE_AUDIT_ALIAS_MISSING:{latest_sid}"
+                    )
+
+            # FCLR-VOL-BACKFILL-01: supersedes DISCOVERY-02 (see its state
+            # function). After this campaign starts, require the backfill
+            # manifest + frontier recompute + outcome-blind prereg + heavy
+            # disjoint-block evaluation + independent recompute + evidence
+            # audit + alias + trigger check under one fresh session_<UTC>/
+            # with no zero-byte placeholders.
+            vbf = _vol_backfill_state(
+                text, latest_sid, latest_info["files"], latest_sdir
+            )
+            payload["vol_backfill"] = vbf
+            if vbf["required"]:
+                if vbf["missing_required_artifacts"]:
+                    payload["failures"].append(
+                        "VOL_BACKFILL_ARTIFACTS_MISSING:"
+                        + ",".join(vbf["missing_required_artifacts"])
+                    )
+                if vbf["empty_required_artifacts"]:
+                    payload["failures"].append(
+                        "VOL_BACKFILL_ARTIFACTS_EMPTY:"
+                        + ",".join(vbf["empty_required_artifacts"])
+                    )
+                if not vbf["has_trigger_check"]:
+                    payload["failures"].append(
+                        f"VOL_BACKFILL_TRIGGER_CHECK_MISSING:{latest_sid}"
+                    )
+                if not vbf["has_evidence_audit_alias"]:
+                    payload["failures"].append(
+                        f"VOL_BACKFILL_EVIDENCE_AUDIT_ALIAS_MISSING:{latest_sid}"
                     )
 
             # FCLR-VOL-BROAD-01: after the broad-panel funding-conditioned
