@@ -43,7 +43,12 @@ class TestHandoffGateOnRealRepo(unittest.TestCase):
         self.assertTrue(res["heavy_session_exists"])
         self.assertEqual(res["heavy_session_missing"], [])
         self.assertLessEqual(res["root_count"], res["root_count_cap"])
-        self.assertEqual(res["heavy_session_id"], "session_20261206T185618Z")
+        # Invariant (not a pinned session id): the heavy session must be the
+        # latest on-disk session recorded by the gate. A pinned id goes stale
+        # at every heavy session and keeps the suite permanently red.
+        self.assertEqual(res["heavy_session_id"], res["latest_session_id"])
+        self.assertEqual(res["heavy_session_id"], res["latest_disk_session_id"])
+        self.assertTrue(res["heavy_session_id"].startswith("session_"))
 
     def test_real_repo_handoff_has_markers(self):
         res = gate.check(REAL)
@@ -629,6 +634,91 @@ class TestRisk07CampaignGate(unittest.TestCase):
         (sdir / "recompute_generic_x.json").write_text("{}")
         res = gate.check(repo)
         self.assertFalse(res["risk_07"]["required"])
+        self.assertTrue(res["pass"], res["failures"])
+
+
+class TestProgramClosureCampaignGate(unittest.TestCase):
+    """FCLR-LIQ-RISK-PROGRAM-CLOSURE-01: a post-start closure session must
+    emit the full closure set (protocol freeze, synthesis, frontier audit,
+    negative-results preservation, meta-analysis triad, stdlib recompute,
+    RISK-07 fast recompute triad + limitations note, evidence audit alias,
+    trigger check). The RISK-07 recompute was PENDING in prose only; binding
+    it here proves a closure session cannot pass while leaving it pending."""
+
+    START = "20261210T094757Z"
+
+    def _repo(self, latest_sid="session_20261210T100000Z"):
+        tmp = Path(tempfile.mkdtemp(prefix="fclr143pc_"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        repo = tmp / "repo"
+        sdir = repo / "research_state" / latest_sid
+        sdir.mkdir(parents=True)
+        base = repo / "research_state" / "session_20261116T035833Z"
+        base.mkdir()
+        for name in (
+            "rca011_feature_attribution_x.json",
+            "rca011_impl_crosscheck_x.json",
+            "rca011_sealed_bridge_x.md",
+            "prereg_template_trigger_gated_x.json",
+            "program_power_synthesis_x.md",
+        ):
+            (base / name).write_text("x")
+        (sdir / "evidence_audit_x.md").write_text("x")
+        (sdir / "recompute_x.json").write_text("{}")
+        (repo / "AGENT_HANDOFF.md").write_text(
+            "# AGENT HANDOFF\n\n## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION\n"
+            f"Campaign FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-{self.START}\n"
+            f"Latest session: research_state/{latest_sid}/\n"
+        )
+        return repo, sdir
+
+    def _write_required(self, sdir, sid="20261210T100000Z", content="x", skip_prefixes=()):
+        for prefix, suffix in gate.PROGRAM_CLOSURE_REQUIRED:
+            if prefix in skip_prefixes:
+                continue
+            (sdir / f"{prefix}{sid}{suffix}").write_text(content)
+
+    def test_post_start_audit_only_fails_closed(self):
+        repo, sdir = self._repo()
+        (sdir / "evidence_audit_20261210T100000Z.json").write_text("{}")
+        (sdir / "trigger_check_20261210T100000Z.json").write_text("{}")
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertTrue(res["program_closure"]["required"])
+        self.assertTrue(res["program_closure"]["missing_required_artifacts"])
+        self.assertTrue(any(f.startswith("PROGRAM_CLOSURE_ARTIFACTS_MISSING")
+                            for f in res["failures"]))
+
+    def test_missing_risk07_fast_recompute_fails_closed(self):
+        repo, sdir = self._repo()
+        self._write_required(sdir, skip_prefixes=("fclr_risk07_fast_recompute_",))
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertTrue(any("fclr_risk07_fast_recompute_" in m
+                            for m in res["program_closure"]["missing_required_artifacts"]),
+                        res["program_closure"]["missing_required_artifacts"])
+        self.assertTrue(any(f.startswith("PROGRAM_CLOSURE_ARTIFACTS_MISSING")
+                            for f in res["failures"]))
+
+    def test_post_start_empty_files_fail_closed(self):
+        repo, sdir = self._repo()
+        self._write_required(sdir, content="")
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertTrue(res["program_closure"]["empty_required_artifacts"])
+
+    def test_post_start_full_closure_package_passes(self):
+        repo, sdir = self._repo()
+        self._write_required(sdir)
+        res = gate.check(repo)
+        self.assertTrue(res["pass"], res["failures"])
+        self.assertTrue(res["program_closure"]["pass"])
+
+    def test_pre_start_session_is_grandfathered(self):
+        repo, sdir = self._repo(latest_sid="session_20261210T090000Z")
+        (sdir / "recompute_generic_x.json").write_text("{}")
+        res = gate.check(repo)
+        self.assertFalse(res["program_closure"]["required"])
         self.assertTrue(res["pass"], res["failures"])
 
 

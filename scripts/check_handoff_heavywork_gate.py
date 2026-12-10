@@ -659,6 +659,15 @@ PROGRAM_CLOSURE_REQUIRED = (
     ("fclr_liq_risk_program_closure_meta_analysis_", ".md"),
     ("fclr_liq_risk_program_closure_recompute_", ".py"),
     ("fclr_liq_risk_program_closure_recompute_", ".json"),
+    # 2026-12-10 hardening: the RISK-07 fast execution recorded its independent
+    # recompute as PENDING (recompute_all_checks_match: false). Prose-only
+    # "mandatory" status let a closure session pass the gate while leaving
+    # that recompute forever pending, so the recompute triad and the
+    # recalibration-limitations note are now gate-bound closure artifacts.
+    ("fclr_risk07_fast_recompute_", ".py"),
+    ("fclr_risk07_fast_recompute_", ".json"),
+    ("fclr_risk07_fast_recompute_", ".md"),
+    ("fclr_risk07_recalibration_limitations_", ".md"),
     ("evidence_audit_", ".json"),
     ("evidence_audit_", ".md"),
     ("trigger_check_", ".json"),
