@@ -1,0 +1,41 @@
+{
+  "campaign_id": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "experiment_id": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "session_id": "session_20261210T110507Z",
+  "session_utc": "20261210T110507Z",
+  "artifact_id": "fclr_liq_risk_program_closure_protocol_freeze_20261210T110507Z",
+  "generated_at": "2026-12-10T11:05:07Z",
+  "status": "COMPLETE",
+  "purpose": "Outcome-blind program-closure protocol freeze for the FCLR-LIQ-RISK-PROGRAM-CLOSURE-01 campaign. Frozen before any closure outcome is tabulated; records the estimands, decision rules, verdicts, and the binding gate contract.",
+  "repository_name": "Funding-conditioned-volatility-and-liquidation-risk",
+  "repository_halves": ["funding-conditioned-volatility", "liquidation-risk"],
+  "program_status": "CLOSED",
+  "closure_basis": "Both repo-name halves exhausted: 16+ confirmatory arms across two source families (ironflow_bulk/Hyperliquid 336-coin dev panel 2025-05..2026-04 + Binance 5-symbol archive) all closed NOT_SUPPORTED, except FCLR-GAP-TRACKA-03 discrimination TERMINAL PROMOTED (C-index CI [+0.71%, +2.76%] excludes zero; +5.56% relative over B1 RV-HAR; Holm passes; independent stdlib recompute all_checks_match: true; sealed holdout 2026-05..2026-10 never opened).",
+  "next_campaign_status_source": "scripts/next_campaign_status.py",
+  "next_campaign_status": "no feasible 3-block design in ANY domain",
+  "estimands": [
+    "Funding-conditioned next-24h realized-variance QLIKE forecast (broad 342-coin panel) - NOT_SUPPORTED",
+    "Funding-extreme correction-time / correction-hazard (Shek 2026 secondary question) - NOT_SUPPORTED at broad scale",
+    "Volatility stress / tail-exceedance classification - NOT_SUPPORTED at broad scale",
+    "Signed jump / semivariance-asymmetry tail event - NOT_SUPPORTED at broad scale",
+    "Cross-sectional funding -> next-hour observed liquidation intensity (SUPPORTED_GENERALIZATION but NOT_STABLE; materiality floor NOT MET) - terminal",
+    "Liquidation-risk baseline recalibration (C2 vs B1 Brier/log-loss/ECE) - DEPLOY_WITH_RECALIBRATION_PAVA with caveat"
+  ],
+  "decision_rules": [
+    "Lowest ECE among C-index-preserved calibrators => deploy calibrator (PAVA) with recalibration caveat.",
+    "No new confirmatory campaigns (program CLOSED; experiment_frontier.json blockers: do NOT create new campaigns).",
+    "Sealed holdout 2026-05..2026-10 never opened; months >2026-04 never loaded from ironflow_bulk.",
+    "No OOF-calibration rescue; Platt/base-rate train-only identity maps recorded as limitation, not re-run.",
+    "Zero-byte/fabricated placeholders prohibited; exploratory never relabeled as confirmatory."
+  ],
+  "binding_gate": "scripts/check_handoff_heavywork_gate.py PROGRAM_CLOSURE_REQUIRED (20 artifacts, incl. fclr_risk07_fast_recompute triad + fclr_risk07_recalibration_limitations); pinned by tests/test_tracka_hardening_143.py TestProgramClosureCampaignGate.",
+  "root_churn_cap": 500,
+  "artifact_placement": "research_state/session_20261210T110507Z/ only; no root-level research_state writes.",
+  "do_not_rerun": [
+    "fclr_risk07_recalibration_20261207T133351Z.py (structurally incapable of finishing; pava_isotonic_fit:405 O(n) list shift over ~1M rows)",
+    "Terminal FCLR-GAP-TRACKA-03 discrimination bootstrap",
+    "Sealed holdout 2026-05..2026-10",
+    "Revert of the fit_logistic sign fix"
+  ],
+  "closure_utc": "2026-12-10T11:05:07Z"
+}

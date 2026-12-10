@@ -1,0 +1,8 @@
+{
+  "campaign": "FCLR-NEXT-SOURCE-DISCOVERY-02-20261210T125815Z",
+  "checked_utc": "2026-12-10T13:01:50Z",
+  "trigger": "NEW_OBSERVED_LIQUIDATION_SOURCE",
+  "trigger_fired": false,
+  "reason": "8 candidates re-probed unauthenticated 2026-12-10; 0 pass rubric (>=5 symbols, >=3 non-overlapping 30d blocks, documented completeness, license OK). Binance liquidationSnapshot listing empty; Bybit 403 geo-block; OKX/HL live-only.",
+  "next_required_action": "future sessions must re-execute discovery binder set in one fresh session on any new candidate evidence; verify-and-stop fails gate"
+}

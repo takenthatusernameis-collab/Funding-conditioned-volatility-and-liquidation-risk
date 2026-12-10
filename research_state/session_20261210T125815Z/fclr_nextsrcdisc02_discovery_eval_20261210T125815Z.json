@@ -1,0 +1,50 @@
+{
+  "campaign": "FCLR-NEXT-SOURCE-DISCOVERY-02-20261210T125815Z",
+  "generated_utc": "2026-12-10T13:01:46Z",
+  "candidates_probed": 8,
+  "candidates_passing_rubric": 0,
+  "verdict_counts": {
+    "NO-GO": 6,
+    "NO-GO_FOR_LIQUIDATION_LABELS": 2
+  },
+  "nogo_confirmed_byte_level": [
+    "binance_vision_liquidation_snapshot_listing"
+  ],
+  "funding_upstream_facts": [
+    {
+      "name": "binance_vision_funding_listing_btcusdt",
+      "verdict": "NO-GO_FOR_LIQUIDATION_LABELS",
+      "reason_code": "funding_only_archive",
+      "note": "fundingRate archive exists upstream (sampled months incl. ['2020-01']); funding history is a predictor input, not an observed-liquidation label source; does not satisfy NEW_OBSERVED_LIQUIDATION_SOURCE",
+      "http_status": 200,
+      "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?delimiter=/&prefix=data/futures/um/monthly/fundingRate/BTCUSDT/"
+    },
+    {
+      "name": "binance_vision_funding_202401_sample",
+      "verdict": "NO-GO_FOR_LIQUIDATION_LABELS",
+      "reason_code": "funding_zip_exists_upstream",
+      "note": "BTCUSDT-fundingRate-2024-01.zip HEAD 200 upstream: the local cache NO-FUNDING gap for 2024-01..03 is a local backfill gap, not source absence. Backfill alone does not create observed-liquidation labels and does not by itself create a >=3-block design; any use requires a new prereg + frontier recompute, never a silent reopen",
+      "http_status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-01.zip"
+    },
+    {
+      "name": "bybit_v5_funding_history_public",
+      "verdict": "NO-GO",
+      "reason_code": "geo_blocked_403",
+      "note": "CloudFront 403 country block from this egress; also recent-window funding only, no historical liquidation census",
+      "http_status": 403,
+      "url": "https://api.bybit.com/v5/market/funding/history?category=linear&symbol=BTCUSDT&limit=5"
+    },
+    {
+      "name": "okx_public_funding_rate",
+      "verdict": "NO-GO",
+      "reason_code": "current_value_only",
+      "note": "Unauthenticated OKX returns current funding only; no historical liquidation depth, no completeness documentation",
+      "http_status": 200,
+      "url": "https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP"
+    }
+  ],
+  "branch": "NO_SOURCE_PASSES_STRUCTURAL_BLOCKER",
+  "holdout_opened": false,
+  "outcome_data_read": false
+}

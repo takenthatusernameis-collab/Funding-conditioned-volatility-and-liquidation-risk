@@ -1,0 +1,103 @@
+{
+  "campaign": "FCLR-NEXT-SOURCE-DISCOVERY-02-20261210T125815Z",
+  "generated_utc": "2026-12-10T12:59:58Z",
+  "rubric": {
+    "min_symbols": 5,
+    "min_blocks": ">=3 non-overlapping 30-day blocks",
+    "completeness_doc_required": true,
+    "license_ok_required": true,
+    "unauthenticated_only": true,
+    "no_requester_pays": true
+  },
+  "sources": [
+    {
+      "name": "binance_vision_funding_listing_btcusdt",
+      "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?delimiter=/&prefix=data/futures/um/monthly/fundingRate/BTCUSDT/",
+      "method": "GET",
+      "access_date_utc": "2026-12-10T12:59:58Z",
+      "http_status": 200,
+      "error": null,
+      "etag": null,
+      "last_modified": null,
+      "body_sha256_sampled": "5695f5e3cbebec54d90670daf44ebee32efd70dd56c4b4fab33d13d9385e9be9"
+    },
+    {
+      "name": "binance_vision_funding_202401_sample",
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-01.zip",
+      "method": "HEAD",
+      "access_date_utc": "2026-12-10T12:59:58Z",
+      "http_status": 200,
+      "error": null,
+      "etag": "\"282e0cccda862a3465a629f6b2c0b40b\"",
+      "last_modified": "Sat, 17 Feb 2024 14:53:07 GMT",
+      "body_sha256_sampled": null
+    },
+    {
+      "name": "binance_vision_liquidation_snapshot_listing",
+      "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?delimiter=/&prefix=data/futures/um/monthly/liquidationSnapshot/BTCUSDT/",
+      "method": "GET",
+      "access_date_utc": "2026-12-10T12:59:58Z",
+      "http_status": 200,
+      "error": null,
+      "etag": null,
+      "last_modified": null,
+      "body_sha256_sampled": "baa4cfb5943750b2176537b481b010a6162c7e340d76b9b79103559f63a88811"
+    },
+    {
+      "name": "bybit_v5_funding_history_public",
+      "url": "https://api.bybit.com/v5/market/funding/history?category=linear&symbol=BTCUSDT&limit=5",
+      "method": "GET",
+      "access_date_utc": "2026-12-10T12:59:58Z",
+      "http_status": 403,
+      "error": "HTTPError 403 Forbidden",
+      "etag": null,
+      "last_modified": null,
+      "body_sha256_sampled": null
+    },
+    {
+      "name": "okx_public_funding_rate",
+      "url": "https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP",
+      "method": "GET",
+      "access_date_utc": "2026-12-10T12:59:58Z",
+      "http_status": 200,
+      "error": null,
+      "etag": null,
+      "last_modified": null,
+      "body_sha256_sampled": "349f81553fbfa916cef448317b040c2fc0236132b1aaa681fe7a79d54c0b4fbc"
+    },
+    {
+      "name": "hyperliquid_info_meta_post",
+      "url": "https://api.hyperliquid.xyz/info",
+      "method": "POST",
+      "access_date_utc": "2026-12-10T12:59:58Z",
+      "http_status": 415,
+      "error": "HTTPError 415 Unsupported Media Type",
+      "etag": null,
+      "last_modified": null,
+      "body_sha256_sampled": null
+    },
+    {
+      "name": "huggingface_datasets_search_liquidation",
+      "url": "https://huggingface.co/api/datasets?search=liquidation&limit=20",
+      "method": "GET",
+      "access_date_utc": "2026-12-10T12:59:58Z",
+      "http_status": 200,
+      "error": null,
+      "etag": "W/\"4eab-CFF1jPqgfBNZu+rKgaCNbhBp2AE\"",
+      "last_modified": null,
+      "body_sha256_sampled": "dc932b67273f7fe8f62ab584918b8524e7f0707a70d61dd8ad492a43605ec889"
+    },
+    {
+      "name": "zenodo_records_search_liquidation",
+      "url": "https://zenodo.org/api/records?q=liquidation%20perpetual%20futures&size=5",
+      "method": "GET",
+      "access_date_utc": "2026-12-10T12:59:58Z",
+      "http_status": 200,
+      "error": null,
+      "etag": null,
+      "last_modified": null,
+      "body_sha256_sampled": "f349202e50bb9d87b23ce5b76d2a4326fcfcb81c54a02f7bf685c59516237e94"
+    }
+  ],
+  "prior_sweep": "research_state/data_source_registry_alt_hunt.json (2026-11-04): 44 NO-GO, 1 GO (ironflow, exhausted/capped)"
+}

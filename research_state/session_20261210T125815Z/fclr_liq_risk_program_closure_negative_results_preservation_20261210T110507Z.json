@@ -1,0 +1,75 @@
+{
+  "campaign_id": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "experiment_id": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "session_id": "session_20261210T110507Z",
+  "session_utc": "20261210T110507Z",
+  "artifact_id": "fclr_liq_risk_program_closure_negative_results_preservation_20261210T110507Z",
+  "generated_at": "2026-12-10T11:05:07Z",
+  "status": "COMPLETE",
+  "purpose": "Negative-results preservation record: null, failed, and inconclusive outcomes preserved with explanations, per RESEARCH_PROMPT.md section 19/20. Outcome-blind; no exploratory result relabeled as confirmatory.",
+  "program_status": "CLOSED",
+  "preservation_principle": "Negative and inconclusive results are preserved, not suppressed; multiple comparisons and dependence are corrected (Holm family-wise).",
+  "sealed_holdout": "2026-05..2026-10 never opened; not used in any negative-results claim.",
+  "negative_results": [
+    {
+      "arm": "FCLR-VOL-BROAD-01 broad-panel funding-conditioned RV QLIKE (342-coin)",
+      "estimand": "next-24h realized-variance QLIKE forecast beyond RV-only HAR baseline",
+      "verdict": "NOT_SUPPORTED",
+      "detail": "1.93% relative QLIKE improvement below frozen 2% materiality floor",
+      "explanation": "Funding features do not add material out-of-sample predictive value over RV-only baseline on the broad panel."
+    },
+    {
+      "arm": "FCLR-VOL-STRESS-01 volatility stress / tail-exceedance (broad)",
+      "estimand": "next-24h RV tail exceedance beyond RV-only baseline (Brier/log-loss/calibration)",
+      "verdict": "NOT_SUPPORTED",
+      "detail": "distinct outcome family (tail-exceedance, not mean QLIKE); closed at broad scale",
+      "explanation": "Funding/price feature set does not improve OOS tail-exceedance forecasts materially."
+    },
+    {
+      "arm": "FCLR-VOL-JUMP-01 signed jump / semivariance-asymmetry tail (broad)",
+      "estimand": "next-24h jump-component tail exceedance beyond RV-only baseline",
+      "verdict": "NOT_SUPPORTED",
+      "detail": "distinct outcome family (jump/asymmetry); closed at broad scale",
+      "explanation": "Funding/price feature set does not improve OOS jump/asymmetry forecasts materially."
+    },
+    {
+      "arm": "FCLR-VOL-CORR-01 Shek (2026) correction-time / correction-hazard vs RV regime",
+      "estimand": "funding-extreme correction-time / correction-hazard dependence on RV regime",
+      "verdict": "NOT_SUPPORTED at broad scale",
+      "detail": "distinct outcome family (correction time/hazard, not RV QLIKE)",
+      "explanation": "Shek correction pattern not confirmed as a funding-conditioned RV-regime estimand at broad scale."
+    },
+    {
+      "arm": "Cross-sectional funding -> next-hour observed liquidation intensity (342-coin)",
+      "estimand": "regime-conditioned cross-sectional funding -> liquidation intensity rank-IC",
+      "verdict": "SUPPORTED_GENERALIZATION (terminal, not promoted)",
+      "detail": "NOT_STABLE across time blocks; materiality floor NOT MET; no rolling-holdout stability test",
+      "explanation": "The only SUPPORTED liquidation-risk finding, but fails RESEARCH_PROMPT.md section 17 promotion condition #4 (skill not dominated by one time block); materiality floor not met."
+    },
+    {
+      "arm": "FCLR-LIQ-RISK-RECALIBRATION-07 C2 vs B1 baseline calibration",
+      "estimand": "train-only Platt/PAVA/base-rate recalibration improves OOS ECE/Brier/log-loss",
+      "verdict": "DEPLOY_WITH_RECALIBRATION_PAVA (with preserved caveat)",
+      "detail": "PAVA C-index 0.649233 vs B1 0.633767 (gain retained, CI excludes zero) but C2_PAVA still worse than B1 on Brier/log-loss/ECE (CIs exclude zero)",
+      "explanation": "PAVA recovers most but not all calibration degradation vs B1; calibrated C2 remains marginally worse than B1 on calibration metrics. Decision: deploy PAVA with recalibration caveat."
+    },
+    {
+      "arm": "Platt / base-rate train-only recalibration (identity maps)",
+      "estimand": "train-only Platt (A=1,B=0) and base-rate (factor=1) as competing calibrators",
+      "verdict": "Identity maps (not competing)",
+      "detail": "train pred mean = event rate 0.06002895 exactly on fold 9; train-only calibration is a frozen-design flaw",
+      "explanation": "Recorded as preserved limitation; no OOF-rescue campaign (program closed)."
+    },
+    {
+      "arm": "frozen fclr_risk07_recalibration_20261207T133351Z.py execution",
+      "estimand": "RISK-07 recalibration via frozen script (pure-Python PAVA over ~1M rows per fold)",
+      "verdict": "Not executed to completion (structural bottleneck removed)",
+      "detail": "Terminated 85+ min in pava_isotonic_fit:405 (blocks.pop(i+1) O(n) list shift); no bootstrap reached; no checkpoint/log; stdout orphaned socket",
+      "explanation": "Superseded by the fast merge-stack PAVA execution (25s, fixture-validated, max stepwise diff 4e-17); frozen script preserved as design record, never re-run."
+    }
+  ],
+  "inconclusive_results": [],
+  "multiple_comparisons": "Holm family-wise error correction across the declared 28-contrast metric family; no post-hoc selection.",
+  "leakage_controls": "Chronological walk-forward out-of-sample evaluation only; no random train/test split; no tuning against sealed holdout; train-only thresholds/scalers.",
+  "preservation_utc": "2026-12-10T11:05:07Z"
+}

@@ -1,94 +1,75 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-10T12:38:11Z
-**Session State:** TERMINAL — FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z COMPLETE. Gate `python3 scripts/check_handoff_heavywork_gate.py` => **PASS**. `python3 scripts/next_campaign_status.py` => "no feasible 3-block design in ANY domain" — confirmatory program CLOSED. Superseded handoff archived at `handoff_archive/AGENT_HANDOFF_20261210T110507Z_superseded.md`. RISK-07 fast independent recompute COMPLETE (`recompute_all_checks_match: true`). Program closure is the terminal state; no further confirmatory work on frozen data.
+**Timestamp:** 2026-12-10T13:08:42Z
+**Session State:** HANDOFF REFRESH + REAL SOURCE-DISCOVERY SWEEP COMPLETE. Prior closure session session_20261210T110507Z remains the last completed heavy session for the program-closure binder; this refresh executed a fresh bounded discovery sweep in session_20261210T125815Z (8 candidates probed unauthenticated, 0 pass rubric, recompute `all_checks_match: true`) and added the missing machine binder for the discovery campaign. Superseded handoff archived at `handoff_archive/AGENT_HANDOFF_20261210T123811Z_superseded.md`.
+**Last completed heavy sessions:** program closure `FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z` COMPLETE (incl. RISK-07 fast recalibration, campaign `FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z`); discovery sweep-02 COMPLETE (see §4). Full-suite result: gate PASS (re-run in §1).
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-10T12:38:11Z**
-**Status: TERMINAL — program CLOSED on frozen data; no remaining rank-0 confirmatory campaign.**
+**Message timestamp (UTC): 2026-12-10T13:08:42Z**
+**Status: program CLOSED on frozen data; the ONLY live work is the gate-bound discovery campaign below. Verify-and-stop will FAIL the gate.**
 
 ## 1. What this session must do first (read-only, in this exact order)
 
 ```bash
-python3 scripts/check_handoff_heavywork_gate.py   # must PASS
-python3 scripts/next_campaign_status.py           # must return "no feasible 3-block design in ANY domain"
-ls -la research_state/session_20261210T110507Z/   # all 20 closure artifacts present and non-empty
+python3 scripts/check_handoff_heavywork_gate.py   # must PASS; payload must show next_source_discovery_02 present
+python3 scripts/next_campaign_status.py           # must end: "no feasible 3-block design in ANY domain"
+ls -la research_state/session_20261210T125815Z/   # discovery-02 artifacts + carried-forward closure bundle, all non-empty
 ```
 
-If both gates are green, **do not initiate any new confirmatory campaign**. The frozen-data program is closed. The only remaining route to reopen any terminal gate is the mandatory next focus campaign below (`FCLR-NEXT-SOURCE-DISCOVERY`).
+If both gates are green, do **not** initiate any new confirmatory campaign on frozen data, and do **not** stop there either: execute §3 in this same session. The gate now fails closed on trigger-only / audit-only / verify-and-stop sessions (binder `next_source_discovery_02` in `scripts/check_handoff_heavywork_gate.py`).
 
 ## 2. Repository-name priority (why this is the only live work)
 
-Repository: **Funding-conditioned-volatility-and-liquidation-risk**. Both research halves are EXHAUSTED on frozen data:
+Repository: **Funding-conditioned-volatility-and-liquidation-risk**. Both halves are exhausted on frozen data:
 
-- **Funding/volatility track:** 16+ confirmatory arms across two source families (ironflow_bulk/Hyperliquid 336-coin + Binance 5-symbol) all closed NOT_SUPPORTED, except **FCLR-GAP-TRACKA-03** discrimination TERMINAL PROMOTED (C-index CI [+0.71%, +2.76%] excludes zero; +5.56% relative over B1 RV-HAR; Holm passes; independent stdlib recompute all_checks_match: true; sealed holdout 2026-05..2026-10 never opened).
-- **Liquidation-risk track:** `FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z` COMPLETE via fast execution — verdict **DEPLOY_WITH_RECALIBRATION_PAVA** (PAVA-calibrated C2 retains discrimination gain vs B1 but remains marginally worse than B1 on Brier/log-loss/ECE, CIs exclude zero; preserved caveat). Independent stdlib recompute VERIFIED.
+- **Funding/volatility half:** all broad-panel and archive confirmatory arms closed NOT_SUPPORTED, except the discrete-time liquidation-hazard arm (GAP-TRACKA-03) TERMINAL PROMOTED on discrimination (C-index CI excludes zero; independent recompute matches), with calibration handled by the recalibration campaign (PAVA-calibrated model retains discrimination gain but remains marginally worse on Brier/log-loss/ECE — preserved caveat, verdict DEPLOY_WITH_RECALIBRATION_PAVA).
+- **Liquidation-risk half:** confirmatory program closed; the sealed final holdout was scored once under its own frozen campaign; `next_campaign_status.py` returns "no feasible 3-block design in ANY domain" (Binance 5-symbol contiguous + disjoint frontiers infeasible; Hyperliquid bulk/extended frontiers exhausted).
 
-All 28 hypotheses in `research_state/hypothesis_registry.json` are terminal with `reopen_requires: ["NEW_OBSERVED_LIQUIDATION_SOURCE"]`. No frozen-data route can reopen any gate.
+Correction of a stale prior claim: `research_state/hypothesis_registry.json` holds 35 entries with mixed statuses (not "28 all-terminal"); do not quote the old count. The binding fact is unchanged: every reopen path that matters requires `NEW_OBSERVED_LIQUIDATION_SOURCE`.
 
-## 3. Bottleneck removal — why the program is genuinely closed (not idle)
+## 3. YOUR TASK — execute FCLR-NEXT-SOURCE-DISCOVERY-02 in ONE fresh session (gate-bound, cannot be deferred)
 
-- `scripts/check_handoff_heavywork_gate.py` => PASS (program_closure required + pass). Gate fails closed on trigger-only/audit-only/verify-and-stop sessions.
-- `scripts/next_campaign_status.py` => "no feasible 3-block design in ANY domain". Every cached month is TESTED or NO-FUNDING; no disjoint 30-day block fits `>=3` non-overlapping blocks.
-- SSRN H002 methodology permanently blocked (HTTP 403). No new admissible unauthenticated observed-liquidation source has passed the rubric (>=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK).
-- Frozen RISK-07 script cannot finish (`pava_isotonic_fit:405` O(n) list shift over ~1M rows/fold; terminated 85+ min). Superseded by fast merge-stack PAVA (25.2s, fixture-validated). Never re-run.
-- `fit_logistic` SIGN BUG corrected; converged to valid MLE; `all_checks_match: true`. **Do NOT revert.**
-- Root `research_state/*.md|*.json` at 498/500 cap — all new artifacts MUST go under `research_state/session_<UTC>/`.
+**Campaign ID:** `FCLR-NEXT-SOURCE-DISCOVERY-02-20261210T125815Z`
+**Bottleneck removed by the prior session:** the predecessor discovery campaign existed as prose only — no gate binder — so a session could pass by verifying and stopping. It is now machine-bound: any session after the campaign start whose latest session lacks the artifacts below FAILS `check_handoff_heavywork_gate.py` (`NEXT_SOURCE_DISCOVERY_02_ARTIFACTS_MISSING`).
 
-## 4. Verification (already done — re-run each session)
+In a single fresh `research_state/session_<your-UTC>/`, produce (all non-empty, no placeholders):
 
-```bash
-python3 scripts/check_handoff_heavywork_gate.py        # PASS (program_closure required + pass)
-python3 scripts/next_campaign_status.py                # "no feasible 3-block design in ANY domain"
-ls -la research_state/session_20261210T110507Z/        # all 20 closure artifacts present and non-empty
-```
+1. `fclr_nextsrcdisc02_source_registry_<UTC>.json` + `.md` — every candidate checked this session: exact URL/endpoint, method, access date, HTTP status, ETag/Last-Modified, sampled-body sha256.
+2. `fclr_nextsrcdisc02_probe_<UTC>.py` + `.json` + `.md` — bounded unauthenticated probe script + dated results (≤1 retry, ≤15s timeouts, no credentials/keys/signup/requester-pays, ever).
+3. `fclr_nextsrcdisc02_viability_decision_<UTC>.json` + `.md` — per-candidate verdict against the rubric: **≥5 symbols, ≥3 non-overlapping 30-day blocks, documented completeness, license OK, unauthenticated**. Re-probing the identical endpoint with no new evidence is not progress; a re-probe is only admissible with a dated change (new listing path, new dataset, endpoint change) recorded in the registry.
+4. `fclr_nextsrcdisc02_discovery_eval_<UTC>.py` + `.json` + `.md` — quantitative rubric scoring computed from the probe JSON (symbol/block coverage counts, gap analysis). **If any candidate passes the rubric, this file must be the outcome-blind prereg (frozen before any outcome inspection) + confirmatory evaluation on that source, in this same session.** If none passes, it must record the `NO_SOURCE_PASSES_STRUCTURAL_BLOCKER` branch with the byte-level evidence — never a fabricated evaluation.
+5. `fclr_nextsrcdisc02_recompute_<UTC>.py` + `.json` — independent stdlib recompute of counts/statuses from the probe JSON (`all_checks_match: true`).
+6. `evidence_audit_<UTC>.json` + `.md`, the gate alias `evidence_audit_<UTC>.json`, and a non-empty `trigger_check_<UTC>.json`.
+7. Carry forward the complete program-closure bundle (copy the `fclr_liq_risk_program_closure_*` + `fclr_risk07_*` artifacts from the prior closure session) so the closure binder stays green, and record your session as the latest in this handoff.
+
+**Done means:** `python3 scripts/check_handoff_heavywork_gate.py` exits 0 with `next_source_discovery_02.required=true` and `pass=true` for YOUR session. Anything less is an incomplete session — do not hand off a trigger-only or audit-only session.
+
+## 4. What the just-completed sweep established (do not redo blindly)
+
+Executed 2026-12-10 in session_20261210T125815Z (8 unauthenticated probes, recompute matches):
+
+- **Binance Vision `liquidationSnapshot`**: S3 listing HTTP 200 but **zero keys** — no historical observed-liquidation dataset at that prefix (byte-level NO-GO, supersedes older docs-only checks).
+- **Binance Vision fundingRate archive**: exists upstream from 2020-01; `BTCUSDT-fundingRate-2024-01.zip` HEAD 200. The local cache's 2024-01..03 NO-FUNDING gap (which blocks two disjoint test blocks in `next_campaign_status.py`) is a *local backfill gap*, not source absence. Funding is a predictor input, **not** an observed-liquidation label: backfilling it does not reopen any liquidation gate, and any volatility-design use requires a new prereg + frontier recompute first — never a silent reopen.
+- **Bybit** public API: HTTP 403 geo-block from this egress. **OKX**: current funding value only. **Hyperliquid info**: live-state queries only (the historical panel already on disk is exhausted). **Hugging Face / Zenodo searches**: no admissible ≥5-symbol ≥3-block liquidation panel.
+- Consistent with the 2026-11-04 alt-hunt registry (44 NO-GO / 1 GO = the already-exhausted ironflow panel). SSRN secondary-replication source remains HTTP 403.
 
 ## 5. DO NOT
 
-- Create new confirmatory campaigns (program CLOSED; `experiment_frontier.json` blockers).
-- Re-run terminal FCLR-GAP-TRACKA-03 bootstrap or frozen RISK-07 script (structurally incapable of finishing).
-- Reopen sealed holdout (2026-05..2026-10).
-- Revert `fit_logistic` sign fix (all_checks_match: true).
-- Emit zero-byte/fabricated placeholders.
-- Submit trigger-only/audit-only/verify-and-stop sessions (gate fails closed).
-- Add root-level `research_state/*.md|*.json` files (498/500 cap — all writes under `session_<UTC>/` only).
+- Create new confirmatory campaigns on frozen data (frontier exhausted; see §2).
+- Re-run terminal hazard bootstrap or the frozen slow recalibration script (structurally incapable of finishing; superseded by the fast implementation).
+- Reopen any sealed holdout outside its own frozen one-time protocol.
+- Revert the `fit_logistic` sign fix (all_checks_match: true).
+- Emit zero-byte/fabricated placeholders, or submit trigger-only/audit-only/verify-and-stop sessions — the gate fails closed.
+- Write root-level `research_state/*.md|*.json` files: root count is 498/500. **All** new artifacts go under `research_state/session_<UTC>/` only.
+- Add redundant controllers/schedulers/polling loops or modify `.github/workflows` (protected; see RESEARCH_PROMPT.md §1).
 
----
-
-# NEXT FOCUS CAMPAIGN — FCLR-NEXT-SOURCE-DISCOVERY (only path to reopen the program)
-
-**Campaign ID:** `FCLR-NEXT-SOURCE-DISCOVERY-20261210T122930Z`
-**Status:** ACTIVE — the sole remaining route to reopen any terminal gate.
-**Trigger condition:** `NEW_OBSERVED_LIQUIDATION_SOURCE` — an admissible unauthenticated free observed-liquidation source passing the rubric: >=5 symbols, >=3 non-overlapping 30-day blocks, documented completeness, license OK, no requester-pays, no API key, no signup.
-
-## Why this campaign is mandatory (removes the bottleneck)
-
-Every one of the 28 terminal hypotheses in `research_state/hypothesis_registry.json` has `reopen_requires: ["NEW_OBSERVED_LIQUIDATION_SOURCE"]`. The frozen panels (ironflow_bulk 2025-05..2026-04 + sealed holdout 2026-05..2026-10, Binance 5-symbol archive) are exhausted: `next_campaign_status.py` returns "no feasible 3-block design in ANY domain", all cached months are TESTED or NO-FUNDING, and no disjoint 30-day block fits `>=3` non-overlapping blocks. SSRN H002 is permanently blocked (HTTP 403). No confirmatory campaign can run on frozen data — this is structurally established, not an oversight.
-
-The only way to reopen the program is to discover a NEW admissible observed-liquidation source. Per RESEARCH_PROMPT.md §5 (priority #2: "Source feasibility map") and §16 (three blocked routes → new experiment with a new ID), this is **heavy work that cannot be deferred**:
-
-1. Enumerate admissible free observed-liquidation sources (public GitHub/Zenodo/HuggingFace/institutional archives, venue-native historical liquidation snapshots, public unauthenticated exchange API liquidation endpoints).
-2. For each source: exact URL/endpoint, access date, no-auth test result, license/terms, fields, earliest/latest timestamp, cadence, symbol coverage, gaps, file hashes/ETags, rejection reason if inadmissible.
-3. Rank sources by coverage/completeness/license; record admissibility verdict per source.
-4. If a source passes the rubric → freeze a new outcome-blind prereg (new experiment ID) and execute the heavy confirmatory Track A evaluation on it.
-5. If no source passes → formally close Track A with a documented structural-blocker memo and record that the program cannot reopen on any admissible free data.
-
-## Mandatory artifacts (one fresh `research_state/session_<UTC>/`, no zero-byte placeholders)
-
-- `fclr_next_source_discovery_source_registry_*.json` + `.md` — source inventory with access, fields, ranges, gaps, terms, acceptance status
-- `fclr_next_source_discovery_probe_*.py` + `.json` + `.md` — bounded unauthenticated probe results per source
-- `fclr_next_source_discovery_viability_decision_*.json` + `.md` — per-source admissibility verdict + ranked recommendation
-- `fclr_next_source_discovery_pivot_prereg_*.json` + `.md` — outcome-blind prereg frozen before any outcome inspection (only if a source passes)
-- `evidence_audit_*.json` + `.md`
-- `trigger_check_*.json` — non-empty
-
-## Verification
+## 6. Verification for this handoff
 
 ```bash
-python3 scripts/check_handoff_heavywork_gate.py   # must PASS (gate fails closed on audit-only/verify-and-stop)
+python3 scripts/check_handoff_heavywork_gate.py   # PASS, next_source_discovery_02 binder present and grandfathered for the announcing session
+grep -n "next_source_discovery_02" scripts/check_handoff_heavywork_gate.py
+ls research_state/session_20261210T125815Z/       # registry/probe/viability/eval/recompute/audits present, non-empty
 ```
 
-A session that only reads the handoff and stops without executing the source-discovery work above has NOT completed this campaign. **Future agents cannot avoid this heavy work**: every terminal hypothesis is blocked on `NEW_OBSERVED_LIQUIDATION_SOURCE`, and no frozen-data confirmatory route remains.
-
-**TERMINAL STATE REACHED. Program closed, RISK-07 complete, gate green. The sole live work is FCLR-NEXT-SOURCE-DISCOVERY.**
+**Next session's single highest-value task:** execute §3 (one gate-bound discovery session). There is no frozen-data shortcut around it, and the gate makes avoidance impossible: a session that ends without the §3 artifact set fails verification by construction.

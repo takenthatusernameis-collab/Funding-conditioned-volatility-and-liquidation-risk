@@ -1,0 +1,83 @@
+{
+  "campaign": "FCLR-NEXT-SOURCE-DISCOVERY-02-20261210T125815Z",
+  "generated_utc": "2026-12-10T13:01:46Z",
+  "rubric": {
+    "min_symbols": 5,
+    "min_blocks": ">=3 non-overlapping 30-day blocks",
+    "completeness_doc_required": true,
+    "license_ok_required": true,
+    "unauthenticated_only": true,
+    "no_requester_pays": true
+  },
+  "candidates_probed": 8,
+  "candidates_passing_rubric": 0,
+  "verdicts": [
+    {
+      "name": "binance_vision_funding_listing_btcusdt",
+      "verdict": "NO-GO_FOR_LIQUIDATION_LABELS",
+      "reason_code": "funding_only_archive",
+      "note": "fundingRate archive exists upstream (sampled months incl. ['2020-01']); funding history is a predictor input, not an observed-liquidation label source; does not satisfy NEW_OBSERVED_LIQUIDATION_SOURCE",
+      "http_status": 200,
+      "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?delimiter=/&prefix=data/futures/um/monthly/fundingRate/BTCUSDT/"
+    },
+    {
+      "name": "binance_vision_funding_202401_sample",
+      "verdict": "NO-GO_FOR_LIQUIDATION_LABELS",
+      "reason_code": "funding_zip_exists_upstream",
+      "note": "BTCUSDT-fundingRate-2024-01.zip HEAD 200 upstream: the local cache NO-FUNDING gap for 2024-01..03 is a local backfill gap, not source absence. Backfill alone does not create observed-liquidation labels and does not by itself create a >=3-block design; any use requires a new prereg + frontier recompute, never a silent reopen",
+      "http_status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-01.zip"
+    },
+    {
+      "name": "binance_vision_liquidation_snapshot_listing",
+      "verdict": "NO-GO",
+      "reason_code": "snapshot_listing_empty",
+      "note": "S3 listing returns zero Contents keys for liquidationSnapshot/BTCUSDT: no historical observed-liquidation dataset at this prefix",
+      "http_status": 200,
+      "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?delimiter=/&prefix=data/futures/um/monthly/liquidationSnapshot/BTCUSDT/"
+    },
+    {
+      "name": "bybit_v5_funding_history_public",
+      "verdict": "NO-GO",
+      "reason_code": "geo_blocked_403",
+      "note": "CloudFront 403 country block from this egress; also recent-window funding only, no historical liquidation census",
+      "http_status": 403,
+      "url": "https://api.bybit.com/v5/market/funding/history?category=linear&symbol=BTCUSDT&limit=5"
+    },
+    {
+      "name": "okx_public_funding_rate",
+      "verdict": "NO-GO",
+      "reason_code": "current_value_only",
+      "note": "Unauthenticated OKX returns current funding only; no historical liquidation depth, no completeness documentation",
+      "http_status": 200,
+      "url": "https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP"
+    },
+    {
+      "name": "hyperliquid_info_meta_post",
+      "verdict": "NO-GO",
+      "reason_code": "probe_content_type_415_and_live_only",
+      "note": "POST without JSON content-type returned 415 (probe artifact, recorded honestly); HL info endpoints are live-state queries, not a historical liquidation census beyond the already-exhausted ironflow_bulk panel",
+      "http_status": 415,
+      "url": "https://api.hyperliquid.xyz/info"
+    },
+    {
+      "name": "huggingface_datasets_search_liquidation",
+      "verdict": "NO-GO",
+      "reason_code": "no_matching_dataset",
+      "note": "HF search surfaces text/paper datasets (e.g. Gopher-Lab DeFi-liquidations paper corpus), no >=5-symbol >=3-block observed perp liquidation panel with documented completeness",
+      "http_status": 200,
+      "url": "https://huggingface.co/api/datasets?search=liquidation&limit=20"
+    },
+    {
+      "name": "zenodo_records_search_liquidation",
+      "verdict": "NO-GO",
+      "reason_code": "irrelevant_hits",
+      "note": "Zenodo hits are legal/commercial-liquidation records, not crypto perpetual liquidation panels",
+      "http_status": 200,
+      "url": "https://zenodo.org/api/records?q=liquidation%20perpetual%20futures&size=5"
+    }
+  ],
+  "branch": "NO_SOURCE_PASSES_STRUCTURAL_BLOCKER",
+  "prior_sweep_consistency": "Consistent with 2026-11-04 alt-hunt (44 NO-GO / 1 GO=ironflow exhausted): 2026-12-10 re-probe adds byte-level confirmation (empty liquidationSnapshot listing, Bybit 403, current-only OKX)",
+  "conditional_next_step": "no confirmatory eval triggered (no admissible source); program remains closed on frozen data; reopen strictly requires a future NEW_OBSERVED_LIQUIDATION_SOURCE passing this rubric, re-probed with dated evidence"
+}

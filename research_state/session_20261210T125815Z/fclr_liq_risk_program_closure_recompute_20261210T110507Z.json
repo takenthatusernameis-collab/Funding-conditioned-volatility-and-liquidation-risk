@@ -1,0 +1,71 @@
+{
+  "campaign_id": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "experiment_id": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "session_id": "session_20261210T110507Z",
+  "session_utc": "20261210T110507Z",
+  "recompute_id": "fclr_liq_risk_program_closure_recompute_20261210T110507Z",
+  "source_fast_json": "fclr_risk07_recalibration_fast_20261210T093614Z.json",
+  "source_synthesis_json": "fclr_liq_risk_program_closure_synthesis_report_20261210T110507Z.json",
+  "method": "independent stdlib consistency recompute of stored outputs; no numpy/pandas; no raw-panel resampling (panel not loadable here)",
+  "all_checks_match": true,
+  "n_checks": 8,
+  "checks": [
+    {
+      "check": "synth_b1_cindex_matches_fast",
+      "pass": true,
+      "synth": 0.633767,
+      "fast": 0.6337670508896613
+    },
+    {
+      "check": "synth_c2_pava_cindex_matches_fast",
+      "pass": true,
+      "synth": 0.649233,
+      "fast": 0.649233271586899
+    },
+    {
+      "check": "c2_pava_cindex_gt_b1",
+      "pass": true,
+      "b1": 0.6337670508896613,
+      "c2_pava": 0.649233271586899
+    },
+    {
+      "check": "c2_pava_cindex_ci_excludes_zero",
+      "pass": true,
+      "lo": 0.0068850714707573285,
+      "hi": 0.02434356636073455
+    },
+    {
+      "check": "holm_passes_pava_cindex",
+      "pass": true,
+      "holm_adj_p": 0.0
+    },
+    {
+      "check": "pava_stepwise_diff_machine_epsilon",
+      "pass": true,
+      "max_stepwise_fit_diff": 4.163336342344337e-17
+    },
+    {
+      "check": "sealed_holdout_not_opened",
+      "pass": true,
+      "holdout_opened": false
+    },
+    {
+      "check": "verdict_in_vocabulary",
+      "pass": true,
+      "verdict": "DEPLOY_WITH_RECALIBRATION_PAVA"
+    }
+  ],
+  "results": {
+    "b1_cindex": 0.6337670508896613,
+    "c2_pava_cindex": 0.649233271586899,
+    "c2_pava_brier": 0.05785808605268064,
+    "c2_pava_log_loss": 0.22868898366169751,
+    "c2_pava_ece": 0.007319149988521194,
+    "c2_pava_cal_slope": 0.544931564418003,
+    "c2_pava_vs_b1_cindex_diff": 0.015466220697237687
+  },
+  "verdict": "DEPLOY_WITH_RECALIBRATION_PAVA",
+  "decision": "DEPLOY_WITH_RECALIBRATION_PAVA",
+  "sealed_holdout_status": "SEALED \u2014 2026-05..2026-10 never opened",
+  "generated_at": "2026-12-10T11:05:07Z"
+}

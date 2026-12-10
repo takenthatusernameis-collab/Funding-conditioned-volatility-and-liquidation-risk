@@ -1,0 +1,43 @@
+{
+  "campaign_id": "FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z",
+  "session_id": "session_20261207T133351Z",
+  "session_utc": "20261207T133351Z",
+  "artifact_id": "fclr_risk07_calibrators_20261207T133351Z",
+  "generated_at": "2026-12-07T13:33:51Z",
+  "calibrators": {
+    "platt_logistic": {
+      "description": "Sigmoid calibration on logits: p_cal = 1/(1+exp(A*logit + B))",
+      "fit_function": "platt_logistic_fit",
+      "apply_function": "platt_logistic_apply",
+      "input_type": "logits (linear predictors)",
+      "parameters": ["A", "B"],
+      "training_scope": "train-only (development fold)",
+      "application_scope": "out-of-sample test forecasts only"
+    },
+    "pava_isotonic": {
+      "description": "Pool-adjacent-violators isotonic regression",
+      "fit_function": "pava_isotonic_fit",
+      "apply_function": "pava_isotonic_apply",
+      "input_type": "probabilities",
+      "parameters": ["cal_map"],
+      "training_scope": "train-only (development fold)",
+      "application_scope": "out-of-sample test forecasts only"
+    },
+    "base_rate_offset": {
+      "description": "Base-rate scaling: p_cal = p_raw * (train_event_rate / train_pred_mean)",
+      "fit_function": "base_rate_offset_fit",
+      "apply_function": "base_rate_offset_apply",
+      "input_type": "probabilities",
+      "parameters": ["factor"],
+      "training_scope": "train-only (development fold)",
+      "application_scope": "out-of-sample test forecasts only"
+    }
+  },
+  "metrics": {
+    "expected_calibration_error": "expected_calibration_error",
+    "calibration_slope_intercept": "calibration_slope_intercept"
+  },
+  "implementation": "numpy/stdlib only",
+  "no_external_dependencies": true,
+  "train_only_constraint": "All calibrators fitted exclusively on development train folds; applied to test folds only; no holdout or sealed-holdout access"
+}
