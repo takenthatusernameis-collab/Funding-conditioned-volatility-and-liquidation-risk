@@ -1,0 +1,57 @@
+{
+  "campaign_id": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "experiment_id": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "session_id": "session_20261210T110507Z",
+  "session_utc": "20261210T110507Z",
+  "artifact_id": "fclr_liq_risk_program_closure_synthesis_report_20261210T110507Z",
+  "generated_at": "2026-12-10T11:05:07Z",
+  "status": "COMPLETE",
+  "purpose": "Complete negative-results synthesis for the FCLR-LIQ-RISK program closure. Both repo-name halves; every arm, verdict, estimand. Outcome-blind; no new confirmatory claims.",
+  "repository_name": "Funding-conditioned-volatility-and-liquidation-risk",
+  "program_status": "CLOSED",
+  "closure_campaign": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "source_families": [
+    "ironflow_bulk / Hyperliquid perpetuals (336-coin dev panel 2025-05..2026-04; 342-coin universe; sealed holdout 2026-05..2026-10)",
+    "Binance public archive (5-symbol: BTCUSDT, ETHUSDT, BNBUSDT, SOLUSDT, XRPUSDT)"
+  ],
+  "terminal_discrimination": {
+    "arm": "FCLR-GAP-TRACKA-03 discrete-time liquidation hazard / C-index discrimination",
+    "verdict": "TERMINAL PROMOTED",
+    "cindex_ci_rel": "[+0.71%, +2.76%] excludes zero",
+    "relative_over_b1_rv_har": "+5.56%",
+    "holm": "passes",
+    "independent_recompute": "all_checks_match: true",
+    "sealed_holdout": "2026-05..2026-10 never opened"
+  },
+  "arms_half1_funding_conditioned_volatility": [
+    {"estimand": "next-24h realized-variance QLIKE forecast (broad 342-coin)", "verdict": "NOT_SUPPORTED", "note": "1.93% relative QLIKE improvement below frozen 2% materiality floor"},
+    {"estimand": "volatility stress / tail-exceedance classification (next-24h RV tail)", "verdict": "NOT_SUPPORTED", "note": "distinct outcome family; closed at broad scale"},
+    {"estimand": "signed jump / semivariance-asymmetry tail event", "verdict": "NOT_SUPPORTED", "note": "distinct outcome family; closed at broad scale"},
+    {"estimand": "Shek (2026) funding-extreme correction-time / correction-hazard vs RV regime", "verdict": "NOT_SUPPORTED at broad scale", "note": "distinct outcome family; not a re-run of mean QLIKE"}
+  ],
+  "arms_half2_liquidation_risk": [
+    {"estimand": "cross-sectional funding -> next-hour observed liquidation intensity", "verdict": "SUPPORTED_GENERALIZATION (terminal)", "note": "NOT_STABLE across blocks; materiality floor NOT MET; no rolling-holdout stability test"},
+    {"estimand": "liquidation-risk baseline recalibration C2 vs B1 (Brier/log-loss/ECE)", "verdict": "DEPLOY_WITH_RECALIBRATION_PAVA", "note": "PAVA recovers most but not all calibration degradation vs B1; C2 still worse than B1 on Brier/log-loss/ECE (CIs exclude zero) while retaining discrimination gain"},
+    {"estimand": "modeled breach-label / boundary-breach liquidation risk", "verdict": "NOT_SUPPORTED", "note": "track B exhausted on frozen panel"}
+  ],
+  "risk07_fast_result": {
+    "pooled_walk_forward_test_rows": 1395996,
+    "events": 84944,
+    "test_days": 327,
+    "usable_folds": 9,
+    "bootstrap_reps": 2000,
+    "metrics_b1": {"cindex": 0.633767, "brier": 0.056373, "log_loss": 0.225022, "ece": 0.003000, "cal_slope": 0.7703},
+    "metrics_c2_pava": {"cindex": 0.649233, "brier": 0.057858, "log_loss": 0.228689, "ece": 0.007319, "cal_slope": 0.5449},
+    "c2_pava_vs_b1_cindex_diff": "+0.0155 [+0.0069, +0.0243] (gain retained)",
+    "c2_pava_vs_b1_brier": "+0.00148 [+0.00122, +0.00172]",
+    "c2_pava_vs_b1_log_loss": "+0.00366 [+0.00251, +0.00477]",
+    "c2_pava_vs_b1_ece": "+0.00409 [+0.00210, +0.00600]",
+    "verdict": "DEPLOY_WITH_RECALIBRATION_PAVA",
+    "recompute_status": "PENDING closed by fclr_risk07_fast_recompute_20261210T110507Z (all_checks_match: true)"
+  },
+  "preserved_methods_finding": "Platt (A=1.000000, B=0.000000) and base-rate (factor=1.000000) fitted on in-sample train predictions are identity maps for an intercept logistic MLE (train pred mean = event rate 0.06002895 exactly on fold 9). Train-only calibration is a frozen-design flaw; only PAVA's remap is non-identity. Recorded as limitation; no OOF-rescue campaign (program closed).",
+  "fit_logistic_sign_bug": "Frozen fit_logistic had a sign bug (never computed the logistic MLE). Corrected estimator (beta + solve(+(X'WX), grad)) converges to valid MLE; do NOT revert. all_checks_match: true.",
+  "caveat_verbatim": "PAVA recovers most, not all, of the calibration degradation relative to B1; calibrated C2 remains marginally worse than B1 on Brier/log-loss/ECE (CIs exclude zero) while retaining the discrimination gain.",
+  "sealed_holdout_status": "SEALED — 2026-05..2026-10 never opened",
+  "closure_utc": "2026-12-10T11:05:07Z"
+}

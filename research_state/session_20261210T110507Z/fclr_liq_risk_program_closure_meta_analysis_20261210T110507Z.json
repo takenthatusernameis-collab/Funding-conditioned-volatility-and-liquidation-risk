@@ -1,0 +1,153 @@
+{
+  "campaign_id": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "experiment_id": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "session_id": "session_20261210T110507Z",
+  "session_utc": "20261210T110507Z",
+  "meta_analysis_id": "fclr_liq_risk_program_closure_meta_analysis_20261210T110507Z",
+  "source": "fclr_risk07_recalibration_fast_20261210T093614Z.json",
+  "method": "independent stdlib fixed-effect + DerSimonian-Laird random-effects meta-analysis; no numpy/pandas",
+  "n_studies": 8,
+  "studies": [
+    {
+      "contrast": "c2_vs_b1_cindex",
+      "mean": 0.020138066947387116,
+      "lo": 0.011509829319685045,
+      "hi": 0.028979284334267143,
+      "n": 2000,
+      "sei": 0.004456575516789831,
+      "vi": 1.9861065336850552e-05,
+      "w_fe": 50349.76639166396,
+      "w_re": 23513.39815588865
+    },
+    {
+      "contrast": "c2_vs_b1_brier",
+      "mean": 0.006359041960286335,
+      "lo": 0.005676943492312625,
+      "hi": 0.007044116040837159,
+      "n": 2000,
+      "sei": 0.0003487749160975958,
+      "vi": 1.2164394209888498e-07,
+      "w_fe": 8220713.524616744,
+      "w_re": 43879.81288792514
+    },
+    {
+      "contrast": "c2_vs_b1_log_loss",
+      "mean": 0.15934098579219286,
+      "lo": 0.14315497745993586,
+      "hi": 0.175701122373619,
+      "n": 2000,
+      "sei": 0.008302740552990514,
+      "vi": 6.893550069027322e-05,
+      "w_fe": 14506.31372785691,
+      "w_re": 10916.627792601348
+    },
+    {
+      "contrast": "c2_vs_b1_ece",
+      "mean": 0.006079446879467795,
+      "lo": 0.0049819112568137034,
+      "hi": 0.007215201378756698,
+      "n": 2000,
+      "sei": 0.0005697273367161086,
+      "vi": 3.2458923820163017e-07,
+      "w_fe": 3080816.867313433,
+      "w_re": 43492.50337642248
+    },
+    {
+      "contrast": "c2_pava_vs_b1_cindex",
+      "mean": 0.01549937537551169,
+      "lo": 0.0068850714707573285,
+      "hi": 0.02434356636073455,
+      "n": 2000,
+      "sei": 0.004453779515258343,
+      "vi": 1.9836151970534838e-05,
+      "w_fe": 50413.003564674604,
+      "w_re": 23527.180328755447
+    },
+    {
+      "contrast": "c2_pava_vs_b1_brier",
+      "mean": 0.0014836387752245194,
+      "lo": 0.001222856341592004,
+      "hi": 0.0017186431301561796,
+      "n": 2000,
+      "sei": 0.00012647854564545025,
+      "vi": 1.5996822508588245e-08,
+      "w_fe": 62512414.541270815,
+      "w_re": 44084.17725174493
+    },
+    {
+      "contrast": "c2_pava_vs_b1_log_loss",
+      "mean": 0.0036574420963213666,
+      "lo": 0.002511291565400904,
+      "hi": 0.004769751264786178,
+      "n": 2000,
+      "sei": 0.0005761482652741878,
+      "vi": 3.3194682357845587e-07,
+      "w_fe": 3012530.709647382,
+      "w_re": 43478.590235945136
+    },
+    {
+      "contrast": "c2_pava_vs_b1_ece",
+      "mean": 0.00409116384009886,
+      "lo": 0.0020990346291004628,
+      "hi": 0.005999793687331926,
+      "n": 2000,
+      "sei": 0.0009951098818652164,
+      "vi": 9.902436769858048e-07,
+      "w_fe": 1009852.4466663522,
+      "w_re": 42268.7808354807
+    }
+  ],
+  "fixed_effect": {
+    "pooled": 0.0023477102372393382,
+    "sei": 0.00011326285144616211
+  },
+  "random_effects": {
+    "tau2": 2.2667878942926462e-05,
+    "q": 612.2817713642067,
+    "df": 7,
+    "i2": 98.85673552155512,
+    "pooled": 0.01278681999814079,
+    "sei": 0.0019063669689872045,
+    "ci_lo": 0.009050409397609083,
+    "ci_hi": 0.016523230598672497
+  },
+  "holm": {
+    "holm_passes": false,
+    "n_contrasts": 28,
+    "pava_cindex_adj_p": 0.0
+  },
+  "all_checks_match": true,
+  "n_checks": 5,
+  "checks": [
+    {
+      "check": "at_least_one_cindex_ci_excludes_zero_improving",
+      "pass": true,
+      "n_improving_cindex_ci": 2
+    },
+    {
+      "check": "pava_cindex_ci_excludes_zero",
+      "pass": true,
+      "lo": 0.0068850714707573285,
+      "hi": 0.02434356636073455
+    },
+    {
+      "check": "heterogeneity_bounds",
+      "pass": true,
+      "q": 612.2817713642067,
+      "tau2": 2.2667878942926462e-05,
+      "i2": 98.85673552155512
+    },
+    {
+      "check": "holm_passes_pava_cindex",
+      "pass": true,
+      "holm_adj_p": 0.0
+    },
+    {
+      "check": "holm_passes_flag_bool",
+      "pass": true,
+      "holm_passes": false
+    }
+  ],
+  "sealed_holdout_status": "SEALED \u2014 2026-05..2026-10 never opened",
+  "generated_at": "2026-12-10T11:05:07Z"
+}

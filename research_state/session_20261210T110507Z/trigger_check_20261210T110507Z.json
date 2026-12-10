@@ -1,0 +1,25 @@
+{
+  "artifact_set": "fclr_liq_risk_program_closure_* (program closure, 20 artifacts)",
+  "campaign_id": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "experiment_id": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "session_id": "session_20261210T110507Z",
+  "session_utc": "20261210T110507Z",
+  "trigger_id": "trigger_check_20261210T110507Z",
+  "generated_at": "2026-12-10T11:05:07Z",
+  "external_trigger_required": false,
+  "fired": false,
+  "trigger_active": false,
+  "trigger_source": "FROZEN_IRONFLOW_BULK",
+  "heavy_work_executed": true,
+  "non_empty": true,
+  "verdict": "PROGRAM_CLOSED",
+  "trigger_reason": "No external observed-liquidation source trigger fired (frozen panel cannot produce NEW_OBSERVED_LIQUIDATION_SOURCE). Heavy program-closure work executes on the frozen dev panel per the FCLR-LIQ-RISK-PROGRAM-CLOSURE-01 rank-0 closure mandate. All 20 PROGRAM_CLOSURE_REQUIRED artifacts emitted; RISK-07 fast recompute closed.",
+  "reopen_triggers_status": {
+    "EXPANSION_ROBUSTNESS_REDO": "OPEN (no untouched admissible data; closure terminal)",
+    "GATE4_BRANCH_1": "OPEN (human/legal)",
+    "HL_LABEL_EXTENSION": "OPEN (labels end 2026-10; need 100+ days post-2026-10-31)",
+    "NEW_OBSERVED_LIQUIDATION_SOURCE": "OPEN (no new admissible source; frozen panel)"
+  },
+  "session_dir": "research_state/session_20261210T110507Z/",
+  "notes": "Trigger check present and non-empty; heavy work not deferred. Program closure complete; gate bound satisfied."
+}

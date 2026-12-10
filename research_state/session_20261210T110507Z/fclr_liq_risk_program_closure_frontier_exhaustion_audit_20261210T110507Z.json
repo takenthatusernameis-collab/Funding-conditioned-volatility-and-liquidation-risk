@@ -1,0 +1,35 @@
+{
+  "campaign_id": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "experiment_id": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "session_id": "session_20261210T110507Z",
+  "session_utc": "20261210T110507Z",
+  "artifact_id": "fclr_liq_risk_program_closure_frontier_exhaustion_audit_20261210T110507Z",
+  "generated_at": "2026-12-10T11:05:07Z",
+  "status": "COMPLETE",
+  "purpose": "Frontier exhaustion audit citing scripts/next_campaign_status.py output: no feasible 3-block design in ANY domain. Confirms the frozen-data frontier is exhausted for new confirmatory 3-block designs.",
+  "source": "scripts/next_campaign_status.py",
+  "command": "python3 scripts/next_campaign_status.py",
+  "status_line": "no feasible 3-block design in ANY domain",
+  "domains_audited": [
+    {"domain": "Binance 5-symbol contiguous kline frontier (mark+premium+index+funding)", "result": "exhausted; no contiguous run spans >= 127 days; ready months TOO SHORT"},
+    {"domain": "Binance 5-symbol disjoint 30-day block frontier", "result": "no feasible disjoint block (all test months infeasible: train months missing_or_unfunded)"},
+    {"domain": "Binance 5-symbol mark+funding-only block frontier (B0/B1/C1)", "result": "1 individually feasible month (2025-01); max mutually non-overlapping selection = 1 (need >= 3); BLOCKED_ON_DESIGN"},
+    {"domain": "Hyperliquid bulk (ironflow_bulk) candles+funding+OI+liquidations, 18 months", "result": "no untouched Hyperliquid region long enough for a 3-block design (2025-05-01..2025-05-24 span=24d TOO SHORT; rest consumed by sealed/terminal cells)"},
+    {"domain": "Hyperliquid extended frontier (candles+funding+observed-liq events)", "result": "no untouched contiguous region; extended Hyperliquid frontier exhausted"}
+  ],
+  "tested_windows_not_retested": [
+    "2024-07-23..2024-09-30 (FCLR-FWD-VOL-2024Q4-CROSS NOT_REPLICATED)",
+    "2024-10-02..2024-12-31 (FCLR-003 sealed NEGATIVE NOT_SUPPORTED)",
+    "2025-02-01..2025-05-31 (FCLR-FWD-VOL-2025-CROSS NOT_REPLICATED)",
+    "2026-05-01..2026-08-31 (FCLR-011 sealed PASS + FCLR-FWD-VOL-011-CONFIRM)",
+    "2026-08-03..2026-10-31 (FCLR-FWD-VOL-011-CONFIRM forward walk NOT_REPLICATED)",
+    "2025-07-23..2025-10-15 (FCLR-FWD-VOL-2025H2-CROSS NOT_REPLICATED)",
+    "2026-01-01..2026-04-01 (FCLR-FWD-VOL-2025Q1Q2-CROSS NOT_REPLICATED)",
+    "disjoint singletons 2024-06, 2025-06, 2025-11, 2025-12"
+  ],
+  "held_sealed": "ironflow_bulk sealed holdout 2026-05..2026-10 never opened; months >2026-04 never loaded.",
+  "min_design_days": 127,
+  "min_forward_design_days": 97,
+  "conclusion": "The frozen-data frontier is exhausted for new confirmatory 3-block designs in every admissible domain. No feasible 3-block design exists in ANY domain; program closure is the correct terminal action rather than further frontier search.",
+  "audit_utc": "2026-12-10T11:05:07Z"
+}

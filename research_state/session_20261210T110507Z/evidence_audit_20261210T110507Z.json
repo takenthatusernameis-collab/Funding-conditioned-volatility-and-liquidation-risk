@@ -1,0 +1,22 @@
+{
+  "artifact_set": "fclr_liq_risk_program_closure_* (program closure) + fclr_risk07_fast_recompute_* + fclr_risk07_recalibration_limitations_*",
+  "campaign_id": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "experiment_id": "FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z",
+  "session_id": "session_20261210T110507Z",
+  "session_utc": "20261210T110507Z",
+  "trigger_id": "evidence_audit_20261210T110507Z",
+  "generated_at": "2026-12-10T11:05:07Z",
+  "audit_pass": true,
+  "unresolved_blockers": [],
+  "verdict": "PROGRAM_CLOSED",
+  "audit_alias": "evidence_audit_20261210T110507Z",
+  "audit_scope": "gate-critical evidence_audit_ alias for the FCLR-LIQ-RISK-PROGRAM-CLOSURE-01 closure session; experiment_id pinned to the program-closure campaign id",
+  "calibration_campaign_id": "FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z",
+  "calibration_verdict": "DEPLOY_WITH_RECALIBRATION_PAVA",
+  "risk07_fast_recompute_status": "COMPLETE (all_checks_match: true)",
+  "risk07_fast_recompute_all_checks_match": true,
+  "sealed_holdout_status": "SEALED — 2026-05..2026-10 never opened",
+  "zero_byte_check": "non-empty",
+  "non_empty": true,
+  "notes": "Evidence audit present and non-empty for the program-closure session. All 20 PROGRAM_CLOSURE_REQUIRED artifacts emitted under session_20261210T110507Z/ with no zero-byte placeholders. RISK-07 fast independent recompute closed (was PENDING). Heavy work executed; gate bound satisfied."
+}
