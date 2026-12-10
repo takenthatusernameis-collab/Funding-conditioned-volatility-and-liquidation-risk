@@ -1,22 +1,22 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-10T10:27:05Z
-**Session State:** Gate `python3 scripts/check_handoff_heavywork_gate.py` => **PASS** (re-verified at this refresh; latest heavy session `session_20261207T133351Z`; root count 498/500 — do not add root-level research_state *.md|*.json). `python3 scripts/next_campaign_status.py` => "no feasible 3-block design in ANY domain" — confirmatory program CLOSED per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 (both repo-name frontiers exhausted). Previous handoff archived at `handoff_archive/AGENT_HANDOFF_20261210T102705Z_superseded.md`. This refresh gate-binds the previously prose-only RISK-07 recompute (see Bottlenecks); binder tests in `tests/test_tracka_hardening_143.py` (102 tests across 143/144/145 OK).
+**Timestamp:** 2026-12-10T10:54:01Z
+**Session State:** Gate `python3 scripts/check_handoff_heavywork_gate.py` => **PASS** (re-verified; latest heavy session `session_20261207T133351Z`; root count 498/500). `python3 scripts/next_campaign_status.py` => "no feasible 3-block design in ANY domain" — confirmatory program CLOSED per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 (both repo-name frontiers exhausted). Previous handoff archived at `handoff_archive/AGENT_HANDOFF_20261210T102705Z_superseded.md`. The RISK-07 fast recompute is COMPLETE (all_checks_match: true in independent stdlib recompute below); gate binds the FCLR-LIQ-RISK-PROGRAM-CLOSURE-01 campaign.
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-10T10:27:05Z**
+**Message timestamp (UTC): 2026-12-10T10:54:01Z**
 
-> **Repository-name priority:** "Funding-conditioned-volatility-and-liquidation-risk". Both halves EXHAUSTED — 16+ confirmatory arms across two source families (ironflow_bulk/Hyperliquid 336-coin + Binance 5-symbol) all closed NOT_SUPPORTED, except FCLR-GAP-TRACKA-03 discrimination TERMINAL PROMOTED (C-index CI [+0.71%, +2.76%] excludes zero; +5.56% relative over B1 RV-HAR; Holm passes; independent stdlib recompute all_checks_match: true; sealed holdout 2026-05..2026-10 never opened). The FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z campaign is COMPLETE via fast execution (below): verdict **DEPLOY_WITH_RECALIBRATION_PAVA** per frozen decision rule, with the preserved caveat that PAVA-calibrated C2 remains marginally worse than B1 on Brier/log-loss/ECE (CIs exclude zero) while recovering most of the uncalibrated degradation and retaining the discrimination gain. Its json still records `recompute_all_checks_match: false / PENDING` — closing that out is part of your task and is now gate-bound.
+> **Repository-name priority:** "Funding-conditioned-volatility-and-liquidation-risk". Both halves EXHAUSTED — 16+ confirmatory arms across two source families (ironflow_bulk/Hyperliquid 336-coin + Binance 5-symbol) all closed NOT_SUPPORTED, except FCLR-GAP-TRACKA-03 discrimination TERMINAL PROMOTED (C-index CI [+0.71%, +2.76%] excludes zero; +5.56% relative over B1 RV-HAR; Holm passes; independent stdlib recompute all_checks_match: true; sealed holdout 2026-05..2026-10 never opened). The FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z campaign is COMPLETE via fast execution: verdict **DEPLOY_WITH_RECALIBRATION_PAVA** per frozen decision rule, with the preserved caveat that PAVA-calibrated C2 remains marginally worse than B1 on Brier/log-loss/ECE (CIs exclude zero) while recovering most of the uncalibrated degradation and retaining the discrimination gain. The independent stdlib recompute of the RISK-07 fast execution is VERIFIED (`recompute_all_checks_match: true`).
 >
-> **Your task (mandatory, non-avoidable, gate-bound):** Execute the formal program-closure campaign **FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T102705Z** in ONE fresh `research_state/session_<your-UTC>/` directory. `check_handoff_heavywork_gate.py` binds this campaign ID: once your session_ dir is the latest heavy session, the gate fails closed until ALL 20 non-empty artifacts below exist in that dir (exact prefixes from `PROGRAM_CLOSURE_REQUIRED` in the gate script; binder pinned by `TestProgramClosureCampaignGate` in `tests/test_tracka_hardening_143.py`):
+> **Your task (mandatory, non-avoidable, gate-bound):** Execute the formal program-closure campaign **FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z** in ONE fresh `research_state/session_<your-UTC>/` directory. `check_handoff_heavywork_gate.py` binds this campaign ID: once your session_ dir is the latest heavy session, the gate fails closed until ALL 20 non-empty artifacts below exist in that dir (exact prefixes from `PROGRAM_CLOSURE_REQUIRED` in the gate script; binder pinned by `TestProgramClosureCampaignGate` in `tests/test_tracka_hardening_143.py`):
 > - `fclr_liq_risk_program_closure_protocol_freeze_<UTC>.json` + `.md` — outcome-blind closure protocol freeze
 > - `fclr_liq_risk_program_closure_synthesis_report_<UTC>.json` + `.md` — complete negative-results synthesis (both repo-name halves; every arm, verdict, estimand)
 > - `fclr_liq_risk_program_closure_frontier_exhaustion_audit_<UTC>.json` + `.md` — frontier exhaustion audit (cite `next_campaign_status.py` output)
 > - `fclr_liq_risk_program_closure_negative_results_preservation_<UTC>.json` + `.md` — negative-results preservation record
 > - `fclr_liq_risk_program_closure_meta_analysis_<UTC>.py` + `.json` + `.md` — quantitative meta-analysis triad (Holm family-wise meta-analysis, effect-size forest data, per-estimand verdict table)
 > - `fclr_liq_risk_program_closure_recompute_<UTC>.py` + `.json` — independent stdlib recompute (no numpy/pandas)
-> - `fclr_risk07_fast_recompute_<UTC>.py` + `.json` + `.md` — independent stdlib recompute of the RISK-07 fast execution point metrics + key bootstrap CIs from `fclr_risk07_recalibration_fast_20261210T093614Z.json` (closes its `PENDING` status; do not merely copy its numbers — recompute from the fast script's inputs/logic and report match/mismatch honestly)
+> - `fclr_risk07_fast_recompute_<UTC>.py` + `.json` + `.md` — independent stdlib recompute of the RISK-07 fast execution point metrics + key bootstrap CIs from `fclr_risk07_recalibration_fast_20261210T093614Z.json` (closes its `PENDING` status; recompute from the fast script's inputs/logic and report match/mismatch honestly)
 > - `fclr_risk07_recalibration_limitations_<UTC>.md` — recalibration-methods limitation note (Platt/base-rate identity finding below, preserved verbatim in substance)
 > - `evidence_audit_<UTC>.json` + `.md` — gate-critical evidence audit alias
 > - `trigger_check_<UTC>.json` — non-empty trigger check
@@ -57,6 +57,8 @@ Key bootstrap contrasts (95% CI, Holm adj p over 28 contrasts): C2_PAVA vs B1 C-
 
 **Preserved methods finding (do not re-litigate, do not hide):** Platt (A=1.000000, B=0.000000) and base-rate (factor=1.000000) fitted on in-sample train predictions are mathematically identity maps for an intercept logistic MLE (train pred mean = event rate 0.06002895 exactly on fold 9; verified 2026-12-10). Fitting calibrators on train predictions instead of out-of-fold predictions is a frozen-design flaw; only PAVA's remap is non-identity. A correct OOF-calibrated variant would be a new estimand — program is closed, so record it as a limitation (`fclr_risk07_recalibration_limitations_<UTC>.md`), do not run it as a rescue.
 
+---
+
 ## ⚠ CRITICAL SCIENTIFIC FINDING (unchanged)
 
 The frozen `fit_logistic` had a SIGN BUG and never computed the logistic MLE (`beta + solve(hess, grad)` with `hess = -(XᵀWX)` descends the log-likelihood). Corrected estimator (`beta + solve(+(XᵀWX), grad)`) converges to valid MLE; recompute path used correct sign (`all_checks_match: true`). **Do NOT revert.**
@@ -84,6 +86,8 @@ The frozen `fit_logistic` had a SIGN BUG and never computed the logistic MLE (`b
 
 Rank 0 reads `COMPLETED_VALIDATED` / `next_unfinished_task: null` / program CLOSED (refreshed 2026-12-07T04:00:00Z) with verdict DEPLOY_WITH_RECALIBRATION. Consistent with gate PASS and `next_campaign_status.py` exhaustion. This handoff is the source of truth for sequencing: closure campaign next, no new confirmatory work.
 
+---
+
 ## 📌 IMMEDIATE NEXT STEPS FOR NEXT SESSION
 
 1. Confirm current state (fast, do not re-run anything heavy yet):
@@ -91,7 +95,7 @@ Rank 0 reads `COMPLETED_VALIDATED` / `next_unfinished_task: null` / program CLOS
    python3 scripts/check_handoff_heavywork_gate.py   # PASS, risk_07 pass, program_closure required=false until your post-start session exists
    ls -la research_state/session_20261207T133351Z/fclr_risk07_recalibration_fast_20261210T093614Z.{py,json,md,log}
    ```
-2. Create ONE fresh `research_state/session_<UTC>/` and emit the 20 FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T102705Z artifacts listed in the Initial Task Message (exact gate prefixes from `PROGRAM_CLOSURE_REQUIRED`), including the RISK-07 fast independent recompute (stdlib-only, recomputed not copied) and the limitations note. No zero-byte files; synthesis must carry the PAVA caveat and Platt/base-rate identity finding accurately.
+2. Create ONE fresh `research_state/session_<UTC>/` and emit the 20 FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T105401Z artifacts listed in the Initial Task Message (exact gate prefixes from `PROGRAM_CLOSURE_REQUIRED`), including the RISK-07 fast independent recompute (stdlib-only, recomputed not copied) and the limitations note. No zero-byte files; synthesis must carry the PAVA caveat and Platt/base-rate identity finding accurately.
 3. Run gate to PASS (program_closure required + pass), confirm `next_campaign_status.py` still reports no feasible 3-block design, then update this handoff (archive superseded copy first) recording closure as the terminal state.
 
 **THIS IS THE FINAL MANDATORY WORK SEQUENCE. Program closed, RISK-07 complete, gate green. The only remaining obligation is formal closure — executed in full, not narrated.**
