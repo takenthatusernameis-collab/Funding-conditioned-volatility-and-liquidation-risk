@@ -1,11 +1,11 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-10T08:53:14Z
+**Timestamp:** 2026-12-10T09:08:59Z
 **Session State:** Program CLOSED_TERMINAL per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 (both repo-name frontiers exhausted). Gate `python3 scripts/check_handoff_heavywork_gate.py` => **FAIL** (RISK_07_ARTIFACTS_MISSING: `fclr_risk07_recalibration_<UTC>.json`, `fclr_risk07_recalibration_<UTC>.md`). The recalibration script `fclr_risk07_recalibration_20261207T133351Z.py` exists in `research_state/session_20261207T133351Z/` and **IS CURRENTLY RUNNING** (PID 5918 started 08:05Z, ~54 min elapsed at 100% CPU). `python3 scripts/next_campaign_status.py` => "no feasible 3-block design in ANY domain" — program CLOSED. Root count: 498/500 (at cap — do not add root-level research_state *.md|*.json).
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-10T08:53:14Z**
+**Message timestamp (UTC): 2026-12-10T09:08:59Z**
 
 > **Repository-name priority:** "Funding-conditioned-volatility-and-liquidation-risk". Both halves EXHAUSTED — 16+ confirmatory arms across two source families (ironflow_bulk/Hyperliquid 342-coin + Binance 5-symbol) all closed NOT_SUPPORTED per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01. The FCLR-GAP-TRACKA-03 discrimination campaign is TERMINAL PROMOTED (C-index CI [+0.71%, +2.76%] excludes zero; +5.56% relative gain over B1 RV-HAR; Holm passes; independent stdlib recompute all_checks_match: true; 336 coins; 10 blocks; 2000-rep bootstrap; sealed holdout 2026-05..2026-10 never opened). The mandatory follow-up FCLR-GAP-TRACKA-03-CALIBRATION-DECISION verdict is **DEPLOY_WITH_RECALIBRATION** (C2 calibration degrades vs B1: log-loss 0.225→0.343, Brier 0.056→0.061, ECE 0.015→0.035; discrimination improves).
 >
