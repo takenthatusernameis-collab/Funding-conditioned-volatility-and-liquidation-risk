@@ -1,0 +1,19 @@
+PAVA fixture validation vs frozen impl: {'trials': 6, 'max_stepwise_fit_diff_vs_frozen_impl': 4.163336342344337e-17, 'max_interp_apply_diff_vs_frozen_impl': 0.0067013326056050565, 'note': 'Stepwise isotonic fits identical; interp knots may differ at exact-tie block boundaries (frozen impl merges ties via rounded means).'}
+Building panel (dev 2025-06..2026-04, sealed months asserted out)...
+Panel rows=1671494 coins=336 range=2025-06-08 00:00:00+00:00..2026-04-30 23:00:00+00:00 event_rate=0.060675 elapsed=3s
+Folds=10 test_rows=[122482, 123755, 122993, 125955, 131294, 140083, 156809, 183380, 202266, 209461] train_rows=[0, 122482, 254450, 385532, 519789, 659720, 808584, 975340, 1169556, 1385115]
+Running walk-forward folds with train-only calibration (fast PAVA)...
+OOS pooled rows=1395996 events=84944 elapsed=11s
+Test days=327
+Building day-pair concordance matrices...
+Day-pair matrices built elapsed=22s
+b1: C=0.633767 Brier=0.056373 LL=0.225022 ECE=0.003000 CalSlope=0.7703
+c2: C=0.653866 Brier=0.062741 LL=0.384586 ECE=0.009053 CalSlope=0.0199
+c2_platt: C=0.653866 Brier=0.062741 LL=0.384586 ECE=0.009053 CalSlope=0.0199
+c2_pava: C=0.649233 Brier=0.057858 LL=0.228689 ECE=0.007319 CalSlope=0.5449
+c2_base_rate: C=0.653866 Brier=0.062741 LL=0.384586 ECE=0.009053 CalSlope=0.0199
+Reference diffs (fast minus terminal calib_eval): {'b1': {'cindex': 0.006705050889661335, 'log_loss': -0.00022413260292664106, 'brier': 0.00016564644560570357, 'ece': -0.011799855597774737}, 'c2': {'cindex': -0.008029560167262306, 'log_loss': 0.041455938908952605, 'brier': 0.0018519666828573506, 'ece': -0.02614733066115467}}
+Running 2000-rep day-weighted bootstrap over fixed OOS predictions...
+Bootstrap done elapsed=25s
+Decision: DEPLOY_WITH_RECALIBRATION_PAVA best=pava preserved={'platt': True, 'pava': True, 'base_rate': True} holm_passes=False
+Wrote /home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/session_20261207T133351Z/fclr_risk07_recalibration_fast_20261210T093614Z.json and /home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/session_20261207T133351Z/fclr_risk07_recalibration_fast_20261210T093614Z.md elapsed=25s

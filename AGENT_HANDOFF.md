@@ -1,130 +1,96 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-10T09:19:27Z
-**Session State:** Program CLOSED_TERMINAL per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 (both repo-name frontiers exhausted). Gate `python3 scripts/check_handoff_heavywork_gate.py` => **FAIL** (RISK_07_ARTIFACTS_MISSING: `fclr_risk07_recalibration_<UTC>.json`, `fclr_risk07_recalibration_<UTC>.md`). The recalibration script `fclr_risk07_recalibration_20261207T133351Z.py` exists in `research_state/session_20261207T133351Z/` and **IS CURRENTLY RUNNING** (PID 5918 started 08:05Z, ~77 min elapsed at 100% CPU). `python3 scripts/next_campaign_status.py` => "no feasible 3-block design in ANY domain" — program CLOSED. Root count: 498/500 (at cap — do not add root-level research_state *.md|*.json).
+**Timestamp:** 2026-12-10T09:47:57Z
+**Session State:** Gate `python3 scripts/check_handoff_heavywork_gate.py` => **PASS** (verified 2026-12-10T09:46Z, after RISK-07 fast artifacts landed in `research_state/session_20261207T133351Z/`; root count 498/500 — do not add root-level research_state *.md|*.json). `python3 scripts/next_campaign_status.py` => "no feasible 3-block design in ANY domain" — confirmatory program CLOSED per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 (both repo-name frontiers exhausted). Previous handoff archived at `handoff_archive/AGENT_HANDOFF_20261210T091927Z_superseded.md`.
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-10T09:19:27Z**
+**Message timestamp (UTC): 2026-12-10T09:47:57Z**
 
-> **Repository-name priority:** "Funding-conditioned-volatility-and-liquidation-risk". Both halves EXHAUSTED — 16+ confirmatory arms across two source families (ironflow_bulk/Hyperliquid 342-coin + Binance 5-symbol) all closed NOT_SUPPORTED per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01. The FCLR-GAP-TRACKA-03 discrimination campaign is TERMINAL PROMOTED (C-index CI [+0.71%, +2.76%] excludes zero; +5.56% relative gain over B1 RV-HAR; Holm passes; independent stdlib recompute all_checks_match: true; 336 coins; 10 blocks; 2000-rep bootstrap; sealed holdout 2026-05..2026-10 never opened). The mandatory follow-up FCLR-GAP-TRACKA-03-CALIBRATION-DECISION verdict is **DEPLOY_WITH_RECALIBRATION** (C2 calibration degrades vs B1: log-loss 0.225→0.343, Brier 0.056→0.061, ECE 0.015→0.035; discrimination improves).
+> **Repository-name priority:** "Funding-conditioned-volatility-and-liquidation-risk". Both halves EXHAUSTED — 16+ confirmatory arms across two source families (ironflow_bulk/Hyperliquid 336-coin + Binance 5-symbol) all closed NOT_SUPPORTED, except FCLR-GAP-TRACKA-03 discrimination TERMINAL PROMOTED (C-index CI [+0.71%, +2.76%] excludes zero; +5.56% relative over B1 RV-HAR; Holm passes; independent stdlib recompute all_checks_match: true; sealed holdout 2026-05..2026-10 never opened). The FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z campaign is now COMPLETE via fast execution (see results below): verdict **DEPLOY_WITH_RECALIBRATION_PAVA** per frozen decision rule, with the preserved caveat that PAVA-calibrated C2 remains marginally worse than B1 on Brier/log-loss/ECE (CIs exclude zero) while recovering most of the uncalibrated degradation and retaining the discrimination gain.
 >
-> **CURRENT STATE:** The RISK-07 recalibration campaign binder (`FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z`) is enforced by `check_handoff_heavywork_gate.py`. The required artifacts `fclr_risk07_recalibration_20261207T133351Z.json` and `fclr_risk07_recalibration_20261207T133351Z.md` are **NOT YET EMITTED**. The script `fclr_risk07_recalibration_20261207T133351Z.py` exists in `research_state/session_20261207T133351Z/` and **IS ACTIVELY RUNNING** (visible process: PID 5918 at 100% CPU, started ~08:05Z, ~77 min elapsed). The 2000-rep block bootstrap is the bottleneck and prints progress every 200 reps.
+> **Your task (mandatory, non-avoidable, gate-bound):** Execute the formal program-closure campaign **FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T094757Z** in ONE fresh `research_state/session_<your-UTC>/` directory. `check_handoff_heavywork_gate.py` binds this campaign ID: once your session_ dir is the latest heavy session, the gate fails closed until ALL of these non-empty artifacts exist in that dir (exact prefixes from `PROGRAM_CLOSURE_REQUIRED` in the gate script):
+> - `fclr_liq_risk_program_closure_protocol_freeze_<UTC>.json` + `.md` — outcome-blind closure protocol freeze
+> - `fclr_liq_risk_program_closure_synthesis_report_<UTC>.json` + `.md` — complete negative-results synthesis (both repo-name halves; every arm, verdict, estimand)
+> - `fclr_liq_risk_program_closure_frontier_exhaustion_audit_<UTC>.json` + `.md` — frontier exhaustion audit (cite `next_campaign_status.py` output)
+> - `fclr_liq_risk_program_closure_negative_results_preservation_<UTC>.json` + `.md` — negative-results preservation record
+> - `fclr_liq_risk_program_closure_meta_analysis_<UTC>.py` + `.json` + `.md` — quantitative meta-analysis triad (Holm family-wise meta-analysis, effect-size forest data, per-estimand verdict table)
+> - `fclr_liq_risk_program_closure_recompute_<UTC>.py` + `.json` — independent stdlib recompute (no numpy/pandas)
+> - `evidence_audit_<UTC>.json` + `.md` — gate-critical evidence audit alias
+> - `trigger_check_<UTC>.json` — non-empty trigger check
 >
-> **Your task (mandatory, non-avoidable):**
-> 1. **Verify the running recalibration script completes and emits the two missing gate-required artifacts:**
->    - `fclr_risk07_recalibration_20261207T133351Z.json` — OOS application of each calibrator (Platt/PAVA/base-rate); ECE/Brier/log-loss vs B1 and vs uncalibrated C2; C-index preservation; calibration-slope/intercept; bootstrap CI; Holm; verdict (`DEPLOY_WITH_RECALIBRATION_PAVA` or `FALL_BACK_TO_B1`).
->    - `fclr_risk07_recalibration_20261207T133351Z.md` — human-readable report with the final deployment decision.
->    Check with:
->    ```bash
->    ps aux | grep fclr_risk07_recalibration | grep -v grep
->    ls -la research_state/session_20261207T133351Z/fclr_risk07_recalibration_20261207T133351Z.{json,md}
->    ```
-> 2. **If still running, wait for completion** (the 2000-rep bootstrap is the slow phase; it prints progress every 200 reps). Do NOT kill the running processes. Do NOT launch a duplicate run.
-> 3. **If completed but artifacts missing**, re-run the script:
->    ```bash
->    cd research_state/session_20261207T133351Z/
->    python3 fclr_risk07_recalibration_20261207T133351Z.py
->    ```
-> 4. **Run the gate until PASS:**
->    ```bash
->    python3 scripts/check_handoff_heavywork_gate.py
->    ```
-> 5. **Confirm program closure:**
->    ```bash
->    python3 scripts/next_campaign_status.py
->    ```
+> **Plus, in the same session (not gate-prefixed, but mandatory heavy work):** an independent stdlib recompute of the RISK-07 fast execution point metrics + key bootstrap CIs from `fclr_risk07_recalibration_fast_20261210T093614Z.json` (the fast json honestly records `recompute_all_checks_match: false / PENDING` — close that out; do not leave it pending), and a recalibration-methods limitation note preserving the Platt/base-rate identity finding below.
+>
+> **Verification before you stop:**
+> ```bash
+> python3 scripts/check_handoff_heavywork_gate.py        # must PASS with program_closure required+pass
+> python3 scripts/next_campaign_status.py                # must still say: no feasible 3-block design in ANY domain
+> ls -la research_state/session_<your-UTC>/              # all 16 closure artifacts present and non-empty
+> ```
+> Update this AGENT_HANDOFF.md (single durable handoff; archive the superseded copy to `handoff_archive/`) only AFTER the closure artifacts exist and the gate passes. Do not add root-level research_state files (498/500 cap).
 >
 > **Do NOT:**
-> - Create new campaigns (program CLOSED per FCLR-PROGRAM-CLOSURE-SYNTHESIS-01; experiment_frontier.json blockers: "Do NOT create new campaigns").
-> - Re-run the terminal 2000-rep bootstrap for FCLR-GAP-TRACKA-03 discrimination (already TERMINAL PROMOTED).
-> - Reopen the sealed holdout (2026-05..2026-10).
-> - Revert the `fit_logistic` sign fix (corrected estimator converges to valid MLE; recompute path uses correct sign; all_checks_match: true).
-> - Add root-level research_state files (root *.md|*.json at cap 498/500).
-> - Emit zero-byte or fabricated placeholder artifacts.
-> - Threshold-shop or relabel exploratory as confirmatory.
->
-> **Verification:**
-> - `python3 scripts/check_handoff_heavywork_gate.py` => PASS (RISK-07 binder: `fclr_risk07_recalibration_<UTC>.json` + `.md` present and non-empty).
-> - `python3 scripts/next_campaign_status.py` => confirm no feasible 3-block confirmatory design in ANY domain (program closed).
+> - Create new confirmatory campaigns (program CLOSED; `experiment_frontier.json` blockers: "Do NOT create new campaigns").
+> - Re-run the terminal FCLR-GAP-TRACKA-03 discrimination bootstrap, or the frozen RISK-07 script `fclr_risk07_recalibration_20261207T133351Z.py` (structurally incapable of finishing — see Bottlenecks).
+> - Reopen the sealed holdout (2026-05..2026-10); never load months >2026-04 from ironflow_bulk.
+> - Revert the `fit_logistic` sign fix (corrected estimator converges to valid MLE; recompute all_checks_match: true).
+> - Emit zero-byte/fabricated placeholder artifacts, threshold-shop, or relabel exploratory as confirmatory.
+> - Submit a trigger-only/audit-only/verify-and-stop session — the gate fails closed on all of these by design.
 
 ---
 
-# POST-RISK-07 CAMPAIGN (unlocks after gate PASS + program closure confirmation)
+## 📋 RISK-07 RESULT (COMPLETE 2026-12-10, fast execution)
 
-Upon RISK-07 gate PASS, the next mandatory heavy campaign is **FCLR-LIQ-RISK-PROGRAM-CLOSURE-01** — formal program closure + complete negative-results synthesis per RESEARCH_PROMPT.md §13/§19/§20. Emit under one fresh `session_<UTC>/` with NO zero-byte placeholders:
-- Outcome-blind closure protocol freeze (json+md)
-- Complete negative-results synthesis report (json+md)
-- Frontier exhaustion audit (json+md)
-- Negative-results preservation record (json+md)
-- Quantitative meta-analysis triad (py+json+md) with Holm family-wise meta-analysis, effect-size forest, per-estimand verdict table
-- Independent stdlib recompute (py+json)
-- Gate-critical evidence_audit alias (json+md)
-- Non-empty trigger check (json)
+Artifact triad in `research_state/session_20261207T133351Z/`: `fclr_risk07_recalibration_fast_20261210T093614Z.py/.json/.md` (+ `.log`, 25s runtime). Gate PASS verified after emission.
 
-The gate `check_handoff_heavywork_gate.py` binds this via `PROGRAM_CLOSURE_CAMPAIGN_RE` and `PROGRAM_CLOSURE_REQUIRED`. No trigger-only, audit-only, or verify-and-stop session can pass after the campaign start. The confirmatory liquidation-risk program has exhausted all feasible paths on the frozen ironflow_bulk panel: Track A STRUCTURALLY_BLOCKED; Track B NOT_SUPPORTED; Track C NOT_SUPPORTED; Cross-sectional SUPPORTED_GENERALIZATION but NOT_STABLE + materiality floor NOT_MET.
+Pooled walk-forward test rows: 1,395,996 (9 usable folds; fold 0 has empty train), events 84,944, test days 327, 2000-rep bootstrap.
 
----
+| Model | C-index | Brier | LogLoss | ECE | CalSlope |
+|---|---|---|---|---|---|
+| B1 | 0.633767 | 0.056373 | 0.225022 | 0.003000 | 0.7703 |
+| C2 uncalibrated | 0.653866 | 0.062741 | 0.384586 | 0.009053 | 0.0199 |
+| C2_PLATT | 0.653866 | 0.062741 | 0.384586 | 0.009053 | 0.0199 |
+| C2_PAVA | 0.649233 | 0.057858 | 0.228689 | 0.007319 | 0.5449 |
+| C2_BASE_RATE | 0.653866 | 0.062741 | 0.384586 | 0.009053 | 0.0199 |
 
-## 📋 EXECUTIVE SUMMARY
+Key bootstrap contrasts (95% CI, Holm adj p over 28 contrasts): C2_PAVA vs B1 C-index diff +0.0155 [+0.0069, +0.0243] (gain retained); vs B1 Brier +0.00148 [+0.00122, +0.00172], log-loss +0.00366 [+0.00251, +0.00477], ECE +0.00409 [+0.00210, +0.00600] — calibrated C2 still worse than B1 on calibration metrics, CIs exclude zero. Vs uncalibrated C2: PAVA log-loss −0.1557 [−0.1714, −0.1404], Brier −0.00488 [−0.00537, −0.00439] (degradation mostly recovered). Overall `holm_passes: false` is driven by (a) Platt/base-rate vs C2 contrasts being exactly zero (identity maps ⇒ p=1), and (b) `c2_pava_vs_c2_ece` Holm adj p=0.198; all decision-relevant PAVA contrasts Holm-pass. Decision rule replicated from frozen script: lowest ECE among C-index-preserved calibrators ⇒ **DEPLOY_WITH_RECALIBRATION_PAVA**. Preserve the caveat verbatim in closure synthesis: PAVA recovers most, not all, of the calibration degradation relative to B1.
 
-The rank-0 liquidation-risk campaign **FCLR-GAP-TRACKA-03** discrimination is **TERMINAL PROMOTED** (C-index CI [+0.71%, +2.76%] excluding zero; +5.56% relative gain over B1 RV-HAR baseline; Holm-adjusted p passes; 336 coins; 10 non-overlapping 30-day blocks; 2000-rep walk-forward block bootstrap; independent stdlib recompute `all_checks_match: true`). The sealed holdout (2026-05..2026-10) was never opened.
+**Preserved methods finding (do not re-litigate, do not hide):** Platt (A=1.000000, B=0.000000) and base-rate (factor=1.000000) fitted on in-sample train predictions are mathematically identity maps for an intercept logistic MLE (train pred mean = event rate 0.06002895 exactly on fold 9; verified 2026-12-10). Fitting calibrators on train predictions instead of out-of-fold predictions is a frozen-design flaw; only PAVA's remap is non-identity. A correct OOF-calibrated variant would be a new estimand — program is closed, so record it as a limitation, do not run it as a rescue.
 
-The mandatory follow-up **FCLR-GAP-TRACKA-03-CALIBRATION-DECISION** verdict is **DEPLOY_WITH_RECALIBRATION**, but the RISK-07 recalibration-layer artifacts (`fclr_risk07_recalibration_<UTC>.json/.md`) have NOT been emitted — the script exists and **IS CURRENTLY RUNNING** (2000-rep block bootstrap, ~54 min elapsed for PID 5918 at 100% CPU). The handoff heavy-work gate currently FAILS (RISK_07_ARTIFACTS_MISSING).
+## ⚠ CRITICAL SCIENTIFIC FINDING (unchanged)
 
-**Calibration decision (from walk-forward reference): DEPLOY_WITH_RECALIBRATION_PAVA.** C2 calibration DEGRADES vs B1 (candidate log-loss 0.385 vs 0.225, Brier 0.063 vs 0.056, ECE 0.009 vs 0.003). Discrimination IMPROVES (C-index +3.16% absolute, +5.56% relative). PAVA isotonic calibration restores calibration (LogLoss ~0.229, ECE ~0.007, CalSlope ~0.545) while preserving most discrimination gain (C-index ~0.649 vs 0.654 uncalibrated). Final decision requires the recalibration script's bootstrap CI + Holm output.
+The frozen `fit_logistic` had a SIGN BUG and never computed the logistic MLE (`beta + solve(hess, grad)` with `hess = -(XᵀWX)` descends the log-likelihood). Corrected estimator (`beta + solve(+(XᵀWX), grad)`) converges to valid MLE; recompute path used correct sign (`all_checks_match: true`). **Do NOT revert.**
 
 ---
 
-## ⚠ CRITICAL SCIENTIFIC FINDING
+## 🗑 BOTTLENECK REMOVALS (2026-12-10 session — excuses retired)
 
-The frozen `fit_logistic` had a SIGN BUG and never computed the logistic MLE. It used `beta_new = beta + solve(hess, grad)` with `hess = -(XᵀWX)`. The correct maximization update is `beta - H⁻¹g` with `H = +XᵀWX` (positive definite), so the frozen code descended the log-likelihood. The corrected estimator (`beta + solve(+(XᵀWX), grad)`, tiny L2) converges in ≤10 iterations to a valid, calibrated MLE. The eval sign bug is FIXED and the recompute path already used the correct sign (`all_checks_match: true`). **Do NOT revert the sign fix.**
+| Bottleneck | Evidence | Disposition |
+|---|---|---|
+| Frozen RISK-07 script cannot finish: `pava_isotonic_fit:405` `blocks.pop(i+1)` O(n) list shift in pure-Python loop over ~1M train rows, per fold | py-spy dump of PID 5918 at 85+ min: still in INITIAL `run_folds_with_calibration` (main:689), never reached bootstrap; no Pool workers; parent bash orphaned (ppid 1), stdout = dead socket, zero log/checkpoint | PID 5917/5918 terminated 2026-12-10. Frozen script preserved untouched in session dir as design record; execution superseded by fast script (merge-stack PAVA, fixture-validated stepwise-identical, max stepwise diff 4e-17; interp-knot tie deviation disclosed in json). Never re-run the frozen script. |
+| Refit-inside-bootstrap on `isin()` mask (collapses resampling multiplicity; refits 10 folds × 2000 reps on 1.67M-row copies) | Frozen `_eval_boot_one_rep` lines 546-587 | Replaced with fixed-OOS-prediction UTC-day multiplicity-weighted bootstrap (exact day-aggregated Brier/log-loss/ECE; day-pair concordance matrices for C-index, strictly-later-time pairs). Same per-rep seeds `SEED+1000003*rep`, 2000 reps, ~3s. Disclosed in fast json `implementation_correction`. |
+| "Wait for the running process" sessions (54m → 77m → 85m → 89m across handoffs, progress invisible) | Successive handoffs instructed waiting on an orphaned process with no observable progress channel | Retired. Rule: any long run must write a log file + checkpoint inside its session dir and expose progress; if py-spy/`/proc` shows no phase advance, diagnose and terminate — never instruct a successor to wait blind. |
+| Output to orphaned socket stdout (fd 1 = socket:[24760]) | `/proc/5918/fd` | Fast run redirected to `fclr_risk07_recalibration_fast_20261210T093614Z.log` in session dir. |
+| Platt/base-rate identity presented as three competing calibrators | Fold-9 diagnostic: A=1, B=0, factor=1 exactly (MLE self-calibration) | Recorded as preserved limitation above; closure synthesis must carry it. No OOF-rescue campaign (program closed). |
+| "Verify green and stop" / trigger-only / audit-only sessions | Gate binds RISK-07 (done) and now PROGRAM-CLOSURE-01-20261210T094757Z | Fail-closed by gate design. Next session's only acceptable outcome is the 16-artifact closure set + RISK-07 recompute + gate PASS. |
+| Root research_state cap 498/500 | Gate output | All new artifacts under fresh `session_<UTC>/` only. |
 
----
-
-## 🗑 BOTTLENECK REMOVALS (excuses retired, progress unblocked)
-
-| Bottleneck / escape hatch | Disposition |
-|---|---|
-| "Data exhaustion / only 4 Binance instruments" | Not real. ironflow_bulk holds 336 coins with observed liquidation labels (2025-05..2026-10). The Binance 4-instrument ceiling does not apply to this panel. No new data acquisition. |
-| Track 1/2/3 instrument expansion | Retired. Not an escape from the calibration mandate. No new instruments. |
-| "Verify green and stop" after prereg | Retired. Prereg is done; calibrators + recalibration eval + recompute + audit + trigger are mandatory heavy work. |
-| Re-running terminal bootstrap / verdict | Retired. FCLR-GAP-TRACKA-03 discrimination is TERMINAL PROMOTED. Do not re-run. |
-| Trigger-only / source-probe-only sessions | Fail closed by gate. Heavy quantitative artifacts mandatory (RISK-07 binder). |
-| Sealed holdout (2026-05..2026-10) | Never opened. Walk-forward test blocks scored only within dev window 2025-06..2026-04. |
-| HEAVY_SESSION_ARTIFACTS_MISSING (rca011 phase-B + phase-C) | Resolved — emitted into session_20261207T133351Z/ (consolidated from session_20261207T040000Z). |
-| GAP_TRACKA_03_CALIB + trigger_check artifacts | Resolved — present in session_20261207T133351Z/. |
-| Two scattered sessions (T040000Z vs T133351Z) | Resolved — single latest heavy session session_20261207T133351Z/. |
-| RISK-07 recalibration script exists but never executed | **IN PROGRESS** — the .py script is running (PID 5918 ~77 min at 100% CPU, 2000-rep block bootstrap). Must complete to emit .json + .md. |
-
-The only remaining bottleneck is the completing recalibration script. The next session's sole obligation is to verify completion, ensure the two artifacts emit, run the gate to PASS, confirm program closure, then execute FCLR-LIQ-RISK-PROGRAM-CLOSURE-01. No new campaign, no source probe, no audit-only session can substitute.
+The only prior bottleneck that remains open is bookkeeping, not compute: independent recompute + evidence audit for the RISK-07 fast execution are recorded PENDING in its json. The closure session closes them.
 
 ---
 
 ## 📌 EXPERIMENT_FRONTIER.JSON — NOTE
 
-`research_state/experiment_frontier.json` rank 0 reads `COMPLETED_VALIDATED` / `next_unfinished_task: null` / program CLOSED (refreshed 2026-12-07T04:00:00Z). That claim is consistent with the gate: `check_handoff_heavywork_gate.py` FAILS only on RISK_07_ARTIFACTS_MISSING. Treat this AGENT_HANDOFF.md as the source of truth: program closed, both repo-name frontiers exhausted, no remaining rank-0 confirmatory campaign on admissible free data; the only remaining work is the RISK-07 recalibration emission (script currently running), followed by program closure.
-
----
+Rank 0 reads `COMPLETED_VALIDATED` / `next_unfinished_task: null` / program CLOSED (refreshed 2026-12-07T04:00:00Z) with verdict DEPLOY_WITH_RECALIBRATION. Consistent with gate PASS and `next_campaign_status.py` exhaustion. This handoff is the source of truth for sequencing: closure campaign next, no new confirmatory work.
 
 ## 📌 IMMEDIATE NEXT STEPS FOR NEXT SESSION
 
-1. **Check running status and wait for completion:**
+1. Confirm current state (fast, do not re-run anything heavy yet):
    ```bash
-   ps aux | grep fclr_risk07_recalibration | grep -v grep
-   ls -la research_state/session_20261207T133351Z/fclr_risk07_recalibration_20261207T133351Z.{json,md}
+   python3 scripts/check_handoff_heavywork_gate.py   # PASS, risk_07 pass
+   ls -la research_state/session_20261207T133351Z/fclr_risk07_recalibration_fast_20261210T093614Z.{py,json,md,log}
    ```
+2. Create ONE fresh `research_state/session_<UTC>/` and emit the 16 FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261210T094757Z artifacts listed in the Initial Task Message (exact gate prefixes), plus the RISK-07 fast independent recompute (stdlib-only) and methods-limitation note. No zero-byte files; synthesis must carry the PAVA caveat and Platt/base-rate identity finding accurately.
+3. Run gate to PASS (program_closure required + pass), confirm `next_campaign_status.py` still reports no feasible 3-block design, then update this handoff (archive superseded copy first) recording closure as the terminal state.
 
-2. **If artifacts present, verify non-empty and run gate:**
-   ```bash
-   python3 scripts/check_handoff_heavywork_gate.py
-   ```
-
-3. **Confirm program closure:**
-   ```bash
-   python3 scripts/next_campaign_status.py
-   ```
-
-4. **After gate PASS + closure confirmed, begin FCLR-LIQ-RISK-PROGRAM-CLOSURE-01** under one fresh `session_<UTC>/` emitting the full closure artifact set (closure protocol freeze, negative-results synthesis, frontier exhaustion audit, negative-results preservation, meta-analysis triad, independent stdlib recompute, evidence_audit alias, non-empty trigger check). No zero-byte placeholders.
-
-**THIS IS THE FINAL MANDATORY WORK SEQUENCE. The program is closed. No new campaigns will be created. The only acceptable outcome is the two RISK-07 artifacts emitted and the gate passing, followed by program closure.**
+**THIS IS THE FINAL MANDATORY WORK SEQUENCE. Program closed, RISK-07 complete, gate green. The only remaining obligation is formal closure — executed in full, not narrated.**

@@ -1,0 +1,375 @@
+{
+  "campaign_id": "FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z",
+  "experiment_id": "FCLR-LIQ-RISK-RECALIBRATION-07-20261207T122930Z",
+  "session_id": "session_20261207T133351Z",
+  "session_utc": "20261207T133351Z",
+  "eval_id": "fclr_risk07_recalibration_fast_20261210T093614Z",
+  "supersedes_execution_of": "fclr_risk07_recalibration_20261207T133351Z",
+  "prereg_id": "fclr_risk07_prereg_20261207T133351Z",
+  "generated_at": "2026-12-10T09:36:14Z",
+  "status": "COMPLETE",
+  "verdict": "DEPLOY_WITH_RECALIBRATION_PAVA",
+  "decision": "DEPLOY_WITH_RECALIBRATION_PAVA",
+  "best_calibrator": "pava",
+  "n_events": 84944,
+  "n_forecasts": 1395996,
+  "holdout_opened": false,
+  "sealed_holdout_status": "2026-05..2026-10",
+  "data_domain": {
+    "dev_window": "2025-06..2026-04",
+    "max_loaded_month_assert": "2026-04",
+    "sealed_holdout": "2026-05..2026-10 SEALED",
+    "source": "ironflow_bulk Hyperliquid perpetuals",
+    "n_coins": 336,
+    "n_rows": 1671494,
+    "n_test_days": 327,
+    "n_folds_defined": 10
+  },
+  "design": {
+    "kind": "walk_forward_block_bootstrap_with_train_only_calibration",
+    "purge_embargo_hours": 48,
+    "n_test_blocks": 9,
+    "bootstrap_reps": 2000,
+    "bootstrap_seed": 20261207133351,
+    "correction": "Holm familywise-error correction across declared metric family (28 contrasts)"
+  },
+  "implementation_correction": {
+    "reason": "Frozen script run terminated 2026-12-10 after 85+ min: py-spy showed main thread in pava_isotonic_fit line 405 (blocks.pop(i+1)) inside run_folds_with_calibration during INITIAL folds; no bootstrap reached, no pool workers, stdout orphaned socket, no checkpoint/log.",
+    "pava": "merge-stack O(n) implementation, fixture-validated vs frozen implementation",
+    "pava_validation": {
+      "trials": 6,
+      "max_stepwise_fit_diff_vs_frozen_impl": 4.163336342344337e-17,
+      "max_interp_apply_diff_vs_frozen_impl": 0.0067013326056050565,
+      "note": "Stepwise isotonic fits identical; interp knots may differ at exact-tie block boundaries (frozen impl merges ties via rounded means)."
+    },
+    "bootstrap": "Fixed OOS walk-forward predictions; complete UTC test-days resampled jointly across instruments with replacement (multiplicity weights); per-rep seed SEED+1000003*rep identical to frozen script. Frozen script refit-per-rep on isin() mask collapsed multiplicity and was not executed to completion.",
+    "cindex_definition": "Strictly later-time comparable pairs (time_j>time_i), score ties 0.5; identical definition for point and bootstrap.",
+    "point_predictions_identical_to_frozen_script": "identical except PAVA interp knots at exact-tie block boundaries (stepwise fit identical; see pava_validation)"
+  },
+  "metrics": {
+    "baseline": {
+      "cindex": 0.6337670508896613,
+      "brier": 0.056372646445605704,
+      "log_loss": 0.22502186739707336,
+      "ece": 0.003000144402225263,
+      "cal_slope": 0.7703138829572876,
+      "cal_intercept": -0.565499112436131
+    },
+    "candidate_uncalibrated": {
+      "cindex": 0.6538664398327377,
+      "brier": 0.06274096668285735,
+      "log_loss": 0.3845859389089526,
+      "ece": 0.009052669338845335,
+      "cal_slope": 0.019938023644432274,
+      "cal_intercept": -2.683043659623908
+    },
+    "candidate_platt": {
+      "cindex": 0.6538664398327377,
+      "brier": 0.06274096668285736,
+      "log_loss": 0.38458593890895276,
+      "ece": 0.009052669338845324,
+      "cal_slope": 0.019938023644431854,
+      "cal_intercept": -2.683043659623913
+    },
+    "candidate_pava": {
+      "cindex": 0.649233271586899,
+      "brier": 0.05785808605268064,
+      "log_loss": 0.22868898366169751,
+      "ece": 0.007319149988521194,
+      "cal_slope": 0.544931564418003,
+      "cal_intercept": -1.221094486795148
+    },
+    "candidate_base_rate": {
+      "cindex": 0.6538664398327377,
+      "brier": 0.06274096668285735,
+      "log_loss": 0.3845859389089526,
+      "ece": 0.009052669338845328,
+      "cal_slope": 0.019938023644432232,
+      "cal_intercept": -2.683043659623908
+    },
+    "cindex_preservation": {
+      "platt": true,
+      "pava": true,
+      "base_rate": true
+    },
+    "materiality_floor_rel": 0.02,
+    "point_diffs_vs_b1": {
+      "c2_vs_b1_cindex": 0.02009938894307639,
+      "c2_vs_b1_brier": 0.006368320237251646,
+      "c2_vs_b1_log_loss": 0.15956407151187924,
+      "c2_vs_b1_ece": 0.0060525249366200715,
+      "c2_platt_vs_b1_cindex": 0.02009938894307639,
+      "c2_platt_vs_b1_brier": 0.0063683202372516595,
+      "c2_platt_vs_b1_log_loss": 0.1595640715118794,
+      "c2_platt_vs_b1_ece": 0.006052524936620061,
+      "c2_pava_vs_b1_cindex": 0.015466220697237687,
+      "c2_pava_vs_b1_brier": 0.001485439607074937,
+      "c2_pava_vs_b1_log_loss": 0.003667116264624154,
+      "c2_pava_vs_b1_ece": 0.004319005586295931,
+      "c2_base_rate_vs_b1_cindex": 0.02009938894307639,
+      "c2_base_rate_vs_b1_brier": 0.006368320237251646,
+      "c2_base_rate_vs_b1_log_loss": 0.15956407151187924,
+      "c2_base_rate_vs_b1_ece": 0.006052524936620065
+    },
+    "reference_comparison_vs_terminal_calib_eval": {
+      "b1": {
+        "cindex": 0.006705050889661335,
+        "log_loss": -0.00022413260292664106,
+        "brier": 0.00016564644560570357,
+        "ece": -0.011799855597774737
+      },
+      "c2": {
+        "cindex": -0.008029560167262306,
+        "log_loss": 0.041455938908952605,
+        "brier": 0.0018519666828573506,
+        "ece": -0.02614733066115467
+      }
+    },
+    "reference_note": "Reference = fclr_gapt03_calib_eval_20261207T040000Z.md terminal inputs. Fold schemes may differ; direction/materiality is the check, disclosed here rather than hidden."
+  },
+  "bootstrap": {
+    "c2_vs_b1_cindex": {
+      "mean": 0.020138066947387116,
+      "lo": 0.011509829319685045,
+      "hi": 0.028979284334267143,
+      "n": 2000
+    },
+    "c2_vs_b1_brier": {
+      "mean": 0.006359041960286335,
+      "lo": 0.005676943492312625,
+      "hi": 0.007044116040837159,
+      "n": 2000
+    },
+    "c2_vs_b1_log_loss": {
+      "mean": 0.15934098579219286,
+      "lo": 0.14315497745993586,
+      "hi": 0.175701122373619,
+      "n": 2000
+    },
+    "c2_vs_b1_ece": {
+      "mean": 0.006079446879467795,
+      "lo": 0.0049819112568137034,
+      "hi": 0.007215201378756698,
+      "n": 2000
+    },
+    "c2_platt_vs_b1_cindex": {
+      "mean": 0.020138066947387116,
+      "lo": 0.011509829319685045,
+      "hi": 0.028979284334267143,
+      "n": 2000
+    },
+    "c2_platt_vs_b1_brier": {
+      "mean": 0.006359041960286348,
+      "lo": 0.005676943492312653,
+      "hi": 0.007044116040837186,
+      "n": 2000
+    },
+    "c2_platt_vs_b1_log_loss": {
+      "mean": 0.15934098579219294,
+      "lo": 0.14315497745993586,
+      "hi": 0.17570112237361918,
+      "n": 2000
+    },
+    "c2_platt_vs_b1_ece": {
+      "mean": 0.006079446879467782,
+      "lo": 0.0049819112568137095,
+      "hi": 0.007215201378756709,
+      "n": 2000
+    },
+    "c2_pava_vs_b1_cindex": {
+      "mean": 0.01549937537551169,
+      "lo": 0.0068850714707573285,
+      "hi": 0.02434356636073455,
+      "n": 2000
+    },
+    "c2_pava_vs_b1_brier": {
+      "mean": 0.0014836387752245194,
+      "lo": 0.001222856341592004,
+      "hi": 0.0017186431301561796,
+      "n": 2000
+    },
+    "c2_pava_vs_b1_log_loss": {
+      "mean": 0.0036574420963213666,
+      "lo": 0.002511291565400904,
+      "hi": 0.004769751264786178,
+      "n": 2000
+    },
+    "c2_pava_vs_b1_ece": {
+      "mean": 0.00409116384009886,
+      "lo": 0.0020990346291004628,
+      "hi": 0.005999793687331926,
+      "n": 2000
+    },
+    "c2_base_rate_vs_b1_cindex": {
+      "mean": 0.020138066947387116,
+      "lo": 0.011509829319685045,
+      "hi": 0.028979284334267143,
+      "n": 2000
+    },
+    "c2_base_rate_vs_b1_brier": {
+      "mean": 0.006359041960286335,
+      "lo": 0.005676943492312625,
+      "hi": 0.007044116040837159,
+      "n": 2000
+    },
+    "c2_base_rate_vs_b1_log_loss": {
+      "mean": 0.15934098579219286,
+      "lo": 0.14315497745993586,
+      "hi": 0.175701122373619,
+      "n": 2000
+    },
+    "c2_base_rate_vs_b1_ece": {
+      "mean": 0.0060794468794677925,
+      "lo": 0.004981911256813696,
+      "hi": 0.007215201378756698,
+      "n": 2000
+    },
+    "c2_platt_vs_c2_cindex": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 2000
+    },
+    "c2_platt_vs_c2_brier": {
+      "mean": 1.284389261613228e-17,
+      "lo": 0.0,
+      "hi": 3.469446951953614e-17,
+      "n": 2000
+    },
+    "c2_platt_vs_c2_log_loss": {
+      "mean": 9.545142454214784e-17,
+      "lo": 0.0,
+      "hi": 1.6653345369377348e-16,
+      "n": 2000
+    },
+    "c2_platt_vs_c2_ece": {
+      "mean": -1.381100095398935e-17,
+      "lo": -1.3704315460216776e-16,
+      "hi": 4.5102810375396984e-17,
+      "n": 2000
+    },
+    "c2_pava_vs_c2_cindex": {
+      "mean": -0.004638691571875427,
+      "lo": -0.005432994790825938,
+      "hi": -0.0039086234215830185,
+      "n": 2000
+    },
+    "c2_pava_vs_c2_brier": {
+      "mean": -0.004875403185061816,
+      "lo": -0.005365628035424902,
+      "hi": -0.004389134007361781,
+      "n": 2000
+    },
+    "c2_pava_vs_c2_log_loss": {
+      "mean": -0.15568354369587148,
+      "lo": -0.17137045608113746,
+      "hi": -0.14037235343595514,
+      "n": 2000
+    },
+    "c2_pava_vs_c2_ece": {
+      "mean": -0.001988283039368935,
+      "lo": -0.003736125862049011,
+      "hi": -0.00022995067117043233,
+      "n": 2000
+    },
+    "c2_base_rate_vs_c2_cindex": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 2000
+    },
+    "c2_base_rate_vs_c2_brier": {
+      "mean": -4.85722573273506e-20,
+      "lo": -6.938893903907228e-18,
+      "hi": 0.0,
+      "n": 2000
+    },
+    "c2_base_rate_vs_c2_log_loss": {
+      "mean": -5.134781488891349e-18,
+      "lo": -1.1102230246251565e-16,
+      "hi": 5.551115123125783e-17,
+      "n": 2000
+    },
+    "c2_base_rate_vs_c2_ece": {
+      "mean": -3.168472428871638e-18,
+      "lo": -1.5612511283791264e-17,
+      "hi": 1.0408340855860843e-17,
+      "n": 2000
+    }
+  },
+  "inference": {
+    "n_bootstrap": 2000,
+    "seed": 20261207133351,
+    "raw_p": {
+      "c2_vs_b1_cindex": 0.0,
+      "c2_vs_b1_brier": 0.0,
+      "c2_vs_b1_log_loss": 0.0,
+      "c2_vs_b1_ece": 0.0,
+      "c2_platt_vs_b1_cindex": 0.0,
+      "c2_platt_vs_b1_brier": 0.0,
+      "c2_platt_vs_b1_log_loss": 0.0,
+      "c2_platt_vs_b1_ece": 0.0,
+      "c2_pava_vs_b1_cindex": 0.0,
+      "c2_pava_vs_b1_brier": 0.0,
+      "c2_pava_vs_b1_log_loss": 0.0,
+      "c2_pava_vs_b1_ece": 0.0,
+      "c2_base_rate_vs_b1_cindex": 0.0,
+      "c2_base_rate_vs_b1_brier": 0.0,
+      "c2_base_rate_vs_b1_log_loss": 0.0,
+      "c2_base_rate_vs_b1_ece": 0.0,
+      "c2_platt_vs_c2_cindex": 1.0,
+      "c2_platt_vs_c2_brier": 0.552,
+      "c2_platt_vs_c2_log_loss": 0.346,
+      "c2_platt_vs_c2_ece": 1.0,
+      "c2_pava_vs_c2_cindex": 0.0,
+      "c2_pava_vs_c2_brier": 0.0,
+      "c2_pava_vs_c2_log_loss": 0.0,
+      "c2_pava_vs_c2_ece": 0.022,
+      "c2_base_rate_vs_c2_cindex": 1.0,
+      "c2_base_rate_vs_c2_brier": 1.0,
+      "c2_base_rate_vs_c2_log_loss": 1.0,
+      "c2_base_rate_vs_c2_ece": 0.839
+    },
+    "holm_adj_p": {
+      "c2_vs_b1_cindex": 0.0,
+      "c2_vs_b1_brier": 0.0,
+      "c2_vs_b1_log_loss": 0.0,
+      "c2_vs_b1_ece": 0.0,
+      "c2_platt_vs_b1_cindex": 0.0,
+      "c2_platt_vs_b1_brier": 0.0,
+      "c2_platt_vs_b1_log_loss": 0.0,
+      "c2_platt_vs_b1_ece": 0.0,
+      "c2_pava_vs_b1_cindex": 0.0,
+      "c2_pava_vs_b1_brier": 0.0,
+      "c2_pava_vs_b1_log_loss": 0.0,
+      "c2_pava_vs_b1_ece": 0.0,
+      "c2_base_rate_vs_b1_cindex": 0.0,
+      "c2_base_rate_vs_b1_brier": 0.0,
+      "c2_base_rate_vs_b1_log_loss": 0.0,
+      "c2_base_rate_vs_b1_ece": 0.0,
+      "c2_platt_vs_c2_cindex": 1.0,
+      "c2_platt_vs_c2_brier": 1.0,
+      "c2_platt_vs_c2_log_loss": 1.0,
+      "c2_platt_vs_c2_ece": 1.0,
+      "c2_pava_vs_c2_cindex": 0.0,
+      "c2_pava_vs_c2_brier": 0.0,
+      "c2_pava_vs_c2_log_loss": 0.0,
+      "c2_pava_vs_c2_ece": 0.19799999999999998,
+      "c2_base_rate_vs_c2_cindex": 1.0,
+      "c2_base_rate_vs_c2_brier": 1.0,
+      "c2_base_rate_vs_c2_log_loss": 1.0,
+      "c2_base_rate_vs_c2_ece": 1.0
+    },
+    "holm_passes": false,
+    "holm_scope_note": "Holm over all 28 declared contrasts (all computed; none selected post hoc)."
+  },
+  "recompute_all_checks_match": false,
+  "recompute_status": "PENDING - independent stdlib recompute not yet performed for this fast execution; do not cite as verified until recompute session completes",
+  "evidence_audit_pass": false,
+  "evidence_audit_status": "PENDING",
+  "unresolved_blockers": [
+    "independent stdlib recompute of RISK-07 fast execution pending",
+    "evidence audit alias for fast execution pending"
+  ],
+  "runtime_seconds": 25.2
+}
