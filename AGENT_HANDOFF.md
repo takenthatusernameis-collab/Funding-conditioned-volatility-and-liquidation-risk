@@ -1,6 +1,6 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T19:30:54Z
-**Session state:** BOTTLENECKS REMOVED. GATE FAILS CLOSED BY DESIGN.
+**Timestamp:** 2026-12-11T19:38:56Z
+**Session state:** BOTTLENECKS REMOVED (re-verified this session). GATE FAILS CLOSED BY DESIGN.
 Steps A+B of the rank-0 campaign are DONE (565/565 backfill verified; frontier
 recomputed; flat-path counting bug corrected). Steps C–E (prereg freeze →
 heavy evaluation → independent recompute/audit) are the **only** remaining
@@ -8,15 +8,15 @@ executable heavy work. This handoff session created no new session dir and
 read/computed no test-month outcomes.
 `next_campaign_status.py`: campaign `READY_EXECUTE`/`ACTIVE`,
 `executed=false`, `active_heavy_work=true`. Root `research_state/*.md|*.json` = 498/500.
-Environment note: base `python3` had NO numpy/pandas; this session installed
-numpy 2.5.5 + pandas 3.1.2 via `python3 -m pip install numpy pandas` (user
-site, not in repo). If a fresh env lacks them, run exactly that first — no
+Environment note: base `python3` had NO numpy/pandas in a prior session; this
+session re-verified numpy 2.5.5 + pandas 3.1.2 importable under python3
+3.12.3. If a fresh env lacks them, run exactly that first — no
 scipy/pyarrow needed if you emit no parquet (see §3 Step D).
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T19:30:54Z**
+**Message timestamp (UTC): 2026-12-11T19:38:56Z**
 
 ## Repository-name priority (why this task, why now)
 
@@ -67,7 +67,7 @@ python3 scripts/check_handoff_heavywork_gate.py --json | python3 -c "import json
   timestamps in-month, sha256 sidecars present. Layout mirrors existing
   cache under `research_state/data_cache/<SYM>_<YYYY>_<MM>/`.
   Carry-forward hashes (copy verbatim, bind prereg to them; re-verified
-  2026-12-11T19:2xZ, unchanged):
+  2026-12-11T19:36Z this session, unchanged):
   manifest json sha256
   `6b65643c6b7baa678699ad1ff956496b116752079bfdc2b53ee3892b3bf7b943`,
   manifest md sha256
@@ -92,7 +92,8 @@ python3 scripts/check_handoff_heavywork_gate.py --json | python3 -c "import json
   windows are train-adjacent (e.g. 2024-04 train overlaps 2024-03 test) —
   disclose this, make no pooled non-overlap claim. Symbols (5):
   BTCUSDT, ETHUSDT, BNBUSDT, SOLUSDT, XRPUSDT.
-- **Buffer + warmup coverage fully verified 2026-12-11T19:2xZ (supersedes the
+- **Buffer + warmup coverage fully verified 2026-12-11T19:2xZ, carried forward
+  unchanged (supersedes the
   earlier "11–20/sym for 2025-02-07" note — that was a counting artifact):**
   every +7-day buffer week is complete at 24 rows/day for all 5 symbols ×
   mark/premium/index — 2024-04-01..07 (for the 2024-03 cell),
@@ -327,8 +328,9 @@ ls research_state/session_20261211T063849Z/
 # Step A+B artifacts to carry forward (historical for A/B; no re-downloads)
 ```
 
-**Session verification record (2026-12-11T19:1x–19:30Z handoff session):** gate
-run directly (not piped) exits 1 by design — no `HANDOFF_STALE_LATEST_SESSION`
+**Session verification record (2026-12-11T19:36–19:38Z handoff-refresh session;
+prior record 2026-12-11T19:1x–19:30Z carried forward, all items re-checked):**
+gate run directly (not piped) exits 1 by design — no `HANDOFF_STALE_LATEST_SESSION`
 failure (handoff latest == disk latest == session_20261211T063849Z); remaining
 failures are exactly the fail-closed worklist:
 `HEAVY_SESSION_ARTIFACTS_MISSING` (generic bundle absent from that partial
@@ -357,9 +359,20 @@ arm pinned to corrected-only, `fit_sealed` explicitly banned; (4) loader
 trap documented with empirical proof + remedy; (5) bootstrap seed, Holm
 families, B0 form, horizon declaration all pinned pre-outcome; (6) missing
 numpy/pandas in base env identified, install command pinned in §1, pandas-3
-compatibility of precedent loaders verified. Prior handoff archived at
-`handoff_archive/AGENT_HANDOFF_20261211T193054Z.md` (sha256
-20abfc130926ec572dcc2902c93e1225d3c17667bc21aed8cc1e8c25c976ccc9). This
+compatibility of precedent loaders verified. Re-verified this session
+(2026-12-11T19:36–19:38Z, coverage/gate only, no test-month outcome read):
+sha256 pins unchanged (manifest json `6b65643c…`, md `fee0e43b…`, frontier
+recompute json `1916daf2…`); gate JSON `vol_backfill.required=true`,
+`pass=false`, `grandfather_expired=false`, missing list = exactly the §3
+Steps C–E artifacts; `next_campaign_status.py` = `READY_EXECUTE`/`ACTIVE`,
+`executed=false`, `active_heavy_work=true`, 4 FEASIBLE disjoint cells
+{2024-03, 2024-04, 2024-05, 2025-01}; 38 gate/status tests OK; root
+498/500; `NEW_QUANT_PREFIXES` contains `fclr_volbackfill01` (gate L1393 —
+complete-session generic check needs no cargo-cult bundle copy);
+`build_symbol` funding origin `start − 120d` confirmed at precedent L160,
+so the §3 per-cell `panel_start = train_start − 10d` claim holds. Prior handoff archived at
+`handoff_archive/AGENT_HANDOFF_20261211T193856Z.md` (sha256
+34919f953199bdacb2107c07222d4c05e5b839f0ffe28380573af0fe87881bd0). This
 session created no session dir and read no test-month outcomes.
 
 **Next session's single highest-value task:** execute §3 Steps C–E
