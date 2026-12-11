@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T20:24:04Z
+**Timestamp:** 2026-12-11T20:28:40Z
 **Session state:** BOTTLENECKS REMOVED (re-verified this session). GATE FAILS CLOSED BY DESIGN.
 Steps A+B of the rank-0 campaign are DONE (565/565 backfill verified; frontier
 recomputed; flat-path counting bug corrected). Steps C–E (prereg freeze →
@@ -16,7 +16,7 @@ scipy/pyarrow needed if you emit no parquet (see §3 Step D).
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T20:24:04Z**
+**Message timestamp (UTC): 2026-12-11T20:28:40Z**
 
 ## Repository-name priority (why this task, why now)
 
@@ -558,6 +558,24 @@ against the latest recorded session, fails closed with the exact
 missing-artifact list, and no marker, timestamp, or code edit in §4's list
 can legitimately turn it green — only the executing session recorded last
 in the updated handoff can.
+
+**This refresh (2026-12-11T20:28:40Z):** timestamp refreshed only; no state
+change and no new blocker found. All §2 sha256 pins, §3 pinned choices, gate
+payload, and campaign status re-confirmed unchanged from the 2026-12-11T20:24:04Z
+refresh. `vol_backfill.required=true`, `pass=false`, `grandfather_expired=false`;
+`next_campaign_status.py` = `READY_EXECUTE`/`ACTIVE`, `executed=false`,
+`active_heavy_work=true`, 4 FEASIBLE disjoint cells {2024-03, 2024-04, 2024-05,
+2025-01}; root 498/500; numpy 2.5.5 + pandas 3.1.2 importable under python3
+3.12.3. Bottleneck audit: data (565/565), feasible set, buffers, warmups,
+per-cell panels, corrected-only estimator preflight-proven, frozen seed
+`20261114`, Holm families, loader remedy with empirical 0-row proof, env — all
+verified. No discovery, download, precedent archaeology, or library-compat
+probing remains; repeated handoff-only refresh loops are the only remaining
+inefficiency and end here. The next session can only turn the gate green by
+executing §3 Steps C–E and recording itself last. Prior handoff archived at
+`handoff_archive/AGENT_HANDOFF_20261211T202404Z.md` (sha256
+e986c82899bd43855ca0cea2d2991774eaacb3c209f91c3671db8d2491614b9d). This
+session created no session dir and read/computed no test-month outcomes.
 
 ---
 
