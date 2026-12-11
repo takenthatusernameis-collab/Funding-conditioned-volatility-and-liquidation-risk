@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T01:27:26Z
+**Timestamp:** 2026-12-11T01:29:42Z
 **Session State:** ACTIVE BOTTLENECK REMOVED — VERIFIED GREEN, REFRESHED. Gate `check_handoff_heavywork_gate.py` exits 0 (`vol_backfill.required=false` grandfathered until a post-start session dir exists, `vol_backfill.pass=true`, `next_source_discovery_02.superseded_by=FCLR-VOL-BACKFILL-01-20261210T133410Z`). `next_campaign_status.py` prints `CAMPAIGN STATUS: executable heavy work REMAINS (rank-0 ACTIVE)` and `--json` reports `vol_backfill_campaign_status.active_heavy_work=true`, status `READY_EXECUTE`, `executed=false`. All 34 tests in `tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status` pass. The backfill was NOT executed — it remains the next session's single gate-bound task (§3). A post-start session ending without the §3 artifact set FAILS verification by construction. Prior handoff archived verbatim at `handoff_archive/AGENT_HANDOFF_20261211T011719Z.md`; this file is the single durable handoff.
 
 **Last completed heavy sessions:** discovery sweep session_20261210T125815Z (0/8 endpoints pass rubric); program closure session_20261210T110507Z.
@@ -7,7 +7,7 @@
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T01:27:26Z**
+**Message timestamp (UTC): 2026-12-11T01:29:42Z**
 **Status: liquidation program CLOSED; volatility frontier blocked ONLY by 33 named missing cache cells that exist upstream. Execute the §3 campaign in ONE session. Trigger-only, backfill-only, prereg-only, verify-and-stop sessions FAIL the gate.**
 
 ## 1. What this session must do first (read-only, in this exact order)
@@ -23,7 +23,7 @@ Repository: **Funding-conditioned-volatility-and-liquidation-risk**.
 
 - **Liquidation-risk half: CLOSED.** Confirmatory program exhausted on frozen data; the 2026-12-10 discovery sweep (FCLR-NEXT-SOURCE-DISCOVERY-02-20261210T125815Z, executed, now superseded — see gate payload `next_source_discovery_02.superseded_by`) probed 8 unauthenticated candidates (Binance Vision `liquidationSnapshot` listing = zero keys; Bybit 403 geo-block; OKX/Hyperliquid live-only; HF/Zenodo no admissible panel) — 0 pass the rubric (≥5 symbols, ≥3 non-overlapping 30-day blocks, documented completeness, license OK, unauthenticated). The discrete-time liquidation-hazard arm (GAP-TRACKA-03) remains TERMINAL PROMOTED on discrimination with the preserved PAVA-recalibration caveat. Re-probing those 8 endpoints without a dated change is not progress and is forbidden below.
 
-- **Funding-conditioned-volatility half: BLOCKED by 33 named missing cells, all verified present upstream on 2026-12-10** (bounded HEAD checks: fundingRate monthly zips 15/15 HTTP 200; daily `1h` premium/index kline paths sampled 200). Per-symbol cache recount **re-verified on disk 2026-12-11T01:27Z** (this session; direct per-symbol glob + `next_campaign_status.py` aggregate — all three disjoint blocks still INFEASIBLE, funding absent 2024-01..03 for every symbol, premium/index 0/<days-in-month> for every §3 cell):
+- **Funding-conditioned-volatility half: BLOCKED by 33 named missing cells, all verified present upstream on 2026-12-10** (bounded HEAD checks: fundingRate monthly zips 15/15 HTTP 200; daily `1h` premium/index kline paths sampled 200). Per-symbol cache recount **re-verified on disk 2026-12-11T01:29Z** (this session; direct per-symbol glob + `next_campaign_status.py` aggregate — all three disjoint blocks still INFEASIBLE, funding absent 2024-01..03 for every symbol, premium/index 0/<days-in-month> for every §3 cell):
   - `fundingRate` absent for **all 5 symbols × 2024-01, 2024-02, 2024-03** (15 symbol-month cells; klines complete those months) → blocks disjoint test months 2024-04 (train 2024-02-24..03-24) and 2024-05 (train 2024-03-25..04-23).
   - `premiumIndexKlines` + `indexPriceKlines` absent (0 CSVs; mark klines present): BTCUSDT 2024-12; ETHUSDT 2024-11, 2024-12; BNBUSDT/SOLUSDT/XRPUSDT 2024-11, 2024-12 (18 symbol-month-kind cells) → blocks test month 2025-01 (train 2024-11-25..12-24).
   - Every other cell of those train windows is already on disk. This is precisely the "local backfill gap, not source absence" finding — the bottleneck RESEARCH_PROMPT.md §16 tells us to remove with a materially different route, not re-probe around.
@@ -82,7 +82,7 @@ Independent stdlib recompute from the eval JSON and Step-A/B manifests (`all_che
 ```bash
 python3 scripts/check_handoff_heavywork_gate.py   # PASS; vol_backfill present+grandfathered, next_source_discovery_02 superseded_by set
 grep -n "VOL_BACKFILL\|vol_backfill" scripts/check_handoff_heavywork_gate.py | head
-python3 -m unittest tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status   # binder + supersession + rank-0 regression (34 tests, re-run green 2026-12-11T01:27Z)
+python3 -m unittest tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status   # binder + supersession + rank-0 regression (34 tests, re-run green 2026-12-11T01:29Z)
 python3 scripts/next_campaign_status.py --json | python3 -c "import json,sys; print(json.load(sys.stdin)['vol_backfill_campaign_status'])"   # active_heavy_work=true until executed
 ls research_state/session_20261210T125815Z/       # discovery-02 sweep + carried closure bundle (historical, do not redo)
 ls -l handoff_archive/AGENT_HANDOFF_20261211T011719Z.md   # prior handoff, verbatim
