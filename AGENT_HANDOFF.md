@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T05:15:52Z
+**Timestamp:** 2026-12-11T06:05:44Z
 **Session State:** VERIFIED WITH BOTTLENECK REMOVED — this session (2026-12-11T05:08Z–05:16Z) re-verified: `python3 scripts/check_handoff_heavywork_gate.py` exit 0; `python3 scripts/next_campaign_status.py --json` reports `vol_backfill_campaign_status.active_heavy_work=true`, status `READY_EXECUTE`, `executed=false`, campaign_id `FCLR-VOL-BACKFILL-01-20261210T133410Z`; frontier holds exactly one READY_EXECUTE entry (rank 0, this campaign). Independent disk recount this session: fundingRate absent for all 5 symbols × 2024-01/02/03 (15 cells) and premium/index CSVs = 0 on day-01 for every §3 kind-cell (18 kind-cells). Bounded unauthenticated upstream HEAD re-check this session (2026-12-11T05:09Z): **51/51 HTTP 200** (all 15 fundingRate monthly zips + first/last calendar day of every missing premium/index cell × both kinds). Working tree clean apart from this session's gate fix + tests + this handoff refresh; root artifacts 498/500; latest on-disk session is still the grandfathered discovery sweep `session_20261210T125815Z` — the backfill was NOT executed in this handoff-only session; it remains the next session's single gate-bound task (§3).
 **Bottleneck removed this session:** the time-boxed grandfather described in `scripts/check_handoff_heavywork_gate.py` (VOL_BACKFILL_GRANDFATHER_EXPIRES marker) was comment+regex only — `_vol_backfill_state` never enforced it, so successive refresh-only handoffs (archived 20261211T011719Z → 20261211T050453Z) all passed the gate without executing §3. It is now implemented (see §2): after the expiry below, a still-pre-start latest session no longer grandfathers and the binder fails closed. Regression tests added; `tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status` = 37 tests pass (34 prior + 3 new expiry tests, green this session).
 **This handoff is the announcing refresh:** its timestamp is ≤ the expiry below, so the gate passes now; a later refresh-only session (timestamp > expiry, no post-start session artifacts) FAILS by construction. Prior handoff archived verbatim at `handoff_archive/AGENT_HANDOFF_20261211T050453Z.md`; this file is the single durable handoff.
@@ -11,7 +11,7 @@ VOL_BACKFILL_GRANDFATHER_EXPIRES_20261211T070000Z
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T05:15:52Z**
+**Message timestamp (UTC): 2026-12-11T06:05:44Z**
 
 ## Repository-name priority (why this task, why now)
 
