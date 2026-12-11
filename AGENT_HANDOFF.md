@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T16:45:19Z
+**Timestamp:** 2026-12-11T16:46:18Z
 **Session state:** HANDOFF REFRESH, BOTTLENECKS REMOVED, GATE FAILS CLOSED BY DESIGN.
 Steps A+B of the rank-0 campaign are DONE (565/565 backfill verified; frontier
 recomputed; flat-path counting bug corrected). Steps C–E (prereg freeze →
@@ -42,7 +42,7 @@ rewrite archived artifacts; supersede with your corrected recompute.
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T16:45:19Z**
+**Message timestamp (UTC): 2026-12-11T16:46:18Z**
 
 ## Repository-name priority (why this task, why now)
 
