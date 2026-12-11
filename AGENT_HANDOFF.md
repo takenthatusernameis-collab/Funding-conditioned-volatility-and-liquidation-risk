@@ -1,13 +1,13 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T04:05:17Z
-**Session State:** VERIFIED — this session (2026-12-11T04:05:17Z) re-ran `python3 scripts/check_handoff_heavywork_gate.py` → exit 0 (handoff=True, markers=True, heavy_session=session_20261210T125815Z, session_ok=True, root=498/500, reason=OK); `python3 scripts/next_campaign_status.py --json` reports `vol_backfill_campaign_status.active_heavy_work=true`, status `READY_EXECUTE`, `executed=false`, campaign_id `FCLR-VOL-BACKFILL-01-20261210T133410Z`; all 34 tests in `tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status` pass (re-verified green this session). Working tree clean, root artifacts 498/500, latest on-disk session is the grandfathered discovery sweep `session_20261210T125815Z`. The backfill was NOT executed — it remains the next session's single gate-bound task (§3). A post-start session ending without the §3 artifact set FAILS verification by construction. Prior handoff archived verbatim at `handoff_archive/AGENT_HANDOFF_20261123T163509Z.md` and `handoff_archive/AGENT_HANDOFF_20261211T025801Z.md`; this file is the single durable handoff.
+**Timestamp:** 2026-12-11T04:08:51Z
+**Session State:** VERIFIED — this session (2026-12-11T04:08:51Z) re-ran `python3 scripts/check_handoff_heavywork_gate.py` → exit 0 (handoff=True, markers=True, heavy_session=session_20261210T125815Z, session_ok=True, root=498/500, reason=OK); `python3 scripts/next_campaign_status.py --json` reports `vol_backfill_campaign_status.active_heavy_work=true`, status `READY_EXECUTE`, `executed=false`, campaign_id `FCLR-VOL-BACKFILL-01-20261210T133410Z`; all 34 tests in `tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status` pass (re-verified green this session). Working tree clean, root artifacts 498/500, latest on-disk session is the grandfathered discovery sweep `session_20261210T125815Z`. The backfill was NOT executed — it remains the next session's single gate-bound task (§3). A post-start session ending without the §3 artifact set FAILS verification by construction. Prior handoff archived verbatim at `handoff_archive/AGENT_HANDOFF_20261123T163509Z.md` and `handoff_archive/AGENT_HANDOFF_20261211T025801Z.md`; this file is the single durable handoff.
 
 **Last completed heavy sessions:** discovery sweep session_20261210T125815Z (0/8 endpoints pass rubric); program closure session_20261210T110507Z.
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T04:05:17Z**
+**Message timestamp (UTC): 2026-12-11T04:08:51Z**
 
 ## Repository-name priority (why this task, why now)
 
