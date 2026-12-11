@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T19:54:05Z
+**Timestamp:** 2026-12-11T20:08:44Z
 **Session state:** BOTTLENECKS REMOVED (re-verified this session). GATE FAILS CLOSED BY DESIGN.
 Steps A+B of the rank-0 campaign are DONE (565/565 backfill verified; frontier
 recomputed; flat-path counting bug corrected). Steps C–E (prereg freeze →
@@ -16,7 +16,7 @@ scipy/pyarrow needed if you emit no parquet (see §3 Step D).
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T19:54:05Z**
+**Message timestamp (UTC): 2026-12-11T20:08:44Z**
 
 ## Repository-name priority (why this task, why now)
 
@@ -407,6 +407,42 @@ remains executing §3. Prior handoff archived at
 `handoff_archive/AGENT_HANDOFF_20261211T195405Z.md` (sha256
 9388e24cedb86c14294574401d3a3fc642873295b90704073ab8d1d97bf18d33). This
 session created no session dir and read/computed no test-month outcomes.
+
+**This refresh (2026-12-11T20:08:44Z):** full re-verification, no state
+change and no new blocker found. Gate run directly exits 1 fail-closed
+with no `HANDOFF_STALE_LATEST_SESSION` failure (handoff latest == disk
+latest == session_20261211T063849Z); `vol_backfill.required=true`,
+`pass=false`, `grandfather_expired=false`, missing list = exactly the
+§3 Steps C–E artifacts (prereg/eval/recompute/evidence_audit/
+trigger_check + audit alias); `next_campaign_status.py` =
+`READY_EXECUTE`/`ACTIVE`, `executed=false`, `active_heavy_work=true`,
+4 FEASIBLE disjoint cells {2024-03, 2024-04, 2024-05, 2025-01}; 38
+gate/status tests OK; root 498/500; §2 sha256 pins re-verified
+unchanged by sha256sum (manifest json `6b65643c…`, md `fee0e43b…`,
+frontier recompute json `1916daf2…`); precedent line refs spot-checked
+against `scripts/fclr_fwd_vol_2024_disjoint_2024_06.py` (EPS L49,
+MODEL_FEATURES L51, CONTRASTS/BOOT_REPS/BOOT_SEED L57-59,
+`_find_kline_csv` L81, `load_series` L112, `load_funding` L127,
+`build_symbol` L156, `fit_corrected` L235, `fit_predict` L265,
+`bootstrap_diff` L287, `holm` L312, `split_panel` L324 — all match)
+and `fclr_volbackfill01` present in the gate's quant prefixes;
+numpy 2.5.5 + pandas 3.1.2 importable under python3 3.12.3. Coverage
+re-audited this session (row counts only via the precedent
+`load_series`/`KINDS`, no test-month outcome computed or read): all
+four +7-day buffer weeks and all four 10-day warmups complete at
+24 rows/day for all 5 symbols × mark/premium/index, and the nested
+backfill layout is present on disk (e.g. BTCUSDT 2024-04-14), so the
+§3 flat-only-loader remedy stands. Bottleneck audit: data (565/565),
+feasible set, buffers, warmups, per-cell panels, estimator arm, seed,
+Holm families, loader remedy, and env are all verified above — no
+discovery, download, or precedent archaeology remains, and another
+handoff-only refresh would add zero value (and fails the gate). The
+only legitimate next session executes §3 Steps C–E. Prior handoff
+archived at `handoff_archive/AGENT_HANDOFF_20261211T200844Z.md`
+(sha256
+214c52a7b4fc0e8de0d7d08c037cbc7a317b8501acb438ec14843f6e3ccb340c).
+This session created no session dir and read/computed no test-month
+outcomes.
 
 **Next session's single highest-value task:** execute §3 Steps C–E
 (corrected recompute → prereg freeze → disjoint-block evaluation →
