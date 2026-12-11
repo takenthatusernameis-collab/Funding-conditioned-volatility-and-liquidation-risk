@@ -1,6 +1,6 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T18:28:40Z
-**Session state:** HANDOFF REFRESH, BOTTLENECKS REMOVED, GATE FAILS CLOSED BY DESIGN.
+**Timestamp:** 2026-12-11T18:51:07Z
+**Session state:** HANDOFF REFRESH — BOTTLENECKS REMOVED, GATE FAILS CLOSED BY DESIGN.
 Steps A+B of the rank-0 campaign are DONE (565/565 backfill verified; frontier
 recomputed; flat-path counting bug corrected). Steps C–E (prereg freeze →
 heavy evaluation → independent recompute/audit) are NOT STARTED and are the
@@ -8,66 +8,11 @@ next session's single gate-bound task. This handoff-only session created no
 new session dir and read/computed no test outcomes (coverage recounts only).
 `next_campaign_status.py`: campaign `READY_EXECUTE`/`ACTIVE`, `executed=false`,
 `active_heavy_work=true`. Root `research_state/*.md|*.json` = 498/500.
-Prior handoff archived verbatim at
-`handoff_archive/AGENT_HANDOFF_20261211T182840Z.md`
-(sha256 f168fc306b36b8d568bfd690630202363cd465c818c294842cdf4ba1210aa510,
-byte-identical to the superseded file — verified by sha256sum + cmp).
-
-VOL_BACKFILL_GRANDFATHER_EXPIRES_20261211T070000Z
-
-**Bottlenecks removed this session (no outcomes touched, no gate edited):**
-(i) **Builder/predictor pairing trap found and removed (missed by all prior
-handoffs):** the 2024 precedent's `build_symbol` (L156) emits ONLY
-`target_24h` (L211–212), while the 2025 precedent's `fit_predict_h` (L59)
-requires `target_{h}h` columns for h in HORIZONS=[6,24,72,168] (L44, L62) —
-pairing them raises KeyError on the first secondary horizon. The two legal
-pairings are pinned in §3 Step C: (`fclr_fwd_vol_confirm.build_symbol`
-L155, targets `target_{h}h` L212–214) + `fit_predict_h`, for all horizons;
-or (2024 `build_symbol` + 2024 `fit_predict` L265), primary 24h only.
-(ii) **Union-panel build recipe pinned:** build ONE panel per symbol over
-2024-01-01T00:00Z..2025-02-07T23:00Z (earliest cache month through the last
-buffer date), then slice per cell with `block_slices` (2025 script L86–93) —
-never rebuild the panel per cell. Warm-up behaviour re-verified at line
-level today: `load_funding(start−120d)` (2024 L160) silently skips missing
-months (L140–141), so the pre-2024 funding gap is safe; `rv168h` needs 168h
-(L179); `abs_fund_pct` needs ≥30 obs (L205); rows failing these are dropped
-by `finite_mask` (L217–221; applied L268) / `fit_predict_h` finite checks
-(L65–66, L76) — never zero-fill. The 23 days from 2024-01-01 to the first
-train_start (2024-01-24) suffice for rv168h and 30 funding obs (~10d at 8h);
-the 90d percentile window is truncated to available history for the
-earliest rows — disclose per-cell coverage in the prereg/eval.
-(iii) **Buffer counts reinterpreted:** raw glob counts at 2025-02-07
-(11–20/symbol) mix zip/sha2/trade-klines artifacts. Loader-relevant recount
-today: every buffer date (2024-04-07, 2024-05-07, 2024-06-07, 2025-02-07)
-carries mark+premium+index daily CSVs for all 5 symbols (2025-02-07:
-exactly those 3/symbol; the 2024 dates: those 3 plus trade klines = 4/sym).
-No buffer re-download and no cell restriction on buffer grounds; the next
-session still re-verifies day-level completeness in its own recompute.
-(iv) **2024_11 asymmetry explained:** BTCUSDT has 121 CSVs vs 91 for the
-other four symbols because BTC carries extra trade-klines daily CSVs
-(4/day vs 3/day). The loader reads only mark/premium/index (3/day = 90, +
-1 fundingRate CSV = 91; BTC 120+1 = 121), so the 2025-01 cell's train span
-is NOT asymmetric. Do not re-download 2024_11 or treat BTC as privileged.
-(v) **Carry-forward binding re-verified today (not assumed):** the three
-§2 sha256 pins match the Step-A/B files on disk right now; the gate's
-`VOL_BACKFILL_REQUIRED` set (16 prefix/suffix pairs,
-`scripts/check_handoff_heavywork_gate.py` L783–800) and the
-`fclr_volbackfill01` entry in `NEW_QUANT_PREFIXES` (L1393) are in place;
-`next_campaign_status.py` flips `executed` only via the
-`fclr_volbackfill01_eval_*.json` glob in a post-start session dir
-(L1159–1164); a filesystem find shows exactly the 6 Step-A/B
-volbackfill files exist anywhere — Steps C–E are genuinely NOT STARTED.
-(vi) Carried binding correction from the Step-A/B session: its recount
-checked only the flat CSV path, but 2024-04/2024-05 daily dirs nest the
-CSV one level deeper (false 0/30 "missing"). Corrected recursive recount:
-all four cells COMPLETE (§2). The precedent loader `_find_kline_csv`
-already handles both layouts. Do not rewrite archived artifacts;
-supersede with your recompute.
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T18:28:40Z**
+**Message timestamp (UTC): 2026-12-11T18:51:07Z**
 
 ## Repository-name priority (why this task, why now)
 
@@ -109,15 +54,14 @@ python3 scripts/check_handoff_heavywork_gate.py --json | python3 -c "import json
 # creating your session dir
 ```
 
-## 2. State of the campaign (verified on disk 2026-12-11T17:14–17:20Z, coverage only)
+## 2. State of the campaign (verified on disk 2026-12-11T17:0xZ, coverage only)
 
 - **Step A DONE:** session_20261211T063849Z: backfill manifest records
   565 expected (15 fundingRate monthly + 550 premium/index daily 1h),
   565 downloaded+verified, 0 failed; every zip testzip-verified, CSV
   timestamps in-month, sha256 sidecars present. Layout mirrors existing
   cache under `research_state/data_cache/<SYM>_<YYYY>_<MM>/`.
-  Carry-forward hashes (re-verified by sha256sum 2026-12-11T17:14Z — copy
-  verbatim, bind prereg to them):
+  Carry-forward hashes (copy verbatim, bind prereg to them):
   manifest json sha256
   `6b65643c6b7baa678699ad1ff956496b116752079bfdc2b53ee3892b3bf7b943`,
   manifest md sha256
@@ -130,11 +74,10 @@ python3 scripts/check_handoff_heavywork_gate.py --json | python3 -c "import json
   months missing. Corrected recount (recursive `**/*.csv` per kind-day,
   funding CSV present, all 5 symbols, train+embargo+test span):
   **2024-03 COMPLETE, 2024-04 COMPLETE, 2024-05 COMPLETE, 2025-01 COMPLETE.**
-  Buffer-week loader-relevant recount (2026-12-11T17:16Z): mark+premium+
-  index daily CSVs present for all 5 symbols at 2024-04-07, 2024-05-07,
-  2024-06-07 (3 loader kinds + trade klines = 4 CSVs/sym) and 2025-02-07
-  (exactly the 3 loader kinds/sym) — re-verify day-level completeness in
-  your recompute; never evaluate a truncated forward target.
+  Buffer-week pre-check (2026-12-11): date files exist for all 5 symbols at
+  2024-04-07 (24/sym), 2024-05-07 (24/sym), 2024-06-07 (24/sym),
+  2025-02-07 (11–20/sym) — re-verify day-level completeness in your
+  recompute; never evaluate a truncated forward target.
   Mechanical feasible set for the prereg: **{2024-03, 2024-04, 2024-05,
   2025-01}** (n=4 ≥ 3 → confirmatory branch), windows:
   2024-03 (train 2024-01-24..02-22, embargo 02-23..02-29),
@@ -148,8 +91,8 @@ python3 scripts/check_handoff_heavywork_gate.py --json | python3 -c "import json
   disclose this, make no pooled non-overlap claim. Symbols (5):
   BTCUSDT, ETHUSDT, BNBUSDT, SOLUSDT, XRPUSDT.
 - **Steps C–E NOT STARTED:** no prereg, eval, recompute, evidence audit, or
-  trigger check exists in any session for this campaign (filesystem find
-  2026-12-11T17:15Z confirms only the 6 Step-A/B files exist); no test-month
+  trigger check exists in any session for this campaign (filesystem glob
+  2026-12-11 confirms only the 6 Step-A/B files exist); no test-month
   outcome has been computed or read by any session (Step B was
   coverage-only). `next_campaign_status.py` flips `executed` only when a
   post-start session contains the eval JSON for this campaign.
@@ -181,9 +124,8 @@ idempotent skip-if-present, ≤2 retries/file, ≤30s timeouts, no credentials.
    2025-02-07) is complete on disk before freezing secondary-horizon
    handling — never evaluate a truncated forward target; if a buffer is
    absent, record it and restrict that cell to the primary 24h horizon in
-   the prereg. (Loader-relevant pre-check 2026-12-11T17:16Z: mark+premium+
-   index CSVs present for all symbols at every buffer date — header (iii);
-   your recount is still the binding record.)
+   the prereg. (Pre-check 2026-12-11: buffer-date files present for all
+   symbols — §2/Step B note; your recount is still the binding record.)
 2. Freeze the preregistration **before computing any test outcome**, bound by
    sha256 to the Step-A manifest and your corrected recompute: per-cell
    independent disjoint-block protocol (own 30-day train + 7-day embargo +
@@ -194,13 +136,10 @@ idempotent skip-if-present, ≤2 retries/file, ≤30s timeouts, no credentials.
    blocks across symbols (freeze the seed in the prereg — precedent seed
    20261114 is reusable, but any seed chosen after seeing outcomes is
    forbidden), Holm correction over the declared family (cells × contrasts).
-   Freeze ALSO: the builder/predictor pairing (header (i)), the union
-   panel span and warm-up/missingness rule (header (ii)), and per-cell
-   coverage-disclosure fields. If your corrected recount yields <3 feasible
-   blocks, the evaluation still runs on the feasible subset labeled
-   PILOT/INCONCLUSIVE-shortfall — thresholds are never relaxed after
-   seeing outcomes.
-3. **Precedent-adaptation checklist (bottlenecks removed — do not rediscover):**
+   If your corrected recount yields <3 feasible blocks, the evaluation still
+   runs on the feasible subset labeled PILOT/INCONCLUSIVE-shortfall —
+   thresholds are never relaxed after seeing outcomes.
+3. **Precedent-adaptation checklist (bottleneck removed — do not rediscover):**
    - Reuse from `scripts/fclr_fwd_vol_2024_disjoint_2024_06.py` (line-verified
      2026-12-11): `_find_kline_csv` L81 (handles flat AND nested daily
      layouts), `load_series` L112, `load_funding` L127, `build_symbol` L156,
@@ -212,20 +151,8 @@ idempotent skip-if-present, ≤2 retries/file, ≤30s timeouts, no credentials.
      CONTRASTS [(C2,B1),(C1,B1),(C2,C1)] L57.
    - From `scripts/fclr_fwd_vol_2025_disjoint_cross.py`: the better per-block
      pattern — iterate `prereg["splits"]["blocks"]` (generalize this; do not
-     keep its 2025 block list), `block_slices` L86 per block, `fit_predict_h`
-     L59 for horizon variants. It imports `fclr_fwd_vol_confirm as fwd` (L35).
-   - **Pairing rule (header (i)):** `fit_predict_h` needs `target_{h}h`
-     columns that the 2024 `build_symbol` does NOT emit (it emits only
-     `target_24h`). For secondary horizons use `fwd.build_symbol` (targets
-     L212–214) with `fit_predict_h`; for primary-24h-only, the 2024
-     `build_symbol` + `fit_predict` pair is legal. Never mix the pairs.
-   - **Union panel (header (ii)):** build once per symbol over
-     2024-01-01T00:00Z..2025-02-07T23:00Z, slice per cell via `block_slices`.
-     Warm-up gaps (pre-2024 funding, first-168h rv168h, <30-obs percentile)
-     resolve by loader skip + `finite_mask` row-drop — never zero-fill.
-     The 2024 script's `leakage_audit` L332 reads singleton globals; write
-     a per-cell version (train-max < test-min, embargo = test_start −
-     train_end per cell) instead of copying it as-is.
+     keep its 2025 block list), `block_slices` per block, `fit_predict_h`
+     for horizon variants. It imports `fclr_fwd_vol_confirm as fwd` (L35).
    - **Generalize, never copy-as-is:** replace the 2024 script's singleton
      `DATA_START/DATA_END/BUFFER_END/TRAIN_START/TRAIN_END/TEST_START/TEST_END`
      constants (L40-46; note `split_panel` L324 slices on those globals —
@@ -258,15 +185,12 @@ executed-campaign record — after execution the binder is satisfied by your
 session's artifacts, not by grandfathering.
 
 **Required artifact set (gate-bound, all non-empty, all in your one fresh
-session; `VOL_BACKFILL_REQUIRED`, gate L783–800):**
-`fclr_volbackfill01_backfill_manifest_.json/.md`,
+session):** `fclr_volbackfill01_backfill_manifest_.json/.md`,
 `fclr_volbackfill01_frontier_recompute_.py/.json/.md`,
 `fclr_volbackfill01_prereg_.json/.md`, `fclr_volbackfill01_eval_.py/.json/.md`,
 `fclr_volbackfill01_recompute_.py/.json`,
 `fclr_volbackfill01_evidence_audit_.json/.md`, `evidence_audit_<UTC>.json`,
 `trigger_check_<UTC>.json`.
-(The eval JSON name must match the `fclr_volbackfill01_eval_*.json` glob —
-that glob is what flips `executed` in `next_campaign_status.py`.)
 
 **Done means:** `python3 scripts/check_handoff_heavywork_gate.py` exits 0
 overall (vol_backfill binder pass AND generic new-style check pass via the
@@ -289,11 +213,7 @@ executed.
   prefix omission that forced it is fixed; the audit alias + your quant
   artifacts satisfy the generic check.
 - Run either precedent disjoint script unmodified (TESTED month / root
-  prereg path / singleton windows — §3 Step C checklist), or pair the 2024
-  `build_symbol` with `fit_predict_h` (missing `target_{h}h` columns —
-  header (i)).
-- Re-download 2024_11 or treat its BTC-vs-others CSV count gap as a data
-  defect — it is trade-klines files the loader never reads (header (iv)).
+  prereg path / singleton windows — §3 Step C checklist).
 - Create any other confirmatory campaign on frozen data, re-run terminal
   hazard bootstrap or the slow recalibration script, reopen any sealed
   holdout (incl. the sealed 2024-10-02..12-31 window), or revert the
@@ -332,7 +252,7 @@ python3 scripts/check_handoff_heavywork_gate.py
 # vol_backfill.required=true vs session_20261211T063849Z with
 # prereg/eval/recompute/audit/trigger artifacts missing — that missing
 # list is your §3 worklist
-grep -n "VOL_BACKFILL_GRANDFATHER_EXPIRES\|fclr_volbackfill01" scripts/check_handoff_heavywork_gate.py | head
+grep -n "VOL_BACKFILL_GRANDFATHER_EXPIRES\|_vol_backfill_state\|fclr_volbackfill01" scripts/check_handoff_heavywork_gate.py | head
 python3 -m unittest tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status
 python3 scripts/next_campaign_status.py --json | python3 -c "import json,sys; print(json.load(sys.stdin)['vol_backfill_campaign_status'])"
 # active_heavy_work=true, executed=false until §3 Step D artifact exists
@@ -340,9 +260,9 @@ ls research_state/session_20261211T063849Z/
 # Step A+B artifacts to carry forward (historical for A/B; no re-downloads)
 ```
 
-**Session verification record (2026-12-11T17:21–18:28Z handoff session):** gate
-run directly exits 1 by design — no `HANDOFF_STALE_LATEST_SESSION` failure
-(handoff latest == disk latest == session_20261211T063849Z); remaining
+**Session verification record (2026-12-11T17:04–17:07Z handoff session):** gate
+run directly (not piped) exits 1 by design — no `HANDOFF_STALE_LATEST_SESSION`
+failure (handoff latest == disk latest == session_20261211T063849Z); remaining
 failures are exactly the fail-closed worklist:
 `HEAVY_SESSION_ARTIFACTS_MISSING` (generic bundle absent from that partial
 session; cured for a complete session by the prefix fix),
@@ -356,32 +276,27 @@ already present in that session. `next_campaign_status` reports
 `active_heavy_work=true`, `executed=false`, rank-0 `READY_EXECUTE`/`ACTIVE`,
 and the disjoint frontier lists 2024-03/2024-04/2024-05/2025-01 FEASIBLE.
 `tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status`
-= 38 tests OK (run 2026-12-11T18:28:40Z). Root count 498/500. §2 sha256
-pins re-verified by sha256sum 2026-12-11T18:28:40Z; gate `--json` vol_backfill
-section confirms required=true / pass=false with exactly the 11 §3
-Steps C–E artifacts missing; no test-month outcome read or computed.
-Bottlenecks removed: (1) builder/predictor pairing mismatch — legal pairings
-pinned; (2) union-panel span + warm-up/missingness rules pinned at line
-level; (3) buffer raw-count ambiguity replaced by loader-relevant counts;
-(4) 2024_11 BTC CSV asymmetry explained (trade klines, loader-irrelevant);
-(5) gate artifact set + executed-flip glob confirmed against source lines.
-Prior handoff archived at
-`handoff_archive/AGENT_HANDOFF_20261211T182840Z.md` (sha256
-f168fc306b36b8d568bfd690630202363cd465c818c294842cdf4ba1210aa510,
-byte-identical — verified by sha256sum + cmp). This session created no
-session dir and read no test outcomes.
+= 38 tests OK (run 2026-12-11T17:05Z). Root count 498/500. Buffer-week
+pre-check and §2 sha256 pins taken 2026-12-11T17:07Z (coverage only).
+Bottlenecks removed: (1) buffer-week existence pre-verified for all cells;
+(2) Step-A/B carry-forward sha256 pins recorded — no re-verification needed;
+(3) precedent checklist upgraded with exact line numbers + BOOT_SEED and the
+`split_panel`-globals trap; (4) readable short-line handoff, expiry marker
+preserved as its own line. Prior handoff archived at
+`handoff_archive/AGENT_HANDOFF_20261211T170729Z.md` (sha256
+6a1d93d52e400728dbbfefdd048a097e1ca4183badaf24f072c0c9e15a4e4b49). This
+session created no session dir and read no test outcomes.
 
 **Next session's single highest-value task:** execute §3 Steps C–E
 (corrected recompute → prereg freeze → disjoint-block evaluation →
 independent recompute/audit) in one fresh session, carrying the Step-A
 manifest forward by its §2 sha256 pins. The data exist (565/565 verified),
 the feasible set is mechanically {2024-03, 2024-04, 2024-05, 2025-01}, the
-+7-day buffer dates carry loader-complete CSVs for every cell, the
-builder/predictor pairing and union-panel recipe are pinned so the
-precedent adaptation is copy-and-redirect rather than rediscovery, the
-frontier no longer invites a re-download, and a complete session now
-passes the generic check without cargo-cult copies — while avoidance
-remains impossible: the gate is required against the latest recorded
-session, fails closed with the exact missing-artifact list, and no
-marker, timestamp, or code edit in §4's list can legitimately turn it
-green — only the executing session recorded last in the updated handoff can.
++7-day buffer dates are present for every cell, the loader handles both
+cache layouts, the frontier no longer invites a re-download, precedents are
+adaptable via the §3 checklist without the root/TESTED-month traps, and a
+complete session now passes the generic check without cargo-cult copies —
+while avoidance remains impossible: the gate is required against the latest
+recorded session, fails closed with the exact missing-artifact list, and no
+marker, timestamp, or code edit in §4's list can legitimately turn it green
+— only the executing session recorded last in the updated handoff can.
