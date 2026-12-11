@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T04:59:49Z
+**Timestamp:** 2026-12-11T05:04:53Z
 **Session State:** VERIFIED — this session (2026-12-11T04:59:49Z) re-verified `python3 scripts/check_handoff_heavywork_gate.py` → exit 0 (handoff=True, markers=True, heavy_session=session_20261210T125815Z, session_ok=True, root=498/500, reason=OK, `vol_backfill` grandfathered: latest disk session 20261210T125815Z < campaign start 20261210T133410Z, `next_source_discovery_02.superseded_by` set to FCLR-VOL-BACKFILL-01-20261210T133410Z); `python3 scripts/next_campaign_status.py --json` reports `vol_backfill_campaign_status.active_heavy_work=true`, status `READY_EXECUTE`, `executed=false`, campaign_id `FCLR-VOL-BACKFILL-01-20261210T133410Z`; all 34 tests in `tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status` pass (re-verified green this session); frontier holds exactly one READY_EXECUTE entry (rank 0, this campaign; its evidence timestamps refreshed this session). Independent disk recount this session: fundingRate absent for all 5 symbols × 2024-01/02/03 (15 cells) and premium/index CSVs = 0 for every §3 cell (18 kind-cells). Bounded unauthenticated upstream HEAD re-check this session: **51/51 HTTP 200**. Working tree clean apart from this handoff refresh, root artifacts 498/500, latest on-disk session is the grandfathered discovery sweep `session_20261210T125815Z`. The backfill was NOT executed — it remains the next session's single gate-bound task (§3). A post-start session ending without the §3 artifact set FAILS verification by construction. Prior handoff archived verbatim at `handoff_archive/AGENT_HANDOFF_20261211T042147Z.md` (and earlier at `handoff_archive/AGENT_HANDOFF_20261211T025801Z.md`); this file is the single durable handoff.
 
 **Last completed heavy sessions:** discovery sweep session_20261210T125815Z (0/8 endpoints pass rubric); program closure session_20261210T110507Z.
@@ -7,7 +7,7 @@
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T04:59:49Z**
+**Message timestamp (UTC): 2026-12-11T05:04:53Z**
 
 ## Repository-name priority (why this task, why now)
 
