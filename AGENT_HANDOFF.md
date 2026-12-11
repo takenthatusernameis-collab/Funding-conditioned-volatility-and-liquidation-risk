@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T20:15:30Z
+**Timestamp:** 2026-12-11T20:24:04Z
 **Session state:** BOTTLENECKS REMOVED (re-verified this session). GATE FAILS CLOSED BY DESIGN.
 Steps A+B of the rank-0 campaign are DONE (565/565 backfill verified; frontier
 recomputed; flat-path counting bug corrected). Steps C–E (prereg freeze →
@@ -16,7 +16,7 @@ scipy/pyarrow needed if you emit no parquet (see §3 Step D).
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T20:15:30Z**
+**Message timestamp (UTC): 2026-12-11T20:24:04Z**
 
 ## Repository-name priority (why this task, why now)
 
@@ -187,12 +187,18 @@ idempotent skip-if-present, ≤2 retries/file, ≤30s timeouts, no credentials.
      `fclr_fwd_vol_confirm.load_mark/load_field` check ONLY the flat path
      (`<prefix>-<date>/<SYM>-1h-<date>.csv`) and return **0 rows** on the
      nested backfill layout (confirmed on BTCUSDT 2024-04-14..16). The
-     2025-cross script's `fwd.build_symbol` therefore CANNOT load backfilled
-     cells as-is. Use the 2024 script's `load_series`/`build_symbol`
-     (which route through `_find_kline_csv`), or port that fallback into
-     your eval script's loaders. The 2024 `build_symbol` builds only
-     `target_24h`; generalize its target loop per horizon (above) — do not
-     import confirm's builder unmodified.
+      2025-cross script's `fwd.build_symbol` therefore CANNOT load backfilled
+      cells as-is. Use the 2024 script's `load_series`/`build_symbol`
+      (which route through `_find_kline_csv`), or port that fallback into
+      your eval script's loaders. The 2024 `build_symbol` builds only
+      `target_24h`; generalize its target loop per horizon (above) — do not
+      import confirm's builder unmodified. Likewise the 2024
+      `fit_predict` hardcodes `target_24h` (L267) — generalize the target
+      column per horizon (2025-cross `fit_predict_h` L59 pattern, own
+      pinned constants), and slice with `pd.to_datetime(..., utc=True)`
+      (2025 `block_slices` L88 omits `utc=True`). All of this was
+      synthetic-preflighted 2026-12-11T20:24Z (corrected arm B0/B1/C1/C2,
+      contrast, bootstrap, Holm clean under numpy 2.5.5/pandas 3.1.2).
    - From `scripts/fclr_fwd_vol_2025_disjoint_cross.py`: the better
      per-block pattern — iterate `prereg["splits"]["blocks"]` (generalize
      this; do not keep its 2025 block list), `block_slices` per block,
@@ -483,6 +489,58 @@ and recording itself last. Prior handoff archived at
 `handoff_archive/AGENT_HANDOFF_20261211T201530Z.md` (sha256
 f471e009b0a18015c7239366381b37f96af5e81a350e9ed534fc85928dab7350). This
 session created no session dir and read/computed no test-month
+outcomes.
+
+**This refresh (2026-12-11T20:24:04Z):** full independent re-verification,
+no state change and no new blocker found — plus two latent traps closed
+before they can waste the executing session. Gate run directly exits 1
+fail-closed with no `HANDOFF_STALE_LATEST_SESSION` failure (handoff
+latest == disk latest == session_20261211T063849Z);
+`vol_backfill.required=true`, `pass=false`, `grandfather_expired=false`,
+missing list = exactly the §3 Steps C–E artifacts (prereg/eval/recompute/
+evidence_audit/trigger_check + audit alias); `next_campaign_status.py` =
+`READY_EXECUTE`/`ACTIVE`, `executed=false`, `active_heavy_work=true`,
+4 FEASIBLE disjoint cells {2024-03, 2024-04, 2024-05, 2025-01};
+`tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status`
+= 38 tests OK; root 498/500; §2 sha256 pins re-verified unchanged by
+sha256sum (manifest json `6b65643c…`, md `fee0e43b…`, frontier recompute
+json `1916daf2…`); numpy 2.5.5 + pandas 3.1.2 importable under python3
+3.12.3. Coverage re-audited this session (row counts only via the
+precedent `load_series`, no feature, target, or outcome computed or
+read): all eight windows (four +7-day buffer weeks + four 10-day
+warmups) complete at 24 rows/day for all 5 symbols ×
+mark/premium/index (120 series, zero mismatches), and
+`fclr_fwd_vol_confirm.load_field` re-verified returning **0 rows** on
+the nested BTCUSDT 2024-04-14..16 premium layout, so the §3 loader
+remedy stands. **New bottleneck removals this session (synthetic
+preflight, no real outcome touched):** (1) the precedent corrected arm
+was exercised end-to-end on a synthetic panel under the current
+numpy/pandas — `fit_predict(arm="corrected")` for B0/B1/C1/C2 all
+return positive forecasts with finite QLIKE, and `contrast_diff` +
+`bootstrap_diff` (day-block joint resampling across symbols) + `holm`
+all run clean — so no library-version surprise waits mid-run after the
+prereg freeze; (2) two generalization traps pinned for the eval script:
+the 2024 `fit_predict` hardcodes `target_24h` (L267), so multi-horizon
+work must generalize the target column per horizon (the 2025-cross
+`fit_predict_h` L59 pattern, with your own pinned MODEL_FEATURES/EPS —
+not borrowed from `fclr_fwd_vol_confirm`), and `block_slices` (2025
+L88) calls `pd.to_datetime` without `utc=True` before tz-aware
+comparisons, so use `utc=True` in your own slicing. Bottleneck audit:
+the only remaining inefficiency was repeated handoff-only refresh
+loops; every prerequisite those sessions could pin is pinned and
+re-verified above (data 565/565, feasible set, buffers, warmups,
+per-cell panels, corrected-only estimator now preflight-proven, frozen
+seed `20261114`, Holm families, loader remedy with empirical 0-row
+proof, env) — no discovery, download, precedent archaeology, or
+library-compat probing remains, and this refresh is again the last
+handoff-only session this campaign needs: its gate is bound to the
+latest recorded session and fails closed with the exact
+missing-artifact list, so the next session can only turn it green by
+executing §3 Steps C–E and recording itself last. Prior handoff
+archived at `handoff_archive/AGENT_HANDOFF_20261211T202404Z.md`
+(sha256
+e986c82899bd43855ca0cea2d2991774eaacb3c209f91c3671db8d2491614b9d).
+This session created no session dir and read/computed no test-month
 outcomes.
 
 **Next session's single highest-value task:** execute §3 Steps C–E
