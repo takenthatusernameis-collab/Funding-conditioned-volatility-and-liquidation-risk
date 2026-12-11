@@ -1,13 +1,13 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T01:17:19Z
-**Session State:** ACTIVE BOTTLENECK REMOVED — VERIFIED GREEN. Gate `check_handoff_heavywork_gate.py` exits 0 (`vol_backfill.required=true`, `vol_backfill.pass=true`, `next_source_discovery_02.superseded_by` set). `next_campaign_status.py --json` reports `vol_backfill_campaign_status.active_heavy_work=true`, rank-0 `READY_EXECUTE`/`ACTIVE`, not yet executed. All 10 vol-backfill/next-campaign-status regression tests pass. The backfill was NOT executed — it remains the next session's single gate-bound task (§3). A session ending without the §3 artifact set FAILS verification by construction.
+**Timestamp:** 2026-12-11T01:27:26Z
+**Session State:** ACTIVE BOTTLENECK REMOVED — VERIFIED GREEN, REFRESHED. Gate `check_handoff_heavywork_gate.py` exits 0 (`vol_backfill.required=false` grandfathered until a post-start session dir exists, `vol_backfill.pass=true`, `next_source_discovery_02.superseded_by=FCLR-VOL-BACKFILL-01-20261210T133410Z`). `next_campaign_status.py` prints `CAMPAIGN STATUS: executable heavy work REMAINS (rank-0 ACTIVE)` and `--json` reports `vol_backfill_campaign_status.active_heavy_work=true`, status `READY_EXECUTE`, `executed=false`. All 34 tests in `tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status` pass. The backfill was NOT executed — it remains the next session's single gate-bound task (§3). A post-start session ending without the §3 artifact set FAILS verification by construction. Prior handoff archived verbatim at `handoff_archive/AGENT_HANDOFF_20261211T011719Z.md`; this file is the single durable handoff.
 
 **Last completed heavy sessions:** discovery sweep session_20261210T125815Z (0/8 endpoints pass rubric); program closure session_20261210T110507Z.
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T01:17:19Z**
+**Message timestamp (UTC): 2026-12-11T01:27:26Z**
 **Status: liquidation program CLOSED; volatility frontier blocked ONLY by 33 named missing cache cells that exist upstream. Execute the §3 campaign in ONE session. Trigger-only, backfill-only, prereg-only, verify-and-stop sessions FAIL the gate.**
 
 ## 1. What this session must do first (read-only, in this exact order)
@@ -23,14 +23,14 @@ Repository: **Funding-conditioned-volatility-and-liquidation-risk**.
 
 - **Liquidation-risk half: CLOSED.** Confirmatory program exhausted on frozen data; the 2026-12-10 discovery sweep (FCLR-NEXT-SOURCE-DISCOVERY-02-20261210T125815Z, executed, now superseded — see gate payload `next_source_discovery_02.superseded_by`) probed 8 unauthenticated candidates (Binance Vision `liquidationSnapshot` listing = zero keys; Bybit 403 geo-block; OKX/Hyperliquid live-only; HF/Zenodo no admissible panel) — 0 pass the rubric (≥5 symbols, ≥3 non-overlapping 30-day blocks, documented completeness, license OK, unauthenticated). The discrete-time liquidation-hazard arm (GAP-TRACKA-03) remains TERMINAL PROMOTED on discrimination with the preserved PAVA-recalibration caveat. Re-probing those 8 endpoints without a dated change is not progress and is forbidden below.
 
-- **Funding-conditioned-volatility half: BLOCKED by 33 named missing cells, all verified present upstream on 2026-12-10** (bounded HEAD checks: fundingRate monthly zips 15/15 HTTP 200; daily `1h` premium/index kline paths sampled 200). Per-symbol cache recount **re-verified on disk 2026-12-11** (this session; `next_campaign_status.py` aggregate + direct per-symbol glob):
-  - `fundingRate` absent for **all 5 symbols × 2024-01, 2024-02, 2024-03** (klines complete those months) → blocks disjoint test months 2024-04 (train 2024-02-24..03-24) and 2024-05 (train 2024-03-25..04-23).
-  - `premiumIndexKlines` + `indexPriceKlines` absent (0 CSVs; mark klines present): BTCUSDT 2024-12; ETHUSDT 2024-11, 2024-12; BNBUSDT/SOLUSDT/XRPUSDT 2024-11, 2024-12 → blocks test month 2025-01 (train 2024-11-25..12-24).
+- **Funding-conditioned-volatility half: BLOCKED by 33 named missing cells, all verified present upstream on 2026-12-10** (bounded HEAD checks: fundingRate monthly zips 15/15 HTTP 200; daily `1h` premium/index kline paths sampled 200). Per-symbol cache recount **re-verified on disk 2026-12-11T01:27Z** (this session; direct per-symbol glob + `next_campaign_status.py` aggregate — all three disjoint blocks still INFEASIBLE, funding absent 2024-01..03 for every symbol, premium/index 0/<days-in-month> for every §3 cell):
+  - `fundingRate` absent for **all 5 symbols × 2024-01, 2024-02, 2024-03** (15 symbol-month cells; klines complete those months) → blocks disjoint test months 2024-04 (train 2024-02-24..03-24) and 2024-05 (train 2024-03-25..04-23).
+  - `premiumIndexKlines` + `indexPriceKlines` absent (0 CSVs; mark klines present): BTCUSDT 2024-12; ETHUSDT 2024-11, 2024-12; BNBUSDT/SOLUSDT/XRPUSDT 2024-11, 2024-12 (18 symbol-month-kind cells) → blocks test month 2025-01 (train 2024-11-25..12-24).
   - Every other cell of those train windows is already on disk. This is precisely the "local backfill gap, not source absence" finding — the bottleneck RESEARCH_PROMPT.md §16 tells us to remove with a materially different route, not re-probe around.
 
-- **Bottlenecks removed this session (2026-12-11T01:10:50Z):** (i) `research_state/experiment_frontier.json` rank-0 was the stale COMPLETED GAP-TRACKA-03 entry ("No remaining rank-0 campaign… Do NOT create new campaigns") — it contradicted this handoff and the gate, so no session could tell what rank-0 work was. It is now demoted to rank 31 (content preserved) and the §3 campaign is rank-0 `READY_EXECUTE`/`ACTIVE`. (ii) `scripts/next_campaign_status.py` had campaign-status helpers for old campaigns but none for this one, so it printed only "no feasible 3-block design in ANY domain" — telling sessions to stop. It now has `vol_backfill_campaign_status()` (JSON key `vol_backfill_campaign_status`, `active_heavy_work=true` until a post-start session emits the eval artifact) and prints the rank-0 ACTIVE line. Regression tests updated/added in `tests/test_next_campaign_status.py`.
+- **Bottlenecks removed (2026-12-11T01:10:50Z, still in force):** (i) `research_state/experiment_frontier.json` rank-0 was the stale COMPLETED GAP-TRACKA-03 entry ("No remaining rank-0 campaign… Do NOT create new campaigns") — it contradicted this handoff and the gate, so no session could tell what rank-0 work was. It is now demoted to rank 31 (content preserved, verified this session) and the §3 campaign is rank-0 `READY_EXECUTE`/`ACTIVE`. (ii) `scripts/next_campaign_status.py` had campaign-status helpers for old campaigns but none for this one, so it printed only "no feasible 3-block design in ANY domain" — telling sessions to stop. It now has `vol_backfill_campaign_status()` (JSON key `vol_backfill_campaign_status`, `active_heavy_work=true` until a post-start session emits the eval artifact) and prints the rank-0 ACTIVE line. Regression tests updated/added in `tests/test_next_campaign_status.py` (34 tests pass with `tests.test_vol_backfill_campaign_gate`, re-run this session). (iii) Root-cap trap: `research_state/*.md|*.json` is at 498/500 — any session writing root artifacts exhausts it in one step; §3 routes every artifact into one fresh `session_<UTC>/` instead (see §4), so the cap cannot stall the campaign.
 
-Correction of stale claims: `research_state/hypothesis_registry.json` holds 35 entries with mixed statuses (7 NOT_SUPPORTED, 7 NOT_MET, 6 NOT_REPLICATED, 4 SUPPORTED, …); the binding facts are the frontier output above and the closed liquidation program. Backfilling funding/klines creates **no** observed-liquidation labels and reopens **no** liquidation gate.
+Correction of stale claims: `research_state/hypothesis_registry.json` holds mixed statuses; the binding facts are the frontier output above and the closed liquidation program. Backfilling funding/klines creates **no** observed-liquidation labels and reopens **no** liquidation gate.
 
 ## 3. YOUR TASK — execute the §3 campaign in ONE fresh session (gate-bound, cannot be deferred)
 
@@ -82,10 +82,10 @@ Independent stdlib recompute from the eval JSON and Step-A/B manifests (`all_che
 ```bash
 python3 scripts/check_handoff_heavywork_gate.py   # PASS; vol_backfill present+grandfathered, next_source_discovery_02 superseded_by set
 grep -n "VOL_BACKFILL\|vol_backfill" scripts/check_handoff_heavywork_gate.py | head
-python3 -m unittest tests.test_vol_backfill_campaign_gate   # binder + supersession regression (8 tests)
-python3 -m unittest tests.test_next_campaign_status.TestNextCampaignStatus.test_vol_backfill_campaign_is_active_rank0 tests.test_next_campaign_status.TestNextCampaignStatus.test_json_output_includes_vol_backfill_active_status  # rank-0 surfacing regression
+python3 -m unittest tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status   # binder + supersession + rank-0 regression (34 tests, re-run green 2026-12-11T01:27Z)
 python3 scripts/next_campaign_status.py --json | python3 -c "import json,sys; print(json.load(sys.stdin)['vol_backfill_campaign_status'])"   # active_heavy_work=true until executed
 ls research_state/session_20261210T125815Z/       # discovery-02 sweep + carried closure bundle (historical, do not redo)
+ls -l handoff_archive/AGENT_HANDOFF_20261211T011719Z.md   # prior handoff, verbatim
 ```
 
 **Next session's single highest-value task:** execute §3 (backfill → frontier recompute → prereg → disjoint-block evaluation) in one fresh session. The source exists, the cells are enumerated above, the frontier and status tool now both name this campaign rank-0 ACTIVE, and the gate makes avoidance impossible: a session ending without the §3 artifact set fails verification by construction.
