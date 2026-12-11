@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T03:28:26Z
+**Timestamp:** 2026-12-11T03:33:27Z
 **Session State:** VERIFIED — gate `scripts/check_handoff_heavywork_gate.py` exits 0 (`vol_backfill.required=false` grandfathered until a post-start session dir exists, `vol_backfill.pass=true`, `next_source_discovery_02.superseded_by=FCLR-VOL-BACKFILL-01-20261210T133410Z`). `scripts/next_campaign_status.py` prints `CAMPAIGN STATUS: executable heavy work REMAINS (rank-0 ACTIVE)` naming the §3 campaign; `--json` reports `vol_backfill_campaign_status.active_heavy_work=true`, status `READY_EXECUTE`, `executed=false`. All 34 tests in `tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status` pass (re-verified this session). Working tree clean, root artifacts 498/500, latest on-disk session is the grandfathered discovery sweep below. The backfill was NOT executed — it remains the next session's single gate-bound task (§3). A post-start session ending without the §3 artifact set FAILS verification by construction. Prior handoff archived verbatim at `handoff_archive/AGENT_HANDOFF_20261211T025801Z.md` (sha256-identical to its predecessor); this file is the single durable handoff.
 
 **Last completed heavy sessions:** discovery sweep session_20261210T125815Z (0/8 endpoints pass rubric); program closure session_20261210T110507Z.
@@ -7,8 +7,16 @@
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T03:28:26Z**
-**Status: liquidation program CLOSED; volatility frontier blocked ONLY by 33 named missing cache cells that exist upstream. Execute the §3 campaign in ONE session. Trigger-only, backfill-only, prereg-only, verify-and-stop sessions FAIL the gate.**
+**Message timestamp (UTC): 2026-12-11T03:33:27Z**
+
+## Repository-name priority (why this task, why now)
+
+Repository: **Funding-conditioned-volatility-and-liquidation-risk**. The name defines two halves; only one remains unexhausted:
+
+- **Liquidation-risk half: CLOSED.** Confirmatory program exhausted on frozen data; GAP-TRACKA-03 is TERMINAL PROMOTED (DEPLOY_WITH_RECALIBRATION, independent recompute all_checks_match=true). No remaining liquidation-risk campaign on admissible free data. Re-probing dead discovery endpoints is forbidden.
+- **Funding-conditioned-volatility half: BLOCKED only by 33 named missing cache cells, all verified present upstream.** This is the repository's lead pillar and the sole open frontier. The §3 campaign below is the single task for this session.
+
+**Status: volatility frontier blocked ONLY by 33 named missing cache cells that exist upstream. Execute the §3 campaign in ONE session. Trigger-only, backfill-only, prereg-only, verify-and-stop sessions FAIL the gate.**
 
 ## 1. What this session must do first (read-only, in this exact order)
 
