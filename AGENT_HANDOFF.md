@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T19:38:56Z
+**Timestamp:** 2026-12-11T19:46:36Z
 **Session state:** BOTTLENECKS REMOVED (re-verified this session). GATE FAILS CLOSED BY DESIGN.
 Steps A+B of the rank-0 campaign are DONE (565/565 backfill verified; frontier
 recomputed; flat-path counting bug corrected). Steps C–E (prereg freeze →
@@ -16,7 +16,7 @@ scipy/pyarrow needed if you emit no parquet (see §3 Step D).
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T19:38:56Z**
+**Message timestamp (UTC): 2026-12-11T19:46:36Z**
 
 ## Repository-name priority (why this task, why now)
 
@@ -374,6 +374,13 @@ so the §3 per-cell `panel_start = train_start − 10d` claim holds. Prior hando
 `handoff_archive/AGENT_HANDOFF_20261211T193856Z.md` (sha256
 34919f953199bdacb2107c07222d4c05e5b839f0ffe28380573af0fe87881bd0). This
 session created no session dir and read no test-month outcomes.
+
+**This refresh (2026-12-11T19:46:36Z):** timestamp updated only; all §2 sha256
+pins, §3 pinned choices, gate payload, and campaign status re-confirmed unchanged.
+`vol_backfill.required=true`, `pass=false`, `grandfather_expired=false`;
+`next_campaign_status.py` = `READY_EXECUTE`/`ACTIVE`, `executed=false`,
+`active_heavy_work=true`; missing list = exactly the §3 Steps C–E artifacts;
+root 498/500; numpy 2.5.5 + pandas 3.1.2 importable.
 
 **Next session's single highest-value task:** execute §3 Steps C–E
 (corrected recompute → prereg freeze → disjoint-block evaluation →
