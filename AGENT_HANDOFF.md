@@ -1,18 +1,22 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T19:11:43Z
+**Timestamp:** 2026-12-11T19:30:54Z
 **Session state:** BOTTLENECKS REMOVED. GATE FAILS CLOSED BY DESIGN.
 Steps A+B of the rank-0 campaign are DONE (565/565 backfill verified; frontier
 recomputed; flat-path counting bug corrected). Steps C–E (prereg freeze →
 heavy evaluation → independent recompute/audit) are the **only** remaining
 executable heavy work. This handoff session created no new session dir and
-read/computed no test outcomes.
+read/computed no test-month outcomes.
 `next_campaign_status.py`: campaign `READY_EXECUTE`/`ACTIVE`,
 `executed=false`, `active_heavy_work=true`. Root `research_state/*.md|*.json` = 498/500.
+Environment note: base `python3` had NO numpy/pandas; this session installed
+numpy 2.5.5 + pandas 3.1.2 via `python3 -m pip install numpy pandas` (user
+site, not in repo). If a fresh env lacks them, run exactly that first — no
+scipy/pyarrow needed if you emit no parquet (see §3 Step D).
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T19:11:43Z**
+**Message timestamp (UTC): 2026-12-11T19:30:54Z**
 
 ## Repository-name priority (why this task, why now)
 
@@ -40,6 +44,7 @@ latest recorded session; see §5 for the exact fail-closed state you inherit).**
 ## 1. What this session must do first (read-only, in this exact order)
 
 ```bash
+python3 -c "import numpy, pandas" 2>/dev/null || python3 -m pip install numpy pandas
 python3 scripts/check_handoff_heavywork_gate.py
 # EXPECTED FAIL (fail-closed, exit 1): vol_backfill required=true vs the
 # partial backfill session recorded last in §2, missing prereg/eval/recompute/
@@ -54,14 +59,15 @@ python3 scripts/check_handoff_heavywork_gate.py --json | python3 -c "import json
 # creating your session dir
 ```
 
-## 2. State of the campaign (verified on disk 2026-12-11T17:0xZ, coverage only)
+## 2. State of the campaign (verified on disk 2026-12-11, coverage only)
 
 - **Step A DONE:** session_20261211T063849Z: backfill manifest records
   565 expected (15 fundingRate monthly + 550 premium/index daily 1h),
   565 downloaded+verified, 0 failed; every zip testzip-verified, CSV
   timestamps in-month, sha256 sidecars present. Layout mirrors existing
   cache under `research_state/data_cache/<SYM>_<YYYY>_<MM>/`.
-  Carry-forward hashes (copy verbatim, bind prereg to them):
+  Carry-forward hashes (copy verbatim, bind prereg to them; re-verified
+  2026-12-11T19:2xZ, unchanged):
   manifest json sha256
   `6b65643c6b7baa678699ad1ff956496b116752079bfdc2b53ee3892b3bf7b943`,
   manifest md sha256
@@ -74,10 +80,6 @@ python3 scripts/check_handoff_heavywork_gate.py --json | python3 -c "import json
   months missing. Corrected recount (recursive `**/*.csv` per kind-day,
   funding CSV present, all 5 symbols, train+embargo+test span):
   **2024-03 COMPLETE, 2024-04 COMPLETE, 2024-05 COMPLETE, 2025-01 COMPLETE.**
-  Buffer-week pre-check (2026-12-11): date files exist for all 5 symbols at
-  2024-04-07 (24/sym), 2024-05-07 (24/sym), 2024-06-07 (24/sym),
-  2025-02-07 (11–20/sym) — re-verify day-level completeness in your
-  recompute; never evaluate a truncated forward target.
   Mechanical feasible set for the prereg: **{2024-03, 2024-04, 2024-05,
   2025-01}** (n=4 ≥ 3 → confirmatory branch), windows:
   2024-03 (train 2024-01-24..02-22, embargo 02-23..02-29),
@@ -90,15 +92,28 @@ python3 scripts/check_handoff_heavywork_gate.py --json | python3 -c "import json
   windows are train-adjacent (e.g. 2024-04 train overlaps 2024-03 test) —
   disclose this, make no pooled non-overlap claim. Symbols (5):
   BTCUSDT, ETHUSDT, BNBUSDT, SOLUSDT, XRPUSDT.
+- **Buffer + warmup coverage fully verified 2026-12-11T19:2xZ (supersedes the
+  earlier "11–20/sym for 2025-02-07" note — that was a counting artifact):**
+  every +7-day buffer week is complete at 24 rows/day for all 5 symbols ×
+  mark/premium/index — 2024-04-01..07 (for the 2024-03 cell),
+  2024-05-01..07 (2024-04 cell), 2024-06-01..07 (2024-05 cell),
+  2025-02-01..07 (2025-01 cell). Secondary 168h targets are therefore
+  computable for every cell; no horizon restriction is needed on coverage
+  grounds (your own recompute is still the binding record). Warmup also
+  verified: for each cell, the 10 days before train_start (from 2024-01-14,
+  2024-02-14, 2024-03-15, 2024-11-15 resp.) are file-complete for all
+  symbols/kinds. Funding monthly files start 2024-01 for all 5 symbols, so
+  the past-only 90d |funding| percentile has ≥30 obs well before the first
+  train origin (2024-01-24) even for the 2024-03 cell.
 - **Steps C–E NOT STARTED:** no prereg, eval, recompute, evidence audit, or
-  trigger check exists in any session for this campaign (filesystem glob
-  2026-12-11 confirms only the 6 Step-A/B files exist); no test-month
+  trigger check exists in any session for this campaign (gate re-run
+  2026-12-11T19:1xZ confirms the exact missing list in §5); no test-month
   outcome has been computed or read by any session (Step B was
   coverage-only). `next_campaign_status.py` flips `executed` only when a
   post-start session contains the eval JSON for this campaign.
-- **Frontier current:** rank-0 phases 0–1 COMPLETE, 2–4 NOT_STARTED
-  (refreshed 2026-12-11T16:31:57Z). Backfilling funding/klines created **no**
-  observed-liquidation labels and reopens **no** liquidation gate.
+- **Frontier current:** rank-0 phases 0–1 COMPLETE, 2–4 NOT_STARTED.
+  Backfilling funding/klines created **no** observed-liquidation labels and
+  reopens **no** liquidation gate.
 
 ## 3. YOUR TASK — execute Steps C–E in ONE fresh session (gate-bound)
 
@@ -119,56 +134,103 @@ idempotent skip-if-present, ≤2 retries/file, ≤30s timeouts, no credentials.
    **corrected** recount (recursive `**/*.csv` / precedent `_find_kline_csv`
    logic — never the flat-only path) as your own frontier-recompute triad,
    superseding the buggy cell verdicts. Expected feasible set:
-   {2024-03, 2024-04, 2024-05, 2025-01}; verify the +7-day target buffer
-   week after each test month-end (2024-04-07, 2024-05-07, 2024-06-07,
-   2025-02-07) is complete on disk before freezing secondary-horizon
-   handling — never evaluate a truncated forward target; if a buffer is
-   absent, record it and restrict that cell to the primary 24h horizon in
-   the prereg. (Pre-check 2026-12-11: buffer-date files present for all
-   symbols — §2/Step B note; your recount is still the binding record.)
+   {2024-03, 2024-04, 2024-05, 2025-01}; verify the full +7-day buffer weeks
+   in §2 are complete on disk before freezing secondary-horizon handling —
+   never evaluate a truncated forward target.
 2. Freeze the preregistration **before computing any test outcome**, bound by
-   sha256 to the Step-A manifest and your corrected recompute: per-cell
-   independent disjoint-block protocol (own 30-day train + 7-day embargo +
-   30-day test; windows in §2); frozen §14 model forms B0/B1/C1/C2 (HAR
-   log-RV baseline vs +signed funding/past-only-90d |funding| percentile vs
-   +premium/EMA); primary contrast C2 vs B1 paired QLIKE, ≥2% relative
-   materiality floor, joint time-block bootstrap ≥2000 reps resampling time
-   blocks across symbols (freeze the seed in the prereg — precedent seed
-   20261114 is reusable, but any seed chosen after seeing outcomes is
-   forbidden), Holm correction over the declared family (cells × contrasts).
-   If your corrected recount yields <3 feasible blocks, the evaluation still
-   runs on the feasible subset labeled PILOT/INCONCLUSIVE-shortfall —
-   thresholds are never relaxed after seeing outcomes.
-3. **Precedent-adaptation checklist (bottleneck removed — do not rediscover):**
+   sha256 to the Step-A manifest and your corrected recompute. Pinned
+   choices (freeze these verbatim; do not re-litigate mid-session):
+   - **Per-cell panels, NOT one global panel.** Build one panel per cell
+     (§3 Step-D table): `panel_start = train_start − 10d` (7d rv168h warmup
+     + margin; `build_symbol` loads funding from panel_start−120d itself),
+     `panel_end = test_end + 7d` at 23:00 inclusive. A single global panel
+     would roll RV168h across the missing 2024-10 klines gap and silently
+     corrupt the 2025-01 cell's warmup — per-cell panels avoid it entirely.
+   - **Model forms** (frozen §14 / precedent `MODEL_FEATURES`):
+     B0:[log_rv24h], B1:[log_rv1h,log_rv24h,log_rv168h],
+     C1:B1+[signed_funding,abs_fund_pct], C2:C1+[premium,ema_dist];
+     EPS=1e-12. B0 is the precedent single-feature form (reported baseline
+     only; it is not a contrast arm) — state this form in the prereg.
+   - **Estimator: corrected arm ONLY** — train-only standardization +
+     train-only smearing back-transform (RESEARCH_PROMPT §14; precedent
+     `fit_corrected` / `fclr_fwd_vol_confirm.fit_predict`). NEVER the 2024
+     script's `fit_sealed` arm (unscaled, no smearing).
+   - **Primary contrast:** C2 vs B1 paired QLIKE at 24h, **per cell**;
+     ≥2% relative materiality floor; joint time-block bootstrap ≥2000 reps
+     resampling time blocks across symbols, **BOOT_SEED=20261114 frozen**
+     (any seed chosen after seeing outcomes is forbidden).
+   - **Holm families (pinned):** primary family = 4 cells × {C2 vs B1 @24h}
+     (4 tests); secondary family = remaining declared contrasts
+     (C1 vs B1, C2 vs C1) × declared horizons — Holm within each family,
+     raw + adjusted p reported, secondaries never promoted over primary.
+   - **Horizons:** declare the set in the prereg before outcomes. 24h is
+     mandatory-primary; include 6h/72h/168h as secondaries (buffer weeks
+     verified complete, §2) unless a coverage reason is recorded in the
+     prereg itself. Targets per horizon: `rolling(h).sum().shift(-h)` on
+     squared hourly log returns (precedent `build_symbol` loop).
+   - **Verdicts per cell, independently.** Any pooled summary is descriptive
+     only and must disclose train-adjacency (§2). If your corrected recount
+     yields <3 feasible blocks, the evaluation still runs on the feasible
+     subset labeled PILOT/INCONCLUSIVE-shortfall — thresholds are never
+     relaxed after seeing outcomes.
+3. **Precedent-adaptation checklist (bottlenecks removed — do not rediscover):**
    - Reuse from `scripts/fclr_fwd_vol_2024_disjoint_2024_06.py` (line-verified
      2026-12-11): `_find_kline_csv` L81 (handles flat AND nested daily
      layouts), `load_series` L112, `load_funding` L127, `build_symbol` L156,
-     `fit_predict` L265, `contrast_diff` L279, `bootstrap_diff` L287,
-     `holm` L312, `leakage_audit` L332; frozen `MODEL_FEATURES` L51-56
-     {B0:[log_rv24h], B1:[log_rv1h,log_rv24h,log_rv168h],
-     C1:B1+[signed_funding,abs_fund_pct], C2:C1+[premium,ema_dist]},
-     EPS=1e-12 L49, BOOT_REPS=2000 L58, BOOT_SEED=20261114 L59,
+     `fit_corrected` L235 + `predict` L249 (arm="corrected" via
+     `fit_predict` L265), `contrast_diff` L279, `bootstrap_diff` L287,
+     `holm` L312; frozen `MODEL_FEATURES` L51-56, EPS=1e-12 L49,
+     BOOT_REPS=2000 L58, BOOT_SEED=20261114 L59,
      CONTRASTS [(C2,B1),(C1,B1),(C2,C1)] L57.
-   - From `scripts/fclr_fwd_vol_2025_disjoint_cross.py`: the better per-block
-     pattern — iterate `prereg["splits"]["blocks"]` (generalize this; do not
-     keep its 2025 block list), `block_slices` per block, `fit_predict_h`
-     for horizon variants. It imports `fclr_fwd_vol_confirm as fwd` (L35).
+   - **LOADER TRAP (verified empirically 2026-12-11):**
+     `fclr_fwd_vol_confirm.load_mark/load_field` check ONLY the flat path
+     (`<prefix>-<date>/<SYM>-1h-<date>.csv`) and return **0 rows** on the
+     nested backfill layout (confirmed on BTCUSDT 2024-04-14..16). The
+     2025-cross script's `fwd.build_symbol` therefore CANNOT load backfilled
+     cells as-is. Use the 2024 script's `load_series`/`build_symbol`
+     (which route through `_find_kline_csv`), or port that fallback into
+     your eval script's loaders. The 2024 `build_symbol` builds only
+     `target_24h`; generalize its target loop per horizon (above) — do not
+     import confirm's builder unmodified.
+   - From `scripts/fclr_fwd_vol_2025_disjoint_cross.py`: the better
+     per-block pattern — iterate `prereg["splits"]["blocks"]` (generalize
+     this; do not keep its 2025 block list), `block_slices` per block,
+     `fit_predict_h` L59 for horizon variants (corrected estimator;
+     adaptable — note it reads `fwd.MODEL_FEATURES/EPS`, pin your own).
    - **Generalize, never copy-as-is:** replace the 2024 script's singleton
      `DATA_START/DATA_END/BUFFER_END/TRAIN_START/TRAIN_END/TEST_START/TEST_END`
      constants (L40-46; note `split_panel` L324 slices on those globals —
-     slice per cell instead) with the §2 per-cell windows; repoint every
+     slice per cell instead, cf. `block_slices`) with the §2 per-cell
+     windows + panel ranges (Step D table); repoint every
      `PREREG`/`PREREG_JSON`/`PREREG_MD` root path and every output path into
      YOUR fresh session dir. Invent no new model forms. Do NOT run either
      precedent script unmodified: the 2024 script's test month is already
      TESTED (inspected — not a fresh confirmatory block) and both write
      preregs at root.
+   - **Environment:** precedent scripts need numpy/pandas only. Base env may
+     lack them (§1 first line fixes it). Verified 2026-12-11 under numpy
+     2.5.5 / pandas 3.1.2: 2024 loaders run clean (train-period feature
+     smoke, §5). Emit JSON/MD only — no parquet panel dump (avoids a
+     pyarrow dependency entirely).
 
 ### Step D — heavy evaluation, same session
 
+Per-cell panels ( panel_start .. panel_end, all 23:00-inclusive ):
+
+| cell | panel_start | train | embargo | test | panel_end |
+|---|---|---|---|---|---|
+| 2024-03 | 2024-01-14 | 2024-01-24..02-22 | 02-23..02-29 | 2024-03-01..03-31 | 2024-04-07 |
+| 2024-04 | 2024-02-14 | 2024-02-24..03-24 | 03-25..03-31 | 2024-04-01..04-30 | 2024-05-07 |
+| 2024-05 | 2024-03-15 | 2024-03-25..04-23 | 04-24..04-30 | 2024-05-01..05-31 | 2024-06-07 |
+| 2025-01 | 2024-11-15 | 2024-11-25..12-24 | 12-25..12-31 | 2025-01-01..01-31 | 2025-02-07 |
+
 Per-cell B0/B1/C1/C2 out-of-sample forecasts and metrics (QLIKE diffs
 absolute + relative, block-bootstrap CIs, per-symbol and per-block
-breakdowns), campaign verdict per cell and overall. Cells are independent:
-report separately; any combined summary must disclose train-adjacency (§2).
+breakdowns), campaign verdict per cell and overall, per the pinned
+estimator/families in Step C. Common eligible rows per cell per contrast
+(identical forecast origins across compared models; missing stays missing —
+no zero/forward fill). Cells are independent: report separately; any
+combined summary must disclose train-adjacency (§2).
 
 ### Step E — independent recompute + audits + carry-forward
 
@@ -213,7 +275,12 @@ executed.
   prefix omission that forced it is fixed; the audit alias + your quant
   artifacts satisfy the generic check.
 - Run either precedent disjoint script unmodified (TESTED month / root
-  prereg path / singleton windows — §3 Step C checklist).
+  prereg path / singleton windows — §3 Step C checklist), or load backfilled
+  cells through `fclr_fwd_vol_confirm`'s flat-only loaders (§3 trap).
+- Use the 2024 script's `fit_sealed` estimator arm for any headline number
+  (corrected arm only — §3 Step C).
+- Build one global panel spanning the 2024-10 klines gap (per-cell panels
+  only — §3 Step C/D).
 - Create any other confirmatory campaign on frozen data, re-run terminal
   hazard bootstrap or the slow recalibration script, reopen any sealed
   holdout (incl. the sealed 2024-10-02..12-31 window), or revert the
@@ -260,7 +327,7 @@ ls research_state/session_20261211T063849Z/
 # Step A+B artifacts to carry forward (historical for A/B; no re-downloads)
 ```
 
-**Session verification record (2026-12-11T17:04–17:07Z handoff session):** gate
+**Session verification record (2026-12-11T19:1x–19:30Z handoff session):** gate
 run directly (not piped) exits 1 by design — no `HANDOFF_STALE_LATEST_SESSION`
 failure (handoff latest == disk latest == session_20261211T063849Z); remaining
 failures are exactly the fail-closed worklist:
@@ -274,32 +341,42 @@ trigger_check — the §3 Steps C–E artifacts), plus
 the latest session is post-start), backfill_manifest + frontier_recompute
 already present in that session. `next_campaign_status` reports
 `active_heavy_work=true`, `executed=false`, rank-0 `READY_EXECUTE`/`ACTIVE`,
-and the disjoint frontier lists 2024-03/2024-04/2024-05/2025-01 FEASIBLE.
+4 disjoint FEASIBLE cells {2024-03, 2024-04, 2024-05, 2025-01}.
 `tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status`
-= 38 tests OK (run 2026-12-11T17:05Z). Root count 498/500. Buffer-week
-pre-check and §2 sha256 pins taken 2026-12-11T17:07Z (coverage only).
-Bottlenecks removed: (1) buffer-week existence pre-verified for all cells;
-(2) Step-A/B carry-forward sha256 pins recorded — no re-verification needed;
-(3) precedent checklist upgraded with exact line numbers + BOOT_SEED and the
-`split_panel`-globals trap; (4) readable short-line handoff, expiry marker
-preserved as its own line. Prior handoff archived at
-`handoff_archive/AGENT_HANDOFF_20261211T170729Z.md` (sha256
-6a1d93d52e400728dbbfefdd048a097e1ca4183badaf24f072c0c9e15a4e4b49). This
-session created no session dir and read no test outcomes.
+= 38 tests OK. Root count 498/500. §2 sha256 pins re-verified by sha256sum
+(unchanged). Coverage re-verified with `_find_kline_csv` row counts: all
+four buffer weeks + all four 10-day warmups complete (24h/day, 5 sym ×
+3 kinds). Loader trap verified empirically: confirm flat-only loader
+returns 0 rows on nested 2024-04 layout; 2024 loaders smoke-tested under
+pandas 3.1.2 on a BTCUSDT 2024-01-14..24 train-period window (feature
+finite-counts only; no test-month outcome computed or read). Bottlenecks
+removed this session: (1) buffer-week "partial" note corrected — secondary
+168h targets feasible for every cell; (2) per-cell panel ranges pinned
+(train−10d .. test+7d), global-panel/2024-10-gap trap closed; (3) estimator
+arm pinned to corrected-only, `fit_sealed` explicitly banned; (4) loader
+trap documented with empirical proof + remedy; (5) bootstrap seed, Holm
+families, B0 form, horizon declaration all pinned pre-outcome; (6) missing
+numpy/pandas in base env identified, install command pinned in §1, pandas-3
+compatibility of precedent loaders verified. Prior handoff archived at
+`handoff_archive/AGENT_HANDOFF_20261211T193054Z.md` (sha256
+20abfc130926ec572dcc2902c93e1225d3c17667bc21aed8cc1e8c25c976ccc9). This
+session created no session dir and read no test-month outcomes.
 
 **Next session's single highest-value task:** execute §3 Steps C–E
 (corrected recompute → prereg freeze → disjoint-block evaluation →
 independent recompute/audit) in one fresh session, carrying the Step-A
 manifest forward by its §2 sha256 pins. The data exist (565/565 verified),
-the feasible set is mechanically {2024-03, 2024-04, 2024-05, 2025-01}, the
-+7-day buffer dates are present for every cell, the loader handles both
-cache layouts, the frontier no longer invites a re-download, precedents are
-adaptable via the §3 checklist without the root/TESTED-month traps, and a
-complete session now passes the generic check without cargo-cult copies —
-while avoidance remains impossible: the gate is required against the latest
-recorded session, fails closed with the exact missing-artifact list, and no
-marker, timestamp, or code edit in §4's list can legitimately turn it green
-— only the executing session recorded last in the updated handoff can.
+the feasible set is mechanically {2024-03, 2024-04, 2024-05, 2025-01}, every
+buffer week and warmup is file-complete, per-cell panel ranges + estimator
++ seed + Holm families are pinned, the loader that handles the nested
+backfill layout is named (and the flat-only trap is proven, not rumoured),
+precedents are adaptable via the §3 checklist without the root/TESTED-month
+traps, and a complete session now passes the generic check without
+cargo-cult copies — while avoidance remains impossible: the gate is required
+against the latest recorded session, fails closed with the exact
+missing-artifact list, and no marker, timestamp, or code edit in §4's list
+can legitimately turn it green — only the executing session recorded last
+in the updated handoff can.
 
 ---
 
