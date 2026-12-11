@@ -2494,11 +2494,16 @@ def _vol_backfill_state(handoff_text: str, latest_sid: str | None,
     Backfill-only or prereg-only sessions fail closed: the evaluation must
     run in the same session (confirmatory if >=3 feasible blocks, else the
     honest PILOT/INCONCLUSIVE-shortfall branch on the feasible subset).
-    Sessions at or before the campaign start are grandfathered.
+    Sessions at or before the campaign start are grandfathered only until
+    the handoff's VOL_BACKFILL_GRANDFATHER_EXPIRES_<UTC> marker passes (see
+    the marker definition above); after expiry a still-pre-start latest
+    session no longer grandfathers and the binder fails closed.
     """
     out = {
         "campaign_id": None,
         "campaign_start_utc": None,
+        "grandfather_expires_utc": None,
+        "grandfather_expired": False,
         "required": False,
         "required_artifacts": [],
         "missing_required_artifacts": [],
@@ -2510,14 +2515,29 @@ def _vol_backfill_state(handoff_text: str, latest_sid: str | None,
     m = VOL_BACKFILL_FRONTIER_RE.search(handoff_text or "")
     if not m:
         return out
+    campaign_id = m.group(0)
+    out["campaign_id"] = campaign_id
     campaign_start = m.group(1)
-    out["campaign_id"] = f"FCLR-VOL-BACKFILL-01-{campaign_start}"
     out["campaign_start_utc"] = campaign_start
+    exp_m = VOL_BACKFILL_GRANDFATHER_EXPIRES_RE.search(handoff_text or "")
+    if exp_m:
+        out["grandfather_expires_utc"] = exp_m.group(1)
     if not latest_sid:
         return out
     latest_utc = latest_sid.removeprefix("session_")
     if latest_utc <= campaign_start:
-        return out
+        expired = False
+        if exp_m:
+            ts_m = _HANDOFF_TS_RE.search(handoff_text or "")
+            if ts_m:
+                g = ts_m.groups()
+                handoff_compact = f"{g[0]}{g[1]}{g[2]}T{g[3]}{g[4]}{g[5]}Z"
+                expired = handoff_compact > exp_m.group(1)
+            else:
+                expired = True
+        out["grandfather_expired"] = expired
+        if not expired:
+            return out
     out["required"] = True
 
     def _nonempty(name: str) -> bool:

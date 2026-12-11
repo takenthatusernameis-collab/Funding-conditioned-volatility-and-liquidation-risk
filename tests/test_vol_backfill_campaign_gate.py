@@ -35,7 +35,8 @@ class TestVolBackfillCampaignGate(unittest.TestCase):
     START = "20261210T140000Z"
     DISC02_START = "20261210T125815Z"
 
-    def _repo(self, latest_sid="session_20261210T150000Z", mention_disc02=False):
+    def _repo(self, latest_sid="session_20261210T150000Z", mention_disc02=False,
+              handoff_ts=None, grandfather_expires=None):
         tmp = Path(tempfile.mkdtemp(prefix="fclrvolbackfill_"))
         self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         repo = tmp / "repo"
@@ -45,8 +46,14 @@ class TestVolBackfillCampaignGate(unittest.TestCase):
             f"Supersedes FCLR-NEXT-SOURCE-DISCOVERY-02-{self.DISC02_START}\n"
             if mention_disc02 else ""
         )
+        ts_line = f"**Timestamp:** {handoff_ts}\n" if handoff_ts else ""
+        exp_line = (
+            f"VOL_BACKFILL_GRANDFATHER_EXPIRES_{grandfather_expires}\n"
+            if grandfather_expires else ""
+        )
         (repo / "AGENT_HANDOFF.md").write_text(
             "# AGENT HANDOFF\n\n## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION\n"
+            f"{ts_line}{exp_line}"
             f"Campaign FCLR-VOL-BACKFILL-01-{self.START}\n"
             f"{disc02}"
             f"Latest session: research_state/{latest_sid}/\n"
@@ -100,6 +107,49 @@ class TestVolBackfillCampaignGate(unittest.TestCase):
         res = gate.check(repo)
         self.assertFalse(res["vol_backfill"]["required"])
         self.assertTrue(res["vol_backfill"]["pass"])
+
+    def test_prestart_grandfather_not_yet_expired_green(self):
+        repo, sdir = self._repo(
+            latest_sid="session_20261210T125815Z",
+            handoff_ts="2026-12-11T05:00:00Z",
+            grandfather_expires="20261211T060000Z",
+        )
+        res = gate.check(repo)
+        vbf = res["vol_backfill"]
+        self.assertEqual(vbf["grandfather_expires_utc"], "20261211T060000Z")
+        self.assertFalse(vbf["grandfather_expired"])
+        self.assertFalse(vbf["required"])
+        self.assertTrue(vbf["pass"])
+
+    def test_prestart_grandfather_expired_fails_closed(self):
+        # The refresh-loop escape hatch: successive handoff refreshes that
+        # never create a post-start session must stop passing once the
+        # announced grandfather expiry has passed.
+        repo, sdir = self._repo(
+            latest_sid="session_20261210T125815Z",
+            handoff_ts="2026-12-11T07:00:00Z",
+            grandfather_expires="20261211T060000Z",
+        )
+        res = gate.check(repo)
+        vbf = res["vol_backfill"]
+        self.assertTrue(vbf["grandfather_expired"])
+        self.assertTrue(vbf["required"], vbf)
+        self.assertFalse(vbf["pass"], vbf)
+        self.assertTrue(vbf["missing_required_artifacts"])
+        self.assertTrue(any(f.startswith("VOL_BACKFILL_ARTIFACTS_MISSING")
+                            for f in res["failures"]))
+
+    def test_poststart_after_expiry_full_heavy_set_passes(self):
+        repo, sdir = self._repo(
+            handoff_ts="2026-12-11T07:00:00Z",
+            grandfather_expires="20261211T060000Z",
+        )
+        self._write_family(sdir, "20261210T150000Z")
+        res = gate.check(repo)
+        vbf = res["vol_backfill"]
+        self.assertTrue(vbf["required"], vbf)
+        self.assertTrue(vbf["pass"], vbf)
+        self.assertFalse(any(f.startswith("VOL_BACKFILL") for f in res["failures"]))
 
     def test_post_start_full_heavy_set_passes(self):
         repo, sdir = self._repo()
