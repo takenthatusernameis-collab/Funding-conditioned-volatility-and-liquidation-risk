@@ -1,13 +1,13 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T01:10:50Z
-**Session State:** ACTIVE BOTTLENECK REMOVAL. This session removed the two remaining avoidance bottlenecks (stale frontier rank-0 + blind status tool, §2) and re-verified the missing-cell enumeration (§2). It did NOT execute the backfill — that remains the next session's single gate-bound task (§3). A session ending without the §3 artifact set FAILS verification by construction.
+**Timestamp:** 2026-12-11T01:12:54Z
+**Session State:** ACTIVE BOTTLENECK REMOVED. The two avoidance bottlenecks (stale frontier rank-0 + blind status tool, §2) were removed and the missing-cell enumeration was re-verified (§2). The backfill was NOT executed — it remains the next session's single gate-bound task (§3). A session ending without the §3 artifact set FAILS verification by construction.
 
 **Last completed heavy sessions:** discovery sweep session_20261210T125815Z (0/8 endpoints pass rubric); program closure session_20261210T110507Z.
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T01:10:50Z**
+**Message timestamp (UTC): 2026-12-11T01:12:54Z**
 **Status: liquidation program CLOSED; volatility frontier blocked ONLY by 33 named missing cache cells that exist upstream. Execute the §3 campaign in ONE session. Trigger-only, backfill-only, prereg-only, verify-and-stop sessions FAIL the gate.**
 
 ## 1. What this session must do first (read-only, in this exact order)
