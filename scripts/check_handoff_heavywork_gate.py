@@ -765,6 +765,21 @@ NEXT_SOURCE_DISCOVERY_02_REQUIRED = (
 # the campaign start are grandfathered so the announcing refresh stays green.
 VOL_BACKFILL_CAMPAIGN_RE = re.compile(r"FCLR-VOL-BACKFILL-(\d+)-(\d{8}T\d{6}Z)")
 VOL_BACKFILL_FRONTIER_RE = re.compile(r"FCLR-VOL-BACKFILL-01-(\d{8}T\d{6}Z)")
+# Grandfather expiry (botttleneck removal, 2026-12-11): the pre-start
+# grandfather above kept the gate green for every successive handoff-refresh
+# session that never created a post-start session dir (archived refreshes
+# 20261211T021816Z/025801Z/040851Z/042147Z all re-announced this campaign
+# without executing it). The grandfather is therefore TIME-BOXED: once the
+# handoff's own timestamp passes VOL_BACKFILL_GRANDFATHER_EXPIRES_<UTC>, a
+# still-pre-start latest session no longer grandfathers -- the binder goes
+# required against that latest session dir and fails closed until the §3
+# artifact set exists in one fresh post-start session. The announcing
+# refresh (handoff timestamp <= expiry) stays green, so this mechanism
+# cannot deadlock the session that first announces the campaign.
+VOL_BACKFILL_GRANDFATHER_EXPIRES_RE = re.compile(
+    r"VOL_BACKFILL_GRANDFATHER_EXPIRES_(\d{8}T\d{6}Z)"
+)
+_HANDOFF_TS_RE = re.compile(r"(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})Z")
 VOL_BACKFILL_REQUIRED = (
     ("fclr_volbackfill01_backfill_manifest_", ".json"),
     ("fclr_volbackfill01_backfill_manifest_", ".md"),
