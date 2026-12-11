@@ -1,19 +1,19 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T02:58:01Z
-**Session State:** REFRESHED AND RE-VERIFIED — gate `scripts/check_handoff_heavywork_gate.py` exits 0 (`vol_backfill.required=false` grandfathered until a post-start session dir exists, `vol_backfill.pass=true`, `next_source_discovery_02.superseded_by=FCLR-VOL-BACKFILL-01-20261210T133410Z`). `scripts/next_campaign_status.py` prints `CAMPAIGN STATUS: executable heavy work REMAINS (rank-0 ACTIVE)` naming the §3 campaign; `--json` reports `vol_backfill_campaign_status.active_heavy_work=true`, status `READY_EXECUTE`, `executed=false`. All 34 tests in `tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status` pass (re-run this session). Working tree clean, root artifacts 498/500, latest on-disk session is the grandfathered discovery sweep below. The backfill was NOT executed — it remains the next session's single gate-bound task (§3). A post-start session ending without the §3 artifact set FAILS verification by construction. Prior handoff archived verbatim at `handoff_archive/AGENT_HANDOFF_20261211T021816Z.md` (sha256-identical to its predecessor); this file is the single durable handoff.
+**Timestamp:** 2026-12-11T03:28:26Z
+**Session State:** VERIFIED — gate `scripts/check_handoff_heavywork_gate.py` exits 0 (`vol_backfill.required=false` grandfathered until a post-start session dir exists, `vol_backfill.pass=true`, `next_source_discovery_02.superseded_by=FCLR-VOL-BACKFILL-01-20261210T133410Z`). `scripts/next_campaign_status.py` prints `CAMPAIGN STATUS: executable heavy work REMAINS (rank-0 ACTIVE)` naming the §3 campaign; `--json` reports `vol_backfill_campaign_status.active_heavy_work=true`, status `READY_EXECUTE`, `executed=false`. All 34 tests in `tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status` pass (re-verified this session). Working tree clean, root artifacts 498/500, latest on-disk session is the grandfathered discovery sweep below. The backfill was NOT executed — it remains the next session's single gate-bound task (§3). A post-start session ending without the §3 artifact set FAILS verification by construction. Prior handoff archived verbatim at `handoff_archive/AGENT_HANDOFF_20261211T025801Z.md` (sha256-identical to its predecessor); this file is the single durable handoff.
 
 **Last completed heavy sessions:** discovery sweep session_20261210T125815Z (0/8 endpoints pass rubric); program closure session_20261210T110507Z.
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T02:58:01Z**
+**Message timestamp (UTC): 2026-12-11T03:28:26Z**
 **Status: liquidation program CLOSED; volatility frontier blocked ONLY by 33 named missing cache cells that exist upstream. Execute the §3 campaign in ONE session. Trigger-only, backfill-only, prereg-only, verify-and-stop sessions FAIL the gate.**
 
 ## 1. What this session must do first (read-only, in this exact order)
 
 ```bash
-python3 scripts/check_handoff_heavywork_gate.py   # must PASS; vol_backfill grandfathered (required=false until a post-start session dir exists), next_source_discovery_02 superseded_by the §3 campaign
+python3 scripts/check_handoff_heavywork_gate.py   # must PASS; vol_backfill grandfathered (required=false until a post-start session dir exists), next_source_discovery_02 superseded by the §3 campaign
 python3 scripts/next_campaign_status.py           # must print "CAMPAIGN STATUS: executable heavy work REMAINS (rank-0 ACTIVE)" naming the §3 campaign; read to the bottom — the INFEASIBLE/exhausted framing above that line describes only the pre-backfill local frontier (§2)
 ```
 
@@ -87,7 +87,7 @@ grep -n "VOL_BACKFILL\|vol_backfill" scripts/check_handoff_heavywork_gate.py | h
 python3 -m unittest tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status   # binder + supersession + rank-0 regression (34 tests, re-run green 2026-12-11T02:31Z)
 python3 scripts/next_campaign_status.py --json | python3 -c "import json,sys; print(json.load(sys.stdin)['vol_backfill_campaign_status'])"   # active_heavy_work=true until executed
 ls research_state/session_20261210T125815Z/       # discovery-02 sweep + carried closure bundle (historical, do not redo)
-ls -l handoff_archive/AGENT_HANDOFF_20261211T021816Z.md   # prior handoff, verbatim
+ls -l handoff_archive/AGENT_HANDOFF_20261211T025801Z.md   # prior handoff, verbatim
 ```
 
 **Next session's single highest-value task:** execute §3 (backfill → frontier recompute → prereg → disjoint-block evaluation) in one fresh session. The source exists (51/51 HEAD samples 200 this session), the cells are enumerated above, the frontier and status tool now both name this campaign rank-0 ACTIVE, and the gate makes avoidance impossible: a session ending without the §3 artifact set fails verification by construction.
