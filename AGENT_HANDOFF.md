@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T19:46:36Z
+**Timestamp:** 2026-12-11T19:54:05Z
 **Session state:** BOTTLENECKS REMOVED (re-verified this session). GATE FAILS CLOSED BY DESIGN.
 Steps A+B of the rank-0 campaign are DONE (565/565 backfill verified; frontier
 recomputed; flat-path counting bug corrected). Steps C–E (prereg freeze →
@@ -16,7 +16,7 @@ scipy/pyarrow needed if you emit no parquet (see §3 Step D).
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T19:46:36Z**
+**Message timestamp (UTC): 2026-12-11T19:54:05Z**
 
 ## Repository-name priority (why this task, why now)
 
@@ -381,6 +381,32 @@ pins, §3 pinned choices, gate payload, and campaign status re-confirmed unchang
 `next_campaign_status.py` = `READY_EXECUTE`/`ACTIVE`, `executed=false`,
 `active_heavy_work=true`; missing list = exactly the §3 Steps C–E artifacts;
 root 498/500; numpy 2.5.5 + pandas 3.1.2 importable.
+
+**This refresh (2026-12-11T19:54:05Z):** full re-verification, no state
+change. Gate run directly exits 1 fail-closed with no
+`HANDOFF_STALE_LATEST_SESSION` failure (handoff latest == disk latest);
+`vol_backfill.required=true`, `pass=false`, `grandfather_expired=false`,
+missing list = exactly the §3 Steps C–E artifacts;
+`next_campaign_status.py` = `READY_EXECUTE`/`ACTIVE`, `executed=false`,
+`active_heavy_work=true`, 4 FEASIBLE disjoint cells
+{2024-03, 2024-04, 2024-05, 2025-01}; 38 gate/status tests OK; root 498/500;
+§2 sha256 pins re-verified unchanged by sha256sum (manifest json
+`6b65643c…`, md `fee0e43b…`, frontier recompute json `1916daf2…`);
+precedent line refs in §3 Step C spot-checked against
+`scripts/fclr_fwd_vol_2024_disjoint_2024_06.py` (EPS L49, MODEL_FEATURES L51,
+CONTRASTS/BOOT_REPS/BOOT_SEED L57-59, `_find_kline_csv` L81, `load_series`
+L112, `build_symbol` L156, `fit_corrected` L235, `fit_predict` L265,
+`bootstrap_diff` L287, `holm` L312 — all match); numpy 2.5.5 + pandas 3.1.2
+importable under python3 3.12.3 (also listed in `requirements.txt`).
+Bottleneck audit this session: no remaining blocker found beyond the
+unexecuted Steps C–E themselves — data (565/565), feasible set, buffer
+weeks, warmups, per-cell panels, estimator arm, seed, Holm families, loader
+remedy, and env are all pinned/verified above, so no new discovery,
+download, or precedent archaeology is needed; the only legitimate next step
+remains executing §3. Prior handoff archived at
+`handoff_archive/AGENT_HANDOFF_20261211T195405Z.md` (sha256
+9388e24cedb86c14294574401d3a3fc642873295b90704073ab8d1d97bf18d33). This
+session created no session dir and read/computed no test-month outcomes.
 
 **Next session's single highest-value task:** execute §3 Steps C–E
 (corrected recompute → prereg freeze → disjoint-block evaluation →
