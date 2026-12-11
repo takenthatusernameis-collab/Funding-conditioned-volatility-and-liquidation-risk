@@ -354,19 +354,24 @@ class TestNextCampaignStatus(unittest.TestCase):
         self.assertFalse(mf["campaign_feasible_non_overlapping"])
 
 
-    def test_gap_tracka_03_campaign_is_completed_not_active(self):
+    def test_gap_tracka_03_campaign_is_superseded_by_vol_backfill_rank0(self):
+        # Rank-0 was promoted to FCLR-VOL-BACKFILL-01 (2026-12-11 bottleneck
+        # removal): the stale GAP-TRACKA-03 COMPLETED entry no longer sits at
+        # rank 0, so the GAP helper must report inactive/not-executed for the
+        # new rank-0 campaign rather than claiming a completed rank-0 GAP run.
         st = self.mod.gap_tracka_03_campaign_status()
         self.assertFalse(st["active_heavy_work"],
-                         f"gap-tracka-03 campaign completed but reported active: {st}")
+                         f"gap-tracka-03 helper reported active: {st}")
         self.assertIsNotNone(st["campaign_id"])
         self.assertTrue(
-            str(st["campaign_id"]).startswith("FCLR-GAP-TRACKA-03-"),
+            str(st["campaign_id"]).startswith("FCLR-VOL-BACKFILL-"),
             f"unexpected rank-0 campaign: {st['campaign_id']}",
         )
-        self.assertTrue(st["executed"],
-                        "completed campaign not reported as executed")
+        # GAP start no longer parses from rank-0, so the helper falls back to
+        # "any session emitted fclr_gapt03_eval_" -- True (it did execute).
+        self.assertTrue(st["executed"])
 
-    def test_json_output_includes_gap_tracka_03_completed_status(self):
+    def test_json_output_includes_gap_tracka_03_status(self):
         import json
         import subprocess
         import sys
@@ -379,6 +384,36 @@ class TestNextCampaignStatus(unittest.TestCase):
         self.assertIn("gap_tracka_03_campaign_status", data)
         self.assertFalse(data["gap_tracka_03_campaign_status"]["active_heavy_work"])
         self.assertTrue(data["gap_tracka_03_campaign_status"]["executed"])
+
+    def test_vol_backfill_campaign_is_active_rank0(self):
+        # Bottleneck removal: before this helper, next_campaign_status only
+        # reported "no feasible 3-block design" while rank-0 in the frontier
+        # said no campaign remained -- both told sessions to stop even though
+        # the gate mandated the backfill + evaluation. The status tool must
+        # now surface VOL-BACKFILL as active heavy work until executed.
+        st = self.mod.vol_backfill_campaign_status()
+        self.assertTrue(st["active_heavy_work"],
+                        f"vol-backfill not reported active: {st}")
+        self.assertTrue(
+            str(st["campaign_id"]).startswith("FCLR-VOL-BACKFILL-01-"),
+            f"unexpected rank-0 campaign: {st['campaign_id']}",
+        )
+        self.assertFalse(st["executed"])
+
+    def test_json_output_includes_vol_backfill_active_status(self):
+        import json
+        import subprocess
+        import sys
+        out = subprocess.run(
+            [sys.executable, str(self.mod.REPO / "scripts"
+             / "next_campaign_status.py"), "--json"],
+            capture_output=True, text=True, check=True,
+        ).stdout
+        data = json.loads(out)
+        self.assertIn("vol_backfill_campaign_status", data)
+        vb = data["vol_backfill_campaign_status"]
+        self.assertTrue(vb["active_heavy_work"])
+        self.assertFalse(vb["executed"])
 
 
 if __name__ == "__main__":

@@ -1,36 +1,38 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T01:01:53Z
-**Session State:** ACTIVE BOTTLENECK REMOVAL. The prior handoff (2026-12-10T13:34:10Z) mandated FCLR-VOL-BACKFILL-01. This refresh confirms the gate is green, the missing cells are enumerated, and no prior session has executed the backfill. A session ending without the §3 artifact set FAILS verification by construction.
+**Timestamp:** 2026-12-11T01:10:50Z
+**Session State:** ACTIVE BOTTLENECK REMOVAL. This session removed the two remaining avoidance bottlenecks (stale frontier rank-0 + blind status tool, §2) and re-verified the missing-cell enumeration (§2). It did NOT execute the backfill — that remains the next session's single gate-bound task (§3). A session ending without the §3 artifact set FAILS verification by construction.
 
 **Last completed heavy sessions:** discovery sweep session_20261210T125815Z (0/8 endpoints pass rubric); program closure session_20261210T110507Z.
 
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T01:01:53Z**
-**Status: liquidation program CLOSED; volatility frontier blocked ONLY by 33 named missing cache cells that exist upstream. Execute FCLR-VOL-BACKFILL-01 in ONE session. Trigger-only, backfill-only, prereg-only, verify-and-stop sessions FAIL the gate.**
+**Message timestamp (UTC): 2026-12-11T01:10:50Z**
+**Status: liquidation program CLOSED; volatility frontier blocked ONLY by 33 named missing cache cells that exist upstream. Execute the §3 campaign in ONE session. Trigger-only, backfill-only, prereg-only, verify-and-stop sessions FAIL the gate.**
 
 ## 1. What this session must do first (read-only, in this exact order)
 
 ```bash
-python3 scripts/check_handoff_heavywork_gate.py   # must PASS; vol_backfill grandfathered, next_source_discovery_02 superseded_by FCLR-VOL-BACKFILL-01-20261210T133410Z
-python3 scripts/next_campaign_status.py           # baseline: "no feasible 3-block design in ANY domain"; READY months 2024-04, 2024-05, 2025-01
+python3 scripts/check_handoff_heavywork_gate.py   # must PASS; vol_backfill grandfathered (required=false until a post-start session dir exists), next_source_discovery_02 superseded_by the §3 campaign
+python3 scripts/next_campaign_status.py           # must print "CAMPAIGN STATUS: executable heavy work REMAINS (rank-0 ACTIVE)" naming the §3 campaign; disjoint blocks still INFEASIBLE pre-backfill (local cells missing, §2)
 ```
 
 ## 2. Repository-name priority (why this campaign, why now)
 
 Repository: **Funding-conditioned-volatility-and-liquidation-risk**.
 
-- **Liquidation-risk half: CLOSED.** Confirmatory program exhausted on frozen data; the 2026-12-10 discovery sweep probed 8 unauthenticated candidates (Binance Vision `liquidationSnapshot` listing = zero keys; Bybit 403 geo-block; OKX/Hyperliquid live-only; HF/Zenodo no admissible panel) — 0 pass the rubric (≥5 symbols, ≥3 non-overlapping 30-day blocks, documented completeness, license OK, unauthenticated). The discrete-time liquidation-hazard arm (GAP-TRACKA-03) remains TERMINAL PROMOTED on discrimination with the preserved PAVA-recalibration caveat. Re-probing those 8 endpoints without a dated change is not progress and is forbidden below.
+- **Liquidation-risk half: CLOSED.** Confirmatory program exhausted on frozen data; the 2026-12-10 discovery sweep (FCLR-NEXT-SOURCE-DISCOVERY-02-20261210T125815Z, executed, now superseded — see gate payload `next_source_discovery_02.superseded_by`) probed 8 unauthenticated candidates (Binance Vision `liquidationSnapshot` listing = zero keys; Bybit 403 geo-block; OKX/Hyperliquid live-only; HF/Zenodo no admissible panel) — 0 pass the rubric (≥5 symbols, ≥3 non-overlapping 30-day blocks, documented completeness, license OK, unauthenticated). The discrete-time liquidation-hazard arm (GAP-TRACKA-03) remains TERMINAL PROMOTED on discrimination with the preserved PAVA-recalibration caveat. Re-probing those 8 endpoints without a dated change is not progress and is forbidden below.
 
-- **Funding-conditioned-volatility half: BLOCKED by 33 named missing cells, all verified present upstream on 2026-12-10** (bounded HEAD checks: fundingRate monthly zips 15/15 HTTP 200; daily `1h` premium/index kline paths sampled 200). Per-symbol cache recount (`scripts/next_campaign_status.py` logic):
+- **Funding-conditioned-volatility half: BLOCKED by 33 named missing cells, all verified present upstream on 2026-12-10** (bounded HEAD checks: fundingRate monthly zips 15/15 HTTP 200; daily `1h` premium/index kline paths sampled 200). Per-symbol cache recount **re-verified on disk 2026-12-11** (this session; `next_campaign_status.py` aggregate + direct per-symbol glob):
   - `fundingRate` absent for **all 5 symbols × 2024-01, 2024-02, 2024-03** (klines complete those months) → blocks disjoint test months 2024-04 (train 2024-02-24..03-24) and 2024-05 (train 2024-03-25..04-23).
-  - `premiumIndexKlines` + `indexPriceKlines` absent: BTCUSDT 2024-12; ETHUSDT 2024-11, 2024-12; BNBUSDT/SOLUSDT/XRPUSDT 2024-11, 2024-12 (mark klines present) → blocks test month 2025-01 (train 2024-11-25..12-24).
+  - `premiumIndexKlines` + `indexPriceKlines` absent (0 CSVs; mark klines present): BTCUSDT 2024-12; ETHUSDT 2024-11, 2024-12; BNBUSDT/SOLUSDT/XRPUSDT 2024-11, 2024-12 → blocks test month 2025-01 (train 2024-11-25..12-24).
   - Every other cell of those train windows is already on disk. This is precisely the "local backfill gap, not source absence" finding — the bottleneck RESEARCH_PROMPT.md §16 tells us to remove with a materially different route, not re-probe around.
+
+- **Bottlenecks removed this session (2026-12-11T01:10:50Z):** (i) `research_state/experiment_frontier.json` rank-0 was the stale COMPLETED GAP-TRACKA-03 entry ("No remaining rank-0 campaign… Do NOT create new campaigns") — it contradicted this handoff and the gate, so no session could tell what rank-0 work was. It is now demoted to rank 31 (content preserved) and the §3 campaign is rank-0 `READY_EXECUTE`/`ACTIVE`. (ii) `scripts/next_campaign_status.py` had campaign-status helpers for old campaigns but none for this one, so it printed only "no feasible 3-block design in ANY domain" — telling sessions to stop. It now has `vol_backfill_campaign_status()` (JSON key `vol_backfill_campaign_status`, `active_heavy_work=true` until a post-start session emits the eval artifact) and prints the rank-0 ACTIVE line. Regression tests updated/added in `tests/test_next_campaign_status.py`.
 
 Correction of stale claims: `research_state/hypothesis_registry.json` holds 35 entries with mixed statuses (7 NOT_SUPPORTED, 7 NOT_MET, 6 NOT_REPLICATED, 4 SUPPORTED, …); the binding facts are the frontier output above and the closed liquidation program. Backfilling funding/klines creates **no** observed-liquidation labels and reopens **no** liquidation gate.
 
-## 3. YOUR TASK — execute FCLR-VOL-BACKFILL-01 in ONE fresh session (gate-bound, cannot be deferred)
+## 3. YOUR TASK — execute the §3 campaign in ONE fresh session (gate-bound, cannot be deferred)
 
 **Campaign ID:** `FCLR-VOL-BACKFILL-01-20261210T133410Z` (already announced; this session executes it)
 **Bottleneck removed by this handoff:** gate binder `vol_backfill` in `scripts/check_handoff_heavywork_gate.py` supersedes `next_source_discovery_02` (payload shows `superseded_by`). A post-start session without the artifacts below FAILS the gate (`VOL_BACKFILL_ARTIFACTS_MISSING` etc.). Backfill-only also fails: the evaluation must run in the same session.
@@ -49,7 +51,7 @@ Mirror the existing cache layout exactly (inspect `BTCUSDT_2024_04/BTCUSDT-fundi
 
 ### Step B — frontier recompute (before any outcome is computed)
 
-Re-run `python3 scripts/next_campaign_status.py --json` and independently recount per-symbol-month funding/kline cells from disk. Expected: disjoint feasible blocks = **2024-04, 2024-05, 2025-01** (n=3). Any cell still missing after Step A must be recorded byte-level (HTTP status, byte count, testzip result) — never silently zero-filled.
+Re-run `python3 scripts/next_campaign_status.py --json` and independently recount per-symbol-month funding/kline cells from disk. Expected: disjoint feasible blocks = **2024-04, 2024-05, 2025-01** (n=3); `vol_backfill_campaign_status.executed` flips only after Step D. Any cell still missing after Step A must be recorded byte-level (HTTP status, byte count, testzip result) — never silently zero-filled.
 
 ### Step C — outcome-blind prereg freeze (before any test outcome is read)
 
@@ -61,11 +63,11 @@ Per-cell B0/B1/C1/C2 out-of-sample forecasts and metrics (QLIKE diffs absolute +
 
 ### Step E — independent recompute + audits + carry-forward
 
-Independent stdlib recompute from the eval JSON and Step-A/B manifests (`all_checks_match` reported honestly). Then: `fclr_volbackfill01_evidence_audit_<UTC>.json/.md`, gate alias `evidence_audit_<UTC>.json`, non-empty `trigger_check_<UTC>.json` (internal frontier trigger — no external source required), and copy the complete program-closure + RISK-07 bundles from session_20261210T110507Z (also present in session_20261210T125815Z) so the `program_closure`/`risk_07` binders stay green. Record your session as latest in this handoff.
+Independent stdlib recompute from the eval JSON and Step-A/B manifests (`all_checks_match` reported honestly). Then: `fclr_volbackfill01_evidence_audit_<UTC>.json/.md`, gate alias `evidence_audit_<UTC>.json`, non-empty `trigger_check_<UTC>.json` (internal frontier trigger — no external source required), and copy the complete program-closure + RISK-07 bundles from session_20261210T110507Z (also present in session_20261210T125815Z) so the `program_closure`/`risk_07` binders stay green. Record your session as latest in this handoff, and flip the frontier rank-0 entry (status/program_status) to reflect execution.
 
 **Required artifact set (gate-bound, all non-empty):** `fclr_volbackfill01_backfill_manifest_.json/.md`, `fclr_volbackfill01_frontier_recompute_.py/.json/.md`, `fclr_volbackfill01_prereg_.json/.md`, `fclr_volbackfill01_eval_.py/.json/.md`, `fclr_volbackfill01_recompute_.py/.json`, `fclr_volbackfill01_evidence_audit_.json/.md`, `evidence_audit_<UTC>.json`, `trigger_check_<UTC>.json`.
 
-**Done means:** `python3 scripts/check_handoff_heavywork_gate.py` exits 0 with `vol_backfill.required=true` and `vol_backfill.pass=true` for YOUR session, and `python3 scripts/next_campaign_status.py` reflects the post-backfill frontier.
+**Done means:** `python3 scripts/check_handoff_heavywork_gate.py` exits 0 with `vol_backfill.required=true` and `vol_backfill.pass=true` for YOUR session, and `python3 scripts/next_campaign_status.py` reflects the post-backfill frontier with the campaign executed.
 
 ## 4. DO NOT
 
@@ -81,7 +83,9 @@ Independent stdlib recompute from the eval JSON and Step-A/B manifests (`all_che
 python3 scripts/check_handoff_heavywork_gate.py   # PASS; vol_backfill present+grandfathered, next_source_discovery_02 superseded_by set
 grep -n "VOL_BACKFILL\|vol_backfill" scripts/check_handoff_heavywork_gate.py | head
 python3 -m unittest tests.test_vol_backfill_campaign_gate   # binder + supersession regression (8 tests)
+python3 -m unittest tests.test_next_campaign_status.TestNextCampaignStatus.test_vol_backfill_campaign_is_active_rank0 tests.test_next_campaign_status.TestNextCampaignStatus.test_json_output_includes_vol_backfill_active_status  # rank-0 surfacing regression
+python3 scripts/next_campaign_status.py --json | python3 -c "import json,sys; print(json.load(sys.stdin)['vol_backfill_campaign_status'])"   # active_heavy_work=true until executed
 ls research_state/session_20261210T125815Z/       # discovery-02 sweep + carried closure bundle (historical, do not redo)
 ```
 
-**Next session's single highest-value task:** execute §3 (backfill → frontier recompute → prereg → disjoint-block evaluation) in one fresh session. The source exists, the cells are enumerated above, and the gate makes avoidance impossible: a session ending without the §3 artifact set fails verification by construction.
+**Next session's single highest-value task:** execute §3 (backfill → frontier recompute → prereg → disjoint-block evaluation) in one fresh session. The source exists, the cells are enumerated above, the frontier and status tool now both name this campaign rank-0 ACTIVE, and the gate makes avoidance impossible: a session ending without the §3 artifact set fails verification by construction.

@@ -1,6 +1,62 @@
 [
   {
     "rank": 0,
+    "status": "READY_EXECUTE",
+    "program_status": "ACTIVE",
+    "task": "FCLR-VOL-BACKFILL-01-20261210T133410Z",
+    "generated": "2026-12-11T01:07:22Z",
+    "refreshed": "2026-12-11T01:07:22Z",
+    "last_checked": "2026-12-11T01:07:22Z",
+    "last_verdict": null,
+    "next_action_heavy": "Execute FCLR-VOL-BACKFILL-01 in ONE fresh session: (A) backfill exactly the 33 missing Binance Vision cells (15 fundingRate monthly zips: 5 symbols x 2024-01/02/03; 550 premiumIndex/indexPrice daily 1h zips: BTCUSDT 2024-12, ETHUSDT 2024-11+12, BNBUSDT/SOLUSDT/XRPUSDT 2024-11+12) into research_state/data_cache/<SYM>_<YYYY>_<MM>/ with zip test + sha256 sidecars; (B) recompute frontier (expected disjoint feasible test months 2024-04, 2024-05, 2025-01); (C) freeze outcome-blind prereg bound by sha256 to the backfill manifest BEFORE reading any test outcome (per-cell independent 30d train + 7d embargo + 30d test, frozen B0/B1/C1/C2, primary C2 vs B1 paired QLIKE, >=2% materiality, joint time-block bootstrap >=2000, Holm); (D) heavy per-cell evaluation in the SAME session (PILOT/INCONCLUSIVE-shortfall branch on the feasible subset if <3 blocks); (E) independent stdlib recompute, evidence audit (+evidence_audit_ alias), trigger check, carry forward program-closure + RISK-07 bundles. Gate-bound: scripts/check_handoff_heavywork_gate.py vol_backfill binder fails closed without the full artifact set in one fresh session_<UTC>/.",
+    "next_unfinished_task": "FCLR-VOL-BACKFILL-01 heavy confirmatory test: backfill manifest, frontier recompute, prereg, disjoint-block evaluation, independent recompute, evidence audit, trigger check (all in ONE fresh session).",
+    "resume_triggers": [],
+    "trigger_status": {},
+    "blockers": "Local backfill gap only, NOT source absence: all 33 missing cells verified present upstream on Binance Vision 2026-12-10 (fundingRate monthly HEAD 200 15/15; daily 1h premium/index sampled 200) and recount-verified absent on disk 2026-12-11. Unauthenticated, no credentials. Do NOT re-probe the 8 dead discovery-02 liquidation endpoints (0/8 pass rubric, session_20261210T125815Z); do NOT reopen sealed holdouts (incl. FCLR-003 2024-10-02..12-31); do NOT write root-level research_state/*.md|*.json (498/500 cap); do NOT relax thresholds after seeing outcomes.",
+    "evidence": {
+      "source_families": 1,
+      "binance_vision": "https://data.binance.vision/data/futures/um/{monthly/fundingRate,daily/{premiumIndexKlines,indexPriceKlines}/<SYM>/1h}/ unauthenticated; HEAD/sampled GET verified 2026-12-10",
+      "verified_utc": "2026-12-11T01:07:22Z",
+      "missing_cells_recount_utc": "2026-12-11T01:07:22Z",
+      "missing_funding_cells": "5 symbols x 2024-01,2024-02,2024-03 = 15 monthly zips (klines complete those months on disk)",
+      "missing_premium_index_cells": "BTCUSDT 2024-12; ETHUSDT 2024-11,2024-12; BNBUSDT/SOLUSDT/XRPUSDT 2024-11,2024-12 (mark klines present) = 9 symbol-months x 2 kinds = 18 kind-cells; 275 days x 2 kinds = 550 daily zips",
+      "expected_feasible_after_backfill": [
+        "2024-04",
+        "2024-05",
+        "2025-01"
+      ],
+      "gate_enforced": "AGENT_HANDOFF.md INITIAL TASK MESSAGE section; scripts/check_handoff_heavywork_gate.py vol_backfill binder (supersedes next_source_discovery_02); scripts/next_campaign_status.py vol_backfill_campaign_status"
+    },
+    "phases": [
+      {
+        "phase": 0,
+        "name": "backfill_missing_cells_manifest",
+        "status": "NOT_STARTED"
+      },
+      {
+        "phase": 1,
+        "name": "frontier_recompute",
+        "status": "NOT_STARTED"
+      },
+      {
+        "phase": 2,
+        "name": "outcome_blind_prereg_freeze",
+        "status": "NOT_STARTED"
+      },
+      {
+        "phase": 3,
+        "name": "heavy_disjoint_block_evaluation",
+        "status": "NOT_STARTED"
+      },
+      {
+        "phase": 4,
+        "name": "independent_recompute_evidence_audit_trigger",
+        "status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "rank": 31,
     "status": "COMPLETED_VALIDATED",
     "program_status": "COMPLETE",
     "task": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",

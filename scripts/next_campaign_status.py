@@ -1125,6 +1125,59 @@ def gap_tracka_03_campaign_status(rs: Path | None = None) -> dict:
     }
 
 
+VOL_BACKFILL_CAMPAIGN_PREFIX = "FCLR-VOL-BACKFILL-"
+
+
+def vol_backfill_campaign_status(rs: Path | None = None) -> dict:
+    """Report the active FCLR-VOL-BACKFILL-01 campaign.
+
+    The disjoint-block volatility frontier is blocked only by a local
+    backfill gap (33 named missing cache cells verified present upstream on
+    Binance Vision), not by source absence. Before this helper existed the
+    tool reported only "no feasible 3-block design in ANY domain" and the
+    stale rank-0 frontier entry said no campaign remained -- telling every
+    session to stop while the heavy-work gate required the backfill +
+    disjoint-block evaluation. ``active_heavy_work`` is True only when
+    rank-0 is the VOL-BACKFILL campaign, its program is ACTIVE/READY_EXECUTE,
+    and no post-start session has emitted the evaluation artifact.
+    """
+    rs = rs or RS
+    frontier = read_json(rs / "experiment_frontier.json")
+    rank0 = None
+    if isinstance(frontier, list):
+        rank0 = next((e for e in frontier if e.get("rank") == 0), None)
+    campaign_id = (rank0 or {}).get("task")
+    status = (rank0 or {}).get("status")
+    program_status = (rank0 or {}).get("program_status")
+    campaign_start = None
+    m = re.search(r"FCLR-VOL-BACKFILL-01-(\d{8}T\d{6}Z)$", str(campaign_id or ""))
+    if m:
+        campaign_start = m.group(1)
+    if campaign_start:
+        executed = any(
+            d.name.removeprefix("session_") > campaign_start
+            and any(d.glob("fclr_volbackfill01_eval_*.json"))
+            for d in rs.glob("session_*")
+            if d.is_dir()
+        )
+    else:
+        executed = any(rs.glob("session_*/fclr_volbackfill01_eval_*.json"))
+    active = bool(
+        campaign_id
+        and str(campaign_id).startswith(VOL_BACKFILL_CAMPAIGN_PREFIX)
+        and program_status == "ACTIVE"
+        and status in ("READY_EXECUTE", "ACTIVE")
+        and not executed
+    )
+    return {
+        "campaign_id": campaign_id,
+        "status": status,
+        "program_status": program_status,
+        "executed": executed,
+        "active_heavy_work": active,
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
@@ -1146,6 +1199,7 @@ def main() -> None:
     joint_tail = joint_tail_dep_campaign_status()
     signal = signal_existence_campaign_status()
     gap_tracka_03 = gap_tracka_03_campaign_status()
+    vol_backfill = vol_backfill_campaign_status()
 
     if args.json:
         print(json.dumps({"actionable_preregs": actionable,
@@ -1161,7 +1215,8 @@ def main() -> None:
                           "joint_stress_campaign_status": joint,
                           "joint_tail_dep_campaign_status": joint_tail,
                           "signal_existence_campaign_status": signal,
-                          "gap_tracka_03_campaign_status": gap_tracka_03}, indent=1))
+                          "gap_tracka_03_campaign_status": gap_tracka_03,
+                          "vol_backfill_campaign_status": vol_backfill}, indent=1))
         return
 
     print("== FROZEN PRE-RESULTS PREREGS WITHOUT AN EVALUATION ARTIFACT ==")
@@ -1313,14 +1368,16 @@ def main() -> None:
         active_campaigns.append(signal["campaign_id"])
     if gap_tracka_03.get("active_heavy_work"):
         active_campaigns.append(gap_tracka_03["campaign_id"])
+    if vol_backfill.get("active_heavy_work"):
+        active_campaigns.append(vol_backfill["campaign_id"])
     if active_campaigns:
         print("\n  == CAMPAIGN STATUS: executable heavy work REMAINS (rank-0 ACTIVE) ==")
         for cid in active_campaigns:
-            print(f"     ACTIVE rank-0 campaign (new estimand on the reusable development"
-                  f" panel): {cid}")
-        print("     The 3-block kline frontier above is exhausted for the funding+price")
-        print("     estimands ONLY; these campaigns are a DIFFERENT estimand and MUST be")
-        print("     executed before the program is closed. Do NOT declare exhaustion.")
+            print(f"     ACTIVE rank-0 campaign: {cid}")
+        print("     The locally cached 3-block frontier above may be exhausted; the")
+        print("     rank-0 campaign is a DIFFERENT estimand (or a backfill-unblocked")
+        print("     frontier) and MUST be executed before the program is closed.")
+        print("     Do NOT declare exhaustion.")
     elif not campaign_feasible:
         print("\n  == CAMPAIGN STATUS: no feasible 3-block design in ANY domain ==")
     else:
