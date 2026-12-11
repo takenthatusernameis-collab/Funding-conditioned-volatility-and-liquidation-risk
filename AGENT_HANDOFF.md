@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T17:20:45Z
+**Timestamp:** 2026-12-11T17:53:00Z
 **Session state:** HANDOFF REFRESH, BOTTLENECKS REMOVED, GATE FAILS CLOSED BY DESIGN.
 Steps A+B of the rank-0 campaign are DONE (565/565 backfill verified; frontier
 recomputed; flat-path counting bug corrected). Steps C–E (prereg freeze →
@@ -9,8 +9,8 @@ new session dir and read/computed no test outcomes (coverage recounts only).
 `next_campaign_status.py`: campaign `READY_EXECUTE`/`ACTIVE`, `executed=false`,
 `active_heavy_work=true`. Root `research_state/*.md|*.json` = 498/500.
 Prior handoff archived verbatim at
-`handoff_archive/AGENT_HANDOFF_20261211T172045Z.md`
-(sha256 0c713bfe97888c41025a0aeb137570e01055d87995d1bfc0f5bfe01f6a9a697c,
+`handoff_archive/AGENT_HANDOFF_20261211T175300Z.md`
+(sha256 08b453cbedb105f57322458a2c5912413b985c1d33299323152ba7d040916134,
 byte-identical to the superseded file — verified by sha256sum + cmp).
 
 VOL_BACKFILL_GRANDFATHER_EXPIRES_20261211T070000Z
@@ -67,7 +67,7 @@ supersede with your recompute.
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T17:20:45Z**
+**Message timestamp (UTC): 2026-12-11T17:53:00Z**
 
 ## Repository-name priority (why this task, why now)
 
@@ -340,7 +340,7 @@ ls research_state/session_20261211T063849Z/
 # Step A+B artifacts to carry forward (historical for A/B; no re-downloads)
 ```
 
-**Session verification record (2026-12-11T17:13–17:20Z handoff session):** gate
+**Session verification record (2026-12-11T17:21–17:53Z handoff session):** gate
 run directly exits 1 by design — no `HANDOFF_STALE_LATEST_SESSION` failure
 (handoff latest == disk latest == session_20261211T063849Z); remaining
 failures are exactly the fail-closed worklist:
@@ -356,18 +356,18 @@ already present in that session. `next_campaign_status` reports
 `active_heavy_work=true`, `executed=false`, rank-0 `READY_EXECUTE`/`ACTIVE`,
 and the disjoint frontier lists 2024-03/2024-04/2024-05/2025-01 FEASIBLE.
 `tests.test_vol_backfill_campaign_gate tests.test_next_campaign_status`
-= 38 tests OK (run 2026-12-11T17:14Z). Root count 498/500. §2 sha256 pins
-re-verified by sha256sum 2026-12-11T17:14Z; buffer loader-relevant recount
-and 2024_11 asymmetry diagnosis 2026-12-11T17:16Z (coverage only);
-precedent pairing trap verified at line level (§3 Step C).
+= 38 tests OK (run 2026-12-11T17:52Z). Root count 498/500. §2 sha256
+pins re-verified by sha256sum 2026-12-11T17:52Z; gate `--json` vol_backfill
+section confirms required=true / pass=false with exactly the 11 §3
+Steps C–E artifacts missing; no test-month outcome read or computed.
 Bottlenecks removed: (1) builder/predictor pairing mismatch — legal pairings
 pinned; (2) union-panel span + warm-up/missingness rules pinned at line
 level; (3) buffer raw-count ambiguity replaced by loader-relevant counts;
 (4) 2024_11 BTC CSV asymmetry explained (trade klines, loader-irrelevant);
 (5) gate artifact set + executed-flip glob confirmed against source lines.
 Prior handoff archived at
-`handoff_archive/AGENT_HANDOFF_20261211T172045Z.md` (sha256
-0c713bfe97888c41025a0aeb137570e01055d87995d1bfc0f5bfe01f6a9a697c,
+`handoff_archive/AGENT_HANDOFF_20261211T175300Z.md` (sha256
+08b453cbedb105f57322458a2c5912413b985c1d33299323152ba7d040916134,
 byte-identical — verified by sha256sum + cmp). This session created no
 session dir and read no test outcomes.
 
