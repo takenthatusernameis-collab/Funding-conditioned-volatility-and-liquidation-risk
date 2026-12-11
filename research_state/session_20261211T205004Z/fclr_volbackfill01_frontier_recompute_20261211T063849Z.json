@@ -1,0 +1,824 @@
+{
+ "campaign_id": "FCLR-VOL-BACKFILL-01-20261210T133410Z",
+ "session": "session_20261211T063849Z",
+ "generated_utc": "2026-12-11T06:43:35Z",
+ "aggregate_n_feasible": 4,
+ "handoff_expected": [
+  "2024-04",
+  "2024-05",
+  "2025-01"
+ ],
+ "feasible_mechanical_rule": [
+  "2024-03",
+  "2025-01"
+ ],
+ "discrepancy_note": "Mechanical Step-B rule yields 2024-03 in addition to the handoff-expected {2024-04,2024-05,2025-01}: its train months 2024-01/02 funding was backfilled in Step A and premium/index/mark are complete per recount. Prereg (Step C) freezes the mechanical feasible set before any outcome is read.",
+ "cells": [
+  {
+   "month": "2024-01",
+   "train_start": "2023-11-25T00:00:00Z",
+   "train_end": "2023-12-24T23:00:00Z",
+   "embargo": [
+    "2023-12-25T00:00:00Z",
+    "2023-12-31T23:00:00Z"
+   ],
+   "test_start": "2024-01-01T00:00:00Z",
+   "test_end": "2024-01-31T23:00:00Z",
+   "aggregate_feasible": false,
+   "missing": [
+    "BTCUSDT 2023-11 fundingRate",
+    "BTCUSDT 2023-11 mark 0/6",
+    "BTCUSDT 2023-11 premium 0/6",
+    "BTCUSDT 2023-11 index 0/6",
+    "BTCUSDT 2023-12 fundingRate",
+    "BTCUSDT 2023-12 mark 0/31",
+    "BTCUSDT 2023-12 premium 0/31",
+    "BTCUSDT 2023-12 index 0/31",
+    "ETHUSDT 2023-11 fundingRate",
+    "ETHUSDT 2023-11 mark 0/6",
+    "ETHUSDT 2023-11 premium 0/6",
+    "ETHUSDT 2023-11 index 0/6",
+    "ETHUSDT 2023-12 fundingRate",
+    "ETHUSDT 2023-12 mark 0/31",
+    "ETHUSDT 2023-12 premium 0/31",
+    "ETHUSDT 2023-12 index 0/31",
+    "BNBUSDT 2023-11 fundingRate",
+    "BNBUSDT 2023-11 mark 0/6",
+    "BNBUSDT 2023-11 premium 0/6",
+    "BNBUSDT 2023-11 index 0/6",
+    "BNBUSDT 2023-12 fundingRate",
+    "BNBUSDT 2023-12 mark 0/31",
+    "BNBUSDT 2023-12 premium 0/31",
+    "BNBUSDT 2023-12 index 0/31",
+    "SOLUSDT 2023-11 fundingRate",
+    "SOLUSDT 2023-11 mark 0/6",
+    "SOLUSDT 2023-11 premium 0/6",
+    "SOLUSDT 2023-11 index 0/6",
+    "SOLUSDT 2023-12 fundingRate",
+    "SOLUSDT 2023-12 mark 0/31",
+    "SOLUSDT 2023-12 premium 0/31",
+    "SOLUSDT 2023-12 index 0/31",
+    "XRPUSDT 2023-11 fundingRate",
+    "XRPUSDT 2023-11 mark 0/6",
+    "XRPUSDT 2023-11 premium 0/6",
+    "XRPUSDT 2023-11 index 0/6",
+    "XRPUSDT 2023-12 fundingRate",
+    "XRPUSDT 2023-12 mark 0/31",
+    "XRPUSDT 2023-12 premium 0/31",
+    "XRPUSDT 2023-12 index 0/31"
+   ],
+   "per_symbol_complete": false,
+   "detail": {
+    "BTCUSDT": {
+     "2023-11": {
+      "funding": false,
+      "mark": "0/6",
+      "premium": "0/6",
+      "index": "0/6"
+     },
+     "2023-12": {
+      "funding": false,
+      "mark": "0/31",
+      "premium": "0/31",
+      "index": "0/31"
+     },
+     "2024-01": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     }
+    },
+    "ETHUSDT": {
+     "2023-11": {
+      "funding": false,
+      "mark": "0/6",
+      "premium": "0/6",
+      "index": "0/6"
+     },
+     "2023-12": {
+      "funding": false,
+      "mark": "0/31",
+      "premium": "0/31",
+      "index": "0/31"
+     },
+     "2024-01": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     }
+    },
+    "BNBUSDT": {
+     "2023-11": {
+      "funding": false,
+      "mark": "0/6",
+      "premium": "0/6",
+      "index": "0/6"
+     },
+     "2023-12": {
+      "funding": false,
+      "mark": "0/31",
+      "premium": "0/31",
+      "index": "0/31"
+     },
+     "2024-01": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     }
+    },
+    "SOLUSDT": {
+     "2023-11": {
+      "funding": false,
+      "mark": "0/6",
+      "premium": "0/6",
+      "index": "0/6"
+     },
+     "2023-12": {
+      "funding": false,
+      "mark": "0/31",
+      "premium": "0/31",
+      "index": "0/31"
+     },
+     "2024-01": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     }
+    },
+    "XRPUSDT": {
+     "2023-11": {
+      "funding": false,
+      "mark": "0/6",
+      "premium": "0/6",
+      "index": "0/6"
+     },
+     "2023-12": {
+      "funding": false,
+      "mark": "0/31",
+      "premium": "0/31",
+      "index": "0/31"
+     },
+     "2024-01": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     }
+    }
+   }
+  },
+  {
+   "month": "2024-02",
+   "train_start": "2023-12-26T00:00:00Z",
+   "train_end": "2024-01-24T23:00:00Z",
+   "embargo": [
+    "2024-01-25T00:00:00Z",
+    "2024-01-31T23:00:00Z"
+   ],
+   "test_start": "2024-02-01T00:00:00Z",
+   "test_end": "2024-02-29T23:00:00Z",
+   "aggregate_feasible": false,
+   "missing": [
+    "BTCUSDT 2023-12 fundingRate",
+    "BTCUSDT 2023-12 mark 0/6",
+    "BTCUSDT 2023-12 premium 0/6",
+    "BTCUSDT 2023-12 index 0/6",
+    "ETHUSDT 2023-12 fundingRate",
+    "ETHUSDT 2023-12 mark 0/6",
+    "ETHUSDT 2023-12 premium 0/6",
+    "ETHUSDT 2023-12 index 0/6",
+    "BNBUSDT 2023-12 fundingRate",
+    "BNBUSDT 2023-12 mark 0/6",
+    "BNBUSDT 2023-12 premium 0/6",
+    "BNBUSDT 2023-12 index 0/6",
+    "SOLUSDT 2023-12 fundingRate",
+    "SOLUSDT 2023-12 mark 0/6",
+    "SOLUSDT 2023-12 premium 0/6",
+    "SOLUSDT 2023-12 index 0/6",
+    "XRPUSDT 2023-12 fundingRate",
+    "XRPUSDT 2023-12 mark 0/6",
+    "XRPUSDT 2023-12 premium 0/6",
+    "XRPUSDT 2023-12 index 0/6"
+   ],
+   "per_symbol_complete": false,
+   "detail": {
+    "BTCUSDT": {
+     "2023-12": {
+      "funding": false,
+      "mark": "0/6",
+      "premium": "0/6",
+      "index": "0/6"
+     },
+     "2024-01": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     },
+     "2024-02": {
+      "funding": true,
+      "mark": "29/29",
+      "premium": "29/29",
+      "index": "29/29"
+     }
+    },
+    "ETHUSDT": {
+     "2023-12": {
+      "funding": false,
+      "mark": "0/6",
+      "premium": "0/6",
+      "index": "0/6"
+     },
+     "2024-01": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     },
+     "2024-02": {
+      "funding": true,
+      "mark": "29/29",
+      "premium": "29/29",
+      "index": "29/29"
+     }
+    },
+    "BNBUSDT": {
+     "2023-12": {
+      "funding": false,
+      "mark": "0/6",
+      "premium": "0/6",
+      "index": "0/6"
+     },
+     "2024-01": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     },
+     "2024-02": {
+      "funding": true,
+      "mark": "29/29",
+      "premium": "29/29",
+      "index": "29/29"
+     }
+    },
+    "SOLUSDT": {
+     "2023-12": {
+      "funding": false,
+      "mark": "0/6",
+      "premium": "0/6",
+      "index": "0/6"
+     },
+     "2024-01": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     },
+     "2024-02": {
+      "funding": true,
+      "mark": "29/29",
+      "premium": "29/29",
+      "index": "29/29"
+     }
+    },
+    "XRPUSDT": {
+     "2023-12": {
+      "funding": false,
+      "mark": "0/6",
+      "premium": "0/6",
+      "index": "0/6"
+     },
+     "2024-01": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     },
+     "2024-02": {
+      "funding": true,
+      "mark": "29/29",
+      "premium": "29/29",
+      "index": "29/29"
+     }
+    }
+   }
+  },
+  {
+   "month": "2024-03",
+   "train_start": "2024-01-24T00:00:00Z",
+   "train_end": "2024-02-22T23:00:00Z",
+   "embargo": [
+    "2024-02-23T00:00:00Z",
+    "2024-02-29T23:00:00Z"
+   ],
+   "test_start": "2024-03-01T00:00:00Z",
+   "test_end": "2024-03-31T23:00:00Z",
+   "aggregate_feasible": true,
+   "missing": [],
+   "per_symbol_complete": true,
+   "detail": {
+    "BTCUSDT": {
+     "2024-01": {
+      "funding": true,
+      "mark": "8/8",
+      "premium": "8/8",
+      "index": "8/8"
+     },
+     "2024-02": {
+      "funding": true,
+      "mark": "29/29",
+      "premium": "29/29",
+      "index": "29/29"
+     },
+     "2024-03": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     }
+    },
+    "ETHUSDT": {
+     "2024-01": {
+      "funding": true,
+      "mark": "8/8",
+      "premium": "8/8",
+      "index": "8/8"
+     },
+     "2024-02": {
+      "funding": true,
+      "mark": "29/29",
+      "premium": "29/29",
+      "index": "29/29"
+     },
+     "2024-03": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     }
+    },
+    "BNBUSDT": {
+     "2024-01": {
+      "funding": true,
+      "mark": "8/8",
+      "premium": "8/8",
+      "index": "8/8"
+     },
+     "2024-02": {
+      "funding": true,
+      "mark": "29/29",
+      "premium": "29/29",
+      "index": "29/29"
+     },
+     "2024-03": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     }
+    },
+    "SOLUSDT": {
+     "2024-01": {
+      "funding": true,
+      "mark": "8/8",
+      "premium": "8/8",
+      "index": "8/8"
+     },
+     "2024-02": {
+      "funding": true,
+      "mark": "29/29",
+      "premium": "29/29",
+      "index": "29/29"
+     },
+     "2024-03": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     }
+    },
+    "XRPUSDT": {
+     "2024-01": {
+      "funding": true,
+      "mark": "8/8",
+      "premium": "8/8",
+      "index": "8/8"
+     },
+     "2024-02": {
+      "funding": true,
+      "mark": "29/29",
+      "premium": "29/29",
+      "index": "29/29"
+     },
+     "2024-03": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     }
+    }
+   }
+  },
+  {
+   "month": "2024-04",
+   "train_start": "2024-02-24T00:00:00Z",
+   "train_end": "2024-03-24T23:00:00Z",
+   "embargo": [
+    "2024-03-25T00:00:00Z",
+    "2024-03-31T23:00:00Z"
+   ],
+   "test_start": "2024-04-01T00:00:00Z",
+   "test_end": "2024-04-30T23:00:00Z",
+   "aggregate_feasible": true,
+   "missing": [
+    "BTCUSDT 2024-04 mark 0/30",
+    "BTCUSDT 2024-04 premium 0/30",
+    "BTCUSDT 2024-04 index 0/30",
+    "ETHUSDT 2024-04 mark 0/30",
+    "ETHUSDT 2024-04 premium 0/30",
+    "ETHUSDT 2024-04 index 0/30",
+    "BNBUSDT 2024-04 mark 0/30",
+    "BNBUSDT 2024-04 premium 0/30",
+    "BNBUSDT 2024-04 index 0/30",
+    "SOLUSDT 2024-04 mark 0/30",
+    "SOLUSDT 2024-04 premium 0/30",
+    "SOLUSDT 2024-04 index 0/30",
+    "XRPUSDT 2024-04 mark 0/30",
+    "XRPUSDT 2024-04 premium 0/30",
+    "XRPUSDT 2024-04 index 0/30"
+   ],
+   "per_symbol_complete": false,
+   "detail": {
+    "BTCUSDT": {
+     "2024-02": {
+      "funding": true,
+      "mark": "6/6",
+      "premium": "6/6",
+      "index": "6/6"
+     },
+     "2024-03": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     },
+     "2024-04": {
+      "funding": true,
+      "mark": "0/30",
+      "premium": "0/30",
+      "index": "0/30"
+     }
+    },
+    "ETHUSDT": {
+     "2024-02": {
+      "funding": true,
+      "mark": "6/6",
+      "premium": "6/6",
+      "index": "6/6"
+     },
+     "2024-03": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     },
+     "2024-04": {
+      "funding": true,
+      "mark": "0/30",
+      "premium": "0/30",
+      "index": "0/30"
+     }
+    },
+    "BNBUSDT": {
+     "2024-02": {
+      "funding": true,
+      "mark": "6/6",
+      "premium": "6/6",
+      "index": "6/6"
+     },
+     "2024-03": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     },
+     "2024-04": {
+      "funding": true,
+      "mark": "0/30",
+      "premium": "0/30",
+      "index": "0/30"
+     }
+    },
+    "SOLUSDT": {
+     "2024-02": {
+      "funding": true,
+      "mark": "6/6",
+      "premium": "6/6",
+      "index": "6/6"
+     },
+     "2024-03": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     },
+     "2024-04": {
+      "funding": true,
+      "mark": "0/30",
+      "premium": "0/30",
+      "index": "0/30"
+     }
+    },
+    "XRPUSDT": {
+     "2024-02": {
+      "funding": true,
+      "mark": "6/6",
+      "premium": "6/6",
+      "index": "6/6"
+     },
+     "2024-03": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     },
+     "2024-04": {
+      "funding": true,
+      "mark": "0/30",
+      "premium": "0/30",
+      "index": "0/30"
+     }
+    }
+   }
+  },
+  {
+   "month": "2024-05",
+   "train_start": "2024-03-25T00:00:00Z",
+   "train_end": "2024-04-23T23:00:00Z",
+   "embargo": [
+    "2024-04-24T00:00:00Z",
+    "2024-04-30T23:00:00Z"
+   ],
+   "test_start": "2024-05-01T00:00:00Z",
+   "test_end": "2024-05-31T23:00:00Z",
+   "aggregate_feasible": true,
+   "missing": [
+    "BTCUSDT 2024-04 mark 0/30",
+    "BTCUSDT 2024-04 premium 0/30",
+    "BTCUSDT 2024-04 index 0/30",
+    "BTCUSDT 2024-05 mark 0/31",
+    "BTCUSDT 2024-05 premium 0/31",
+    "BTCUSDT 2024-05 index 0/31",
+    "ETHUSDT 2024-04 mark 0/30",
+    "ETHUSDT 2024-04 premium 0/30",
+    "ETHUSDT 2024-04 index 0/30",
+    "ETHUSDT 2024-05 mark 0/31",
+    "ETHUSDT 2024-05 premium 0/31",
+    "ETHUSDT 2024-05 index 0/31",
+    "BNBUSDT 2024-04 mark 0/30",
+    "BNBUSDT 2024-04 premium 0/30",
+    "BNBUSDT 2024-04 index 0/30",
+    "BNBUSDT 2024-05 mark 0/31",
+    "BNBUSDT 2024-05 premium 0/31",
+    "BNBUSDT 2024-05 index 0/31",
+    "SOLUSDT 2024-04 mark 0/30",
+    "SOLUSDT 2024-04 premium 0/30",
+    "SOLUSDT 2024-04 index 0/30",
+    "SOLUSDT 2024-05 mark 0/31",
+    "SOLUSDT 2024-05 premium 0/31",
+    "SOLUSDT 2024-05 index 0/31",
+    "XRPUSDT 2024-04 mark 0/30",
+    "XRPUSDT 2024-04 premium 0/30",
+    "XRPUSDT 2024-04 index 0/30",
+    "XRPUSDT 2024-05 mark 0/31",
+    "XRPUSDT 2024-05 premium 0/31",
+    "XRPUSDT 2024-05 index 0/31"
+   ],
+   "per_symbol_complete": false,
+   "detail": {
+    "BTCUSDT": {
+     "2024-03": {
+      "funding": true,
+      "mark": "7/7",
+      "premium": "7/7",
+      "index": "7/7"
+     },
+     "2024-04": {
+      "funding": true,
+      "mark": "0/30",
+      "premium": "0/30",
+      "index": "0/30"
+     },
+     "2024-05": {
+      "funding": true,
+      "mark": "0/31",
+      "premium": "0/31",
+      "index": "0/31"
+     }
+    },
+    "ETHUSDT": {
+     "2024-03": {
+      "funding": true,
+      "mark": "7/7",
+      "premium": "7/7",
+      "index": "7/7"
+     },
+     "2024-04": {
+      "funding": true,
+      "mark": "0/30",
+      "premium": "0/30",
+      "index": "0/30"
+     },
+     "2024-05": {
+      "funding": true,
+      "mark": "0/31",
+      "premium": "0/31",
+      "index": "0/31"
+     }
+    },
+    "BNBUSDT": {
+     "2024-03": {
+      "funding": true,
+      "mark": "7/7",
+      "premium": "7/7",
+      "index": "7/7"
+     },
+     "2024-04": {
+      "funding": true,
+      "mark": "0/30",
+      "premium": "0/30",
+      "index": "0/30"
+     },
+     "2024-05": {
+      "funding": true,
+      "mark": "0/31",
+      "premium": "0/31",
+      "index": "0/31"
+     }
+    },
+    "SOLUSDT": {
+     "2024-03": {
+      "funding": true,
+      "mark": "7/7",
+      "premium": "7/7",
+      "index": "7/7"
+     },
+     "2024-04": {
+      "funding": true,
+      "mark": "0/30",
+      "premium": "0/30",
+      "index": "0/30"
+     },
+     "2024-05": {
+      "funding": true,
+      "mark": "0/31",
+      "premium": "0/31",
+      "index": "0/31"
+     }
+    },
+    "XRPUSDT": {
+     "2024-03": {
+      "funding": true,
+      "mark": "7/7",
+      "premium": "7/7",
+      "index": "7/7"
+     },
+     "2024-04": {
+      "funding": true,
+      "mark": "0/30",
+      "premium": "0/30",
+      "index": "0/30"
+     },
+     "2024-05": {
+      "funding": true,
+      "mark": "0/31",
+      "premium": "0/31",
+      "index": "0/31"
+     }
+    }
+   }
+  },
+  {
+   "month": "2025-01",
+   "train_start": "2024-11-25T00:00:00Z",
+   "train_end": "2024-12-24T23:00:00Z",
+   "embargo": [
+    "2024-12-25T00:00:00Z",
+    "2024-12-31T23:00:00Z"
+   ],
+   "test_start": "2025-01-01T00:00:00Z",
+   "test_end": "2025-01-31T23:00:00Z",
+   "aggregate_feasible": true,
+   "missing": [],
+   "per_symbol_complete": true,
+   "detail": {
+    "BTCUSDT": {
+     "2024-11": {
+      "funding": true,
+      "mark": "6/6",
+      "premium": "6/6",
+      "index": "6/6"
+     },
+     "2024-12": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     },
+     "2025-01": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     }
+    },
+    "ETHUSDT": {
+     "2024-11": {
+      "funding": true,
+      "mark": "6/6",
+      "premium": "6/6",
+      "index": "6/6"
+     },
+     "2024-12": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     },
+     "2025-01": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     }
+    },
+    "BNBUSDT": {
+     "2024-11": {
+      "funding": true,
+      "mark": "6/6",
+      "premium": "6/6",
+      "index": "6/6"
+     },
+     "2024-12": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     },
+     "2025-01": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     }
+    },
+    "SOLUSDT": {
+     "2024-11": {
+      "funding": true,
+      "mark": "6/6",
+      "premium": "6/6",
+      "index": "6/6"
+     },
+     "2024-12": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     },
+     "2025-01": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     }
+    },
+    "XRPUSDT": {
+     "2024-11": {
+      "funding": true,
+      "mark": "6/6",
+      "premium": "6/6",
+      "index": "6/6"
+     },
+     "2024-12": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     },
+     "2025-01": {
+      "funding": true,
+      "mark": "31/31",
+      "premium": "31/31",
+      "index": "31/31"
+     }
+    }
+   }
+  }
+ ],
+ "outcomes_inspected": false
+}

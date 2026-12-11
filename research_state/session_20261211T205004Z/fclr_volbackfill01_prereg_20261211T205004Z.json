@@ -1,0 +1,158 @@
+{
+  "bindings": {
+    "backfill_manifest_json_sha256": "6b65643c6b7baa678699ad1ff956496b116752079bfdc2b53ee3892b3bf7b943",
+    "backfill_manifest_md_sha256": "fee0e43bf17a67ffab90f9e7836c9445fc2a673d52d3dbda7b55bef89141d7ae",
+    "cells": {
+      "2024-03": {
+        "embargo": [
+          "2024-02-23",
+          "2024-02-29"
+        ],
+        "panel_end": "2024-04-07",
+        "panel_start": "2024-01-14",
+        "test": [
+          "2024-03-01",
+          "2024-03-31"
+        ],
+        "train": [
+          "2024-01-24",
+          "2024-02-22"
+        ]
+      },
+      "2024-04": {
+        "embargo": [
+          "2024-03-25",
+          "2024-03-31"
+        ],
+        "panel_end": "2024-05-07",
+        "panel_start": "2024-02-14",
+        "test": [
+          "2024-04-01",
+          "2024-04-30"
+        ],
+        "train": [
+          "2024-02-24",
+          "2024-03-24"
+        ]
+      },
+      "2024-05": {
+        "embargo": [
+          "2024-04-24",
+          "2024-04-30"
+        ],
+        "panel_end": "2024-06-07",
+        "panel_start": "2024-03-15",
+        "test": [
+          "2024-05-01",
+          "2024-05-31"
+        ],
+        "train": [
+          "2024-03-25",
+          "2024-04-23"
+        ]
+      },
+      "2025-01": {
+        "embargo": [
+          "2024-12-25",
+          "2024-12-31"
+        ],
+        "panel_end": "2025-02-07",
+        "panel_start": "2024-11-15",
+        "test": [
+          "2025-01-01",
+          "2025-01-31"
+        ],
+        "train": [
+          "2024-11-25",
+          "2024-12-24"
+        ]
+      }
+    },
+    "feasible_cells_never_tested": [
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2025-01"
+    ],
+    "frontier_recompute_json_sha256": "217ecc04f3f4065c8237f3b651f6ab39faa0d1d9f9e76bf3614b2636a25777bf",
+    "stepb_prior_frontier_json_sha256": "1916daf2be80f64baa22c461fe47c42479c356cfb1117bc8e1ae10d11a6b0d4a",
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "BNBUSDT",
+      "SOLUSDT",
+      "XRPUSDT"
+    ]
+  },
+  "campaign_id": "FCLR-VOL-BACKFILL-01-20261210T133410Z",
+  "design": {
+    "b0_note": "B0 is the precedent single-feature persistence form (reported baseline only; not a contrast arm)",
+    "bootstrap": {
+      "method": "joint time-block (UTC day) resampling across symbols, paired diffs",
+      "reps": 2000,
+      "seed": 20261114
+    },
+    "common_rows": "identical forecast origins across compared models per contrast; missing stays missing (no zero/forward fill)",
+    "eps": 1e-12,
+    "estimator": "corrected arm ONLY: train-only standardization + train-only smearing back-transform (fit_corrected). The unscaled fit_sealed arm is forbidden for headline numbers.",
+    "horizons_primary": [
+      24
+    ],
+    "horizons_secondary": [
+      6,
+      72,
+      168
+    ],
+    "kind": "per-cell disjoint-block confirmatory evaluation",
+    "materiality_floor_rel_qlike_pct": 2.0,
+    "model_features": {
+      "B0": [
+        "log_rv24h"
+      ],
+      "B1": [
+        "log_rv1h",
+        "log_rv24h",
+        "log_rv168h"
+      ],
+      "C1": [
+        "log_rv1h",
+        "log_rv24h",
+        "log_rv168h",
+        "signed_funding",
+        "abs_fund_pct"
+      ],
+      "C2": [
+        "log_rv1h",
+        "log_rv24h",
+        "log_rv168h",
+        "signed_funding",
+        "abs_fund_pct",
+        "premium",
+        "ema_dist"
+      ]
+    },
+    "panels": "one panel per cell; panel_start=train_start-10d; panel_end=test_end+7d at 23:00 inclusive; never one global panel spanning the 2024-10 klines gap",
+    "primary_contrast": "C2 vs B1 paired QLIKE at 24h, per cell",
+    "primary_family": "4 cells x {C2 vs B1 @24h} = 4 tests, Holm within family",
+    "reporting": "per-cell B0/B1/C1/C2 OOS forecasts/metrics, QLIKE diffs absolute+relative, bootstrap CIs, per-symbol breakdowns, leave-one-instrument-out for primary; cells independent, any pooled summary descriptive only",
+    "secondary_family": "{C1 vs B1, C2 vs C1} x cells x horizons {6h,24h,72h,168h} = 32 tests, Holm within family; secondaries never promoted over primary",
+    "shortfall_branch": "if <3 feasible blocks the evaluation runs on the feasible subset labeled PILOT/INCONCLUSIVE-shortfall; thresholds never relaxed",
+    "targets": "rolling(h).sum().shift(-h) on squared hourly log returns of mark price, per horizon h",
+    "train_adjacency_disclosure": "windows are train-adjacent (e.g. 2024-04 train overlaps 2024-03 test); no pooled non-overlap claim",
+    "verdict_overall": {
+      "SUPPORTED_if_at_least_3_of_4_cells_SUPPORTED": "else NOT_SUPPORTED (per-cell verdicts preserved); INCONCLUSIVE only on coverage shortfall"
+    },
+    "verdict_per_cell": {
+      "INCONCLUSIVE": "data/coverage shortfall prevents the criteria from being evaluated",
+      "NOT_SUPPORTED": "complete data but SUPPORTED criteria not met",
+      "SUPPORTED": "rel_reduction_pct>=2 AND Holm-primary adj p<0.05 AND bootstrap 95% CI upper<0"
+    }
+  },
+  "experiment_id": "FCLR-VOL-BACKFILL-01-20261210T133410Z",
+  "frozen_before_outcomes": true,
+  "frozen_utc": "2026-12-11T20:55:37Z",
+  "notes": "Frozen before computing any test-month outcome. Bootstrap seed 20261114 frozen here; any seed chosen after seeing outcomes is forbidden. No parquet emitted (JSON/MD only).",
+  "outcome_data_inspected_before_freeze": false,
+  "session_id": "session_20261211T205004Z",
+  "status": "FROZEN_PRE_OUTCOMES"
+}
