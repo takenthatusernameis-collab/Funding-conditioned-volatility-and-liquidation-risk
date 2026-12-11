@@ -178,6 +178,11 @@ class TestVolBackfillCampaignGate(unittest.TestCase):
         self.assertTrue(res["vol_backfill"]["required"], res["vol_backfill"])
         self.assertTrue(res["vol_backfill"]["pass"], res["vol_backfill"])
         self.assertFalse(any(f.startswith("VOL_BACKFILL") for f in res["failures"]))
+        # Generic new-style path: evidence_audit_ alias + fclr_volbackfill01_*
+        # quant artifacts must satisfy the Phase-B/C alternative, so a
+        # complete vol-backfill session needs no cargo-culted rca011_* bundle.
+        self.assertTrue(res["pass"], res["failures"])
+        self.assertFalse(any(f.startswith("HEAVY_SESSION") for f in res["failures"]))
 
     def test_post_start_backfill_only_fails_closed(self):
         # The exact escape hatch this campaign removes: download the backfill,

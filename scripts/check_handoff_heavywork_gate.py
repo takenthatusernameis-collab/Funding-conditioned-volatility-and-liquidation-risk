@@ -1390,6 +1390,7 @@ NEW_QUANT_PREFIXES = (
 "fclr_jointstress", # FCLR-JOINT-STRESS-REGIME joint vol∧liq stress-regime transition artifacts
     "fclr_jointtail", # FCLR-JOINT-TAIL-DEPENDENCE joint upper-tail dependence + conditional exceedance artifacts
     "fclr_signalexist", # FCLR-SIGNAL-EXISTENCE cross-fitted non-parametric signal-existence / oracle-upper-bound artifacts
+    "fclr_volbackfill01", # FCLR-VOL-BACKFILL-01 disjoint-block evaluation artifacts (without this prefix a complete vol-backfill session failed the generic new-style check and every session had to cargo-cult-copy the stale Phase-B/C bundle)
 )
 AUDIT_PREFIX = "evidence_audit_"
 
