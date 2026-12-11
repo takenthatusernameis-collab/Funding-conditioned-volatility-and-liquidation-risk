@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T20:08:44Z
+**Timestamp:** 2026-12-11T20:15:30Z
 **Session state:** BOTTLENECKS REMOVED (re-verified this session). GATE FAILS CLOSED BY DESIGN.
 Steps A+B of the rank-0 campaign are DONE (565/565 backfill verified; frontier
 recomputed; flat-path counting bug corrected). Steps C–E (prereg freeze →
@@ -16,7 +16,7 @@ scipy/pyarrow needed if you emit no parquet (see §3 Step D).
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T20:08:44Z**
+**Message timestamp (UTC): 2026-12-11T20:15:30Z**
 
 ## Repository-name priority (why this task, why now)
 
@@ -442,6 +442,47 @@ archived at `handoff_archive/AGENT_HANDOFF_20261211T200844Z.md`
 (sha256
 214c52a7b4fc0e8de0d7d08c037cbc7a317b8501acb438ec14843f6e3ccb340c).
 This session created no session dir and read/computed no test-month
+outcomes.
+
+**This refresh (2026-12-11T20:15:30Z):** full independent re-verification,
+no state change and no new blocker found. Gate run directly exits 1
+fail-closed with no `HANDOFF_STALE_LATEST_SESSION` failure (handoff
+latest == disk latest == session_20261211T063849Z);
+`vol_backfill.required=true`, `pass=false`, `grandfather_expired=false`,
+missing list = exactly the §3 Steps C–E artifacts (prereg/eval/recompute/
+evidence_audit/trigger_check + audit alias), generic-bundle gap cured for
+a complete session by the `fclr_volbackfill01` quant-prefix fix;
+`next_campaign_status.py` = `READY_EXECUTE`/`ACTIVE`, `executed=false`,
+`active_heavy_work=true`, 4 FEASIBLE disjoint cells {2024-03, 2024-04,
+2024-05, 2025-01}; 38 gate/status tests OK; root 498/500; §2 sha256 pins
+re-verified unchanged by sha256sum (manifest json `6b65643c…`, md
+`fee0e43b…`, frontier recompute json `1916daf2…`); precedent line refs
+re-checked against `scripts/fclr_fwd_vol_2024_disjoint_2024_06.py` (EPS
+L49, MODEL_FEATURES L51, CONTRASTS/BOOT_REPS/BOOT_SEED L57-59,
+`_find_kline_csv` L81, `load_series` L112, `load_funding` L127,
+`build_symbol` L156 with funding origin `start − 120d` at L160,
+`fit_corrected` L235, `predict` L249, `fit_predict` L265, `contrast_diff`
+L279, `bootstrap_diff` L287, `holm` L312, `split_panel` L324 — all
+match); numpy 2.5.5 + pandas 3.1.2 importable under python3 3.12.3.
+Coverage re-audited this session (row counts only via the precedent
+`load_series`/`KINDS`, no feature, target, or outcome computed or read):
+all four +7-day buffer weeks and all four 10-day warmups complete at 24
+rows/day for all 5 symbols × mark/premium/index, and funding has 93
+observations per symbol by 2024-01-24, so the past-only 90d percentile
+warmup holds even for the 2024-03 cell. Bottleneck audit: the only
+remaining inefficiency was repeated handoff-only refresh loops; every
+prerequisite those sessions could pin is now pinned and re-verified
+above (data 565/565, feasible set, buffers, warmups, per-cell panels,
+corrected-only estimator, frozen seed `20261114`, Holm families, loader
+remedy for the nested backfill layout, env) — no discovery, download,
+or precedent archaeology remains, and this refresh is the last
+handoff-only session this campaign needs: its gate is bound to the
+latest recorded session and fails closed with the exact missing list,
+so the next session can only turn it green by executing §3 Steps C–E
+and recording itself last. Prior handoff archived at
+`handoff_archive/AGENT_HANDOFF_20261211T201530Z.md` (sha256
+f471e009b0a18015c7239366381b37f96af5e81a350e9ed534fc85928dab7350). This
+session created no session dir and read/computed no test-month
 outcomes.
 
 **Next session's single highest-value task:** execute §3 Steps C–E
