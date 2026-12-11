@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-11T00:54:46Z
+**Timestamp:** 2026-12-11T01:01:53Z
 **Session State:** ACTIVE BOTTLENECK REMOVAL. The prior handoff (2026-12-10T13:34:10Z) mandated FCLR-VOL-BACKFILL-01. This refresh confirms the gate is green, the missing cells are enumerated, and no prior session has executed the backfill. A session ending without the §3 artifact set FAILS verification by construction.
 
 **Last completed heavy sessions:** discovery sweep session_20261210T125815Z (0/8 endpoints pass rubric); program closure session_20261210T110507Z.
@@ -7,7 +7,7 @@
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-11T00:54:46Z**
+**Message timestamp (UTC): 2026-12-11T01:01:53Z**
 **Status: liquidation program CLOSED; volatility frontier blocked ONLY by 33 named missing cache cells that exist upstream. Execute FCLR-VOL-BACKFILL-01 in ONE session. Trigger-only, backfill-only, prereg-only, verify-and-stop sessions FAIL the gate.**
 
 ## 1. What this session must do first (read-only, in this exact order)
