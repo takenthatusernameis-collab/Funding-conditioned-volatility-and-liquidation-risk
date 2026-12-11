@@ -102,11 +102,31 @@ class TestVolBackfillCampaignGate(unittest.TestCase):
         self.assertIn("trigger_check_", prefixes)
 
     def test_prestart_session_grandfathered_green(self):
-        repo, sdir = self._repo(latest_sid="session_20261210T125815Z")
+        repo, sdir = self._repo(
+            latest_sid="session_20261210T125815Z",
+            handoff_ts="2026-12-11T05:00:00Z",
+            grandfather_expires="20261211T060000Z",
+        )
         self._write_family(sdir, "20261210T125815Z")
         res = gate.check(repo)
         self.assertFalse(res["vol_backfill"]["required"])
         self.assertTrue(res["vol_backfill"]["pass"])
+
+    def test_prestart_missing_expiry_marker_fails_closed(self):
+        # Deleting the VOL_BACKFILL_GRANDFATHER_EXPIRES marker must not
+        # restore an unbounded grandfather: no marker = expired = required.
+        repo, sdir = self._repo(
+            latest_sid="session_20261210T125815Z",
+            handoff_ts="2026-12-11T05:00:00Z",
+        )
+        res = gate.check(repo)
+        vbf = res["vol_backfill"]
+        self.assertIsNone(vbf["grandfather_expires_utc"])
+        self.assertTrue(vbf["grandfather_expired"])
+        self.assertTrue(vbf["required"], vbf)
+        self.assertFalse(vbf["pass"], vbf)
+        self.assertTrue(any(f.startswith("VOL_BACKFILL_ARTIFACTS_MISSING")
+                            for f in res["failures"]))
 
     def test_prestart_grandfather_not_yet_expired_green(self):
         repo, sdir = self._repo(

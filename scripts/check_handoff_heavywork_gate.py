@@ -2526,8 +2526,12 @@ def _vol_backfill_state(handoff_text: str, latest_sid: str | None,
         return out
     latest_utc = latest_sid.removeprefix("session_")
     if latest_utc <= campaign_start:
-        expired = False
-        if exp_m:
+        if not exp_m:
+            # Missing expiry marker must fail closed, not grandfather
+            # forever: otherwise deleting the marker line was a one-line
+            # avoidance of the time-boxed grandfather.
+            expired = True
+        else:
             ts_m = _HANDOFF_TS_RE.search(handoff_text or "")
             if ts_m:
                 g = ts_m.groups()
