@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""FCLR-VOL-FWD forward-accrual handoff heavy-work gate regression.
+
+tmp-isolated, read-only, no network, no parquet/outcome reads, no real
+research_state writes. Pins the successor binder: once a sequential
+forward-look campaign (FCLR-VOL-FWD-<k>-<start>) starts, a post-start
+session cannot dodge the heavy look with a trigger-only, prose-only,
+backfill-only, prereg-only, or verify-and-stop session, nor with
+copied-forward artifacts from an earlier look (content checks bind
+eval/prereg/recompute JSONs to the latest session + campaign). Also pins
+the bottleneck removals: VOL-FWD-01 supersedes the VOL-BACKFILL binder
+(disjoint-block campaign executed NOT_SUPPORTED; forcing its re-emission
+every forward session was the refresh-loop trap), and the VOL-FWD
+grandfather is time-boxed (missing/expired marker fails closed).
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REAL = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REAL / "scripts"))
+
+import check_handoff_heavywork_gate as gate  # noqa: E402
+
+
+class TestVolFwdCampaignGate(unittest.TestCase):
+    START = "20261212T082446Z"
+    BACKFILL_START = "20261210T133410Z"
+
+    def _repo(self, latest_sid="session_20261212T100000Z", mention_backfill=False,
+              handoff_ts=None, grandfather_expires=None, campaign=None):
+        tmp = Path(tempfile.mkdtemp(prefix="fclrvolfwd_"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        repo = tmp / "repo"
+        sdir = repo / "research_state" / latest_sid
+        sdir.mkdir(parents=True)
+        camp = campaign or f"FCLR-VOL-FWD-01-{self.START}"
+        backfill = (
+            f"Supersedes FCLR-VOL-BACKFILL-01-{self.BACKFILL_START}\n"
+            if mention_backfill else ""
+        )
+        ts_line = f"**Timestamp:** {handoff_ts}\n" if handoff_ts else ""
+        exp_line = (
+            f"VOL_FWD_GRANDFATHER_EXPIRES_{grandfather_expires}\n"
+            if grandfather_expires else ""
+        )
+        (repo / "AGENT_HANDOFF.md").write_text(
+            "# AGENT HANDOFF\n\n## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION\n"
+            f"{ts_line}{exp_line}"
+            f"Campaign {camp}\n"
+            f"{backfill}"
+            f"Latest session: research_state/{latest_sid}/\n"
+        )
+        return repo, sdir, camp
+
+    def _write_family(self, sdir, sid, camp, skip=(), empty=(),
+                      eval_session=None, recompute_match=True):
+        for prefix, suffix in gate.VOL_FWD_REQUIRED:
+            if any(prefix == s for s in skip):
+                continue
+            path = sdir / f"{prefix}{sid}{suffix}"
+            if any(prefix == s for s in empty):
+                path.write_text("")
+                continue
+            if suffix != ".json":
+                path.write_text("x")
+                continue
+            common = {"session_id": f"session_{sid}", "campaign_id": camp}
+            if prefix == "fclr_volfwd_eval_":
+                payload = {**common, "session_id": eval_session or f"session_{sid}",
+                           "prereg_frozen_before_outcomes": True,
+                           "prereg_sha256": "0" * 64, "verdict": "NOT_SUPPORTED"}
+            elif prefix == "fclr_volfwd_prereg_":
+                payload = {**common, "frozen_before_outcomes": True,
+                           "outcome_data_inspected_before_freeze": False,
+                           "status": "FROZEN_PRE_OUTCOMES"}
+            elif prefix == "fclr_volfwd_recompute_":
+                payload = {**common, "all_checks_match": recompute_match}
+            elif prefix == "trigger_check_":
+                payload = {**common, "trigger_fired": True}
+            else:
+                payload = common
+            path.write_text(json.dumps(payload))
+
+    def test_binder_pins_forward_look_set(self):
+        prefixes = [p for p, _ in gate.VOL_FWD_REQUIRED]
+        for want in (
+            "fclr_volfwd_backfill_manifest_",
+            "fclr_volfwd_frontier_recompute_",
+            "fclr_volfwd_prereg_",
+            "fclr_volfwd_eval_",
+            "fclr_volfwd_recompute_",
+            "fclr_volfwd_evidence_audit_",
+            "evidence_audit_",
+            "trigger_check_",
+        ):
+            self.assertIn(want, prefixes)
+
+    def test_prestart_grandfathered_green(self):
+        repo, sdir, camp = self._repo(
+            latest_sid="session_20261212T085247Z",
+            campaign="FCLR-VOL-FWD-02-20261212T091813Z",
+            handoff_ts="2026-12-12T10:00:00Z",
+            grandfather_expires="20270108T000000Z",
+        )
+        res = gate.check(repo)
+        self.assertFalse(res["vol_fwd"]["required"], res["vol_fwd"])
+        self.assertTrue(res["vol_fwd"]["pass"])
+
+    def test_prestart_missing_expiry_marker_fails_closed(self):
+        repo, sdir, camp = self._repo(
+            latest_sid="session_20261212T085247Z",
+            campaign="FCLR-VOL-FWD-02-20261212T091813Z",
+            handoff_ts="2026-12-12T10:00:00Z",
+        )
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertIsNone(vf["grandfather_expires_utc"])
+        self.assertTrue(vf["grandfather_expired"])
+        self.assertTrue(vf["required"], vf)
+        self.assertFalse(vf["pass"], vf)
+        self.assertTrue(any(f.startswith("VOL_FWD_ARTIFACTS_MISSING")
+                            for f in res["failures"]))
+
+    def test_prestart_grandfather_expired_fails_closed(self):
+        # The refresh-loop escape hatch: after the announced expiry, a
+        # handoff refresh that never executes the look must stop passing.
+        repo, sdir, camp = self._repo(
+            latest_sid="session_20261212T085247Z",
+            campaign="FCLR-VOL-FWD-02-20261212T091813Z",
+            handoff_ts="2027-01-09T00:00:00Z",
+            grandfather_expires="20270108T000000Z",
+        )
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertTrue(vf["grandfather_expired"])
+        self.assertTrue(vf["required"], vf)
+        self.assertFalse(vf["pass"], vf)
+        self.assertTrue(any(f.startswith("VOL_FWD_ARTIFACTS_MISSING")
+                            for f in res["failures"]))
+
+    def test_post_start_full_forward_set_passes(self):
+        repo, sdir, camp = self._repo()
+        self._write_family(sdir, "20261212T100000Z", camp)
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertTrue(vf["required"], vf)
+        self.assertTrue(vf["pass"], vf)
+        self.assertFalse(any(f.startswith("VOL_FWD") for f in res["failures"]))
+        self.assertTrue(res["pass"], res["failures"])
+
+    def test_post_start_backfill_only_fails_closed(self):
+        repo, sdir, camp = self._repo()
+        self._write_family(
+            sdir, "20261212T100000Z", camp,
+            skip=("fclr_volfwd_frontier_recompute_", "fclr_volfwd_prereg_",
+                  "fclr_volfwd_eval_", "fclr_volfwd_recompute_"),
+        )
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        missing = res["vol_fwd"]["missing_required_artifacts"]
+        self.assertTrue(any("fclr_volfwd_eval_" in m for m in missing))
+        self.assertTrue(any(f.startswith("VOL_FWD_ARTIFACTS_MISSING")
+                            for f in res["failures"]))
+
+    def test_post_start_missing_trigger_check_fails_closed(self):
+        repo, sdir, camp = self._repo()
+        self._write_family(sdir, "20261212T100000Z", camp, skip=("trigger_check_",))
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertFalse(res["vol_fwd"]["has_trigger_check"])
+        self.assertTrue(any(f.startswith("VOL_FWD_TRIGGER_CHECK_MISSING")
+                            for f in res["failures"]))
+
+    def test_post_start_zero_byte_eval_fails_closed(self):
+        repo, sdir, camp = self._repo()
+        self._write_family(sdir, "20261212T100000Z", camp,
+                           empty=("fclr_volfwd_eval_",))
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertTrue(res["vol_fwd"]["empty_required_artifacts"])
+
+    def test_copied_forward_eval_session_mismatch_fails_closed(self):
+        # An earlier look's artifacts copied into a later session must not
+        # satisfy the later look: content binds session_id to latest.
+        repo, sdir, camp = self._repo(
+            latest_sid="session_20270110T100000Z",
+            campaign="FCLR-VOL-FWD-02-20270108T090000Z",
+            grandfather_expires="20270108T000000Z",
+        )
+        self._write_family(sdir, "20270110T100000Z", camp,
+                           eval_session="session_20261212T085247Z")
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("EVAL_SESSION_MISMATCH", res["vol_fwd"]["content_failures"])
+        self.assertTrue(any(f.startswith("VOL_FWD_CONTENT_INVALID")
+                            for f in res["failures"]))
+
+    def test_recompute_not_matched_fails_closed(self):
+        repo, sdir, camp = self._repo()
+        self._write_family(sdir, "20261212T100000Z", camp, recompute_match=False)
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("RECOMPUTE_NOT_MATCHED", res["vol_fwd"]["content_failures"])
+
+    def test_vol_fwd_supersedes_vol_backfill(self):
+        repo, sdir, camp = self._repo(mention_backfill=True)
+        self._write_family(sdir, "20261212T100000Z", camp)
+        res = gate.check(repo)
+        vbf = res["vol_backfill"]
+        self.assertTrue((vbf["superseded_by"] or "").startswith("FCLR-VOL-FWD-01-"))
+        self.assertFalse(vbf["required"])
+        self.assertTrue(vbf["pass"])
+        self.assertTrue(res["vol_fwd"]["required"], res["vol_fwd"])
+        self.assertFalse(any(f.startswith("VOL_BACKFILL") for f in res["failures"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

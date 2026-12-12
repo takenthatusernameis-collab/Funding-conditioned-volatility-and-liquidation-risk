@@ -95,6 +95,17 @@ TESTED_WINDOWS = [
     ("2025-06-01", "2025-06-30", "FCLR-FWD-VOL-2025-DISJOINT-CROSS (EXPLORATORY_NULL)"),
     ("2025-11-01", "2025-11-30", "FCLR-FWD-VOL-2025-DISJOINT-CROSS (EXPLORATORY_NULL)"),
     ("2025-12-01", "2025-12-31", "FCLR-FWD-VOL-2025-DISJOINT-CROSS (EXPLORATORY_NULL)"),
+    # FCLR-VOL-BACKFILL-01 disjoint cells executed NOT_SUPPORTED
+    # (session_20261211T205004Z, recompute all_checks_match=true). Without
+    # these rows the tool kept advertising already-scored cells as
+    # "never-tested FEASIBLE" -- the misdirection bottleneck removed here.
+    ("2024-03-01", "2024-03-31", "FCLR-VOL-BACKFILL-01 disjoint cell (NOT_SUPPORTED)"),
+    ("2024-04-01", "2024-04-30", "FCLR-VOL-BACKFILL-01 disjoint cell (NOT_SUPPORTED)"),
+    ("2024-05-01", "2024-05-31", "FCLR-VOL-BACKFILL-01 disjoint cell (NOT_SUPPORTED)"),
+    ("2025-01-01", "2025-01-31", "FCLR-VOL-BACKFILL-01 disjoint cell (NOT_SUPPORTED)"),
+    # FCLR-VOL-FWD-01 forward look 1 consumed 2026-11 (NOT_SUPPORTED at
+    # sequential alpha_1=0.025, session_20261212T085247Z). Never re-score.
+    ("2026-11-01", "2026-11-30", "FCLR-VOL-FWD-01 forward look 1 (NOT_SUPPORTED)"),
 ]
 
 
@@ -1145,7 +1156,13 @@ def vol_backfill_campaign_status(rs: Path | None = None) -> dict:
     frontier = read_json(rs / "experiment_frontier.json")
     rank0 = None
     if isinstance(frontier, list):
-        rank0 = next((e for e in frontier if e.get("rank") == 0), None)
+        # Rank-0 is now the VOL-FWD successor; find the (terminal) VOL-BACKFILL
+        # entry by task prefix so this legacy key stays truthful.
+        rank0 = next(
+            (e for e in frontier
+             if str(e.get("task") or "").startswith(VOL_BACKFILL_CAMPAIGN_PREFIX)),
+            next((e for e in frontier if e.get("rank") == 0), None),
+        )
     campaign_id = (rank0 or {}).get("task")
     status = (rank0 or {}).get("status")
     program_status = (rank0 or {}).get("program_status")
@@ -1178,6 +1195,61 @@ def vol_backfill_campaign_status(rs: Path | None = None) -> dict:
     }
 
 
+VOL_FWD_CAMPAIGN_PREFIX = "FCLR-VOL-FWD-"
+
+
+def vol_fwd_campaign_status(rs: Path | None = None) -> dict:
+    """Report the active FCLR-VOL-FWD forward-accrual campaign.
+
+    Sequential forward looks (RESEARCH_PROMPT section 17) replace the retired
+    disjoint-block campaign: each look consumes one never-scored calendar
+    month under alpha_k = 0.05/(k*(k+1)). ``executed`` is True when a
+    post-start session emitted fclr_volfwd_eval_*.json. ``active_heavy_work``
+    is True only while the rank-0 frontier entry is an unexecuted VOL-FWD
+    look, so a handoff-only refresh cannot claim the look is done.
+    """
+    rs = rs or RS
+    frontier = read_json(rs / "experiment_frontier.json")
+    entry = None
+    if isinstance(frontier, list):
+        entry = next(
+            (e for e in frontier
+             if str(e.get("task") or "").startswith(VOL_FWD_CAMPAIGN_PREFIX)),
+            None,
+        )
+    campaign_id = (entry or {}).get("task")
+    status = (entry or {}).get("status")
+    program_status = (entry or {}).get("program_status")
+    campaign_start = None
+    m = re.search(r"FCLR-VOL-FWD-\d+-(\d{8}T\d{6}Z)$", str(campaign_id or ""))
+    if m:
+        campaign_start = m.group(1)
+    if campaign_start:
+        executed = any(
+            d.name.removeprefix("session_") > campaign_start
+            and any(d.glob("fclr_volfwd_eval_*.json"))
+            for d in rs.glob("session_*")
+            if d.is_dir()
+        )
+    else:
+        executed = any(rs.glob("session_*/fclr_volfwd_eval_*.json"))
+    active = bool(
+        campaign_id
+        and str(campaign_id).startswith(VOL_FWD_CAMPAIGN_PREFIX)
+        and program_status == "ACTIVE"
+        and status in ("READY_EXECUTE", "ACTIVE")
+        and not executed
+    )
+    return {
+        "campaign_id": campaign_id,
+        "status": status,
+        "program_status": program_status,
+        "executed": executed,
+        "active_heavy_work": active,
+        "last_verdict": (entry or {}).get("last_verdict"),
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
@@ -1200,6 +1272,7 @@ def main() -> None:
     signal = signal_existence_campaign_status()
     gap_tracka_03 = gap_tracka_03_campaign_status()
     vol_backfill = vol_backfill_campaign_status()
+    vol_fwd = vol_fwd_campaign_status()
 
     if args.json:
         print(json.dumps({"actionable_preregs": actionable,
@@ -1216,7 +1289,8 @@ def main() -> None:
                           "joint_tail_dep_campaign_status": joint_tail,
                           "signal_existence_campaign_status": signal,
                           "gap_tracka_03_campaign_status": gap_tracka_03,
-                          "vol_backfill_campaign_status": vol_backfill}, indent=1))
+                          "vol_backfill_campaign_status": vol_backfill,
+                          "vol_fwd_campaign_status": vol_fwd}, indent=1))
         return
 
     print("== FROZEN PRE-RESULTS PREREGS WITHOUT AN EVALUATION ARTIFACT ==")
@@ -1370,6 +1444,8 @@ def main() -> None:
         active_campaigns.append(gap_tracka_03["campaign_id"])
     if vol_backfill.get("active_heavy_work"):
         active_campaigns.append(vol_backfill["campaign_id"])
+    if vol_fwd.get("active_heavy_work"):
+        active_campaigns.append(vol_fwd["campaign_id"])
     if active_campaigns:
         print("\n  == CAMPAIGN STATUS: executable heavy work REMAINS (rank-0 ACTIVE) ==")
         for cid in active_campaigns:

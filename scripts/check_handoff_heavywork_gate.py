@@ -799,6 +799,47 @@ VOL_BACKFILL_REQUIRED = (
     ("trigger_check_", ".json"),
 )
 
+# FCLR-VOL-FWD-01 hardening: the retired disjoint-block campaign
+# (FCLR-VOL-BACKFILL-01) executed NOT_SUPPORTED on every cell and every cached
+# Binance window through 2026-10-31 is consumed, so the only honest fresh
+# evidence path for the repository's lead pillar (funding-conditioned
+# volatility) is sequential forward accrual (RESEARCH_PROMPT section 17):
+# look k on a never-scored calendar month, alpha_k = 0.05/(k*(k+1)), identical
+# corrected estimator, own outcome-blind prereg per look. Look 1 (2026-11,
+# start below) executed in session_20261212T085247Z. This binder (a) supersedes
+# the VOL-BACKFILL binder so future sessions are not forced to re-emit its
+# artifact set, and (b) binds every post-start look: one fresh session_<UTC>/
+# with backfill manifest, frontier recompute triad, prereg, evaluation triad,
+# independent recompute, evidence audit + alias, trigger check, no zero-byte
+# placeholders, and content checks (session/campaign binding, frozen flags,
+# recompute all_checks_match). Grandfather for pre-start latest sessions is
+# TIME-BOXED via VOL_FWD_GRANDFATHER_EXPIRES_<UTC> (learned from the
+# VOL-BACKFILL refresh-loop bottleneck): no marker or passed expiry fails
+# closed instead of grandfathering forever.
+VOL_FWD_CAMPAIGN_RE = re.compile(r"FCLR-VOL-FWD-(\d+)-(\d{8}T\d{6}Z)")
+VOL_FWD_FRONTIER_RE = re.compile(r"FCLR-VOL-FWD-01-(\d{8}T\d{6}Z)")
+VOL_FWD_GRANDFATHER_EXPIRES_RE = re.compile(
+    r"VOL_FWD_GRANDFATHER_EXPIRES_(\d{8}T\d{6}Z)"
+)
+VOL_FWD_REQUIRED = (
+    ("fclr_volfwd_backfill_manifest_", ".json"),
+    ("fclr_volfwd_backfill_manifest_", ".md"),
+    ("fclr_volfwd_frontier_recompute_", ".py"),
+    ("fclr_volfwd_frontier_recompute_", ".json"),
+    ("fclr_volfwd_frontier_recompute_", ".md"),
+    ("fclr_volfwd_prereg_", ".json"),
+    ("fclr_volfwd_prereg_", ".md"),
+    ("fclr_volfwd_eval_", ".py"),
+    ("fclr_volfwd_eval_", ".json"),
+    ("fclr_volfwd_eval_", ".md"),
+    ("fclr_volfwd_recompute_", ".py"),
+    ("fclr_volfwd_recompute_", ".json"),
+    ("fclr_volfwd_evidence_audit_", ".json"),
+    ("fclr_volfwd_evidence_audit_", ".md"),
+    ("evidence_audit_", ".json"),
+    ("trigger_check_", ".json"),
+)
+
 # FCLR-VOL-BROAD-01 hardening: the repository name leads with
 # "Funding-conditioned-volatility", yet every leakage-robust volatility null
 # (FCLR-011, FCLR-PANEL-FE-001) was established on a 5-coin panel. The broad
@@ -1391,6 +1432,7 @@ NEW_QUANT_PREFIXES = (
     "fclr_jointtail", # FCLR-JOINT-TAIL-DEPENDENCE joint upper-tail dependence + conditional exceedance artifacts
     "fclr_signalexist", # FCLR-SIGNAL-EXISTENCE cross-fitted non-parametric signal-existence / oracle-upper-bound artifacts
     "fclr_volbackfill01", # FCLR-VOL-BACKFILL-01 disjoint-block evaluation artifacts (without this prefix a complete vol-backfill session failed the generic new-style check and every session had to cargo-cult-copy the stale Phase-B/C bundle)
+    "fclr_volfwd_",          # FCLR-VOL-FWD forward-accrual looks (without this prefix a complete forward session fails the generic new-style check)
 )
 AUDIT_PREFIX = "evidence_audit_"
 
@@ -2512,9 +2554,18 @@ def _vol_backfill_state(handoff_text: str, latest_sid: str | None,
         "has_trigger_check": False,
         "has_evidence_audit_alias": False,
         "pass": True,
+        "superseded_by": None,
     }
     m = VOL_BACKFILL_FRONTIER_RE.search(handoff_text or "")
     if not m:
+        return out
+    # FCLR-VOL-FWD-01 supersedes this binder: the disjoint-block campaign
+    # executed NOT_SUPPORTED on every cell (session_20261211T205004Z,
+    # all_checks_match=true); forcing re-emission of its artifact set in every
+    # future (forward-look) session is the bottleneck the successor removes.
+    sup = VOL_FWD_FRONTIER_RE.search(handoff_text or "")
+    if sup:
+        out["superseded_by"] = f"FCLR-VOL-FWD-01-{sup.group(1)}"
         return out
     campaign_id = m.group(0)
     out["campaign_id"] = campaign_id
@@ -2578,6 +2629,148 @@ def _vol_backfill_state(handoff_text: str, latest_sid: str | None,
     )
     return out
 
+
+def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
+                   latest_files: list[str],
+                   latest_dir: Path | None = None) -> dict:
+    """Return FCLR-VOL-FWD sequential forward-accrual non-avoidance state.
+
+    Once a forward-look campaign starts (FCLR-VOL-FWD-<k>-<start>), a
+    post-start session cannot satisfy the gate without, in ONE fresh
+    session_<UTC>/ with no zero-byte placeholders: the backfill manifest
+    (json+md), the frontier recompute triad (py+json+md), the outcome-blind
+    prereg (json+md), the heavy forward evaluation triad (py+json+md), the
+    independent recompute (py+json), the evidence audit (json+md), the
+    gate-critical evidence_audit_ alias (json), and a non-empty trigger
+    check (json). Content checks bind eval/prereg/recompute JSONs to the
+    latest session and campaign and require frozen-before-outcomes flags
+    plus recompute all_checks_match=true, so copied-forward artifacts from
+    an earlier look cannot satisfy a later look. Pre-start sessions are
+    grandfathered only until VOL_FWD_GRANDFATHER_EXPIRES_<UTC> passes
+    (missing marker = expired = fail closed), mirroring the VOL-BACKFILL
+    time-box that ended the handoff-refresh dodge loop.
+    """
+    out = {
+        "campaign_id": None,
+        "campaign_start_utc": None,
+        "grandfather_expires_utc": None,
+        "grandfather_expired": False,
+        "required": False,
+        "required_artifacts": [],
+        "missing_required_artifacts": [],
+        "empty_required_artifacts": [],
+        "content_failures": [],
+        "has_trigger_check": False,
+        "has_evidence_audit_alias": False,
+        "pass": True,
+        "superseded_by": None,
+    }
+    m = VOL_FWD_CAMPAIGN_RE.search(handoff_text or "")
+    if not m:
+        return out
+    campaign_num = int(m.group(1))
+    campaign_start = m.group(2)
+    campaign_id = f"FCLR-VOL-FWD-{campaign_num:02d}-{campaign_start}"
+    out["campaign_id"] = campaign_id
+    out["campaign_start_utc"] = campaign_start
+    exp_m = VOL_FWD_GRANDFATHER_EXPIRES_RE.search(handoff_text or "")
+    if exp_m:
+        out["grandfather_expires_utc"] = exp_m.group(1)
+    if not latest_sid:
+        return out
+    latest_utc = latest_sid.removeprefix("session_")
+    if latest_utc <= campaign_start:
+        if not exp_m:
+            expired = True
+        else:
+            ts_m = _HANDOFF_TS_RE.search(handoff_text or "")
+            if ts_m:
+                g = ts_m.groups()
+                handoff_compact = f"{g[0]}{g[1]}{g[2]}T{g[3]}{g[4]}{g[5]}Z"
+                expired = handoff_compact > exp_m.group(1)
+            else:
+                expired = True
+        out["grandfather_expired"] = expired
+        if not expired:
+            return out
+    out["required"] = True
+
+    def _nonempty(name: str) -> bool:
+        if not latest_dir or not latest_dir.exists():
+            return False
+        pp = latest_dir / name
+        return pp.is_file() and pp.stat().st_size > 0
+
+    def _load_json(prefix: str):
+        matches = sorted(
+            f for f in latest_files if f.startswith(prefix) and f.endswith(".json")
+        )
+        for name in matches:
+            if _nonempty(name):
+                try:
+                    return json.loads((latest_dir / name).read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+        return None
+
+    required = [f"{prefix}<UTC>{suffix}" for prefix, suffix in VOL_FWD_REQUIRED]
+    out["required_artifacts"] = required
+    for label, (prefix, suffix) in zip(required, VOL_FWD_REQUIRED):
+        matches = sorted(
+            f for f in latest_files if f.startswith(prefix) and f.endswith(suffix)
+        )
+        if not matches:
+            out["missing_required_artifacts"].append(label)
+            continue
+        if not any(_nonempty(name) for name in matches):
+            out["empty_required_artifacts"].append(label)
+    out["has_trigger_check"] = any(
+        f.startswith("trigger_check_") and f.endswith(".json") and _nonempty(f)
+        for f in latest_files
+    )
+    out["has_evidence_audit_alias"] = any(
+        f.startswith("evidence_audit_") and f.endswith(".json") and _nonempty(f)
+        for f in latest_files
+    )
+    if not out["missing_required_artifacts"] and not out["empty_required_artifacts"]:
+        ev = _load_json("fclr_volfwd_eval_")
+        if ev is None:
+            out["content_failures"].append("EVAL_JSON_UNREADABLE")
+        else:
+            if str(ev.get("session_id", "")) != latest_sid:
+                out["content_failures"].append("EVAL_SESSION_MISMATCH")
+            if str(ev.get("campaign_id", "")) != campaign_id:
+                out["content_failures"].append("EVAL_CAMPAIGN_MISMATCH")
+            if ev.get("prereg_frozen_before_outcomes") is not True:
+                out["content_failures"].append("EVAL_FROZEN_FLAG")
+            if not str(ev.get("prereg_sha256", "")).strip():
+                out["content_failures"].append("EVAL_PREREG_SHA")
+        pr = _load_json("fclr_volfwd_prereg_")
+        if pr is None:
+            out["content_failures"].append("PREREG_JSON_UNREADABLE")
+        else:
+            if str(pr.get("session_id", "")) != latest_sid:
+                out["content_failures"].append("PREREG_SESSION_MISMATCH")
+            if pr.get("frozen_before_outcomes") is not True:
+                out["content_failures"].append("PREREG_FROZEN_FLAG")
+            if pr.get("outcome_data_inspected_before_freeze") is not False:
+                out["content_failures"].append("PREREG_OUTCOME_FLAG")
+        rc = _load_json("fclr_volfwd_recompute_")
+        if rc is None:
+            out["content_failures"].append("RECOMPUTE_JSON_UNREADABLE")
+        else:
+            if str(rc.get("session_id", "")) != latest_sid:
+                out["content_failures"].append("RECOMPUTE_SESSION_MISMATCH")
+            if rc.get("all_checks_match") is not True:
+                out["content_failures"].append("RECOMPUTE_NOT_MATCHED")
+    out["pass"] = (
+        not out["missing_required_artifacts"]
+        and not out["empty_required_artifacts"]
+        and not out["content_failures"]
+        and out["has_trigger_check"]
+        and out["has_evidence_audit_alias"]
+    )
+    return out
 
 def _vol_broad_state(handoff_text: str, latest_sid: str | None,
                      latest_files: list[str],
@@ -6110,6 +6303,7 @@ def check(repo: Path = REPO) -> dict:
         "program_closure_synthesis": None,
         "next_source_discovery_02": None,
         "vol_backfill": None,
+        "vol_fwd": None,
         "vol_broad": None,
         "vol_corr": None,
         "vol_stress": None,
@@ -6887,6 +7081,42 @@ def check(repo: Path = REPO) -> dict:
                 if not vbf["has_evidence_audit_alias"]:
                     payload["failures"].append(
                         f"VOL_BACKFILL_EVIDENCE_AUDIT_ALIAS_MISSING:{latest_sid}"
+                    )
+
+            # FCLR-VOL-FWD-01: sequential forward accrual supersedes the
+            # VOL-BACKFILL binder. After a forward look starts, require the
+            # backfill manifest + frontier recompute + outcome-blind prereg +
+            # heavy forward evaluation + independent recompute + evidence
+            # audit + alias + trigger check, content-bound to the latest
+            # session/campaign, in ONE fresh session with no zero-byte
+            # placeholders. Pre-start grandfather is time-boxed.
+            vf = _vol_fwd_state(
+                text, latest_sid, latest_info["files"], latest_sdir
+            )
+            payload["vol_fwd"] = vf
+            if vf["required"]:
+                if vf["missing_required_artifacts"]:
+                    payload["failures"].append(
+                        "VOL_FWD_ARTIFACTS_MISSING:"
+                        + ",".join(vf["missing_required_artifacts"])
+                    )
+                if vf["empty_required_artifacts"]:
+                    payload["failures"].append(
+                        "VOL_FWD_ARTIFACTS_EMPTY:"
+                        + ",".join(vf["empty_required_artifacts"])
+                    )
+                if vf["content_failures"]:
+                    payload["failures"].append(
+                        "VOL_FWD_CONTENT_INVALID:"
+                        + ",".join(vf["content_failures"])
+                    )
+                if not vf["has_trigger_check"]:
+                    payload["failures"].append(
+                        f"VOL_FWD_TRIGGER_CHECK_MISSING:{latest_sid}"
+                    )
+                if not vf["has_evidence_audit_alias"]:
+                    payload["failures"].append(
+                        f"VOL_FWD_EVIDENCE_AUDIT_ALIAS_MISSING:{latest_sid}"
                     )
 
             # FCLR-VOL-BROAD-01: after the broad-panel funding-conditioned

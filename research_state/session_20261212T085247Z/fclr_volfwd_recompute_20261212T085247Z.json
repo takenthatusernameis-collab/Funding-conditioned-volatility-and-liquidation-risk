@@ -1,0 +1,28 @@
+{
+  "all_checks_match": true,
+  "campaign_id": "FCLR-VOL-FWD-01-20261212T082446Z",
+  "experiment_id": "FCLR-VOL-FWD-01-20261212T082446Z",
+  "failed_checks": [],
+  "holm_primary_adjusted": {
+    "2026-11-FWD1:C2_vs_B1@24h": 0.731
+  },
+  "holm_secondary_adjusted": {
+    "2026-11-FWD1:C1_vs_B1@168h": 0.363,
+    "2026-11-FWD1:C1_vs_B1@24h": 0.5700000000000001,
+    "2026-11-FWD1:C1_vs_B1@6h": 1.0,
+    "2026-11-FWD1:C1_vs_B1@72h": 0.8009999999999999,
+    "2026-11-FWD1:C2_vs_B1@168h": 1.0,
+    "2026-11-FWD1:C2_vs_B1@6h": 1.0,
+    "2026-11-FWD1:C2_vs_B1@72h": 1.0,
+    "2026-11-FWD1:C2_vs_C1@168h": 1.0,
+    "2026-11-FWD1:C2_vs_C1@24h": 1.0,
+    "2026-11-FWD1:C2_vs_C1@6h": 1.0,
+    "2026-11-FWD1:C2_vs_C1@72h": 1.0
+  },
+  "n_checks": 149,
+  "recompute_kind": "independent_day_aggregate_bootstrap_reproduction",
+  "reproduces_eval": true,
+  "session_id": "session_20261212T085247Z",
+  "stat_failures": [],
+  "verdict": "NOT_SUPPORTED"
+}

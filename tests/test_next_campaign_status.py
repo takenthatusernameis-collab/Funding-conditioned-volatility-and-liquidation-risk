@@ -96,11 +96,21 @@ class TestNextCampaignStatus(unittest.TestCase):
         # months must report funding_available=True. Supersedes the stale
         # pre-backfill pin "2024-01 has no funding".
         windows = {w["month"]: w for w in self.mod.ready_windows()}
-        for m in ("2024-01", "2024-02", "2024-03"):
+        for m in ("2024-01", "2024-02"):
             self.assertTrue(windows[m]["funding_available"],
                             f"{m} funding backfilled but not detected")
             self.assertFalse(windows[m]["inside_tested_window"],
                              f"{m} wrongly marked inside a tested window")
+        # 2024-03 was consumed as a disjoint test cell by FCLR-VOL-BACKFILL-01
+        # (executed NOT_SUPPORTED, session_20261211T205004Z) and must now be
+        # marked inside a tested window -- never re-proposed as fresh.
+        m = "2024-03"
+        self.assertTrue(windows[m]["funding_available"],
+                        f"{m} funding backfilled but not detected")
+        self.assertTrue(windows[m]["inside_tested_window"],
+                        f"{m} executed but wrongly marked untested")
+        self.assertIn("VOL-BACKFILL", windows[m]["tested_by"] or "",
+                      f"{m} lacks VOL-BACKFILL attribution: {windows[m]}")
 
     def test_2026q1q2_window_marked_tested(self):
         """The FCLR-FWD-VOL-2025Q1Q2-CROSS test months must not be re-proposed."""
@@ -113,20 +123,22 @@ class TestNextCampaignStatus(unittest.TestCase):
                              "FCLR-FWD-VOL-2025Q1Q2-CROSS (NOT_REPLICATED)")
 
     def test_backfilled_contiguous_run_is_feasible_for_full_design(self):
-        """Post-backfill certified state: the 2024-01..2024-05 contiguous run
-        (152 days >= 127-day minimum) is feasible after Step-A backfilled the
-        2024-01..03 funding months; the isolated 2025-01 run (31 days) is not.
-        Supersedes the pre-backfill pin that no ready run was feasible."""
+        """Post-execution certified state (FCLR-VOL-BACKFILL-01 complete):
+        2024-03/04/05 and 2025-01 were consumed as disjoint test cells and
+        2026-11 by forward look 1, so they are inside TESTED_WINDOWS and no
+        ready contiguous run is feasible any longer; only the 2024-01..02
+        train-history months remain untested (60d < 127d minimum, and they
+        lack 2023 train history). Supersedes the post-backfill pin that the
+        2024-01..05 run was feasible for the then-active campaign."""
         feas = self.mod.design_feasible_months(self.mod.ready_windows())
-        self.assertTrue(feas["any_feasible"],
-                        f"backfilled 2024 run not called feasible: {feas['runs']}")
+        self.assertFalse(feas["any_feasible"],
+                         f"consumed run wrongly called feasible: {feas['runs']}")
         by_months = {tuple(r["months"]): r for r in feas["runs"]}
-        run = by_months[("2024-01", "2024-02", "2024-03", "2024-04", "2024-05")]
-        self.assertTrue(run["feasible"])
-        self.assertEqual(run["span_days"], 152)
-        self.assertGreaterEqual(run["span_days"], feas["min_design_days"])
-        lone = by_months[("2025-01",)]
-        self.assertFalse(lone["feasible"])
+        run = by_months[("2024-01", "2024-02")]
+        self.assertFalse(run["feasible"])
+        self.assertEqual(run["span_days"], 60)
+        self.assertLess(run["span_days"], feas["min_design_days"])
+        self.assertNotIn(("2025-01",), by_months)
 
     def test_feasibility_logic_detects_a_long_run(self):
         """Guard the feasibility rule itself with a synthetic contiguous run."""
@@ -156,12 +168,18 @@ class TestNextCampaignStatus(unittest.TestCase):
             self.assertNotIn(m, feasible,
                              f"{m} executed but re-proposed as feasible: {feasible}")
         self.assertGreaterEqual(frontier["n_feasible"], 0)
-        # Post-backfill certified state: the four untested disjoint cells the
-        # VOL-BACKFILL campaign executes are feasible (n=4 >= 3); executed
-        # months above must still never appear here.
-        self.assertTrue(frontier["campaign_feasible"])
-        self.assertEqual({b["month"] for b in frontier["feasible_blocks"]},
-                         {"2024-03", "2024-04", "2024-05", "2025-01"})
+        # Post-execution certified state (FCLR-VOL-BACKFILL-01 complete,
+        # NOT_SUPPORTED on all four cells): the disjoint frontier is
+        # exhausted -- 2024-03/04/05 and 2025-01 are consumed and must never
+        # appear as feasible again. Fresh evidence accrues only via the
+        # VOL-FWD forward looks (2026-11 consumed by look 1).
+        self.assertFalse(frontier["campaign_feasible"])
+        self.assertEqual({b["month"] for b in frontier["feasible_blocks"]}, set())
+        for m in ("2024-03", "2024-04", "2024-05", "2025-01"):
+            self.assertTrue(windows[m]["inside_tested_window"],
+                            f"{m} VOL-BACKFILL cell wrongly marked untested")
+            self.assertIn("VOL-BACKFILL", windows[m]["tested_by"] or "",
+                          f"{m} lacks VOL-BACKFILL attribution: {windows[m]}")
 
     def test_nested_csv_layout_is_counted(self):
         """A deeper CSV nesting must not make a complete month look empty."""
@@ -221,20 +239,27 @@ class TestNextCampaignStatus(unittest.TestCase):
             )
 
     def test_campaign_status_message_distinguishes_domains(self):
-        """Post-backfill certified state: fresh 3-block work exists again in
-        the funding-conditioned-volatility domain (contiguous 2024 run +
-        four disjoint cells, executed by the VOL-BACKFILL campaign), while
-        the Hyperliquid bulk domain remains closed. The status must not
-        resurrect the pre-backfill blanket 'no feasible work anywhere'.
+        """Post-execution certified state: no feasible 3-block design remains
+        in ANY cached domain (Binance contiguous/disjoint/markfund frontiers
+        exhausted by consumed cells; Hyperliquid bulk closed). Fresh work is
+        forward accrual only (VOL-FWD looks on never-scored months), surfaced
+        via vol_fwd_campaign_status -- not via a phantom cached frontier.
+        The status must not resurrect consumed cells as feasible.
         """
         feasibility = self.mod.design_feasible_months(self.mod.ready_windows())
         disjoint = self.mod.disjoint_block_frontier(self.mod.ready_windows())
         bulk = self.mod.bulk_frontier()
-        self.assertTrue(feasibility["any_feasible"])
+        self.assertFalse(feasibility["any_feasible"])
         self.assertFalse(bulk["any_feasible"])
         self.assertFalse(bulk["any_forward_feasible"])
-        self.assertTrue(disjoint["campaign_feasible"])
-        self.assertGreaterEqual(disjoint["n_feasible"], 3)
+        self.assertFalse(disjoint["campaign_feasible"])
+        self.assertEqual(disjoint["n_feasible"], 0)
+        vf = self.mod.vol_fwd_campaign_status()
+        self.assertTrue(
+            str(vf["campaign_id"]).startswith("FCLR-VOL-FWD-"),
+            f"vol-fwd successor not surfaced: {vf}")
+        self.assertTrue(vf["active_heavy_work"],
+                        f"vol-fwd look must be active until executed: {vf}")
 
     def test_extended_frontier_excludes_fclr011_tested_windows(self):
         """FCLR-011 (2026-05-08..2026-08-06) + FWD-VOL-011-CONFIRM forward
@@ -297,15 +322,18 @@ class TestNextCampaignStatus(unittest.TestCase):
         mf = self.mod.markfund_frontier()
         self.assertEqual(mf["estimand"], "mark+funding-only")
         self.assertEqual(mf["min_blocks_required"], 3)
-        self.assertEqual(mf["n_individually_feasible"], 4)
-        self.assertEqual(set(mf["individually_feasible_months"]),
-                         {"2024-03", "2024-04", "2024-05", "2025-01"})
-        self.assertEqual(mf["max_mutually_non_overlapping"], 2)
-        self.assertEqual(mf["non_overlapping_selection"], ["2024-03", "2025-01"])
-        self.assertEqual(mf["n_overlapping_pairs"], 3)
+        # Post-execution certified state (VOL-BACKFILL-01 complete): the four
+        # formerly-feasible months {2024-03,2024-04,2024-05,2025-01} are
+        # consumed test cells in TESTED_WINDOWS, so zero months are
+        # individually feasible and no non-overlapping selection exists.
+        self.assertEqual(mf["n_individually_feasible"], 0)
+        self.assertEqual(set(mf["individually_feasible_months"]), set())
+        self.assertEqual(mf["max_mutually_non_overlapping"], 0)
+        self.assertEqual(mf["non_overlapping_selection"], [])
+        self.assertEqual(mf["n_overlapping_pairs"], 0)
         self.assertFalse(mf["campaign_feasible_non_overlapping"])
-        self.assertTrue(mf["any_individually_feasible"])
-        self.assertTrue(mf["any_contiguous_run_ge_min_design_days"])
+        self.assertFalse(mf["any_individually_feasible"])
+        self.assertFalse(mf["any_contiguous_run_ge_min_design_days"])
 
     def test_fclr003_sealed_test_months_not_reproposed(self):
         """FCLR-003's sealed NEGATIVE test months (2024-10/11/12) must never be
@@ -359,7 +387,7 @@ class TestNextCampaignStatus(unittest.TestCase):
 
     def test_markfund_frontier_in_json_output(self):
         """--json must expose the markfund_frontier key with the certified
-        post-backfill verdict (4 individually feasible, max 2 non-overlapping)."""
+        post-execution verdict (0 individually feasible: cells consumed)."""
         import json
         import subprocess
         import sys
@@ -371,8 +399,8 @@ class TestNextCampaignStatus(unittest.TestCase):
         data = json.loads(out)
         self.assertIn("markfund_frontier", data)
         mf = data["markfund_frontier"]
-        self.assertEqual(mf["n_individually_feasible"], 4)
-        self.assertEqual(mf["max_mutually_non_overlapping"], 2)
+        self.assertEqual(mf["n_individually_feasible"], 0)
+        self.assertEqual(mf["max_mutually_non_overlapping"], 0)
         self.assertFalse(mf["campaign_feasible_non_overlapping"])
 
 
@@ -386,7 +414,7 @@ class TestNextCampaignStatus(unittest.TestCase):
                          f"gap-tracka-03 helper reported active: {st}")
         self.assertIsNotNone(st["campaign_id"])
         self.assertTrue(
-            str(st["campaign_id"]).startswith("FCLR-VOL-BACKFILL-"),
+            str(st["campaign_id"]).startswith("FCLR-VOL-FWD-"),
             f"unexpected rank-0 campaign: {st['campaign_id']}",
         )
         # GAP start no longer parses from rank-0, so the helper falls back to
@@ -407,17 +435,24 @@ class TestNextCampaignStatus(unittest.TestCase):
         self.assertFalse(data["gap_tracka_03_campaign_status"]["active_heavy_work"])
         self.assertTrue(data["gap_tracka_03_campaign_status"]["executed"])
 
-    def test_vol_backfill_campaign_is_active_rank0(self):
+    def test_vol_fwd_campaign_is_active_rank0(self):
         # Bottleneck removal: before this helper, next_campaign_status only
         # reported "no feasible 3-block design" while rank-0 in the frontier
         # said no campaign remained -- both told sessions to stop even though
         # the gate mandated the backfill + evaluation. The status tool must
         # now surface VOL-BACKFILL as active heavy work until executed.
-        st = self.mod.vol_backfill_campaign_status()
+        # VOL-BACKFILL-01 executed NOT_SUPPORTED (terminal, COMPLETE); the
+        # active rank-0 successor is the VOL-FWD forward-accrual campaign.
+        vb = self.mod.vol_backfill_campaign_status()
+        self.assertFalse(vb["active_heavy_work"],
+                         f"executed vol-backfill wrongly active: {vb}")
+        self.assertTrue(vb["executed"], f"vol-backfill execution missing: {vb}")
+        self.assertEqual(vb["program_status"], "COMPLETE")
+        st = self.mod.vol_fwd_campaign_status()
         self.assertTrue(st["active_heavy_work"],
-                        f"vol-backfill not reported active: {st}")
+                        f"vol-fwd successor not reported active: {st}")
         self.assertTrue(
-            str(st["campaign_id"]).startswith("FCLR-VOL-BACKFILL-01-"),
+            str(st["campaign_id"]).startswith("FCLR-VOL-FWD-"),
             f"unexpected rank-0 campaign: {st['campaign_id']}",
         )
         self.assertFalse(st["executed"])
@@ -434,8 +469,12 @@ class TestNextCampaignStatus(unittest.TestCase):
         data = json.loads(out)
         self.assertIn("vol_backfill_campaign_status", data)
         vb = data["vol_backfill_campaign_status"]
-        self.assertTrue(vb["active_heavy_work"])
-        self.assertFalse(vb["executed"])
+        self.assertFalse(vb["active_heavy_work"])
+        self.assertTrue(vb["executed"])
+        self.assertIn("vol_fwd_campaign_status", data)
+        vf = data["vol_fwd_campaign_status"]
+        self.assertTrue(vf["active_heavy_work"])
+        self.assertFalse(vf["executed"])
 
 
 if __name__ == "__main__":

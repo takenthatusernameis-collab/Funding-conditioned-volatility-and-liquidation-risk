@@ -1,0 +1,72 @@
+{
+  "all_checks_match": true,
+  "artifacts": [
+    "fclr_volfwd_backfill_20261212T085247Z.py",
+    "fclr_volfwd_backfill_manifest_20261212T085247Z.json",
+    "fclr_volfwd_backfill_manifest_20261212T085247Z.md",
+    "fclr_volfwd_eval_20261212T085247Z.json",
+    "fclr_volfwd_eval_20261212T085247Z.md",
+    "fclr_volfwd_eval_20261212T085247Z.py",
+    "fclr_volfwd_frontier_recompute_20261212T085247Z.json",
+    "fclr_volfwd_frontier_recompute_20261212T085247Z.md",
+    "fclr_volfwd_frontier_recompute_20261212T085247Z.py",
+    "fclr_volfwd_premium_repair_20261212T085247Z.json",
+    "fclr_volfwd_premium_repair_20261212T085247Z.md",
+    "fclr_volfwd_premium_repair_20261212T085247Z.py",
+    "fclr_volfwd_prereg_20261212T085247Z.json",
+    "fclr_volfwd_prereg_20261212T085247Z.md",
+    "fclr_volfwd_recompute_20261212T085247Z.json",
+    "fclr_volfwd_recompute_20261212T085247Z.py"
+  ],
+  "backfill_manifest_json_sha256": "0c3b506c6f735f08f6aef89ebaf95d9ce5585c774e2c9f4bbee90e118bf1004c",
+  "backfill_manifest_md_sha256": "6d6d4b229cdfb707ca877f9e6d7ef373ceee632e833cb1a5eeafadfc99d779ed",
+  "backfill_verified": "1295/1295 (710 downloaded, 585 skipped-present-verified, 0 failed)",
+  "boot_reps": 2000,
+  "boot_seed": 20261114,
+  "campaign": "FCLR-VOL-FWD-01-20261212T082446Z",
+  "campaign_status": "READY_EXECUTE",
+  "cell_verdicts": {
+    "2026-11-FWD1": "NOT_SUPPORTED"
+  },
+  "data_integrity_incident": {
+    "all_repaired_verified": true,
+    "finding": "pre-existing premiumIndexKlines 2026-11-01..07 cells (5 syms) held price-level closes (median |close| >> 0.05); upstream zips at identical URLs hold correct premium rates; row/ts-only backfill verify had skipped them",
+    "invalid_eval_quarantined": {
+      "dir": "quarantine_invalid_eval_pre_premium_repair/",
+      "json_sha256": "b45fd2cea80f625e7300cdf52e4140180721671a6a61f2c7b546ad93ca7c5a2a",
+      "md_sha256": "d312bcd047cf7beb8dbbefc002ff4b59cd61d0789bbc0a61df9a892d6e2f94e0",
+      "reason": "C2 forecasts overflowed from corrupt premium feature (QLIKE ~1e17 driven by XRP/BTC premium ~1e3-1e5); verdict from that run is void and must not be cited"
+    },
+    "n_corrupt_or_missing": 35,
+    "note": "First eval run overflowed from corrupt premium cells and is VOID/quarantined; final eval ran on repaired source-truth inputs under the unchanged frozen prereg. No design/estimator/threshold change."
+  },
+  "eval_json_sha256": "aedf33defcb6f8ddae8d53ee71cd31c801ac49b2e870149f192db8caecbb1c43",
+  "eval_script_sha256": "499289d24b0b433e9ef8157183f4ff4f99b2e725b6ec9760e12522c6c6200307",
+  "fee_sources_read": false,
+  "frontier_recompute_json_sha256": "951217e3123247dbaaa045c72ea727b0c3739606c42d915aafc911b8f7cd68e9",
+  "frontier_recompute_py_sha256": "d3ab37004c316955985502d93995fb413a1ae345eaaec550a3375e2f890ff6a6",
+  "frozen_before_outcomes": true,
+  "gate_binder": "FCLR-VOL-FWD-01 (added this session; time-boxed grandfather; post-start sessions fail closed without this full artifact set in the latest session)",
+  "generated_utc": "2026-12-12T09:16:33Z",
+  "holdout_opened": false,
+  "n_checks": 149,
+  "outcome_data_read": false,
+  "overall_verdict": "NOT_SUPPORTED",
+  "premium_repair_json_sha256": "2d859a9d1269e9d3ee7126875ea35598821587ed1f06373591be3d83635dab44",
+  "prereg_frozen_utc": "2026-12-12T09:01:05Z",
+  "prereg_json_sha256": "b6a420bea57ca514a6420a0f45e7a2621a8d693c5689a7dd26fe7c1c2491a0fd",
+  "primary": {
+    "ci_hi": 0.04339801932102545,
+    "ci_lo": -0.09043105046955485,
+    "mean_diff": -0.014948963938644526,
+    "n": 3600,
+    "n_days": 30,
+    "p_boot": 0.731,
+    "rel_reduction_pct": 3.3438231808421426
+  },
+  "reproduces_eval": true,
+  "sequential_alpha": 0.025,
+  "sequential_look_k": 1,
+  "session": "session_20261212T085247Z",
+  "status": "FORWARD_LOOK_1_PILOT_COMPLETE"
+}

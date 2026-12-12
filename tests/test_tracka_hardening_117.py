@@ -49,6 +49,14 @@ SCRIPT_REGISTRY = {
     "class": "track_c_sealed_volatility",
     "reason": "FCLR-LIVE-ARCHIVE-07 READY-base heavy confirmatory evaluation writer (stdlib only, read-only Binance public archive cache, no network, no canonical mutation)."
   },
+  "fclr_design_power_sweep.py": {
+    "class": "prereg_utility",
+    "reason": "FCLR-DESIGN-POWER-SWEEP-01 generator (outcome-blind, stdlib-only, offline): deterministic power/MDE grid sweep of the frozen EXPANSION_ROBUSTNESS_REDO design constants from the prereg skeleton + structural coverage probe only; reads no parquet/outcome column; emits fresh dated artifact per --out-utc. Registered 2026-12-12 to close pre-existing scope-registry drift (hardening 117-129 failures)."
+  },
+  "recompute_exp_robust_redo_power.py": {
+    "class": "prereg_utility",
+    "reason": "FCLR-EXP-ROBUST-REDO prospective power/MDE recomputation (outcome-blind, stdlib-only, offline, deterministic): reads only the structural coverage probe and frozen design constants; computes power/MDE for gates A/B; never re-scores the sealed panel or touches outcome columns. Registered 2026-12-12 to close pre-existing scope-registry drift (hardening 117-129 failures)."
+  },
   "confirmatory_eval.py": {
     "class": "track_c_sealed_volatility",
     "reason": "FCLR-STARTER-001 confirmatory evaluation writer: runs C1/C2 vs B1 on sealed holdout, computes paired QLIKE diff, block bootstrap >=2000 reps, Holm correction, and emits the verdict + trigger check for the frozen Track C starter protocol."

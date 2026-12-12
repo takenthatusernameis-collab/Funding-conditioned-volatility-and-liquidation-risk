@@ -1,0 +1,69 @@
+{
+  "campaign_id": "FCLR-VOL-FWD-01-20261212T082446Z",
+  "forward_cell": {
+    "embargo": [
+      "2026-10-25",
+      "2026-10-31"
+    ],
+    "panel_end": "2026-12-07",
+    "panel_start": "2026-09-15",
+    "test": [
+      "2026-11-01",
+      "2026-11-30"
+    ],
+    "train": [
+      "2026-09-25",
+      "2026-10-24"
+    ]
+  },
+  "funding_missing": [],
+  "funding_month_complete": {
+    "2026-05": true,
+    "2026-06": true,
+    "2026-07": true,
+    "2026-08": true,
+    "2026-09": true,
+    "2026-10": true,
+    "2026-11": true
+  },
+  "generated_utc": "2026-12-12T09:00:05Z",
+  "incomplete_symbol_days": [],
+  "kinds": [
+    "markPriceKlines",
+    "premiumIndexKlines",
+    "indexPriceKlines"
+  ],
+  "method": "recursive **/*.csv via _find_kline_csv logic; row counts only; no outcomes computed or read",
+  "n_incomplete_symbol_days": 0,
+  "never_tested_before": "2026-11 test window is outside every TESTED_WINDOWS entry (latest ends 2026-10-31) and was never scored as a test window by any executed campaign",
+  "panel_and_funding_complete": true,
+  "per_symbol": {
+    "BNBUSDT": {
+      "days_expected": 84,
+      "incomplete_days": []
+    },
+    "BTCUSDT": {
+      "days_expected": 84,
+      "incomplete_days": []
+    },
+    "ETHUSDT": {
+      "days_expected": 84,
+      "incomplete_days": []
+    },
+    "SOLUSDT": {
+      "days_expected": 84,
+      "incomplete_days": []
+    },
+    "XRPUSDT": {
+      "days_expected": 84,
+      "incomplete_days": []
+    }
+  },
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "bindings": {
+    "backfill_manifest_json_sha256": "0c3b506c6f735f08f6aef89ebaf95d9ce5585c774e2c9f4bbee90e118bf1004c",
+    "backfill_manifest_md_sha256": "6d6d4b229cdfb707ca877f9e6d7ef373ceee632e833cb1a5eeafadfc99d779ed",
+    "forward_cell": {
+      "embargo": ["2026-10-25", "2026-10-31"],
+      "panel_end": "2026-12-07",
+      "panel_start": "2026-09-15",
+      "test": ["2026-11-01", "2026-11-30"],
+      "train": ["2026-09-25", "2026-10-24"]
+    },
+    "frontier_recompute_json_sha256": "951217e3123247dbaaa045c72ea727b0c3739606c42d915aafc911b8f7cd68e9",
+    "frontier_recompute_py_sha256": "d3ab37004c316955985502d93995fb413a1ae345eaaec550a3375e2f890ff6a6",
+    "symbols": ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT"]
+  },
+  "campaign_id": "FCLR-VOL-FWD-01-20261212T082446Z",
+  "design": {
+    "accrual_protocol": "Forward looks accrue monthly: look 1 = 2026-11 (this prereg, k=1); look 2 = 2026-12 (k=2, alpha=0.05/(2*3)); look 3 = 2027-01 (k=3, alpha=0.05/(3*4)). Each look gets its own outcome-blind prereg frozen before its test outcomes are computed, identical estimator/features, windows shifted by one month (train 30d + embargo 7d + test calendar month + 7d maturity buffer). After >=3 forward looks, pooled forward evidence is assessed only under a further preregistered amendment; no look may be promoted on secondary horizons/contrasts.",
+    "alpha_spending": "RESEARCH_PROMPT section 17 sequential rule alpha_k = 0.05/(k*(k+1)); look k=1 -> alpha_1 = 0.025 for the single primary test",
+    "b0_note": "B0 persistence reported as baseline only; not a contrast arm",
+    "bootstrap": {"method": "joint time-block (UTC day) resampling across symbols, paired diffs", "reps": 2000, "seed": 20261114},
+    "common_rows": "identical forecast origins across compared models per contrast; missing stays missing (no zero/forward fill)",
+    "eps": 1e-12,
+    "estimator": "corrected arm ONLY: train-only standardization + train-only smearing back-transform. Identical to FCLR-VOL-BACKFILL-01 estimator; fit_sealed forbidden for headline numbers.",
+    "gate_label_ceiling": "Single forward block (<3 claim-worthy blocks, RESEARCH_PROMPT section 14) => status ceiling FORWARD_LOOK_1_PILOT_COMPLETE; never FORECAST_GATE_PASSED or CONFIRMATORY_COMPLETE promotion from this look alone, whatever the primary result",
+    "horizons_primary": [24],
+    "horizons_secondary": [6, 72, 168],
+    "kind": "sequential forward look 1 on a never-scored calendar month (2026-11), Binance Vision 5-symbol panel",
+    "materiality_floor_rel_qlike_pct": 2.0,
+    "model_features": {
+      "B0": ["log_rv24h"],
+      "B1": ["log_rv1h", "log_rv24h", "log_rv168h"],
+      "C1": ["log_rv1h", "log_rv24h", "log_rv168h", "signed_funding", "abs_fund_pct"],
+      "C2": ["log_rv1h", "log_rv24h", "log_rv168h", "signed_funding", "abs_fund_pct", "premium", "ema_dist"]
+    },
+    "panels": "one panel; panel_start=train_start-10d; panel_end=test_end+7d at 23:00 inclusive (target maturity for 168h secondary)",
+    "primary_contrast": "C2 vs B1 paired QLIKE at 24h (single primary test)",
+    "primary_family": "1 test; Holm trivial; judged at sequential alpha_1=0.025",
+    "reporting": "per-symbol breakdowns, leave-one-instrument-out for primary, B0/B1/C1/C2 OOS metrics, absolute+relative QLIKE diffs, bootstrap CIs; secondaries descriptive only",
+    "secondary_family": "{C1 vs B1, C2 vs C1} x horizons {6h,24h,72h,168h} Holm within family; never promoted over primary",
+    "targets": "rolling(h).sum().shift(-h) on squared hourly log returns of mark price, per horizon h",
+    "train_note": "Train/embargo windows (2026-09-25..2026-10-31) overlap windows scored by earlier campaigns as TRAIN/test history; that is legitimate history for a forward-origin test whose TEST month (2026-11) was never scored. No 2026-11 outcome was computed before this freeze.",
+    "verdict": {
+      "INCONCLUSIVE": "lineage/coverage failure (duplicate keys, embargo != 7d, empty primary frame)",
+      "NOT_SUPPORTED": "complete data but SUPPORTED_FORWARD_PILOT criteria not met",
+      "SUPPORTED_FORWARD_PILOT": "rel_reduction_pct>=2 AND bootstrap 95% CI upper<0 AND p_boot<0.025 (alpha_1)"
+    }
+  },
+  "experiment_id": "FCLR-VOL-FWD-01-20261212T082446Z",
+  "frozen_before_outcomes": true,
+  "frozen_utc": "2026-12-12T09:01:05Z",
+  "notes": "Frozen before computing any 2026-11 test-month outcome. Coverage/backfill/frontier steps read file existence, row counts and timestamps only. Bootstrap seed 20261114 frozen here. No parquet emitted (JSON/MD only).",
+  "outcome_data_inspected_before_freeze": false,
+  "session_id": "session_20261212T085247Z",
+  "status": "FROZEN_PRE_OUTCOMES"
+}

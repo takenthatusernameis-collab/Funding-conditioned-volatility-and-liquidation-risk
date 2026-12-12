@@ -1,0 +1,760 @@
+{
+ "campaign_id": "FCLR-VOL-FWD-01-20261212T082446Z",
+ "session": "session_20261212T085247Z",
+ "started_utc": "2026-12-12T09:11:25Z",
+ "finished_utc": "2026-12-12T09:11:39Z",
+ "finding": "pre-existing premiumIndexKlines 2026-11-01..07 cells (5 syms) held price-level closes (median |close| >> 0.05); upstream zips at identical URLs hold correct premium rates; row/ts-only backfill verify had skipped them",
+ "invalid_eval_quarantined": {
+  "json_sha256": "b45fd2cea80f625e7300cdf52e4140180721671a6a61f2c7b546ad93ca7c5a2a",
+  "md_sha256": "d312bcd047cf7beb8dbbefc002ff4b59cd61d0789bbc0a61df9a892d6e2f94e0",
+  "dir": "quarantine_invalid_eval_pre_premium_repair/",
+  "reason": "C2 forecasts overflowed from corrupt premium feature (QLIKE ~1e17 driven by XRP/BTC premium ~1e3-1e5); verdict from that run is void and must not be cited"
+ },
+ "scan": {
+  "premium_cells_scanned": 420,
+  "mark_nonpos": 0,
+  "index_nonpos": 0
+ },
+ "n_corrupt_or_missing": 35,
+ "corrupt_cells": [
+  {
+   "symbol": "BTCUSDT",
+   "date": "2026-11-01",
+   "reason": "median_abs_close=77901.76156159499",
+   "csv_sha256": "16a3bf2d83db95e7407d631b76284e80f80ef9cd6899116c496d53c62981cc0b",
+   "csv_bytes": 2586,
+   "zip_sha256": "e0b25c1bbc4c9224b0325fb00bfdb1b70d9a9f72a58414449b1cd3707bf16163",
+   "zip_bytes": 844,
+   "rel_path": "research_state/data_cache/BTCUSDT_2026_11/premiumIndexKlines-2026-11-01/BTCUSDT-1h-2026-11-01.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "date": "2026-11-02",
+   "reason": "median_abs_close=77888.88313406",
+   "csv_sha256": "97e5133b8eff556b9126c6cab32f5c0a62e4fd1d86c2d9cb3c84aa7950f7ab8b",
+   "csv_bytes": 2586,
+   "zip_sha256": "009eceec976b29504616095ea3a3ade2322af4b7c5e88d2ff595253839420971",
+   "zip_bytes": 858,
+   "rel_path": "research_state/data_cache/BTCUSDT_2026_11/premiumIndexKlines-2026-11-02/BTCUSDT-1h-2026-11-02.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "date": "2026-11-03",
+   "reason": "median_abs_close=77242.111712895",
+   "csv_sha256": "b699ec50f92a1b24562dc4dfd4e35a3f37fd60323549ae0761b9108a7db4afee",
+   "csv_bytes": 2586,
+   "zip_sha256": "0417b177e33c51b64d5ac1353de736196efe4a48f4ef95372c76cbd9c8186ffb",
+   "zip_bytes": 846,
+   "rel_path": "research_state/data_cache/BTCUSDT_2026_11/premiumIndexKlines-2026-11-03/BTCUSDT-1h-2026-11-03.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "date": "2026-11-04",
+   "reason": "median_abs_close=78465.54193778001",
+   "csv_sha256": "d67519af52a7bcb348e5da09a8736656477a8cd562277516151446e80bdf3665",
+   "csv_bytes": 2586,
+   "zip_sha256": "bde4bf65c691d59f9749fdda287fbe5ec22748039d1cf09b53bed53a4f789608",
+   "zip_bytes": 855,
+   "rel_path": "research_state/data_cache/BTCUSDT_2026_11/premiumIndexKlines-2026-11-04/BTCUSDT-1h-2026-11-04.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "date": "2026-11-05",
+   "reason": "median_abs_close=79968.4",
+   "csv_sha256": "599dc3f7ad9f202ddb3be44e879ab3d26c3231d7fbf73cd7c6e74cb571453980",
+   "csv_bytes": 2586,
+   "zip_sha256": "2c38598330782d847d57fa81ab2a3e460428a7bac1da940878431c01b927fd8c",
+   "zip_bytes": 850,
+   "rel_path": "research_state/data_cache/BTCUSDT_2026_11/premiumIndexKlines-2026-11-05/BTCUSDT-1h-2026-11-05.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "date": "2026-11-06",
+   "reason": "median_abs_close=75866.886757245",
+   "csv_sha256": "fd28ea22e062451e66b9abbaaac5eb08cd7af03fd5927ea038ac699be07fd3e8",
+   "csv_bytes": 2586,
+   "zip_sha256": "21917b4f80788fced003ba67f231c271a0564b0ab98577808ea6f1f3a948017f",
+   "zip_bytes": 852,
+   "rel_path": "research_state/data_cache/BTCUSDT_2026_11/premiumIndexKlines-2026-11-06/BTCUSDT-1h-2026-11-06.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "date": "2026-11-07",
+   "reason": "median_abs_close=75868.926765365",
+   "csv_sha256": "bb22c0abf9982beaa4d296fe0127a4fe6229983633ece6c2e7fa4512deec9c92",
+   "csv_bytes": 2586,
+   "zip_sha256": "afbc19673e6b94cbd2747f11ecec99b3a3efae4fa29795d578e868f881ac6747",
+   "zip_bytes": 828,
+   "rel_path": "research_state/data_cache/BTCUSDT_2026_11/premiumIndexKlines-2026-11-07/BTCUSDT-1h-2026-11-07.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "date": "2026-11-01",
+   "reason": "median_abs_close=2267.165",
+   "csv_sha256": "ece1b9cc3dd2727529fa7867cf820991e1fb4d18e3370ff8706539e079d9eff5",
+   "csv_bytes": 2490,
+   "zip_sha256": "0ca50b4892f393427d435bdcf4f022c6ea76969cce2cf487975d571a330dd4d3",
+   "zip_bytes": 844,
+   "rel_path": "research_state/data_cache/ETHUSDT_2026_11/premiumIndexKlines-2026-11-01/ETHUSDT-1h-2026-11-01.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "date": "2026-11-02",
+   "reason": "median_abs_close=2284.6989031000003",
+   "csv_sha256": "631908de20ea0bd898fff04094fff3b81c957d6556e164d5ccbf2dd7be529744",
+   "csv_bytes": 2490,
+   "zip_sha256": "ca5d92e5ed442d8e6dd81701c7e2365ba0f6e82280e028e3d2802bc94f382ba1",
+   "zip_bytes": 862,
+   "rel_path": "research_state/data_cache/ETHUSDT_2026_11/premiumIndexKlines-2026-11-02/ETHUSDT-1h-2026-11-02.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "date": "2026-11-03",
+   "reason": "median_abs_close=2272.547670545",
+   "csv_sha256": "a0e5073e4ff776d54a1db2aaae1e28ce0e3411b710cacf389d518268663398e8",
+   "csv_bytes": 2490,
+   "zip_sha256": "9b3528eac3cf91345db837154fedb570286b8e281f51eb497e5bc2a849d6396e",
+   "zip_bytes": 852,
+   "rel_path": "research_state/data_cache/ETHUSDT_2026_11/premiumIndexKlines-2026-11-03/ETHUSDT-1h-2026-11-03.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "date": "2026-11-04",
+   "reason": "median_abs_close=2325.0203449600003",
+   "csv_sha256": "831b06de453246e0f93200bd1d5f14fdafaa1e3424fcb1ebddc381b052a2630b",
+   "csv_bytes": 2490,
+   "zip_sha256": "9a4d7ddc079bbabe59cd783973491bfab227b54c85911ba82a71aefbe0dc56d0",
+   "zip_bytes": 858,
+   "rel_path": "research_state/data_cache/ETHUSDT_2026_11/premiumIndexKlines-2026-11-04/ETHUSDT-1h-2026-11-04.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "date": "2026-11-05",
+   "reason": "median_abs_close=2404.2122081899997",
+   "csv_sha256": "d25362acc520dd070b35f0c646883fec50ce6855878e47b6093fa42f30b0ea08",
+   "csv_bytes": 2490,
+   "zip_sha256": "dccef35c4c7e5eb2bfc063cf57f3bc61ecc01b221dc277fb1f671a2dfd6a8c95",
+   "zip_bytes": 858,
+   "rel_path": "research_state/data_cache/ETHUSDT_2026_11/premiumIndexKlines-2026-11-05/ETHUSDT-1h-2026-11-05.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "date": "2026-11-06",
+   "reason": "median_abs_close=2235.303965115",
+   "csv_sha256": "b44fde41f9353ab0212ecc5565ac5f992b8be0b92b324b35c2b1a05cdd7fbf18",
+   "csv_bytes": 2490,
+   "zip_sha256": "52e14bd9c8ca42b08f3ea34a84eb4c9b092a7c47ea05a9dc658abfd6c1384e0b",
+   "zip_bytes": 851,
+   "rel_path": "research_state/data_cache/ETHUSDT_2026_11/premiumIndexKlines-2026-11-06/ETHUSDT-1h-2026-11-06.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "date": "2026-11-07",
+   "reason": "median_abs_close=2243.6099999999997",
+   "csv_sha256": "8f60177ba5888777ebf391306fa5f8ed4114f7f870e3270c0c74a5f19b74021e",
+   "csv_bytes": 2490,
+   "zip_sha256": "ebc84c7e524ae452ecf6bd9aa4926c2d0a077ef8878eb362d9d1b6fa218c22af",
+   "zip_bytes": 837,
+   "rel_path": "research_state/data_cache/ETHUSDT_2026_11/premiumIndexKlines-2026-11-07/ETHUSDT-1h-2026-11-07.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "date": "2026-11-01",
+   "reason": "median_abs_close=709.5699999999999",
+   "csv_sha256": "6fa6de93d9c60bb3f6f307ad4c66081c756a8bccb60b3f4cfaac170a49c62f2d",
+   "csv_bytes": 2394,
+   "zip_sha256": "f39c461560e6060a2ef30a15b1cd1c159ab722901823266296be7784b83f0ba6",
+   "zip_bytes": 848,
+   "rel_path": "research_state/data_cache/BNBUSDT_2026_11/premiumIndexKlines-2026-11-01/BNBUSDT-1h-2026-11-01.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "date": "2026-11-02",
+   "reason": "median_abs_close=705.0591495250001",
+   "csv_sha256": "847e9710f5b35babbed4cd75cc7455f328b41d53a2084870d268a9aaaa028979",
+   "csv_bytes": 2394,
+   "zip_sha256": "1c47a6a1f5f1dfb580e8a91cb4aa68131ee9b2135fbf34a4f40d66e35de0c334",
+   "zip_bytes": 847,
+   "rel_path": "research_state/data_cache/BNBUSDT_2026_11/premiumIndexKlines-2026-11-02/BNBUSDT-1h-2026-11-02.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "date": "2026-11-03",
+   "reason": "median_abs_close=698.395",
+   "csv_sha256": "7769079db2cf5bf3b92fa700c19839dde5bec004d82aa36bd4cca379eecda5e5",
+   "csv_bytes": 2394,
+   "zip_sha256": "5a52c9ef9ea69fbbef8c3913bc5d792d5f5d35307f9b1bd63b8e9d4aa3f237ee",
+   "zip_bytes": 851,
+   "rel_path": "research_state/data_cache/BNBUSDT_2026_11/premiumIndexKlines-2026-11-03/BNBUSDT-1h-2026-11-03.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "date": "2026-11-04",
+   "reason": "median_abs_close=703.48395295",
+   "csv_sha256": "398d01fe5d24b2098389dcada0e4c8553aa0890204962ac135fe4193d527cccf",
+   "csv_bytes": 2394,
+   "zip_sha256": "ccc67c99bd2636deb8ad16df39ddeec3bc25629cfec2659f53db60eee6f921e7",
+   "zip_bytes": 843,
+   "rel_path": "research_state/data_cache/BNBUSDT_2026_11/premiumIndexKlines-2026-11-04/BNBUSDT-1h-2026-11-04.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "date": "2026-11-05",
+   "reason": "median_abs_close=712.49401187",
+   "csv_sha256": "bf6e7c36965086e6b3da711c807f918f980bbc7b88f5dd7782366233fc6b163e",
+   "csv_bytes": 2394,
+   "zip_sha256": "b3d01128281bbd67a12c7192b49a7e8d13d61f7567ef3a3a0931f6bac5843cbe",
+   "zip_bytes": 843,
+   "rel_path": "research_state/data_cache/BNBUSDT_2026_11/premiumIndexKlines-2026-11-05/BNBUSDT-1h-2026-11-05.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "date": "2026-11-06",
+   "reason": "median_abs_close=694.660266665",
+   "csv_sha256": "d7dcf37fd46c5d93b01cfbae75733daabb902fe0fa870a33d04354fedd4177e9",
+   "csv_bytes": 2394,
+   "zip_sha256": "dea21afa3b6fc244668732ef00a53a0ce29068607793d7e5e8b4fa693b9baebf",
+   "zip_bytes": 852,
+   "rel_path": "research_state/data_cache/BNBUSDT_2026_11/premiumIndexKlines-2026-11-06/BNBUSDT-1h-2026-11-06.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "date": "2026-11-07",
+   "reason": "median_abs_close=695.416978825",
+   "csv_sha256": "ba0acb497bcc26733bbaba3d695253b651aede2b677b4b7408781b708c1e31ad",
+   "csv_bytes": 2394,
+   "zip_sha256": "e787e1cb9d4c82ba41643108346a284f774fc2a09593dd3d01256707be047c9b",
+   "zip_bytes": 833,
+   "rel_path": "research_state/data_cache/BNBUSDT_2026_11/premiumIndexKlines-2026-11-07/BNBUSDT-1h-2026-11-07.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "date": "2026-11-01",
+   "reason": "median_abs_close=95.12321417",
+   "csv_sha256": "41ab37e465649e4311e397f24832e28a97c73854183650b904c59590d8e0d96e",
+   "csv_bytes": 2298,
+   "zip_sha256": "421cba30a4d34a9c97f96402340375146b2731a2787d1365f39881acb846a1e4",
+   "zip_bytes": 838,
+   "rel_path": "research_state/data_cache/SOLUSDT_2026_11/premiumIndexKlines-2026-11-01/SOLUSDT-1h-2026-11-01.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "date": "2026-11-02",
+   "reason": "median_abs_close=94.13252768500001",
+   "csv_sha256": "1749a061e360638010cdcab0e510b613716228a47d349631e8e4d5f63fdaabd6",
+   "csv_bytes": 2298,
+   "zip_sha256": "9da45335536af1cdfde5fe2bfdc26e8b5de6c7891e3372377778a35aae6a8ce1",
+   "zip_bytes": 851,
+   "rel_path": "research_state/data_cache/SOLUSDT_2026_11/premiumIndexKlines-2026-11-02/SOLUSDT-1h-2026-11-02.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "date": "2026-11-03",
+   "reason": "median_abs_close=92.660263775",
+   "csv_sha256": "9da79b569b2865e343df59e41129bc2a9090b4a422156c1f49b7e14b2249a5d5",
+   "csv_bytes": 2298,
+   "zip_sha256": "8566d62a33c96ad7944e555e08c1216aa8ffe1093facf3aa33d982445571cae8",
+   "zip_bytes": 840,
+   "rel_path": "research_state/data_cache/SOLUSDT_2026_11/premiumIndexKlines-2026-11-03/SOLUSDT-1h-2026-11-03.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "date": "2026-11-04",
+   "reason": "median_abs_close=93.43209268000001",
+   "csv_sha256": "2762e59582e7a0838cadbde292154b005ae18b577625b7a20fc9b9cd8ba2dd0c",
+   "csv_bytes": 2298,
+   "zip_sha256": "6f67cb7a67d75ab0bd1579a0131a29e30196ed979037a1bc8127ddc9a37d5f7f",
+   "zip_bytes": 850,
+   "rel_path": "research_state/data_cache/SOLUSDT_2026_11/premiumIndexKlines-2026-11-04/SOLUSDT-1h-2026-11-04.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "date": "2026-11-05",
+   "reason": "median_abs_close=95.531416815",
+   "csv_sha256": "6e963afd752f3543f75f3c637155549f1a195985aa978b17fabdbb180727ed72",
+   "csv_bytes": 2298,
+   "zip_sha256": "b3688dc5bf01c91c2505e057de3c43d0f7ec707973e9fdac5d926748092b971b",
+   "zip_bytes": 831,
+   "rel_path": "research_state/data_cache/SOLUSDT_2026_11/premiumIndexKlines-2026-11-05/SOLUSDT-1h-2026-11-05.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "date": "2026-11-06",
+   "reason": "median_abs_close=90.11810510000001",
+   "csv_sha256": "4cf9569029542aeae7a879fbfc424ff566d8dcf4be0bd902edb9b845b0d5df9f",
+   "csv_bytes": 2298,
+   "zip_sha256": "0c649c6c84bac0b76b322cc93bec1470a8b4710a7fb5d6843896fa1819197ddc",
+   "zip_bytes": 845,
+   "rel_path": "research_state/data_cache/SOLUSDT_2026_11/premiumIndexKlines-2026-11-06/SOLUSDT-1h-2026-11-06.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "date": "2026-11-07",
+   "reason": "median_abs_close=89.935",
+   "csv_sha256": "9a323a9605afb4f0590a436c595849ea7cff618252e12ad2a6f72ffeafa0c9d8",
+   "csv_bytes": 2298,
+   "zip_sha256": "28df14aba1d539d79facd767c18edeee7042d1a66417e7b6d87d91a79ab42e97",
+   "zip_bytes": 835,
+   "rel_path": "research_state/data_cache/SOLUSDT_2026_11/premiumIndexKlines-2026-11-07/SOLUSDT-1h-2026-11-07.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "date": "2026-11-01",
+   "reason": "median_abs_close=1.250684565",
+   "csv_sha256": "15d7314a4703e3bdbeb6c6da61f75705cee01b6c324157d798970da30bfe14d3",
+   "csv_bytes": 2202,
+   "zip_sha256": "0977a6ea28053593a86732f981b5eeb1fbf25e974531f7c15d25652a074ddc36",
+   "zip_bytes": 816,
+   "rel_path": "research_state/data_cache/XRPUSDT_2026_11/premiumIndexKlines-2026-11-01/XRPUSDT-1h-2026-11-01.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "date": "2026-11-02",
+   "reason": "median_abs_close=1.2504490700000002",
+   "csv_sha256": "094c7b4de1c42946a3242bbdbe76fe4285333202c620ce641253c965662f120b",
+   "csv_bytes": 2202,
+   "zip_sha256": "1870a43368125a4a952c762881a59202d4039ba8d71863fbdf4cce7606aace92",
+   "zip_bytes": 835,
+   "rel_path": "research_state/data_cache/XRPUSDT_2026_11/premiumIndexKlines-2026-11-02/XRPUSDT-1h-2026-11-02.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "date": "2026-11-03",
+   "reason": "median_abs_close=1.2675326349999998",
+   "csv_sha256": "f7ca3e3c8f11909871d9d348a007b556113e80dc2c458c4b484697c720bbe4a6",
+   "csv_bytes": 2202,
+   "zip_sha256": "b4a778f3db530f5c862a64d2449b030924fcce67c3433b5b534c417bf9d34fe5",
+   "zip_bytes": 824,
+   "rel_path": "research_state/data_cache/XRPUSDT_2026_11/premiumIndexKlines-2026-11-03/XRPUSDT-1h-2026-11-03.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "date": "2026-11-04",
+   "reason": "median_abs_close=1.285882015",
+   "csv_sha256": "3585812d59d9705867b9c9f6732ad489f14a769f246c72455aacee08e438c287",
+   "csv_bytes": 2202,
+   "zip_sha256": "2469fb105004d67086a4b18e9cc0fc4163876220c1edf2e505b7d03e96e713a4",
+   "zip_bytes": 835,
+   "rel_path": "research_state/data_cache/XRPUSDT_2026_11/premiumIndexKlines-2026-11-04/XRPUSDT-1h-2026-11-04.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "date": "2026-11-05",
+   "reason": "median_abs_close=1.30575",
+   "csv_sha256": "132115bd3cd78c5c7973b985610bc4e7b650fade9a48e245475783614fc70fa1",
+   "csv_bytes": 2202,
+   "zip_sha256": "7917259c61d32140465416bb41a5339737538e0e58055cddeb99ad1060d94300",
+   "zip_bytes": 832,
+   "rel_path": "research_state/data_cache/XRPUSDT_2026_11/premiumIndexKlines-2026-11-05/XRPUSDT-1h-2026-11-05.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "date": "2026-11-06",
+   "reason": "median_abs_close=1.188133905",
+   "csv_sha256": "2d8bc285d30694e77c11a85628c18a2d528f5dc12eebc58afc5cef638af0a51f",
+   "csv_bytes": 2202,
+   "zip_sha256": "b07a4375694b07aa39a538b4cd04d452788ae576b00f03e98e6410ad9ed0ca06",
+   "zip_bytes": 829,
+   "rel_path": "research_state/data_cache/XRPUSDT_2026_11/premiumIndexKlines-2026-11-06/XRPUSDT-1h-2026-11-06.csv",
+   "action": "QUARANTINED"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "date": "2026-11-07",
+   "reason": "median_abs_close=1.163394005",
+   "csv_sha256": "0221a07ca506f17662dc7800668ded1df715293486889166a80e10bc9e001238",
+   "csv_bytes": 2202,
+   "zip_sha256": "aa09dc4e96f59cce0d82b823f1692889aa79a4f7b35450d3a380c4633912176c",
+   "zip_bytes": 844,
+   "rel_path": "research_state/data_cache/XRPUSDT_2026_11/premiumIndexKlines-2026-11-07/XRPUSDT-1h-2026-11-07.csv",
+   "action": "QUARANTINED"
+  }
+ ],
+ "repairs": [
+  {
+   "symbol": "BTCUSDT",
+   "date": "2026-11-01",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/BTCUSDT/1h/BTCUSDT-1h-2026-11-01.zip",
+   "rows": 24,
+   "median_abs_close": 0.0003812,
+   "zip_sha256": "e0b25c1bbc4c9224b0325fb00bfdb1b70d9a9f72a58414449b1cd3707bf16163",
+   "csv_sha256": "065c64ae47b03acbf5c7839a15e8cf181c137297c80709566194360450cce0ff"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "date": "2026-11-02",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/BTCUSDT/1h/BTCUSDT-1h-2026-11-02.zip",
+   "rows": 24,
+   "median_abs_close": 0.000380525,
+   "zip_sha256": "009eceec976b29504616095ea3a3ade2322af4b7c5e88d2ff595253839420971",
+   "csv_sha256": "d4a1e379e293934b17cd1faa8076abab02ae719e98e88dfb158f06d63e71a70d"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "date": "2026-11-03",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/BTCUSDT/1h/BTCUSDT-1h-2026-11-03.zip",
+   "rows": 24,
+   "median_abs_close": 0.000330825,
+   "zip_sha256": "0417b177e33c51b64d5ac1353de736196efe4a48f4ef95372c76cbd9c8186ffb",
+   "csv_sha256": "2a52cccdd1142867def552730230dab7f889fc2a9a3c69a04c36eb4b9b790cdc"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "date": "2026-11-04",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/BTCUSDT/1h/BTCUSDT-1h-2026-11-04.zip",
+   "rows": 24,
+   "median_abs_close": 0.00040124,
+   "zip_sha256": "bde4bf65c691d59f9749fdda287fbe5ec22748039d1cf09b53bed53a4f789608",
+   "csv_sha256": "109d08cd41a42e35b73b15ef1c695b57ba507683569b167b7197cfbd04395678"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "date": "2026-11-05",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/BTCUSDT/1h/BTCUSDT-1h-2026-11-05.zip",
+   "rows": 24,
+   "median_abs_close": 0.00035095,
+   "zip_sha256": "2c38598330782d847d57fa81ab2a3e460428a7bac1da940878431c01b927fd8c",
+   "csv_sha256": "7b3657e7cb81e2f0b7e60ea071825503da7cf9d26a943975da12296460daca9d"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "date": "2026-11-06",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/BTCUSDT/1h/BTCUSDT-1h-2026-11-06.zip",
+   "rows": 24,
+   "median_abs_close": 0.00039034,
+   "zip_sha256": "21917b4f80788fced003ba67f231c271a0564b0ab98577808ea6f1f3a948017f",
+   "csv_sha256": "2c671d6a026db21eaad947e1c9a2913207e5fbde3c1eeb4c33b89a83f886db08"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "date": "2026-11-07",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/BTCUSDT/1h/BTCUSDT-1h-2026-11-07.zip",
+   "rows": 24,
+   "median_abs_close": 0.0004566,
+   "zip_sha256": "afbc19673e6b94cbd2747f11ecec99b3a3efae4fa29795d578e868f881ac6747",
+   "csv_sha256": "51e445283475e2be08317e6bf49528cdf9fd26c436a802c577e8f2b11c213c4a"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "date": "2026-11-01",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/ETHUSDT/1h/ETHUSDT-1h-2026-11-01.zip",
+   "rows": 24,
+   "median_abs_close": 0.00048358,
+   "zip_sha256": "0ca50b4892f393427d435bdcf4f022c6ea76969cce2cf487975d571a330dd4d3",
+   "csv_sha256": "ffb4a474b2aa070a497f2bd8cfda9c45274eeab7834e4eaf36d28726508226f1"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "date": "2026-11-02",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/ETHUSDT/1h/ETHUSDT-1h-2026-11-02.zip",
+   "rows": 24,
+   "median_abs_close": 0.00039722499999999997,
+   "zip_sha256": "ca5d92e5ed442d8e6dd81701c7e2365ba0f6e82280e028e3d2802bc94f382ba1",
+   "csv_sha256": "c058c63d29942a11c84bb6665a398e7ea8bbb3235eecee052cd41ef1655e75de"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "date": "2026-11-03",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/ETHUSDT/1h/ETHUSDT-1h-2026-11-03.zip",
+   "rows": 24,
+   "median_abs_close": 0.00042312999999999997,
+   "zip_sha256": "9b3528eac3cf91345db837154fedb570286b8e281f51eb497e5bc2a849d6396e",
+   "csv_sha256": "bfe50e032ddcd7a955c9eee3761a2b00fb49d27245e4fb9e6e5f4b82214ead71"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "date": "2026-11-04",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/ETHUSDT/1h/ETHUSDT-1h-2026-11-04.zip",
+   "rows": 24,
+   "median_abs_close": 0.000401585,
+   "zip_sha256": "9a4d7ddc079bbabe59cd783973491bfab227b54c85911ba82a71aefbe0dc56d0",
+   "csv_sha256": "ca1a2b5b436495bbcd290e6154b4978cf4981e7a425fcea628b0bec8efb470d0"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "date": "2026-11-05",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/ETHUSDT/1h/ETHUSDT-1h-2026-11-05.zip",
+   "rows": 24,
+   "median_abs_close": 0.000310575,
+   "zip_sha256": "dccef35c4c7e5eb2bfc063cf57f3bc61ecc01b221dc277fb1f671a2dfd6a8c95",
+   "csv_sha256": "78028ea17e81e11a8e711915f2a36ff4550cd73ccf9680f019f0bddc67449012"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "date": "2026-11-06",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/ETHUSDT/1h/ETHUSDT-1h-2026-11-06.zip",
+   "rows": 24,
+   "median_abs_close": 0.00042163,
+   "zip_sha256": "52e14bd9c8ca42b08f3ea34a84eb4c9b092a7c47ea05a9dc658abfd6c1384e0b",
+   "csv_sha256": "e7b4e40653b02ee73e8c171d7b07cefb6d6a07146a795a41032a1abf881dc325"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "date": "2026-11-07",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/ETHUSDT/1h/ETHUSDT-1h-2026-11-07.zip",
+   "rows": 24,
+   "median_abs_close": 0.000421595,
+   "zip_sha256": "ebc84c7e524ae452ecf6bd9aa4926c2d0a077ef8878eb362d9d1b6fa218c22af",
+   "csv_sha256": "8d7df74134047b6530db8de3785b9feeb3d041944f6443e3518aff855da7fb80"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "date": "2026-11-01",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/BNBUSDT/1h/BNBUSDT-1h-2026-11-01.zip",
+   "rows": 24,
+   "median_abs_close": 0.00053563,
+   "zip_sha256": "f39c461560e6060a2ef30a15b1cd1c159ab722901823266296be7784b83f0ba6",
+   "csv_sha256": "2182d7f0b7c8841c32462d930e8194070b2047a6ed906a9b86227674baf32dc5"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "date": "2026-11-02",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/BNBUSDT/1h/BNBUSDT-1h-2026-11-02.zip",
+   "rows": 24,
+   "median_abs_close": 0.00056073,
+   "zip_sha256": "1c47a6a1f5f1dfb580e8a91cb4aa68131ee9b2135fbf34a4f40d66e35de0c334",
+   "csv_sha256": "661516848823af8650bdc2b9537b55b2ed943819d67ac88a14f096f36e47f576"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "date": "2026-11-03",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/BNBUSDT/1h/BNBUSDT-1h-2026-11-03.zip",
+   "rows": 24,
+   "median_abs_close": 0.00052175,
+   "zip_sha256": "5a52c9ef9ea69fbbef8c3913bc5d792d5f5d35307f9b1bd63b8e9d4aa3f237ee",
+   "csv_sha256": "2f04bb9a1620d25b8b018c7f4087561a37927228c7cbf33f43b35afd755bb5a2"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "date": "2026-11-04",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/BNBUSDT/1h/BNBUSDT-1h-2026-11-04.zip",
+   "rows": 24,
+   "median_abs_close": 0.000598145,
+   "zip_sha256": "ccc67c99bd2636deb8ad16df39ddeec3bc25629cfec2659f53db60eee6f921e7",
+   "csv_sha256": "15a0404ba5a670e551cb19a7d938349d1b29e37db215e0103097d2e8bc656dce"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "date": "2026-11-05",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/BNBUSDT/1h/BNBUSDT-1h-2026-11-05.zip",
+   "rows": 24,
+   "median_abs_close": 0.00053542,
+   "zip_sha256": "b3d01128281bbd67a12c7192b49a7e8d13d61f7567ef3a3a0931f6bac5843cbe",
+   "csv_sha256": "c985a9b932b6ce8f9f0e238369daa258d9ee2cb9c0de15381cdc26a5269ab1b8"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "date": "2026-11-06",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/BNBUSDT/1h/BNBUSDT-1h-2026-11-06.zip",
+   "rows": 24,
+   "median_abs_close": 0.000554,
+   "zip_sha256": "dea21afa3b6fc244668732ef00a53a0ce29068607793d7e5e8b4fa693b9baebf",
+   "csv_sha256": "80d6ff949ba922553a08758d2f46e14b138dcfea05419b7fb64177e92af598cf"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "date": "2026-11-07",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/BNBUSDT/1h/BNBUSDT-1h-2026-11-07.zip",
+   "rows": 24,
+   "median_abs_close": 0.0005706050000000001,
+   "zip_sha256": "e787e1cb9d4c82ba41643108346a284f774fc2a09593dd3d01256707be047c9b",
+   "csv_sha256": "eee2fa5155dc08bc9432b6a863f6d7bc3b68cfac1ee98207f7d5fa9d77f7e854"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "date": "2026-11-01",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/SOLUSDT/1h/SOLUSDT-1h-2026-11-01.zip",
+   "rows": 24,
+   "median_abs_close": 0.000265445,
+   "zip_sha256": "421cba30a4d34a9c97f96402340375146b2731a2787d1365f39881acb846a1e4",
+   "csv_sha256": "3256f8b19494cddff081a65c54c9acc4a55bbf63f19c1670206a1441d118a138"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "date": "2026-11-02",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/SOLUSDT/1h/SOLUSDT-1h-2026-11-02.zip",
+   "rows": 24,
+   "median_abs_close": 0.00022654499999999998,
+   "zip_sha256": "9da45335536af1cdfde5fe2bfdc26e8b5de6c7891e3372377778a35aae6a8ce1",
+   "csv_sha256": "2fa2fef1f87247c1d827b4979a242649c15df6ffdcd2142971f551e9df42ea7c"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "date": "2026-11-03",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/SOLUSDT/1h/SOLUSDT-1h-2026-11-03.zip",
+   "rows": 24,
+   "median_abs_close": 0.000262865,
+   "zip_sha256": "8566d62a33c96ad7944e555e08c1216aa8ffe1093facf3aa33d982445571cae8",
+   "csv_sha256": "b84bee588c252898acfb9e1aaf6749fef881a7e6bf66f5dd5ed0aa456523119f"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "date": "2026-11-04",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/SOLUSDT/1h/SOLUSDT-1h-2026-11-04.zip",
+   "rows": 24,
+   "median_abs_close": 0.00024192499999999999,
+   "zip_sha256": "6f67cb7a67d75ab0bd1579a0131a29e30196ed979037a1bc8127ddc9a37d5f7f",
+   "csv_sha256": "52574e95bd38607e24924daebc2f1fbfdb3272645b8f7d997a653cad933681a9"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "date": "2026-11-05",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/SOLUSDT/1h/SOLUSDT-1h-2026-11-05.zip",
+   "rows": 24,
+   "median_abs_close": 0.000394115,
+   "zip_sha256": "b3688dc5bf01c91c2505e057de3c43d0f7ec707973e9fdac5d926748092b971b",
+   "csv_sha256": "9333b485b0c9987e49b0a6b9adfd921a9bc130a0ea290b4689c0824a71cf08dd"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "date": "2026-11-06",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/SOLUSDT/1h/SOLUSDT-1h-2026-11-06.zip",
+   "rows": 24,
+   "median_abs_close": 0.00044445,
+   "zip_sha256": "0c649c6c84bac0b76b322cc93bec1470a8b4710a7fb5d6843896fa1819197ddc",
+   "csv_sha256": "d0d32e26b6305b61e80ad7994dbbdfa4ac7c1ba7e7284fa517714db6849f0b52"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "date": "2026-11-07",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/SOLUSDT/1h/SOLUSDT-1h-2026-11-07.zip",
+   "rows": 24,
+   "median_abs_close": 0.000478555,
+   "zip_sha256": "28df14aba1d539d79facd767c18edeee7042d1a66417e7b6d87d91a79ab42e97",
+   "csv_sha256": "ab233502b44a0e0aaec0116fa1fce1b606ee6f1a15418e687c4e71ec78eb9eed"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "date": "2026-11-01",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/XRPUSDT/1h/XRPUSDT-1h-2026-11-01.zip",
+   "rows": 24,
+   "median_abs_close": 5.674e-05,
+   "zip_sha256": "0977a6ea28053593a86732f981b5eeb1fbf25e974531f7c15d25652a074ddc36",
+   "csv_sha256": "ab7f58b452e47301e159141dc2089bfc61e96673ef0319c27f189c3c0fd5f9d2"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "date": "2026-11-02",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/XRPUSDT/1h/XRPUSDT-1h-2026-11-02.zip",
+   "rows": 24,
+   "median_abs_close": 0.000136875,
+   "zip_sha256": "1870a43368125a4a952c762881a59202d4039ba8d71863fbdf4cce7606aace92",
+   "csv_sha256": "ee0ae00d4097b5753378f0ffc994698dc0b4529179c991e01c07b4290e6d43ed"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "date": "2026-11-03",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/XRPUSDT/1h/XRPUSDT-1h-2026-11-03.zip",
+   "rows": 24,
+   "median_abs_close": 0.00010202,
+   "zip_sha256": "b4a778f3db530f5c862a64d2449b030924fcce67c3433b5b534c417bf9d34fe5",
+   "csv_sha256": "b1ceb0c387bafef82a57682354550edcc150700646102e92450fc73b76ef885e"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "date": "2026-11-04",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/XRPUSDT/1h/XRPUSDT-1h-2026-11-04.zip",
+   "rows": 24,
+   "median_abs_close": 9.7285e-05,
+   "zip_sha256": "2469fb105004d67086a4b18e9cc0fc4163876220c1edf2e505b7d03e96e713a4",
+   "csv_sha256": "b84380e14bdda560c5a81abd5d5cdb3b4b51c99431abc967a54e040154e77d6c"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "date": "2026-11-05",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/XRPUSDT/1h/XRPUSDT-1h-2026-11-05.zip",
+   "rows": 24,
+   "median_abs_close": 9.085e-05,
+   "zip_sha256": "7917259c61d32140465416bb41a5339737538e0e58055cddeb99ad1060d94300",
+   "csv_sha256": "102c436b220f01242015d2eb62146ba503aa0cbc462f010fe5331443ea35a72c"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "date": "2026-11-06",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/XRPUSDT/1h/XRPUSDT-1h-2026-11-06.zip",
+   "rows": 24,
+   "median_abs_close": 0.000349245,
+   "zip_sha256": "b07a4375694b07aa39a538b4cd04d452788ae576b00f03e98e6410ad9ed0ca06",
+   "csv_sha256": "66768c3b40ca4b47e5cc115a2208f2a1c61acdfc97a25dc33f5e9acc9a540389"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "date": "2026-11-07",
+   "action": "REDOWNLOADED_VERIFIED",
+   "url": "https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/XRPUSDT/1h/XRPUSDT-1h-2026-11-07.zip",
+   "rows": 24,
+   "median_abs_close": 0.000376625,
+   "zip_sha256": "aa09dc4e96f59cce0d82b823f1692889aa79a4f7b35450d3a380c4633912176c",
+   "csv_sha256": "8e1ccfe5412bb9cd924c2d5c32b0bf8f41e564eaefc342bde0f5c95be9d13ff1"
+  }
+ ],
+ "all_repaired_verified": true,
+ "prereg_unchanged": "estimator/features/windows/verdict rule identical to frozen prereg b6a420be...; only corrupted INPUT cells replaced by source-truth at same URLs, quarantined with sha256 provenance"
+}

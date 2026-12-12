@@ -1,0 +1,10 @@
+{
+  "campaign": "FCLR-VOL-FWD-01-20261212T082446Z",
+  "checked_utc": "2026-12-12T09:16:33Z",
+  "executed_verdict": "NOT_SUPPORTED",
+  "next_required_action": "Forward look 2 on the 2026-12 block (k=2, alpha=0.05/6) under its own pre-outcome prereg once December daily/funding cells complete (execute on/after 2027-01-08 so 168h targets mature); same estimator and fclr_volfwd_ artifact family in one fresh session; do not re-score 2026-11.",
+  "reason": "2026-11 was the first never-scored Binance calendar block after every cached window through 2026-10-31 was consumed; backfill completed coverage (1295/1295), prereg froze pre-outcomes, eval+independent recompute complete (149/149, all_checks_match=true), verdict NOT_SUPPORTED at sequential alpha_1=0.025. Corrupt premium cells quarantined/repaired under unchanged prereg (see evidence audit).",
+  "session": "session_20261212T085247Z",
+  "trigger": "FORWARD_BLOCK_2026_11_AVAILABLE_AND_CONSUMED",
+  "trigger_fired": true
+}
