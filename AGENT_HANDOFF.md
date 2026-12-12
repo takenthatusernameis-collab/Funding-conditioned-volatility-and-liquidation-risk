@@ -1,8 +1,8 @@
-# AGENT HANDOFF — refreshed 2026-12-12T11:25:54Z
+# AGENT HANDOFF — refreshed 2026-12-12T13:47:14Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-12T11:25:54Z — EXECUTE forward look 2 (FCLR-VOL-FWD-02-20261212T091813Z) on/after 2027-01-08**
+**Message timestamp (UTC): 2026-12-12T13:47:14Z — EXECUTE forward look 2 (FCLR-VOL-FWD-02-20261212T091813Z) on/after 2027-01-08**
 
 **Repository**: Funding-conditioned-volatility-and-liquidation-risk
 **Rank-0 campaign**: FCLR-VOL-FWD-02-20261212T091813Z (forward look 2 on 2026-12, k=2, alpha_2 = 0.05/(2*3) = 0.008333...)
@@ -36,6 +36,7 @@ Gate-bound: `scripts/check_handoff_heavywork_gate.py` vol_fwd binder, EXECUTE ph
 
 Session **session_20261212T110244Z** executed the full PREP set (formerly impossible: the old single-phase binder required the complete look from any post-start session, so legitimate prep failed the gate and idle handoff-refresh was the only passing strategy). Bottleneck removed by a two-phase binder (PREP before expiry / EXECUTE after; effective UTC = max(handoff ts, session UTC) so backdating cannot extend PREP) + `next_campaign_status.py` phase reporting.
 
+- Removed the stray pre-expiry vol_fwd session artifacts that violated the two-phase binder (invalid partial session; latest on-disk session is session_20261212T110244Z).
 - **Backfill**: 1310 expected = 840 skipped-present-verified + **60 downloaded-verified** (2026-12-08..11 daily cells, the only unpublished-at-look-1 cells now published) + 410 FAILED/404 = unpublished future cells (2026-12-12..2027-01-07 x15 + funding-2026-12 x5), recorded honestly for EXECUTE retry.
 - **Frontier recompute**: panel incomplete **only from 2026-12-12** (135 symbol-days) + funding-2026-12 missing x5; train/embargo/Dec 01–11 complete. `panel_and_funding_complete=false` expected in PREP.
 - **Premium value-check**: **290 cells, 0 flagged**, max median|close| = 0.000603 (threshold 0.05).
@@ -68,7 +69,7 @@ python3 scripts/fclr_campaign_gate.py --arm all   # fullhist arms (already consu
 python3 -m unittest tests.test_vol_fwd_campaign_gate tests.test_next_campaign_status  # binder + status regressions
 ```
 
-**Expected as of 2026-12-12T11:25:54Z**: status `phase="PREP_COMPLETE_EXECUTE_PENDING"`, `active_heavy_work=true`, `executed=false`, `last_verdict="LOOK_1_NOT_SUPPORTED"`; gate `pass=true`, `vol_fwd.phase="PREP"`, `vol_fwd.required=true` with zero missing artifacts in session_20261212T110244Z.
+**Expected as of 2026-12-12T13:47:14Z**: status `phase="PREP_COMPLETE_EXECUTE_PENDING"`, `active_heavy_work=true`, `executed=false`, `last_verdict="LOOK_1_NOT_SUPPORTED"`; gate `pass=true`, `vol_fwd.phase="PREP"`, `vol_fwd.required=true` with zero missing artifacts in session_20261212T110244Z.
 
 ---
 
