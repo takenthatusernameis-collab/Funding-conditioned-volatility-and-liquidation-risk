@@ -5,14 +5,14 @@
   "program_status": "ACTIVE",
   "task": "FCLR-VOL-FWD-02-20261212T091813Z",
   "generated": "2026-12-12T08:24:46Z",
-  "refreshed": "2026-12-12T09:18:13Z",
-  "last_checked": "2026-12-12T09:18:13Z",
+  "refreshed": "2026-12-12T11:16:43Z",
+  "last_checked": "2026-12-12T11:16:43Z",
   "last_verdict": "LOOK_1_NOT_SUPPORTED",
-  "next_action_heavy": "Execute forward look 2 (2026-12 block, k=2, alpha=0.05/(2*3)=0.008333) in ONE fresh session on/after 2027-01-08 (December daily cells + funding monthly complete and 168h targets mature): coverage-only frontier recompute for panel 2026-10-15..2027-01-07 (train 2026-10-25..2026-11-23, embargo 2026-11-24..30, test 2026-12-01..31), backfill missing cells only from Binance Vision (skip-if-present verified; VALUE-check premium cells: median |close|<=0.05 -- the Nov-2026 corrupt-premium incident must not recur), freeze outcome-blind prereg (identical corrected estimator/features/verdict rule, alpha_2) BEFORE computing any December outcome, run heavy evaluation + independent recompute + evidence audit (+alias) + trigger check under the fclr_volfwd_ prefix family. Gate-bound: scripts/check_handoff_heavywork_gate.py vol_fwd binder (time-boxed grandfather VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z; after expiry a session without the full look-2 set recorded last fails closed). NEVER re-score 2026-11 (consumed by look 1) or any TESTED_WINDOWS month as a fresh test block.",
-  "next_unfinished_task": "FCLR-VOL-FWD-02 forward look 2 on 2026-12 (k=2): coverage recompute, missing-cell backfill, prereg freeze, evaluation, recompute, evidence audit, trigger (one fresh session, on/after 2027-01-08).",
+  "next_action_heavy": "EXECUTE forward look 2 (2026-12 block, k=2, alpha_2=0.05/(2*3)=0.008333...) in ONE fresh session on/after 2027-01-08. PREP COMPLETE in session_20261212T110244Z (two-phase gate): backfill 1310 expected = 840 skipped-present-verified + 60 downloaded-verified (2026-12-08..11 daily cells) + 410 FAILED/404 unpublished future cells; frontier recompute proves panel 2026-10-15..2027-01-07 incomplete ONLY from 2026-12-12 (135 symbol-days) + fundingRate 2026-12 unpublished; premium VALUE-check 290 cells 0 flagged (max median|close|=0.000603, rule <=0.05); outcome-blind PREP prereg FROZEN pre-outcomes (sha256 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d) for train 2026-10-25..2026-11-23, embargo 2026-11-24..30, test 2026-12-01..31, identical corrected estimator/features/verdict (SUPPORTED_FORWARD_PILOT iff rel>=2% AND CI-hi<0 AND adj-p<alpha_2), seed 20261114; staged eval+recompute scripts adapted from EXECUTED look-1 code in the PREP session (placeholder pins fail closed unstaged). EXECUTE session: backfill the 410 remainder, frontier complete=true, premium re-check 0 flagged over complete panel, freeze EXECUTE prereg (identical design, binding PREP prereg sha256) BEFORE any December outcome, update staged pins, heavy evaluation + independent recompute (all_checks_match=true) + evidence audit (+alias) + trigger under fclr_volfwd_ prefix, campaign FCLR-VOL-FWD-02-20261212T091813Z. Gate-bound: scripts/check_handoff_heavywork_gate.py vol_fwd binder, EXECUTE phase after VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z (prep-only fails closed after expiry). NEVER re-score 2026-11 or any TESTED_WINDOWS month; NEVER evaluate a truncated December block before maturity.",
+  "next_unfinished_task": "FCLR-VOL-FWD-02 forward look 2 EXECUTE on 2026-12 (k=2): one fresh session on/after 2027-01-08 with full EXECUTE artifact set (PREP already complete in session_20261212T110244Z; do not redo PREP, do not compute outcomes before EXECUTE prereg freeze).",
   "resume_triggers": [],
   "trigger_status": {},
-  "blockers": "Time-gated, not external: December 2026 block matures 2027-01-08 (168h secondary targets need +7d). No other blocker: estimator, seed (20261114), alpha-spending rule and artifact family all frozen by look 1. Do NOT re-probe dead discovery endpoints; do NOT re-score consumed windows; do NOT write root-level research_state/*.md|*.json (498/500 cap); do NOT edit gate/frontier/markers to manufacture green.",
+  "blockers": "Time-gated EXECUTE only: December 2026 daily cells (from 2026-12-12), fundingRate-2026-12 monthly, and 168h secondary maturity complete 2027-01-08. PREP is complete and gate-green (no idle-wait bottleneck remains). No other blocker: estimator, seed 20261114, alpha-spending, artifact family and staged scripts frozen. Do NOT re-probe dead discovery endpoints; do NOT re-score consumed windows (2024-01/02 ready-listed months are train-infeasible traps, not executable blocks); do NOT write root-level research_state/*.md|*.json (498/500 cap); do NOT edit gate/frontier/markers to manufacture green.",
   "evidence": {
    "source_families": 1,
    "binance_vision": "https://data.binance.vision/data/futures/um/{monthly/fundingRate,daily/{markPriceKlines,premiumIndexKlines,indexPriceKlines}/<SYM>/1h}/ unauthenticated",
@@ -21,7 +21,12 @@
    "look1_verdict": "NOT_SUPPORTED (primary C2 vs B1 @24h rel +3.344%, 95% CI [-0.0904311, +0.043398], p_boot=0.731 vs alpha_1=0.025, n=3600, 30 days; status FORWARD_LOOK_1_PILOT_COMPLETE)",
    "look1_recompute": "all_checks_match=true (149 checks)",
    "look1_data_incident": "35 pre-existing premiumIndexKlines cells 2026-11-01..07 held price-level values; quarantined with sha256 provenance and re-downloaded from upstream (all verified); first eval run void/quarantined; design unchanged. See session_20261212T085247Z/fclr_volfwd_premium_repair_20261212T085247Z.json",
-   "gate_enforced": "AGENT_HANDOFF.md INITIAL TASK MESSAGE; scripts/check_handoff_heavywork_gate.py vol_fwd binder (supersedes vol_backfill binder); scripts/next_campaign_status.py vol_fwd_campaign_status"
+   "gate_enforced": "AGENT_HANDOFF.md INITIAL TASK MESSAGE; scripts/check_handoff_heavywork_gate.py vol_fwd two-phase binder (PREP now, EXECUTE after 20270108T000000Z; supersedes vol_backfill binder); scripts/next_campaign_status.py vol_fwd_campaign_status (phase=PREP_COMPLETE_EXECUTE_PENDING)",
+   "prep_session": "session_20261212T110244Z",
+   "prep_prereg_sha256": "2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d",
+   "prep_backfill": "1310 expected: 840 skipped-present-verified + 60 downloaded-verified (2026-12-08..11) + 410 FAILED/404 unpublished future cells (retried at EXECUTE)",
+   "prep_frontier": "incomplete only from 2026-12-12 (135 symbol-days) + funding 2026-12 missing x5; train/embargo/Dec01..11 complete",
+   "prep_premium_check": "290 cells checked, 0 flagged, max median|close|=0.000603 (threshold 0.05)"
   },
   "phases": [
    {
@@ -31,11 +36,16 @@
    },
    {
     "phase": 1,
-    "name": "look2_2026_12_forward_block",
-    "status": "READY_EXECUTE"
+    "name": "look2_2026_12_prep",
+    "status": "COMPLETE"
    },
    {
     "phase": 2,
+    "name": "look2_2026_12_execute",
+    "status": "READY_EXECUTE_TIME_GATED_20270108"
+   },
+   {
+    "phase": 3,
     "name": "look3_2027_01_forward_block",
     "status": "REGISTERED_ACCRUAL"
    }

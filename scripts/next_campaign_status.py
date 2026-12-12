@@ -1231,8 +1231,15 @@ def vol_fwd_campaign_status(rs: Path | None = None) -> dict:
             for d in rs.glob("session_*")
             if d.is_dir()
         )
+        prep_prereg_present = any(
+            d.name.removeprefix("session_") > campaign_start
+            and any(d.glob("fclr_volfwd_prereg_*.json"))
+            for d in rs.glob("session_*")
+            if d.is_dir()
+        )
     else:
         executed = any(rs.glob("session_*/fclr_volfwd_eval_*.json"))
+        prep_prereg_present = any(rs.glob("session_*/fclr_volfwd_prereg_*.json"))
     active = bool(
         campaign_id
         and str(campaign_id).startswith(VOL_FWD_CAMPAIGN_PREFIX)
@@ -1240,12 +1247,20 @@ def vol_fwd_campaign_status(rs: Path | None = None) -> dict:
         and status in ("READY_EXECUTE", "ACTIVE")
         and not executed
     )
+    if executed:
+        phase = "EXECUTED"
+    elif prep_prereg_present:
+        phase = "PREP_COMPLETE_EXECUTE_PENDING"
+    else:
+        phase = "EXECUTE_PENDING"
     return {
         "campaign_id": campaign_id,
         "status": status,
         "program_status": program_status,
         "executed": executed,
         "active_heavy_work": active,
+        "phase": phase,
+        "prep_prereg_present": prep_prereg_present,
         "last_verdict": (entry or {}).get("last_verdict"),
     }
 

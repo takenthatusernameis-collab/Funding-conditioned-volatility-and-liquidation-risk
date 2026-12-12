@@ -1,0 +1,74 @@
+{
+  "all_checks_match": true,
+  "artifacts": [
+    "fclr_volfwd_backfill_20261212T110244Z.py",
+    "fclr_volfwd_backfill_manifest_20261212T110244Z.json",
+    "fclr_volfwd_backfill_manifest_20261212T110244Z.md",
+    "fclr_volfwd_eval_20261212T110244Z.py",
+    "fclr_volfwd_frontier_recompute_20261212T110244Z.json",
+    "fclr_volfwd_frontier_recompute_20261212T110244Z.md",
+    "fclr_volfwd_frontier_recompute_20261212T110244Z.py",
+    "fclr_volfwd_premium_check_20261212T110244Z.json",
+    "fclr_volfwd_premium_check_20261212T110244Z.md",
+    "fclr_volfwd_premium_check_20261212T110244Z.py",
+    "fclr_volfwd_prereg_20261212T110244Z.json",
+    "fclr_volfwd_prereg_20261212T110244Z.md",
+    "fclr_volfwd_recompute_20261212T110244Z.py"
+  ],
+  "backfill": {
+    "all_verified": false,
+    "downloaded_verified": 60,
+    "expected_files": 1310,
+    "failed_or_unverified": 410,
+    "note": "410 FAILED = unpublished future cells (2026-12-12..2027-01-07 daily x15 sym-kinds = 405 + fundingRate 2026-12 x5); retried in EXECUTE session. 60 downloaded = 2026-12-08..11 daily cells newly published since look-1 panel end.",
+    "skipped_present_verified": 840
+  },
+  "backfill_manifest_json_sha256": "10c6a44f7b74db18e523d101b97c9e6b44ddf1adb663a48532188823f9374eed",
+  "backfill_manifest_md_sha256": "26c512d7b2a65434da98cae16c07f4ba3cac46d8ca55417bc7e8e87d5855a465",
+  "boot_reps": 2000,
+  "boot_seed": 20261114,
+  "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
+  "campaign_status": "READY_EXECUTE (PREP complete; EXECUTE time-gated to 2027-01-08)",
+  "fee_sources_read": false,
+  "frontier": {
+    "funding_missing": [
+      "BTCUSDT:2026-12",
+      "ETHUSDT:2026-12",
+      "BNBUSDT:2026-12",
+      "SOLUSDT:2026-12",
+      "XRPUSDT:2026-12"
+    ],
+    "n_incomplete_symbol_days": 135,
+    "note": "Incomplete from 2026-12-12 exactly (first incomplete date); train+embargo+Dec01..11 complete. Expected in PREP; EXECUTE requires complete=true before outcomes.",
+    "panel_and_funding_complete": false
+  },
+  "frontier_recompute_json_sha256": "79e9e82d1367e4f46591e55f5248f6956a8936887693cbdb77c3e99ea37e8ed9",
+  "frontier_recompute_py_sha256": "0b692ee56e8d1db9055ec7afb10ba6a81bf129b483066325e1b86a6567fb9ed3",
+  "frozen_before_outcomes": true,
+  "gate_binder": "FCLR-VOL-FWD two-phase binder (PREP set before VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z; full EXECUTE set after; see scripts/check_handoff_heavywork_gate.py _vol_fwd_state)",
+  "generated_utc": "2026-12-12T11:14:22Z",
+  "holdout_opened": false,
+  "next_required_action": "EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08: backfill remainder (410 cells), frontier complete=true, premium re-check 0 flagged, EXECUTE prereg freeze binding PREP prereg sha256 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d, staged eval+recompute with updated pins (all_checks_match=true), evidence audit+alias, trigger check. NEVER compute a truncated December look before the block matures.",
+  "outcome_data_read": false,
+  "phase": "PREP",
+  "premium_check": {
+    "all_clear": true,
+    "max_median_abs_close": 0.0006027750000000001,
+    "n_cells_checked": 290,
+    "n_flagged": 0,
+    "threshold": 0.05
+  },
+  "premium_check_json_sha256": "b413728cfaaa9d28d5c1799d57fc9e5704bf6211079c0fbc098c0d694ece5ed8",
+  "prereg_frozen_utc": "2026-12-12T11:13:17Z",
+  "prereg_json_sha256": "2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d",
+  "sequential_alpha": 0.008333333333333333,
+  "sequential_look_k": 2,
+  "session": "session_20261212T110244Z",
+  "staged_scripts": {
+    "eval_py": "fclr_volfwd_eval_20261212T110244Z.py",
+    "eval_py_sha256": "e83de8b824ef8a283c1b8f735f750bed9c7715625c54326c6cc66f7983b02639",
+    "note": "Staged look-2 templates adapted from EXECUTED look-1 scripts (identical estimator/code path; look-2 windows/k=2/alpha_2 constants). Placeholder session/sha pins fail closed if run unstaged in PREP. EXECUTE session copies + updates pins (checklist in script docstring + AGENT_HANDOFF.md).",
+    "recompute_py": "fclr_volfwd_recompute_20261212T110244Z.py",
+    "recompute_py_sha256": "96ca3c55b513d9fb1e88ed9742f9e9bcbf597fcba6d478b86fb267d57543bbdf"
+  }
+}

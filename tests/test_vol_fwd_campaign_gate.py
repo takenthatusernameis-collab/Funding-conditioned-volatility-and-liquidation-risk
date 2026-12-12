@@ -219,6 +219,120 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertTrue(res["vol_fwd"]["required"], res["vol_fwd"])
         self.assertFalse(any(f.startswith("VOL_BACKFILL") for f in res["failures"]))
 
+    # --- FCLR-VOL-FWD-02 two-phase (PREP now / EXECUTE after expiry) ------
+
+    def _write_prep_family(self, sdir, sid, camp, premium_flagged=0,
+                           prereg_frozen=True):
+        for prefix, suffix in gate.VOL_FWD_PREP_REQUIRED:
+            path = sdir / f"{prefix}{sid}{suffix}"
+            if suffix != ".json":
+                path.write_text("x")
+                continue
+            common = {"session_id": f"session_{sid}", "campaign_id": camp}
+            if prefix == "fclr_volfwd_prereg_":
+                payload = {**common, "frozen_before_outcomes": prereg_frozen,
+                           "outcome_data_inspected_before_freeze": False,
+                           "status": "FROZEN_PRE_OUTCOMES"}
+            elif prefix == "fclr_volfwd_premium_check_":
+                payload = {**common, "n_flagged": premium_flagged,
+                           "n_checked": 100}
+            elif prefix == "trigger_check_":
+                payload = {**common, "trigger_fired": True}
+            else:
+                payload = common
+            path.write_text(json.dumps(payload))
+
+    def test_binder_pins_prep_set_and_premium_check(self):
+        prep = [p for p, _ in gate.VOL_FWD_PREP_REQUIRED]
+        full = [p for p, _ in gate.VOL_FWD_REQUIRED]
+        for want in ("fclr_volfwd_backfill_manifest_",
+                     "fclr_volfwd_frontier_recompute_",
+                     "fclr_volfwd_prereg_",
+                     "fclr_volfwd_premium_check_",
+                     "fclr_volfwd_evidence_audit_",
+                     "evidence_audit_", "trigger_check_"):
+            self.assertIn(want, prep)
+        # The Nov-2026 corrupt-premium incident must be inside the EXECUTE set.
+        self.assertIn("fclr_volfwd_premium_check_", full)
+        # Prep must never owe (or claim) an outcome evaluation.
+        self.assertNotIn("fclr_volfwd_eval_", prep)
+        self.assertNotIn("fclr_volfwd_recompute_", prep)
+
+    def test_post_start_prep_set_passes_before_expiry(self):
+        repo, sdir, camp = self._repo(
+            latest_sid="session_20261220T100000Z",
+            campaign="FCLR-VOL-FWD-02-20261212T091813Z",
+            handoff_ts="2026-12-20T10:00:00Z",
+            grandfather_expires="20270108T000000Z",
+        )
+        self._write_prep_family(sdir, "20261220T100000Z", camp)
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertEqual(vf["phase"], "PREP", vf)
+        self.assertTrue(vf["required"], vf)
+        self.assertTrue(vf["pass"], vf)
+        self.assertTrue(res["pass"], res["failures"])
+
+    def test_post_start_prep_only_fails_after_expiry(self):
+        # Prep cannot become a permanent substitute for the heavy look: once
+        # the handoff timestamp passes expiry, the full EXECUTE set is owed.
+        repo, sdir, camp = self._repo(
+            latest_sid="session_20261220T100000Z",
+            campaign="FCLR-VOL-FWD-02-20261212T091813Z",
+            handoff_ts="2027-01-09T00:00:00Z",
+            grandfather_expires="20270108T000000Z",
+        )
+        self._write_prep_family(sdir, "20261220T100000Z", camp)
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertEqual(vf["phase"], "EXECUTE", vf)
+        self.assertFalse(vf["pass"], vf)
+        self.assertTrue(any("fclr_volfwd_eval_" in m
+                            for m in vf["missing_required_artifacts"]))
+
+    def test_post_start_backdated_handoff_still_executes(self):
+        # A post-expiry session cannot extend PREP by backdating the handoff:
+        # effective UTC takes the max(session UTC, handoff timestamp).
+        repo, sdir, camp = self._repo(
+            latest_sid="session_20270110T100000Z",
+            campaign="FCLR-VOL-FWD-02-20261212T091813Z",
+            handoff_ts="2026-12-20T10:00:00Z",
+            grandfather_expires="20270108T000000Z",
+        )
+        self._write_prep_family(sdir, "20270110T100000Z", camp)
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertEqual(vf["phase"], "EXECUTE", vf)
+        self.assertFalse(vf["pass"], vf)
+
+    def test_prep_premium_flagged_fails_closed(self):
+        repo, sdir, camp = self._repo(
+            latest_sid="session_20261220T100000Z",
+            campaign="FCLR-VOL-FWD-02-20261212T091813Z",
+            handoff_ts="2026-12-20T10:00:00Z",
+            grandfather_expires="20270108T000000Z",
+        )
+        self._write_prep_family(sdir, "20261220T100000Z", camp,
+                                premium_flagged=3)
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("PREMIUM_CHECK_FLAGGED_UNRESOLVED",
+                      res["vol_fwd"]["content_failures"])
+
+    def test_prep_prereg_not_frozen_fails_closed(self):
+        repo, sdir, camp = self._repo(
+            latest_sid="session_20261220T100000Z",
+            campaign="FCLR-VOL-FWD-02-20261212T091813Z",
+            handoff_ts="2026-12-20T10:00:00Z",
+            grandfather_expires="20270108T000000Z",
+        )
+        self._write_prep_family(sdir, "20261220T100000Z", camp,
+                                prereg_frozen=False)
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("PREREG_FROZEN_FLAG",
+                      res["vol_fwd"]["content_failures"])
+
 
 if __name__ == "__main__":
     unittest.main()

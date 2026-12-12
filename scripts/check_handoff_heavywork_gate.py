@@ -829,11 +829,52 @@ VOL_FWD_REQUIRED = (
     ("fclr_volfwd_frontier_recompute_", ".md"),
     ("fclr_volfwd_prereg_", ".json"),
     ("fclr_volfwd_prereg_", ".md"),
+    ("fclr_volfwd_premium_check_", ".py"),
+    ("fclr_volfwd_premium_check_", ".json"),
+    ("fclr_volfwd_premium_check_", ".md"),
     ("fclr_volfwd_eval_", ".py"),
     ("fclr_volfwd_eval_", ".json"),
     ("fclr_volfwd_eval_", ".md"),
     ("fclr_volfwd_recompute_", ".py"),
     ("fclr_volfwd_recompute_", ".json"),
+    ("fclr_volfwd_evidence_audit_", ".json"),
+    ("fclr_volfwd_evidence_audit_", ".md"),
+    ("evidence_audit_", ".json"),
+    ("trigger_check_", ".json"),
+)
+
+# FCLR-VOL-FWD-02 two-phase hardening (bottleneck removal, 2026-12-12): the
+# single-phase binder above required the FULL look set from ANY post-start
+# session, including sessions created while the December 2026 test block was
+# still maturing (daily cells + monthly funding incomplete, 168h targets
+# unmatured). That made every legitimate prep session (coverage recompute,
+# available-cell backfill, premium value-check, outcome-blind prereg freeze)
+# fail the gate, leaving idle verify-and-stop / handoff-refresh sessions as
+# the only passing strategy until 2027-01-08 -- the refresh-loop trap this
+# gate exists to prevent, and an invitation to evaluate a truncated target
+# (forbidden by RESEARCH_PROMPT section 17). The binder is therefore
+# two-phase, keyed on the same time-boxed expiry marker:
+#   PREP    (post-start session, effective UTC <= expiry): the prep set
+#           below -- backfill manifest, frontier recompute, prereg freeze,
+#           premium value-check, evidence audit + alias, trigger check. No
+#           evaluation/recompute outcome may be produced in this phase.
+#   EXECUTE (effective UTC > expiry, or expiry marker missing): the full
+#           VOL_FWD_REQUIRED set, content-bound as before. A prep-only
+#           session after expiry fails closed, so prep can never become a
+#           permanent substitute for the heavy forward evaluation.
+# Effective UTC = max(handoff timestamp, latest session UTC), so backdating
+# the handoff prose cannot extend the prep phase past a post-expiry session.
+VOL_FWD_PREP_REQUIRED = (
+    ("fclr_volfwd_backfill_manifest_", ".json"),
+    ("fclr_volfwd_backfill_manifest_", ".md"),
+    ("fclr_volfwd_frontier_recompute_", ".py"),
+    ("fclr_volfwd_frontier_recompute_", ".json"),
+    ("fclr_volfwd_frontier_recompute_", ".md"),
+    ("fclr_volfwd_prereg_", ".json"),
+    ("fclr_volfwd_prereg_", ".md"),
+    ("fclr_volfwd_premium_check_", ".py"),
+    ("fclr_volfwd_premium_check_", ".json"),
+    ("fclr_volfwd_premium_check_", ".md"),
     ("fclr_volfwd_evidence_audit_", ".json"),
     ("fclr_volfwd_evidence_audit_", ".md"),
     ("evidence_audit_", ".json"),
@@ -2639,22 +2680,34 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
     post-start session cannot satisfy the gate without, in ONE fresh
     session_<UTC>/ with no zero-byte placeholders: the backfill manifest
     (json+md), the frontier recompute triad (py+json+md), the outcome-blind
-    prereg (json+md), the heavy forward evaluation triad (py+json+md), the
-    independent recompute (py+json), the evidence audit (json+md), the
-    gate-critical evidence_audit_ alias (json), and a non-empty trigger
-    check (json). Content checks bind eval/prereg/recompute JSONs to the
-    latest session and campaign and require frozen-before-outcomes flags
-    plus recompute all_checks_match=true, so copied-forward artifacts from
-    an earlier look cannot satisfy a later look. Pre-start sessions are
-    grandfathered only until VOL_FWD_GRANDFATHER_EXPIRES_<UTC> passes
-    (missing marker = expired = fail closed), mirroring the VOL-BACKFILL
-    time-box that ended the handoff-refresh dodge loop.
+    prereg (json+md), the premium value-check triad (py+json+md), the heavy
+    forward evaluation triad (py+json+md), the independent recompute
+    (py+json), the evidence audit (json+md), the gate-critical
+    evidence_audit_ alias (json), and a non-empty trigger check (json).
+    Content checks bind eval/prereg/recompute JSONs to the latest session and
+    campaign and require frozen-before-outcomes flags plus recompute
+    all_checks_match=true, so copied-forward artifacts from an earlier look
+    cannot satisfy a later look. Pre-start sessions are grandfathered only
+    until VOL_FWD_GRANDFATHER_EXPIRES_<UTC> passes (missing marker = expired
+    = fail closed), mirroring the VOL-BACKFILL time-box that ended the
+    handoff-refresh dodge loop.
+
+    Two-phase (FCLR-VOL-FWD-02): a post-start session whose effective UTC
+    (max of handoff timestamp and latest session UTC) is still within the
+    grandfather window is in the PREP phase while the forward block matures:
+    it must emit the VOL_FWD_PREP_REQUIRED set (backfill manifest, frontier
+    recompute, prereg freeze, premium value-check with zero flagged cells,
+    evidence audit + alias, trigger check) and must not produce an outcome
+    evaluation. After expiry the EXECUTE phase requires the full set, so a
+    prep-only session fails closed and prep cannot defer the heavy look
+    forever.
     """
     out = {
         "campaign_id": None,
         "campaign_start_utc": None,
         "grandfather_expires_utc": None,
         "grandfather_expired": False,
+        "phase": None,
         "required": False,
         "required_artifacts": [],
         "missing_required_artifacts": [],
@@ -2692,8 +2745,36 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
                 expired = True
         out["grandfather_expired"] = expired
         if not expired:
+            out["phase"] = "GRANDFATHERED"
             return out
+        out["phase"] = "EXECUTE"
+    else:
+        # Two-phase activation: while the forward block is still maturing
+        # (effective UTC within the grandfather window) a post-start session
+        # owes the PREP set; after expiry it owes the full EXECUTE set. A
+        # missing expiry marker fails closed into EXECUTE, exactly as in the
+        # pre-start branch. Effective UTC takes the max of the handoff
+        # timestamp and the latest session UTC so a backdated handoff cannot
+        # extend PREP past a post-expiry session.
+        ts_m = _HANDOFF_TS_RE.search(handoff_text or "")
+        handoff_compact = None
+        if ts_m:
+            g = ts_m.groups()
+            handoff_compact = f"{g[0]}{g[1]}{g[2]}T{g[3]}{g[4]}{g[5]}Z"
+        effective_utc = max(
+            [u for u in (handoff_compact, latest_utc) if u], default=None
+        )
+        if (
+            exp_m
+            and effective_utc is not None
+            and effective_utc <= exp_m.group(1)
+        ):
+            out["phase"] = "PREP"
+        else:
+            out["phase"] = "EXECUTE"
+            out["grandfather_expired"] = True
     out["required"] = True
+    required_union = VOL_FWD_PREP_REQUIRED if out["phase"] == "PREP" else VOL_FWD_REQUIRED
 
     def _nonempty(name: str) -> bool:
         if not latest_dir or not latest_dir.exists():
@@ -2713,9 +2794,9 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
                     continue
         return None
 
-    required = [f"{prefix}<UTC>{suffix}" for prefix, suffix in VOL_FWD_REQUIRED]
+    required = [f"{prefix}<UTC>{suffix}" for prefix, suffix in required_union]
     out["required_artifacts"] = required
-    for label, (prefix, suffix) in zip(required, VOL_FWD_REQUIRED):
+    for label, (prefix, suffix) in zip(required, required_union):
         matches = sorted(
             f for f in latest_files if f.startswith(prefix) and f.endswith(suffix)
         )
@@ -2733,18 +2814,19 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
         for f in latest_files
     )
     if not out["missing_required_artifacts"] and not out["empty_required_artifacts"]:
-        ev = _load_json("fclr_volfwd_eval_")
-        if ev is None:
-            out["content_failures"].append("EVAL_JSON_UNREADABLE")
-        else:
-            if str(ev.get("session_id", "")) != latest_sid:
-                out["content_failures"].append("EVAL_SESSION_MISMATCH")
-            if str(ev.get("campaign_id", "")) != campaign_id:
-                out["content_failures"].append("EVAL_CAMPAIGN_MISMATCH")
-            if ev.get("prereg_frozen_before_outcomes") is not True:
-                out["content_failures"].append("EVAL_FROZEN_FLAG")
-            if not str(ev.get("prereg_sha256", "")).strip():
-                out["content_failures"].append("EVAL_PREREG_SHA")
+        if out["phase"] == "EXECUTE":
+            ev = _load_json("fclr_volfwd_eval_")
+            if ev is None:
+                out["content_failures"].append("EVAL_JSON_UNREADABLE")
+            else:
+                if str(ev.get("session_id", "")) != latest_sid:
+                    out["content_failures"].append("EVAL_SESSION_MISMATCH")
+                if str(ev.get("campaign_id", "")) != campaign_id:
+                    out["content_failures"].append("EVAL_CAMPAIGN_MISMATCH")
+                if ev.get("prereg_frozen_before_outcomes") is not True:
+                    out["content_failures"].append("EVAL_FROZEN_FLAG")
+                if not str(ev.get("prereg_sha256", "")).strip():
+                    out["content_failures"].append("EVAL_PREREG_SHA")
         pr = _load_json("fclr_volfwd_prereg_")
         if pr is None:
             out["content_failures"].append("PREREG_JSON_UNREADABLE")
@@ -2755,14 +2837,21 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
                 out["content_failures"].append("PREREG_FROZEN_FLAG")
             if pr.get("outcome_data_inspected_before_freeze") is not False:
                 out["content_failures"].append("PREREG_OUTCOME_FLAG")
-        rc = _load_json("fclr_volfwd_recompute_")
-        if rc is None:
-            out["content_failures"].append("RECOMPUTE_JSON_UNREADABLE")
-        else:
-            if str(rc.get("session_id", "")) != latest_sid:
-                out["content_failures"].append("RECOMPUTE_SESSION_MISMATCH")
-            if rc.get("all_checks_match") is not True:
-                out["content_failures"].append("RECOMPUTE_NOT_MATCHED")
+        if out["phase"] == "PREP":
+            pc = _load_json("fclr_volfwd_premium_check_")
+            if pc is None:
+                out["content_failures"].append("PREMIUM_CHECK_JSON_UNREADABLE")
+            elif pc.get("n_flagged") != 0:
+                out["content_failures"].append("PREMIUM_CHECK_FLAGGED_UNRESOLVED")
+        if out["phase"] == "EXECUTE":
+            rc = _load_json("fclr_volfwd_recompute_")
+            if rc is None:
+                out["content_failures"].append("RECOMPUTE_JSON_UNREADABLE")
+            else:
+                if str(rc.get("session_id", "")) != latest_sid:
+                    out["content_failures"].append("RECOMPUTE_SESSION_MISMATCH")
+                if rc.get("all_checks_match") is not True:
+                    out["content_failures"].append("RECOMPUTE_NOT_MATCHED")
     out["pass"] = (
         not out["missing_required_artifacts"]
         and not out["empty_required_artifacts"]

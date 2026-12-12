@@ -1,0 +1,11 @@
+{
+  "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
+  "checked_utc": "2026-12-12T11:14:22Z",
+  "executed_verdict": null,
+  "next_required_action": "On/after 2027-01-08 EXECUTE forward look 2 (k=2, alpha_2=0.008333...) in ONE fresh session with the full fclr_volfwd_ EXECUTE set under campaign FCLR-VOL-FWD-02-20261212T091813Z; do not re-score 2026-11.",
+  "prep_verdict": "PREP_COMPLETE_NO_OUTCOME_COMPUTED",
+  "reason": "Look-2 PREP executed: backfill fetched all published missing cells (2026-12-08..11), frontier recompute proves panel incomplete only from unpublished 2026-12-12 onward, premium value-check 290/290 clear, outcome-blind prereg frozen pre-outcomes binding all prep shas. December test block + funding monthly + 168h maturity gate EXECUTE to 2027-01-08; evaluating earlier would score a truncated target (RESEARCH_PROMPT section 17).",
+  "session": "session_20261212T110244Z",
+  "trigger": "FORWARD_LOOK2_PREP_COMPLETE_EXECUTE_GATED_20270108",
+  "trigger_fired": true
+}

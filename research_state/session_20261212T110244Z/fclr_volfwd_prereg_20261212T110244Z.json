@@ -1,0 +1,107 @@
+{
+  "bindings": {
+    "backfill_manifest_json_sha256": "10c6a44f7b74db18e523d101b97c9e6b44ddf1adb663a48532188823f9374eed",
+    "backfill_manifest_md_sha256": "26c512d7b2a65434da98cae16c07f4ba3cac46d8ca55417bc7e8e87d5855a465",
+    "forward_cell": {
+      "embargo": [
+        "2026-11-24",
+        "2026-11-30"
+      ],
+      "panel_end": "2027-01-07",
+      "panel_start": "2026-10-15",
+      "test": [
+        "2026-12-01",
+        "2026-12-31"
+      ],
+      "train": [
+        "2026-10-25",
+        "2026-11-23"
+      ]
+    },
+    "frontier_recompute_json_sha256": "79e9e82d1367e4f46591e55f5248f6956a8936887693cbdb77c3e99ea37e8ed9",
+    "frontier_recompute_py_sha256": "0b692ee56e8d1db9055ec7afb10ba6a81bf129b483066325e1b86a6567fb9ed3",
+    "look1_campaign_id": "FCLR-VOL-FWD-01-20261212T082446Z",
+    "look1_prereg_sha256": "b6a420bea57ca514a6420a0f45e7a2621a8d693c5689a7dd26fe7c1c2491a0fd",
+    "premium_check_json_sha256": "b413728cfaaa9d28d5c1799d57fc9e5704bf6211079c0fbc098c0d694ece5ed8",
+    "prep_coverage_state": "panel incomplete at freeze by design (135 symbol-days from 2026-12-12 and funding 2026-12 unpublished); EXECUTE session backfills the remainder and re-verifies panel_and_funding_complete=true before outcomes",
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "BNBUSDT",
+      "SOLUSDT",
+      "XRPUSDT"
+    ]
+  },
+  "campaign_id": "FCLR-VOL-FWD-02-20261212T091813Z",
+  "design": {
+    "accrual_protocol": "Forward looks accrue monthly: look 1 = 2026-11 (executed NOT_SUPPORTED, k=1); look 2 = 2026-12 (k=2, alpha=0.05/(2*3)); look 3 = 2027-01 (k=3, alpha=0.05/(3*4)). Each look gets its own outcome-blind prereg frozen before its test outcomes are computed, identical estimator/features, windows shifted by one month (train 30d + embargo 7d + test calendar month + 7d maturity buffer). After >=3 forward looks, pooled forward evidence is assessed only under a further preregistered amendment; no look may be promoted on secondary horizons/contrasts.",
+    "alpha_spending": "RESEARCH_PROMPT section 17 sequential rule alpha_k = 0.05/(k*(k+1)); look k=2 -> alpha_2 = 0.008333... for the single primary test (look 1 consumed alpha_1=0.025)",
+    "b0_note": "B0 persistence reported as baseline only; not a contrast arm",
+    "bootstrap": {
+      "method": "joint time-block (UTC day) resampling across symbols, paired diffs",
+      "reps": 2000,
+      "seed": 20261114
+    },
+    "common_rows": "identical forecast origins across compared models per contrast; missing stays missing (no zero/forward fill)",
+    "eps": 1e-12,
+    "estimator": "corrected arm ONLY: train-only standardization + train-only smearing back-transform. Identical to FCLR-VOL-FWD-01 / FCLR-VOL-BACKFILL-01 estimator; fit_sealed forbidden for headline numbers.",
+    "gate_label_ceiling": "Two sequential single-block looks (<3 claim-worthy blocks, RESEARCH_PROMPT section 14) => status ceiling FORWARD_LOOK_2_PILOT_COMPLETE; never FORECAST_GATE_PASSED or CONFIRMATORY_COMPLETE promotion from this look alone, whatever the primary result",
+    "horizons_primary": [
+      24
+    ],
+    "horizons_secondary": [
+      6,
+      72,
+      168
+    ],
+    "kind": "sequential forward look 2 on a never-scored calendar month (2026-12), Binance Vision 5-symbol panel; PREP freeze, EXECUTE on/after 2027-01-08",
+    "materiality_floor_rel_qlike_pct": 2.0,
+    "model_features": {
+      "B0": [
+        "log_rv24h"
+      ],
+      "B1": [
+        "log_rv1h",
+        "log_rv24h",
+        "log_rv168h"
+      ],
+      "C1": [
+        "log_rv1h",
+        "log_rv24h",
+        "log_rv168h",
+        "signed_funding",
+        "abs_fund_pct"
+      ],
+      "C2": [
+        "log_rv1h",
+        "log_rv24h",
+        "log_rv168h",
+        "signed_funding",
+        "abs_fund_pct",
+        "premium",
+        "ema_dist"
+      ]
+    },
+    "panels": "one panel; panel_start=train_start-10d; panel_end=test_end+7d at 23:00 inclusive (target maturity for 168h secondary)",
+    "premium_qc": "EXECUTE session must re-run the premium value-check (median|close|<=0.05 per cell) over the complete panel after backfill and before evaluation; any flagged cell quarantined + re-downloaded with provenance under this unchanged prereg (look-1 precedent). PREP check: 290 cells, 0 flagged, max median 0.000603.",
+    "primary_contrast": "C2 vs B1 paired QLIKE at 24h (single primary test)",
+    "primary_family": "1 test; Holm trivial; judged at sequential alpha_2=0.008333...",
+    "reporting": "per-symbol breakdowns, leave-one-instrument-out for primary, B0/B1/C1/C2 OOS metrics, absolute+relative QLIKE diffs, bootstrap CIs; secondaries descriptive only",
+    "secondary_family": "{C1 vs B1, C2 vs C1} x horizons {6h,24h,72h,168h} Holm within family; never promoted over primary",
+    "targets": "rolling(h).sum().shift(-h) on squared hourly log returns of mark price, per horizon h",
+    "train_note": "Train/embargo windows (2026-10-25..2026-11-30) overlap windows scored/consumed by look 1 (2026-11 test) as TRAIN/embargo history; legitimate pre-test history for a forward-origin test whose TEST month (2026-12) was never scored. No 2026-12 outcome was computed before this freeze.",
+    "verdict": {
+      "INCONCLUSIVE": "lineage/coverage failure (duplicate keys, embargo != 7d, empty primary frame)",
+      "NOT_SUPPORTED": "complete data but SUPPORTED_FORWARD_PILOT criteria not met",
+      "SUPPORTED_FORWARD_PILOT": "rel_reduction_pct>=2 AND bootstrap 95% CI upper<0 AND Holm-primary adj p < 0.008333... (alpha_2)"
+    }
+  },
+  "experiment_id": "FCLR-VOL-FWD-02-20261212T091813Z",
+  "frozen_before_outcomes": true,
+  "frozen_utc": "2026-12-12T11:13:17Z",
+  "notes": "PREP-phase freeze for forward look 2, frozen before ANY December 2026 test outcome was computed (test month incomplete at freeze: daily cells through 2026-12-11 only; funding 2026-12 monthly unpublished). Coverage/backfill/frontier/premium steps read file existence, row counts, timestamps and premium input medians only (frozen Nov-2026 incident QC rule); no forward return, realized variance target, QLIKE, or December outcome of any kind was computed or read. The EXECUTE session (on/after 2027-01-08) must re-freeze an identical-design prereg in its own fresh session BEFORE computing outcomes, binding this PREP prereg sha256, then run the staged eval/recompute scripts. Bootstrap seed 20261114 frozen here. No parquet emitted (JSON/MD only).",
+  "outcome_data_inspected_before_freeze": false,
+  "phase": "PREP",
+  "session_id": "session_20261212T110244Z",
+  "status": "FROZEN_PRE_OUTCOMES"
+}
