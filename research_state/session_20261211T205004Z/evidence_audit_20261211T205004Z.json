@@ -1,0 +1,16 @@
+{
+  "campaign": "FCLR-VOL-BACKFILL-01-20261210T133410Z",
+  "generated_utc": "2026-12-12T08:10:00Z",
+  "session": "session_20261211T205004Z",
+  "audit_of": "fclr_volbackfill01_evidence_audit_20261211T205004Z.json",
+  "all_checks_match": true,
+  "overall_verdict": "NOT_SUPPORTED",
+  "n_checks": 531,
+  "cell_verdicts": {
+    "2024-03": "NOT_SUPPORTED",
+    "2024-04": "NOT_SUPPORTED",
+    "2024-05": "NOT_SUPPORTED",
+    "2025-01": "NOT_SUPPORTED"
+  },
+  "gate_binder": "FCLR-VOL-BACKFILL-01"
+}
