@@ -1,9 +1,11 @@
-# AGENT HANDOFF — refreshed 2026-12-12T10:11:30Z
+# AGENT HANDOFF — refreshed 2026-12-12T10:20:00Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
+**Message timestamp (UTC): 2026-12-12T10:20:00Z — campaign FCLR-VOL-FWD-02-20261212T091813Z**
+
 **Repository**: Funding-conditioned-volatility-and-liquidation-risk
-**Current UTC**: 2026-12-12T10:11:30Z
+**Current UTC**: 2026-12-12T10:20:00Z
 **Last completed heavy session**: session_20261212T085247Z (FCLR-VOL-FWD-01 forward look 1 on 2026-11)
 **Rank-0 campaign**: FCLR-VOL-FWD-02-20261212T091813Z (forward look 2 on 2026-12)
 **Program status**: ACTIVE — time-gated, not externally blocked
@@ -63,7 +65,7 @@ python3 scripts/check_handoff_heavywork_gate.py --json
 python3 scripts/fclr_campaign_gate.py --arm all
 ```
 
-**Expected output as of 2026-12-12T10:11:30Z**:
+**Expected output as of 2026-12-12T10:20:00Z**:
 - `next_campaign_status.py`: `vol_fwd_campaign_status.active_heavy_work = true`, `last_verdict = "LOOK_1_NOT_SUPPORTED"`, `phases[1].status = "READY_EXECUTE"` (time-gated)
 - `check_handoff_heavywork_gate.py`: PASS (grandfathered pre-start; latest session is the announcing handoff refresh)
 - `fclr_campaign_gate.py --arm all`: PASS on Arms A/B (already consumed); Arm F irrelevant (different data domain)
