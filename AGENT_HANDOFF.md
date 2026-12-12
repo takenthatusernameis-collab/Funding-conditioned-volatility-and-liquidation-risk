@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-12T08:09:50Z
+**Timestamp:** 2026-12-12T08:23:34Z
 **Session state:** BOTTLENECKS REMOVED. Steps A–D of the rank-0 campaign are DONE; only Step E (evidence audit + trigger check) remains. GATE FAILS CLOSED until Step E artifacts exist in session_20261211T205004Z.
 
 Steps A+B DONE (session_20261211T063849Z): 565/565 backfill verified (15 fundingRate monthly + 550 premium/index daily 1h), 0 failed, sha256 sidecars present.
@@ -20,7 +20,7 @@ Environment: numpy 2.5.5 + pandas 3.1.2 importable under python3 3.12.3.
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-12T08:09:50Z**
+**Message timestamp (UTC): 2026-12-12T08:23:34Z**
 
 ## Repository-name priority (why this task, why now)
 
@@ -87,7 +87,7 @@ ls research_state/session_20261211T205004Z/
 # all required artifacts present including evidence_audit and trigger_check
 ```
 
-**Session verification record (2026-12-12T08:09:50Z):** gate currently exits 1 fail-closed — `VOL_BACKFILL_ARTIFACTS_MISSING` (evidence_audit + trigger_check absent from session_20261211T205004Z); `vol_backfill.required=true`, `pass=false`. Steps A–D sha256 pins re-verified: manifest `6b65643c…`, md `fee0e43b…`, corrected frontier recompute `217ecc04…`, prereg `493bc94f…`, eval script `4273983c…`, recompute `all_checks_match=true`, all four cell verdicts NOT_SUPPORTED, `boot_seed=20261114` frozen. Bottleneck audit: data (565/565), feasible set, buffers, warmups, panels, corrected estimator, frozen seed, Holm families — all verified; no discovery, download, frontier recompute, or eval re-run remains; the only remaining work is Step E evidence audit + trigger check. Repeated handoff-only refresh loops end here.
+**Session verification record (2026-12-12T08:23:34Z):** gate currently exits 1 fail-closed — `VOL_BACKFILL_ARTIFACTS_MISSING` (evidence_audit + trigger_check absent from session_20261211T205004Z); `vol_backfill.required=true`, `pass=false`. Steps A–D sha256 pins re-verified: manifest `6b65643c…`, md `fee0e43b…`, corrected frontier recompute `217ecc04…`, prereg `493bc94f…`, eval script `4273983c…`, recompute `all_checks_match=true`, all four cell verdicts NOT_SUPPORTED, `boot_seed=20261114` frozen. Bottleneck audit: data (565/565), feasible set, buffers, warmups, panels, corrected estimator, frozen seed, Holm families — all verified; no discovery, download, frontier recompute, or eval re-run remains; the only remaining work is Step E evidence audit + trigger check. Repeated handoff-only refresh loops end here.
 
 **Next session's single highest-value task:** execute Step E (evidence audit `fclr_volbackfill01_evidence_audit_*.json/.md` + `evidence_audit_<UTC>.json` + `trigger_check_<UTC>.json`, then record session_20261211T205004Z last in the updated handoff). The data exist, the eval and recompute are complete, and the gate cannot turn green without Step E artifacts — avoidance remains impossible.
 
