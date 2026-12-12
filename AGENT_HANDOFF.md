@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-Conditioned Volatility & Liquidation Risk
-**Timestamp:** 2026-12-12T09:21:31Z
+**Timestamp:** 2026-12-12T10:03:48Z
 **Session state:** FORWARD LOOK 1 EXECUTED. The bound campaign for the next session is **FCLR-VOL-FWD-02-20261212T091813Z** (forward look 2, December 2026 block, k=2). Its grandfather is TIME-BOXED: `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z` — after that instant the heavy-work gate fails closed against any session that has not executed look 2. There is no verify-and-stop exit.
 
 ## What changed this session (session_20261212T085247Z)
@@ -15,7 +15,7 @@ Environment: numpy 2.5.5 + pandas 3.1.2 (`pip install numpy pandas` if import fa
 ---
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
-**Message timestamp (UTC): 2026-12-12T09:21:31Z — campaign FCLR-VOL-FWD-02-20261212T091813Z**
+**Message timestamp (UTC): 2026-12-12T10:03:48Z — campaign FCLR-VOL-FWD-02-20261212T091813Z**
 
 ## Repository-name priority (why this task, why now)
 
