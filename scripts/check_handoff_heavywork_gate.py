@@ -881,6 +881,22 @@ VOL_FWD_PREP_REQUIRED = (
     ("trigger_check_", ".json"),
 )
 
+# FCLR-VOL-FWD-02 PREP-advance-2 hardening (bottleneck removal, 2026-12-13):
+# the PREP content checks bound only the prereg flags + premium n_flagged,
+# so a lazy session could COPY-FORWARD the prior PREP session's backfill
+# manifest / frontier / premium / audit / trigger JSONs unchanged (only the
+# prereg session_id edited) and pass with zero recomputation -- the exact
+# avoid-heavy-work dodge this gate exists to close. Content checks now bind
+# EVERY vol_fwd JSON (both phases) to the latest session + campaign:
+# backfill (session + counts sum to expected), frontier (session_id +
+# campaign; EXECUTE also panel_and_funding_complete=true), premium
+# (session + campaign + 0 flagged; EXECUTE also complete-panel cell count),
+# prereg (campaign), evidence audit (session + campaign +
+# all_checks_match), trigger (session + campaign + trigger_fired). Frontier
+# scripts emit session_id from this session onward; earlier PREP sessions
+# are superseded as latest, so requiring it cannot deadlock them.
+VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
+
 # FCLR-VOL-BROAD-01 hardening: the repository name leads with
 # "Funding-conditioned-volatility", yet every leakage-robust volatility null
 # (FCLR-011, FCLR-PANEL-FE-001) was established on a 5-coin panel. The broad
@@ -2833,16 +2849,76 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
         else:
             if str(pr.get("session_id", "")) != latest_sid:
                 out["content_failures"].append("PREREG_SESSION_MISMATCH")
+            if str(pr.get("campaign_id", "")) != campaign_id:
+                out["content_failures"].append("PREREG_CAMPAIGN_MISMATCH")
             if pr.get("frozen_before_outcomes") is not True:
                 out["content_failures"].append("PREREG_FROZEN_FLAG")
             if pr.get("outcome_data_inspected_before_freeze") is not False:
                 out["content_failures"].append("PREREG_OUTCOME_FLAG")
-        if out["phase"] == "PREP":
-            pc = _load_json("fclr_volfwd_premium_check_")
-            if pc is None:
-                out["content_failures"].append("PREMIUM_CHECK_JSON_UNREADABLE")
-            elif pc.get("n_flagged") != 0:
+        # Bind every remaining JSON to this session + campaign (both phases):
+        # copied-forward artifacts from an earlier PREP/look session must not
+        # satisfy this session (PREP-advance-2 hardening, see constant block).
+        bf = _load_json("fclr_volfwd_backfill_manifest_")
+        if bf is None:
+            out["content_failures"].append("BACKFILL_MANIFEST_JSON_UNREADABLE")
+        else:
+            if str(bf.get("session") or bf.get("session_id") or "") != latest_sid:
+                out["content_failures"].append("BACKFILL_SESSION_MISMATCH")
+            if str(bf.get("campaign_id", "")) != campaign_id:
+                out["content_failures"].append("BACKFILL_CAMPAIGN_MISMATCH")
+            try:
+                _exp = int(bf.get("expected_files") or 0)
+                _sum = (int(bf.get("downloaded_verified") or 0)
+                        + int(bf.get("skipped_present_verified") or 0)
+                        + int(bf.get("failed_or_unverified") or 0))
+            except Exception:
+                _exp, _sum = 0, -1
+            if _exp <= 0 or _sum != _exp:
+                out["content_failures"].append("BACKFILL_COUNTS_INCONSISTENT")
+        fr = _load_json("fclr_volfwd_frontier_recompute_")
+        if fr is None:
+            out["content_failures"].append("FRONTIER_JSON_UNREADABLE")
+        else:
+            if str(fr.get("session_id", "")) != latest_sid:
+                out["content_failures"].append("FRONTIER_SESSION_MISMATCH")
+            if str(fr.get("campaign_id", "")) != campaign_id:
+                out["content_failures"].append("FRONTIER_CAMPAIGN_MISMATCH")
+            if (out["phase"] == "EXECUTE"
+                    and fr.get("panel_and_funding_complete") is not True):
+                out["content_failures"].append("FRONTIER_INCOMPLETE_EXECUTE")
+        pc = _load_json("fclr_volfwd_premium_check_")
+        if pc is None:
+            out["content_failures"].append("PREMIUM_CHECK_JSON_UNREADABLE")
+        else:
+            if str(pc.get("session_id", "")) != latest_sid:
+                out["content_failures"].append("PREMIUM_CHECK_SESSION_MISMATCH")
+            if str(pc.get("campaign_id", "")) != campaign_id:
+                out["content_failures"].append("PREMIUM_CHECK_CAMPAIGN_MISMATCH")
+            if pc.get("n_flagged") != 0:
                 out["content_failures"].append("PREMIUM_CHECK_FLAGGED_UNRESOLVED")
+            if (out["phase"] == "EXECUTE"
+                    and pc.get("n_cells_checked") != VOL_FWD_EXPECTED_PREMIUM_CELLS):
+                out["content_failures"].append("PREMIUM_CHECK_INCOMPLETE_PANEL")
+        au = _load_json("fclr_volfwd_evidence_audit_")
+        if au is None:
+            out["content_failures"].append("EVIDENCE_AUDIT_JSON_UNREADABLE")
+        else:
+            if str(au.get("session") or au.get("session_id") or "") != latest_sid:
+                out["content_failures"].append("AUDIT_SESSION_MISMATCH")
+            if str(au.get("campaign") or au.get("campaign_id") or "") != campaign_id:
+                out["content_failures"].append("AUDIT_CAMPAIGN_MISMATCH")
+            if au.get("all_checks_match") is not True:
+                out["content_failures"].append("AUDIT_NOT_MATCHED")
+        tc = _load_json("trigger_check_")
+        if tc is None:
+            out["content_failures"].append("TRIGGER_JSON_UNREADABLE")
+        else:
+            if str(tc.get("session") or tc.get("session_id") or "") != latest_sid:
+                out["content_failures"].append("TRIGGER_SESSION_MISMATCH")
+            if str(tc.get("campaign") or tc.get("campaign_id") or "") != campaign_id:
+                out["content_failures"].append("TRIGGER_CAMPAIGN_MISMATCH")
+            if tc.get("trigger_fired") is not True:
+                out["content_failures"].append("TRIGGER_NOT_FIRED")
         if out["phase"] == "EXECUTE":
             rc = _load_json("fclr_volfwd_recompute_")
             if rc is None:

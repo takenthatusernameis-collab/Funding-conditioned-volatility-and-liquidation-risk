@@ -27,6 +27,8 @@ sys.path.insert(0, str(REAL / "scripts"))
 
 import check_handoff_heavywork_gate as gate  # noqa: E402
 
+_DROP = object()
+
 
 class TestVolFwdCampaignGate(unittest.TestCase):
     START = "20261212T082446Z"
@@ -81,8 +83,21 @@ class TestVolFwdCampaignGate(unittest.TestCase):
                            "status": "FROZEN_PRE_OUTCOMES"}
             elif prefix == "fclr_volfwd_recompute_":
                 payload = {**common, "all_checks_match": recompute_match}
+            elif prefix == "fclr_volfwd_backfill_manifest_":
+                payload = {**common, "session": f"session_{sid}",
+                           "expected_files": 1310, "downloaded_verified": 410,
+                           "skipped_present_verified": 900, "failed_or_unverified": 0}
+            elif prefix == "fclr_volfwd_frontier_recompute_":
+                payload = {**common, "panel_and_funding_complete": True}
+            elif prefix == "fclr_volfwd_premium_check_":
+                payload = {**common, "n_flagged": 0, "n_cells_checked": 425,
+                           "all_clear": True}
+            elif prefix == "fclr_volfwd_evidence_audit_":
+                payload = {"session": f"session_{sid}", "campaign": camp,
+                           "all_checks_match": True}
             elif prefix == "trigger_check_":
-                payload = {**common, "trigger_fired": True}
+                payload = {**common, "session": f"session_{sid}", "campaign": camp,
+                           "trigger_fired": True}
             else:
                 payload = common
             path.write_text(json.dumps(payload))
@@ -235,9 +250,19 @@ class TestVolFwdCampaignGate(unittest.TestCase):
                            "status": "FROZEN_PRE_OUTCOMES"}
             elif prefix == "fclr_volfwd_premium_check_":
                 payload = {**common, "n_flagged": premium_flagged,
-                           "n_checked": 100}
+                           "n_cells_checked": 290, "all_clear": premium_flagged == 0}
+            elif prefix == "fclr_volfwd_backfill_manifest_":
+                payload = {**common, "session": f"session_{sid}",
+                           "expected_files": 1310, "downloaded_verified": 0,
+                           "skipped_present_verified": 900, "failed_or_unverified": 410}
+            elif prefix == "fclr_volfwd_frontier_recompute_":
+                payload = {**common, "panel_and_funding_complete": False}
+            elif prefix == "fclr_volfwd_evidence_audit_":
+                payload = {"session": f"session_{sid}", "campaign": camp,
+                           "all_checks_match": True}
             elif prefix == "trigger_check_":
-                payload = {**common, "trigger_fired": True}
+                payload = {**common, "session": f"session_{sid}", "campaign": camp,
+                           "trigger_fired": True}
             else:
                 payload = common
             path.write_text(json.dumps(payload))
@@ -331,6 +356,101 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         res = gate.check(repo)
         self.assertFalse(res["pass"])
         self.assertIn("PREREG_FROZEN_FLAG",
+                      res["vol_fwd"]["content_failures"])
+
+    # --- PREP-advance-2 hardening: copy-forward dodge fails closed --------
+
+    def _mutate_json(self, sdir, name, **updates):
+        p = sdir / name
+        d = json.loads(p.read_text())
+        for k, v in updates.items():
+            if v is _DROP:
+                d.pop(k, None)
+            else:
+                d[k] = v
+        p.write_text(json.dumps(d))
+
+    def _prep_repo(self):
+        repo, sdir, camp = self._repo(
+            latest_sid="session_20261220T100000Z",
+            campaign="FCLR-VOL-FWD-02-20261212T091813Z",
+            handoff_ts="2026-12-20T10:00:00Z",
+            grandfather_expires="20270108T000000Z",
+        )
+        self._write_prep_family(sdir, "20261220T100000Z", camp)
+        return repo, sdir, camp
+
+    def test_prep_copied_forward_premium_session_fails_closed(self):
+        repo, sdir, _ = self._prep_repo()
+        self._mutate_json(sdir, "fclr_volfwd_premium_check_20261220T100000Z.json",
+                          session_id="session_20261213T002048Z")
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("PREMIUM_CHECK_SESSION_MISMATCH",
+                      res["vol_fwd"]["content_failures"])
+
+    def test_prep_backfill_counts_inconsistent_fails_closed(self):
+        repo, sdir, _ = self._prep_repo()
+        self._mutate_json(sdir, "fclr_volfwd_backfill_manifest_20261220T100000Z.json",
+                          failed_or_unverified=999)
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("BACKFILL_COUNTS_INCONSISTENT",
+                      res["vol_fwd"]["content_failures"])
+
+    def test_prep_frontier_without_session_id_fails_closed(self):
+        # Pre-hardening frontier scripts emitted no session_id: a copied-
+        # forward frontier must not satisfy a later session.
+        repo, sdir, _ = self._prep_repo()
+        self._mutate_json(sdir, "fclr_volfwd_frontier_recompute_20261220T100000Z.json",
+                          session_id=_DROP)
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("FRONTIER_SESSION_MISMATCH",
+                      res["vol_fwd"]["content_failures"])
+
+    def test_prep_audit_not_matched_fails_closed(self):
+        repo, sdir, _ = self._prep_repo()
+        self._mutate_json(sdir, "fclr_volfwd_evidence_audit_20261220T100000Z.json",
+                          all_checks_match=False)
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("AUDIT_NOT_MATCHED", res["vol_fwd"]["content_failures"])
+
+    def test_prep_trigger_not_fired_fails_closed(self):
+        repo, sdir, _ = self._prep_repo()
+        self._mutate_json(sdir, "trigger_check_20261220T100000Z.json",
+                          trigger_fired=False)
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("TRIGGER_NOT_FIRED", res["vol_fwd"]["content_failures"])
+
+    def test_prep_prereg_campaign_mismatch_fails_closed(self):
+        repo, sdir, _ = self._prep_repo()
+        self._mutate_json(sdir, "fclr_volfwd_prereg_20261220T100000Z.json",
+                          campaign_id="FCLR-VOL-FWD-01-20261212T082446Z")
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("PREREG_CAMPAIGN_MISMATCH",
+                      res["vol_fwd"]["content_failures"])
+
+    def test_execute_incomplete_frontier_and_partial_premium_fail_closed(self):
+        repo, sdir, camp = self._repo(
+            latest_sid="session_20270110T100000Z",
+            campaign="FCLR-VOL-FWD-02-20261212T091813Z",
+            handoff_ts="2027-01-10T10:00:00Z",
+            grandfather_expires="20270108T000000Z",
+        )
+        self._write_family(sdir, "20270110T100000Z", camp)
+        self._mutate_json(sdir, "fclr_volfwd_frontier_recompute_20270110T100000Z.json",
+                          panel_and_funding_complete=False)
+        self._mutate_json(sdir, "fclr_volfwd_premium_check_20270110T100000Z.json",
+                          n_cells_checked=290)
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("FRONTIER_INCOMPLETE_EXECUTE",
+                      res["vol_fwd"]["content_failures"])
+        self.assertIn("PREMIUM_CHECK_INCOMPLETE_PANEL",
                       res["vol_fwd"]["content_failures"])
 
 
