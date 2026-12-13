@@ -1,0 +1,83 @@
+{
+ "all_checks_match": true,
+ "artifacts": [
+  "fclr_volfwd_backfill_20261213T002048Z.py",
+  "fclr_volfwd_backfill_manifest_20261213T002048Z.json",
+  "fclr_volfwd_backfill_manifest_20261213T002048Z.md",
+  "fclr_volfwd_eval_20261213T002048Z.py",
+  "fclr_volfwd_frontier_recompute_20261213T002048Z.json",
+  "fclr_volfwd_frontier_recompute_20261213T002048Z.md",
+  "fclr_volfwd_frontier_recompute_20261213T002048Z.py",
+  "fclr_volfwd_premium_check_20261213T002048Z.json",
+  "fclr_volfwd_premium_check_20261213T002048Z.md",
+  "fclr_volfwd_premium_check_20261213T002048Z.py",
+  "fclr_volfwd_prereg_20261213T002048Z.json",
+  "fclr_volfwd_prereg_20261213T002048Z.md",
+  "fclr_volfwd_recompute_20261213T002048Z.py",
+  "fclr_volfwd_staging_check_20261213T002048Z.json",
+  "fclr_volfwd_staging_check_20261213T002048Z.md",
+  "fclr_volfwd_staging_check_20261213T002048Z.py"
+ ],
+ "backfill": {
+  "all_verified": false,
+  "downloaded_verified": 0,
+  "expected_files": 1310,
+  "failed_or_unverified": 410,
+  "note": "PREP-advance re-verification: 900 skipped-present-verified (840 prior + 60 downloaded in session_20261212T110244Z), 0 downloaded this session (no new cells published upstream since 2026-12-12T11:02Z; Dec-12 daily cells still 404 at 2026-12-13T00:23Z), 410 FAILED = unpublished future cells (2026-12-12..2027-01-07 daily x15 = 405 + fundingRate 2026-12 x5); retried at EXECUTE. Idempotency proven: second full verify reproduced the Dec-12 state exactly with zero cache writes.",
+  "skipped_present_verified": 900
+ },
+ "backfill_manifest_json_sha256": "20d2ce45a4de1dc1e00999b980fa0d9f60674fc940c16443a0ea886bf9f1f3cc",
+ "backfill_manifest_md_sha256": "97c67195623e3a1284c4cef4ae13868544a429c2e86d34e3651df1bde2de63ac",
+ "boot_reps": 2000,
+ "boot_seed": 20261114,
+ "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
+ "campaign_status": "READY_EXECUTE (PREP + PREP-advance complete; EXECUTE time-gated to 2027-01-08)",
+ "fee_sources_read": false,
+ "frontier": {
+  "funding_missing": [
+   "BTCUSDT:2026-12",
+   "ETHUSDT:2026-12",
+   "BNBUSDT:2026-12",
+   "SOLUSDT:2026-12",
+   "XRPUSDT:2026-12"
+  ],
+  "n_incomplete_symbol_days": 135,
+  "note": "Incomplete from 2026-12-12 exactly; train+embargo+Dec01..11 complete. Identical to prior PREP (zero new upstream cells). Expected in PREP; EXECUTE requires complete=true before outcomes.",
+  "panel_and_funding_complete": false
+ },
+ "frontier_recompute_json_sha256": "f312fcdc86585a7a4837f2a2b8915b1d6a5fa0299a4876908e2d827f0b357822",
+ "frontier_recompute_py_sha256": "0b692ee56e8d1db9055ec7afb10ba6a81bf129b483066325e1b86a6567fb9ed3",
+ "frozen_before_outcomes": true,
+ "gate_binder": "FCLR-VOL-FWD two-phase binder (PREP set before VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z; full EXECUTE set after; see scripts/check_handoff_heavywork_gate.py _vol_fwd_state)",
+ "generated_utc": "2026-12-13T00:28:26Z",
+ "holdout_opened": false,
+ "next_required_action": "EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08: install requirements (numpy/pandas) -> backfill remainder (410 cells) -> frontier complete=true -> premium re-check 0 flagged over complete panel -> freeze EXECUTE prereg binding latest PREP prereg sha256 (see bindings) BEFORE outcomes -> stage eval/recompute with fclr_volfwd_staging_check helper (post-eval: INVALID_EVAL_SHA=eval-json sha256) -> heavy evaluation + independent recompute all_checks_match=true + evidence audit (+alias) + trigger under fclr_volfwd_ prefix, campaign FCLR-VOL-FWD-02-20261212T091813Z. Pre-January sessions: do NOT verify-and-stop; run a PREP-advance session only when new daily cells have actually published (check one HEAD first), otherwise fix EXECUTE-path bottlenecks with tested code.",
+ "outcome_data_read": false,
+ "phase": "PREP",
+ "premium_check": {
+  "all_clear": true,
+  "max_median_abs_close": 0.0006027750000000001,
+  "n_cells_checked": 290,
+  "n_flagged": 0,
+  "threshold": 0.05
+ },
+ "premium_check_json_sha256": "84d3ba82791b21724cf8f13a5e2c9efbb730132e1b8b6a4c1b57f16cc018372b",
+ "prereg_frozen_utc": "2026-12-13T00:26:34Z",
+ "prereg_json_sha256": "c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e",
+ "prior_prep_prereg_sha256": "2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d",
+ "sequential_alpha": 0.008333333333333333,
+ "sequential_look_k": 2,
+ "session": "session_20261213T002048Z",
+ "staged_scripts": {
+  "eval_py": "fclr_volfwd_eval_20261213T002048Z.py",
+  "eval_py_sha256": "e83de8b824ef8a283c1b8f735f750bed9c7715625c54326c6cc66f7983b02639",
+  "note": "Copies of session_20261212T110244Z staged templates (placeholder pins intact, verified by staging_check).",
+  "recompute_py": "fclr_volfwd_recompute_20261213T002048Z.py",
+  "recompute_py_sha256": "96ca3c55b513d9fb1e88ed9742f9e9bcbf597fcba6d478b86fb267d57543bbdf"
+ },
+ "staging_check": {
+  "all_checks_match": true,
+  "json_sha256": "c2b1cecf1ec9e9f96973b888224ee9be7d7a0129d7674e7691914e943fa88ff4",
+  "note": "Pin-helper self-test: staged copies compile with all placeholder pins replaced in temp dir; unstaged eval fails closed with no eval JSON written; prereg-sha assert proven (source order) to precede any panel load. EXECUTE staging trap documented in helper docstring: INVALID_EVAL_SHA equals the eval-JSON sha256, known only after the eval run."
+ }
+}
