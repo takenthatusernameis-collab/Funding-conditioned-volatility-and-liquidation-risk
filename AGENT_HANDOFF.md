@@ -1,8 +1,8 @@
-# AGENT HANDOFF — refreshed 20261213T021622Z
+# AGENT HANDOFF — refreshed 20261213T021900Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-13T02:16:22Z — EXECUTE forward look 2 (FCLR-VOL-FWD-02-20261212T091813Z) on/after 2027-01-08 via the fail-closed EXECUTE driver; before then, publication-triggered PREP-advance or tested EXECUTE-path heavy work in a full PREP-set session (no verify-and-stop, no copy-forward)**
+**Message timestamp (UTC): 2026-12-13T02:19:00Z — EXECUTE forward look 2 (FCLR-VOL-FWD-02-20261212T091813Z) on/after 2027-01-08 via the fail-closed EXECUTE driver; before then, publication-triggered PREP-advance or tested EXECUTE-path heavy work in a full PREP-set session (no verify-and-stop, no copy-forward)**
 
 **Repository**: Funding-conditioned-volatility-and-liquidation-risk
 **Rank-0 campaign**: FCLR-VOL-FWD-02-20261212T091813Z (forward look 2 on 2026-12, k=2, alpha_2 = 0.05/(2*3) = 0.008333...)
