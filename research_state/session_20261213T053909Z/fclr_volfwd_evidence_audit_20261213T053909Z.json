@@ -1,0 +1,173 @@
+{
+ "all_checks_match": true,
+ "artifacts": [
+  "evidence_audit_20261213T053909Z.json",
+  "fclr_volfwd_backfill_20261213T053909Z.py",
+  "fclr_volfwd_backfill_manifest_20261213T053909Z.json",
+  "fclr_volfwd_backfill_manifest_20261213T053909Z.md",
+  "fclr_volfwd_eval_20261213T053909Z.py",
+  "fclr_volfwd_evidence_audit_20261213T053909Z.json",
+  "fclr_volfwd_evidence_audit_20261213T053909Z.md",
+  "fclr_volfwd_evidence_audit_20261213T053909Z.py",
+  "fclr_volfwd_execute_driver_20261213T053909Z.py",
+  "fclr_volfwd_execute_driver_check_20261213T053909Z.json",
+  "fclr_volfwd_execute_driver_check_20261213T053909Z.md",
+  "fclr_volfwd_frontier_recompute_20261213T053909Z.json",
+  "fclr_volfwd_frontier_recompute_20261213T053909Z.md",
+  "fclr_volfwd_frontier_recompute_20261213T053909Z.py",
+  "fclr_volfwd_premium_check_20261213T053909Z.json",
+  "fclr_volfwd_premium_check_20261213T053909Z.md",
+  "fclr_volfwd_premium_check_20261213T053909Z.py",
+  "fclr_volfwd_prereg_20261213T053909Z.json",
+  "fclr_volfwd_prereg_20261213T053909Z.md",
+  "fclr_volfwd_recompute_20261213T053909Z.py",
+  "fclr_volfwd_staging_check_20261213T053909Z.json",
+  "fclr_volfwd_staging_check_20261213T053909Z.md",
+  "fclr_volfwd_staging_check_20261213T053909Z.py",
+  "trigger_check_20261213T053909Z.json"
+ ],
+ "backfill": {
+  "all_verified": false,
+  "downloaded_verified": 0,
+  "expected_files": 1310,
+  "failed_or_unverified": 410,
+  "skipped_present_verified": 900
+ },
+ "backfill_manifest_json_sha256": "44eb63d6e73b1711ebcb08fcdce14da7713bfb16abeea866d7e1d4e4e3ef0cb0",
+ "backfill_manifest_md_sha256": "9a572ed8aa3dcc68333d2417f01b21707392ec4c481668c9694c83b8efc06a36",
+ "boot_reps": 2000,
+ "boot_seed": 20261114,
+ "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
+ "campaign_status": "READY_EXECUTE (PREP + PREP-advance + PREP-advance-2 + PREP-advance-3 + PREP-advance-4 + PREP-advance-5 + PREP-advance-6 complete incl. look-3 scaffold + EXECUTE CLI pass-path locked; EXECUTE time-gated to 2027-01-08)",
+ "checks": {
+  "backfill_counts_sum": true,
+  "backfill_session_campaign": true,
+  "backfill_verified_vs_latest_prior": true,
+  "driver_check_matched": true,
+  "driver_hardening_checks_present_and_true": true,
+  "frontier_incomplete_only_unpublished": true,
+  "frontier_session_campaign": true,
+  "frontier_split_readiness_consistent": true,
+  "look3_scaffold_live_derived_and_valid": true,
+  "no_outcome_artifacts_in_prep": true,
+  "premium_clear": true,
+  "premium_repair_plan_empty_when_clear": true,
+  "prereg_binds_current_files": true,
+  "prereg_chain": true,
+  "prereg_design_identical": true,
+  "prereg_flags": true,
+  "staging_check_matched": true
+ },
+ "execute_driver": {
+  "all_checks_match": true,
+  "checks": {
+   "cli_build_prereg_execute_chain": true,
+   "cli_build_prereg_execute_refuses_incomplete_clean": true,
+   "cli_preflight_complete_exit0": true,
+   "deps_preflight_reports_honestly": true,
+   "execute_happy_path_design_identical": true,
+   "execute_happy_path_flags": true,
+   "execute_refuses_flagged_premium": true,
+   "execute_refuses_incomplete_frontier": true,
+   "execute_refuses_partial_premium_290": true,
+   "funding_readiness_both_complete_passes": true,
+   "funding_readiness_daily_complete_funding_missing": true,
+   "funding_readiness_funding_complete_daily_missing": true,
+   "look3_scaffold_alpha3_and_windows": true,
+   "look3_scaffold_core_design_identical": true,
+   "look3_scaffold_not_frozen": true,
+   "look3_scaffold_rejects_frozen_flag": true,
+   "look3_scaffold_rejects_overlap_or_design_drift": true,
+   "look3_scaffold_rejects_wrong_alpha": true,
+   "look3_scaffold_template_bound": true,
+   "look3_scaffold_validates": true,
+   "premium_repair_plan_binds_sha_and_url": true,
+   "premium_repair_quarantines_and_replaces_clean": true,
+   "premium_repair_refuses_sha_drift": true,
+   "premium_repair_refuses_still_corrupt_replacement": true,
+   "prep_allows_expected_incomplete_panel": true,
+   "prep_refuses_flagged_premium": true,
+   "recompute_pins_match_hashlib": true,
+   "recompute_pins_refuse_before_eval": true,
+   "template_is_latest_prior_prereg": true
+  },
+  "json_sha256": "9e2ba0aac1dd967f159906aa6a7df58893b85867d6d70bf6eeab4be29626d9f4",
+  "note": "Fail-closed driver re-run with PREP-advance-5 hardening: funding/daily split readiness, flagged-premium quarantine+repair helper (--premium-repair-plan / --repair-flagged), look-3 scaffold derivation+validation (--look3-scaffold), generic prereg-chain preservation (advance_3 no longer re-pointed)."
+ },
+ "fee_sources_read": false,
+ "frontier": {
+  "daily_panel_complete": false,
+  "funding_missing": [
+   "BTCUSDT:2026-12",
+   "ETHUSDT:2026-12",
+   "BNBUSDT:2026-12",
+   "SOLUSDT:2026-12",
+   "XRPUSDT:2026-12"
+  ],
+  "funding_monthly_complete": false,
+  "n_incomplete_symbol_days": 135,
+  "note": "Incomplete from 2026-12-12 exactly (unpublished); train+embargo+Dec01..11 complete. Split readiness added PREP-advance-4."
+ },
+ "frontier_recompute_json_sha256": "f5d282aee4a8fc50092e55ab559b017fd7d386cfb8ba44dcf31db99b3d56e736",
+ "frontier_recompute_py_sha256": "002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd",
+ "frozen_before_outcomes": true,
+ "gate_binder": "FCLR-VOL-FWD two-phase binder; PREP-advance-5 keeps driver+staging required/content-bound in both phases. Named hardening backlog is now EMPTY (look-3 scaffold landed this session); pre-2027-01-08 work is publication-triggered PREP advances only.",
+ "generated_utc": "2026-12-13T05:48:00Z",
+ "holdout_opened": false,
+ "look3_scaffold": {
+  "alpha_k": 0.004166666666666667,
+  "forward_cell": {
+   "embargo": [
+    "2026-12-25",
+    "2026-12-31"
+   ],
+   "execute_on_or_after": "2027-02-08",
+   "maturity_end": "2027-02-07",
+   "panel_end": "2027-02-07",
+   "panel_start": "2026-11-15",
+   "test": [
+    "2027-01-01",
+    "2027-01-31"
+   ],
+   "train": [
+    "2026-11-25",
+    "2026-12-24"
+   ]
+  },
+  "frozen_before_outcomes": false,
+  "look_k": 3,
+  "note": "Derived+validated live in audit; driver check JSON bound to same template sha.",
+  "template_prereg_sha256": "1f5b93e822274a5d33bdf199d0a4bbe5903bb8e5ce512dd28d4b1b4a6e823f57"
+ },
+ "next_required_action": "EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08 via fclr_volfwd_execute_driver (deps preflight -> backfill remainder -> frontier daily+funding complete -> premium 0-flagged over 425 (--repair-flagged if flagged, then re-check) -> driver --build-prereg EXECUTE -> stage eval -> run eval -> driver recompute_pins -> stage+run recompute all_checks_match=true -> audit+trigger+frontier+handoff)",
+ "outcome_data_read": false,
+ "phase": "PREP",
+ "premium_check": {
+  "all_clear": true,
+  "max_median_abs_close": 0.0006027750000000001,
+  "n_cells_checked": 290,
+  "n_flagged": 0,
+  "threshold": 0.05
+ },
+ "premium_check_json_sha256": "c723aa30cb0af946539d85bb4c5305f9863499214d8885ed591076c318da23ee",
+ "prereg_frozen_utc": "2026-12-13T05:48:00Z",
+ "prereg_json_sha256": "dad73e60b7390836a1d85ae01708fe4949b68ac7f241d3f9df43d4a406e34af8",
+ "prior_prep_advance_2_prereg_sha256": "5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0",
+ "prior_prep_advance_3_prereg_sha256": "38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa",
+ "prior_prep_advance_4_prereg_sha256": "64867da118f56225a7ecc564f3c972831eba1bfc5ac11008a4cb6f2fd5f5f3fd",
+ "prior_prep_advance_5_prereg_sha256": "1f5b93e822274a5d33bdf199d0a4bbe5903bb8e5ce512dd28d4b1b4a6e823f57",
+ "prior_prep_advance_prereg_sha256": "c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e",
+ "prior_prep_prereg_sha256": "2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d",
+ "sequential_alpha": 0.008333333333333333,
+ "sequential_look_k": 2,
+ "session": "session_20261213T053909Z",
+ "staged_scripts": {
+  "eval_py": "fclr_volfwd_eval_20261213T053909Z.py",
+  "eval_py_sha256": "e83de8b824ef8a283c1b8f735f750bed9c7715625c54326c6cc66f7983b02639",
+  "note": "Placeholder-pinned copies staged for EXECUTE; staging helper owns pin replacement. No eval/recompute JSON in PREP (gate-forbidden)."
+ },
+ "staging_check": {
+  "all_checks_match": true,
+  "json_sha256": "6be891992ef4ab9c4f78cb6449269197df56b015b8fd5faf0aa7f494041436d1"
+ }
+}

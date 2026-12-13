@@ -30,23 +30,23 @@
   "template_is_latest_prior_prereg": true
  },
  "deps_preflight_now": {
-  "all_present": false,
+  "all_present": true,
   "numpy": {
-   "error": "ModuleNotFoundError: No module named 'numpy'",
-   "present": false
+   "present": true,
+   "version": "2.5.5"
   },
   "pandas": {
-   "error": "ModuleNotFoundError: No module named 'pandas'",
-   "present": false
+   "present": true,
+   "version": "3.1.2"
   },
   "remediation_if_missing": "pip install -r requirements.txt (numpy/pandas/scipy)",
   "scipy": {
-   "error": "ModuleNotFoundError: No module named 'scipy'",
-   "present": false
+   "present": true,
+   "version": "1.18.1"
   }
  },
  "execute_order": "pip install -r requirements.txt -> backfill remainder -> frontier complete=true (daily AND funding-monthly split-readiness) -> premium 0-flagged/425 (if flagged: driver --repair-flagged quarantine+re-download, then re-check) -> driver build_prereg EXECUTE (refuses otherwise) -> stage eval via staging helper -> run eval -> driver recompute_pins (post-eval) -> stage+run recompute all_checks_match=true -> audit/trigger",
- "generated_utc": "2026-12-13T05:07:21Z",
+ "generated_utc": "2026-12-13T05:32:09Z",
  "look3_scaffold": {
   "alpha_k": 0.004166666666666667,
   "core_design_fields": [

@@ -1,7 +1,7 @@
 # EXECUTE Driver Check — FCLR-VOL-FWD-02-20261212T091813Z (session_20261213T045715Z)
 
-- Generated: 2026-12-13T05:07:21Z | all_checks_match=True
-- Deps preflight now: all_present=False (numpy=False, pandas=False, scipy=False); remediation: pip install -r requirements.txt (numpy/pandas/scipy)
+- Generated: 2026-12-13T05:32:09Z | all_checks_match=True
+- Deps preflight now: all_present=True (numpy=True, pandas=True, scipy=True); remediation: pip install -r requirements.txt (numpy/pandas/scipy)
 
 ## Checks
 
