@@ -926,6 +926,62 @@ VOL_FWD_PREP_REQUIRED = (
 # the recompute JSON to the campaign.
 VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 
+# FCLR-VOL-FWD-02 anti-churn hardening (bottleneck removal, 2026-12-13):
+# the PREP binder bound every JSON to session+campaign but never checked
+# download counts or new-code evidence, so a PREP session after advance-7
+# could copy-forward the full advance-7 set (session/campaign rebound,
+# downloaded_verified=0) and pass green with zero heavy work -- the exact
+# avoid-work dodge the handoff prose forbade but the machine did not. From
+# the first PREP session AFTER advance-7 (session_20261213T134238Z, the
+# baseline, itself exempt), a PREP session must show either
+# downloaded_verified > 0 (new sha-verified cells landed) OR a new tested
+# deliverable: a driver/staging check name beyond the advance-7 baseline
+# sets below, passing, named in the trigger JSON via
+# new_tested_deliverable + new_deliverable_checks_passed=true (advance-7
+# driver 29 checks / staging 7 checks). EXECUTE is exempt: its complete-
+# panel + complete-frontier bindings already force the heavy look.
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261213T134238Z"
+VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
+    "cli_build_prereg_execute_chain",
+    "cli_build_prereg_execute_refuses_incomplete_clean",
+    "cli_preflight_complete_exit0",
+    "deps_preflight_reports_honestly",
+    "execute_happy_path_design_identical",
+    "execute_happy_path_flags",
+    "execute_refuses_flagged_premium",
+    "execute_refuses_incomplete_frontier",
+    "execute_refuses_partial_premium_290",
+    "funding_readiness_both_complete_passes",
+    "funding_readiness_daily_complete_funding_missing",
+    "funding_readiness_funding_complete_daily_missing",
+    "look3_scaffold_alpha3_and_windows",
+    "look3_scaffold_core_design_identical",
+    "look3_scaffold_not_frozen",
+    "look3_scaffold_rejects_frozen_flag",
+    "look3_scaffold_rejects_overlap_or_design_drift",
+    "look3_scaffold_rejects_wrong_alpha",
+    "look3_scaffold_template_bound",
+    "look3_scaffold_validates",
+    "premium_repair_plan_binds_sha_and_url",
+    "premium_repair_quarantines_and_replaces_clean",
+    "premium_repair_refuses_sha_drift",
+    "premium_repair_refuses_still_corrupt_replacement",
+    "prep_allows_expected_incomplete_panel",
+    "prep_refuses_flagged_premium",
+    "recompute_pins_match_hashlib",
+    "recompute_pins_refuse_before_eval",
+    "template_is_latest_prior_prereg",
+})
+VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
+    "prep_eval_placeholders_intact",
+    "prep_recompute_placeholders_intact",
+    "prereg_sha_assert_precedes_panel_load",
+    "staged_eval_compiles_and_pins_replaced",
+    "staged_recompute_compiles",
+    "unstaged_eval_fails_closed",
+    "unstaged_eval_wrote_no_json",
+})
+
 # FCLR-VOL-BROAD-01 hardening: the repository name leads with
 # "Funding-conditioned-volatility", yet every leakage-robust volatility null
 # (FCLR-011, FCLR-PANEL-FE-001) was established on a 5-coin panel. The broad
@@ -2760,6 +2816,8 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
         "content_failures": [],
         "has_trigger_check": False,
         "has_evidence_audit_alias": False,
+        "prep_downloaded_verified": None,
+        "prep_new_check_names": [],
         "pass": True,
         "superseded_by": None,
     }
@@ -2998,6 +3056,39 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
                 out["content_failures"].append("AUDIT_ALIAS_CAMPAIGN_MISMATCH")
             if ala.get("all_checks_match") is not True:
                 out["content_failures"].append("AUDIT_ALIAS_NOT_MATCHED")
+        # Anti-churn (post-advance-7 PREP): a zero-download PREP session
+        # must carry a new tested deliverable beyond the baseline check
+        # sets, named in the trigger JSON -- see the constant block. The
+        # baseline session itself (advance-7, 15 cells landed) is exempt.
+        if (out["phase"] == "PREP"
+                and latest_sid > VOL_FWD_ANTI_CHURN_BASELINE_SESSION):
+            def _true_check_names(payload, baseline):
+                checks = payload.get("checks") if isinstance(payload, dict) else None
+                if not isinstance(checks, dict):
+                    return set()
+                return {k for k, v in checks.items()
+                        if v is True and k not in baseline}
+            _new_checks = sorted(
+                _true_check_names(dc, VOL_FWD_BASELINE_DRIVER_CHECKS)
+                | _true_check_names(sc, VOL_FWD_BASELINE_STAGING_CHECKS))
+            out["prep_new_check_names"] = _new_checks
+            _downloaded = None
+            if isinstance(bf, dict):
+                try:
+                    _downloaded = int(bf.get("downloaded_verified") or 0)
+                except Exception:
+                    _downloaded = None
+            out["prep_downloaded_verified"] = _downloaded
+            _deliverable = tc.get("new_tested_deliverable") if tc else None
+            _has_deliverable = (
+                bool(_new_checks)
+                and isinstance(_deliverable, str)
+                and bool(_deliverable.strip())
+                and tc.get("new_deliverable_checks_passed") is True
+            )
+            if not ((_downloaded or 0) > 0 or _has_deliverable):
+                out["content_failures"].append(
+                    "PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE")
         if out["phase"] == "PREP":
             for _pfx in ("fclr_volfwd_eval_", "fclr_volfwd_recompute_"):
                 if any(f.startswith(_pfx) and f.endswith(".json")

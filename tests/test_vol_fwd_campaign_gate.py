@@ -269,8 +269,8 @@ class TestVolFwdCampaignGate(unittest.TestCase):
                            "n_cells_checked": 290, "all_clear": premium_flagged == 0}
             elif prefix == "fclr_volfwd_backfill_manifest_":
                 payload = {**common, "session": f"session_{sid}",
-                           "expected_files": 1310, "downloaded_verified": 0,
-                           "skipped_present_verified": 900, "failed_or_unverified": 410}
+                           "expected_files": 1310, "downloaded_verified": 5,
+                           "skipped_present_verified": 900, "failed_or_unverified": 405}
             elif prefix == "fclr_volfwd_frontier_recompute_":
                 payload = {**common, "panel_and_funding_complete": False}
             elif prefix == "fclr_volfwd_evidence_audit_":
@@ -550,6 +550,71 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertFalse(res["pass"])
         self.assertIn("RECOMPUTE_CAMPAIGN_MISMATCH",
                       res["vol_fwd"]["content_failures"])
+
+    # --- Anti-churn hardening (2026-12-13): post-advance-7 PREP sessions
+    # must land new cells or carry a new tested deliverable ---
+
+    def _zero_download(self, sdir):
+        self._mutate_json(
+            sdir, "fclr_volfwd_backfill_manifest_20261220T100000Z.json",
+            downloaded_verified=0, failed_or_unverified=410)
+
+    def test_prep_zero_download_no_new_deliverable_fails_closed(self):
+        repo, sdir, _ = self._prep_repo()
+        self._zero_download(sdir)
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        vf = res["vol_fwd"]
+        self.assertIn("PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE",
+                      vf["content_failures"])
+        self.assertEqual(vf["prep_downloaded_verified"], 0)
+        self.assertEqual(vf["prep_new_check_names"], [])
+
+    def test_prep_zero_download_with_new_deliverable_passes(self):
+        repo, sdir, _ = self._prep_repo()
+        self._zero_download(sdir)
+        self._mutate_json(
+            sdir, "fclr_volfwd_execute_driver_check_20261220T100000Z.json",
+            checks={"prep_advance8_new_gate_check": True})
+        self._mutate_json(
+            sdir, "trigger_check_20261220T100000Z.json",
+            new_tested_deliverable="new gate check landed",
+            new_deliverable_checks_passed=True)
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertEqual(vf["prep_new_check_names"],
+                         ["prep_advance8_new_gate_check"], vf)
+        self.assertTrue(vf["pass"], vf)
+        self.assertTrue(res["pass"], res["failures"])
+
+    def test_prep_new_check_without_trigger_flag_fails_closed(self):
+        repo, sdir, _ = self._prep_repo()
+        self._zero_download(sdir)
+        self._mutate_json(
+            sdir, "fclr_volfwd_execute_driver_check_20261220T100000Z.json",
+            checks={"prep_advance8_new_gate_check": True})
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE",
+                      res["vol_fwd"]["content_failures"])
+
+    def test_prep_baseline_session_exempt_from_anti_churn(self):
+        repo, sdir, camp = self._repo(
+            latest_sid="session_20261213T134238Z",
+            campaign="FCLR-VOL-FWD-02-20261212T091813Z",
+            handoff_ts="2026-12-13T14:44:16Z",
+            grandfather_expires="20270108T000000Z",
+        )
+        self._write_prep_family(sdir, "20261213T134238Z", camp)
+        self._mutate_json(
+            sdir, "fclr_volfwd_backfill_manifest_20261213T134238Z.json",
+            downloaded_verified=0, failed_or_unverified=410)
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertEqual(vf["phase"], "PREP", vf)
+        self.assertNotIn("PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE",
+                         vf["content_failures"])
+        self.assertTrue(vf["pass"], vf)
 
 
 if __name__ == "__main__":
