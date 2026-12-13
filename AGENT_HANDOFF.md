@@ -1,13 +1,13 @@
-# AGENT HANDOFF — refreshed 20261213T032438Z
+# AGENT HANDOFF — refreshed 20261213T032652Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-13T03:24:38Z — EXECUTE forward look 2 (FCLR-VOL-FWD-02-20261212T091813Z) on/after 2027-01-08 via the fail-closed EXECUTE driver; before then, publication-triggered PREP-advance or tested EXECUTE-path hardening in a full PREP-set session (no idle report, no verify-and-stop, no copy-forward)**
+**Message timestamp (UTC): 2026-12-13T03:26:52Z — EXECUTE forward look 2 (FCLR-VOL-FWD-02-20261212T091813Z) on/after 2027-01-08 via the fail-closed EXECUTE driver; before then, publication-triggered heavy work: probe Binance Vision for Dec-12 cells (HEAD https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-12-12.zip), then EITHER a full PREP-advance session (200) OR tested EXECUTE-path hardening (404) — never idle report, never verify-and-stop, never copy-forward**
 
 **Repository**: Funding-conditioned-volatility-and-liquidation-risk
 **Rank-0 campaign**: FCLR-VOL-FWD-02-20261212T091813Z (forward look 2 on 2026-12, k=2, alpha_2 = 0.05/(2*3) = 0.008333...)
 **Last completed heavy session**: session_20261213T022821Z (PREP-advance-3 complete, gate-hardened, EXECUTE driver tested)
-**Program status**: ACTIVE — EXECUTE time-gated to 2027-01-08; PREP + PREP-advance + PREP-advance-2 + PREP-advance-3 done, EXECUTE path driver-enforced
+**Program status**: ACTIVE — EXECUTE time-gated to 2027-01-08; PREP + PREP-advance + PREP-advance-2 + PREP-advance-3 done, EXECUTE path driver-enforced; **active_heavy_work=true** (publication-triggered PREP-advance or EXECUTE-path hardening owed this session before 2027-01-08)
 **Grandfather / phase marker**: VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 
 > **Repudiated duplicate**: `AGENT_HANDOFF_20261213T030751Z.md` (root-level stray, now archived as `handoff_archive/AGENT_HANDOFF_20261213T030751Z.superseded.md`) is **superseded and invalid** — its "if before 2027-01-08, report status only, no heavy work" instruction reinstates the verify-and-stop escape hatch deleted in PREP-advance-2, and its `scripts/fclr_volfwd_*` paths do not exist (those scripts live in session dirs). This file is the **single durable handoff**. Do not create another root `AGENT_HANDOFF_*.md`.
@@ -86,17 +86,21 @@ The repository name has **two halves** — "funding-conditioned volatility" AND 
 
 ### IF YOU ARE READING THIS BEFORE 2027-01-08
 
-**Do not idle, do not fabricate churn, do not exit artifact-free, and do not merely "report status honestly"** (the repudiated 03:07:51Z duplicate's instruction — invalid). The binding rule is publication-triggered heavy work:
+**Do not idle, do not fabricate churn, do not exit artifact-free, and do not merely "report status honestly"** (the repudiated 03:07:51Z duplicate's instruction — invalid). The binding rule is publication-triggered heavy work. Rank-0 is **FCLR-VOL-FWD-02** (forward look 2, 2026-12 block, k=2, alpha_2 = 0.05/(2*3) = 0.008333...); no future session may avoid it.
 
-1. **Probe first** (one HEAD request, seconds): `https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-<next-unpublished-date>.zip` (first unpublished date was 2026-12-12 at 2026-12-13T03:22Z; advance it as cells land).
-2. **If 200**: you owe one full PREP-advance session (fresh `session_<UTC>/`, adapted PREP-advance-3 scripts: remainder-only backfill probe, frontier recompute, premium check, identical-design prereg bound to `38d9d4bf...`, driver + staging self-tests, evidence audit + alias, trigger check). The gate's PREP binder enforces exactly this set on any post-start session directory — a minimal or prose-only dir fails closed, and copied-forward JSONs fail the session-bound content checks too. Each such session shrinks the 410 remainder the EXECUTE session must fetch.
-3. **If still 404**: you still owe heavy work — a **tested EXECUTE-path fix or hardening** (code + regression test) landed in a full PREP-set session (remainder probe, frontier, premium, driver-bound prereg, audit, trigger), exactly as PREP-advance-2/3 did. "No new cells" is a finding to record in that set, not a licence to stop. Named hardening backlog (pick one, prove it with a failing-then-passing test; do not re-ship a copy):
+1. **Probe first** (one HEAD request, seconds): `https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-<next-unpublished-date>.zip` (first unpublished date was 2026-12-12 at 2026-12-13T03:22Z; advance it as cells land). Re-probing a 404 endpoint with no new evidence is not progress — do not loop it.
+
+2. **If 200 (new cells published)**: you owe one full PREP-advance session under a fresh `research_state/session_<UTC>/`, adapted from PREP-advance-3 scripts: remainder-only backfill probe, frontier recompute, premium value-check, identical-design prereg bound to `38d9d4bf...`, driver + staging self-tests, evidence audit + alias, trigger check. The gate's PREP binder enforces exactly this set on any post-start session directory — a minimal or prose-only dir fails closed, and copied-forward JSONs fail the session-bound content checks too. Each such session shrinks the 410-cell remainder the EXECUTE session must fetch.
+
+3. **If still 404 (no new cells)**: you still owe heavy work — a **tested EXECUTE-path fix or hardening** (code + regression test) landed in a full PREP-set session (remainder probe, frontier, premium, driver-bound prereg, audit, trigger), exactly as PREP-advance-2/3 did. "No new cells" is a finding to record in that set, not a licence to stop. Named hardening backlog (pick one, prove it with a failing-then-passing test; do not re-ship a copy):
    - **Flagged-premium repair path**: EXECUTE currently only *refuses* on a flagged premium cell; the Nov-2026 quarantine+re-download was manual. Build a tested quarantine helper (sha256 provenance in, verified replacement out, design unchanged) so an EXECUTE-day flag cannot strand the session.
    - **Look-3 scaffold**: auto-derive the look-3 (2027-01, k=3, alpha_3=0.05/12) prereg skeleton from the EXECUTE prereg chain (dynamic `max(session)` derivation, no hardcoded stamp), fixture-tested without touching any outcome.
    - **Funding-monthly readiness**: distinguish daily-cell readiness from the fundingRate-2026-12 monthly cell in frontier/preflight reporting (monthly publishes later; conflating them risks a false "complete"), with a fixture test for each state.
    If you genuinely find none of these applicable, say so with evidence **inside** a full PREP-set session whose driver self-test you re-ran — never as a bare verify-and-exit.
+
 4. **Last step, always**: update this handoff (new timestamp, your session as latest, archive the prior version to `handoff_archive/AGENT_HANDOFF_<old-stamp>.md`) and re-run the gate to `pass=true` before finishing. A session dir newer than this handoff = `HANDOFF_STALE_LATEST_SESSION` = gate FAIL.
-5. **Never** compute truncated December outcomes, never re-score consumed windows, never write root-level `research_state/*` files (498/500).
+
+5. **Never** compute truncated December outcomes, never re-score consumed windows (2024-01/02 are train-infeasible traps), never write root-level `research_state/*` files (498/500 cap), never create a second root handoff.
 
 ### EVIDENCE ANCHORS (immutable, on-disk)
 
