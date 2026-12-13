@@ -1,0 +1,11 @@
+{
+ "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
+ "checked_utc": "2026-12-13T14:24:29Z",
+ "executed_verdict": null,
+ "next_required_action": "EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08 via fclr_volfwd_execute_driver (deps preflight -> backfill remainder -> frontier daily+funding complete -> premium 0-flagged over 425 (--repair-flagged if flagged, then re-check) -> driver --build-prereg EXECUTE -> stage eval -> run eval -> driver recompute_pins -> stage+run recompute all_checks_match=true -> audit+trigger+frontier+handoff)",
+ "prep_verdict": "PREP_ADVANCE7_COMPLETE_NO_OUTCOME_COMPUTED",
+ "reason": "PREP-advance-7 executed (new tested deliverable, not probe churn): Dec-12 cells downloaded+verified (15 files) via the remainder-only probe vs latest prior manifest; remainder-only probe vs latest prior manifest session_20261213T053909Z (900 sha-verified, 395 HEAD-probed remainder, 15 downloaded at probe), frontier incomplete only from 2026-12-13 (130 symbol-days) + funding_missing=['BTCUSDT:2026-12', 'ETHUSDT:2026-12', 'BNBUSDT:2026-12', 'SOLUSDT:2026-12', 'XRPUSDT:2026-12'] with split readiness (daily=False, funding_monthly=False), premium 295 cells checked, 0 flagged, driver self-test re-run with look-3 scaffold derivation+validator (failing-then-passing), generic prereg-chain preservation and advance_6 named key, staging self-test re-run, identical-design prereg frozen pre-outcomes. Named hardening backlog now empty; EXECUTE CLI success path is machine-verified. No December outcome computed or read.",
+ "session": "session_20261213T134238Z",
+ "trigger": "FORWARD_LOOK2_PREP_ADVANCE7_COMPLETE_DEC12_BACKFILL_LANDING_EXECUTE_GATED_20270108",
+ "trigger_fired": true
+}
