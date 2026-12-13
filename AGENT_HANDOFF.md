@@ -1,8 +1,8 @@
-# AGENT HANDOFF — refreshed 20261213T051819Z
+# AGENT HANDOFF — refreshed 20261213T052621Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-13T05:18:19Z — EXECUTE forward look 2 (FCLR-VOL-FWD-02-20261212T091813Z) on/after 2027-01-08 via the fail-closed EXECUTE driver; before then, probe Binance Vision for Dec-12 cells (HEAD https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-12-12.zip) — new cells (200) owe one full PREP-advance session, still-404 owes NO probe-only churn session (named hardening backlog is now EMPTY); after look-2 EXECUTE, freeze look-3 PREP from the landed scaffold, then EXECUTE look 3 on/after 2027-02-08. Re-probed 2026-12-13T05:15:18Z: Dec-12 AND Dec-13 markPriceKlines HEAD both HTTP 404, so this refresh created NO new session dir — a 0-download rerun dir is churn, not progress**
+**Message timestamp (UTC): 2026-12-13T05:26:21Z — EXECUTE forward look 2 (FCLR-VOL-FWD-02-20261212T091813Z) on/after 2027-01-08 via the fail-closed EXECUTE driver; before then, probe Binance Vision for Dec-12 cells (HEAD https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-12-12.zip) — new cells (200) owe one full PREP-advance session, still-404 owes NO probe-only churn session (named hardening backlog is now EMPTY); after look-2 EXECUTE, freeze look-3 PREP from the landed scaffold, then EXECUTE look 3 on/after 2027-02-08. Re-probed 2026-12-13T05:26:37Z: Dec-12 AND Dec-13 markPriceKlines HEAD both HTTP 404, so this refresh created NO new session dir — a 0-download rerun dir is churn, not progress**
 
 **Repository**: Funding-conditioned-volatility-and-liquidation-risk
 **Rank-0 campaign**: FCLR-VOL-FWD-02-20261212T091813Z (forward look 2 on 2026-12, k=2, alpha_2 = 0.05/(2*3) = 0.008333...)
