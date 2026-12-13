@@ -1,0 +1,11 @@
+{
+ "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
+ "checked_utc": "2026-12-13T05:09:43Z",
+ "executed_verdict": null,
+ "next_required_action": "EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08 via fclr_volfwd_execute_driver (deps preflight -> backfill remainder -> frontier daily+funding complete -> premium 0-flagged over 425 (--repair-flagged if flagged, then re-check) -> driver --build-prereg EXECUTE -> stage eval -> run eval -> driver recompute_pins -> stage+run recompute all_checks_match=true -> audit+trigger+frontier+handoff)",
+ "prep_verdict": "PREP_ADVANCE5_COMPLETE_NO_OUTCOME_COMPUTED",
+ "reason": "PREP-advance-5 executed: remainder-only probe vs latest prior manifest session_20261213T034702Z (900 sha-verified, 410 HEAD-probed remainder, 0 downloaded at probe), frontier incomplete only from 2026-12-12 (135 symbol-days) + funding_missing=['BTCUSDT:2026-12', 'ETHUSDT:2026-12', 'BNBUSDT:2026-12', 'SOLUSDT:2026-12', 'XRPUSDT:2026-12'] with split readiness (daily=False, funding_monthly=False), premium 290/0 flagged, driver self-test re-run with look-3 scaffold derivation+validator (failing-then-passing) and generic prereg-chain preservation fix, staging self-test re-run, identical-design prereg frozen pre-outcomes. Named hardening backlog now empty. No December outcome computed or read.",
+ "session": "session_20261213T045715Z",
+ "trigger": "FORWARD_LOOK2_PREP_ADVANCE5_COMPLETE_LOOK3_SCAFFOLD_LANDED_EXECUTE_GATED_20270108",
+ "trigger_fired": true
+}
