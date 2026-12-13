@@ -1,0 +1,38 @@
+{
+ "all_checks_match": true,
+ "campaign_id": "FCLR-VOL-FWD-02-20261212T091813Z",
+ "checks": {
+  "deps_preflight_reports_honestly": true,
+  "execute_happy_path_design_identical": true,
+  "execute_happy_path_flags": true,
+  "execute_refuses_flagged_premium": true,
+  "execute_refuses_incomplete_frontier": true,
+  "execute_refuses_partial_premium_290": true,
+  "prep_allows_expected_incomplete_panel": true,
+  "prep_refuses_flagged_premium": true,
+  "recompute_pins_match_hashlib": true,
+  "recompute_pins_refuse_before_eval": true,
+  "template_is_latest_prior_prereg": true
+ },
+ "deps_preflight_now": {
+  "all_present": false,
+  "numpy": {
+   "error": "ModuleNotFoundError: No module named 'numpy'",
+   "present": false
+  },
+  "pandas": {
+   "error": "ModuleNotFoundError: No module named 'pandas'",
+   "present": false
+  },
+  "remediation_if_missing": "pip install -r requirements.txt (numpy/pandas/scipy)",
+  "scipy": {
+   "error": "ModuleNotFoundError: No module named 'scipy'",
+   "present": false
+  }
+ },
+ "execute_order": "pip install -r requirements.txt -> backfill remainder -> frontier complete=true -> premium 0-flagged/425 -> driver build_prereg EXECUTE (refuses otherwise) -> stage eval via staging helper -> run eval -> driver recompute_pins (post-eval) -> stage+run recompute all_checks_match=true -> audit/trigger",
+ "generated_utc": "2026-12-13T02:43:30Z",
+ "mode": "SELF_TEST_NO_OUTCOMES",
+ "note": "Synthetic fixtures + the real template design only; no December outcome computed or read, no real prereg written by --self-test.",
+ "session_id": "session_20261213T022821Z"
+}

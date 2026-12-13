@@ -1,0 +1,122 @@
+{
+ "all_checks_match": true,
+ "artifacts": [
+  "evidence_audit_20261213T022821Z.json",
+  "fclr_volfwd_backfill_20261213T022821Z.py",
+  "fclr_volfwd_backfill_manifest_20261213T022821Z.json",
+  "fclr_volfwd_backfill_manifest_20261213T022821Z.md",
+  "fclr_volfwd_eval_20261213T022821Z.py",
+  "fclr_volfwd_evidence_audit_20261213T022821Z.json",
+  "fclr_volfwd_evidence_audit_20261213T022821Z.md",
+  "fclr_volfwd_evidence_audit_20261213T022821Z.py",
+  "fclr_volfwd_execute_driver_20261213T022821Z.py",
+  "fclr_volfwd_execute_driver_check_20261213T022821Z.json",
+  "fclr_volfwd_execute_driver_check_20261213T022821Z.md",
+  "fclr_volfwd_frontier_recompute_20261213T022821Z.json",
+  "fclr_volfwd_frontier_recompute_20261213T022821Z.md",
+  "fclr_volfwd_frontier_recompute_20261213T022821Z.py",
+  "fclr_volfwd_premium_check_20261213T022821Z.json",
+  "fclr_volfwd_premium_check_20261213T022821Z.md",
+  "fclr_volfwd_premium_check_20261213T022821Z.py",
+  "fclr_volfwd_prereg_20261213T022821Z.json",
+  "fclr_volfwd_prereg_20261213T022821Z.md",
+  "fclr_volfwd_recompute_20261213T022821Z.py",
+  "fclr_volfwd_staging_check_20261213T022821Z.json",
+  "fclr_volfwd_staging_check_20261213T022821Z.md",
+  "fclr_volfwd_staging_check_20261213T022821Z.py",
+  "trigger_check_20261213T022821Z.json"
+ ],
+ "backfill": {
+  "all_verified": false,
+  "downloaded_verified": 0,
+  "expected_files": 1310,
+  "failed_or_unverified": 410,
+  "skipped_present_verified": 900
+ },
+ "backfill_manifest_json_sha256": "a565b469ae6694cdbc401b1a4ac4d2f3f4ac9154068b060d2f69c50904b3c7ee",
+ "backfill_manifest_md_sha256": "861843556c1de4d1230ce0be2de99f7c189809065b183b997b4e2c5b4e38e20a",
+ "boot_reps": 2000,
+ "boot_seed": 20261114,
+ "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
+ "campaign_status": "READY_EXECUTE (PREP + PREP-advance + PREP-advance-2 + PREP-advance-3 complete; EXECUTE time-gated to 2027-01-08)",
+ "checks": {
+  "backfill_counts_sum": true,
+  "backfill_session_campaign": true,
+  "backfill_verified_vs_latest_prior": true,
+  "driver_check_matched": true,
+  "frontier_incomplete_only_unpublished": true,
+  "frontier_session_campaign": true,
+  "no_outcome_artifacts_in_prep": true,
+  "premium_clear": true,
+  "prereg_binds_current_files": true,
+  "prereg_chain": true,
+  "prereg_design_identical": true,
+  "prereg_flags": true,
+  "staging_check_matched": true
+ },
+ "execute_driver": {
+  "all_checks_match": true,
+  "checks": {
+   "deps_preflight_reports_honestly": true,
+   "execute_happy_path_design_identical": true,
+   "execute_happy_path_flags": true,
+   "execute_refuses_flagged_premium": true,
+   "execute_refuses_incomplete_frontier": true,
+   "execute_refuses_partial_premium_290": true,
+   "prep_allows_expected_incomplete_panel": true,
+   "prep_refuses_flagged_premium": true,
+   "recompute_pins_match_hashlib": true,
+   "recompute_pins_refuse_before_eval": true,
+   "template_is_latest_prior_prereg": true
+  },
+  "json_sha256": "b812df63df4bc87692f8c28bf64eb73f67c23a6aafd54e91262f2da0d5b4b64e",
+  "note": "Fail-closed driver re-run; template_is_latest_prior_prereg guards the dynamic prior chain (iterdir-order bug caught and fixed pre-audit this session)."
+ },
+ "fee_sources_read": false,
+ "frontier": {
+  "funding_missing": [
+   "BTCUSDT:2026-12",
+   "ETHUSDT:2026-12",
+   "BNBUSDT:2026-12",
+   "SOLUSDT:2026-12",
+   "XRPUSDT:2026-12"
+  ],
+  "n_incomplete_symbol_days": 135,
+  "note": "Incomplete from 2026-12-12 exactly (unpublished); train+embargo+Dec01..11 complete."
+ },
+ "frontier_recompute_json_sha256": "9552a0a9d971f257aa07f8aa881926fa28e2b3e2aafdff8548c6159c33b8ddc2",
+ "frontier_recompute_py_sha256": "74acdb208d6e7349b7a0b07a32b0aba9a26685600ee27e7b2c29a252c0d769cf",
+ "frozen_before_outcomes": true,
+ "gate_binder": "FCLR-VOL-FWD two-phase binder; PREP-advance-3 adds driver+staging required/content-bound in both phases, audit-alias content binding, PREP outcome-JSON ban, EXECUTE eval prereg-sha256 == prereg file sha256, recompute campaign binding",
+ "generated_utc": "2026-12-13T02:46:17Z",
+ "holdout_opened": false,
+ "next_required_action": "EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08 via fclr_volfwd_execute_driver (deps preflight -> backfill remainder -> frontier complete=true -> premium 0-flagged over 425 -> driver --build-prereg EXECUTE -> stage eval -> run eval -> driver recompute_pins -> stage+run recompute all_checks_match=true -> audit+trigger+frontier+handoff)",
+ "outcome_data_read": false,
+ "phase": "PREP",
+ "premium_check": {
+  "all_clear": true,
+  "max_median_abs_close": 0.0006027750000000001,
+  "n_cells_checked": 290,
+  "n_flagged": 0,
+  "threshold": 0.05
+ },
+ "premium_check_json_sha256": "5a4a32cc87a311122f1d80d4834b554ee929c0ce7097d6ec22f123799034bec6",
+ "prereg_frozen_utc": "2026-12-13T02:44:22Z",
+ "prereg_json_sha256": "38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa",
+ "prior_chain_fix": "First PREP-advance-3 backfill/prereg drafts bound the original PREP manifest/prereg (iterdir-order bug in the new dynamic derivation); caught by binding verification, fixed to max(session) derivation, artifacts re-run and prereg re-frozen before this audit. No outcome computed.",
+ "prior_prep_advance_2_prereg_sha256": "5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0",
+ "prior_prep_advance_prereg_sha256": "c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e",
+ "prior_prep_prereg_sha256": "2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d",
+ "sequential_alpha": 0.008333333333333333,
+ "sequential_look_k": 2,
+ "session": "session_20261213T022821Z",
+ "staged_scripts": {
+  "eval_py": "fclr_volfwd_eval_20261213T022821Z.py",
+  "eval_py_sha256": "e83de8b824ef8a283c1b8f735f750bed9c7715625c54326c6cc66f7983b02639",
+  "note": "Placeholder-pinned copies staged for EXECUTE; staging helper owns pin replacement. No eval/recompute JSON in PREP (gate-forbidden)."
+ },
+ "staging_check": {
+  "all_checks_match": true,
+  "json_sha256": "62b3bd887b2b45c0db0d64e344d27f9ca08b3f9317f2342d295539dadfcdc70e"
+ }
+}

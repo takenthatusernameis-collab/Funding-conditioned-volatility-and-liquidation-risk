@@ -15,6 +15,7 @@ grandfather is time-boxed (missing/expired marker fails closed).
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import sys
@@ -98,9 +99,24 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             elif prefix == "trigger_check_":
                 payload = {**common, "session": f"session_{sid}", "campaign": camp,
                            "trigger_fired": True}
+            elif prefix in ("fclr_volfwd_execute_driver_check_",
+                            "fclr_volfwd_staging_check_", "evidence_audit_"):
+                payload = {**common, "all_checks_match": True}
             else:
                 payload = common
             path.write_text(json.dumps(payload))
+        # EXECUTE binding: the eval must pin the session prereg file sha.
+        ev_path = sdir / f"fclr_volfwd_eval_{sid}.json"
+        pr_path = sdir / f"fclr_volfwd_prereg_{sid}.json"
+        if ev_path.exists() and pr_path.exists():
+            try:
+                ev = json.loads(ev_path.read_text())
+            except Exception:
+                ev = None
+            if isinstance(ev, dict):
+                ev["prereg_sha256"] = hashlib.sha256(
+                    pr_path.read_bytes()).hexdigest()
+                ev_path.write_text(json.dumps(ev))
 
     def test_binder_pins_forward_look_set(self):
         prefixes = [p for p, _ in gate.VOL_FWD_REQUIRED]
@@ -263,6 +279,9 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             elif prefix == "trigger_check_":
                 payload = {**common, "session": f"session_{sid}", "campaign": camp,
                            "trigger_fired": True}
+            elif prefix in ("fclr_volfwd_execute_driver_check_",
+                            "fclr_volfwd_staging_check_", "evidence_audit_"):
+                payload = {**common, "all_checks_match": True}
             else:
                 payload = common
             path.write_text(json.dumps(payload))
@@ -451,6 +470,85 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertIn("FRONTIER_INCOMPLETE_EXECUTE",
                       res["vol_fwd"]["content_failures"])
         self.assertIn("PREMIUM_CHECK_INCOMPLETE_PANEL",
+                      res["vol_fwd"]["content_failures"])
+
+    # --- PREP-advance-3 hardening: driver/staging/alias binding, PREP
+    # no-outcome rule, EXECUTE prereg-sha + recompute-campaign binding ---
+
+    def test_binder_pins_driver_and_staging_in_both_phases(self):
+        for required in (gate.VOL_FWD_REQUIRED, gate.VOL_FWD_PREP_REQUIRED):
+            prefixes = [p for p, _ in required]
+            for want in ("fclr_volfwd_backfill_",
+                         "fclr_volfwd_execute_driver_",
+                         "fclr_volfwd_execute_driver_check_",
+                         "fclr_volfwd_staging_check_"):
+                self.assertIn(want, prefixes)
+
+    def test_prep_missing_driver_check_fails_closed(self):
+        repo, sdir, _ = self._prep_repo()
+        (sdir / "fclr_volfwd_execute_driver_check_20261220T100000Z.json").unlink()
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertTrue(any("fclr_volfwd_execute_driver_check_" in m
+                            for m in res["vol_fwd"]["missing_required_artifacts"]))
+
+    def test_prep_driver_check_not_matched_fails_closed(self):
+        repo, sdir, _ = self._prep_repo()
+        self._mutate_json(sdir, "fclr_volfwd_execute_driver_check_20261220T100000Z.json",
+                          all_checks_match=False)
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("DRIVER_CHECK_NOT_MATCHED",
+                      res["vol_fwd"]["content_failures"])
+
+    def test_prep_staging_check_session_mismatch_fails_closed(self):
+        repo, sdir, _ = self._prep_repo()
+        self._mutate_json(sdir, "fclr_volfwd_staging_check_20261220T100000Z.json",
+                          session_id="session_20261213T020730Z")
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("STAGING_CHECK_SESSION_MISMATCH",
+                      res["vol_fwd"]["content_failures"])
+
+    def test_prep_audit_alias_not_matched_fails_closed(self):
+        repo, sdir, _ = self._prep_repo()
+        self._mutate_json(sdir, "evidence_audit_20261220T100000Z.json",
+                          all_checks_match=False)
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("AUDIT_ALIAS_NOT_MATCHED",
+                      res["vol_fwd"]["content_failures"])
+
+    def test_prep_outcome_eval_present_fails_closed(self):
+        # A truncated-December outcome computed during PREP must not pass,
+        # even when the full PREP set is otherwise present.
+        repo, sdir, camp = self._prep_repo()
+        (sdir / "fclr_volfwd_eval_20261220T100000Z.json").write_text(json.dumps(
+            {"session_id": "session_20261220T100000Z", "campaign_id": camp,
+             "verdict": "NOT_SUPPORTED"}))
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("PREP_OUTCOME_ARTIFACT_PRESENT:fclr_volfwd_eval_",
+                      res["vol_fwd"]["content_failures"])
+
+    def test_execute_eval_prereg_sha_mismatch_fails_closed(self):
+        repo, sdir, camp = self._repo()
+        self._write_family(sdir, "20261212T100000Z", camp)
+        self._mutate_json(sdir, "fclr_volfwd_eval_20261212T100000Z.json",
+                          prereg_sha256="0" * 64)
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("EVAL_PREREG_SHA_MISMATCH",
+                      res["vol_fwd"]["content_failures"])
+
+    def test_execute_recompute_campaign_mismatch_fails_closed(self):
+        repo, sdir, camp = self._repo()
+        self._write_family(sdir, "20261212T100000Z", camp)
+        self._mutate_json(sdir, "fclr_volfwd_recompute_20261212T100000Z.json",
+                          campaign_id="FCLR-VOL-FWD-01-20260101T000000Z")
+        res = gate.check(repo)
+        self.assertFalse(res["pass"])
+        self.assertIn("RECOMPUTE_CAMPAIGN_MISMATCH",
                       res["vol_fwd"]["content_failures"])
 
 

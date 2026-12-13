@@ -822,6 +822,7 @@ VOL_FWD_GRANDFATHER_EXPIRES_RE = re.compile(
     r"VOL_FWD_GRANDFATHER_EXPIRES_(\d{8}T\d{6}Z)"
 )
 VOL_FWD_REQUIRED = (
+    ("fclr_volfwd_backfill_", ".py"),
     ("fclr_volfwd_backfill_manifest_", ".json"),
     ("fclr_volfwd_backfill_manifest_", ".md"),
     ("fclr_volfwd_frontier_recompute_", ".py"),
@@ -832,6 +833,12 @@ VOL_FWD_REQUIRED = (
     ("fclr_volfwd_premium_check_", ".py"),
     ("fclr_volfwd_premium_check_", ".json"),
     ("fclr_volfwd_premium_check_", ".md"),
+    ("fclr_volfwd_execute_driver_", ".py"),
+    ("fclr_volfwd_execute_driver_check_", ".json"),
+    ("fclr_volfwd_execute_driver_check_", ".md"),
+    ("fclr_volfwd_staging_check_", ".py"),
+    ("fclr_volfwd_staging_check_", ".json"),
+    ("fclr_volfwd_staging_check_", ".md"),
     ("fclr_volfwd_eval_", ".py"),
     ("fclr_volfwd_eval_", ".json"),
     ("fclr_volfwd_eval_", ".md"),
@@ -865,6 +872,7 @@ VOL_FWD_REQUIRED = (
 # Effective UTC = max(handoff timestamp, latest session UTC), so backdating
 # the handoff prose cannot extend the prep phase past a post-expiry session.
 VOL_FWD_PREP_REQUIRED = (
+    ("fclr_volfwd_backfill_", ".py"),
     ("fclr_volfwd_backfill_manifest_", ".json"),
     ("fclr_volfwd_backfill_manifest_", ".md"),
     ("fclr_volfwd_frontier_recompute_", ".py"),
@@ -875,6 +883,12 @@ VOL_FWD_PREP_REQUIRED = (
     ("fclr_volfwd_premium_check_", ".py"),
     ("fclr_volfwd_premium_check_", ".json"),
     ("fclr_volfwd_premium_check_", ".md"),
+    ("fclr_volfwd_execute_driver_", ".py"),
+    ("fclr_volfwd_execute_driver_check_", ".json"),
+    ("fclr_volfwd_execute_driver_check_", ".md"),
+    ("fclr_volfwd_staging_check_", ".py"),
+    ("fclr_volfwd_staging_check_", ".json"),
+    ("fclr_volfwd_staging_check_", ".md"),
     ("fclr_volfwd_evidence_audit_", ".json"),
     ("fclr_volfwd_evidence_audit_", ".md"),
     ("evidence_audit_", ".json"),
@@ -895,6 +909,21 @@ VOL_FWD_PREP_REQUIRED = (
 # all_checks_match), trigger (session + campaign + trigger_fired). Frontier
 # scripts emit session_id from this session onward; earlier PREP sessions
 # are superseded as latest, so requiring it cannot deadlock them.
+#
+# FCLR-VOL-FWD-02 PREP-advance-3 hardening (bottleneck removal, 2026-12-13):
+# the PREP/EXECUTE required sets still did not include the fail-closed
+# EXECUTE driver or the staging pin-helper, so a PREP session could pass
+# without ever re-running either self-test (the handoff prose claimed the
+# gate enforced them; it did not). Both phases now require the driver
+# (py + check json/md) and staging (py+json/md) artifacts, content-bound to
+# session+campaign+all_checks_match, plus the backfill .py. The
+# evidence_audit_ alias was existence-only; it is now content-bound like
+# the fclr_volfwd_ audit. PREP now forbids any eval/recompute outcome JSON
+# (a staged eval .py placeholder is fine; a truncated-December outcome is
+# not), closing the truncated-target dodge the two-phase comment already
+# promised. EXECUTE now binds the eval's prereg_sha256 to the sha256 of
+# the session's actual prereg JSON file (not merely non-empty) and binds
+# the recompute JSON to the campaign.
 VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 
 # FCLR-VOL-BROAD-01 hardening: the repository name leads with
@@ -2810,6 +2839,19 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
                     continue
         return None
 
+    def _first_json_sha256(prefix: str):
+        matches = sorted(
+            f for f in latest_files if f.startswith(prefix) and f.endswith(".json")
+        )
+        for name in matches:
+            if _nonempty(name) and latest_dir is not None:
+                try:
+                    return hashlib.sha256(
+                        (latest_dir / name).read_bytes()).hexdigest()
+                except Exception:
+                    continue
+        return None
+
     required = [f"{prefix}<UTC>{suffix}" for prefix, suffix in required_union]
     out["required_artifacts"] = required
     for label, (prefix, suffix) in zip(required, required_union):
@@ -2843,6 +2885,9 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
                     out["content_failures"].append("EVAL_FROZEN_FLAG")
                 if not str(ev.get("prereg_sha256", "")).strip():
                     out["content_failures"].append("EVAL_PREREG_SHA")
+                elif ev.get("prereg_sha256") != _first_json_sha256(
+                        "fclr_volfwd_prereg_"):
+                    out["content_failures"].append("EVAL_PREREG_SHA_MISMATCH")
         pr = _load_json("fclr_volfwd_prereg_")
         if pr is None:
             out["content_failures"].append("PREREG_JSON_UNREADABLE")
@@ -2919,6 +2964,47 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
                 out["content_failures"].append("TRIGGER_CAMPAIGN_MISMATCH")
             if tc.get("trigger_fired") is not True:
                 out["content_failures"].append("TRIGGER_NOT_FIRED")
+        # PREP-advance-3: driver + staging self-tests and the audit alias
+        # are content-bound in BOTH phases; a copied-forward or stub
+        # check JSON must not pass. PREP must not contain any outcome
+        # evaluation JSON (staged .py placeholders are allowed).
+        dc = _load_json("fclr_volfwd_execute_driver_check_")
+        if dc is None:
+            out["content_failures"].append("DRIVER_CHECK_JSON_UNREADABLE")
+        else:
+            if str(dc.get("session_id") or dc.get("session") or "") != latest_sid:
+                out["content_failures"].append("DRIVER_CHECK_SESSION_MISMATCH")
+            if str(dc.get("campaign_id") or dc.get("campaign") or "") != campaign_id:
+                out["content_failures"].append("DRIVER_CHECK_CAMPAIGN_MISMATCH")
+            if dc.get("all_checks_match") is not True:
+                out["content_failures"].append("DRIVER_CHECK_NOT_MATCHED")
+        sc = _load_json("fclr_volfwd_staging_check_")
+        if sc is None:
+            out["content_failures"].append("STAGING_CHECK_JSON_UNREADABLE")
+        else:
+            if str(sc.get("session_id") or sc.get("session") or "") != latest_sid:
+                out["content_failures"].append("STAGING_CHECK_SESSION_MISMATCH")
+            if str(sc.get("campaign_id") or sc.get("campaign") or "") != campaign_id:
+                out["content_failures"].append("STAGING_CHECK_CAMPAIGN_MISMATCH")
+            if sc.get("all_checks_match") is not True:
+                out["content_failures"].append("STAGING_CHECK_NOT_MATCHED")
+        ala = _load_json("evidence_audit_")
+        if ala is None:
+            out["content_failures"].append("AUDIT_ALIAS_JSON_UNREADABLE")
+        else:
+            if str(ala.get("session") or ala.get("session_id") or "") != latest_sid:
+                out["content_failures"].append("AUDIT_ALIAS_SESSION_MISMATCH")
+            if str(ala.get("campaign") or ala.get("campaign_id") or "") != campaign_id:
+                out["content_failures"].append("AUDIT_ALIAS_CAMPAIGN_MISMATCH")
+            if ala.get("all_checks_match") is not True:
+                out["content_failures"].append("AUDIT_ALIAS_NOT_MATCHED")
+        if out["phase"] == "PREP":
+            for _pfx in ("fclr_volfwd_eval_", "fclr_volfwd_recompute_"):
+                if any(f.startswith(_pfx) and f.endswith(".json")
+                       and _nonempty(f) for f in latest_files):
+                    out["content_failures"].append(
+                        f"PREP_OUTCOME_ARTIFACT_PRESENT:{_pfx}")
+                    break
         if out["phase"] == "EXECUTE":
             rc = _load_json("fclr_volfwd_recompute_")
             if rc is None:
@@ -2926,6 +3012,8 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
             else:
                 if str(rc.get("session_id", "")) != latest_sid:
                     out["content_failures"].append("RECOMPUTE_SESSION_MISMATCH")
+                if str(rc.get("campaign_id", "")) != campaign_id:
+                    out["content_failures"].append("RECOMPUTE_CAMPAIGN_MISMATCH")
                 if rc.get("all_checks_match") is not True:
                     out["content_failures"].append("RECOMPUTE_NOT_MATCHED")
     out["pass"] = (
