@@ -940,6 +940,11 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # new_tested_deliverable + new_deliverable_checks_passed=true (advance-7
 # driver 29 checks / staging 7 checks). EXECUTE is exempt: its complete-
 # panel + complete-frontier bindings already force the heavy look.
+# Hardened again 2026-12-13T15:06Z (see binder): new check names must be
+# backed by the session driver/staging .py source (JSON-only names are
+# unbacked), all baseline checks must remain present+true, and claimed
+# downloads must be evidenced record-by-record in the manifest records
+# (DOWNLOADED_VERIFIED + 64-hex zip_sha256 + data.binance.vision URL).
 VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261213T134238Z"
 VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     "cli_build_prereg_execute_chain",
@@ -2818,6 +2823,9 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
         "has_evidence_audit_alias": False,
         "prep_downloaded_verified": None,
         "prep_new_check_names": [],
+        "prep_unbacked_new_check_names": [],
+        "prep_download_records_evidenced": None,
+        "prep_missing_baseline_checks": [],
         "pass": True,
         "superseded_by": None,
     }
@@ -3060,18 +3068,53 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
         # must carry a new tested deliverable beyond the baseline check
         # sets, named in the trigger JSON -- see the constant block. The
         # baseline session itself (advance-7, 15 cells landed) is exempt.
+        # Hardened 2026-12-13T15:06Z: a check name counts only if it is
+        # present (true) in the check JSON AND literally appears in the
+        # corresponding session .py source (driver checks in the driver
+        # .py, staging checks in the staging .py) -- a hand-edited JSON
+        # "fake_check": true with unchanged code is unbacked and does not
+        # qualify. All 36 baseline checks must still be present+true (a
+        # failing baseline check may not be silently dropped). Downloads
+        # count only if the manifest records evidence them: exactly
+        # downloaded_verified records with action DOWNLOADED_VERIFIED, a
+        # 64-hex zip_sha256 and a data.binance.vision URL -- the integer
+        # count alone is fabricable.
         if (out["phase"] == "PREP"
                 and latest_sid > VOL_FWD_ANTI_CHURN_BASELINE_SESSION):
-            def _true_check_names(payload, baseline):
+            def _true_names(payload):
                 checks = payload.get("checks") if isinstance(payload, dict) else None
                 if not isinstance(checks, dict):
                     return set()
-                return {k for k, v in checks.items()
-                        if v is True and k not in baseline}
-            _new_checks = sorted(
-                _true_check_names(dc, VOL_FWD_BASELINE_DRIVER_CHECKS)
-                | _true_check_names(sc, VOL_FWD_BASELINE_STAGING_CHECKS))
+                return {k for k, v in checks.items() if v is True}
+            def _source_text(prefix):
+                for name in latest_files:
+                    if name.startswith(prefix) and name.endswith(".py") \
+                            and latest_dir is not None and _nonempty(name):
+                        try:
+                            return (latest_dir / name).read_text(
+                                encoding="utf-8", errors="ignore")
+                        except Exception:
+                            return ""
+                return ""
+            _driver_true = _true_names(dc)
+            _staging_true = _true_names(sc)
+            _missing_baseline = sorted(
+                (VOL_FWD_BASELINE_DRIVER_CHECKS - _driver_true)
+                | (VOL_FWD_BASELINE_STAGING_CHECKS - _staging_true))
+            out["prep_missing_baseline_checks"] = _missing_baseline
+            _driver_src = _source_text("fclr_volfwd_execute_driver_")
+            _staging_src = _source_text("fclr_volfwd_staging_check_")
+            _new_driver_raw = {k for k in _driver_true
+                               if k not in VOL_FWD_BASELINE_DRIVER_CHECKS}
+            _new_staging_raw = {k for k in _staging_true
+                                if k not in VOL_FWD_BASELINE_STAGING_CHECKS}
+            _new_driver = {k for k in _new_driver_raw if k in _driver_src}
+            _new_staging = {k for k in _new_staging_raw if k in _staging_src}
+            _new_checks = sorted(_new_driver | _new_staging)
             out["prep_new_check_names"] = _new_checks
+            out["prep_unbacked_new_check_names"] = sorted(
+                (_new_driver_raw - _new_driver)
+                | (_new_staging_raw - _new_staging))
             _downloaded = None
             if isinstance(bf, dict):
                 try:
@@ -3079,6 +3122,21 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
                 except Exception:
                     _downloaded = None
             out["prep_downloaded_verified"] = _downloaded
+            _evidenced_downloads = 0
+            if isinstance(bf, dict) and isinstance(bf.get("records"), list):
+                for _rec in bf["records"]:
+                    if not isinstance(_rec, dict):
+                        continue
+                    _sha = str(_rec.get("zip_sha256") or "")
+                    if (_rec.get("action") == "DOWNLOADED_VERIFIED"
+                            and len(_sha) == 64
+                            and all(c in "0123456789abcdefABCDEF" for c in _sha)
+                            and str(_rec.get("url") or "").startswith(
+                                "https://data.binance.vision/")):
+                        _evidenced_downloads += 1
+            out["prep_download_records_evidenced"] = _evidenced_downloads
+            _has_downloads = ((_downloaded or 0) > 0
+                              and _evidenced_downloads == _downloaded)
             _deliverable = tc.get("new_tested_deliverable") if tc else None
             _has_deliverable = (
                 bool(_new_checks)
@@ -3086,7 +3144,13 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
                 and bool(_deliverable.strip())
                 and tc.get("new_deliverable_checks_passed") is True
             )
-            if not ((_downloaded or 0) > 0 or _has_deliverable):
+            if _missing_baseline:
+                out["content_failures"].append(
+                    "PREP_BASELINE_CHECKS_MISSING")
+            if (_downloaded or 0) > 0 and not _has_downloads:
+                out["content_failures"].append(
+                    "PREP_DOWNLOAD_NOT_EVIDENCED_BY_RECORDS")
+            if not (_has_downloads or _has_deliverable):
                 out["content_failures"].append(
                     "PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE")
         if out["phase"] == "PREP":

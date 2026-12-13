@@ -99,8 +99,15 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             elif prefix == "trigger_check_":
                 payload = {**common, "session": f"session_{sid}", "campaign": camp,
                            "trigger_fired": True}
-            elif prefix in ("fclr_volfwd_execute_driver_check_",
-                            "fclr_volfwd_staging_check_", "evidence_audit_"):
+            elif prefix == "fclr_volfwd_execute_driver_check_":
+                payload = {**common, "all_checks_match": True,
+                           "checks": {n: True for n in
+                                      gate.VOL_FWD_BASELINE_DRIVER_CHECKS}}
+            elif prefix == "fclr_volfwd_staging_check_":
+                payload = {**common, "all_checks_match": True,
+                           "checks": {n: True for n in
+                                      gate.VOL_FWD_BASELINE_STAGING_CHECKS}}
+            elif prefix == "evidence_audit_":
                 payload = {**common, "all_checks_match": True}
             else:
                 payload = common
@@ -268,9 +275,19 @@ class TestVolFwdCampaignGate(unittest.TestCase):
                 payload = {**common, "n_flagged": premium_flagged,
                            "n_cells_checked": 290, "all_clear": premium_flagged == 0}
             elif prefix == "fclr_volfwd_backfill_manifest_":
+                _records = (
+                    [{"action": "DOWNLOADED_VERIFIED",
+                      "zip_sha256": f"{i:064x}",
+                      "url": ("https://data.binance.vision/data/futures/um/"
+                              f"daily/markPriceKlines/BTCUSDT/1h/"
+                              f"BTCUSDT-1h-2026-12-{i:02d}.zip")}
+                     for i in range(1, 6)]
+                    + [{"action": "SKIP_PRESENT_VERIFIED"} for _ in range(900)]
+                    + [{"action": "FAILED"} for _ in range(405)])
                 payload = {**common, "session": f"session_{sid}",
                            "expected_files": 1310, "downloaded_verified": 5,
-                           "skipped_present_verified": 900, "failed_or_unverified": 405}
+                           "skipped_present_verified": 900,
+                           "failed_or_unverified": 405, "records": _records}
             elif prefix == "fclr_volfwd_frontier_recompute_":
                 payload = {**common, "panel_and_funding_complete": False}
             elif prefix == "fclr_volfwd_evidence_audit_":
@@ -279,8 +296,15 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             elif prefix == "trigger_check_":
                 payload = {**common, "session": f"session_{sid}", "campaign": camp,
                            "trigger_fired": True}
-            elif prefix in ("fclr_volfwd_execute_driver_check_",
-                            "fclr_volfwd_staging_check_", "evidence_audit_"):
+            elif prefix == "fclr_volfwd_execute_driver_check_":
+                payload = {**common, "all_checks_match": True,
+                           "checks": {n: True for n in
+                                      gate.VOL_FWD_BASELINE_DRIVER_CHECKS}}
+            elif prefix == "fclr_volfwd_staging_check_":
+                payload = {**common, "all_checks_match": True,
+                           "checks": {n: True for n in
+                                      gate.VOL_FWD_BASELINE_STAGING_CHECKS}}
+            elif prefix == "evidence_audit_":
                 payload = {**common, "all_checks_match": True}
             else:
                 payload = common
@@ -570,12 +594,21 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertEqual(vf["prep_downloaded_verified"], 0)
         self.assertEqual(vf["prep_new_check_names"], [])
 
+    def _add_check(self, sdir, fname, name, value=True):
+        p = sdir / fname
+        d = json.loads(p.read_text())
+        d.setdefault("checks", {})[name] = value
+        p.write_text(json.dumps(d))
+
     def test_prep_zero_download_with_new_deliverable_passes(self):
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
-        self._mutate_json(
+        self._add_check(
             sdir, "fclr_volfwd_execute_driver_check_20261220T100000Z.json",
-            checks={"prep_advance8_new_gate_check": True})
+            "prep_advance8_new_gate_check")
+        # Source-backed: the name must literally be in the driver .py.
+        (sdir / "fclr_volfwd_execute_driver_20261220T100000Z.py").write_text(
+            '# prep_advance8_new_gate_check implemented + tested\n')
         self._mutate_json(
             sdir, "trigger_check_20261220T100000Z.json",
             new_tested_deliverable="new gate check landed",
@@ -584,19 +617,96 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         vf = res["vol_fwd"]
         self.assertEqual(vf["prep_new_check_names"],
                          ["prep_advance8_new_gate_check"], vf)
+        self.assertEqual(vf["prep_unbacked_new_check_names"], [], vf)
+        self.assertEqual(vf["prep_missing_baseline_checks"], [], vf)
         self.assertTrue(vf["pass"], vf)
         self.assertTrue(res["pass"], res["failures"])
 
     def test_prep_new_check_without_trigger_flag_fails_closed(self):
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
-        self._mutate_json(
+        self._add_check(
             sdir, "fclr_volfwd_execute_driver_check_20261220T100000Z.json",
-            checks={"prep_advance8_new_gate_check": True})
+            "prep_advance8_new_gate_check")
+        (sdir / "fclr_volfwd_execute_driver_20261220T100000Z.py").write_text(
+            '# prep_advance8_new_gate_check implemented + tested\n')
         res = gate.check(repo)
         self.assertFalse(res["pass"])
         self.assertIn("PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE",
                       res["vol_fwd"]["content_failures"])
+
+    def test_prep_json_only_fake_new_check_fails_closed(self):
+        # Hand-edited JSON check name with unchanged driver code must not
+        # qualify as a new tested deliverable (unbacked).
+        repo, sdir, _ = self._prep_repo()
+        self._zero_download(sdir)
+        self._add_check(
+            sdir, "fclr_volfwd_execute_driver_check_20261220T100000Z.json",
+            "prep_advance8_new_gate_check")
+        self._mutate_json(
+            sdir, "trigger_check_20261220T100000Z.json",
+            new_tested_deliverable="new gate check landed",
+            new_deliverable_checks_passed=True)
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertFalse(res["pass"], vf)
+        self.assertIn("PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE",
+                      vf["content_failures"])
+        self.assertEqual(vf["prep_new_check_names"], [], vf)
+        self.assertEqual(vf["prep_unbacked_new_check_names"],
+                         ["prep_advance8_new_gate_check"], vf)
+
+    def test_prep_new_check_in_wrong_source_fails_closed(self):
+        # A driver check name appearing only in the staging .py is unbacked.
+        repo, sdir, _ = self._prep_repo()
+        self._zero_download(sdir)
+        self._add_check(
+            sdir, "fclr_volfwd_execute_driver_check_20261220T100000Z.json",
+            "prep_advance8_new_gate_check")
+        (sdir / "fclr_volfwd_staging_check_20261220T100000Z.py").write_text(
+            '# prep_advance8_new_gate_check\n')
+        self._mutate_json(
+            sdir, "trigger_check_20261220T100000Z.json",
+            new_tested_deliverable="new gate check landed",
+            new_deliverable_checks_passed=True)
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertFalse(res["pass"], vf)
+        self.assertEqual(vf["prep_new_check_names"], [], vf)
+        self.assertEqual(vf["prep_unbacked_new_check_names"],
+                         ["prep_advance8_new_gate_check"], vf)
+
+    def test_prep_claimed_downloads_without_records_fails_closed(self):
+        # Integer downloaded_verified alone is fabricable: records must
+        # evidence exactly that many DOWNLOADED_VERIFIED sha+URL records.
+        repo, sdir, _ = self._prep_repo()
+        self._mutate_json(
+            sdir, "fclr_volfwd_backfill_manifest_20261220T100000Z.json",
+            downloaded_verified=15, failed_or_unverified=395)
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertFalse(res["pass"], vf)
+        self.assertIn("PREP_DOWNLOAD_NOT_EVIDENCED_BY_RECORDS",
+                      vf["content_failures"])
+        self.assertIn("PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE",
+                      vf["content_failures"])
+        self.assertEqual(vf["prep_download_records_evidenced"], 5, vf)
+
+    def test_prep_dropped_baseline_check_fails_closed(self):
+        # Silently dropping a failing baseline check must not pass, even
+        # with evidenced downloads intact.
+        repo, sdir, _ = self._prep_repo()
+        p = sdir / "fclr_volfwd_execute_driver_check_20261220T100000Z.json"
+        d = json.loads(p.read_text())
+        d["checks"].pop("cli_preflight_complete_exit0")
+        p.write_text(json.dumps(d))
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertFalse(res["pass"], vf)
+        self.assertIn("PREP_BASELINE_CHECKS_MISSING",
+                      vf["content_failures"])
+        self.assertEqual(vf["prep_missing_baseline_checks"],
+                         ["cli_preflight_complete_exit0"], vf)
 
     def test_prep_baseline_session_exempt_from_anti_churn(self):
         repo, sdir, camp = self._repo(
