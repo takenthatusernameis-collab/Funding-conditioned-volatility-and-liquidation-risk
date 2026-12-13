@@ -1,8 +1,8 @@
-# AGENT HANDOFF — refreshed 2026-12-13T01:00:27Z
+# AGENT HANDOFF — refreshed 2026-12-13T01:26:30Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-**Message timestamp (UTC): 2026-12-13T01:00:27Z — EXECUTE forward look 2 (FCLR-VOL-FWD-02-20261212T091813Z) on/after 2027-01-08; before then, publication-triggered PREP-advance only (no idle verify-and-stop)**
+**Message timestamp (UTC): 2026-12-13T01:26:30Z — EXECUTE forward look 2 (FCLR-VOL-FWD-02-20261212T091813Z) on/after 2027-01-08; before then, publication-triggered PREP-advance only (no idle verify-and-stop)**
 
 **Repository**: Funding-conditioned-volatility-and-liquidation-risk
 **Rank-0 campaign**: FCLR-VOL-FWD-02-20261212T091813Z (forward look 2 on 2026-12, k=2, alpha_2 = 0.05/(2*3) = 0.008333...)
@@ -69,7 +69,7 @@ python3 scripts/fclr_campaign_gate.py --arm all   # fullhist arms (already consu
 python3 -m unittest tests.test_vol_fwd_campaign_gate tests.test_next_campaign_status  # binder + status regressions
 ```
 
-**Expected as of 2026-12-13T01:00:27Z**: status `phase="PREP_COMPLETE_EXECUTE_PENDING"`, `active_heavy_work=true`, `executed=false`, `last_verdict="LOOK_1_NOT_SUPPORTED"`; gate `pass=true`, `vol_fwd.phase="PREP"`, `vol_fwd.required=true` with zero missing artifacts in session_20261213T002048Z.
+**Expected as of 2026-12-13T01:26:30Z**: status `phase="PREP_COMPLETE_EXECUTE_PENDING"`, `active_heavy_work=true`, `executed=false`, `last_verdict="LOOK_1_NOT_SUPPORTED"`; gate `pass=true`, `vol_fwd.phase="PREP"`, `vol_fwd.required=true` with zero missing artifacts in session_20261213T002048Z.
 
 ---
 
@@ -92,6 +92,6 @@ The repository name has **two halves** — "funding-conditioned volatility" AND 
 - `research_state/session_20261213T002048Z/` -> PREP-advance set (backfill manifest 900 verified / 410 remaining, frontier recompute, premium check 290/0, prereg sha256 `c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e`, staged eval/recompute copies, staging pin-helper + self-test all_checks_match=true, evidence audit + alias, trigger check)
 - `research_state/session_20261212T110244Z/` -> original PREP set (prereg sha256 `2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d`)
 - `research_state/session_20261212T085247Z/fclr_volfwd_eval_*.json` -> look 1 NOT_SUPPORTED; `..._recompute_*.json` -> all_checks_match=true (149 checks); `..._premium_repair_*.json` -> Nov-2026 incident quarantined + repaired
-- Prior handoff archived: `handoff_archive/AGENT_HANDOFF_20261213T002849Z.md` (superseded; this file is the single durable handoff)
+- Prior handoff archived: `handoff_archive/AGENT_HANDOFF_20261213T012630Z.md` (superseded; this file is the single durable handoff)
 
 **This handoff is machine-enforced.** The two-phase `check_handoff_heavywork_gate.py` vol_fwd binder binds publication-triggered PREP-advance sessions now and the full EXECUTE set after VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z. Prose-only, trigger-only, audit-only, prereg-only, verify-and-stop, truncated-target, or arbitrary `recompute_*` sessions **fail closed**.
