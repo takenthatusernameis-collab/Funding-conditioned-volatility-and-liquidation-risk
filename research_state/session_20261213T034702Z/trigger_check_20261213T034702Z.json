@@ -1,0 +1,11 @@
+{
+ "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
+ "checked_utc": "2026-12-13T04:09:42Z",
+ "executed_verdict": null,
+ "next_required_action": "EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08 via fclr_volfwd_execute_driver (deps preflight -> backfill remainder -> frontier daily+funding complete -> premium 0-flagged over 425 (--repair-flagged if flagged, then re-check) -> driver --build-prereg EXECUTE -> stage eval -> run eval -> driver recompute_pins -> stage+run recompute all_checks_match=true -> audit+trigger+frontier+handoff)",
+ "prep_verdict": "PREP_ADVANCE4_COMPLETE_NO_OUTCOME_COMPUTED",
+ "reason": "PREP-advance-4 executed: remainder-only probe vs latest prior manifest session_20261213T022821Z (900 sha-verified, 410 HEAD-probed, 0 downloaded -- Dec-12 still unpublished at probe), frontier incomplete only from 2026-12-12 (135 symbol-days) + funding-2026-12 x5 missing with split readiness (daily=false, funding_monthly=false), premium 290/0, driver self-test re-run with funding-split + premium-repair hardening and prereg-chain fix, staging self-test re-run, identical-design prereg frozen pre-outcomes. No December outcome computed or read.",
+ "session": "session_20261213T034702Z",
+ "trigger": "FORWARD_LOOK2_PREP_ADVANCE4_COMPLETE_EXECUTE_GATED_20270108",
+ "trigger_fired": true
+}
