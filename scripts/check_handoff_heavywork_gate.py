@@ -933,23 +933,31 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # downloaded_verified=0) and pass green with zero heavy work -- the exact
 # avoid-work dodge the handoff prose forbade but the machine did not. From
 # the first PREP session AFTER advance-7 (session_20261213T134238Z, the
-# baseline, itself exempt), a PREP session must show either
+# baseline at that time, itself exempt), a PREP session must show either
 # downloaded_verified > 0 (new sha-verified cells landed) OR a new tested
-# deliverable: a driver/staging check name beyond the advance-7 baseline
-# sets below, passing, named in the trigger JSON via
-# new_tested_deliverable + new_deliverable_checks_passed=true (advance-7
-# driver 29 checks / staging 7 checks). EXECUTE is exempt: its complete-
+# deliverable: a driver/staging check name beyond the baseline sets below,
+# passing, named in the trigger JSON via
+# new_tested_deliverable + new_deliverable_checks_passed=true. Ratcheted
+# 2026-12-13 (PREP-advance-8, session_20261213T160615Z): the baseline is
+# now advance-8 itself (driver 33 checks / staging 10 checks incl. the
+# EXECUTE staging dress rehearsal) -- without the ratchet, a copy-forward
+# of advance-8's extra checks would satisfy the deliverable test forever
+# with zero new work. EXECUTE is exempt: its complete-
 # panel + complete-frontier bindings already force the heavy look.
 # Hardened again 2026-12-13T15:06Z (see binder): new check names must be
 # backed by the session driver/staging .py source (JSON-only names are
 # unbacked), all baseline checks must remain present+true, and claimed
 # downloads must be evidenced record-by-record in the manifest records
 # (DOWNLOADED_VERIFIED + 64-hex zip_sha256 + data.binance.vision URL).
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261213T134238Z"
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261213T160615Z"
 VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     "cli_build_prereg_execute_chain",
     "cli_build_prereg_execute_refuses_incomplete_clean",
     "cli_preflight_complete_exit0",
+    "cli_stage_eval_pins_match_prereg_bindings",
+    "cli_stage_eval_wrong_prereg_sha_refuses_unchanged",
+    "cli_stage_recompute_pins_match_recompute_pins",
+    "cli_staged_eval_passes_prereg_and_binding_asserts",
     "deps_preflight_reports_honestly",
     "execute_happy_path_design_identical",
     "execute_happy_path_flags",
@@ -978,6 +986,9 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     "template_is_latest_prior_prereg",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
+    "cli_stage_eval_inplace_matches_pins",
+    "cli_stage_eval_refuses_wrong_prereg_sha",
+    "cli_stage_recompute_inplace_matches_pins",
     "prep_eval_placeholders_intact",
     "prep_recompute_placeholders_intact",
     "prereg_sha_assert_precedes_panel_load",
@@ -3064,10 +3075,10 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
                 out["content_failures"].append("AUDIT_ALIAS_CAMPAIGN_MISMATCH")
             if ala.get("all_checks_match") is not True:
                 out["content_failures"].append("AUDIT_ALIAS_NOT_MATCHED")
-        # Anti-churn (post-advance-7 PREP): a zero-download PREP session
+        # Anti-churn (post-baseline PREP): a zero-download PREP session
         # must carry a new tested deliverable beyond the baseline check
         # sets, named in the trigger JSON -- see the constant block. The
-        # baseline session itself (advance-7, 15 cells landed) is exempt.
+        # baseline session itself (advance-8, staging rehearsal landed) is exempt.
         # Hardened 2026-12-13T15:06Z: a check name counts only if it is
         # present (true) in the check JSON AND literally appears in the
         # corresponding session .py source (driver checks in the driver

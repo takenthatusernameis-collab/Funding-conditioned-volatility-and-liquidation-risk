@@ -1,0 +1,25 @@
+# Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20261213T160615Z, PREP)
+
+- Frozen: 2026-12-13T16:14:38Z | status: FROZEN_PRE_OUTCOMES
+- sha256: 8a66ca88a6dc7a6db582a42c32d6487a3e843f0fcbb5f82ea66356cf4a93c16d
+
+Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
+
+- backfill_manifest_json_sha256: 8705534c62dff73da749bb18d0079d793b0ae90538674684e74bb30028d0bad1
+- backfill_manifest_md_sha256: f2cd742abcf63bf2ee5c6b1fbc43cfebc465956e139b96c1fb8223696a17fa05
+- execute_driver_check_json_sha256: dc0f9793697c294df7e7e247599b24eee59d0e546e0a34890c7c59931366958d
+- frontier_recompute_json_sha256: 3fbf7ad261cb7f57697b3e6920848cb69b246ffae5a2bed471c70de6043fa1df
+- frontier_recompute_py_sha256: 002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd
+- premium_check_json_sha256: 1b473ee458cdf25eb25e853b62555162bd443c679c36e89d587b16b96b506f68
+- prep_coverage_state: panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)
+- prior_prep_advance_2_prereg_sha256: 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0
+- prior_prep_advance_3_prereg_sha256: 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa
+- prior_prep_advance_7_prereg_sha256: 626643304a3a949d7ff57f1321d757bf950a23a2c7a47679668a4ad4db95efc4
+- prior_prep_advance_prereg_sha256: c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e
+- prior_prep_prereg_sha256: 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d
+- prior_prep_session: session_20261213T002048Z
+- prior_session_id: session_20261213T134238Z
+- prior_session_prereg_sha256: 626643304a3a949d7ff57f1321d757bf950a23a2c7a47679668a4ad4db95efc4
+- staging_check_json_sha256: ffda177eafccb5386eec65bd52cb5483f4a8f8ee4a62e0901af4b2918d5c0be0
+
+PREP-advance-8: EXECUTE staging dress rehearsal landed (driver 33/33 incl. cli_stage_eval_wrong_prereg_sha_refuses_unchanged/cli_stage_eval_pins_match_prereg_bindings/cli_staged_eval_passes_prereg_and_binding_asserts/cli_stage_recompute_pins_match_recompute_pins; staging 10/10 incl. CLI in-place stage-eval/stage-recompute); remainder probe vs session_20261213T134238Z manifest 915 sha-verified/395 remaining/0 downloaded (Dec-13+ still 404); frontier incomplete only from 2026-12-13 (130 symbol-days)+funding-2026-12 x5; premium 295/0; named prior_prep_advance_7 chain key added; identical design, frozen pre-outcomes, no December outcome computed

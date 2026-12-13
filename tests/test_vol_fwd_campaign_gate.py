@@ -709,15 +709,19 @@ class TestVolFwdCampaignGate(unittest.TestCase):
                          ["cli_preflight_complete_exit0"], vf)
 
     def test_prep_baseline_session_exempt_from_anti_churn(self):
+        # Baseline ratchets to the latest landed deliverable session
+        # (advance-8); derive it from the gate constant, never hard-code.
+        _base_sid = gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION
+        _base_stamp = _base_sid.removeprefix("session_")
         repo, sdir, camp = self._repo(
-            latest_sid="session_20261213T134238Z",
+            latest_sid=_base_sid,
             campaign="FCLR-VOL-FWD-02-20261212T091813Z",
             handoff_ts="2026-12-13T14:44:16Z",
             grandfather_expires="20270108T000000Z",
         )
-        self._write_prep_family(sdir, "20261213T134238Z", camp)
+        self._write_prep_family(sdir, _base_stamp, camp)
         self._mutate_json(
-            sdir, "fclr_volfwd_backfill_manifest_20261213T134238Z.json",
+            sdir, f"fclr_volfwd_backfill_manifest_{_base_stamp}.json",
             downloaded_verified=0, failed_or_unverified=410)
         res = gate.check(repo)
         vf = res["vol_fwd"]
