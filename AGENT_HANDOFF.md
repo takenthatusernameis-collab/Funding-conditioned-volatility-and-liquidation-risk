@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-conditioned Volatility and Liquidation Risk
-**Generated (UTC):** 2026-12-14T05:19:16Z
+**Generated (UTC):** 2026-12-14T05:33:49Z
 **Session context:** This handoff is written by the current session to instruct the NEXT agentic work session.
 
 ---
