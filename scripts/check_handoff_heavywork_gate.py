@@ -938,18 +938,20 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # deliverable: a driver/staging check name beyond the baseline sets below,
 # passing, named in the trigger JSON via
 # new_tested_deliverable + new_deliverable_checks_passed=true. Ratcheted
-# 2026-12-13 (PREP-advance-8, session_20261213T160615Z): the baseline is
-# now advance-8 itself (driver 33 checks / staging 10 checks incl. the
-# EXECUTE staging dress rehearsal) -- without the ratchet, a copy-forward
-# of advance-8's extra checks would satisfy the deliverable test forever
-# with zero new work. EXECUTE is exempt: its complete-
-# panel + complete-frontier bindings already force the heavy look.
+# 2026-12-14 (PREP-advance-9, session_20261214T080559Z): the baseline is
+# now advance-9 itself (driver 34 checks incl.
+# look3_scaffold_prereg_frozen_pre_outcomes / staging 10 checks) --
+# without the ratchet, a copy-forward of advance-9's look-3 freeze check
+# would satisfy the deliverable test forever with zero new work.
+# Previously ratcheted 2026-12-13 (PREP-advance-8, driver 33 / staging
+# 10 incl. the EXECUTE staging dress rehearsal). EXECUTE is exempt: its
+# complete-panel + complete-frontier bindings already force the heavy look.
 # Hardened again 2026-12-13T15:06Z (see binder): new check names must be
 # backed by the session driver/staging .py source (JSON-only names are
 # unbacked), all baseline checks must remain present+true, and claimed
 # downloads must be evidenced record-by-record in the manifest records
 # (DOWNLOADED_VERIFIED + 64-hex zip_sha256 + data.binance.vision URL).
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261213T160615Z"
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261214T080559Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -985,6 +987,7 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     "look3_scaffold_alpha3_and_windows",
     "look3_scaffold_core_design_identical",
     "look3_scaffold_not_frozen",
+    "look3_scaffold_prereg_frozen_pre_outcomes",
     "look3_scaffold_rejects_frozen_flag",
     "look3_scaffold_rejects_overlap_or_design_drift",
     "look3_scaffold_rejects_wrong_alpha",
