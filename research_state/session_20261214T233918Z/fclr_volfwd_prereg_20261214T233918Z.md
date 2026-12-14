@@ -1,0 +1,25 @@
+# Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20261214T233918Z, PREP)
+
+- Frozen: 2026-12-14T23:41:21Z | status: FROZEN_PRE_OUTCOMES
+- sha256: 53af91f8b5f26366b68e18d58fc9aa6d98f336f1c0f96e990a4f76e7b97924b3
+
+Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
+
+- backfill_manifest_json_sha256: 4484d849566fd9f4e1fe47c1ba1217fc2ea051553faa055629c514c37f23166e
+- backfill_manifest_md_sha256: acd311b3d5bcea28e7d519f0e5efe1d1c45c9877c494f9200b0423f12082698e
+- execute_driver_check_json_sha256: be117f297924a4971541298cbd81d4408357bb9f83f4b0ae5afc8ee04a19eecf
+- frontier_recompute_json_sha256: cce297fa91f7d79ac4975445e49e37ce0fd115c521c249c7ec582cb3c5df0623
+- frontier_recompute_py_sha256: 002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd
+- premium_check_json_sha256: 970b3c06a0bfb12bb4d2504f1b2f8db82b4419383123edc1eceb1a779caee85a
+- prep_coverage_state: panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)
+- prior_prep_advance_10_prereg_sha256: 1adc44096d9836f8aa5f6d5be8a3d98393c0d91fe9b0d3b1db0b78870c8545b3
+- prior_prep_advance_2_prereg_sha256: 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0
+- prior_prep_advance_3_prereg_sha256: 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa
+- prior_prep_advance_prereg_sha256: c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e
+- prior_prep_prereg_sha256: 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d
+- prior_prep_session: session_20261213T002048Z
+- prior_session_id: session_20261214T233132Z
+- prior_session_prereg_sha256: 1adc44096d9836f8aa5f6d5be8a3d98393c0d91fe9b0d3b1db0b78870c8545b3
+- staging_check_json_sha256: 7a780bb6f32ab5f270e98d38cbc947e33cf38ead8f8e30cb14e844259cc092ad
+
+PREP-advance-11: section 2C item 2 complete-panel staged-recompute execution rehearsal (cli_staged_recompute_runs_all_checks_match_complete_panel); Dec-14 cells 404 at 2026-12-14T23:38:03Z probe, zero downloads expected, 380 remainder; no outcome computed
