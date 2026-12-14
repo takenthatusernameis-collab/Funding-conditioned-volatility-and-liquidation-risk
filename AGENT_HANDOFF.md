@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-conditioned Volatility and Liquidation Risk
-**Generated (UTC):** 2026-12-14T06:26:50Z
+**Generated (UTC):** 2026-12-14T06:49:21Z
 **Session context:** This handoff is written by the current session to instruct the NEXT agentic work session.
 
 ---
@@ -103,21 +103,21 @@ The following historical bottlenecks have been **removed** in prior sessions (do
 - ✅ Blindness to contagion/VOL-OI/joint-stress/tail-dep/signal-existence campaigns — dedicated status functions prevent false "exhausted" reports
 - ✅ Gate anti-churn: baseline ratcheted to advance-8 (driver 33/33, staging 10/10) — rehearsal checks cannot be copy-forwarded forever
 - ✅ EXECUTE CLI pass-path + staging rehearsal locked in advance-6/8 — driver refuses incomplete frontier, staged eval passes prereg/binding asserts
-- ✅ Invented phantom session id (`session_20270108T000000Z`) in handoff prose (it did not exist on disk and broke the heavywork gate with `HEAVY_SESSION_DIR_MISSING`) — handoff now records only real session ids
+- ✅ Invented phantom session id in handoff prose (it did not exist on disk and broke the heavywork gate with `HEAVY_SESSION_DIR_MISSING`) — handoff now records only real session ids
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **SESSION START — 2027-01-08T00:00:00Z (gate-open UTC; current UTC 2026-12-14 < gate)**
+> **SESSION START — 2026-12-14T06:49:21Z (current UTC; gate opens 2027-01-08T00:00:00Z)**
 >
-> **TASK (inferred from repo priority: Funding-conditioned Volatility and Liquidation Risk):** Execute FCLR-VOL-FWD-02 forward look 2 (2026-12 block, k=2, α₂=0.05/6=0.00833...) — the ONLY remaining heavy work.
+> **TASK (inferred from repo priority: Funding-conditioned Volatility and Liquidation Risk):** FCLR-VOL-FWD-02 forward look 2 (2026-12 block, k=2, α₂=0.05/6=0.00833...) is the ONLY remaining heavy work. EXECUTE is time-gated: allowed only on/after 2027-01-08T00:00:00Z (168h secondary maturity + Dec-2026 data publication).
 >
-> **PRE-GATE INSTRUCTION (current UTC < 2027-01-08T00:00:00Z):** WAIT — run `next_campaign_status.py` and the heavywork gate checks only; do not create a session dir or attempt EXECUTE.
+> **CURRENT STATE (UTC < 2027-01-08T00:00:00Z):** WAIT — run `python3 scripts/next_campaign_status.py --json` (confirm `phase: "PREP_COMPLETE_EXECUTE_PENDING"`, `executed: false`) and `python3 scripts/check_handoff_heavywork_gate.py` (must PASS). Do NOT create a session dir, do NOT attempt EXECUTE early, do NOT write root-level `research_state/*.md|*.json`, do NOT re-probe dead endpoints or re-score sealed TESTED_WINDOWS.
 >
 > **PREREQUISITES VERIFIED:** PREP + 8 advances complete (session_20261212T110244Z through session_20261213T160615Z), gate-green, driver 33/33 self-test + staging 10/10 rehearsal passed, 915 cells sha-verified, 395 remainder HEAD-probed (Dec-13/14 + fundingRate-2026-12).
 >
-> **ACTION:** Create `session_<UTC>/`, `pip install -r requirements.txt`, run the monolithic EXECUTE driver (copy from advance-8) with full flag chain. Emit `fclr_volfwd_eval_<UTC>.json`, recompute pins, evidence audit, trigger, frontier refresh, handoff.
+> **ACTION (only on/after 2027-01-08T00:00:00Z):** Create `session_<UTC>/` (real gate-open UTC), `pip install -r requirements.txt`, run the monolithic EXECUTE driver (copy from `session_20261213T160615Z`) with the full flag chain. Emit `fclr_volfwd_eval_<UTC>.json`, recompute pins, evidence audit, trigger, frontier refresh, handoff.
 >
 > **DO NOT:** Re-run PREP, compute outcomes before EXECUTE prereg freeze, write root-level research_state files, re-score TESTED_WINDOWS, probe dead endpoints.
 >
