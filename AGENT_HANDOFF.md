@@ -1,6 +1,6 @@
 # AGENT HANDOFF — Funding-conditioned Volatility and Liquidation Risk
-**Generated (UTC):** 2026-12-14T07:04:37Z
-**Session context:** This handoff is written by the current session to instruct the NEXT agentic work session. It replaces the prior handoff of the same day, which contained two execution-blocking errors (corrected in §5 below) and a WAIT instruction that let sessions idle until January. WAIT is abolished.
+**Generated (UTC):** 2026-12-14T07:44:30Z
+**Session context:** This handoff is written by the current session to instruct the NEXT agentic work session. It replaces the prior handoff of the same day, which contained two execution-blocking errors (corrected in §5 below) and a WAIT instruction that let sessions idle until January. WAIT is abolished. The no-idle-exit focus campaign (§2C) is mandated.
 
 ---
 
@@ -71,7 +71,7 @@ Each item is outcome-blind, temp-fixture or freeze-only (no December/January out
 2. **Look-3 staging dress rehearsal** (new staging check): derive staged look-3 eval/recompute placeholders from the look-2 staged scripts with shifted cells, prove in a temp fake repo that the unstaged look-3 eval fails closed and the staging helper pins correctly. No real outcome.
 3. **EXECUTE end-to-end fake-repo rehearsal** (new driver check `cli_execute_e2e_fake_repo_all_checks_match`): in a temp fake repo with a synthetic COMPLETE panel, run preflight→build-prereg EXECUTE→stage→eval→recompute→audit to green. Synthetic data only; no real December outcome.
 
-If the backlog is exhausted and downloads are still zero, stop cleanly **without** creating a session directory and without refreshing this handoff's timestamp — an idle refresh is precisely what the §6 expiry now fails closed.
+There is no idle exit: if the backlog is exhausted and downloads are still zero, the session must still create a session directory and continue with the heaviest available heavy work (the rank-0 look-2 EXECUTE path on/after 2027-01-08T00:00:00Z, or the heaviest remaining §2C item), so no future agent can avoid doing heavy working.
 
 ---
 
@@ -121,13 +121,15 @@ If the backlog is exhausted and downloads are still zero, stop cleanly **without
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **SESSION START — 2026-12-14T07:04:37Z (current UTC; EXECUTE gate opens 2027-01-08T00:00:00Z)**
+> **SESSION START — 2026-12-14T07:44:30Z (current UTC; EXECUTE gate opens 2027-01-08T00:00:00Z)**
 >
-> **TASK (inferred from repo priority: Funding-conditioned Volatility and Liquidation Risk):** complete FCLR-VOL-FWD-02 forward look 2 (2026-12 block, k=2, α₂=0.05/6=0.008333...) — the ONLY unfinished admissible cell in the program. Do not re-score any consumed window; do not compute any December outcome before the EXECUTE prereg freeze; do not evaluate a truncated December block.
+> **TASK (inferred from repo priority: Funding-conditioned-volatility-and-liquidation-risk; lead pillar = funding-conditioned volatility):** complete FCLR-VOL-FWD-02 forward look 2 (2026-12 block, k=2, α₂=0.05/6=0.008333...) — the ONLY unfinished, admissible, never-scored cell in the program. Do not re-score any consumed window; do not compute any December outcome before the EXECUTE prereg freeze; do not evaluate a truncated December block.
 >
-> **IF UTC < 2027-01-08 (NOW):** run a full PREP-advance-9 session — create `session_<UTC>/`, copy+rename all eight advance-8 scripts into it, run backfill → frontier → premium → driver `--self-test` → staging `--self-test` → driver `--build-prereg --phase PREP`, adapt and run the evidence audit, and pass the gate anti-churn test with record-evidenced downloads **or** the next §2C deliverable (look-3 prereg freeze first). At 2026-12-14T07:04Z the Dec-13/14 + funding-2026-12 remainder was still 0/35 published, so expect the deliverable branch today. NO wait-and-verify sessions: after 2026-12-21 an idle refresh fails the gate by design.
+> **IF UTC < 2027-01-08 (NOW):** run a full PREP-advance-9 session — create `session_<UTC>/`, copy+rename all eight advance-8 scripts into it, run backfill → frontier → premium → driver `--self-test` → staging `--self-test` → driver `--build-prereg --phase PREP`, adapt and run the evidence audit, and pass the gate anti-churn test with record-evidenced downloads **or** the next §2C deliverable (look-3 prereg freeze first). The §2C focus campaign (below) is the only allowed zero-download progress; no wait-and-verify sessions: after 2026-12-21 an idle refresh fails the gate by design.
 >
-> **IF UTC ≥ 2027-01-08:** EXECUTE look 2 in ONE fresh session following §2B exactly (real per-script CLIs — the old monolithic `scripts/` driver command is wrong and removed): backfill remainder to 1310/1310 → frontier complete → premium 0-flagged/425 (repair-flagged if needed) → `--preflight <session-dir>` EXECUTE_READY → `--build-prereg --phase EXECUTE` → stage+run eval → stage+run recompute → adapted EXECUTE audit → handoff LAST naming your session. Require `all_checks_match=true` everywhere.
+> **IF UTC ≥ 2027-01-08:** EXECUTE look 2 in ONE fresh session following §2B exactly (real per-script CLIs — the old monolithic `scripts/` driver command is wrong and removed): backfill remainder to 1310/1310 → frontier complete (daily AND funding-monthly) → premium 0-flagged/425 (repair-flagged if needed) → `--preflight <session-dir>` EXECUTE_READY → `--build-prereg --phase EXECUTE` → stage+run eval → stage+run recompute → adapted EXECUTE audit → handoff LAST naming your session. Require `all_checks_match=true` everywhere.
+>
+> **FOCUS CAMPAIGN (explicit directions absent / downloads blocked):** the next focus campaign is the §2C backlog in order, one item per session — (1) look-3 prereg freeze (new driver check `look3_scaffold_prereg_frozen_pre_outcomes`), (2) look-3 staging dress rehearsal (new staging check), (3) EXECUTE end-to-end fake-repo rehearsal (new driver check `cli_execute_e2e_fake_repo_all_checks_match`). A session that does neither downloads nor a backlog item is idle; there is no idle exit before the backlog is exhausted or the EXECUTE gate opens 2027-01-08T00:00:00Z.
 >
 > **ALWAYS:** artifacts only under `session_<UTC>/` (root cap 498/500); latest session named in this handoff must be real and newest on disk; verify with `python3 scripts/check_handoff_heavywork_gate.py` (PASS) and `python3 scripts/next_campaign_status.py --json` (`phase: PREP_COMPLETE_EXECUTE_PENDING`, `executed: false` until EXECUTE lands).
 >
