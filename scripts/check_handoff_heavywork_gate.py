@@ -950,6 +950,21 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # downloads must be evidenced record-by-record in the manifest records
 # (DOWNLOADED_VERIFIED + 64-hex zip_sha256 + data.binance.vision URL).
 VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261213T160615Z"
+# Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
+# session's own exemption from anti-churn was unbounded, so while it remained
+# the latest session every pre-EXECUTE session could pass by refreshing the
+# handoff prose alone (the WAIT/verify-and-stop loop in the 2026-12-14
+# handoff). The exemption is now TIME-BOXED by a
+# VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_<UTC> marker in the handoff: once the
+# effective UTC passes it, anti-churn applies to the baseline session too,
+# so a still-baseline latest session fails closed
+# (PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE) until a real PREP-advance session
+# lands evidenced downloads or a new source-backed deliverable. The
+# announcing refresh (effective UTC <= expiry) and marker-less legacy
+# handoffs keep the previous exemption, so this cannot deadlock them.
+VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_RE = re.compile(
+    r"VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_(\d{8}T\d{6}Z)"
+)
 VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     "cli_build_prereg_execute_chain",
     "cli_build_prereg_execute_refuses_incomplete_clean",
@@ -2836,6 +2851,8 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
         "prep_new_check_names": [],
         "prep_unbacked_new_check_names": [],
         "prep_download_records_evidenced": None,
+        "baseline_grandfather_expires_utc": None,
+        "baseline_grandfather_expired": False,
         "prep_missing_baseline_checks": [],
         "pass": True,
         "superseded_by": None,
@@ -3090,8 +3107,24 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
         # downloaded_verified records with action DOWNLOADED_VERIFIED, a
         # 64-hex zip_sha256 and a data.binance.vision URL -- the integer
         # count alone is fabricable.
+        _baseline_exp_m = VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_RE.search(
+            handoff_text or "")
+        if _baseline_exp_m:
+            _ts_m = _HANDOFF_TS_RE.search(handoff_text or "")
+            _handoff_compact = None
+            if _ts_m:
+                _g = _ts_m.groups()
+                _handoff_compact = f"{_g[0]}{_g[1]}{_g[2]}T{_g[3]}{_g[4]}{_g[5]}Z"
+            _eff_utc = max(
+                [u for u in (_handoff_compact, latest_utc) if u], default=None)
+            out["baseline_grandfather_expires_utc"] = _baseline_exp_m.group(1)
+            out["baseline_grandfather_expired"] = bool(
+                _eff_utc is not None
+                and _eff_utc > _baseline_exp_m.group(1))
         if (out["phase"] == "PREP"
-                and latest_sid > VOL_FWD_ANTI_CHURN_BASELINE_SESSION):
+                and (latest_sid > VOL_FWD_ANTI_CHURN_BASELINE_SESSION
+                     or (latest_sid == VOL_FWD_ANTI_CHURN_BASELINE_SESSION
+                         and out["baseline_grandfather_expired"]))):
             def _true_names(payload):
                 checks = payload.get("checks") if isinstance(payload, dict) else None
                 if not isinstance(checks, dict):

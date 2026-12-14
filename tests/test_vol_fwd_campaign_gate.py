@@ -36,7 +36,8 @@ class TestVolFwdCampaignGate(unittest.TestCase):
     BACKFILL_START = "20261210T133410Z"
 
     def _repo(self, latest_sid="session_20261212T100000Z", mention_backfill=False,
-              handoff_ts=None, grandfather_expires=None, campaign=None):
+              handoff_ts=None, grandfather_expires=None, campaign=None,
+              baseline_expires=None):
         tmp = Path(tempfile.mkdtemp(prefix="fclrvolfwd_"))
         self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         repo = tmp / "repo"
@@ -52,9 +53,13 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             f"VOL_FWD_GRANDFATHER_EXPIRES_{grandfather_expires}\n"
             if grandfather_expires else ""
         )
+        baseline_exp_line = (
+            f"VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_{baseline_expires}\n"
+            if baseline_expires else ""
+        )
         (repo / "AGENT_HANDOFF.md").write_text(
             "# AGENT HANDOFF\n\n## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION\n"
-            f"{ts_line}{exp_line}"
+            f"{ts_line}{exp_line}{baseline_exp_line}"
             f"Campaign {camp}\n"
             f"{backfill}"
             f"Latest session: research_state/{latest_sid}/\n"
@@ -729,6 +734,52 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertNotIn("PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE",
                          vf["content_failures"])
         self.assertTrue(vf["pass"], vf)
+
+    def test_prep_baseline_exemption_time_boxed(self):
+        # Bottleneck removal (2026-12-14): the baseline exemption used to be
+        # unbounded, so a handoff-only refresh with the baseline still as
+        # latest session passed forever (WAIT/verify-and-stop loop). With a
+        # VOL_FWD_BASELINE_GRANDFATHER_EXPIRES marker, anti-churn applies to
+        # the baseline session itself once effective UTC passes it.
+        _base_sid = gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION
+        _base_stamp = _base_sid.removeprefix("session_")
+        camp = "FCLR-VOL-FWD-02-20261212T091813Z"
+        # Before expiry: announcing refresh stays green (exempt).
+        repo, sdir, _ = self._repo(
+            latest_sid=_base_sid, campaign=camp,
+            handoff_ts="2026-12-20T00:00:00Z",
+            grandfather_expires="20270108T000000Z",
+            baseline_expires="20261221T000000Z")
+        self._write_prep_family(sdir, _base_stamp, camp)
+        self._mutate_json(
+            sdir, f"fclr_volfwd_backfill_manifest_{_base_stamp}.json",
+            downloaded_verified=0, failed_or_unverified=410)
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertEqual(vf["baseline_grandfather_expires_utc"],
+                         "20261221T000000Z", vf)
+        self.assertFalse(vf["baseline_grandfather_expired"], vf)
+        self.assertNotIn("PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE",
+                         vf["content_failures"])
+        self.assertTrue(vf["pass"], vf)
+        # After expiry with no new heavy session: idle refresh fails closed.
+        repo, sdir, _ = self._repo(
+            latest_sid=_base_sid, campaign=camp,
+            handoff_ts="2026-12-22T00:00:00Z",
+            grandfather_expires="20270108T000000Z",
+            baseline_expires="20261221T000000Z")
+        self._write_prep_family(sdir, _base_stamp, camp)
+        self._mutate_json(
+            sdir, f"fclr_volfwd_backfill_manifest_{_base_stamp}.json",
+            downloaded_verified=0, failed_or_unverified=410)
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertEqual(vf["phase"], "PREP", vf)
+        self.assertTrue(vf["baseline_grandfather_expired"], vf)
+        self.assertIn("PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE",
+                      vf["content_failures"])
+        self.assertFalse(vf["pass"], vf)
+        self.assertFalse(res["pass"], vf)
 
 
 if __name__ == "__main__":
