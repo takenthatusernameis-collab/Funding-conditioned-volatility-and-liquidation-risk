@@ -264,6 +264,75 @@ def test_deliverable_two_hop_chain(tmp_path: Path) -> None:
             f"{STAGING_CHECK}") in audit
 
 
+def test_deliverable_full_backlog_chain(tmp_path: Path) -> None:
+    # Bottleneck lock (2026-12-14T10:08Z): the two-hop test above covers a
+    # single driver->staging switch, but the section-2C backlog is seven
+    # successive zero-download sessions (items 2,3,4 driver; 5 staging;
+    # 6,7 driver; 8 staging) whose templates are themselves section-2C
+    # adapted. Consecutive driver->driver hops (items 2->3->4 and 6->7)
+    # were untested, so a hop-3+ anchor break would only surface
+    # mid-session in December, burning a session on helper repair instead
+    # of rehearsal work. Lock the exact named backlog sequence end-to-end:
+    # every hop compile-clean, advance keys advancing 9..15, driver checks
+    # accumulating in the hardening tuple, each hop's own check bound in
+    # its copied audit.
+    import hashlib
+
+    backlog = [
+        ("20261215T120000Z", "driver",
+         "cli_staged_recompute_runs_all_checks_match_complete_panel"),
+        ("20261216T120000Z", "driver",
+         "execute_adapted_audit_rehearsal_all_checks_match"),
+        ("20261217T120000Z", "driver",
+         "backfill_corrupt_zip_quarantines_and_resume_idempotent"),
+        ("20261218T120000Z", "staging",
+         "look3_staging_placeholders_fail_closed"),
+        ("20261219T120000Z", "driver",
+         "cli_preflight_refuses_before_execute_gate_date"),
+        ("20261220T120000Z", "driver",
+         "cli_frontier_funding_monthly_landing_flips_readiness"),
+        ("20261221T120000Z", "staging",
+         "look3_staging_refuses_before_20270208_boundary"),
+    ]
+    rs = _stage_template(tmp_path)
+    template = TEMPLATE
+    for i, (utc, kind, check) in enumerate(backlog):
+        plan = prepare(utc=utc, template=template, dest_root=rs,
+                       dry_run=False, deliverable_kind=kind,
+                       deliverable_check=check,
+                       deliverable_description=f"backlog item {i + 2} (test)")
+        assert plan["advance_key"] == \
+            f"prior_prep_advance_{9 + i}_prereg_sha256"
+        dest = rs / f"session_{utc}"
+        for path in dest.glob("*.py"):
+            compile(path.read_text(), path.name, "exec")
+        audit = _read(dest, "fclr_volfwd_evidence_audit_")
+        assert check in audit, check
+        # Driver checks landed so far must all survive in the hardening
+        # tuple (later hops must not drop earlier deliverables).
+        blk = re.search(r"(?ms)^DRIVER_HARDENING_CHECKS = \(\n(.*?)^\)$",
+                        audit).group(1)
+        for _, k2, c2 in backlog[:i + 1]:
+            if k2 == "driver":
+                assert f'"{c2}"' in blk, c2
+        # Simulate the real session: prereg freeze + landed check code.
+        prereg = b'{"hop": "' + utc.encode() + b'"}'
+        (dest / f"fclr_volfwd_prereg_{utc}.json").write_bytes(prereg)
+        pref = ("fclr_volfwd_execute_driver_" if kind == "driver"
+                else "fclr_volfwd_staging_check_")
+        landed = next(dest.glob(f"{pref}*.py"))
+        landed.write_text(landed.read_text()
+                          + f"\n# landed rehearsal: {check} = True\n")
+        template = None  # latest-on-disk autodetect, as in real sessions
+    # Final hop bound its own staging check and chain sha.
+    last_utc = backlog[-1][0]
+    audit = _read(rs / f"session_{last_utc}", "fclr_volfwd_evidence_audit_")
+    prev_utc = backlog[-2][0]
+    prev_sha = hashlib.sha256(
+        b'{"hop": "' + prev_utc.encode() + b'"}').hexdigest()
+    assert (f'"prior_prep_advance_15_prereg_sha256": "{prev_sha}"') in audit
+
+
 def test_deliverable_dry_run_writes_nothing(tmp_path: Path) -> None:
     rs = _stage_template(tmp_path)
     plan = prepare(utc=NEW_UTC, template=None, dest_root=rs, dry_run=True,
