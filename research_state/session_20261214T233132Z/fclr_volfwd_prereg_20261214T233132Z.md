@@ -1,0 +1,25 @@
+# Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20261214T233132Z, PREP)
+
+- Frozen: 2026-12-14T23:32:13Z | status: FROZEN_PRE_OUTCOMES
+- sha256: 1adc44096d9836f8aa5f6d5be8a3d98393c0d91fe9b0d3b1db0b78870c8545b3
+
+Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
+
+- backfill_manifest_json_sha256: 3627611f3ad7662c89b5276976aa8337484f42f99adb899f0d6d3b09cbffa4f5
+- backfill_manifest_md_sha256: 71d73784ddf1c2e726be505ccd16eff9e72924c9cab98be054dc38bb97176ad6
+- execute_driver_check_json_sha256: 48fc2cf9f28e2760125091b2b39100114efc575721a3c8d47c71afb48436df1c
+- frontier_recompute_json_sha256: 1b6769d9cbf1080078c5174b8345712ca2ef629865824915cf1959eddb04fb6e
+- frontier_recompute_py_sha256: 002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd
+- premium_check_json_sha256: 7bebbdfcf9ae9a8814ab552c39acd59bd9095144d313e758ddefa2cce6cd46cf
+- prep_coverage_state: panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)
+- prior_prep_advance_2_prereg_sha256: 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0
+- prior_prep_advance_3_prereg_sha256: 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa
+- prior_prep_advance_9_prereg_sha256: 3f7df800b444c496cebdcaffdc8fda79d355df95f566fe8f607a402dc3ac8a00
+- prior_prep_advance_prereg_sha256: c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e
+- prior_prep_prereg_sha256: 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d
+- prior_prep_session: session_20261213T002048Z
+- prior_session_id: session_20261214T080559Z
+- prior_session_prereg_sha256: 3f7df800b444c496cebdcaffdc8fda79d355df95f566fe8f607a402dc3ac8a00
+- staging_check_json_sha256: c2746ec9fb0f341869fef89ed905397afdfa15a5730bdb30cd4790449e2c40d2
+
+PREP-advance-10: downloads route, SOL/XRPUSDT markPriceKlines 2026-12-13 remainder cells sha-verified (downloaded_verified=2 of 382 remainder HEAD probe); frontier 125 incomplete symbol-days; premium 300 checked/0 flagged/125 missing; driver 34/34 staging 10/10; Dec-2026 block still maturing, EXECUTE on/after 2027-01-08

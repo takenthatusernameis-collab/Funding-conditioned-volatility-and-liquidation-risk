@@ -216,8 +216,19 @@ _PINNED_BLOCK = '''    # PINNED look-3 block (copy-forward helper): the frozen s
             campaign_stamp="20261214T080559Z")
     except Exception:
         _l3_rederived = {}
+    # Bottleneck removed (PREP-advance-10, 2026-12-14): the skeleton
+    # builder stamps derived_in_session with the *deriving* session (the
+    # copied driver's SESSION global), so a later session's re-derivation
+    # legitimately differs from the frozen sidecar in exactly that one
+    # provenance stamp (freeze_look3_prereg honours session_id for
+    # session_id but not for the skeleton's derived_in_session). Normalise
+    # only that stamp on the re-derived copy and assert the sidecar's own
+    # value explicitly below; every other field must still match byte-exact.
+    if _l3_rederived:
+        _l3_rederived["derived_in_session"] = "session_20261214T080559Z"
     checks["look3_prereg_frozen_file_live_rederived"] = (
         bool(_l3) and _l3_rederived == _l3
+        and _l3.get("derived_in_session") == "session_20261214T080559Z"
         and _l3.get("frozen_before_outcomes") is True
         and _l3.get("outcome_data_inspected_before_freeze") is False
         and _l3.get("phase") == "PREP"

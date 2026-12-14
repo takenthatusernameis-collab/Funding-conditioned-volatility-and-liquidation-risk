@@ -116,6 +116,14 @@ def test_driver_and_audit_mechanical_edits(tmp_path: Path) -> None:
     assert "fclr_volfwd_look3_prereg_20261214T080559Z.json" in audit
     assert 'session_id="session_20261214T080559Z"' in audit
     assert 'campaign_stamp="20261214T080559Z"' in audit
+    # PREP-advance-10 regression: skeleton stamps derived_in_session with
+    # the deriving (copying) session, so the pinned re-derivation must
+    # normalise exactly that stamp (and assert the sidecar's own value)
+    # or every post-advance-9 audit fails look3..._live_rederived.
+    assert '_l3_rederived["derived_in_session"] = ' \
+           '"session_20261214T080559Z"' in audit
+    assert '_l3.get("derived_in_session") == "session_20261214T080559Z"' \
+        in audit
     assert '_l3md_path' in audit
     assert 'sib("fclr_volfwd_look3_prereg_"' not in audit
     assert 'dc.get("look3_prereg_freeze", {}).get("campaign_id")' not in audit
