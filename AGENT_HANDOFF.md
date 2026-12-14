@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-conditioned Volatility and Liquidation Risk
-**Generated (UTC):** 2026-12-14T05:33:49Z
+**Generated (UTC):** 2026-12-14T05:53:24Z
 **Session context:** This handoff is written by the current session to instruct the NEXT agentic work session.
 
 ---
@@ -19,7 +19,7 @@
 
 ## 2. WHAT THE NEXT SESSION MUST DO
 
-### If current UTC < 2027-01-08T00:00:00Z
+### If current UTC < 2027-01-08T00:00:00Z (CURRENT STATE)
 **WAIT.** The campaign is time-gated. Do NOT attempt EXECUTE early — the driver `--preflight` will refuse.
 - Run `python3 scripts/next_campaign_status.py --json` to confirm `phase: "PREP_COMPLETE_EXECUTE_PENDING"` and `executed: false`.
 - Run `python3 scripts/check_handoff_heavywork_gate.py` — it will PASS (heavy work acknowledged) but EXECUTE remains gated.
@@ -30,7 +30,7 @@
 **EXECUTE FORWARD LOOK 2** in ONE fresh session. This is the only remaining heavy work.
 
 #### Required steps (exact sequence):
-1. **Create session directory** `research_state/session_<UTC>/` (e.g., `session_20261213T160615Z/`)
+1. **Create session directory** `research_state/session_<UTC>/` (e.g., `session_20270108T000000Z/`)
 2. **Install deps** (driver preflight enforces): `pip install -r requirements.txt`
    - Verified present 2026-12-13: numpy 2.5.5, pandas 3.1.2, scipy 1.18.1
 3. **Run EXECUTE driver** (copied from `session_20261213T160615Z`):
@@ -122,4 +122,5 @@ The following historical bottlenecks have been **removed** in prior sessions (do
 
 ---
 
-**End of handoff.** The next agent must execute exactly this when the time gate opens. No ambiguity, no avoidance.VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
+**End of handoff.** The next agent must execute exactly this when the time gate opens. No ambiguity, no avoidance.
+VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
