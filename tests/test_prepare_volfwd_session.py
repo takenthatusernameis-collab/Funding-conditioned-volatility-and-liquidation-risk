@@ -206,6 +206,64 @@ def test_deliverable_staging_rewires_audit_trigger(tmp_path: Path) -> None:
     assert STAGING_CHECK not in staging  # no invented implementation
 
 
+def test_deliverable_two_hop_chain(tmp_path: Path) -> None:
+    # Bottleneck lock (2026-12-14): the section-2C backlog needs successive
+    # zero-download sessions (items 2,3,4 driver hops then item 5 staging),
+    # so the helper must work when its template is itself a §2C-adapted
+    # session -- previously only the single hop from advance-9 was tested,
+    # and a hop-2 anchor break would only surface mid-session in December.
+    import hashlib
+
+    rs = _stage_template(tmp_path)
+    prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs,
+            dry_run=False, deliverable_kind="driver",
+            deliverable_check=DRIVER_CHECK,
+            deliverable_description=DESC)
+    hop1 = rs / f"session_{NEW_UTC}"
+    # In a real session the driver --build-prereg writes this prereg; the
+    # helper only needs the file present (its sha binds the hop-2 chain).
+    prereg_bytes = b'{"hop": 1}'
+    (hop1 / f"fclr_volfwd_prereg_{NEW_UTC}.json").write_bytes(prereg_bytes)
+    hop1_sha = hashlib.sha256(prereg_bytes).hexdigest()
+    # The agent lands hop-1's check implementation in the copied driver
+    # before its self-test; simulate that landing (name present in driver)
+    # so hop 2 sees a realistic §2C-adapted, implementation-carrying template.
+    driver1 = _read(hop1, "fclr_volfwd_execute_driver_")
+    driver1_path = next(hop1.glob("fclr_volfwd_execute_driver_*.py"))
+    driver1_path.write_text(
+        driver1 + f"\n# landed rehearsal: {DRIVER_CHECK} = True\n")
+
+    hop2_utc = "20261216T120000Z"
+    plan = prepare(utc=hop2_utc, template=None, dest_root=rs,
+                   dry_run=False, deliverable_kind="staging",
+                   deliverable_check=STAGING_CHECK,
+                   deliverable_description=DESC)
+    assert plan["template_session"] == f"session_{NEW_UTC}"
+    assert plan["advance_key"] == "prior_prep_advance_10_prereg_sha256"
+    dest = rs / f"session_{hop2_utc}"
+    for path in dest.glob("*.py"):
+        compile(path.read_text(), path.name, "exec")
+    audit = _read(dest, "fclr_volfwd_evidence_audit_")
+    # Chain advanced exactly one generation from the hop-1 prereg.
+    assert (f'"prior_prep_advance_10_prereg_sha256": "{hop1_sha}"') in audit
+    assert (f'"prior_prep_advance_10_prereg_sha256": '
+            f'EXPECTED_CHAIN["prior_prep_advance_10_prereg_sha256"]') in audit
+    assert f'PRIOR = "session_{NEW_UTC}"' in audit
+    # Hop-1 driver deliverable retained in the hardening tuple; hop-2
+    # staging deliverable bound separately, trigger now names advance-11.
+    blk = re.search(r"(?ms)^DRIVER_HARDENING_CHECKS = \(\n(.*?)^\)$",
+                    audit).group(1)
+    assert f'"{DRIVER_CHECK}"' in blk
+    assert STAGING_CHECK not in blk
+    assert ('checks["staging_deliverable_present_and_true"] = (') in audit
+    assert (f'sc.get("checks", {{}}).get(\'{STAGING_CHECK}\') is True') \
+        in audit
+    assert ('"trigger": "FORWARD_LOOK2_PREP_ADVANCE11_COMPLETE_'
+            'NEW_DELIVERABLE_EXECUTE_GATED_20270108"') in audit
+    assert (f"PREP-advance-11 complete incl. new tested deliverable "
+            f"{STAGING_CHECK}") in audit
+
+
 def test_deliverable_dry_run_writes_nothing(tmp_path: Path) -> None:
     rs = _stage_template(tmp_path)
     plan = prepare(utc=NEW_UTC, template=None, dest_root=rs, dry_run=True,
