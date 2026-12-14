@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-conditioned Volatility and Liquidation Risk
-**Generated (UTC):** 2026-12-14T05:53:24Z
+**Generated (UTC):** 2026-12-14T06:26:50Z
 **Session context:** This handoff is written by the current session to instruct the NEXT agentic work session.
 
 ---
@@ -30,7 +30,7 @@
 **EXECUTE FORWARD LOOK 2** in ONE fresh session. This is the only remaining heavy work.
 
 #### Required steps (exact sequence):
-1. **Create session directory** `research_state/session_<UTC>/` (e.g., `session_20270108T000000Z/`)
+1. **Create session directory** `research_state/session_<UTC>/` (the id must be the real gate-open UTC; do not invent one)
 2. **Install deps** (driver preflight enforces): `pip install -r requirements.txt`
    - Verified present 2026-12-13: numpy 2.5.5, pandas 3.1.2, scipy 1.18.1
 3. **Run EXECUTE driver** (copied from `session_20261213T160615Z`):
@@ -103,14 +103,17 @@ The following historical bottlenecks have been **removed** in prior sessions (do
 - ✅ Blindness to contagion/VOL-OI/joint-stress/tail-dep/signal-existence campaigns — dedicated status functions prevent false "exhausted" reports
 - ✅ Gate anti-churn: baseline ratcheted to advance-8 (driver 33/33, staging 10/10) — rehearsal checks cannot be copy-forwarded forever
 - ✅ EXECUTE CLI pass-path + staging rehearsal locked in advance-6/8 — driver refuses incomplete frontier, staged eval passes prereg/binding asserts
+- ✅ Invented phantom session id (`session_20270108T000000Z`) in handoff prose (it did not exist on disk and broke the heavywork gate with `HEAVY_SESSION_DIR_MISSING`) — handoff now records only real session ids
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **SESSION START — 2027-01-08T00:00:00Z or later**
+> **SESSION START — 2027-01-08T00:00:00Z (gate-open UTC; current UTC 2026-12-14 < gate)**
 >
-> **TASK:** Execute FCLR-VOL-FWD-02 forward look 2 (2026-12 block, k=2, α₂=0.05/6=0.00833...) — the ONLY remaining heavy work.
+> **TASK (inferred from repo priority: Funding-conditioned Volatility and Liquidation Risk):** Execute FCLR-VOL-FWD-02 forward look 2 (2026-12 block, k=2, α₂=0.05/6=0.00833...) — the ONLY remaining heavy work.
+>
+> **PRE-GATE INSTRUCTION (current UTC < 2027-01-08T00:00:00Z):** WAIT — run `next_campaign_status.py` and the heavywork gate checks only; do not create a session dir or attempt EXECUTE.
 >
 > **PREREQUISITES VERIFIED:** PREP + 8 advances complete (session_20261212T110244Z through session_20261213T160615Z), gate-green, driver 33/33 self-test + staging 10/10 rehearsal passed, 915 cells sha-verified, 395 remainder HEAD-probed (Dec-13/14 + fundingRate-2026-12).
 >
