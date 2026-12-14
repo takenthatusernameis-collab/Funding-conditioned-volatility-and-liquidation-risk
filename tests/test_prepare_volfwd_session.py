@@ -146,3 +146,100 @@ def test_missing_driver_anchor_refuses(tmp_path: Path) -> None:
     with pytest.raises(Refusal):
         prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs, dry_run=False)
     assert not (rs / f"session_{NEW_UTC}").exists()
+
+
+DRIVER_CHECK = "cli_staged_recompute_runs_all_checks_match_complete_panel"
+STAGING_CHECK = "look3_staging_placeholders_fail_closed"
+DESC = "complete-panel staged-recompute execution rehearsal (test)"
+
+
+def test_deliverable_driver_rewires_audit_trigger(tmp_path: Path) -> None:
+    rs = _stage_template(tmp_path)
+    plan = prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs,
+                   dry_run=False, deliverable_kind="driver",
+                   deliverable_check=DRIVER_CHECK,
+                   deliverable_description=DESC)
+    assert plan["deliverable_kind"] == "driver"
+    assert plan["deliverable_check"] == DRIVER_CHECK
+    dest = rs / f"session_{NEW_UTC}"
+    audit = _read(dest, "fclr_volfwd_evidence_audit_")
+    compile(audit, "audit", "exec")
+    # Hardening tuple gains exactly the declared check.
+    blk = re.search(r"(?ms)^DRIVER_HARDENING_CHECKS = \(\n(.*?)^\)$",
+                    audit).group(1)
+    assert f'"{DRIVER_CHECK}"' in blk
+    # Trigger block re-bound to the declared check, never the baseline one.
+    assert ('"trigger": "FORWARD_LOOK2_PREP_ADVANCE10_COMPLETE_'
+            'NEW_DELIVERABLE_EXECUTE_GATED_20270108"') in audit
+    assert '"prep_verdict": "PREP_ADVANCE10_COMPLETE_NO_OUTCOME_COMPUTED"' \
+        in audit
+    assert DRIVER_CHECK in audit and DESC in audit
+    assert (f'dc.get("checks", {{}}).get(\'{DRIVER_CHECK}\') is True') \
+        in audit
+    assert "look3_scaffold_prereg_frozen_pre_outcomes\") is True\n            and checks.get" not in audit
+    assert "PREP-advance-10 executed (new tested deliverable" in audit
+    assert (f"PREP-advance-10 complete incl. new tested deliverable "
+            f"{DRIVER_CHECK}") in audit
+    assert f"via the new deliverable {DRIVER_CHECK} " in audit
+    # The helper invents no rehearsal code: the copied driver itself must
+    # still lack the check until the agent lands it before --self-test.
+    driver = _read(dest, "fclr_volfwd_execute_driver_")
+    assert DRIVER_CHECK not in driver
+
+
+def test_deliverable_staging_rewires_audit_trigger(tmp_path: Path) -> None:
+    rs = _stage_template(tmp_path)
+    prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs, dry_run=False,
+            deliverable_kind="staging", deliverable_check=STAGING_CHECK,
+            deliverable_description=DESC)
+    dest = rs / f"session_{NEW_UTC}"
+    audit = _read(dest, "fclr_volfwd_evidence_audit_")
+    compile(audit, "audit", "exec")
+    assert ('checks["staging_deliverable_present_and_true"] = (') in audit
+    assert (f'sc.get("checks", {{}}).get(\'{STAGING_CHECK}\') is True') \
+        in audit
+    # A staging check must not pollute the driver hardening tuple.
+    blk = re.search(r"(?ms)^DRIVER_HARDENING_CHECKS = \(\n(.*?)^\)$",
+                    audit).group(1)
+    assert STAGING_CHECK not in blk
+    staging = _read(dest, "fclr_volfwd_staging_check_")
+    assert STAGING_CHECK not in staging  # no invented implementation
+
+
+def test_deliverable_dry_run_writes_nothing(tmp_path: Path) -> None:
+    rs = _stage_template(tmp_path)
+    plan = prepare(utc=NEW_UTC, template=None, dest_root=rs, dry_run=True,
+                   deliverable_kind="driver",
+                   deliverable_check=DRIVER_CHECK,
+                   deliverable_description=DESC)
+    assert plan["deliverable_check"] == DRIVER_CHECK
+    assert not (rs / f"session_{NEW_UTC}").exists()
+
+
+def test_deliverable_refusals_write_nothing(tmp_path: Path) -> None:
+    rs = _stage_template(tmp_path)
+    dest = rs / f"session_{NEW_UTC}"
+    # Baseline/redo: name already live in the template driver.
+    with pytest.raises(Refusal):
+        prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs,
+                dry_run=False, deliverable_kind="driver",
+                deliverable_check="look3_scaffold_validates",
+                deliverable_description=DESC)
+    # Incomplete declaration: description missing.
+    with pytest.raises(Refusal):
+        prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs,
+                dry_run=False, deliverable_kind="driver",
+                deliverable_check=DRIVER_CHECK,
+                deliverable_description=None)
+    # Bad kind / bad check-name shape.
+    with pytest.raises(Refusal):
+        prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs,
+                dry_run=False, deliverable_kind="both",
+                deliverable_check=DRIVER_CHECK,
+                deliverable_description=DESC)
+    with pytest.raises(Refusal):
+        prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs,
+                dry_run=False, deliverable_kind="driver",
+                deliverable_check="Bad-Name",
+                deliverable_description=DESC)
+    assert not dest.exists()

@@ -20,13 +20,26 @@ Usage:
   python3 scripts/prepare_volfwd_session.py --dry-run
   python3 scripts/prepare_volfwd_session.py --utc 20261215T120000Z
   python3 scripts/prepare_volfwd_session.py --utc <UTC> --template-session session_20261214T080559Z
+  # zero-download route: declare the section-2C deliverable up front
+  python3 scripts/prepare_volfwd_session.py --utc <UTC> \\
+      --deliverable-check cli_staged_recompute_runs_all_checks_match_complete_panel \\
+      --deliverable-description "complete-panel staged-recompute execution rehearsal (handoff section 2C item 2)"
 
 Still manual after this helper (see AGENT_HANDOFF.md section 2A): run the
 backfill -> frontier -> premium -> self-tests -> ``--build-prereg`` sequence;
-for a zero-download section-2C session, land the new source-backed check and
-rewrite the audit trigger block (``new_tested_deliverable`` /
-``new_deliverable_checks_passed``) for that deliverable; update campaign-status
-prose; rewrite the handoff LAST and pass the heavywork gate.
+for a zero-download section-2C session, actually LAND the declared check's
+implementation in the copied driver/staging ``.py`` before the self-tests
+(the helper only rewires the audit's references to it -- it invents no
+rehearsal code, and refuses a check name already present in the template,
+i.e. a baseline redo). With ``--deliverable-check`` /
+``--deliverable-staging-check`` + ``--deliverable-description`` the helper
+also rewrites, fail-closed: the audit ``DRIVER_HARDENING_CHECKS`` entry
+(driver kind) or the explicit staging-deliverable check (staging kind),
+the trigger name/verdict, ``new_tested_deliverable`` /
+``new_deliverable_checks_passed``, the reason narrative, and the
+campaign-status / gate-binder prose. The description must truthfully
+describe the check actually landed in that session. Rewrite the handoff
+LAST and pass the heavywork gate.
 """
 from __future__ import annotations
 
@@ -72,6 +85,7 @@ PINNED_LOOK3_SIDECAR_SHA256 = (
 _STAMP_RE = re.compile(r"^\d{8}T\d{6}Z$")
 _SESSION_RE = re.compile(r"^session_(\d{8}T\d{6}Z)$")
 _ADV_KEY_RE = re.compile(r"prior_prep_advance_(\d+)_prereg_sha256")
+_CHECK_NAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 
 
 class Refusal(RuntimeError):
@@ -200,8 +214,153 @@ _PINNED_BLOCK = '''    # PINNED look-3 block (copy-forward helper): the frozen s
             "look3_scaffold_prereg_frozen_pre_outcomes") is True)'''
 
 
+def adapt_audit_deliverable(text: str, *, kind: str, check_name: str,
+                            description: str,
+                            template_gen: int) -> str:
+    """Rewire the copied audit to a declared section-2C deliverable.
+
+    Bottleneck removed (2026-12-14T09:xx refresh): the audit trigger block
+    (trigger name, prep_verdict, new_tested_deliverable,
+    new_deliverable_checks_passed, reason) and the campaign-status /
+    gate-binder prose were the last hand-edits every zero-download session
+    had to redo in lock-step with its new check -- a missed field either
+    claims a baseline check (anti-churn fail) or leaves stale advance-9
+    prose naming the wrong deliverable. This rewires every reference to
+    the ONE declared check, fail-closed (exactly one anchor each). It
+    deliberately does NOT add the check's implementation to the copied
+    driver/staging script: that rehearsal code is the session's heavy
+    work and must be landed by the agent before the self-tests.
+    """
+    session_gen = template_gen + 1
+    if not description or not description.strip():
+        raise Refusal("deliverable description must be non-empty")
+    # 1. Audit-side verification of the new check.
+    if kind == "driver":
+        blk_m = _one(r"(?ms)^DRIVER_HARDENING_CHECKS = \(\n(?P<body>.*?)^\)$",
+                     text, "DRIVER_HARDENING_CHECKS block")
+        body = blk_m.group("body")
+        if f'"{check_name}"' in body:
+            raise Refusal(f"audit already lists deliverable {check_name}")
+        entries = list(re.finditer(
+            r'(?m)^[ \t]*"[a-z][a-z0-9_]*",[ \t]*\n', body))
+        if not entries:
+            raise Refusal("no entries in DRIVER_HARDENING_CHECKS body")
+        last = entries[-1]
+        indent = re.match(r"[ \t]*", body[last.start():]).group(0)
+        new_body = (body[:last.end()]
+                    + f'{indent}"{check_name}",\n'
+                    + body[last.end():])
+        text = (text[:blk_m.start("body")] + new_body
+                + text[blk_m.end("body"):])
+    elif kind == "staging":
+        anchor = '    checks["prereg_flags"] = ('
+        if text.count(anchor) != 1:
+            raise Refusal("audit prereg_flags anchor not unique")
+        block = ("    checks[\"staging_deliverable_present_and_true\"] = (\n"
+                 f"        sc.get(\"checks\", {{}}).get({check_name!r}) is True)\n")
+        text = text.replace(anchor, block + anchor, 1)
+    else:
+        raise Refusal(f"deliverable kind must be driver or staging, "
+                      f"got {kind!r}")
+
+    # 2. Trigger name + verdict.
+    m = _one(r'"trigger": "[^"]*",', text, "audit trigger name")
+    text = (text[:m.start()]
+            + f'"trigger": "FORWARD_LOOK2_PREP_ADVANCE{session_gen}'
+              f'_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108",'
+            + text[m.end():])
+    m = _one(r'"prep_verdict": "[^"]*"', text, "audit prep_verdict")
+    text = (text[:m.start()]
+            + f'"prep_verdict": "PREP_ADVANCE{session_gen}'
+              f'_COMPLETE_NO_OUTCOME_COMPUTED"'
+            + text[m.end():])
+
+    # 3. new_tested_deliverable text (honest, agent-supplied description).
+    region = re.compile(
+        r'(?ms)        "new_tested_deliverable": \(.*?'
+        r'\n        "new_deliverable_checks_passed":')
+    replacement = (
+        '        "new_tested_deliverable": (\n'
+        f'            f"New tested deliverable (section 2C): {check_name} -- "\n'
+        f'            + {description!r}),\n'
+        '        "new_deliverable_checks_passed":')
+    text, cnt = region.subn(lambda _: replacement, text, count=1)
+    if cnt != 1:
+        raise Refusal("audit new_tested_deliverable block not unique")
+
+    # 4. new_deliverable_checks_passed bound to the declared check only.
+    src_var = "dc" if kind == "driver" else "sc"
+    region = re.compile(
+        r'(?ms)        "new_deliverable_checks_passed": \(.*?\),'
+        r'\n        "executed_verdict":')
+    replacement = (
+        '        "new_deliverable_checks_passed": (\n'
+        f'            {src_var}.get("checks", {{}}).get({check_name!r})'
+        ' is True),\n'
+        '        "executed_verdict":')
+    text, cnt = region.subn(lambda _: replacement, text, count=1)
+    if cnt != 1:
+        raise Refusal("audit new_deliverable_checks_passed block not unique")
+
+    # 5. Reason narrative: generic but record-bound (live bf/fr/pc values).
+    region = re.compile(
+        r'(?ms)        "reason": \(.*?\),'
+        r'\n        "next_required_action": audit\[')
+    parts = [
+        '        "reason": (\n',
+        f'            f"PREP-advance-{session_gen} executed (new tested '
+        f'deliverable {check_name}: " + {description!r} + f"); remainder-only probe vs latest prior "\n',
+        '            f"manifest {PRIOR} ({bf.get(\'skipped_present_verified\')} sha-verified, "\n',
+        '            f"{bf.get(\'failed_or_unverified\')} HEAD-probed remainder, "\n',
+        '            f"{bf.get(\'downloaded_verified\')} downloaded at probe), frontier "\n',
+        '            f"incomplete only in the unpublished tail ({fr.get(\'n_incomplete_symbol_days\')} "\n',
+        '            f"symbol-days) + funding_missing={fr.get(\'funding_missing\')} with split "\n',
+        '            f"readiness (daily={fr.get(\'daily_panel_complete\')}, "\n',
+        '            f"funding_monthly={fr.get(\'funding_monthly_complete\')}), premium "\n',
+        '            f"{pc.get(\'n_cells_checked\')} cells checked, {pc.get(\'n_flagged\')} flagged, "\n',
+        '            f"identical-design prereg frozen pre-outcomes. No December or January "\n',
+        '            f"outcome computed or read."),\n',
+        '        "next_required_action": audit[',
+    ]
+    text, cnt = region.subn(lambda _: "".join(parts), text, count=1)
+    if cnt != 1:
+        raise Refusal("audit reason block not unique")
+
+    # 6. Campaign-status prose: append this session's generation honestly.
+    old = f"PREP-advance-{template_gen} complete"
+    if text.count(old) != 1:
+        raise Refusal(f"audit campaign_status anchor {old!r} not unique")
+    text = text.replace(
+        old,
+        f"PREP-advance-{template_gen} complete + PREP-advance-{session_gen} "
+        f"complete incl. new tested deliverable {check_name}",
+        1)
+
+    # 7. Gate-binder prose.
+    region = re.compile(
+        r'(?ms)        "gate_binder": \(.*?\),'
+        r'\n        "next_required_action":')
+    replacement = (
+        '        "gate_binder": ("FCLR-VOL-FWD two-phase binder; '
+        f'PREP-advance-{session_gen} keeps "\n'
+        '                        "driver+staging required/content-bound in both phases "\n'
+        f'                        f"and satisfies anti-churn via the new deliverable {check_name} "\n'
+        '                        "(source-backed in the copied driver/staging .py, named "\n'
+        '                        "honestly in this trigger). Remaining section-2C backlog: "\n'
+        '                        "the next item in AGENT_HANDOFF.md section 2C, in order, "\n'
+        '                        "one per zero-download session."),\n'
+        '        "next_required_action":')
+    text, cnt = region.subn(lambda _: replacement, text, count=1)
+    if cnt != 1:
+        raise Refusal("audit gate_binder block not unique")
+    return text
+
+
 def adapt_audit(text: str, *, template_session: str, template_stamp: str,
-                template_prereg_sha: str) -> tuple[str, str, list[int]]:
+                template_prereg_sha: str,
+                deliverable_kind: str | None = None,
+                deliverable_check: str | None = None,
+                deliverable_description: str | None = None) -> tuple[str, str, list[int]]:
     """PRIOR + EXPECTED_CHAIN (+output fields) + pinned look-3 block."""
     # a. PRIOR binding.
     m = _one(r'(?m)^PRIOR = "session_\d{8}T\d{6}Z"$', text, "audit PRIOR")
@@ -265,6 +424,15 @@ def adapt_audit(text: str, *, template_session: str, template_stamp: str,
     # docstring) because a section-2C deliverable rewrites them anyway.
     text = text.replace(f"PREP-advance-{new_gen})",
                         f"PREP-advance-{new_gen + 1})", 1)
+    if (deliverable_kind is not None or deliverable_check is not None
+            or deliverable_description is not None):
+        if not (deliverable_kind and deliverable_check
+                and deliverable_description):
+            raise Refusal("deliverable kind, check and description must "
+                          "be given together")
+        text = adapt_audit_deliverable(
+            text, kind=deliverable_kind, check_name=deliverable_check,
+            description=deliverable_description, template_gen=new_gen)
     return text, adv_key, advs + [new_gen]
 
 
@@ -284,9 +452,24 @@ def verify_pinned_look3(rs: Path) -> None:
 
 
 def prepare(*, utc: str, template: str | None, dest_root: Path,
-            dry_run: bool) -> dict:
+            dry_run: bool, deliverable_kind: str | None = None,
+            deliverable_check: str | None = None,
+            deliverable_description: str | None = None) -> dict:
     if not _STAMP_RE.match(utc):
         raise Refusal(f"--utc must match YYYYMMDDTHHMMSSZ, got {utc!r}")
+    if (deliverable_kind is None) != (deliverable_check is None) \
+            or (deliverable_kind is None) != (deliverable_description is None):
+        raise Refusal("deliverable kind, check and description must be "
+                      "given together (or not at all)")
+    if deliverable_kind is not None:
+        if deliverable_kind not in ("driver", "staging"):
+            raise Refusal(f"deliverable kind must be driver or staging, "
+                          f"got {deliverable_kind!r}")
+        if not _CHECK_NAME_RE.match(deliverable_check or ""):
+            raise Refusal(f"deliverable check name must match "
+                          f"[a-z][a-z0-9_]*, got {deliverable_check!r}")
+        if not (deliverable_description or "").strip():
+            raise Refusal("deliverable description must be non-empty")
     template = template or latest_template_session(dest_root)
     tm = _SESSION_RE.match(template)
     if not tm:
@@ -316,6 +499,18 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
 
     driver_text = scripts["fclr_volfwd_execute_driver_"].read_text()
     audit_text = scripts["fclr_volfwd_evidence_audit_"].read_text()
+    if deliverable_kind == "driver" \
+            and deliverable_check in driver_text:
+        raise Refusal(f"deliverable check {deliverable_check!r} already "
+                      f"present in template driver (baseline/redo)")
+    if deliverable_kind == "staging" \
+            and deliverable_check in scripts["fclr_volfwd_staging_check_"] \
+            .read_text():
+        raise Refusal(f"deliverable check {deliverable_check!r} already "
+                      f"present in template staging script (baseline/redo)")
+    if deliverable_check is not None and deliverable_check in audit_text:
+        raise Refusal(f"deliverable check {deliverable_check!r} already "
+                      f"mentioned in template audit (baseline/redo)")
     # Generation first (from the audit chain) so the driver edit can use it.
     _, chain = _chain_block(audit_text)
     advs = sorted({int(n) for k in chain
@@ -326,7 +521,10 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
     driver_text = adapt_driver(driver_text, template, adv_key)
     audit_text, adv_key, _ = adapt_audit(
         audit_text, template_session=template, template_stamp=tstamp,
-        template_prereg_sha=template_sha)
+        template_prereg_sha=template_sha,
+        deliverable_kind=deliverable_kind,
+        deliverable_check=deliverable_check,
+        deliverable_description=deliverable_description)
 
     # Compile-check every adapted/copied script before writing anything.
     adapted = {
@@ -339,6 +537,25 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
     dest = dest_root / f"session_{utc}"
     if dest.exists():
         raise Refusal(f"destination already exists: {dest}")
+    manual_todos = [
+        "pip install -r requirements.txt if imports are missing",
+        "run backfill -> frontier -> premium -> driver --self-test "
+        "-> staging --self-test -> driver --build-prereg --phase PREP",
+    ]
+    if deliverable_kind is not None:
+        manual_todos.append(
+            f"land the {deliverable_check!r} implementation in the copied "
+            f"{deliverable_kind} .py BEFORE its self-test (helper only "
+            f"rewired the audit references; it invents no rehearsal code)")
+    else:
+        manual_todos.append(
+            "zero-download route: re-run with --deliverable-check / "
+            "--deliverable-staging-check + --deliverable-description, "
+            "then land that ONE section-2C check in the copied script")
+    manual_todos += [
+        "rewrite AGENT_HANDOFF.md LAST, then pass "
+        "scripts/check_handoff_heavywork_gate.py",
+    ]
     plan = {
         "template_session": template,
         "new_session": dest.name,
@@ -346,18 +563,12 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
         "template_prereg_sha256": template_sha,
         "pinned_look3_sidecar_session": PINNED_LOOK3_SESSION,
         "pinned_look3_template_session": PINNED_LOOK3_TEMPLATE_SESSION,
+        "deliverable_kind": deliverable_kind,
+        "deliverable_check": deliverable_check,
         "files": sorted(f"{p.name.replace(tstamp, utc)}"
                         for p in scripts.values()),
         "dry_run": dry_run,
-        "manual_todos": [
-            "pip install -r requirements.txt if imports are missing",
-            "run backfill -> frontier -> premium -> driver --self-test "
-            "-> staging --self-test -> driver --build-prereg --phase PREP",
-            "zero-download route: land ONE section-2C new source-backed "
-            "check and rewrite the audit trigger block for it",
-            "update audit campaign-status prose, rewrite AGENT_HANDOFF.md "
-            "LAST, then pass scripts/check_handoff_heavywork_gate.py",
-        ],
+        "manual_todos": manual_todos,
     }
     if dry_run:
         return plan
@@ -386,12 +597,28 @@ def main(argv: list[str] | None = None) -> int:
                     help="template session_<UTC> (default: latest on disk)")
     ap.add_argument("--dest-root", default=str(RS),
                     help="research_state dir to create session_<UTC> under")
+    grp = ap.add_mutually_exclusive_group()
+    grp.add_argument("--deliverable-check", default=None,
+                     help="NEW driver check name this session will land "
+                          "(section-2C zero-download route); rewires the "
+                          "copied audit trigger/hardening references")
+    grp.add_argument("--deliverable-staging-check", default=None,
+                     help="NEW staging check name this session will land "
+                          "(section-2C zero-download route)")
+    ap.add_argument("--deliverable-description", default=None,
+                    help="honest one-line description of the deliverable "
+                         "check above (required with either check flag)")
     ap.add_argument("--dry-run", action="store_true",
                     help="validate and print the plan; write nothing")
     args = ap.parse_args(argv)
+    kind = ("driver" if args.deliverable_check
+            else "staging" if args.deliverable_staging_check else None)
+    check = args.deliverable_check or args.deliverable_staging_check
     try:
         plan = prepare(utc=args.utc, template=args.template_session,
-                       dest_root=Path(args.dest_root), dry_run=args.dry_run)
+                       dest_root=Path(args.dest_root), dry_run=args.dry_run,
+                       deliverable_kind=kind, deliverable_check=check,
+                       deliverable_description=args.deliverable_description)
     except (Refusal, OSError, ValueError) as exc:
         print(json.dumps({"refused": True,
                           "reason": f"{type(exc).__name__}: {exc}"}, indent=1))
