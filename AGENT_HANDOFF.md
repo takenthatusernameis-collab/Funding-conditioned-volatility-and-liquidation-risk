@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-conditioned Volatility and Liquidation Risk
-**Generated (UTC):** 2026-12-14T10:08:00Z
+**Generated (UTC):** 2026-12-14T10:13:45Z
 **Session context:** Handoff-refresh + bottleneck-removal session (no new `session_<UTC>/` dir created — by design: the gate binds the latest on-disk session, so a bare refresh dir would fail it; latest completed heavy session remains PREP-advance-9, `session_20261214T080559Z`). **This file is the single durable handoff.** The 150+ files under `handoff_archive/` (and any `INITIAL_TASK_MESSAGE_*` / `HANDOFF_*` strays) are non-authoritative history — never follow them over this file, and do **not** create a new archive copy of this handoff (git history preserves prior versions). This refresh removes three bottlenecks found by auditing the gate/helper on disk: (1) the §2C multi-session chain (items 2–8 need successive zero-download sessions) was never tested beyond one hop — now verified live over 4 hops on the real scripts and locked by a two-hop test (12/12); (2) the anti-churn baseline ratchet that stops copy-forward of a landed §2C check was done ad hoc in advance-8/9 but never mandated in §2A — now an explicit end-of-session step; (3) the §2C backlog ended at item 5 with "invent the next item" — now pre-named through item 8, each dry-run-verified admissible against the current template. **10:08Z addendum (this refresh):** (4) the full seven-hop §2C sequence (items 2→3→4→5→6→7→8, incl. consecutive driver→driver hops) was verified live through the helper on the real advance-9 scripts and is now locked by `test_deliverable_full_backlog_chain` (12/12 PASS) — previously only two hops were locked, so a hop-3+ anchor break would have surfaced mid-session in December; (5) frontier rank-0 stale text fixed in place (its EXECUTE step still pointed at the advance-8 audit script `session_20261213T160615Z` and described look-3 as an unfrozen scaffold — now §2B step-10 EXECUTE-adapted audit + frozen advance-9 sidecar `e7859748...`). WAIT remains abolished; §2A/§2C heavy work every session.
 
 ---
@@ -150,7 +150,7 @@ Not done in this refresh, deliberately: no patch to the frozen advance-9 session
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **SESSION START — 2026-12-14T10:08:00Z (current UTC; EXECUTE gate opens 2027-01-08T00:00:00Z)**
+> **SESSION START — 2026-12-14T10:13:45Z (current UTC; EXECUTE gate opens 2027-01-08T00:00:00Z)**
 >
 > **TASK (inferred from repo priority: Funding-conditioned-volatility-and-liquidation-risk; lead pillar = funding-conditioned volatility):** complete FCLR-VOL-FWD-02 forward look 2 (2026-12 block, k=2, α₂=0.05/6=0.008333...) — the ONLY unfinished, admissible, never-scored cell in the program. Do not re-score any consumed window; do not compute any December outcome before the EXECUTE prereg freeze; do not evaluate a truncated December block.
 >
