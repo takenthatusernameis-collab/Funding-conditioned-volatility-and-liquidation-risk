@@ -21,9 +21,14 @@ Usage:
   python3 scripts/prepare_volfwd_session.py --utc 20261215T120000Z
   python3 scripts/prepare_volfwd_session.py --utc <UTC> --template-session session_20261214T080559Z
   # zero-download route: declare the section-2C deliverable up front
-  python3 scripts/prepare_volfwd_session.py --utc <UTC> \\
-      --deliverable-check cli_staged_recompute_runs_all_checks_match_complete_panel \\
+  python3 scripts/prepare_volfwd_session.py --utc <UTC> \
+      --deliverable-check cli_staged_recompute_runs_all_checks_match_complete_panel \
       --deliverable-description "complete-panel staged-recompute execution rehearsal (handoff section 2C item 2)"
+  # downloads route: anti-churn via sha-verified remainder downloads; the
+  # helper rewires the audit trigger/prose to the record-bound download
+  # evidence (description optional; omit it for the generic record-bound text)
+  python3 scripts/prepare_volfwd_session.py --utc <UTC> --downloads \
+      --downloads-description "remainder cells published since the template probe (handoff section 2A downloads route)"
 
 Still manual after this helper (see AGENT_HANDOFF.md section 2A): run the
 backfill -> frontier -> premium -> self-tests -> ``--build-prereg`` sequence;
@@ -38,7 +43,18 @@ also rewrites, fail-closed: the audit ``DRIVER_HARDENING_CHECKS`` entry
 the trigger name/verdict, ``new_tested_deliverable`` /
 ``new_deliverable_checks_passed``, the reason narrative, and the
 campaign-status / gate-binder prose. The description must truthfully
-describe the check actually landed in that session. Rewrite the handoff
+describe the check actually landed in that session. With ``--downloads``
+the helper performs the same trigger/prose rewiring for the downloads
+route instead (trigger/verdict, ``new_tested_deliverable`` bound live to
+the backfill manifest counts, ``new_deliverable_checks_passed`` bound to
+``downloaded_verified > 0`` plus the audit backfill checks, reason,
+campaign-status anchor and gate-binder prose), fail-closed and
+generation-general: it appends ``+ PREP-advance-<gen> complete incl.
+sha-verified remainder downloads`` to the previous generation's
+``complete`` anchor, so successive downloads hops (advance-11, -12, ...)
+never need a hand-edited literal. ``--downloads`` and a deliverable flag
+are mutually exclusive (route is declared up front, before the probe).
+Rewrite the handoff
 LAST and pass the heavywork gate.
 """
 from __future__ import annotations
@@ -356,11 +372,151 @@ def adapt_audit_deliverable(text: str, *, kind: str, check_name: str,
     return text
 
 
+def adapt_audit_downloads(text: str, *, description: str | None,
+                            template_gen: int) -> str:
+    """Rewire the copied audit to the downloads route (section 2A).
+
+    Bottleneck removed (2026-12-14T21:xxZ refresh): the downloads route
+    was the last copy-forward route still requiring hand-edits of the
+    copied audit -- trigger name, prep_verdict, new_tested_deliverable,
+    new_deliverable_checks_passed, reason narrative, gate_binder prose,
+    and the campaign-status literal ``PREP-advance-<gen> complete`` the
+    next helper hop anchors on. The handoff mandated that literal only
+    for advance-10, so the advance-11+ downloads sessions had no written
+    instruction and a differently-worded prose would make every later
+    zero-download hop refuse mid-session. This rewires every reference
+    fail-closed (exactly one anchor each), generation-general, mirroring
+    ``adapt_audit_deliverable`` structurally so mixed
+    downloads<->deliverable chains keep matching the same anchors.
+
+    Anti-churn semantics are unchanged and not weakened: the gate counts
+    downloads only from record-level manifest evidence (action +
+    64-hex zip_sha256 + data.binance.vision URL, count equality), and
+    ``new_deliverable_checks_passed`` here is bound live to
+    ``downloaded_verified > 0`` plus the audit's own backfill checks --
+    it can never substitute for a source-backed new check, which the
+    gate still requires for the deliverable path. The description is
+    intensional (declared before the probe runs): it states what the
+    backfill will evidence; the counts in the generated text are live
+    ``bf`` values evaluated when the audit runs, so a zero-download
+    downloads-route session fails its own trigger honestly instead of
+    claiming cells that did not land.
+    """
+    session_gen = template_gen + 1
+    if description is not None and not description.strip():
+        raise Refusal("downloads description must be non-empty when given")
+    if description is None:
+        description = ("remainder cells published since the template "
+                       "probe, each evidenced record-by-record in the "
+                       "backfill manifest")
+    # 1. Trigger name + verdict.
+    m = _one(r'"trigger": "[^"]*",', text, "audit trigger name")
+    text = (text[:m.start()]
+            + f'"trigger": "FORWARD_LOOK2_PREP_ADVANCE{session_gen}'
+              f'_COMPLETE_DOWNLOADS_VERIFIED_EXECUTE_GATED_20270108",'
+            + text[m.end():])
+    m = _one(r'"prep_verdict": "[^"]*"', text, "audit prep_verdict")
+    text = (text[:m.start()]
+            + f'"prep_verdict": "PREP_ADVANCE{session_gen}'
+              f'_COMPLETE_NO_OUTCOME_COMPUTED"'
+            + text[m.end():])
+
+    # 2. new_tested_deliverable text (record-bound live counts).
+    region = re.compile(
+        r'(?ms)        "new_tested_deliverable": \(.*?'
+        r'\n        "new_deliverable_checks_passed":')
+    replacement = (
+        '        "new_tested_deliverable": (\n'
+        '            f"sha-verified remainder downloads this session "\n'
+        '            f"(downloaded_verified={bf.get(\'downloaded_verified\')}, "\n'
+        '            f"each record DOWNLOADED_VERIFIED with 64-hex "\n'
+        '            f"zip_sha256 + data.binance.vision URL in the "\n'
+        '            f"backfill manifest): " + ' + repr(description) + '),\n'
+        '        "new_deliverable_checks_passed":')
+    text, cnt = region.subn(lambda _: replacement, text, count=1)
+    if cnt != 1:
+        raise Refusal("audit new_tested_deliverable block not unique")
+
+    # 3. new_deliverable_checks_passed bound to evidenced downloads only.
+    region = re.compile(
+        r'(?ms)        "new_deliverable_checks_passed": \(.*?\),'
+        r'\n        "executed_verdict":')
+    replacement = (
+        '        "new_deliverable_checks_passed": (\n'
+        '            int(bf.get("downloaded_verified") or 0) > 0\n'
+        '            and checks.get("backfill_counts_sum") is True\n'
+        '            and checks.get("backfill_verified_vs_latest_prior") '
+        'is True),\n'
+        '        "executed_verdict":')
+    text, cnt = region.subn(lambda _: replacement, text, count=1)
+    if cnt != 1:
+        raise Refusal("audit new_deliverable_checks_passed block not unique")
+
+    # 4. Reason narrative: generic but record-bound (live bf/fr/pc values).
+    region = re.compile(
+        r'(?ms)        "reason": \(.*?\),'
+        r'\n        "next_required_action": audit\[')
+    parts = [
+        '        "reason": (\n',
+        f'            f"PREP-advance-{session_gen} executed (downloads route: "\n',
+        '            f"{bf.get(\'downloaded_verified\')} sha-verified downloads "\n',
+        '            f"this session -- " + ' + repr(description) + ' + f"; "\n',
+        '            f"remainder-only probe vs latest prior "\n',
+        '            f"manifest {PRIOR} ({bf.get(\'skipped_present_verified\')} sha-verified, "\n',
+        '            f"{bf.get(\'failed_or_unverified\')} HEAD-probed remainder, "\n',
+        '            f"{bf.get(\'downloaded_verified\')} downloaded at probe), frontier "\n',
+        '            f"incomplete only in the unpublished tail ({fr.get(\'n_incomplete_symbol_days\')} "\n',
+        '            f"symbol-days) + funding_missing={fr.get(\'funding_missing\')} with split "\n',
+        '            f"readiness (daily={fr.get(\'daily_panel_complete\')}, "\n',
+        '            f"funding_monthly={fr.get(\'funding_monthly_complete\')}), premium "\n',
+        '            f"{pc.get(\'n_cells_checked\')} cells checked, {pc.get(\'n_flagged\')} flagged, "\n',
+        '            f"identical-design prereg frozen pre-outcomes. No December or January "\n',
+        '            f"outcome computed or read."),\n',
+        '        "next_required_action": audit[',
+    ]
+    text, cnt = region.subn(lambda _: "".join(parts), text, count=1)
+    if cnt != 1:
+        raise Refusal("audit reason block not unique")
+
+    # 5. Campaign-status prose: append this session's generation, which
+    # is exactly the anchor the next helper hop (either route) requires.
+    old = f"PREP-advance-{template_gen} complete"
+    if text.count(old) != 1:
+        raise Refusal(f"audit campaign_status anchor {old!r} not unique")
+    text = text.replace(
+        old,
+        f"PREP-advance-{template_gen} complete + PREP-advance-{session_gen} "
+        f"complete incl. sha-verified remainder downloads",
+        1)
+
+    # 6. Gate-binder prose.
+    region = re.compile(
+        r'(?ms)        "gate_binder": \(.*?\),'
+        r'\n        "next_required_action":')
+    replacement = (
+        '        "gate_binder": ("FCLR-VOL-FWD two-phase binder; '
+        f'PREP-advance-{session_gen} keeps "\n'
+        '                        "driver+staging required/content-bound in both phases "\n'
+        '                        f"and satisfies anti-churn via sha-verified remainder "\n'
+        '                        f"downloads (downloaded_verified entries, each "\n'
+        '                        "DOWNLOADED_VERIFIED with zip sha + URL evidence). "\n'
+        '                        "Remaining section-2C backlog: "\n'
+        '                        "the next item in AGENT_HANDOFF.md section 2C, in order, "\n'
+        '                        "one per zero-download session."),\n'
+        '        "next_required_action":')
+    text, cnt = region.subn(lambda _: replacement, text, count=1)
+    if cnt != 1:
+        raise Refusal("audit gate_binder block not unique")
+    return text
+
+
 def adapt_audit(text: str, *, template_session: str, template_stamp: str,
                 template_prereg_sha: str,
                 deliverable_kind: str | None = None,
                 deliverable_check: str | None = None,
-                deliverable_description: str | None = None) -> tuple[str, str, list[int]]:
+                deliverable_description: str | None = None,
+                downloads: bool = False,
+                downloads_description: str | None = None) -> tuple[str, str, list[int]]:
     """PRIOR + EXPECTED_CHAIN (+output fields) + pinned look-3 block."""
     # a. PRIOR binding.
     m = _one(r'(?m)^PRIOR = "session_\d{8}T\d{6}Z"$', text, "audit PRIOR")
@@ -420,12 +576,20 @@ def adapt_audit(text: str, *, template_session: str, template_stamp: str,
         raise Refusal("look-3 md sha snippet not found in audit output block")
 
     # e (partial). Session-generation prose in the md header only; the
-    # trigger block and campaign-status prose stay manual (see module
-    # docstring) because a section-2C deliverable rewrites them anyway.
+    # trigger block and campaign-status prose are rewired below when a
+    # route is declared (deliverable or downloads), and stay manual only
+    # in the undeclared plain route.
     text = text.replace(f"PREP-advance-{new_gen})",
                         f"PREP-advance-{new_gen + 1})", 1)
-    if (deliverable_kind is not None or deliverable_check is not None
-            or deliverable_description is not None):
+    _any_deliverable = (deliverable_kind is not None
+                        or deliverable_check is not None
+                        or deliverable_description is not None)
+    if downloads and _any_deliverable:
+        raise Refusal("--downloads and a deliverable flag are mutually "
+                      "exclusive: declare one route up front")
+    if downloads_description is not None and not downloads:
+        raise Refusal("--downloads-description requires --downloads")
+    if _any_deliverable:
         if not (deliverable_kind and deliverable_check
                 and deliverable_description):
             raise Refusal("deliverable kind, check and description must "
@@ -433,6 +597,10 @@ def adapt_audit(text: str, *, template_session: str, template_stamp: str,
         text = adapt_audit_deliverable(
             text, kind=deliverable_kind, check_name=deliverable_check,
             description=deliverable_description, template_gen=new_gen)
+    elif downloads:
+        text = adapt_audit_downloads(
+            text, description=downloads_description,
+            template_gen=new_gen)
     return text, adv_key, advs + [new_gen]
 
 
@@ -454,13 +622,26 @@ def verify_pinned_look3(rs: Path) -> None:
 def prepare(*, utc: str, template: str | None, dest_root: Path,
             dry_run: bool, deliverable_kind: str | None = None,
             deliverable_check: str | None = None,
-            deliverable_description: str | None = None) -> dict:
+            deliverable_description: str | None = None,
+            downloads: bool = False,
+            downloads_description: str | None = None) -> dict:
     if not _STAMP_RE.match(utc):
         raise Refusal(f"--utc must match YYYYMMDDTHHMMSSZ, got {utc!r}")
     if (deliverable_kind is None) != (deliverable_check is None) \
             or (deliverable_kind is None) != (deliverable_description is None):
         raise Refusal("deliverable kind, check and description must be "
                       "given together (or not at all)")
+    _any_deliverable = (deliverable_kind is not None
+                        or deliverable_check is not None
+                        or deliverable_description is not None)
+    if downloads and _any_deliverable:
+        raise Refusal("--downloads and a deliverable flag are mutually "
+                      "exclusive: declare one route up front")
+    if downloads_description is not None and not downloads:
+        raise Refusal("--downloads-description requires --downloads")
+    if downloads_description is not None \
+            and not downloads_description.strip():
+        raise Refusal("downloads description must be non-empty when given")
     if deliverable_kind is not None:
         if deliverable_kind not in ("driver", "staging"):
             raise Refusal(f"deliverable kind must be driver or staging, "
@@ -524,7 +705,9 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
         template_prereg_sha=template_sha,
         deliverable_kind=deliverable_kind,
         deliverable_check=deliverable_check,
-        deliverable_description=deliverable_description)
+        deliverable_description=deliverable_description,
+        downloads=downloads,
+        downloads_description=downloads_description)
 
     # Compile-check every adapted/copied script before writing anything.
     adapted = {
@@ -547,11 +730,21 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
             f"land the {deliverable_check!r} implementation in the copied "
             f"{deliverable_kind} .py BEFORE its self-test (helper only "
             f"rewired the audit references; it invents no rehearsal code)")
+    elif downloads:
+        manual_todos.append(
+            "downloads route: helper rewired the audit trigger/prose to "
+            "the record-bound download evidence -- verify (do not "
+            "hand-edit) that it names this session's downloads; if the "
+            "probe lands zero cells this session fails anti-churn by "
+            "construction, so declare the downloads route only when "
+            "publication is expected")
     else:
         manual_todos.append(
-            "zero-download route: re-run with --deliverable-check / "
-            "--deliverable-staging-check + --deliverable-description, "
-            "then land that ONE section-2C check in the copied script")
+            "declare a route: downloads (--downloads) or zero-download "
+            "(--deliverable-check / --deliverable-staging-check + "
+            "--deliverable-description, then land that ONE section-2C "
+            "check in the copied script); the plain route leaves the "
+            "audit trigger prose manual")
     manual_todos += [
         "rewrite AGENT_HANDOFF.md LAST, then pass "
         "scripts/check_handoff_heavywork_gate.py",
@@ -565,6 +758,8 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
         "pinned_look3_template_session": PINNED_LOOK3_TEMPLATE_SESSION,
         "deliverable_kind": deliverable_kind,
         "deliverable_check": deliverable_check,
+        "downloads_route": bool(downloads),
+        "downloads_description": downloads_description,
         "files": sorted(f"{p.name.replace(tstamp, utc)}"
                         for p in scripts.values()),
         "dry_run": dry_run,
@@ -608,6 +803,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--deliverable-description", default=None,
                     help="honest one-line description of the deliverable "
                          "check above (required with either check flag)")
+    ap.add_argument("--downloads", action="store_true",
+                    help="downloads route (section 2A): anti-churn via "
+                         "sha-verified remainder downloads; rewires the "
+                         "copied audit trigger/prose to the record-bound "
+                         "download evidence. Mutually exclusive with the "
+                         "deliverable flags")
+    ap.add_argument("--downloads-description", default=None,
+                    help="honest one-line description of the cells this "
+                         "session's probe is expected to land (optional; "
+                         "requires --downloads; counts in the rewired "
+                         "audit text are bound live to the manifest)")
     ap.add_argument("--dry-run", action="store_true",
                     help="validate and print the plan; write nothing")
     args = ap.parse_args(argv)
@@ -618,7 +824,9 @@ def main(argv: list[str] | None = None) -> int:
         plan = prepare(utc=args.utc, template=args.template_session,
                        dest_root=Path(args.dest_root), dry_run=args.dry_run,
                        deliverable_kind=kind, deliverable_check=check,
-                       deliverable_description=args.deliverable_description)
+                       deliverable_description=args.deliverable_description,
+                       downloads=args.downloads,
+                       downloads_description=args.downloads_description)
     except (Refusal, OSError, ValueError) as exc:
         print(json.dumps({"refused": True,
                           "reason": f"{type(exc).__name__}: {exc}"}, indent=1))

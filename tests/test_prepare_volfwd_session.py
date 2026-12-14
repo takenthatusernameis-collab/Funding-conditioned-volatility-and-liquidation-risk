@@ -370,3 +370,132 @@ def test_deliverable_refusals_write_nothing(tmp_path: Path) -> None:
                 deliverable_check="Bad-Name",
                 deliverable_description=DESC)
     assert not dest.exists()
+
+
+DL_DESC = "remainder cells published since the template probe (test)"
+
+
+def test_downloads_rewires_audit_trigger(tmp_path: Path) -> None:
+    # Bottleneck lock (2026-12-14T21:xxZ): the downloads route previously
+    # required hand-editing the copied audit's trigger/verdict/
+    # new_tested_deliverable/reason/gate_binder/campaign-status prose,
+    # with the handoff mandating the literal PREP-advance-10 anchor only
+    # for that one generation -- advance-11+ downloads hops were
+    # unwritten and a wording drift would refuse every later hop
+    # mid-session. The helper now rewires it generation-general, bound
+    # live to the manifest counts, mirroring the deliverable rewiring.
+    rs = _stage_template(tmp_path)
+    plan = prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs,
+                   dry_run=False, downloads=True,
+                   downloads_description=DL_DESC)
+    assert plan["downloads_route"] is True
+    assert plan["downloads_description"] == DL_DESC
+    assert plan["deliverable_kind"] is None
+    dest = rs / f"session_{NEW_UTC}"
+    audit = _read(dest, "fclr_volfwd_evidence_audit_")
+    compile(audit, "audit", "exec")
+    assert ('"trigger": "FORWARD_LOOK2_PREP_ADVANCE10_COMPLETE_'
+            'DOWNLOADS_VERIFIED_EXECUTE_GATED_20270108"') in audit
+    assert '"prep_verdict": "PREP_ADVANCE10_COMPLETE_NO_OUTCOME_COMPUTED"' \
+        in audit
+    assert "downloaded_verified" in audit and DL_DESC in audit
+    # Bound to evidenced downloads + the audit's own backfill checks,
+    # never to a baseline check name.
+    assert 'int(bf.get("downloaded_verified") or 0) > 0' in audit
+    assert 'checks.get("backfill_counts_sum") is True' in audit
+    assert "look3_scaffold_prereg_frozen_pre_outcomes\") is True\n            and checks.get" not in audit
+    assert "PREP-advance-9 complete + PREP-advance-10 complete incl. " \
+           "sha-verified remainder downloads" in audit
+    assert "PREP-advance-10 executed (downloads route:" in audit
+    assert "PREP-advance-10 keeps" in audit
+    # No hardening-tuple pollution: downloads invents no check.
+    blk = re.search(r"(?ms)^DRIVER_HARDENING_CHECKS = \(\n(.*?)^\)$",
+                    audit).group(1)
+    assert "download" not in blk
+
+
+def test_downloads_two_hop_chain(tmp_path: Path) -> None:
+    # Successive downloads hops (advance-10 -> advance-11): the exact
+    # generation-generalisation the old advance-10-only literal mandate
+    # left unwritten. Hop 2 must anchor on hop 1's appended prose.
+    import hashlib
+
+    rs = _stage_template(tmp_path)
+    prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs,
+            dry_run=False, downloads=True, downloads_description=DL_DESC)
+    hop1 = rs / f"session_{NEW_UTC}"
+    (hop1 / f"fclr_volfwd_prereg_{NEW_UTC}.json").write_bytes(b'{"hop": 1}')
+    hop2_utc = "20261216T120000Z"
+    plan = prepare(utc=hop2_utc, template=None, dest_root=rs,
+                   dry_run=False, downloads=True,
+                   downloads_description=DL_DESC)
+    assert plan["advance_key"] == "prior_prep_advance_10_prereg_sha256"
+    dest = rs / f"session_{hop2_utc}"
+    for path in dest.glob("*.py"):
+        compile(path.read_text(), path.name, "exec")
+    audit = _read(dest, "fclr_volfwd_evidence_audit_")
+    assert ('"trigger": "FORWARD_LOOK2_PREP_ADVANCE11_COMPLETE_'
+            'DOWNLOADS_VERIFIED_EXECUTE_GATED_20270108"') in audit
+    assert ("PREP-advance-10 complete + PREP-advance-11 complete incl. "
+            "sha-verified remainder downloads") in audit
+    hop1_sha = hashlib.sha256(b'{"hop": 1}').hexdigest()
+    assert (f'"prior_prep_advance_10_prereg_sha256": "{hop1_sha}"') in audit
+
+
+def test_downloads_after_deliverable_hop(tmp_path: Path) -> None:
+    # Mixed chain: a section-2C driver hop (advance-10) followed by a
+    # downloads hop (advance-11) -- December sessions alternate routes,
+    # so the downloads anchors must match deliverable-generated prose
+    # and the landed hardening check must survive untouched.
+    rs = _stage_template(tmp_path)
+    prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs,
+            dry_run=False, deliverable_kind="driver",
+            deliverable_check=DRIVER_CHECK,
+            deliverable_description=DESC)
+    hop1 = rs / f"session_{NEW_UTC}"
+    (hop1 / f"fclr_volfwd_prereg_{NEW_UTC}.json").write_bytes(b'{"hop": 1}')
+    driver1_path = next(hop1.glob("fclr_volfwd_execute_driver_*.py"))
+    driver1_path.write_text(
+        driver1_path.read_text()
+        + f"\n# landed rehearsal: {DRIVER_CHECK} = True\n")
+    hop2_utc = "20261216T120000Z"
+    prepare(utc=hop2_utc, template=None, dest_root=rs,
+            dry_run=False, downloads=True, downloads_description=DL_DESC)
+    dest = rs / f"session_{hop2_utc}"
+    audit = _read(dest, "fclr_volfwd_evidence_audit_")
+    compile(audit, "audit", "exec")
+    assert ('"trigger": "FORWARD_LOOK2_PREP_ADVANCE11_COMPLETE_'
+            'DOWNLOADS_VERIFIED_EXECUTE_GATED_20270108"') in audit
+    assert (f"PREP-advance-10 complete + PREP-advance-11 complete incl. "
+            f"sha-verified remainder downloads") in audit
+    assert f"incl. new tested deliverable {DRIVER_CHECK}" in audit
+    blk = re.search(r"(?ms)^DRIVER_HARDENING_CHECKS = \(\n(.*?)^\)$",
+                    audit).group(1)
+    assert f'"{DRIVER_CHECK}"' in blk
+
+
+def test_downloads_refusals_write_nothing(tmp_path: Path) -> None:
+    rs = _stage_template(tmp_path)
+    dest = rs / f"session_{NEW_UTC}"
+    # Downloads + deliverable: route must be declared exactly once.
+    with pytest.raises(Refusal):
+        prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs,
+                dry_run=False, downloads=True,
+                downloads_description=DL_DESC,
+                deliverable_kind="driver",
+                deliverable_check=DRIVER_CHECK,
+                deliverable_description=DESC)
+    # Description without the downloads flag.
+    with pytest.raises(Refusal):
+        prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs,
+                dry_run=False, downloads_description=DL_DESC)
+    # Empty/blank description.
+    with pytest.raises(Refusal):
+        prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs,
+                dry_run=False, downloads=True, downloads_description="  ")
+    assert not dest.exists()
+    # Dry-run downloads route writes nothing either.
+    plan = prepare(utc=NEW_UTC, template=None, dest_root=rs, dry_run=True,
+                   downloads=True, downloads_description=DL_DESC)
+    assert plan["downloads_route"] is True
+    assert not dest.exists()
