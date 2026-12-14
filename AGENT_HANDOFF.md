@@ -30,7 +30,7 @@
 **EXECUTE FORWARD LOOK 2** in ONE fresh session. This is the only remaining heavy work.
 
 #### Required steps (exact sequence):
-1. **Create session directory** `research_state/session_<UTC>/` (e.g., `session_20270108T000000Z/`)
+1. **Create session directory** `research_state/session_<UTC>/` (e.g., `session_20261213T160615Z/`)
 2. **Install deps** (driver preflight enforces): `pip install -r requirements.txt`
    - Verified present 2026-12-13: numpy 2.5.5, pandas 3.1.2, scipy 1.18.1
 3. **Run EXECUTE driver** (copied from `session_20261213T160615Z`):
@@ -106,7 +106,7 @@ The following historical bottlenecks have been **removed** in prior sessions (do
 
 ---
 
-## 6. NEXT SESSION INITIAL TASK MESSAGE
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
 > **SESSION START — 2027-01-08T00:00:00Z or later**
 >
@@ -122,4 +122,4 @@ The following historical bottlenecks have been **removed** in prior sessions (do
 
 ---
 
-**End of handoff.** The next agent must execute exactly this when the time gate opens. No ambiguity, no avoidance.
+**End of handoff.** The next agent must execute exactly this when the time gate opens. No ambiguity, no avoidance.VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
