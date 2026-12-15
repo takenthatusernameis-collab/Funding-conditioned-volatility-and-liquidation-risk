@@ -1,0 +1,13 @@
+{
+ "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
+ "checked_utc": "2026-12-15T20:51:40Z",
+ "executed_verdict": null,
+ "new_deliverable_checks_passed": true,
+ "new_tested_deliverable": "New tested deliverable (section 2C): campaign_gate_remaining_bindings_live_verified -- Campaign-gate remaining-bindings integrity: driver self-test verifies all campaign-gate bindings not covered by arm_a/liq sha checks (A1/A4/A5/A6/B1/B4/F0/F1/F4/F5/F6/F6_deep frozen preregs, valid verdicts, primary contrast + 12 cells, finite vol-forward CI + non-placeholder Holm) on synthetic refusal fixtures and live repo artifacts, closing the silent EXECUTE-triage bottleneck outcome-blind",
+ "next_required_action": "EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08 via fclr_volfwd_execute_driver (deps preflight -> backfill remainder -> frontier daily+funding complete -> premium 0-flagged over 425 (--repair-flagged if flagged, then re-check) -> driver --build-prereg EXECUTE -> stage eval -> run eval -> driver recompute_pins -> stage+run recompute all_checks_match=true -> audit+trigger+frontier+handoff)",
+ "prep_verdict": "PREP_ADVANCE22_COMPLETE_NO_OUTCOME_COMPUTED",
+ "reason": "PREP-advance-22 executed (new tested deliverable campaign_gate_remaining_bindings_live_verified: Campaign-gate remaining-bindings integrity: driver self-test verifies all campaign-gate bindings not covered by arm_a/liq sha checks (A1/A4/A5/A6/B1/B4/F0/F1/F4/F5/F6/F6_deep frozen preregs, valid verdicts, primary contrast + 12 cells, finite vol-forward CI + non-placeholder Holm) on synthetic refusal fixtures and live repo artifacts, closing the silent EXECUTE-triage bottleneck outcome-blind); remainder-only probe vs latest prior manifest session_20261215T204624Z (945 sha-verified, 365 HEAD-probed remainder, 0 downloaded at probe), frontier incomplete only in the unpublished tail (120 symbol-days) + funding_missing=['BTCUSDT:2026-12', 'ETHUSDT:2026-12', 'BNBUSDT:2026-12', 'SOLUSDT:2026-12', 'XRPUSDT:2026-12'] with split readiness (daily=False, funding_monthly=False), premium 305 cells checked, 0 flagged, identical-design prereg frozen pre-outcomes. No December or January outcome computed or read.",
+ "session": "session_20261215T204942Z",
+ "trigger": "FORWARD_LOOK2_PREP_ADVANCE22_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108",
+ "trigger_fired": true
+}
