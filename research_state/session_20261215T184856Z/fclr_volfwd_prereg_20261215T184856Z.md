@@ -1,0 +1,25 @@
+# Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20261215T184856Z, PREP)
+
+- Frozen: 2026-12-15T18:50:36Z | status: FROZEN_PRE_OUTCOMES
+- sha256: 5b70a02765273c94588daa7b23228fcdac087b139898ad22d1c909f537455652
+
+Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
+
+- backfill_manifest_json_sha256: b359666b0bccc0af4a0d1d2bdc44d2142f8e355ef13c26e9d97744a3e2924f8d
+- backfill_manifest_md_sha256: d497ab4d781586df65981fe77acf38ad6b376a2d4b7102ecacd4ab92758d25bd
+- execute_driver_check_json_sha256: 378ff43d1a19ea816d652edbef9b985390fabb05a19b3dd95b55c1dc6c9f2618
+- frontier_recompute_json_sha256: f70d3eb6712261561b9228ca927dd1a3e3de0a79c38ac1a5832e3adebef75530
+- frontier_recompute_py_sha256: 002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd
+- premium_check_json_sha256: 473c638a9c6a2cfb11925c3f0f9418e5d325127e3b44ac757537d1436edb07af
+- prep_coverage_state: panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)
+- prior_prep_advance_18_prereg_sha256: ffa3ae36b8b3957b79ebca36b87b2e9d55ba5c967a84aa526873aecf9d7a0dc1
+- prior_prep_advance_2_prereg_sha256: 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0
+- prior_prep_advance_3_prereg_sha256: 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa
+- prior_prep_advance_prereg_sha256: c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e
+- prior_prep_prereg_sha256: 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d
+- prior_prep_session: session_20261213T002048Z
+- prior_session_id: session_20261215T174640Z
+- prior_session_prereg_sha256: ffa3ae36b8b3957b79ebca36b87b2e9d55ba5c967a84aa526873aecf9d7a0dc1
+- staging_check_json_sha256: 97862f1fb7f00d2d64782d57c3b1b72448c0cae4c57c023875b1994d4a26711a
+
+PREP-advance-19: section 2C item 9 repair-flagged to EXECUTE_READY end-to-end rehearsal (cli_repair_flagged_restores_execute_ready); backfill 945 skipped/0 downloaded/365 remainder; frontier 120 incomplete; premium 305 checked/0 flagged/120 missing
