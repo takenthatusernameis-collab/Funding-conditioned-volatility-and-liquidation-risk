@@ -1,0 +1,25 @@
+# Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20261215T014114Z, PREP)
+
+- Frozen: 2026-12-15T01:44:15Z | status: FROZEN_PRE_OUTCOMES
+- sha256: 62fe9ad361ad2d7ec538a41f6ae5674a4af674bdf67a365893c34e07222fae28
+
+Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
+
+- backfill_manifest_json_sha256: 254080ca1a5bd2fd4574f69eb1bd1cd41868e46c1fd21fc17f43ca2874837840
+- backfill_manifest_md_sha256: 645d5d638501720c4e3fe3ad307ac8c79c7598fd9692c759d68e080d5899b208
+- execute_driver_check_json_sha256: b72b56e15a0842853c243ace456f8da97f930852756da11bdab390f3596d589c
+- frontier_recompute_json_sha256: d19fed8150db4a3787dac480171dfd69ea06fb57ec8a9639fd69c8802ec310af
+- frontier_recompute_py_sha256: 002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd
+- premium_check_json_sha256: 847424467ddaa620cc366f92e3e004ea013877315af64a1efb0f5ca4df82662c
+- prep_coverage_state: panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)
+- prior_prep_advance_13_prereg_sha256: 227c823d9d1b0f4ebd28290343dadc1cd0917db92d9188e5cca94966a3debbcd
+- prior_prep_advance_2_prereg_sha256: 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0
+- prior_prep_advance_3_prereg_sha256: 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa
+- prior_prep_advance_prereg_sha256: c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e
+- prior_prep_prereg_sha256: 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d
+- prior_prep_session: session_20261213T002048Z
+- prior_session_id: session_20261215T013443Z
+- prior_session_prereg_sha256: 227c823d9d1b0f4ebd28290343dadc1cd0917db92d9188e5cca94966a3debbcd
+- staging_check_json_sha256: 16b26441a437970b2823c708e7ef128030e5ad4abd7708cf651397249ca15dde
+
+PREP-advance-14: section 2C item-5 look-3 staging dress rehearsal (look3_staging_placeholders_fail_closed, staging 11/11); Dec-14/15 cells still 404 at 2026-12-15T01:41Z probe (Dec-13 control 200), backfill 930 skipped/0 downloaded/380 remainder; driver fixture staging-checks fix for staging-route EXECUTE-audit rehearsal
