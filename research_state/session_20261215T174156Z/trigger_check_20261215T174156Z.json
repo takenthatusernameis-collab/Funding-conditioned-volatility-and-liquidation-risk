@@ -1,0 +1,13 @@
+{
+ "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
+ "checked_utc": "2026-12-15T17:43:05Z",
+ "executed_verdict": null,
+ "new_deliverable_checks_passed": true,
+ "new_tested_deliverable": "New tested deliverable (section 2C): cli_frontier_funding_monthly_landing_flips_readiness -- Funding-monthly landing flips readiness rehearsal: temp fixture where only fundingRate-2026-12 monthly cells land makes copied frontier report funding_monthly_complete=true while daily stays incomplete",
+ "next_required_action": "EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08 via fclr_volfwd_execute_driver (deps preflight -> backfill remainder -> frontier daily+funding complete -> premium 0-flagged over 425 (--repair-flagged if flagged, then re-check) -> driver --build-prereg EXECUTE -> stage eval -> run eval -> driver recompute_pins -> stage+run recompute all_checks_match=true -> audit+trigger+frontier+handoff)",
+ "prep_verdict": "PREP_ADVANCE17_COMPLETE_NO_OUTCOME_COMPUTED",
+ "reason": "PREP-advance-17 executed (new tested deliverable cli_frontier_funding_monthly_landing_flips_readiness: Funding-monthly landing flips readiness rehearsal: temp fixture where only fundingRate-2026-12 monthly cells land makes copied frontier report funding_monthly_complete=true while daily stays incomplete); remainder-only probe vs latest prior manifest session_20261215T164418Z (945 sha-verified, 365 HEAD-probed remainder, 0 downloaded at probe), frontier incomplete only in the unpublished tail (120 symbol-days) + funding_missing=['BTCUSDT:2026-12', 'ETHUSDT:2026-12', 'BNBUSDT:2026-12', 'SOLUSDT:2026-12', 'XRPUSDT:2026-12'] with split readiness (daily=False, funding_monthly=False), premium 305 cells checked, 0 flagged, identical-design prereg frozen pre-outcomes. No December or January outcome computed or read.",
+ "session": "session_20261215T174156Z",
+ "trigger": "FORWARD_LOOK2_PREP_ADVANCE17_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108",
+ "trigger_fired": true
+}

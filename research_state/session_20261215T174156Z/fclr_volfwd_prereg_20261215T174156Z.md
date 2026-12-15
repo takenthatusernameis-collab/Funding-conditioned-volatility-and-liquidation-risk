@@ -1,0 +1,25 @@
+# Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20261215T174156Z, PREP)
+
+- Frozen: 2026-12-15T17:43:02Z | status: FROZEN_PRE_OUTCOMES
+- sha256: 77c7386344a754bac3035098efd6999efedda62ca7a86bebeef416e206840d27
+
+Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
+
+- backfill_manifest_json_sha256: 6d1343e4ed6d17a5f20c069cabcc37283c5b94b505501e2db689fd9a90e4cf2f
+- backfill_manifest_md_sha256: b2ad68e70bc493146d3aaa5cfcb760ab366e193484adc4780341fe337d7c252e
+- execute_driver_check_json_sha256: c906dfb2f86f50d8949a2169df9151af091fbadb53cf7988830ddb260f9d5bad
+- frontier_recompute_json_sha256: b63d1913fa465b894a71bf0c5ddb844dd2006f762ac7f8c90eb4b151e6b850a7
+- frontier_recompute_py_sha256: 002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd
+- premium_check_json_sha256: 3b6736a2968bafe175b7d9bf599ebc1bf694834cdbd1321598f0c6993c81e78e
+- prep_coverage_state: panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)
+- prior_prep_advance_16_prereg_sha256: 7c7dc4fd05eca9f17871fa8df3c8634fa4e4e43a3a3138e99e7fa72c494aa2e4
+- prior_prep_advance_2_prereg_sha256: 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0
+- prior_prep_advance_3_prereg_sha256: 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa
+- prior_prep_advance_prereg_sha256: c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e
+- prior_prep_prereg_sha256: 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d
+- prior_prep_session: session_20261213T002048Z
+- prior_session_id: session_20261215T164418Z
+- prior_session_prereg_sha256: 7c7dc4fd05eca9f17871fa8df3c8634fa4e4e43a3a3138e99e7fa72c494aa2e4
+- staging_check_json_sha256: ebed1fc5dba9233dea21b2afe88140a3ebe0f29b4c5ed0702b13099265c17e05
+
+PREP-advance-17: section 2C item 7 funding-monthly landing flips readiness rehearsal (driver cli_frontier_funding_monthly_landing_flips_readiness); zero downloads at route probe 2026-12-15T17:41Z (Dec-15 0/15, funding2026-12 0/5)

@@ -951,7 +951,7 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # unbacked), all baseline checks must remain present+true, and claimed
 # downloads must be evidenced record-by-record in the manifest records
 # (DOWNLOADED_VERIFIED + 64-hex zip_sha256 + data.binance.vision URL).
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261215T164418Z"
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261215T174156Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -971,6 +971,7 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     "backfill_corrupt_zip_quarantines_and_resume_idempotent",
     "cli_build_prereg_execute_chain",
     "cli_build_prereg_execute_refuses_incomplete_clean",
+    "cli_frontier_funding_monthly_landing_flips_readiness",
     "cli_preflight_complete_exit0",
     "cli_preflight_refuses_before_execute_gate_date",
     "cli_stage_eval_pins_match_prereg_bindings",
