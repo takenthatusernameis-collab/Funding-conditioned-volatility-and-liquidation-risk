@@ -1,0 +1,25 @@
+# Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20261215T003950Z, PREP)
+
+- Frozen: 2026-12-15T00:42:07Z | status: FROZEN_PRE_OUTCOMES
+- sha256: aecc1ae25ce2354a22f8f670ce4d1ff4f01e56e1240f068fe01e804e5df3c482
+
+Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
+
+- backfill_manifest_json_sha256: cb0bf7978dd26a5777cd68dc7ec6e8153b74629f5e1158bd392e8d44d104355d
+- backfill_manifest_md_sha256: 95e93325928165f31bf887c99df46d869c3b72f4a38bd69d8e97a3de90f5ce09
+- execute_driver_check_json_sha256: 3ecb893eeb2259ebaa74a562d5a3d768eaf2873db32c83e88649eafb0b0be31e
+- frontier_recompute_json_sha256: ce56fe37e59836ab4cda75a7999161b6599853f40ce6c24d4ee9a96b769246c4
+- frontier_recompute_py_sha256: 002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd
+- premium_check_json_sha256: df285e4cef8a4735da8e6a65ea0412d4276c93bd588bc06ec5a55889737476e1
+- prep_coverage_state: panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)
+- prior_prep_advance_11_prereg_sha256: af5cce881033004e09779aae436272e883e26ef4d6cd8f82b72edf56a0f38bc0
+- prior_prep_advance_2_prereg_sha256: 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0
+- prior_prep_advance_3_prereg_sha256: 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa
+- prior_prep_advance_prereg_sha256: c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e
+- prior_prep_prereg_sha256: 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d
+- prior_prep_session: session_20261213T002048Z
+- prior_session_id: session_20261215T003359Z
+- prior_session_prereg_sha256: af5cce881033004e09779aae436272e883e26ef4d6cd8f82b72edf56a0f38bc0
+- staging_check_json_sha256: 2399eaa05cd0fe4d7a003c9aa3669303979e29b7665cc5acb95d90b3e3719d3e
+
+PREP-advance-12: section 2C item 3 EXECUTE-adapted audit rehearsal landed (driver 36/36); backfill remainder probe 930 skipped/0 downloaded/380 remainder at 2026-12-15T00:39:40Z probe (Dec-14 404 x5, funding2026-12 404 x5); no December outcome computed
