@@ -1,6 +1,6 @@
 {
  "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
- "checked_utc": "2026-12-15T19:53:59Z",
+ "checked_utc": "2026-12-15T19:56:09Z",
  "executed_verdict": null,
  "new_deliverable_checks_passed": true,
  "new_tested_deliverable": "New tested deliverable (section 2C): arm_a_panel_report_sha_match -- Arm-A panel/build-report sha integrity: driver self-test verifies latest tracka_vol_fullhist panel sha256 matches its build report panel_sha256 (synthetic mismatch refused + real repo panel present after rebuild), closing the A3_panel/A3_report campaign-gate bottleneck outcome-blind",

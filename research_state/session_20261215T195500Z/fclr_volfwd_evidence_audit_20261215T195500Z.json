@@ -129,7 +129,7 @@
  "frontier_recompute_py_sha256": "002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd",
  "frozen_before_outcomes": true,
  "gate_binder": "FCLR-VOL-FWD two-phase binder; PREP-advance-20 keeps driver+staging required/content-bound in both phases and satisfies anti-churn via the new deliverable arm_a_panel_report_sha_match (source-backed in the copied driver/staging .py, named honestly in this trigger). Remaining section-2C backlog: the next item in AGENT_HANDOFF.md section 2C, in order, one per zero-download session.",
- "generated_utc": "2026-12-15T19:53:59Z",
+ "generated_utc": "2026-12-15T19:56:09Z",
  "holdout_opened": false,
  "look3_prereg_frozen": {
   "campaign_id": "FCLR-VOL-FWD-03-20261214T080559Z",
