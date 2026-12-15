@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-15T19:43:57Z
+# AGENT HANDOFF — 2026-12-15T19:47:30Z
 ## Funding-Conditioned Volatility and Liquidation Risk — Next Session Initial Task
 
 ---
@@ -95,7 +95,7 @@ python3 scripts/check_handoff_heavywork_gate.py     # vol_fwd two-phase binder e
 ---
 
 ### SESSION NAMING
-Name the session directory `session_<UTC>` (e.g., `session_20261215T194357Z`) and record it in this file's next update. The stale-handoff gate checks `AGENT_HANDOFF.md` for a non-empty latest session entry.
+Name the session directory `session_<UTC>` (e.g., `session_20261215T194730Z`) and record it in this file's next update. The stale-handoff gate checks `AGENT_HANDOFF.md` for a non-empty latest session entry.
 
 ---
 
