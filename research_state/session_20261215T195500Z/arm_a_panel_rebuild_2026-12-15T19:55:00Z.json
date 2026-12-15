@@ -1,0 +1,28 @@
+{
+  "session": "session_20261215T195500Z",
+  "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
+  "panel_path": "research_state/tracka_vol_fullhist_panel_2026-12-15T19:55:00Z.parquet",
+  "panel_sha256": "bfbec2f2a75d5d2432a0a11c0190beccf200a53bc5c9d5c4f65985112868fda3",
+  "original_panel_sha256": "2939f8c3b9bdb3925d96335b4b38ef5d3446f2400cafb76cbf03ee4e1e745096",
+  "parquet_bytes_equal_original": false,
+  "content_hash_pandas_object": "ee5a36bb00049c234827ee8394700d4259eaecae8d0db41d957ae18ff35f1b20",
+  "build_report": "research_state/tracka_vol_fullhist_panel_build_report_2026-12-15T19:55:00Z.json",
+  "checks": {
+    "n_rows_match_original": true,
+    "rows_before_validity_match": true,
+    "n_train_match": true,
+    "n_test_blocks_match": true,
+    "max_t_before_reserved": true,
+    "inputs_sha_verified_vs_original_report": true
+  },
+  "all_checks_match": true,
+  "n_rows": 49680,
+  "rows_before_validity": 55200,
+  "n_train": 28560,
+  "n_test_blocks": {
+    "test_b0": 5520,
+    "test_b1": 5520,
+    "test_b2": 5520
+  },
+  "generated_utc": "2026-12-15T19:51:44Z"
+}

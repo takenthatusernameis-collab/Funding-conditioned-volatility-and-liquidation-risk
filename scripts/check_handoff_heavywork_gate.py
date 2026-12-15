@@ -951,7 +951,13 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # unbacked), all baseline checks must remain present+true, and claimed
 # downloads must be evidenced record-by-record in the manifest records
 # (DOWNLOADED_VERIFIED + 64-hex zip_sha256 + data.binance.vision URL).
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261215T184856Z"
+# Ratcheted 2026-12-15 (PREP-advance-20, session_20261215T195500Z): the
+# baseline is now advance-20 itself (driver 41 checks incl.
+# arm_a_panel_report_sha_match / staging 12 checks) -- without the ratchet,
+# a copy-forward of advance-20's Arm-A panel/report check would satisfy
+# the deliverable test forever with zero new work. Advance-20 also landed
+# the Arm-A panel rebuild closing campaign-gate A3 (19/19).
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261215T195500Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -1008,6 +1014,7 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     "recompute_pins_match_hashlib",
     "recompute_pins_refuse_before_eval",
     "template_is_latest_prior_prereg",
+    "arm_a_panel_report_sha_match",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
