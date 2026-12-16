@@ -5,9 +5,11 @@ This file is the **single durable artifact** for the next session. It **supersed
 
 State re-verified at `2026-12-16T13:00:55Z`: working tree clean, no artifacts changed since `session_20261216T073541Z`. All freeze/SHA bindings intact. Trigger `FORWARD_LOOK2_PREP_ADVANCE23_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108` remains fired; prep verdict `PREP_ADVANCE23_COMPLETE_NO_OUTCOME_COMPUTED`.
 
+VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
+
 ---
 
-## INITIAL TASK MESSAGE (inferred, timestamped, non-delegable)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (inferred, timestamped, non-delegable)
 
 **Repository name:** `Funding-conditioned-volatility-and-liquidation-risk`
 **Priority track:** Track C (Forward Volatility) — `FCLR-VOL-FWD-02` sequential forward look 2
