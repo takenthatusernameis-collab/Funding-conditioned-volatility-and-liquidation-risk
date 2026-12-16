@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-16T08:45:37Z
+# AGENT HANDOFF — 2026-12-16T08:50:16Z
 
 ## Project Context
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk (FCLR) — lead pillar: funding-conditioned volatility.
@@ -43,13 +43,13 @@ freeze EXECUTE prereg → stage eval (helper) → run eval → stage recompute
 **Precise next command (P0):**
 ```bash
 python3 scripts/prepare_volfwd_session.py --utc <NEW_UTC> \
-  --deliverable-check cli_staged_recompute_runs_all_checks_match_complete_panel \
-  --deliverable-description "complete-panel staged-recompute execution rehearsal (PREP-advance-24 zero-download section-2C item)"
+  --deliverable-check premium_check_cell_sha_bound \
+  --deliverable-description "premium cell sha256 bound to on-disk Binance Vision cache files with upstream URL provenance (PREP-advance-24 zero-download section-2C item)"
 ```
 
 **Then (mandatory, in order):**
 1. Run backfill → frontier → premium → driver `--self-test` → staging `--self-test` → driver `--build-prereg --phase PREP`
-2. **LAND the declared check implementation** in the copied driver/staging `.py` BEFORE its self-test (the helper rewires audit references only; it invents no rehearsal code). Anti-churn from advance-23 onward requires either `downloaded_verified > 0` (impossible here — 0 cells) **or** a new tested deliverable. This session must choose the deliverable.
+2. **LAND the declared check implementation** in the copied driver/staging `.py` BEFORE its self-test (the helper rewires audit references only; it invents no rehearsal code). Anti-churn from advance-23 onward requires either `downloaded_verified > 0` (impossible here — 0 cells) **or** a new tested deliverable. `cli_staged_recompute_runs_all_checks_match_complete_panel` is already in the advance-23 baseline (driver 44 checks), so it CANNOT be reused as advance-24's deliverable — use a new check name. This session must choose the deliverable.
 3. Rewrite `AGENT_HANDOFF.md` LAST (this file), including this INITIAL TASK MESSAGE updated for the session after next.
 4. Run `python3 scripts/check_handoff_heavywork_gate.py` — must PASS.
 
@@ -103,11 +103,11 @@ data_cache/            # Local Binance/Hyperliquid/Bybit caches
 ### P0: Advance FCLR-VOL-FWD-02 PREP Session (zero-download deliverable)
 ```bash
 python3 scripts/prepare_volfwd_session.py --utc <NEW_UTC> \
-  --deliverable-check cli_staged_recompute_runs_all_checks_match_complete_panel \
-  --deliverable-description "complete-panel staged-recompute execution rehearsal (PREP-advance-24 zero-download section-2C item)"
+  --deliverable-check premium_check_cell_sha_bound \
+  --deliverable-description "premium cell sha256 bound to on-disk Binance Vision cache files with upstream URL provenance (PREP-advance-24 zero-download section-2C item)"
 ```
-1. Run backfill → frontier → premium → driver `--self-test` → staging `--self-test` → driver `--build-prereg --phase PREP`
-2. Land the `cli_staged_recompute_runs_all_checks_match_complete_panel` implementation in the copied driver `.py` BEFORE its self-test
+1. Run backfill -> frontier -> premium -> driver `--self-test` -> staging `--self-test` -> driver `--build-prereg --phase PREP`
+2. Land the `premium_check_cell_sha_bound` implementation in the copied driver `.py` BEFORE its self-test (the helper only rewired the audit references; it invents no rehearsal code). `cli_staged_recompute_runs_all_checks_match_complete_panel` is already in the advance-23 baseline — it cannot be reused as advance-24's deliverable.
 3. Rewrite `AGENT_HANDOFF.md` LAST, then pass `scripts/check_handoff_heavywork_gate.py`
 
 ### P1: Verify Heavy Work Gate
@@ -157,5 +157,5 @@ If data gap cannot be resolved (future dates), consider:
 - Negative results preservation per `research_state/negative_results_report.md`
 
 ---
-**Generated:** 2026-12-16T08:45:37Z | **Session:** handoff_initiative_20261216T084537Z
+**Generated:** 2026-12-16T08:50:16Z | **Session:** handoff_initiative_20261216T085016Z
 **Next agent must:** Execute heavy work (P0 zero-download PREP-advance-24), rewrite this handoff LAST, pass heavywork gate.
