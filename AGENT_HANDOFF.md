@@ -1,21 +1,24 @@
-# AGENT HANDOFF — 2026-12-16T08:33:37Z
+# AGENT HANDOFF — 2026-12-16T08:45:37Z
 
 ## Project Context
-**Repository:** Funding-conditioned-volatility-and-liquidation-risk (FCLR)
+**Repository:** Funding-conditioned-volatility-and-liquidation-risk (FCLR) — lead pillar: funding-conditioned volatility.
 **Focus:** Quantitative research on funding-rate-conditioned volatility forecasting and liquidation risk in perpetual futures markets (Hyperliquid, Binance, Bybit).
 
 ## Current Campaign State: FCLR-VOL-FWD-02
 **Campaign ID:** FCLR-VOL-FWD-02-20261212T091813Z
-**Latest Session:** session_20261215T204942Z (2026-12-15T20:50:51Z)
+**Latest Session:** session_20261216T073541Z (2026-12-16T07:35:41Z) — PREP advance-23 (baseline session, driver 44 checks + staging 12 checks, all green)
 
-### Status: BLOCKED ON DATA COMPLETENESS
+### Status: BLOCKED ON DATA COMPLETENESS (STRUCTURAL — future dates)
 The forward cell panel for **2026-10-15 through 2027-01-07** is **incomplete**:
 - **120 incomplete symbol-days** across 5 symbols: BTCUSDT, ETHUSDT, BNBUSDT, SOLUSDT, XRPUSDT
-- **Missing data kinds:** `markPriceKlines`, `premiumIndexKlines`, `indexPriceKlines` for **December 2026 through January 2027**
-- **Funding monthly complete:** False (monthly funding publishes later than daily cells; EXECUTE requires both)
+- **Missing data kinds:** `markPriceKlines`, `premiumIndexKlines`, `indexPriceKlines` for **December 2026 through January 2027** — these dates are **in the future** as of 2026-12-16; Binance Vision returns HTTP 404 (verified in backfill manifest: `downloaded_verified=0`, `failed_or_unverified=365`, all Dec/Jan cells FAILED/404)
+- **Funding monthly complete:** False (2026-12 funding publishes later than daily cells; EXECUTE requires both)
+- `panel_and_funding_complete: false`; `daily_panel_complete: false`; `funding_monthly_complete: false`
+
+**This is a structural forward-looking campaign design constraint, not an engineering bug.** No download route can land cells that do not yet exist. Waiting is the only way to close the gap; idling is not.
 
 ### Staging Checks (ALL PASS)
-All 18 staging checks in `fclr_volfwd_staging_check_20261215T204942Z.md` pass:
+All 18 staging checks in `fclr_volfwd_staging_check_20261216T073541Z.md` pass:
 - Staged eval/recompute compile and pins match
 - Unstaged eval fails closed / writes no JSON
 - Prereg SHA asserts precede panel load
@@ -29,21 +32,46 @@ freeze EXECUTE prereg → stage eval (helper) → run eval → stage recompute
   → run recompute (all_checks_match=true)
 ```
 
+---
+
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
+
+**Next session:** PREP-advance-24 (zero-download deliverable route), session stamp after `20261216T073541Z`.
+
+**Bottleneck removed:** The Dec 2026 / Jan 2027 kline gap is structural (future dates, HTTP 404). The `--downloads` route cannot land what does not exist, so the session must NOT wait or refresh-and-stop. Instead, advance heavy work on the **zero-download deliverable route (Section 2C)**: land one new section-2C check in the copied driver/staging `.py`, run the full self-test sequence, freeze the prereg, and keep the campaign moving. The repo name's lead pillar (funding-conditioned volatility) is advanced by this PREP work even while the forward test window matures.
+
+**Precise next command (P0):**
+```bash
+python3 scripts/prepare_volfwd_session.py --utc <NEW_UTC> \
+  --deliverable-check cli_staged_recompute_runs_all_checks_match_complete_panel \
+  --deliverable-description "complete-panel staged-recompute execution rehearsal (PREP-advance-24 zero-download section-2C item)"
+```
+
+**Then (mandatory, in order):**
+1. Run backfill → frontier → premium → driver `--self-test` → staging `--self-test` → driver `--build-prereg --phase PREP`
+2. **LAND the declared check implementation** in the copied driver/staging `.py` BEFORE its self-test (the helper rewires audit references only; it invents no rehearsal code). Anti-churn from advance-23 onward requires either `downloaded_verified > 0` (impossible here — 0 cells) **or** a new tested deliverable. This session must choose the deliverable.
+3. Rewrite `AGENT_HANDOFF.md` LAST (this file), including this INITIAL TASK MESSAGE updated for the session after next.
+4. Run `python3 scripts/check_handoff_heavywork_gate.py` — must PASS.
+
+**Do NOT:** wait for December/January publication, re-probe the same 404 endpoints, refresh-only the handoff prose, or run a trigger-check-only session. Those are verify-and-stop escape hatches the heavywork gate closes.
+
+---
+
 ## Critical Blockers for Next Agent
 
-### 1. DATA GAP — December 2026 / January 2027 Klines
-The forward panel requires Binance klines for dates that **have not yet occurred** (as of 2026-12-16). This is a structural forward-looking campaign design constraint.
+### 1. DATA GAP — December 2026 / January 2027 Klines (STRUCTURAL)
+The forward panel requires Binance klines for dates that **have not yet occurred** (as of 2026-12-16). `downloaded_verified=0`; all Dec/Jan cells return HTTP 404.
 
-**Options for next agent:**
-- **Wait for data publication** (not actionable in current session)
-- **Switch to downloads route** (`--downloads` flag on `prepare_volfwd_session.py`) to fetch remainder cells as they publish
-- **Declare a zero-download deliverable** (`--deliverable-check` + implementation) per AGENT_HANDOFF.md Section 2C
+**VOL_FWD_GRANDFATHER_EXPIRES_20270208T000000Z** — PREP phase remains active until the look-3 execute gate date (2027-02-08). After that, EXECUTE-phase artifacts (eval/recompute outcome JSONs) are required. Do not backdate this marker to extend PREP past a post-expiry session.
+
+**Resolution path (do not wait):**
+- **Zero-download deliverable (Section 2C):** advance PREP with a new landed check; EXECUTE re-verifies `complete=true` once the data publishes (execute gate date is 2027-02-08 per look-3 boundary).
+- Do NOT use `--downloads` this session — it would fail anti-churn by construction (zero cells land).
 
 ### 2. SCRIPT REGISTRY DRIFT (RESOLVED)
-Fixed `prepare_volfwd_session.py` missing from:
-- `tests/test_tracka_hardening_117.py::SCRIPT_REGISTRY` ✅
-- `research_state/tracka_script_scope_registry.json` ✅
-- Both hardening tests 117 and 118 now pass
+`prepare_volfwd_session.py` is present in `tests/test_tracka_hardening_117.py::SCRIPT_REGISTRY` and `research_state/tracka_script_scope_registry.json`; both hardening tests 117 and 118 pass.
+
+---
 
 ## Repository Architecture
 
@@ -68,24 +96,19 @@ data_cache/            # Local Binance/Hyperliquid/Bybit caches
 4. **Recompute** → independent verification with pinned eval SHA
 5. **Audit** → evidence bundle index, blocker resolution, readiness matrix
 
+---
+
 ## Immediate Next Actions (Priority Order)
 
-### P0: Advance FCLR-VOL-FWD-02 PREP Session
+### P0: Advance FCLR-VOL-FWD-02 PREP Session (zero-download deliverable)
 ```bash
-# Option A: Downloads route (if new cells published)
-python3 scripts/prepare_volfwd_session.py --utc <NEW_UTC> --downloads \
-  --downloads-description "remainder cells published since template probe"
-
-# Option B: Zero-download deliverable (Section 2C item)
 python3 scripts/prepare_volfwd_session.py --utc <NEW_UTC> \
   --deliverable-check cli_staged_recompute_runs_all_checks_match_complete_panel \
-  --deliverable-description "complete-panel staged-recompute execution rehearsal"
+  --deliverable-description "complete-panel staged-recompute execution rehearsal (PREP-advance-24 zero-download section-2C item)"
 ```
-
-**Then (manual, required):**
-1. Run backfill → frontier → premium → driver self-test → staging self-test → driver `--build-prereg --phase PREP`
-2. For zero-download: LAND the declared check implementation in copied driver/staging `.py` BEFORE self-tests
-3. Rewrite AGENT_HANDOFF.md LAST, then pass `scripts/check_handoff_heavywork_gate.py`
+1. Run backfill → frontier → premium → driver `--self-test` → staging `--self-test` → driver `--build-prereg --phase PREP`
+2. Land the `cli_staged_recompute_runs_all_checks_match_complete_panel` implementation in the copied driver `.py` BEFORE its self-test
+3. Rewrite `AGENT_HANDOFF.md` LAST, then pass `scripts/check_handoff_heavywork_gate.py`
 
 ### P1: Verify Heavy Work Gate
 ```bash
@@ -98,6 +121,8 @@ Must pass: durable handoff has markers, heavy session bundle has Phase-B/C artif
 python3 scripts/check_tracka_scope_registry_drift.py
 python3 scripts/campaign_resume.py --status
 ```
+
+---
 
 ## Test Commands
 ```bash
@@ -112,16 +137,18 @@ python3 -m pytest tests/test_fclr_fwd_vol_2025_disjoint_reconcile.py -v
 ```
 
 ## Key Files to Read for Context
-1. `research_state/session_20261215T204942Z/fclr_volfwd_frontier_recompute_20261215T204942Z.md` — data gaps
-2. `research_state/session_20261215T204942Z/fclr_volfwd_staging_check_20261215T204942Z.md` — staging status
-3. `scripts/prepare_volfwd_session.py` — session advance helper (stdlib, deterministic)
-4. `AGENT_HANDOFF.md` Section 2A/2C — route declaration rules
+1. `research_state/session_20261216T073541Z/fclr_volfwd_frontier_recompute_20261216T073541Z.md` — data gaps (120 incomplete symbol-days, all future)
+2. `research_state/session_20261216T073541Z/fclr_volfwd_staging_check_20261216T073541Z.md` — staging status (18/18 pass)
+3. `research_state/session_20261216T073541Z/fclr_volfwd_backfill_manifest_20261216T073541Z.json` — `downloaded_verified=0`, all Dec/Jan 404
+4. `scripts/prepare_volfwd_session.py` — session advance helper (stdlib, deterministic)
+5. `AGENT_HANDOFF.md` Section 2A/2C — route declaration rules
 
 ## Anti-Churn Rules (Enforced by Tests)
 - Every script in `scripts/*.py` MUST be in `tracka_script_scope_registry.json` and `test_tracka_hardening_117.SCRIPT_REGISTRY`
 - No hand-editing of copied audit trigger/prose — use `prepare_volfwd_session.py` flags
 - Deliverable check name must NOT already exist in template (anti-redo)
 - `--downloads` and deliverable flags are mutually exclusive (declare route up front)
+- From advance-23 (session_20261216T073541Z) onward: a PREP session must show `downloaded_verified > 0` OR a new tested deliverable. `downloaded_verified=0` here, so a new deliverable is mandatory.
 
 ## Escalation
 If data gap cannot be resolved (future dates), consider:
@@ -130,5 +157,5 @@ If data gap cannot be resolved (future dates), consider:
 - Negative results preservation per `research_state/negative_results_report.md`
 
 ---
-**Generated:** 2026-12-16T08:33:37Z | **Session:** handoff_initiative_20261216T083337Z
-**Next agent must:** Execute heavy work (P0), rewrite this handoff LAST, pass heavywork gate.
+**Generated:** 2026-12-16T08:45:37Z | **Session:** handoff_initiative_20261216T084537Z
+**Next agent must:** Execute heavy work (P0 zero-download PREP-advance-24), rewrite this handoff LAST, pass heavywork gate.
