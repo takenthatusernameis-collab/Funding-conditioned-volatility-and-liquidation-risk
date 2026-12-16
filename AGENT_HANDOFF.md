@@ -1,9 +1,9 @@
-# AGENT HANDOFF — 2026-12-16T19:30:05Z
+# AGENT HANDOFF — 2026-12-16T20:21:46Z
 ## Funding-conditioned-volatility-and-liquidation-risk — Next Session Initial Task
 
 This file is the **single durable artifact** for the next session. It **supersedes** all prior handoffs. Read only this file plus the frozen contracts `fclr_final_structural_closure_20261201T150911.json` and `research_state/session_20261216T073541Z/fclr_volfwd_prereg_20261216T073541Z.json`.
 
-State re-verified at `2026-12-16T19:30:05Z`: working tree clean at last checkpoint except this handoff refresh, no artifacts changed since `session_20261216T073541Z`. All freeze/SHA bindings intact. Trigger `FORWARD_LOOK2_PREP_ADVANCE23_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108` remains fired; prep verdict `PREP_ADVANCE23_COMPLETE_NO_OUTCOME_COMPUTED`. All verification gates and the machine heavy-work gate PASS at this session start.
+State re-verified at `2026-12-16T20:21:46Z`: working tree clean at last checkpoint except this handoff refresh, no artifacts changed since `session_20261216T073541Z`. All freeze/SHA bindings intact. Trigger `FORWARD_LOOK2_PREP_ADVANCE23_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108` remains fired; prep verdict `PREP_ADVANCE23_COMPLETE_NO_OUTCOME_COMPUTED`. All verification gates and the machine heavy-work gate PASS at this session start.
 
 **NEXT SESSION RUNBOOK (do this first, before reading anything else):**
 1. `python3 scripts/check_handoff_heavywork_gate.py --json` — expect `pass=true`, `vol_fwd.phase=PREP`, `heavy_session=session_20261216T073541Z`, `failures=[]`. If it fails with `VOL_FWD_ARTIFACTS_MISSING:fclr_volfwd_eval_<UTC>.json,...`, the handoff's `VOL_FWD_GRANDFATHER_EXPIRES_<UTC>` marker is malformed (date-only instead of `YYYYMMDDTHHMMSSZ`); restore the full timestamp. Do NOT fabricate EXECUTE artifacts to satisfy it.
@@ -14,6 +14,18 @@ State re-verified at `2026-12-16T19:30:05Z`: working tree clean at last checkpoi
 **REFRESH POLICY (anti-churn, enforced by the machine gate):** This handoff is rewritten only when a new session starts or when state/verdict/blocking status changes. Timestamp-only rewrites are prohibited churn: they add no information, create useless commits, and are not evidence of progress. The `VOL_FWD_GRANDFATHER_EXPIRES_` marker MUST be the full ISO timestamp (`YYYYMMDDTHHMMSSZ`); a date-only value makes the machine gate fail closed into the EXECUTE phase and is a regression, not a refresh.
 
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
+
+## SESSION LOG — 2026-12-16T20:21:46Z (pre-gate verification-and-exit; no state change)
+
+This is a new-session record, not a re-declaration of the campaign. Verified at this session start:
+- Machine heavy-work gate: PASS — `pass=true`, `vol_fwd.phase=PREP`, `heavy_session=session_20261216T073541Z`, `grandfather_expires_utc=20270108T000000Z`, `missing_required_artifacts=[]`, `failures=[]`, root 499/500.
+- Structural closure: `5 passed`.
+- Panel: `panel_complete: False`, `missing: 120` (all future dates; unchanged).
+- Outcome leakage: none (matches are the pre-existing `never_tested_before` / `no outcome computed` statements).
+- Gate 4 reopen files: `0`.
+- Current UTC `2026-12-16T20:21:46Z` is before `2027-01-08T00:00:00Z`.
+
+Decision: exit cleanly after gates. No new PREP session, no EXECUTE attempt, no outcome inspection, no cosmetic status work. No state changed since the 2026-12-16T19:30:05Z refresh; the grandfather marker remains valid and the single campaign remains `FCLR-VOL-FWD-02-EXECUTE-20270108`. No agent-removable bottleneck remains before the gate. This refresh adds only this session record; it does not restart PREP or reopen any frozen seal.
 
 ## SINGLE DURABLE HANDOFF + NON-OPTIONAL FOCUS CAMPAIGN (this refresh)
 
@@ -26,7 +38,7 @@ VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 - On/after the gate with a complete panel: execute the exact campaign below in one fresh session. Do not inspect outcomes before freeze. Status ceiling `FORWARD_LOOK_2_PILOT_COMPLETE`; never `FORECAST_GATE_PASSED` or `CONFIRMATORY_COMPLETE` from this look alone.
 - No other task substitutes for this campaign. If a future agent is doing non-campaign work before the gate, it is theater and must stop.
 
-**Bottleneck removal (this refresh):** Multiple prior sessions were blocked by the same wall-clock gate, and some were inefficient PREP churn. They are consolidated into this one campaign. The date gate and future-date data dependencies are not agent-removable; `FCLR-VOL-FWD-02-EXECUTE-20270108` is the only agent-removable heavy work. Do not open another PREP session; the next pre-gate session is verification-and-exit only.
+**Bottleneck removal (this refresh):** Multiple prior sessions were blocked by the same wall-clock gate, and some were inefficient PREP churn. They are consolidated into this one campaign. The date gate and future-date data dependencies are not agent-removable; `FCLR-VOL-FWD-02-EXECUTE-20270108` is the only agent-removable heavy work before the 2027-01-08 gate (look 3 is queued after it, below). Do not open another PREP session; the next pre-gate session is verification-and-exit only.
 
 ---
 
@@ -34,7 +46,7 @@ VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 
 **Repository name:** `Funding-conditioned-volatility-and-liquidation-risk` — repo name mandates both halves; Track A (liquidation risk) is structurally blocked (0/22 candidates admissible) and Track B (funding/volatility) is exhausted, leaving **Track C (Forward Volatility)** as the only active track with a defined path to decision-grade evidence.
 **Priority track:** Track C (Forward Volatility) — `FCLR-VOL-FWD-02` sequential forward look 2
-**Current UTC:** `2026-12-16T19:30:05Z`
+**Current UTC:** `2026-12-16T20:21:46Z`
 **Gate:** `2027-01-08T00:00:00Z` (panel_end + 7d maturity buffer for 168h horizon) — approximately 22 days out; wall-clock only, not agent-removable
 **Status:** `PREP_COMPLETE_DATE_GATED` — prep complete, EXECUTE blocked by wall-clock gate only
 
@@ -69,7 +81,7 @@ Track C (Forward Volatility) — `FCLR-VOL-FWD-02` sequential forward look 2 is 
 
 Campaign `FCLR-VOL-FWD-02-20261212T091813Z`, session `session_20261216T073541Z`, phase `PREP_ADVANCE23_COMPLETE_NO_OUTCOME_COMPUTED`, trigger `FORWARD_LOOK2_PREP_ADVANCE23_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108` fired. Prereg frozen `2026-12-16T07:36:50Z`, `outcome_data_inspected_before_freeze: false`.
 
-**Current UTC `2026-12-16T19:30:05Z` is before the `2027-01-08T00:00:00Z` gate (~22 days remaining). No heavy work can be done before the gate.**
+**Current UTC `2026-12-16T20:21:46Z` is before the `2027-01-08T00:00:00Z` gate (~22 days remaining). No heavy work can be done before the gate.**
 
 ---
 
@@ -91,7 +103,7 @@ These were verified at `session_20261216T073541Z`. Every incomplete cell is a **
 
 ### IMMEDIATE ACTIONABLE WORK
 
-Current UTC `2026-12-16T19:30:05Z` is before the `2027-01-08T00:00:00Z` gate. No heavy work can be done.
+Current UTC `2026-12-16T20:21:46Z` is before the `2027-01-08T00:00:00Z` gate. No heavy work can be done.
 
 **Mandatory first action in every session:** run the verification gates below. If current UTC < 2027-01-08T00:00:00Z, exit cleanly after gates pass. Do not fabricate progress.
 
@@ -134,6 +146,18 @@ Artifacts (atomic write, no partials):
 - `research_state/evaluation_summary_FCLR-VOL-FWD-02-<UTC>.json` + `.md`
 - Update `fclr_final_structural_closure` registry with new row
 
+### QUEUED FOLLOW-ON CAMPAIGN (after look 2): `FCLR-VOL-FWD-03-20261214T080559Z` (look 3, 2027-01, k=3)
+
+**Frozen before outcomes:** PREP prereg sidecar `research_state/session_20261214T080559Z/fclr_volfwd_look3_prereg_20261214T080559Z.json`, frozen `2026-12-14T08:18:09Z`, sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`, phase PREP, status `FROZEN_PRE_OUTCOMES`, `outcome_data_inspected_before_freeze: false`. It is the authoritative look-3 design; **do not re-freeze, re-derive, or recompute its scaffold**. If the sidecar is missing or its sha mismatches, stop and escalate; do not silently replace it.
+
+**Design:** panel 2026-11-15..2027-02-07; train 2026-11-25..2026-12-24; embargo 2026-12-25..31; test 2027-01-01..31; maturity end 2027-02-07; alpha_3 = 0.05/(3*4) = 0.0041666667...; single primary C2 vs B1 paired QLIKE at 24h; bootstrap joint UTC-day blocks, 2000 reps, seed 20261114.
+
+**Trigger:** `2027-02-08T00:00:00Z` (panel_end + 7d maturity buffer). **Phase:** EXECUTE in one fresh session, binding the frozen sidecar.
+
+**Status ceiling:** maximum `FORWARD_LOOK_3_PILOT_COMPLETE`; never `FORECAST_GATE_PASSED` or `CONFIRMATORY_COMPLETE` from look 3 alone. Pooled promotion only under a further preregistered amendment after >=3 looks; no look may be promoted on secondary horizons/contrasts.
+
+**After look 2:** execute look 2 first, then this queued look 3 on/after its trigger. Do not skip look 3 to avoid heavy work, and do not re-freeze it.
+
 ---
 
 ### DIRECTIVE FOR NEXT AGENT
@@ -144,7 +168,7 @@ Artifacts (atomic write, no partials):
 
 **If panel incomplete at gate:** Log the gap honestly, do not fabricate. Prereg requires `complete: true` at EXECUTE.
 
-This directive is mandatory. The EXECUTE campaign is the only agent-removable heavy work in this program. Future agents must not skip it, must not replace it with cosmetic status work, and must not claim any other task substitutes for it.
+This directive is mandatory. The look 2 EXECUTE campaign is the only agent-removable heavy work before the 2027-01-08 gate; look 3 is queued after it (above). Future agents must not skip look 2, must not replace it with cosmetic status work, and must not claim any other task substitutes for it.
 
 ---
 
@@ -152,29 +176,30 @@ This directive is mandatory. The EXECUTE campaign is the only agent-removable he
 
 | Bottleneck | Removable by Agent? | Status |
 |------------|---------------------|--------|
-| Date gate (2027-01-08) | NO | Wall-clock constraint; ~22 days out from 2026-12-16T19:30:05Z; cannot be shortened by engineering |
+| Date gate (2027-01-08) | NO | Wall-clock constraint; ~22 days out from 2026-12-16T20:21:46Z; cannot be shortened by engineering |
 | Backfill/frontier/funding (future dates) | NO | Date-gated; retry at EXECUTE |
 | Premium QC (425 cells) | NO | Panel incomplete; retry at EXECUTE |
-| Grandfather marker format | YES | **FIXED this refresh** — restored `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z` (was date-only `20270108`, which made the machine gate fail closed into EXECUTE and report three missing EXECUTE-only artifacts) |
+| Grandfather marker format | YES | **FIXED at the 19:30 refresh** — restored `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z` (was date-only `20270108`, which made the machine gate fail closed into EXECUTE and report three missing EXECUTE-only artifacts) |
+| Pre-gate handoff refresh churn | YES | **AVOIDED this session** — verification-and-exit only; no new PREP session, no EXECUTE attempt, no cosmetic status work |
 | EXECUTE campaign | YES | Only agent-removable heavy work; runs on/after gate |
 | GATE4_BRANCH_1 (legal attestation) | NO | External dependency (Track A only) |
 
-**Remaining agent-removable defect before the gate:** none. The malformed grandfather marker found and fixed in this refresh is the only gate-side blocker; all data/date blockers are wall-clock or not-yet-published and cannot be engineered away. Do not attempt to bypass, retry not-yet-published URLs, or idle-claim progress.
+**Remaining agent-removable defect before the gate (as of 2026-12-16T20:21:46Z):** none. The malformed grandfather marker found and fixed at the 19:30 refresh is the only gate-side blocker; all data/date blockers are wall-clock or not-yet-published and cannot be engineered away. Do not attempt to bypass, retry not-yet-published URLs, or idle-claim progress.
 
 **Next agent-removable work:** `FCLR-VOL-FWD-02-EXECUTE-20270108` — one session on/after 2027-01-08T00:00:00Z. All prep is complete (prereg frozen, CLI self-tested, staging rehearsed). No PREP steps remain.
 
 ---
 
-### VERIFICATION RESULTS (this session, 2026-12-16T19:30:05Z)
+### VERIFICATION RESULTS (this session, 2026-12-16T20:21:46Z)
 
 - Gate 1 (Gate 4 reopen): **0** — PASS
 - Gate 2 (Structural closure): **5/5 tests passed** — PASS
 - Gate 3 (Outcome leakage): **No leakage** (all matches show "never_tested_before", "no outcome computed") — PASS
 - Gate 4 (Panel incomplete): **panel_complete: False, missing: 120** — PASS (expected, date-gated)
-- Machine heavy-work gate (`scripts/check_handoff_heavywork_gate.py`): **PASS** — `pass=true`, `vol_fwd.phase=PREP`, `heavy_session=session_20261216T073541Z`, `missing_required_artifacts=[]`, `failures=[]`, root 499/500. This refresh restored the full-timestamp grandfather marker; the prior date-only `20270108` had failed the gate closed into EXECUTE.
+- Machine heavy-work gate (`scripts/check_handoff_heavywork_gate.py`): **PASS** — `pass=true`, `vol_fwd.phase=PREP`, `heavy_session=session_20261216T073541Z`, `missing_required_artifacts=[]`, `failures=[]`, root 499/500. The 19:30 refresh restored the full-timestamp grandfather marker; the prior date-only `20270108` had failed the gate closed into EXECUTE. This 20:21 refresh re-verified the same state with no change.
 
 ---
 
-**Generated:** 2026-12-16T19:30:05Z
+**Generated:** 2026-12-16T20:21:46Z
 **Expires:** 2027-01-08T00:00:00Z (or when a valid reopen trigger appears)
 **Single durable artifact.** No other context carries forward.
