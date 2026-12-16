@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-16T10:03:21Z
+# AGENT HANDOFF — 2026-12-16T10:31:30Z
 ## Funding-conditioned-volatility-and-liquidation-risk — Next Session Initial Task
 
 This file is the **single durable artifact** for the next session. It **supersedes** all prior handoffs. Read only this file plus the frozen contracts `fclr_final_structural_closure_20261201T150911.json` and `research_state/session_20261216T073541Z/fclr_volfwd_prereg_20261216T073541Z.json`.
@@ -40,7 +40,7 @@ These were verified at `session_20261216T073541Z`. Every incomplete cell is a **
 
 ### IMMEDIATE ACTIONABLE WORK: NONE
 
-Current UTC `2026-12-16T10:03:21Z` is before the `2027-01-08T00:00:00Z` gate. No heavy work can be done. Exit cleanly after verification gates.
+Current UTC `2026-12-16T10:31:30Z` is before the `2027-01-08T00:00:00Z` gate. No heavy work can be done. Exit cleanly after verification gates.
 
 ---
 
@@ -105,6 +105,6 @@ Artifacts (atomic write, no partials):
 
 ---
 
-**Generated:** 2026-12-16T10:03:21Z
+**Generated:** 2026-12-16T10:31:30Z
 **Expires:** 2027-01-08T00:00:00Z (or when a valid reopen trigger appears)
 **Single durable artifact.** No other context carries forward.
