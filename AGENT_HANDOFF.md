@@ -1,15 +1,15 @@
-# AGENT HANDOFF — 2026-12-16T20:31:17Z
+# AGENT HANDOFF — 2026-12-16T20:37:16Z
 ## Funding-conditioned-volatility-and-liquidation-risk — Next Session Initial Task
 
 This file is the **single durable artifact** for the next session. It **supersedes** all prior handoffs. Read only this file plus the frozen contracts `fclr_final_structural_closure_20261201T150911.json` and `research_state/session_20261216T073541Z/fclr_volfwd_prereg_20261216T073541Z.json`.
 
-State re-verified at `2026-12-16T20:31:17Z`: working tree clean at last checkpoint except this handoff refresh, no artifacts changed since `session_20261216T073541Z`. All freeze/SHA bindings intact. Trigger `FORWARD_LOOK2_PREP_ADVANCE23_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108` remains fired; prep verdict `PREP_ADVANCE23_COMPLETE_NO_OUTCOME_COMPUTED`. All verification gates and the machine heavy-work gate PASS at this session start.
+State re-verified at `2026-12-16T20:37:16Z`: the working tree contains only the 2026-12-15 backfill closure, the re-run frontier recompute, and this handoff refresh; no other artifacts changed since `session_20261216T073541Z`. All freeze/SHA bindings intact. Trigger `FORWARD_LOOK2_PREP_ADVANCE23_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108` remains fired; prep verdict `PREP_ADVANCE23_COMPLETE_NO_OUTCOME_COMPUTED`. All verification gates and the machine heavy-work gate PASS at this session start.
 
 **NEXT SESSION RUNBOOK (do this first, before reading anything else):**
 1. `python3 scripts/check_handoff_heavywork_gate.py --json` — expect `pass=true`, `vol_fwd.phase=PREP`, `heavy_session=session_20261216T073541Z`, `failures=[]`. If it fails with `VOL_FWD_ARTIFACTS_MISSING:fclr_volfwd_eval_<UTC>.json,...`, the handoff's `VOL_FWD_GRANDFATHER_EXPIRES_<UTC>` marker is malformed (date-only instead of `YYYYMMDDTHHMMSSZ`); restore the full timestamp. Do NOT fabricate EXECUTE artifacts to satisfy it.
 2. `python3 -m pytest tests/test_fclr_final_structural_closure.py -q` — expect `5 passed`.
-3. Panel check (expected `False` / `120`, future dates only): `python3 -c "import json; d=json.load(open('research_state/session_20261216T073541Z/fclr_volfwd_frontier_recompute_20261216T073541Z.json')); print('panel_complete:', d['panel_and_funding_complete'], 'missing:', d['n_incomplete_symbol_days'])"`
-4. If current UTC < 2027-01-08T00:00:00Z: exit. No heavy work is possible before the gate.
+3. Panel check (expected `False` / `115`, remaining future dates 2026-12-16..2027-01-07 only): `python3 -c "import json; d=json.load(open('research_state/session_20261216T073541Z/fclr_volfwd_frontier_recompute_20261216T073541Z.json')); print('panel_complete:', d['panel_and_funding_complete'], 'missing:', d['n_incomplete_symbol_days'])"`
+4. If current UTC < 2027-01-08T00:00:00Z: exit. No heavy work remains before the gate.
 
 **REFRESH POLICY (anti-churn, enforced by the machine gate):** This handoff is rewritten only when a new session starts or when state/verdict/blocking status changes. Timestamp-only rewrites are prohibited churn: they add no information, create useless commits, and are not evidence of progress. The `VOL_FWD_GRANDFATHER_EXPIRES_` marker MUST be the full ISO timestamp (`YYYYMMDDTHHMMSSZ`); a date-only value makes the machine gate fail closed into the EXECUTE phase and is a regression, not a refresh.
 
@@ -27,6 +27,17 @@ This is a new-session record, not a re-declaration of the campaign. Verified at 
 
 Decision: exit cleanly after gates. No new PREP session, no EXECUTE attempt, no outcome inspection, no cosmetic status work. No state changed since the 2026-12-16T19:30:05Z refresh; the grandfather marker remains valid and the single campaign remains `FCLR-VOL-FWD-02-EXECUTE-20270108`. No agent-removable bottleneck remains before the gate. This refresh adds only this session record; it does not restart PREP or reopen any frozen seal.
 
+## SESSION LOG — 2026-12-16T20:37:16Z (bottleneck removal: 2026-12-15 closure; state change)
+
+This is a new-session record, not a re-declaration of the campaign. The prior 20:31:17Z log correctly reported 120 incomplete symbol-days and 365 failed backfill cells, but it also stated every missing cell was a future date beyond 2026-12-16. That claim was stale: the 2026-12-15 Binance Vision daily archives returned HTTP 404 at the 07:36Z probe and HTTP 200 by 20:36Z. This session closed that agent-removable gap.
+
+Actions:
+1. Re-probed all 365 remainder cells. 15 cells for 2026-12-15 (5 symbols x 3 kline kinds) returned HTTP 200 and were downloaded, zip-tested, CSV-verified (24 rows each, 00:00Z-23:00Z), and sha256-recorded. 350 cells remain FAILED/404: 345 daily cells for 2026-12-16..2027-01-07 (23 days x 5 symbols x 3 kinds) plus 5 Dec-2026 monthly funding zips (month not over).
+2. Re-ran the coverage-only frontier recompute. It now reports `n_incomplete_symbol_days: 115` (2026-12-16..2027-01-07, 23 dates x 5 symbols), `panel_and_funding_complete: false`, and the same 5 missing 2026-12 funding months. 2026-12-15 no longer appears as incomplete.
+3. Re-ran the machine heavy-work gate: PASS (`pass=true`, `vol_fwd.phase=PREP`, `missing_required_artifacts=[]`, `failures=[]`). Structural closure: `5 passed`.
+
+Decision: the only agent-removable pre-gate data defect is closed. The remaining 115 symbol-days and 350 cells are genuinely future or not-yet-published (2026-12-16 is today; 2026-12-17 onward is future; Dec-2026 funding publishes after month-end). No outcome was computed or inspected. The prereg, freeze, and campaign remain unchanged. Next pre-gate session is verification-and-exit only; do not retry not-yet-published URLs and do not open PREP-advance-24.
+
 ## SINGLE DURABLE HANDOFF + NON-OPTIONAL FOCUS CAMPAIGN (this refresh)
 
 **This file is the only active handoff.** All other handoffs are history; `HANDOFF_NEXT_SESSION_20261216T114930Z.md` was archived as superseded and is not a second source of truth.
@@ -34,11 +45,11 @@ Decision: exit cleanly after gates. No new PREP session, no EXECUTE attempt, no 
 **Next focus campaign (non-optional; cannot be avoided): `FCLR-VOL-FWD-02-EXECUTE-20270108`.**
 - Trigger: `2027-01-08T00:00:00Z` (panel_end 2027-01-07 + 7d 168h maturity buffer).
 - Phase: EXECUTE; prereg frozen `FROZEN_PRE_OUTCOMES`; `outcome_data_inspected_before_freeze: false`.
-- Before the gate: the only permissible action is run the verification gates (including the machine heavy-work gate) and exit. No PREP-advance-24, no new prereg, no "exploratory" work, no cosmetic status/commit work.
+- Before the gate: the only permissible actions are run the verification gates (including the machine heavy-work gate) and exit. The only pre-gate data closure ever performed was the bounded 2026-12-15 archive closure (now complete, 15 sha-verified cells); do not repeat it. No PREP-advance-24, no new prereg, no "exploratory" work, no cosmetic status/commit work.
 - On/after the gate with a complete panel: execute the exact campaign below in one fresh session. Do not inspect outcomes before freeze. Status ceiling `FORWARD_LOOK_2_PILOT_COMPLETE`; never `FORECAST_GATE_PASSED` or `CONFIRMATORY_COMPLETE` from this look alone.
 - No other task substitutes for this campaign. If a future agent is doing non-campaign work before the gate, it is theater and must stop.
 
-**Bottleneck removal (this refresh):** Multiple prior sessions were blocked by the same wall-clock gate, and some were inefficient PREP churn. They are consolidated into this one campaign. The date gate and future-date data dependencies are not agent-removable; `FCLR-VOL-FWD-02-EXECUTE-20270108` is the only agent-removable heavy work before the 2027-01-08 gate (look 3 is queued after it, below). Do not open another PREP session; the next pre-gate session is verification-and-exit only.
+**Bottleneck removal (this refresh):** The 2026-12-15 archive gap (15 cells / 5 symbol-days) was found stale in the prior handoff and closed at 2026-12-16T20:37:16Z; the remaining 115 symbol-days and 350 cells are genuinely future or not-yet-published and are not agent-removable. Multiple prior sessions were blocked by the same wall-clock gate, and some were inefficient PREP churn. They are consolidated into this one campaign. The date gate and remaining future-date data dependencies are not agent-removable; `FCLR-VOL-FWD-02-EXECUTE-20270108` is the only agent-removable heavy work before the 2027-01-08 gate (look 3 is queued after it, below). Do not open another PREP session; the next pre-gate session is verification-and-exit only.
 
 ---
 
@@ -46,14 +57,14 @@ Decision: exit cleanly after gates. No new PREP session, no EXECUTE attempt, no 
 
 **Repository name:** `Funding-conditioned-volatility-and-liquidation-risk` — repo name mandates both halves; Track A (liquidation risk) is structurally blocked (0/22 candidates admissible) and Track B (funding/volatility) is exhausted, leaving **Track C (Forward Volatility)** as the only active track with a defined path to decision-grade evidence.
 **Priority track:** Track C (Forward Volatility) — `FCLR-VOL-FWD-02` sequential forward look 2
-**Current UTC:** `2026-12-16T20:31:17Z`
+**Current UTC:** `2026-12-16T20:37:16Z`
 **Gate:** `2027-01-08T00:00:00Z` (panel_end + 7d maturity buffer for 168h horizon) — approximately 22 days out; wall-clock only, not agent-removable
 **Status:** `PREP_COMPLETE_DATE_GATED` — prep complete, EXECUTE blocked by wall-clock gate only
 
 **You must run the four verification gates below at session start.**
-**If current UTC < 2027-01-08T00:00:00Z and all gates pass, exit immediately. No work is possible before the gate.**
+**If current UTC < 2027-01-08T00:00:00Z and all gates pass, exit immediately. No heavy work remains before the gate.**
 **If current UTC >= 2027-01-08T00:00:00Z and panel is complete, execute `FCLR-VOL-FWD-02-EXECUTE-20270108` in a single fresh session per the campaign below.**
-**If panel is incomplete at gate, log the gap honestly; do not fabricate.**
+**If panel is incomplete at gate, log the gap honestly; do not fabricate.** The expected complete-at-gate state includes 2026-12-16..2027-01-07 daily cells and Dec-2026 funding; an incomplete gate panel is a genuine gap, not the normal pre-gate future window.
 
 This task is not optional. The next session that reads this file must either (a) run gates and exit, or (b) run the EXECUTE campaign. There is no third path.
 
@@ -81,29 +92,29 @@ Track C (Forward Volatility) — `FCLR-VOL-FWD-02` sequential forward look 2 is 
 
 Campaign `FCLR-VOL-FWD-02-20261212T091813Z`, session `session_20261216T073541Z`, phase `PREP_ADVANCE23_COMPLETE_NO_OUTCOME_COMPUTED`, trigger `FORWARD_LOOK2_PREP_ADVANCE23_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108` fired. Prereg frozen `2026-12-16T07:36:50Z`, `outcome_data_inspected_before_freeze: false`.
 
-**Current UTC `2026-12-16T20:31:17Z` is before the `2027-01-08T00:00:00Z` gate (~22 days remaining). No heavy work can be done before the gate.**
+**Current UTC `2026-12-16T20:37:16Z` is before the `2027-01-08T00:00:00Z` gate (~22 days remaining). No heavy work remains before the gate; the 2026-12-15 archive closure is complete.**
 
 ---
 
-## PREP BLOCKING DEPENDENCIES — ALL DATE-GATED, NOT AGENT-REMOVABLE NOW
+## PREP BLOCKING DEPENDENCIES — REMAINING DATE-GATED; 2026-12-15 CLOSED
 
-These were verified at `session_20261216T073541Z`. Every incomplete cell is a **future date** (2026-12-15..2027-01-07 daily OHLCV; Dec-2026 funding monthly zips not yet published because the month is not over). They cannot be downloaded today (2026-12-16). They are retried in the EXECUTE session.
+These were verified at `session_20261216T073541Z` and re-verified at `2026-12-16T20:37:16Z` after the 2026-12-15 closure. Every remaining incomplete cell is a **future or not-yet-published date** (2026-12-16..2027-01-07 daily OHLCV; Dec-2026 funding monthly zips not yet published because the month is not over). 2026-12-15 is complete (15 cells / 5 symbol-days downloaded and sha-verified). The remaining cells cannot be downloaded today (2026-12-16); they are retried in the EXECUTE session.
 
 | Dependency | Status | Detail | Removable now? |
 |------------|--------|--------|----------------|
-| Backfill remainder | 365 cells FAILED/404 | All future dates; 945 sha-verified present | NO (date-gated) |
-| Frontier daily | 120 symbol-days incomplete | All future dates beyond 2026-12-16 | NO (date-gated) |
+| Backfill remainder | 350 cells FAILED/404 | Remaining 345 daily (2026-12-16..2027-01-07) + 5 Dec-2026 funding; 945 sha-verified present + 15 newly downloaded/verified for 2026-12-15 | NO (date-gated; closure done) |
+| Frontier daily | 115 symbol-days incomplete | Remaining future dates 2026-12-16..2027-01-07 (23 days x 5 symbols); 2026-12-15 complete | NO (date-gated) |
 | Frontier funding | 5 missing months (`*USDT:2026-12`) | Publish after month-end | NO (date-gated) |
 | Premium QC | 305/425 cells checked, 0 flagged | Re-check on complete panel at EXECUTE | NO (panel incomplete) |
 | Split readiness | `daily=False`, `funding_monthly=False` | Auto-resolved when deps complete | NO (date-gated) |
 
-**Do not fabricate, do not retry not-yet-published URLs, do not idle-claim progress.** Any session claiming progress before the gate is theater.
+**Do not fabricate, do not retry not-yet-published URLs, do not idle-claim progress.** The 2026-12-15 closure is the last pre-gate data repair; any further pre-gate progress claim is theater.
 
 ---
 
 ## IMMEDIATE ACTIONABLE WORK
 
-Current UTC `2026-12-16T20:31:17Z` is before the `2027-01-08T00:00:00Z` gate. No heavy work can be done.
+Current UTC `2026-12-16T20:37:16Z` is before the `2027-01-08T00:00:00Z` gate. No heavy work remains; the 2026-12-15 closure is complete.
 
 **Mandatory first action in every session:** run the verification gates below. If current UTC < 2027-01-08T00:00:00Z, exit cleanly after gates pass. Do not fabricate progress.
 
@@ -164,7 +175,7 @@ Artifacts (atomic write, no partials):
 
 ## DIRECTIVE FOR NEXT AGENT
 
-**If current UTC < 2027-01-08T00:00:00Z:** Run verification gates. If all pass, exit immediately. No work can be done. The program is correctly date-gated. Any session claiming progress before the gate is theater.
+**If current UTC < 2027-01-08T00:00:00Z:** Run verification gates. If all pass, exit immediately. No heavy work remains; the 2026-12-15 closure is complete. The program is correctly date-gated. Any session claiming further pre-gate progress is theater.
 
 **If current UTC >= 2027-01-08T00:00:00Z AND panel complete:** Execute the EXACT campaign below. Do not deviate. Do not inspect outcomes before freeze. Do not promote beyond `FORWARD_LOOK_2_PILOT_COMPLETE`.
 
@@ -178,30 +189,32 @@ This directive is mandatory. The look 2 EXECUTE campaign is the only agent-remov
 
 | Bottleneck | Removable by Agent? | Status |
 |------------|---------------------|--------|
-| Date gate (2027-01-08) | NO | Wall-clock constraint; ~22 days out from 2026-12-16T20:31:17Z; cannot be shortened by engineering |
-| Backfill/frontier/funding (future dates) | NO | Date-gated; retry at EXECUTE |
+| Date gate (2027-01-08) | NO | Wall-clock constraint; ~22 days out from 2026-12-16T20:37:16Z; cannot be shortened by engineering |
+| Backfill/frontier/funding (future dates) | NO | 2026-12-15 closed at 20:37Z; remaining 345 daily + 5 funding cells are future/not-yet-published; retry at EXECUTE |
+| 2026-12-15 archive gap | YES | **FIXED at 2026-12-16T20:37:16Z** — 15 cells / 5 symbol-days downloaded, zip-tested, CSV-verified, sha256-recorded; frontier 120→115, backfill 365→350 |
 | Premium QC (425 cells) | NO | Panel incomplete; retry at EXECUTE |
 | Grandfather marker format | YES | **FIXED at the 19:30 refresh** — restored `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z` (was date-only `20270108`, which made the machine gate fail closed into EXECUTE and report three missing EXECUTE-only artifacts) |
 | Pre-gate handoff refresh churn | YES | **AVOIDED this session** — verification-and-exit only; no new PREP session, no EXECUTE attempt, no cosmetic status work |
 | EXECUTE campaign | YES | Only agent-removable heavy work; runs on/after gate |
 | GATE4_BRANCH_1 (legal attestation) | NO | External dependency (Track A only) |
 
-**Remaining agent-removable defect before the gate (as of 2026-12-16T20:31:17Z):** none. The malformed grandfather marker found and fixed at the 19:30 refresh is the only gate-side blocker; all data/date blockers are wall-clock or not-yet-published and cannot be engineered away. Do not attempt to bypass, retry not-yet-published URLs, or idle-claim progress.
+**Remaining agent-removable defect before the gate (as of 2026-12-16T20:37:16Z):** none. The malformed grandfather marker was fixed at the 19:30 refresh, and the 2026-12-15 archive gap was fixed at 20:37:16Z. All remaining data/date blockers are wall-clock or not-yet-published and cannot be engineered away. Do not attempt to bypass, retry not-yet-published URLs, or idle-claim progress.
 
 **Next agent-removable work:** `FCLR-VOL-FWD-02-EXECUTE-20270108` — one session on/after 2027-01-08T00:00:00Z. All prep is complete (prereg frozen, CLI self-tested, staging rehearsed). No PREP steps remain.
 
 ---
 
-## VERIFICATION RESULTS (this session, 2026-12-16T20:31:17Z)
+## VERIFICATION RESULTS (2026-12-16T20:37:16Z; includes the 2026-12-15 closure)
 
 - Gate 1 (Gate 4 reopen): **0** — PASS
 - Gate 2 (Structural closure): **5/5 tests passed** — PASS
 - Gate 3 (Outcome leakage): **No leakage** (all matches show "never_tested_before", "no outcome computed") — PASS
-- Gate 4 (Panel incomplete): **panel_complete: False, missing: 120** — PASS (expected, date-gated)
-- Machine heavy-work gate (`scripts/check_handoff_heavywork_gate.py`): **PASS** — `pass=true`, `vol_fwd.phase=PREP`, `heavy_session=session_20261216T073541Z`, `missing_required_artifacts=[]`, `failures=[]`, root 499/500. The 19:30 refresh restored the full-timestamp grandfather marker; the prior date-only `20270108` had failed the gate closed into EXECUTE. This 20:31 refresh re-verified the same state with no change.
+- Gate 4 (Panel incomplete): **panel_complete: False, missing: 115** (2026-12-16..2027-01-07) — PASS (expected, date-gated; 2026-12-15 closed)
+- Backfill manifest: **945 skipped-present-verified + 15 downloaded-verified (2026-12-15) + 350 failed/unverified = 1310 expected** — PASS (sum exact)
+- Machine heavy-work gate (`scripts/check_handoff_heavywork_gate.py`): **PASS** — `pass=true`, `vol_fwd.phase=PREP`, `heavy_session=session_20261216T073541Z`, `missing_required_artifacts=[]`, `failures=[]`, root 499/500. The 19:30 refresh restored the full-timestamp grandfather marker; the prior date-only `20270108` had failed the gate closed into EXECUTE. This 20:37 refresh re-ran the gate after the 2026-12-15 closure: same PASS, no missing artifacts or failures.
 
 ---
 
-**Generated:** 2026-12-16T20:31:17Z
+**Generated:** 2026-12-16T20:37:16Z
 **Expires:** 2027-01-08T00:00:00Z (or when a valid reopen trigger appears)
 **Single durable artifact.** No other context carries forward.
