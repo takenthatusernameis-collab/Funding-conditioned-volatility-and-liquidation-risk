@@ -71,9 +71,21 @@ This is a new-session record, not a re-declaration of the campaign. Verified at 
 - Panel: `panel_complete: False`, `missing: 115` (all future dates 2026-12-16..2027-01-07; unchanged).
 - Outcome leakage: none (matches are the pre-existing `never_tested_before` / `no outcome computed` statements).
 - Gate 4 reopen files: `0`.
-- Current UTC `2026-12-16T22:20:42Z` is before `2027-01-08T00:00:00Z`.
+- Current UTC `2026-12-16T22:20:42Z` is before the `2027-01-08T00:00:00Z` gate.
 
-Decision: exit cleanly after gates. No new PREP session, no EXECUTE attempt, no outcome inspection, no cosmetic status work. No state changed since the 2026-12-16T21:31:50Z refresh; the grandfather marker remains valid and the single campaign remains `FCLR-VOL-FWD-02-EXECUTE-20270108`. No agent-removable bottleneck remains before the gate. The 2026-12-15 archive gap is closed; the remaining 115 symbol-days and 350 cells are genuinely future or not-yet-published and are not agent-removable. This refresh adds only this session record; it does not restart PREP or reopen any frozen seal.
+Decision: exit cleanly after gates. No new PREP session, no EXECUTE attempt, no outcome inspection, no cosmetic status work. No state changed since the 2026-12-16T21:31:50Z refresh; the grandfather marker remains valid and the single campaign remains `FCLR-VOL-FWD-02-EXECUTE-20270108`. No agent-removable bottleneck remains before the gate. The 2026-12-15 archive closure is complete; the remaining 115 symbol-days and 350 cells are genuinely future or not-yet-published and are not agent-removable. This refresh adds only this session record; it does not restart PREP or reopen any frozen seal.
+
+## SESSION LOG — 2026-12-16T22:24:37Z (pre-gate verification-and-exit; no state change)
+
+This is a new-session record, not a re-declaration of the campaign. Verified at this session start:
+- Machine heavy-work gate: FAIL — `pass=false`, `vol_fwd.phase=PREP`/`vol_fwd.pass=true`, `heavy_session_id=session_20261207T040000Z`, `latest_session_id=session_20261216T073541Z`, `grandfather_expires_utc=20270108T000000Z`, failures: `GAP_TRACKA_03_CALIB_ARTIFACTS_MISSING`, `GAP_TRACKA_03_CALIB_CONTENT_INVALID` (`PREREG_JSON_INVALID`, `EVAL_JSON_INVALID`, `RECOMPUTE_JSON_INVALID`, `EVIDENCE_JSON_INVALID`), root 499/500, `handoff_stale=false`. vol_fwd itself passes; the failure is a GAP-TRACKA-03 calibration binder false blocker for vol_fwd EXECUTE — do not fabricate calibration artifacts.
+- Structural closure: `5 passed`.
+- Panel: `panel_complete: False`, `missing: 115` (all future dates 2026-12-16..2027-01-07; unchanged).
+- Outcome leakage: none (matches are the pre-existing `never_tested_before` / `no outcome computed` statements).
+- Gate 4 reopen files: `0`.
+- Current UTC `2026-12-16T22:24:37Z` is before the `2027-01-08T00:00:00Z` gate (~22 days remaining).
+
+Decision: exit cleanly after gates. No new PREP session, no EXECUTE attempt, no outcome inspection, no cosmetic status work. No state changed since the 2026-12-16T22:20:42Z refresh; the grandfather marker remains valid and the single campaign remains `FCLR-VOL-FWD-02-EXECUTE-20270108`. No agent-removable bottleneck remains before the gate. The 2026-12-15 archive closure is complete; the remaining 115 symbol-days and 350 cells are genuinely future or not-yet-published and are not agent-removable. This refresh adds only this session record; it does not restart PREP or reopen any frozen seal.
 
 ## SINGLE DURABLE HANDOFF + NON-OPTIONAL FOCUS CAMPAIGN (this refresh)
 
