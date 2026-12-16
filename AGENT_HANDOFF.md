@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-16T10:42:55Z
+# AGENT HANDOFF — 2026-12-16T10:50:11Z
 ## Funding-conditioned-volatility-and-liquidation-risk — Next Session Initial Task
 
 This file is the **single durable artifact** for the next session. It **supersedes** all prior handoffs. Read only this file plus the frozen contracts `fclr_final_structural_closure_20261201T150911.json` and `research_state/session_20261216T073541Z/fclr_volfwd_prereg_20261216T073541Z.json`.
@@ -6,6 +6,7 @@ This file is the **single durable artifact** for the next session. It **supersed
 ---
 
 ### REPOSITORY PRIORITY (from name)
+
 **Track C (Forward Volatility)** — `FCLR-VOL-FWD-02` sequential forward look 2 is the only active track with a defined path to decision-grade evidence. Track A (liquidation risk) is **structurally blocked** (0/22 candidates admissible). Track B (funding/volatility) is **exhausted**.
 
 ---
@@ -38,9 +39,11 @@ These were verified at `session_20261216T073541Z`. Every incomplete cell is a **
 
 ---
 
-### IMMEDIATE ACTIONABLE WORK: NONE
+### IMMEDIATE ACTIONABLE WORK
 
-Current UTC `2026-12-16T10:42:55Z` is before the `2027-01-08T00:00:00Z` gate. No heavy work can be done. Exit cleanly after verification gates.
+Current UTC `2026-12-16T10:50:11Z` is before the `2027-01-08T00:00:00Z` gate. No heavy work can be done.
+
+**Mandatory first action in every session:** run the verification gates below. If current UTC < 2027-01-08T00:00:00Z, exit cleanly after gates pass. Do not fabricate progress.
 
 ---
 
@@ -85,9 +88,9 @@ Artifacts (atomic write, no partials):
 
 ### DIRECTIVE FOR NEXT AGENT
 
-**If current UTC < 2027-01-08:** Exit immediately after verification gates. No work can be done. The program is correctly date-gated. Any session claiming progress before the gate is theater.
+**If current UTC < 2027-01-08T00:00:00Z:** Run verification gates. If all pass, exit immediately. No work can be done. The program is correctly date-gated. Any session claiming progress before the gate is theater.
 
-**If current UTC ≥ 2027-01-08 AND panel complete:** Execute the EXACT campaign above. Do not deviate. Do not inspect outcomes before freeze. Do not promote beyond `FORWARD_LOOK_2_PILOT_COMPLETE`.
+**If current UTC ≥ 2027-01-08T00:00:00Z AND panel complete:** Execute the EXACT campaign above. Do not deviate. Do not inspect outcomes before freeze. Do not promote beyond `FORWARD_LOOK_2_PILOT_COMPLETE`.
 
 **If panel incomplete at gate:** Log the gap honestly, do not fabricate. Prereg requires `complete: true` at EXECUTE.
 
@@ -103,8 +106,10 @@ Artifacts (atomic write, no partials):
 | EXECUTE campaign | YES | Only agent-removable heavy work; runs on/after gate |
 | GATE4_BRANCH_1 (legal attestation) | NO | External dependency (Track A only) |
 
+No bottlenecks are agent-removable before the gate. The date gate is a wall-clock constraint that cannot be shortened by engineering. All future-date data dependencies resolve automatically at/after the gate.
+
 ---
 
-**Generated:** 2026-12-16T10:42:55Z
+**Generated:** 2026-12-16T10:50:11Z
 **Expires:** 2027-01-08T00:00:00Z (or when a valid reopen trigger appears)
 **Single durable artifact.** No other context carries forward.
