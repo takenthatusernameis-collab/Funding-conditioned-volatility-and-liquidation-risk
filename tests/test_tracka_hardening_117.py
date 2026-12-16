@@ -385,6 +385,10 @@ SCRIPT_REGISTRY = {
     "class": "raw_fetch_monitor_provenance",
     "reason": "probe_fclr012v_extend2.py: bounded fetch/probe/provenance utility (FCLR-012-V forward extension); no Track A liquidation outcome claim production."
   },
+  "prepare_volfwd_session.py": {
+    "class": "repo_maintenance_utility",
+    "reason": "prepare_volfwd_session.py: mechanical copy-forward preparer for FCLR-VOL-FWD-02 PREP sessions; deterministic session advance with pinned look-3 bindings, driver/audit rewiring, and route declaration (deliverable or downloads); stdlib only, no network, no outcome computation, no canonical eval/cross-track writes."
+  },
   "run_evaluation.py": {
     "class": "track_c_sealed_volatility",
     "reason": "Track C/FCLR volatility evaluation path (sealed); liquidation terms absent as claim target; no Track A guarded liquidation outcome reads."

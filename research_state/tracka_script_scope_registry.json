@@ -16,8 +16,15 @@
   "out_of_scope_historical_tracka_pilot",
   "unclassified_auxiliary"
  ],
- "changelog": [
-  {
+  "changelog": [
+    {
+      "action": "add",
+      "class": "repo_maintenance_utility",
+      "id": "prepare_volfwd_session_register_20261216",
+      "reason": "Register prepare_volfwd_session.py (repo_maintenance_utility): mechanical copy-forward preparer for FCLR-VOL-FWD-02 PREP sessions; deterministic session advance with pinned look-3 bindings, driver/audit rewiring, and route declaration; stdlib only, no network, no outcome computation, no canonical eval/cross-track writes.",
+      "script": "prepare_volfwd_session.py"
+    },
+    {
    "id": "fclr019_register",
    "summary": "register fclr019_gate4_evidence_bundle_index.py as track_c_or_aux_audit_utility read-only draft audit"
   },
@@ -202,7 +209,7 @@
  "description": "Canonical machine-readable script-scope registry for scripts/*.py. Drift check: scripts/*.py filenames must == registry keys; every entry has a valid class and reason; eval-summary writers cannot be unclassified_auxiliary; risk scripts assert explicit guard/scope. Reconciled with FCLR-NEXT-116 EXTENDED_CLASSIFICATION. Reconciled with FCLR-015 provenance probe addition. Reconciled with FCLR-018 prereg-readiness matrix addition. Reconciled with FCLR-NEXT-163 SCRIPT_REGISTRY sync (reconcile_inventory.py + build_fclr002_panel_local.py). Reconciled with FCLR-NEXT-164 Gate 4 v4 EXPLORATORY stabilized-comparison runner registration. Reconciled with FCLR-FUND-VOL-LIQ-REDTEAM-20261114T042139Z heavy-campaign script registration. Reconciled with FCLR-FWD-VOL-2025-DISJOINT registration (coverage audit, disjoint cross, cross gate, reconcile). Reconciled with FCLR-SHEK-SCALE registration (fclr_shek_scale.py) at 2026-11-15T07:03:18Z; registry now covers all 186 scripts/*.py (verify_fast_identify.py added 2026-11-15T08:28:26Z). Reconciled with FCLR-LIQ-COMBINED-PANEL registration (fclr_liq_combined_fetch_context.py, fclr_build_liq_combined_panel.py, fclr_liq_combined_prereg.py) at 2026-11-15T18:14:49Z; registry now covers all 190 scripts/*.py. Reconciled with FCLR-LIQ-COMBINED-PANEL eval registration (fclr_liq_combined_eval.py) at 2026-11-15T18:25:00Z; registry now covers all 191 scripts/*.py. Reconciled with FCLR-LIQ-XSEC-ORDERING registration (fclr_liq_combined_xsec_prereg.py, fclr_liq_combined_xsec_eval.py) at 2026-11-15T20:11:01Z; registry now covers all 193 scripts/*.py. Reconciled with FCLR-LIQ-XSEC-QLIKE registration (fclr_liq_combined_xsec_qlike_prereg.py, fclr_liq_combined_xsec_qlike_eval.py) at 2026-11-15T21:42:05Z; registry now covers all 195 scripts/*.py.",
  "generated": "20261119T175557Z",
  "registry_version": "1.5",
- "script_count": 202,
+  "script_count": 203,
  "scripts": {
   "_debug_abl.py": {
    "class": "unclassified_auxiliary",
@@ -773,8 +780,12 @@
    "reason": "probe_fclr012v_extend.py: bounded fetch/probe/provenance utility; no Track A liquidation outcome claim production."
   },
   "probe_fclr012v_extend2.py": {
-   "class": "raw_fetch_monitor_provenance",
-   "reason": "probe_fclr012v_extend2.py: bounded fetch/probe/provenance utility (FCLR-012-V forward extension); no Track A liquidation outcome claim production."
+    "class": "raw_fetch_monitor_provenance",
+    "reason": "probe_fclr012v_extend2.py: bounded fetch/probe/provenance utility (FCLR-012-V forward extension); no Track A liquidation outcome claim production."
+  },
+  "prepare_volfwd_session.py": {
+    "class": "repo_maintenance_utility",
+    "reason": "prepare_volfwd_session.py: mechanical copy-forward preparer for FCLR-VOL-FWD-02 PREP sessions; deterministic session advance with pinned look-3 bindings, driver/audit rewiring, and route declaration (deliverable or downloads); stdlib only, no network, no outcome computation, no canonical eval/cross-track writes."
   },
   "recompute_exp_robust_redo_power.py": {
    "class": "prereg_utility",
