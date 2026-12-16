@@ -1,7 +1,9 @@
-# AGENT HANDOFF — 2026-12-16T12:32:07Z
+# AGENT HANDOFF — 2026-12-16T13:00:55Z
 ## Funding-conditioned-volatility-and-liquidation-risk — Next Session Initial Task
 
 This file is the **single durable artifact** for the next session. It **supersedes** all prior handoffs. Read only this file plus the frozen contracts `fclr_final_structural_closure_20261201T150911.json` and `research_state/session_20261216T073541Z/fclr_volfwd_prereg_20261216T073541Z.json`.
+
+State re-verified at `2026-12-16T13:00:55Z`: working tree clean, no artifacts changed since `session_20261216T073541Z`. All freeze/SHA bindings intact. Trigger `FORWARD_LOOK2_PREP_ADVANCE23_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108` remains fired; prep verdict `PREP_ADVANCE23_COMPLETE_NO_OUTCOME_COMPUTED`.
 
 ---
 
@@ -9,7 +11,7 @@ This file is the **single durable artifact** for the next session. It **supersed
 
 **Repository name:** `Funding-conditioned-volatility-and-liquidation-risk`
 **Priority track:** Track C (Forward Volatility) — `FCLR-VOL-FWD-02` sequential forward look 2
-**Current UTC:** `2026-12-16T12:32:07Z`
+**Current UTC:** `2026-12-16T13:00:55Z`
 **Gate:** `2027-01-08T00:00:00Z` (panel_end + 7d maturity buffer for 168h horizon)
 **Status:** `PREP_COMPLETE_DATE_GATED` — prep complete, EXECUTE blocked by wall-clock gate only
 
@@ -58,7 +60,7 @@ These were verified at `session_20261216T073541Z`. Every incomplete cell is a **
 
 ### IMMEDIATE ACTIONABLE WORK
 
-Current UTC `2026-12-16T12:32:07Z` is before the `2027-01-08T00:00:00Z` gate. No heavy work can be done.
+Current UTC `2026-12-16T13:00:55Z` is before the `2027-01-08T00:00:00Z` gate. No heavy work can be done.
 
 **Mandatory first action in every session:** run the verification gates below. If current UTC < 2027-01-08T00:00:00Z, exit cleanly after gates pass. Do not fabricate progress.
 
@@ -119,7 +121,7 @@ This directive is mandatory. The EXECUTE campaign is the only agent-removable he
 
 | Bottleneck | Removable by Agent? | Status |
 |------------|---------------------|--------|
-| Date gate (2027-01-08) | NO | Wall-clock constraint; ~23 days out from 2026-12-16T12:32:07Z |
+| Date gate (2027-01-08) | NO | Wall-clock constraint; ~23 days out from 2026-12-16T13:00:55Z |
 | Backfill/frontier/funding (future dates) | NO | Date-gated; retry at EXECUTE |
 | Premium QC (425 cells) | NO | Panel incomplete; retry at EXECUTE |
 | EXECUTE campaign | YES | Only agent-removable heavy work; runs on/after gate |
@@ -140,6 +142,6 @@ This directive is mandatory. The EXECUTE campaign is the only agent-removable he
 
 ---
 
-**Generated:** 2026-12-16T12:32:07Z
+**Generated:** 2026-12-16T13:00:55Z
 **Expires:** 2027-01-08T00:00:00Z (or when a valid reopen trigger appears)
 **Single durable artifact.** No other context carries forward.
