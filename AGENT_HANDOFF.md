@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-16T21:22:06Z
+# AGENT HANDOFF — 2026-12-16T21:31:50Z
 ## Funding-conditioned-volatility-and-liquidation-risk — Next Session Initial Task
 
 This file is the **single durable artifact** for the next session. It **supersedes** all prior handoffs. Read only this file plus the frozen contracts `fclr_final_structural_closure_20261201T150911.json`, `research_state/session_20261216T073541Z/fclr_volfwd_prereg_20261216T073541Z.json`, and the GAP-TRACKA-03 closure artifacts `research_state/session_20261207T040000Z/fclr_gapt03_calib_eval_20261207T040000Z.json`, `..._prereg_20261207T040000Z.json`, `..._recompute_20261207T040000Z.json`, `..._evidence_audit_20261207T040000Z.json`, and `research_state/session_20261207T040000Z/trigger_check_20261207T040000Z.json`.
@@ -50,6 +50,18 @@ This is a new-session record, not a re-declaration of the campaign. Verified at 
 Correction to the prior handoff's Track A wording: `STRUCTURALLY_BLOCKED (0/22 candidates admissible)` describes the **source-acquisition** branch only, not the liquidation-risk half. The half is closed on the frozen ironflow_bulk panel by `FCLR-GAP-TRACKA-03` (hazard/time-to-event), which was terminally PROMOTED on discrimination (C-index 0.627062 -> 0.661896; +0.034834; +5.56% relative; bootstrap CI [+0.71%, +2.76%] excluding zero; Holm passes; 336 coins; 10 blocks; n=101,418) and whose calibration campaign `FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z` returned `DEPLOY_WITH_RECALIBRATION` (C2 log-loss/Brier/ECE degrade vs B1, so deploy only with a train-only recalibration layer). Recompute `all_checks_match=true` (10/10), evidence audit pass, trigger check non-empty. The sealed holdout 2026-05..2026-10 was never opened and must not be opened without a new outcome-blind prereg. No liquidation-risk heavy work remains.
 
 Decision: no heavy work before the gate. Do not re-run GAP-TRACKA-03, do not open the sealed holdout, and do not re-probe dead liquidation-source endpoints. The only agent-removable heavy work remains `FCLR-VOL-FWD-02-EXECUTE-20270108` on/after the gate, then queued look 3. This refresh corrects the Track A description and adds this session record; it does not restart PREP or reopen any frozen seal.
+
+## SESSION LOG — 2026-12-16T21:31:50Z (pre-gate verification-and-exit; no state change)
+
+This is a new-session record, not a re-declaration of the campaign. Verified at this session start:
+- Machine heavy-work gate: FAIL — `pass=false`, `vol_fwd.phase=PREP`/`vol_fwd.pass=true`, `heavy_session_id=session_20261207T040000Z`, `latest_session_id=session_20261216T073541Z`, `grandfather_expires_utc=20270108T000000Z`, failures: `GAP_TRACKA_03_CALIB_ARTIFACTS_MISSING`, `GAP_TRACKA_03_CALIB_CONTENT_INVALID` (`PREREG_JSON_INVALID`, `EVAL_JSON_INVALID`, `RECOMPUTE_JSON_INVALID`, `EVIDENCE_JSON_INVALID`), root 499/500, `handoff_stale=false`. The GAP-TRACKA-03 calibration artifacts exist only in `session_20261207T040000Z`; the latest vol_fwd PREP session lacks them. vol_fwd itself passes; this is a GAP-TRACKA-03 binder false blocker for vol_fwd EXECUTE.
+- Structural closure: `5 passed`.
+- Panel: `panel_complete: False`, `missing: 115` (all future dates 2026-12-16..2027-01-07; unchanged).
+- Outcome leakage: none (matches are the pre-existing `never_tested_before` / `no outcome computed` statements).
+- Gate 4 reopen files: `0`.
+- Current UTC `2026-12-16T21:31:50Z` is before `2027-01-08T00:00:00Z`.
+
+Decision: exit cleanly after gates. No new PREP session, no EXECUTE attempt, no outcome inspection, no cosmetic status work. No state changed since the 2026-12-16T21:22:06Z refresh; the grandfather marker remains valid and the single campaign remains `FCLR-VOL-FWD-02-EXECUTE-20270108`. No agent-removable bottleneck remains before the gate. This refresh adds only this session record; it does not restart PREP or reopen any frozen seal.
 
 ## SINGLE DURABLE HANDOFF + NON-OPTIONAL FOCUS CAMPAIGN (this refresh)
 
@@ -234,6 +246,6 @@ This directive is mandatory. The look 2 EXECUTE campaign is the only agent-remov
 
 ---
 
-**Generated:** 2026-12-16T21:22:06Z (supersedes the 2026-12-16T20:37:16Z refresh)
+**Generated:** 2026-12-16T21:31:50Z (supersedes the 2026-12-16T21:22:06Z refresh)
 **Expires:** 2027-01-08T00:00:00Z (or when a valid reopen trigger appears)
 **Single durable artifact.** No other context carries forward.
