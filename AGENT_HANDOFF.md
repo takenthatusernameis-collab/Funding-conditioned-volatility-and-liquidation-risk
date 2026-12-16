@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-16T10:52:16Z
+# AGENT HANDOFF — 2026-12-16T11:31:55Z
 ## Funding-conditioned-volatility-and-liquidation-risk — Next Session Initial Task
 
 This file is the **single durable artifact** for the next session. It **supersedes** all prior handoffs. Read only this file plus the frozen contracts `fclr_final_structural_closure_20261201T150911.json` and `research_state/session_20261216T073541Z/fclr_volfwd_prereg_20261216T073541Z.json`.
@@ -41,7 +41,7 @@ These were verified at `session_20261216T073541Z`. Every incomplete cell is a **
 
 ### IMMEDIATE ACTIONABLE WORK
 
-Current UTC `2026-12-16T10:52:16Z` is before the `2027-01-08T00:00:00Z` gate. No heavy work can be done.
+Current UTC `2026-12-16T11:31:55Z` is before the `2027-01-08T00:00:00Z` gate. No heavy work can be done.
 
 **Mandatory first action in every session:** run the verification gates below. If current UTC < 2027-01-08T00:00:00Z, exit cleanly after gates pass. Do not fabricate progress.
 
@@ -110,6 +110,15 @@ No bottlenecks are agent-removable before the gate. The date gate is a wall-cloc
 
 ---
 
-**Generated:** 2026-12-16T10:52:16Z
+### VERIFICATION RESULTS (this session)
+
+- Gate 1 (Gate 4 reopen): **0** — PASS
+- Gate 2 (Structural closure): **5/5 tests passed** — PASS
+- Gate 3 (Outcome leakage): **No leakage** (all matches show "never_tested_before", "no outcome computed") — PASS
+- Gate 4 (Panel incomplete): **panel_complete: False, missing: 120** — PASS (expected, date-gated)
+
+---
+
+**Generated:** 2026-12-16T11:31:55Z
 **Expires:** 2027-01-08T00:00:00Z (or when a valid reopen trigger appears)
 **Single durable artifact.** No other context carries forward.
