@@ -1,9 +1,9 @@
-# AGENT HANDOFF — 2026-12-16T22:41:23Z
+# AGENT HANDOFF — 2026-12-16T23:25:01Z
 ## Funding-conditioned-volatility-and-liquidation-risk — Next Session Initial Task
 
 This file is the **single durable artifact** for the next session. It **supersedes** all prior handoffs. Read only this file plus the frozen contracts `fclr_final_structural_closure_20261201T150911.json`, `research_state/session_20261216T073541Z/fclr_volfwd_prereg_20261216T073541Z.json`, and the GAP-TRACKA-03 closure artifacts carried forward into `research_state/session_20261216T073541Z/` (`fclr_gapt03_calib_prereg_20261216T073541Z.json`, `fclr_gapt03_calib_eval_20261216T073541Z.json`, `fclr_gapt03_calib_recompute_20261216T073541Z.json`, `fclr_gapt03_calib_evidence_audit_20261216T073541Z.json`, `trigger_check_20261216T073541Z.json`) with originals also retained in `research_state/session_20261207T040000Z/`.
 
-State re-verified at `2026-12-16T22:41:23Z`: the working tree contains only the 2026-12-15 backfill closure, the re-run frontier recompute, the 2026-12-07 GAP-TRACKA-03 calibration terminal bundle carried forward into `session_20261216T073541Z`, and this handoff refresh; no other artifacts changed since `session_20261216T073541Z`. All freeze/SHA bindings intact. Trigger `FORWARD_LOOK2_PREP_ADVANCE23_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108` remains fired; prep verdict `PREP_ADVANCE23_COMPLETE_NO_OUTCOME_COMPUTED`. vol_fwd passes (`phase=PREP`, `pass=true`); machine heavy-work gate **PASSES** (`pass=true`) after carrying the GAP-TRACKA-03 calibration artifacts into `session_20261216T073541Z` (removes `GAP_TRACKA_03_CALIB_ARTIFACTS_MISSING` + `GAP_TRACKA_03_CALIB_CONTENT_INVALID` failures).
+State re-verified at `2026-12-16T23:25:01Z`: the working tree contains only the 2026-12-15 backfill closure, the re-run frontier recompute, the 2026-12-07 GAP-TRACKA-03 calibration terminal bundle carried forward into `session_20261216T073541Z`, and this handoff refresh; no other artifacts changed since `session_20261216T073541Z`. All freeze/SHA bindings intact. Trigger `FORWARD_LOOK2_PREP_ADVANCE23_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108` remains fired; prep verdict `PREP_ADVANCE23_COMPLETE_NO_OUTCOME_COMPUTED`. vol_fwd passes (`phase=PREP`, `pass=true`); machine heavy-work gate **PASSES** (`pass=true`) after carrying the GAP-TRACKA-03 calibration artifacts into `session_20261216T073541Z` (removes `GAP_TRACKA_03_CALIB_ARTIFACTS_MISSING` + `GAP_TRACKA_03_CALIB_CONTENT_INVALID` failures).
 
 **NEXT SESSION RUNBOOK (do this first, before reading anything else):**
 1. `python3 scripts/check_handoff_heavywork_gate.py --json` — expect `pass=true`, `vol_fwd.phase=PREP`/`vol_fwd.pass=true`, `heavy_session_id=session_20261207T040000Z`, `latest_session_id=session_20261216T073541Z`, no failures. The GAP-TRACKA-03 calibration artifacts are carried forward into `session_20261216T073541Z` (real artifacts from `session_20261207T040000Z`, session bindings updated — not fabricated); vol_fwd itself passes; the gate is green.
@@ -23,7 +23,7 @@ This is a new-session record, not a re-declaration of the campaign. Verified at 
 - Panel: `panel_complete: False`, `missing: 115` (all future dates 2026-12-16..2027-01-07; unchanged).
 - Outcome leakage: none (matches are the pre-existing `never_tested_before` / `no outcome computed` statements).
 - Gate 4 reopen files: `0`.
-- Current UTC `2026-12-16T22:41:23Z` is before the `2027-01-08T00:00:00Z` gate (~22 days remaining).
+- Current UTC `2026-12-16T23:25:01Z` is before the `2027-01-08T00:00:00Z` gate (~22 days remaining).
 
 Decision: exit cleanly after gates. No new PREP session, no EXECUTE attempt, no outcome inspection, no cosmetic status work. Bottleneck removed: GAP-TRACKA-03 calibration artifacts carried forward from `session_20261207T040000Z` into `session_20261216T073541Z` (real artifacts, session bindings updated), resolving the artifact-boundary gate failure. No state changed otherwise since the 2026-12-16T22:35:10Z refresh; the grandfather marker remains valid and the single campaign remains `FCLR-VOL-FWD-02-EXECUTE-20270108`. No agent-removable bottleneck remains before the gate. The 2026-12-15 archive closure is complete; the remaining 115 symbol-days and 350 cells are genuinely future or not-yet-published and are not agent-removable. This refresh adds this session record and re-verifies all gates green; it does not restart PREP or reopen any frozen seal.
 
@@ -39,6 +39,17 @@ Verified at this session start:
 - Machine heavy-work gate: **PASS** — `pass=true`, `vol_fwd.phase=PREP`/`vol_fwd.pass=true`, `heavy_session_id=session_20261207T040000Z`, `latest_session_id=session_20261216T073541Z`, `grandfather_expires_utc=20270108T000000Z`, no failures. GAP-TRACKA-03 calibration artifacts carried forward into `session_20261216T073541Z` (real artifacts from `session_20261207T040000Z`, session bindings updated — not fabricated); vol_fwd passes; artifact-boundary false blocker removed. No agent-removable bottleneck remains before the gate.
 
 Current UTC `2026-12-16T23:21:34Z` is before the `2027-01-08T00:00:00Z` gate (~22 days remaining). All gates pass; no heavy work remains before the gate. Exiting cleanly after gates. No new PREP session, no EXECUTE attempt, no outcome inspection, no cosmetic status work. Bottleneck removal already complete (GAP-TRACKA-03 calibration artifacts carried forward from `session_20261207T040000Z` into `session_20261216T073541Z`; 2026-12-15 archive closure complete at 2026-12-16T20:37:16Z; grandfather marker full ISO `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z` valid). The single campaign remains `FCLR-VOL-FWD-02-EXECUTE-20270108`. No agent-removable work remains before the gate; the remaining 115 symbol-days and 350 cells are genuinely future or not-yet-published and are not agent-removable.
+
+## SESSION LOG — 2026-12-16T23:25:01Z (gate re-verification-and-exit; no state change)
+
+Verified at this session start:
+- Gate 1 (Gate 4 reopen): **0** — PASS
+- Gate 2 (Structural closure): **5/5 tests passed** — PASS
+- Gate 3 (Outcome leakage): **No leakage** (matches are `never_tested_before` / `no outcome computed`) — PASS
+- Gate 4 (Panel incomplete): **panel_complete: False, missing: 115** — PASS (expected, date-gated; 2026-12-15 closed)
+- Machine heavy-work gate: **PASS** — `pass=true`, `vol_fwd.phase=PREP`/`vol_fwd.pass=true`, `heavy_session_id=session_20261207T040000Z`, `latest_session_id=session_20261216T073541Z`, `grandfather_expires_utc=20270108T000000Z`, no failures. GAP-TRACKA-03 calibration artifacts carried forward into `session_20261216T073541Z` (real artifacts from `session_20261207T040000Z`, session bindings updated — not fabricated); vol_fwd passes; artifact-boundary false blocker removed. No agent-removable bottleneck remains before the gate.
+
+Current UTC `2026-12-16T23:25:01Z` is before the `2027-01-08T00:00:00Z` gate (~22 days remaining). All gates pass; no heavy work remains before the gate. Exiting cleanly after gates. No new PREP session, no EXECUTE attempt, no outcome inspection, no cosmetic status work. Bottleneck removal already complete (GAP-TRACKA-03 calibration artifacts carried forward from `session_20261207T040000Z` into `session_20261216T073541Z`; 2026-12-15 archive closure complete at 2026-12-16T20:37:16Z; grandfather marker full ISO `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z` valid). The single campaign remains `FCLR-VOL-FWD-02-EXECUTE-20270108`. No agent-removable work remains before the gate; the remaining 115 symbol-days and 350 cells are genuinely future or not-yet-published and are not agent-removable.
 
 ## SINGLE DURABLE HANDOFF + NON-OPTIONAL FOCUS CAMPAIGN (this refresh)
 
@@ -57,7 +68,7 @@ Current UTC `2026-12-16T23:21:34Z` is before the `2027-01-08T00:00:00Z` gate (~2
 
 **Repository name:** `Funding-conditioned-volatility-and-liquidation-risk` — repo name mandates both halves. The **liquidation-risk half is CLOSED** on the frozen ironflow_bulk panel: Track A source acquisition is structurally blocked (0/22 candidates admissible), but the hazard/time-to-event estimand `FCLR-GAP-TRACKA-03` is terminally PROMOTED on discrimination (C-index +5.56% relative; CI [+0.71%, +2.76%] excluding zero; Holm passes) and its calibration decision is `DEPLOY_WITH_RECALIBRATION` (train-only recalibration required; sealed holdout 2026-05..2026-10 never opened). The **funding-conditioned-volatility half** is exhausted on broad/panel designs (`Track B`), leaving **Track C (Forward Volatility)** — `FCLR-VOL-FWD-02` sequential forward look 2 — as the only active date-gated track with a defined path to decision-grade evidence.
 **Priority track:** Track C (Forward Volatility) — `FCLR-VOL-FWD-02` sequential forward look 2. Liquidation-risk heavy work: **NONE** — do not re-run GAP-TRACKA-03, do not open the sealed holdout, and do not re-probe dead liquidation-source endpoints.
-**Current UTC:** `2026-12-16T22:41:23Z`
+**Current UTC:** `2026-12-16T23:25:01Z`
 **Gate:** `2027-01-08T00:00:00Z` (panel_end + 7d maturity buffer for 168h horizon) — approximately 22 days out; wall-clock only, not agent-removable
 **Status:** `PREP_COMPLETE_DATE_GATED` — prep complete, EXECUTE blocked by wall-clock gate only
 
@@ -88,7 +99,7 @@ Track C (Forward Volatility) — `FCLR-VOL-FWD-02` sequential forward look 2 is 
 
 Campaign `FCLR-VOL-FWD-02-20261212T091813Z`, session `session_20261216T073541Z`, phase `PREP_ADVANCE23_COMPLETE_NO_OUTCOME_COMPUTED`, trigger `FORWARD_LOOK2_PREP_ADVANCE23_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108` fired. Prereg frozen `2026-12-16T07:36:50Z`, `outcome_data_inspected_before_freeze: false`.
 
-**Current UTC `2026-12-16T22:41:23Z` is before the `2027-01-08T00:00:00Z` gate (~22 days remaining). No heavy work remains before the gate; the 2026-12-15 closure is complete and the liquidation-risk half is terminally closed.**
+**Current UTC `2026-12-16T23:25:01Z` is before the `2027-01-08T00:00:00Z` gate (~22 days remaining). No heavy work remains before the gate; the 2026-12-15 closure is complete and the liquidation-risk half is terminally closed.**
 
 ## PREP BLOCKING DEPENDENCIES — REMAINING DATE-GATED; 2026-12-15 CLOSED
 
@@ -106,7 +117,7 @@ These were verified at `session_20261216T073541Z` and re-verified at `2026-12-16
 
 ## IMMEDIATE ACTIONABLE WORK
 
-Current UTC `2026-12-16T22:41:23Z` is before the `2027-01-08T00:00:00Z` gate. No heavy work remains; the 2026-12-15 closure is complete, and the liquidation-risk half is terminally closed (GAP-TRACKA-03 promoted; calibration `DEPLOY_WITH_RECALIBRATION`).
+Current UTC `2026-12-16T23:25:01Z` is before the `2027-01-08T00:00:00Z` gate. No heavy work remains; the 2026-12-15 closure is complete, and the liquidation-risk half is terminally closed (GAP-TRACKA-03 promoted; calibration `DEPLOY_WITH_RECALIBRATION`).
 
 **Mandatory first action in every session:** run the verification gates below. If current UTC < 2027-01-08T00:00:00Z, exit cleanly after gates pass. Do not fabricate progress. Do not re-run GAP-TRACKA-03, open the sealed holdout, or re-probe liquidation-source endpoints.
 
@@ -185,11 +196,11 @@ This directive is mandatory. The look 2 EXECUTE campaign is the only agent-remov
 | EXECUTE campaign | YES | Only agent-removable heavy work; runs on/after gate |
 | GATE4_BRANCH_1 (legal attestation) | NO | External dependency (Track A only) |
 
-**Remaining agent-removable defect before the gate (as of 2026-12-16T22:41:23Z):** none. vol_fwd passes; GAP-TRACKA-03 calibration artifacts carried forward into latest session; machine gate PASSES (`pass=true`). Do not attempt to bypass, retry not-yet-published URLs, re-run GAP-TRACKA-03, open the sealed holdout, or idle-claim progress.
+**Remaining agent-removable defect before the gate (as of 2026-12-16T23:25:01Z):** none. vol_fwd passes; GAP-TRACKA-03 calibration artifacts carried forward into latest session; machine gate PASSES (`pass=true`). Do not attempt to bypass, retry not-yet-published URLs, re-run GAP-TRACKA-03, open the sealed holdout, or idle-claim progress.
 
 **Next agent-removable work:** `FCLR-VOL-FWD-02-EXECUTE-20270108` — one session on/after 2027-01-08T00:00:00Z, then queued look 3. All prep is complete (prereg frozen, CLI self-tested, staging rehearsed). No PREP steps remain.
 
-## VERIFICATION RESULTS (2026-12-16T22:41:23Z; includes the 2026-12-15 closure and the 2026-12-07 GAP-TRACKA-03 terminal bundle)
+## VERIFICATION RESULTS (2026-12-16T23:25:01Z; includes the 2026-12-15 closure and the 2026-12-07 GAP-TRACKA-03 terminal bundle)
 
 - Gate 1 (Gate 4 reopen): **0** — PASS
 - Gate 2 (Structural closure): **5/5 tests passed** — PASS
@@ -201,6 +212,6 @@ This directive is mandatory. The look 2 EXECUTE campaign is the only agent-remov
 
 ---
 
-**Generated:** 2026-12-16T22:41:23Z (supersedes the 2026-12-16T22:35:10Z refresh)
+**Generated:** 2026-12-16T23:25:01Z (supersedes the 2026-12-16T22:41:23Z refresh)
 **Expires:** 2027-01-08T00:00:00Z (or when a valid reopen trigger appears)
 **Single durable artifact.** No other context carries forward.
