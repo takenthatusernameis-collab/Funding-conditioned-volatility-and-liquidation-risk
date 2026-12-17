@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-17T01:19:34Z
+# AGENT HANDOFF — 2026-12-17T01:26:34Z
 ## Funding-conditioned-volatility-and-liquidation-risk — Next Session Initial Task
 
 ## INITIAL TASK AT A GLANCE — 2026-12-17T01:19:34Z
@@ -36,6 +36,18 @@ Verified at this session start:
 - Bottleneck re-check: `2026-12-16` Binance daily archives still HTTP 404 at `2026-12-17T01:19:34Z` (15 cells / 5 symbol-days remain not-yet-published; not agent-removable). Queued look 3 prereg sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345` still matches; execute driver and staging self-tests still `all_checks_match=true`. No new agent-removable defect.
 
 Current UTC `2026-12-17T01:19:34Z` is before the `2027-01-08T00:00:00Z` gate (~21 days remaining). All gates pass; no heavy work remains before the gate. Exiting cleanly after gates. No new PREP session, no EXECUTE attempt, no outcome inspection, no cosmetic status work. Bottleneck removal already complete; the remaining 115 symbol-days and 350 cells are genuinely future or not-yet-published and are not agent-removable. The single campaign remains `FCLR-VOL-FWD-02-EXECUTE-20270108`.
+
+## SESSION LOG — 2026-12-17T01:26:34Z (gate re-verification-and-exit; no state change; bottleneck re-check negative)
+
+Verified at this session start:
+- Gate 1 (Gate 4 reopen): **0** — PASS
+- Gate 2 (Structural closure): **5/5 tests passed** — PASS
+- Gate 3 (Outcome leakage): **No leakage** (matches are `never_tested_before` / `no outcome computed`) — PASS
+- Gate 4 (Panel incomplete): **panel_complete: False, missing: 115** — PASS (expected, date-gated; remaining dates 2026-12-16..2027-01-07 only)
+- Machine heavy-work gate: **PASS** — `pass=true`, `vol_fwd.phase=PREP`/`vol_fwd.pass=true`, `heavy_session_id=session_20261207T040000Z`, `latest_session_id=session_20261216T073541Z`, `grandfather_expires_utc=20270108T000000Z`, `handoff_stale=false`, no failures. GAP-TRACKA-03 calibration artifacts carried forward from `session_20261207T040000Z` into `session_20261216T073541Z`; vol_fwd PASS, gap_tracka_03_calib PASS, overall gate PASS.
+- Bottleneck re-check: `2026-12-16` Binance daily archives still HTTP 404 at `2026-12-17T01:26:34Z` (15 cells / 5 symbol-days remain not-yet-published; not agent-removable). Queued look 3 prereg sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345` still matches; execute driver and staging self-tests still `all_checks_match=true`. No new agent-removable defect.
+
+Current UTC `2026-12-17T01:26:34Z` is before the `2027-01-08T00:00:00Z` gate (~21 days remaining). All gates pass; no heavy work remains before the gate. Exiting cleanly after gates. No new PREP session, no EXECUTE attempt, no outcome inspection, no cosmetic status work. Bottleneck removal already complete; the remaining 115 symbol-days and 350 cells are genuinely future or not-yet-published and are not agent-removable. The single campaign remains `FCLR-VOL-FWD-02-EXECUTE-20270108`.
 
 ## SESSION LOG — 2026-12-17T00:32:46Z (gate re-verification-and-exit; no state change; bottleneck re-check negative)
 
@@ -121,7 +133,7 @@ Current UTC `2026-12-16T23:34:12Z` is before the `2027-01-08T00:00:00Z` gate (~2
 
 **Repository name:** `Funding-conditioned-volatility-and-liquidation-risk` — repo name mandates both halves. The **liquidation-risk half is CLOSED** on the frozen ironflow_bulk panel: Track A source acquisition is structurally blocked (0/22 candidates admissible), but the hazard/time-to-event estimand `FCLR-GAP-TRACKA-03` is terminally PROMOTED on discrimination (C-index +5.56% relative; CI [+0.71%, +2.76%] excluding zero; Holm passes) and its calibration decision is `DEPLOY_WITH_RECALIBRATION` (train-only recalibration required; sealed holdout 2026-05..2026-10 never opened). The **funding-conditioned-volatility half** is exhausted on broad/panel designs (`Track B`), leaving **Track C (Forward Volatility)** — `FCLR-VOL-FWD-02` sequential forward look 2 — as the only active date-gated track with a defined path to decision-grade evidence.
 **Priority track:** Track C (Forward Volatility) — `FCLR-VOL-FWD-02` sequential forward look 2. Liquidation-risk heavy work: **NONE** — do not re-run GAP-TRACKA-03, do not open the sealed holdout, and do not re-probe dead liquidation-source endpoints.
-**Current UTC:** `2026-12-17T01:19:34Z`
+**Current UTC:** `2026-12-17T01:26:34Z`
 **Gate:** `2027-01-08T00:00:00Z` (panel_end + 7d maturity buffer for 168h horizon) — approximately 21 days out; wall-clock only, not agent-removable
 **Status:** `PREP_COMPLETE_DATE_GATED` — prep complete, EXECUTE blocked by wall-clock gate only
 
@@ -152,7 +164,7 @@ Track C (Forward Volatility) — `FCLR-VOL-FWD-02` sequential forward look 2 is 
 
 Campaign `FCLR-VOL-FWD-02-20261212T091813Z`, session `session_20261216T073541Z`, phase `PREP_ADVANCE23_COMPLETE_NO_OUTCOME_COMPUTED`, trigger `FORWARD_LOOK2_PREP_ADVANCE23_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108` fired. Prereg frozen `2026-12-16T07:36:50Z`, `outcome_data_inspected_before_freeze: false`.
 
-**Current UTC `2026-12-17T01:19:34Z` is before the `2027-01-08T00:00:00Z` gate (~21 days remaining). No heavy work remains before the gate; the 2026-12-15 closure is complete and the liquidation-risk half is terminally closed.**
+**Current UTC `2026-12-17T01:26:34Z` is before the `2027-01-08T00:00:00Z` gate (~21 days remaining). No heavy work remains before the gate; the 2026-12-15 closure is complete and the liquidation-risk half is terminally closed.**
 
 ## PREP BLOCKING DEPENDENCIES — REMAINING DATE-GATED; 2026-12-15 CLOSED
 
@@ -264,6 +276,6 @@ This directive is mandatory. The look 2 EXECUTE campaign is the only agent-remov
 - GAP-TRACKA-03 liquidation-risk closure (not re-run, read-only verification): `FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z` verdict `DEPLOY_WITH_RECALIBRATION`; parent `FCLR-GAP-TRACKA-03` terminally PROMOTED on discrimination (C-index +5.56% relative, CI [+0.71%, +2.76%] excluding zero, Holm passes); recompute `all_checks_match=true` (10/10), evidence audit pass, trigger check non-empty; sealed holdout 2026-05..2026-10 never opened.
 
 ---
-**Generated:** 2026-12-17T01:19:34Z (supersedes the 2026-12-17T00:32:46Z refresh)
+**Generated:** 2026-12-17T01:26:34Z (supersedes the 2026-12-17T01:19:34Z refresh)
 **Expires:** 2027-01-08T00:00:00Z (or when a valid reopen trigger appears)
 **Single durable artifact.** No other context carries forward.
