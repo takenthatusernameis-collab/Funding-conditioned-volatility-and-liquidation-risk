@@ -144,7 +144,7 @@ Not done in this refresh, deliberately: no patch to the frozen advance-9 session
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **SESSION START — 2026-12-17T14:23:02Z (current UTC; EXECUTE gate opens 2027-01-08T00:00:00Z; grandfather expires 2026-12-21T00:00:00Z)**
+> **SESSION START — 2026-12-17T14:26:25Z (current UTC; EXECUTE gate opens 2027-01-08T00:00:00Z; grandfather expires 2026-12-21T00:00:00Z)**
 >
 > **TASK (inferred from repo priority: Funding-conditioned-volatility-and-liquidation-risk; lead pillar = funding-conditioned volatility):** complete FCLR-VOL-FWD-02 forward look 2 (2026-12 block, k=2, α₂=0.05/6=0.008333...) — the ONLY unfinished, admissible, never-scored cell in the program. Do not re-score any consumed window; do not compute any December outcome before the EXECUTE prereg freeze; do not evaluate a truncated December block. **Right now that means a real PREP-advance-25 session, not a handoff refresh.**
 >
