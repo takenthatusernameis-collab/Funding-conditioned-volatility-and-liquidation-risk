@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-17T11:40:25Z
+# AGENT HANDOFF — 2026-12-17T11:46:11Z
 ## FCLR-VOL-FWD-02 FORWARD LOOK 2 EXECUTE — THE ONLY REMAINING HEAVY WORK
 
 **REPOSITORY**: `Funding-conditioned-volatility-and-liquidation-risk`
@@ -28,13 +28,13 @@ Do NOT declare campaign exhaustion. Do NOT search for new 3-block designs. The f
 | `fclr_next_campaign_gate.py` | **PASS** | 12/12 (LIQ-010-CONFIRM, EXP-ROBUST-REDO, FWD-VOL-2025-CROSS) |
 | `check_handoff_heavywork_gate.py` | **PASS** | vol_fwd two-phase binder (PREP✓, EXECUTE gated 2027-01-08) |
 
-**PREP PHASES COMPLETE** (session_20261212T110244Z → session_20261215T013443Z):
+**PREP PHASES COMPLETE** (session_20261212T110244Z → session_20261217T091916Z):
 - PREP (session_20261212T110244Z): 1310 expected cells, 840 verified + 60 downloaded (Dec-08..11), 410 future 404
-- PREP-advance through PREP-advance-13: remainder-only probes, 930 sha-verified, 380 remainder (Dec-14/15 + funding-2026-12 404)
+- PREP-advance through PREP-advance-23: remainder-only probes, sha-verified, Dec-14/15 + funding-2026-12 404
 - **PREP-advance-9 (session_20261214T080559Z)**: **LOOK-3 PREREG FROZEN** in sidecar `fclr_volfwd_look3_prereg_20261214T080559Z.json` (sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`) — **MUST NOT BE RE-FROZEN**; EXECUTE binds it
 - Driver self-test: **39/39** (incl. 4 staging-CLI rehearsal checks + funding-split readiness + premium repair + look-3 scaffold + generic prereg-chain preservation)
 - Staging helper: **12/12** (incl. 3 CLI in-place checks)
-- Gate anti-churn baseline: **ratcheted to advance-18** (driver 39, staging 12)
+- Gate anti-churn baseline: **ratcheted to advance-23** (`session_20261216T073541Z`, driver 44 checks incl. `vol_forward_panel_report_sha_match`, staging 12 checks) — per `scripts/check_handoff_heavywork_gate.py` constants `VOL_FWD_ANTI_CHURN_BASELINE_SESSION` / `VOL_FWD_BASELINE_DRIVER_CHECKS` / `VOL_FWD_BASELINE_STAGING_CHECKS`
 - Section 2C hardening backlog: items 9–17 remain (items 1–8 landed advances 11–14)
 
 ---
@@ -99,9 +99,14 @@ python3 session_<UTC>/fclr_volfwd_execute_driver_<UTC>.py --execute
 
 ### ⏰ IF TIME GATE NOT YET PASSED (BEFORE 2027-01-08)
 
-**Do NOT attempt EXECUTE** — driver `--preflight` will refuse with `frontier_complete=false`.
+**Bottleneck**: EXECUTE is time-gated until **2027-01-08** (fundingRate-2026-12 monthly published + 168h secondary maturity). Current UTC is **2026-12-17T11:46:11Z** — the gate has NOT passed. Driver `--preflight` will refuse with `frontier_complete=false`. **Do NOT attempt EXECUTE.**
 
-**Permitted activity**: Run `prepare_volfwd_session.py` to stage the EXECUTE session directory (it validates the time gate and refuses if early). Then wait. The campaign is **PREP_COMPLETE_EXECUTE_PENDING** — no further PREP work exists.
+**Permitted activity while gated**:
+1. Stage the EXECUTE session directory with `scripts/prepare_volfwd_session.py` (zero-download section-2C deliverable route, `--deliverable-check` + `--deliverable-staging-check` + `--deliverable-description`, from the latest PREP template `session_20261217T091916Z`). The helper rewires the audit trigger/prose fail-closed; it invents no rehearsal code.
+2. Land the declared section-2C check implementation in the copied driver/staging `.py` before its self-test.
+3. Wait. The campaign is **PREP_COMPLETE_EXECUTE_PENDING** — no further PREP work exists. No downloads, no re-probes of dead endpoints, no new campaign designs.
+
+**Root churn cap**: 499/500 (`research_state/*.md|*.json`). One slot left. Do NOT write root-level files — use `session_<UTC>/` only.
 
 ---
 
@@ -136,11 +141,11 @@ Before reporting progress, the next session MUST verify:
 
 **INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION**: This file IS the initial task message. The next session MUST read this file first, run the three verification gates, then execute the FCLR-VOL-FWD-02 EXECUTE mission.
 
-**LATEST SESSION NAMED IN HANDOFF**: session_20261217T091916Z (PREP session — vol_fwd backfill manifest, frontier recompute, prereg, premium check, execute driver + checks, staging check, evidence audit; NO fclr_volfwd_eval_* outcome artifacts — EXECUTE still time-gated until 2027-01-08)
+**LATEST SESSION NAMED IN HANDOFF**: session_20261217T091916Z (PREP session — vol_fwd backfill manifest, frontier recompute, prereg, premium check, execute driver + checks, staging check, evidence audit, trigger check; NO fclr_volfwd_eval_* outcome artifacts — EXECUTE still time-gated until 2027-01-08)
 
 **VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z** — grandfather window for PREP phase ends 2027-01-08 (fundingRate-2026-12 monthly + 168h maturity); post-expiry sessions owe full EXECUTE artifact set
 
 **VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z** — anti-churn baseline (driver 39, staging 12, advance-18) grandfathered until EXECUTE phase
 
-**TIMESTAMP**: 2026-12-17T11:40:25Z
+**TIMESTAMP**: 2026-12-17T11:46:11Z
 **NEXT SESSION MUST BEGIN WITH**: Reading this file, running the three gates above, then executing the mission.
