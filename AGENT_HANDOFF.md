@@ -1,6 +1,6 @@
 # AGENT HANDOFF — Funding-conditioned Volatility and Liquidation Risk
-**Generated (UTC):** 2026-12-17T11:22:20Z
-**Session context:** The latest completed heavy session is `session_20261217T091916Z` (PREP-advance-23 equivalent, all §2C readiness items 1-6 complete with 20+ new tested deliverables). Prior handoff archived at `handoff_archive/AGENT_HANDOFF_20261214T090143Z.md`.
+**Generated (UTC):** 2026-12-17T11:31:23Z
+**Session context:** The latest completed heavy session is `session_20261217T091916Z` (PREP-advance-23 equivalent, all §2C readiness items 1-6 complete with 20+ new tested deliverables). Prior handoff archived at `handoff_archive/AGENT_HANDOFF_20261214T090143Z.md`. Gate `scripts/check_handoff_heavywork_gate.py` PASS; `scripts/next_campaign_status.py --json` vol_fwd phase PREP, executed=false, prep_downloaded_verified=0.
 
 ---
 
@@ -128,7 +128,7 @@ All six §2C backlog items are **complete and baseline-frozen** in the gate. Red
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **SESSION START — 2026-12-17T11:22:20Z (current UTC; EXECUTE gate opens 2027-01-08T00:00:00Z)**
+> **SESSION START — 2026-12-17T11:31:23Z (current UTC; EXECUTE gate opens 2027-01-08T00:00:00Z)**
 >
 > **TASK (inferred from repo priority: Funding-conditioned-volatility-and-liquidation-risk; lead pillar = funding-conditioned volatility):** complete FCLR-VOL-FWD-02 forward look 2 (2026-12 block, k=2, α₂=0.05/6=0.008333...) — the ONLY unfinished, admissible, never-scored cell in the program. Do not re-score any consumed window; do not compute any December outcome before the EXECUTE prereg freeze; do not evaluate a truncated December block.
 >
