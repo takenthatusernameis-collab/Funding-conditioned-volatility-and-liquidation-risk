@@ -782,5 +782,89 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertFalse(res["pass"], vf)
 
 
+    def _make_prep_with_new_check(self, sdir, stamp):
+        self._add_check(
+            sdir, f"fclr_volfwd_execute_driver_check_{stamp}.json",
+            "look3_execute_preflight_boundary_all_checks_match")
+        (sdir / f"fclr_volfwd_execute_driver_{stamp}.py").write_text(
+            "# look3_execute_preflight_boundary_all_checks_match "
+            "implemented + tested\n")
+        self._mutate_json(
+            sdir, f"trigger_check_{stamp}.json",
+            new_tested_deliverable="look3 execute preflight/date-gate boundary",
+            new_deliverable_checks_passed=True)
+
+    def test_vol_fwd_baseline_ratcheted_to_advance26(self):
+        # 2026-12-17 ratchet: the anti-churn baseline is advance-26, so
+        # advance-27 cannot rebound advance-26's full 56/12 set as a new
+        # deliverable. Item 7 is baseline, not a fresh check.
+        self.assertEqual(gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION,
+                         "session_20261217T181607Z")
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 56)
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 12)
+        for name in (
+            "look3_execute_end_to_end_rehearsal_all_checks_match",
+            "execute_look2_end_to_end_rehearsal_all_checks_match",
+            "embargo_exact_7d_enforced",
+            "train_only_standardization_smearing_reproduces",
+        ):
+            self.assertIn(name, gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
+
+    def test_copy_forward_advance26_set_fails_closed(self):
+        # Copy-forward dodge: rebounding advance-26's full 56/12 set with
+        # zero downloads must not satisfy advance-27's anti-churn test.
+        repo, sdir, _ = self._prep_repo()
+        self._zero_download(sdir)
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertFalse(vf["pass"], vf)
+        self.assertIn("PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE",
+                      vf["content_failures"])
+        self.assertEqual(vf["prep_new_check_names"], [], vf)
+
+    def test_prep_advance27_new_check_beyond_baseline_passes(self):
+        # Legitimate item 8: a genuinely new driver check beyond the
+        # advance-26 56/12 baseline, source-backed and trigger-named,
+        # passes with zero downloads.
+        repo, sdir, _ = self._prep_repo()
+        self._zero_download(sdir)
+        self._make_prep_with_new_check(sdir, "20261220T100000Z")
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertEqual(
+            vf["prep_new_check_names"],
+            ["look3_execute_preflight_boundary_all_checks_match"], vf)
+        self.assertEqual(vf["prep_unbacked_new_check_names"], [], vf)
+        self.assertTrue(vf["pass"], vf)
+        self.assertTrue(res["pass"], res["failures"])
+
+    def test_prep_phase_boundary_uses_20270108_not_20261221(self):
+        # 2026-12-17 marker fix: a legitimate PREP on 2026-12-22 must stay
+        # PREP under the 20270108 phase boundary; the old 20261221 marker
+        # would wrongly flip it to EXECUTE and fail before the 2027-01-08
+        # look-2 EXECUTE date.
+        common = dict(
+            latest_sid="session_20261222T100000Z",
+            campaign="FCLR-VOL-FWD-02-20261212T091813Z",
+            handoff_ts="2026-12-22T10:00:00Z",
+            baseline_expires="20261221T000000Z",
+        )
+        repo, sdir, camp = self._repo(
+            grandfather_expires="20270108T000000Z", **common)
+        self._write_prep_family(sdir, "20261222T100000Z", camp)
+        self._make_prep_with_new_check(sdir, "20261222T100000Z")
+        res = gate.check(repo)
+        self.assertEqual(res["vol_fwd"]["phase"], "PREP", res["vol_fwd"])
+        self.assertTrue(res["pass"], res["failures"])
+
+        repo, sdir, camp = self._repo(
+            grandfather_expires="20261221T000000Z", **common)
+        self._write_prep_family(sdir, "20261222T100000Z", camp)
+        self._make_prep_with_new_check(sdir, "20261222T100000Z")
+        res = gate.check(repo)
+        self.assertEqual(res["vol_fwd"]["phase"], "EXECUTE", res["vol_fwd"])
+        self.assertFalse(res["pass"], res["failures"])
+
+
 if __name__ == "__main__":
     unittest.main()

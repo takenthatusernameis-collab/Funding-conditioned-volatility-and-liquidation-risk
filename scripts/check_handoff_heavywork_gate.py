@@ -957,6 +957,11 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # a copy-forward of advance-20's Arm-A panel/report check would satisfy
 # the deliverable test forever with zero new work. Advance-20 also landed
 # the Arm-A panel rebuild closing campaign-gate A3 (19/19).
+# Ratcheted 2026-12-16 (PREP-advance-23, session_20261216T073541Z): the
+# baseline is now advance-23 itself (driver 44 checks incl.
+# vol_forward_panel_report_sha_match / staging 12 checks) --
+# without the ratchet, a copy-forward of advance-23's Arm-A panel/report
+# check would satisfy the deliverable test forever with zero new work.
 # Ratcheted 2026-12-15 (PREP-advance-21, session_20261215T204624Z): the
 # baseline is now advance-21 itself (driver 42 checks incl.
 # liq_xsec_panel_report_sha_match / staging 12 checks) -- without the
@@ -974,7 +979,19 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # without the ratchet, a copy-forward of advance-23's vol-forward
 # panel/report sha check would satisfy the deliverable test forever
 # with zero new work.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261216T073541Z"
+# Ratcheted 2026-12-17 (PREP-advance-26, session_20261217T181607Z): the
+# baseline is now advance-26 itself (driver 56 checks incl.
+# look3_execute_end_to_end_rehearsal_all_checks_match and the other 11
+# new checks, staging 12 unchanged) -- without this ratchet, advance-27
+# could copy-forward advance-26's 56-check set (rebound to the new
+# session/campaign) and pass anti-churn with zero new work, the exact
+# avoid-heavy-work dodge. Advance-27 must therefore show
+# downloaded_verified > 0 with per-record evidence OR a genuinely new
+# driver/staging check beyond these 56, named in trigger_check with
+# new_deliverable_checks_passed=true and present in the copied .py
+# source. Item 7's look3_execute_end_to_end_rehearsal_all_checks_match
+# is now baseline, not a fresh deliverable.
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261217T181607Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -1035,6 +1052,23 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     "liq_xsec_panel_report_sha_match",
     "campaign_gate_remaining_bindings_live_verified",
     "vol_forward_panel_report_sha_match",
+    # Ratcheted 2026-12-17 (PREP-advance-26, session_20261217T181607Z):
+    # these 12 checks landed in advance-26 (driver 44 -> 56). They are
+    # now baseline so advance-27 cannot copy-forward advance-26's full
+    # 56-check set as a "new deliverable"; advance-27 needs a check
+    # beyond these 56 or evidenced downloads.
+    "delisted_symbol_identity_preserved",
+    "duplicate_out_of_order_keys_detected",
+    "embargo_exact_7d_enforced",
+    "execute_look2_end_to_end_rehearsal_all_checks_match",
+    "fit_sealed_forbidden_for_headline",
+    "funding_missing_not_zero_filled",
+    "fwd_row_perturbation_does_not_change_past_forecasts",
+    "interrupted_grid_resumes_exact_terminal_keys",
+    "look3_execute_end_to_end_rehearsal_all_checks_match",
+    "mark_index_alignment_tolerance_enforced",
+    "target_windows_never_overlap_across_splits",
+    "train_only_standardization_smearing_reproduces",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
