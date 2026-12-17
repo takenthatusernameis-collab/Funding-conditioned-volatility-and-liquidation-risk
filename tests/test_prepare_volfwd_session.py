@@ -507,3 +507,47 @@ def test_downloads_refusals_write_nothing(tmp_path: Path) -> None:
                    downloads=True, downloads_description=DL_DESC)
     assert plan["downloads_route"] is True
     assert not dest.exists()
+
+
+LATEST_TEMPLATE = "session_20261217T091916Z"
+LATEST_TSTAMP = "20261217T091916Z"
+LATEST_DELIVERABLE = "execute_look2_end_to_end_rehearsal_all_checks_match"
+
+
+def _stage_latest_template(tmp_path: Path) -> Path:
+    rs = tmp_path / "research_state"
+    src = REPO / "research_state" / LATEST_TEMPLATE
+    dst = rs / LATEST_TEMPLATE
+    dst.mkdir(parents=True)
+    for prefix in SCRIPT_PREFIXES:
+        hits = sorted(src.glob(f"{prefix}*.py"))
+        assert len(hits) == 1, prefix
+        shutil.copyfile(hits[0], dst / hits[0].name)
+    shutil.copyfile(src / f"fclr_volfwd_prereg_{LATEST_TSTAMP}.json",
+                    dst / f"fclr_volfwd_prereg_{LATEST_TSTAMP}.json")
+    return rs
+
+
+def test_latest_template_stale_campaign_status_anchor_is_repaired(
+        tmp_path: Path) -> None:
+    # Bottleneck lock (2026-12-17): the latest template's plain-route audit
+    # has the md header at PREP-advance-24 but the campaign_status prose at
+    # 23, so the first route-flagged hop used to refuse
+    # ("campaign_status anchor ... not unique"). The helper must repair the
+    # missing generation and append the new one instead.
+    rs = _stage_latest_template(tmp_path)
+    plan = prepare(utc="20261217T150000Z", template=LATEST_TEMPLATE,
+                   dest_root=rs, dry_run=False, deliverable_kind="driver",
+                   deliverable_check=LATEST_DELIVERABLE,
+                   deliverable_description="synthetic end-to-end EXECUTE rehearsal (test)")
+    assert plan["advance_key"] == "prior_prep_advance_24_prereg_sha256"
+    dest = rs / "session_20261217T150000Z"
+    audit = _read(dest, "fclr_volfwd_evidence_audit_")
+    compile(audit, "audit", "exec")
+    assert "PREP-advance-24 complete + PREP-advance-25 complete" in audit
+    assert f'"{LATEST_DELIVERABLE}"' in audit
+    assert f"dc.get(\"checks\", {{}}).get('{LATEST_DELIVERABLE}') is True" in audit
+    # The helper still invents no implementation: the copied driver lacks
+    # the new check until the session lands it before --self-test.
+    driver = _read(dest, "fclr_volfwd_execute_driver_")
+    assert LATEST_DELIVERABLE not in driver

@@ -241,6 +241,33 @@ _PINNED_BLOCK = '''    # PINNED look-3 block (copy-forward helper): the frozen s
             "look3_scaffold_prereg_frozen_pre_outcomes") is True)'''
 
 
+def _repair_campaign_status_generation(text: str, new_gen: int) -> str:
+    """Normalize the template's campaign-status anchor to its own generation.
+
+    The plain helper route updates the md header but not the campaign-status
+    prose, so a template can lag by one generation (the current template says
+    PREP-advance-23 complete while its md header says PREP-advance-24). The
+    route adapter needs the last complete anchor to equal the template
+    generation so the next generation can be appended. Insert the missing
+    generations after the last anchor instead of refusing.
+    """
+    matches = list(re.finditer(r"PREP-advance-(\d+) complete", text))
+    if not matches:
+        raise Refusal("no PREP-advance-N complete anchor in audit")
+    last = matches[-1]
+    last_n = int(last.group(1))
+    if last_n == new_gen:
+        return text
+    if last_n > new_gen:
+        raise Refusal(
+            f"audit campaign_status is ahead of template generation "
+            f"({last_n} > {new_gen})")
+    repl = f"PREP-advance-{last_n} complete"
+    for n in range(last_n + 1, new_gen + 1):
+        repl += f" + PREP-advance-{n} complete"
+    return text[:last.start()] + repl + text[last.end():]
+
+
 def adapt_audit_deliverable(text: str, *, kind: str, check_name: str,
                             description: str,
                             template_gen: int) -> str:
@@ -592,6 +619,7 @@ def adapt_audit(text: str, *, template_session: str, template_stamp: str,
     # in the undeclared plain route.
     text = text.replace(f"PREP-advance-{new_gen})",
                         f"PREP-advance-{new_gen + 1})", 1)
+    text = _repair_campaign_status_generation(text, new_gen)
     _any_deliverable = (deliverable_kind is not None
                         or deliverable_check is not None
                         or deliverable_description is not None)
