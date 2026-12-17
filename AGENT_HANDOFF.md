@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261217T182200Z; updated 2026-12-17T18:22:00Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261217T194945Z; updated 2026-12-17T19:49:45Z)
 
 ## REPOSITORY: Funding-conditioned-volatility-and-liquidation-risk
 
