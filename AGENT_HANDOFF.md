@@ -1,4 +1,4 @@
-# AGENT HANDOFF — 2026-12-17T13:08:26Z
+# AGENT HANDOFF — 2026-12-17T13:13:00Z
 
 ## REPOSITORY CONTEXT
 **Funding-conditioned-volatility-and-liquidation-risk** — quantitative crypto research program studying funding-rate conditioned volatility forecasting and liquidation risk across two source families (Binance Vision 5-symbol + Ironflow Hyperliquid bulk). Every confirmatory campaign to date has returned **NOT_SUPPORTED**; both repo-name frontiers are exhausted except the active sequential forward-accrual campaign.
