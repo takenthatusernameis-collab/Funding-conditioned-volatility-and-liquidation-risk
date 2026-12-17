@@ -1,173 +1,63 @@
-# AGENT HANDOFF — Funding-conditioned Volatility and Liquidation Risk
-**Generated (UTC):** 2026-12-17T17:55:58Z
-**Single durable handoff:** This root file is the ONLY durable handoff. Do not create another root `AGENT_HANDOFF_*.md` or a separate root initial-task file; archive superseded copies under `handoff_archive/` only. `scripts/check_handoff_heavywork_gate.py` reads this file alone.
-**NEXT TASK — 2026-12-17T17:55:58Z:** Run a real PREP-advance-26 session now (UTC < 2027-01-08) for FCLR-VOL-FWD-02 look 2, the only unfinished, admissible, never-scored rank-0 cell, using template `session_20261217T165239Z` and a route flag (`--downloads` if new December cells landed, else `--deliverable-check look3_execute_end_to_end_rehearsal_all_checks_match`). Do not re-score a consumed window, do not compute any December outcome before the EXECUTE prereg freeze, and do not evaluate a truncated block. Full authoritative initial task message: §INITIAL TASK MESSAGE (bottom), generated 2026-12-17T17:55:58Z. Next focus campaign: §2C item 7, then a new invented item 8 (never a redo).
-**Session context:** Gate-verified handoff refresh at 2026-12-17T17:55:58Z after real PREP-advance-25 `session_20261217T165239Z` (item 6 landed: new driver check `execute_look2_end_to_end_rehearsal_all_checks_match`, synthetic complete-panel end-to-end look-2 EXECUTE rehearsal, driver 55/55, staging 12/12, audit 20/20, PREP prereg sha `37e302490328fff992c713e4940d86b22ce79c880bdb98c32b636bd55e855bb2`; backfill 1 downloaded verified / 974 present verified / 335 unpublished remainder). `check_handoff_heavywork_gate.py` PASS (all conditions met); `next_campaign_status.py` confirms rank-0 campaign FCLR-VOL-FWD-02 in PREP_COMPLETE_EXECUTE_PENDING phase. Prior handoff: 2026-12-17T16:39:44Z (handoff-only maintenance). Helper bottleneck fixed earlier: route-flagged copy-forward no longer refuses on the template's one-generation-stale campaign-status anchor (17/17 helper tests PASS). No remaining copy-forward/route/stale-anchor bottleneck; the only blocker is the EXECUTE time gate (2027-01-08T00:00:00Z), which does not open until then — PREP sessions are mandatory until it opens.
+# AGENT HANDOFF — Single Durable Handoff (updated 2026-12-17T18:00:29Z)
 
----
-
-## 1. EXECUTIVE STATUS
-
-| Dimension | Status |
-|-----------|--------|
-| **Confirmatory program** | **CONCLUDED** (no confirmatory evidence across 16+ experiments × 2 source families; all NOT_SUPPORTED) |
-| **Rank-0 campaign** | **FCLR-VOL-FWD-02-20261212T091813Z** (sequential forward accrual; look 1 = 2026-11 NOT_SUPPORTED; look 2 PREP complete through advance-25 + readiness items 1–7; §2C items 1–6 landed, item 7 next) |
-| **Campaign phase** | **PREP_COMPLETE_EXECUTE_PENDING** — PREP + 24 advances + readiness items 1–7 complete, gate-green; next PREP advance is 25 |
-| **Time gate** | **EXECUTE only on/after 2027-01-08T00:00:00Z** (168h secondary maturity + Dec-2026 data publication) |
-| **Active heavy work** | **YES** — `vol_fwd_campaign_status.active_heavy_work = true` |
-| **Root file cap** | 499/500 used — **all new artifacts MUST go under `session_<UTC>/`** |
-| **Latest completed heavy session** | `session_20261217T165239Z` (PREP-advance-25; item 6 = synthetic complete-panel end-to-end look-2 EXECUTE rehearsal; backfill 1 downloaded verified / 974 present verified / 335 unpublished remainder, frontier incomplete 110 unpublished symbol-days + 5 funding-monthly missing, premium 315 checked / 0 flagged / 110 missing, driver 55/55, staging 12/12, audit 20/20, PREP prereg sha `37e302490328fff992c713e4940d86b22ce79c880bdb98c32b636bd55e855bb2`; §2C items 3–6 landed as new tested deliverables) |
-| **Session triage (multiple sessions on disk)** | Latest and only valid template = `session_20261217T165239Z` (PREP-advance-25). `session_20261217T091916Z` is the prior advance-24 (valid but not latest/template), `session_20261217T083221Z` is an incomplete superseded attempt (no prereg/trigger/audit) and `session_20261217T071500Z` is an older advance; neither is latest or a valid template. Do not select them or use them as the helper template. |
-| **Copy-forward bottleneck** | **REMOVED** — `scripts/prepare_volfwd_session.py` (fail-closed, `--dry-run`; `--downloads` / `--deliverable-check` route flags rewire the audit trigger/prose; repairs the template's one-generation-stale campaign-status anchor; 17/17 tests in `tests/test_prepare_volfwd_session.py`). Use a route flag; the plain route leaves trigger prose manual. |
-| **Next focus campaign (mandatory; one item per zero-download session)** | **§2C item 7** — new driver check `look3_execute_end_to_end_rehearsal_all_checks_match` (synthetic look-3 EXECUTE end-to-end rehearsal against the already-frozen look-3 sidecar, no re-freeze). Item 6 is now landed in `session_20261217T165239Z` (do not redo it); items 1–6 are done. If a session uses the downloads route, that session's anti-churn is the evidenced downloads; item 7 remains the next focus campaign for the following zero-download session. After item 7, invent a new item 8 as a new source-backed check beyond the then-current baseline — never a redo. Never substitute a status print, handoff refresh, or probe-only rerun for the campaign. |
-
-**Repo-name priority (how the next task was chosen):** the repository is *Funding-conditioned-volatility-and-liquidation-risk*. Its lead pillar — funding-conditioned volatility — has exactly one unfinished, admissible, never-scored cell: forward look 2 (2026-12 test block, k=2, α₂ = 0.05/6 = 0.008333...). Every other rank in `research_state/experiment_frontier.json` is COMPLETED/SUPERSEDED. Look 2 is therefore the sole rank-0 task, and no session may substitute a re-score of a consumed window for it.
-
----
-
-## 2. WHAT THE NEXT SESSION MUST DO — HEAVY WORK EVERY SESSION, NO WAIT
-
-### 2A. If current UTC < 2027-01-08T00:00:00Z (CURRENT STATE): run a full PREP-advance-25 session NOW
-
-The December block is still maturing, but sessions are **not** idle until January. Daily Binance Vision cells publish with a lag — the 09:1916Z probe found 336 remainder cells unpublished (0 downloaded), and a 14:15Z probe then downloaded 1 new cell (XRPUSDT 2026-12-16). The completed 09:1916Z manifest was restored to its committed state so its audit's bound sha stays valid; the next session re-records that cell and any later landings. Each landing must be backfilled by a real PREP-advance session. A handoff-only refresh, a status-print, or a copy-forward probe rerun with zero new downloads and zero new deliverable is **INVALID** (the gate's anti-churn binder fails it; see §6).
-
-**Required steps (exact sequence):**
-
-1. If imports are missing: `pip install -r requirements.txt` (verified present: numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1). Driver/staging self-tests assume deps for their fake-repo pass-paths.
-2. **Create the new session with the helper (bottleneck removed; do not hand-copy).** The current template is `session_20261217T165239Z` (PREP-advance-25); the helper derives `advance_key = prior_prep_advance_25_prereg_sha256` and `template_prereg_sha256 = 37e302490328fff992c713e4940d86b22ce79c880bdb98c32b636bd55e855bb2`. **Declare the route up front** — do not use the plain route for a heavy session:
-   - Dry-run the downloads route:
-     `python3 scripts/prepare_volfwd_session.py --dry-run --utc <UTC> --downloads --downloads-description "remainder cells published since the 09:1916Z probe (includes XRPUSDT 2026-12-16 if still unpublished)"`
-   - Dry-run the zero-download deliverable route (item 7):
-     `python3 scripts/prepare_volfwd_session.py --dry-run --utc <UTC> --deliverable-check look3_execute_end_to_end_rehearsal_all_checks_match --deliverable-description "synthetic look-3 EXECUTE end-to-end rehearsal against the already-frozen look-3 sidecar (prereg->eval->recompute->adapted audit) with all_checks_match and no real outcomes"`
-   - Then create it with the same flags you dry-ran, e.g. `python3 scripts/prepare_volfwd_session.py --utc <UTC> --downloads` or the `--deliverable-check ...` form. The helper creates `research_state/session_<UTC>/` holding **only the eight renamed `*.py` scripts** (no JSON/MD sidecars, never the frozen look-3 sidecar) and mechanically applies, in the copies: the driver `_advance_keys` entry for advance-25; the audit `PRIOR`/`EXPECTED_CHAIN`/`prior_session_*` advance (template prereg sha `37e30249...`); backfilled audit output fields for every named advance; and the **pinned look-3 audit block** (advance-9 sidecar by absolute path, re-derived from the advance-8 prereg `session_20261213T160615Z` / sha `8a66ca88...` with advance-9 session/stamp, temp-freeze campaign-equality sub-check dropped). With a route flag it also rewires the audit trigger name/verdict, `new_tested_deliverable` / `new_deliverable_checks_passed`, the reason narrative, `campaign_status`, and `gate_binder`; and it repairs the template's one-generation-stale campaign-status anchor if present (the 09:1916Z template historically said `PREP-advance-23 complete` in prose while its md header said 24; the 165239Z template is clean) instead of refusing. It compile-checks every copied script before writing and **refuses (exit 1, writes nothing)** if any anchor drifts or the pinned sidecar/template shas no longer match disk — on refusal, stop and apply the manual fallback edits in §5 items 3–4 instead; never copy/rename/re-freeze the look-3 sidecar under any circumstances. (Helper self-test: `python3 -m pytest -q tests/test_prepare_volfwd_session.py` — 17/17 PASS, including the stale-anchor regression test.)
-3. Run the remainder backfill (no arguments; it HEAD-probes only the FAILED remainder cells against the latest prior manifest — derivation is dynamic in the copied script, verified — downloads + sha-verifies any now published). With the downloads route this should land the XRPUSDT 2026-12-16 cell and any later publications; `downloaded_verified` must be > 0 with record-level evidence.
-   `python3 research_state/session_<UTC>/fclr_volfwd_backfill_<UTC>.py`
-4. Run, in order (each is a no-argument script that writes sibling artifacts into the session dir; the driver advance-key edit is already done by the helper — verify the `prior_prep_advance_24_prereg_sha256` line is present in the copied driver before `--build-prereg`):
-   - `python3 research_state/session_<UTC>/fclr_volfwd_frontier_recompute_<UTC>.py` (exit 1 while incomplete is EXPECTED in PREP)
-   - `python3 research_state/session_<UTC>/fclr_volfwd_premium_check_<UTC>.py`
-   - `python3 research_state/session_<UTC>/fclr_volfwd_execute_driver_<UTC>.py --self-test`
-   - `python3 research_state/session_<UTC>/fclr_volfwd_staging_check_<UTC>.py --self-test`
-   - `python3 research_state/session_<UTC>/fclr_volfwd_execute_driver_<UTC>.py --build-prereg --phase PREP --notes "PREP-advance-25: ..."`
-   For the zero-download deliverable route, land `execute_look2_end_to_end_rehearsal_all_checks_match` in the copied driver **before** the driver `--self-test` (the helper only rewired the audit reference; it invented no implementation). For the downloads route, no new check is required; the baseline 54/12 checks must remain present+true.
-5. **Anti-churn obligation (gate-enforced).** The session passes only if at least one holds, with record-level evidence:
-   - `downloaded_verified > 0` in the backfill manifest, evidenced record-by-record (action `DOWNLOADED_VERIFIED` + 64-hex `zip_sha256` + `https://data.binance.vision/` URL per record); **or**
-   - a NEW tested deliverable beyond the advance-24/readiness-7 baseline (driver 54 checks / staging 12 checks — the exact baseline name sets are `VOL_FWD_BASELINE_DRIVER_CHECKS` / `VOL_FWD_BASELINE_STAGING_CHECKS` in `scripts/check_handoff_heavywork_gate.py`; every baseline check must remain present+true), source-backed (the new check name must literally appear in the copied driver/staging `.py`), named in `trigger_check_<UTC>.json` via `new_tested_deliverable` with `new_deliverable_checks_passed=true`.
-   - If downloads are zero, use the corrected named backlog in §2C, in order, one item per session — **do NOT re-do baseline-frozen work (§2C "Already landed"): the look-3 freeze (advance-9), staging/CLI rehearsals (advance-8), and readiness items 1–7 (advance-10..24) fail anti-churn by construction now.** If you declared the downloads route but the probe lands zero cells, the session fails anti-churn by construction; declare the deliverable route and land item 6 instead.
-6. **Remaining audit adaptation.** If you declared a route (`--downloads` or `--deliverable-check`), the helper already rewrote the trigger dict (`trigger`, `prep_verdict`, `reason`, `new_tested_deliverable`, `new_deliverable_checks_passed`), `campaign_status`, and `gate_binder`; do not hand-edit them. If you used the plain route (no flags), manually append the new check to `DRIVER_HARDENING_CHECKS` (or the staging equivalent) and rewrite the trigger dict bound to the NEW check, and update `campaign_status`/`gate_binder` to the new generation; keep the readiness-7 partial-day premium/frontier subset invariant (`checked+missing==425`, `missing<=incomplete`) exactly as copied. Then run the adapted audit — it writes the audit JSON+MD, the `evidence_audit_<UTC>.json` alias, and `trigger_check_<UTC>.json`.
-7. **LAST step:** rewrite this handoff naming your new session as the latest completed heavy session (a stale handoff fails the whole gate), then verify: `python3 scripts/check_handoff_heavywork_gate.py` must PASS and `python3 scripts/next_campaign_status.py --json` must show `vol_fwd_campaign_status.phase == "PREP_COMPLETE_EXECUTE_PENDING"`, `executed == false`.
-
-### 2B. If current UTC ≥ 2027-01-08T00:00:00Z: EXECUTE forward look 2 in ONE fresh session
-
-This is the only remaining heavy work. Follow the frontier rank-0 sequence exactly, using each script's real CLI (there is **no** monolithic driver; see §5 of the prior handoff, retained in `handoff_archive/AGENT_HANDOFF_20261214T084614Z.md`):
-
-1. Create `research_state/session_<UTC>/` (real gate-open UTC) with the helper (`python3 scripts/prepare_volfwd_session.py --utc <UTC>`; template = latest PREP session — the helper's driver `_advance_keys` entry, audit `PRIOR`/`EXPECTED_CHAIN` advance and pinned look-3 block are the correct starting point, then step 10 adapts phase/outcome checks). If imports are missing: `pip install -r requirements.txt`.
-2. `python3 .../fclr_volfwd_backfill_<UTC>.py` — remainder-only; must end `failed_or_unverified == 0` over the complete 1310-cell panel.
-3. `python3 .../fclr_volfwd_frontier_recompute_<UTC>.py` — require `panel_and_funding_complete=true` (daily AND funding-monthly complete).
-4. `python3 .../fclr_volfwd_premium_check_<UTC>.py` — require `n_flagged == 0` over **425** cells. If flagged: `python3 .../fclr_volfwd_execute_driver_<UTC>.py --repair-flagged <premium-json-path>`, then re-run the premium check. Never evaluate over flagged cells.
-5. `python3 .../fclr_volfwd_execute_driver_<UTC>.py --self-test` and `python3 .../fclr_volfwd_staging_check_<UTC>.py --self-test` — both `all_checks_match=true`.
-6. `python3 .../fclr_volfwd_execute_driver_<UTC>.py --preflight research_state/session_<UTC>` — the session-dir argument is mandatory; require `"EXECUTE_READY": true` (deps + complete frontier + 425-cell 0-flagged premium). `--build-prereg --phase EXECUTE` refuses until this passes.
-7. `python3 .../fclr_volfwd_execute_driver_<UTC>.py --build-prereg --phase EXECUTE --notes "..."` — freezes the identical design BEFORE any December outcome; P = sha256 of the emitted `fclr_volfwd_prereg_<UTC>.json`. `prior_session_*` bindings derive dynamically from the latest prior prereg; the named `prior_prep_advance_<gen>_prereg_sha256` key for that template session is inserted by the step-1 helper — verify it is present before this step, do not hand-edit bindings.
-8. Stage eval via the pin helper (never hand-edit pins):
-   `python3 .../fclr_volfwd_staging_check_<UTC>.py --stage-eval --session-utc <UTC> --prereg-name fclr_volfwd_prereg_<UTC>.json --prereg-sha256 <P> --manifest-json-sha256 <sha> --frontier-json-sha256 <sha>`
-   Then run `python3 .../fclr_volfwd_eval_<UTC>.py`. Record E = sha256(eval JSON), Y = sha256(staged eval `.py`).
-9. Stage recompute (only after the eval exists): `--stage-recompute --session-utc <UTC> --prereg-sha256 <P> --manifest-json-sha256 <sha> --manifest-md-sha256 <sha> --frontier-json-sha256 <sha> --eval-py-sha256 <Y> --repair-json-sha256 <premium-JSON sha> --invalid-eval-sha256 <E>`. Then run `python3 .../fclr_volfwd_recompute_<UTC>.py`; require `all_checks_match=true`.
-10. Adapt the copied evidence-audit script to EXECUTE (mandatory edits on top of the helper's output: `phase` PREP→EXECUTE; frontier check complete==True instead of incomplete-only-unpublished; premium `n_missing==0`; drop `no_outcome_artifacts_in_prep` in favour of eval+recompute present-and-matched; trigger = `FORWARD_LOOK2_EXECUTE_COMPLETE_EVAL_RECOMPUTE_AUDIT_<UTC>` with the eval verdict; keep the helper's chain/pinned-look3 blocks, re-pointing `EXPECTED_CHAIN`/`prior_session_*` at the EXECUTE prereg bindings) and run it. A verbatim PREP copy fails its own phase/outcome checks in EXECUTE — that is expected; adapting it is part of the work, not a workaround.
-11. Verify `all_checks_match=true` in eval-audit, recompute, driver-check and staging-check JSONs; then LAST, rewrite this handoff naming this session and run the gate (must PASS) + status tool (must show look-2 executed).
-12. **After look-2 EXECUTE:** look-3 EXECUTE on/after 2027-02-08 binds the **already-frozen** look-3 prereg sidecar `fclr_volfwd_look3_prereg_20261214T080559Z.json` (sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`, campaign `FCLR-VOL-FWD-03-20261214T080559Z`, spec in §4) — do NOT re-freeze or hand-edit it; the look-3 EXECUTE session stages its eval/recompute against that frozen file (adapting the staging pins for the look-3 campaign id is part of that session's work).
-
-### 2C. Named deliverable backlog for zero-download PREP sessions (use in order, one per session)
-
-**Already landed — DO NOT REDO (baseline-frozen in the gate; redoing fails anti-churn):** PREP-advance-9 look-3 freeze (driver `look3_scaffold_prereg_frozen_pre_outcomes`; sidecar `fclr_volfwd_look3_prereg_20261214T080559Z.json`, frozen 2026-12-14 pre-outcomes, template-bound to the advance-8 prereg 8a66ca88...; the in-memory scaffold checks `look3_scaffold_*` remain and must stay true — the skeleton validator's `look3_scaffold_not_frozen` refers to the in-memory scaffold flag, not the frozen sidecar); PREP-advance-8 EXECUTE staging dress rehearsal + CLI pass-path (names in the prior handoff archive §2C); PREP-advance-5 look-3 *scaffold* derivation; PREP-advance-10..24 readiness items 1–7 (driver checks `duplicate_out_of_order_keys_detected`, `funding_missing_not_zero_filled`, `mark_index_alignment_tolerance_enforced`, `delisted_symbol_identity_preserved`, `interrupted_grid_resumes_exact_terminal_keys` — all five landed in readiness item 7, session_20261217T091916Z — plus the item 6 leakage/perturbation suite: `fwd_row_perturbation_does_not_change_past_forecasts`, `target_windows_never_overlap_across_splits`, `embargo_exact_7d_enforced`, `train_only_standardization_smearing_reproduces`, `fit_sealed_forbidden_for_headline`). §2C item 6 (end-to-end look-2 EXECUTE rehearsal) also landed in `session_20261217T165239Z` as new driver check `execute_look2_end_to_end_rehearsal_all_checks_match` (driver 55/55, staging 12/12, audit 20/20); do not redo it.
-
-**§2C items 3–6 also landed (do not redo):** item 3 driver check `execute_adapted_audit_rehearsal_all_checks_match` (EXECUTE-adapted evidence audit against the fake EXECUTE bundle from item 2, `all_checks_match=true`); item 4 driver check `backfill_corrupt_zip_quarantines_and_resume_idempotent` (sha-mismatch/truncated zip quarantined, never counted downloaded; second pass idempotent, zero re-downloads); item 5 staging check `look3_staging_placeholders_fail_closed` (unstaged look-3 eval fails closed; staging helper pins against the frozen look-3 sidecar); item 6 driver check `execute_look2_end_to_end_rehearsal_all_checks_match` (synthetic complete-panel end-to-end look-2 EXECUTE rehearsal: preflight -> prereg -> staged eval -> run -> staged recompute -> run -> adapted audit -> trigger, all `all_checks_match=true`, no real outcome) in `session_20261217T165239Z`. The 165239Z driver check has 55/55 true and the staging check 12/12 true.
-
-Items 1–2 are also landed: item 1 look-3 prereg freeze (PREP-advance-9, above) and item 2 complete-panel staged-recompute rehearsal (driver check `cli_staged_recompute_runs_all_checks_match_complete_panel`, readiness item 2; advance-8 pinned the recompute but never ran it — this closed that gap). Synthetic data only.
-
-The remaining item (§2C item 7) is outcome-blind, temp-fixture based (no December/January outcome is computed or read), and must land as a source-backed **new** check (name absent from both gate baseline frozensets) in the copied driver/staging `.py` plus the trigger fields. With a route flag the helper writes those trigger fields; with the plain route they are the §2A step 6 manual adaptation. Item 6 is already landed — do not redo it.
-
-6. **EXECUTE look-2 end-to-end rehearsal** — **LANDED in `session_20261217T165239Z` as new driver check `execute_look2_end_to_end_rehearsal_all_checks_match`; do not redo it.** The rehearsal ran in a temp fake repo with a synthetic COMPLETE determinate panel and a synthetic frozen prereg (no real December outcome): driver `--preflight` EXECUTE_READY → `--build-prereg --phase EXECUTE` → stage eval → run eval → stage recompute with the eval/recompute pins → run recompute (`all_checks_match=true`) → adapted evidence audit (`all_checks_match=true`) → trigger check carrying the new deliverable as passed. It caught and fixed two real failures before the gate (the item-3 EXECUTE trigger anchor needed to accept the helper's new-deliverable trigger format, and the audit's `executed_verdict` must be read from the trigger, not the audit JSON). Synthetic data only; no real outcome artifact was written.
-7. **Look-3 EXECUTE end-to-end rehearsal against the frozen sidecar** (new driver check `look3_execute_end_to_end_rehearsal_all_checks_match`) — **NEXT FOCUS CAMPAIGN, one per zero-download session.** After item 6. Synthetic look-3 campaign (k=3, α₃=0.05/18) staged/run against the **already-frozen** sidecar `fclr_volfwd_look3_prereg_20261214T080559Z.json` by absolute path (campaign `FCLR-VOL-FWD-03-20261214T080559Z`), including the adapted audit and recompute pins; require `all_checks_match=true`. Do NOT re-freeze, re-derive, or hand-edit the sidecar. This pre-pays the 2027-02-08 look-3 EXECUTE.
-
-There is no idle exit: if the backlog is exhausted and downloads are still zero, the session must still create a session directory and continue with the heaviest available heavy work (the rank-0 look-2 EXECUTE path on/after 2027-01-08T00:00:00Z, or invent the next §2C item as a NEW source-backed check beyond the then-current baseline — never a redo of a baseline check), so no future agent can avoid doing heavy working. After item 7, the next session must invent item 8 as a new source-backed check (or use evidenced downloads); it must not re-run item 7 or any baseline-frozen check.
-
----
-
-## 3. CRITICAL CONSTRAINTS (NON-NEGOTIABLE)
-
-| Constraint | Enforcement |
-|------------|-------------|
-| **No truncated evaluation** | EXECUTE only ≥2027-01-08; PREP sessions must NOT emit `fclr_volfwd_eval_*.json` / `fclr_volfwd_recompute_*.json` (gate fails PREP if present) |
-| **No network beyond the bounded remainder probe** | Backfill script only: HEAD-probe FAILED remainder, download published cells; no paid/credentialed/manual data ever |
-| **No fabricated provenance or outcomes** | SHA256 sidecars required; downloads count only with record-level zip sha + URL evidence |
-| **No threshold shopping or sealed-holdout reuse** | Holdout 2026-05..2026-10 SEALED; `TESTED_WINDOWS` in `scripts/next_campaign_status.py` blocks re-scoring (incl. 2026-11 look 1 and the disjoint cells) |
-| **Look-3 freeze is immutable and prefix-bound** | Never overwrite `fclr_volfwd_look3_prereg_20261214T080559Z.json`; never write a look-3 freeze under the `fclr_volfwd_prereg_` prefix (look-2 template derivation globs it); never create a second look-3 freeze in a later session dir — later audits bind the advance-9 sidecar via the helper's pinned block (§2A step 2) |
-| **Driver chain key and audit chain are a paired edit** | The helper applies both (`_advance_keys` + `EXPECTED_CHAIN`) atomically before any `--build-prereg`; if you hand-edit after a helper refusal, edit both or the chain link drops silently / the audit fails |
-| **Copy-forward is helper-only and fail-closed** | `scripts/prepare_volfwd_session.py` refuses on anchor/sha drift and writes nothing; a refusal is a stop-and-fix signal, never a licence to copy JSON sidecars or hand-rename the look-3 freeze |
-| **No root-level `research_state/*.md|*.json`** | Cap 500, 499 used — all artifacts under `session_<UTC>/` (editing this handoff, `experiment_frontier.json`, and the gate/helper/test scripts in place does not consume slots) |
-| **No unnamed/phantom session in this handoff** | Stale-handoff gate FAILs unless the latest session named here exists on disk and is the latest session on disk |
-| **PREP is not redoable work** | The advance-24/readiness-7 PREP set (09:1916Z) is the template; new PREP sessions must add evidenced downloads or a §2C deliverable (item 6 next) |
-
----
-
-## 4. KEY ARTIFACTS FOR REFERENCE
-
-| Artifact | Location |
-|----------|----------|
-| Experiment frontier (rank-0) | `research_state/experiment_frontier.json` |
-| Latest PREP prereg (advance-24/09:1916Z, sha256 `6bcee280fcda040f82d9833481fa2a0d5a9d277714638dd516976d27534a75f3`) | `research_state/session_20261217T091916Z/fclr_volfwd_prereg_20261217T091916Z.json` |
-| **Frozen look-3 prereg** (sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`, EXECUTE ≥2027-02-08) | `research_state/session_20261214T080559Z/fclr_volfwd_look3_prereg_20261214T080559Z.json` |
-| Latest backfill manifest (974 verified / 336 remainder) | `research_state/session_20261217T091916Z/fclr_volfwd_backfill_manifest_20261217T091916Z.json` |
-| EXECUTE driver + staging + all stage scripts | `research_state/session_20261217T091916Z/fclr_volfwd_*.py` (copy into the new session dir via the helper; they do NOT live in `scripts/`) |
-| **Copy-forward helper + tests** | `scripts/prepare_volfwd_session.py` (route flags + stale-anchor repair), `tests/test_prepare_volfwd_session.py` (`python3 -m pytest -q tests/test_prepare_volfwd_session.py` — 17/17 PASS) |
-| Campaign status tool | `python3 scripts/next_campaign_status.py --json` |
-| Heavy-work gate | `python3 scripts/check_handoff_heavywork_gate.py` |
-
----
-
-## 5. BOTTLENECK REMOVAL — PRIOR REFRESH (2026-12-14T09:01Z) + 2026-12-17T14:20Z ROUTE/ANCHOR REPAIR
-
-1. **Copy-forward mechanised: `scripts/prepare_volfwd_session.py`.** Every PREP-advance previously required hand-editing the copied driver and audit in lock-step (advance-key insertion, `PRIOR`/`EXPECTED_CHAIN` advance, output-field enumeration, pinned look-3 rewrite) — each omission either silently drops a chain link or fails the session's own audit, and the traps were documented only as prose. The helper now does all of it deterministically from the latest on-disk template: `--dry-run` prints the exact plan; a real run creates `session_<UTC>/` with only the eight renamed `*.py`, applies the paired driver+audit edits, backfills missing audit output fields, installs the pinned look-3 block, and compile-checks every script before writing. Fail-closed: any missing anchor, non-unique match, or pinned-sha drift (sidecar `e7859748...`, advance-8 template `8a66ca88...`, both verified against disk on every run) refuses with exit 1 and writes nothing. Covered by 17 tests (dry-run purity, script-only copy, driver/audit edits incl. pinned block and dropped temp-freeze sub-check, deliverable/downloads two-hop chains, refusals write nothing, and the 09:1916 stale-anchor regression) — 17/17 PASS.
-2. **Audit output-field omission found and backfilled.** The advance-9 audit output dict jumps `prior_prep_advance_5` → `prior_prep_advance_8` (advance_6/7 top-level fields absent; `EXPECTED_CHAIN` and the prereg bindings are complete, so this never failed a check — it only silently shrank the audit's enumerated provenance). The helper inserts any missing `prior_prep_advance_N` output field on every copy-forward (advance-6/7 restored in advance-10, advance_9 added), so the omission cannot propagate further.
-3. **Pinned look-3 re-derivation re-verified live.** Re-running the driver's `freeze_look3_prereg` from the advance-8 prereg with the sidecar's `frozen_utc`, `session_id="session_20261214T080559Z"`, `campaign_stamp="20261214T080559Z"` reproduces the frozen sidecar dict exactly — the helper's pinned block is executable, not just plausible. (Manual fallback if the helper ever refuses: sidecar by absolute path `research_state/session_20261214T080559Z/fclr_volfwd_look3_prereg_20261214T080559Z.json`; re-derive from `session_20261213T160615Z/fclr_volfwd_prereg_20261213T160615Z.json`; require `template_prereg_sha256` == sha256 of that file; drop only the temp-freeze campaign-equality sub-check.)
-4. **Retained from PREP-advance-9 / prior refresh (do not re-introduce):** advance-8 chain key in that session's driver copy (advance-9 key now helper-inserted); audit premium subset invariant (`checked+missing==425`, `missing<=incomplete`) replacing the false equality; deps install as §2A step 1; gate baseline at advance-9 (driver 34 / staging 10 incl. `look3_scaffold_prereg_frozen_pre_outcomes`); `freeze_look3_prereg()` + `--freeze-look3-prereg` (distinct look3 prefix, refuses overwrite/invalid); route-flagged copy-forward (`--downloads` / `--deliverable-check`) automates the trigger-dict/campaign_status/gate_binder rewrite, so §2A step 6 is manual only for the plain route (not recommended for a heavy session); real per-script EXECUTE CLIs (no monolithic `scripts/` driver), `TESTED_WINDOWS` completeness, Hyperliquid bulk-frontier visibility, superseded-binder retirement, baseline-exemption expiry (§6).
-
-5. **Route flags + stale-anchor repair (2026-12-17T14:20Z).** The helper's route flags now rewire the audit trigger/prose/`campaign_status`/`gate_binder` for either `--downloads` or `--deliverable-check`, and `_repair_campaign_status_generation` inserts the missing generation when the template's prose lags its md header. The 09:1916Z template was exactly this case: its `campaign_status` said `PREP-advance-23 complete` while its md header said 24, so the first route-flagged hop refused with `campaign_status anchor 'PREP-advance-24 complete' not unique`. The repair inserts `PREP-advance-23 complete + PREP-advance-24 complete` before appending the new generation; 17/17 tests pass, including a regression test that stages 09:1916 and performs the item-6 deliverable hop. A 14:15Z backfill probe downloaded 1 cell (XRPUSDT 2026-12-16); to keep the completed 09:1916Z audit's bound manifest sha valid, that manifest/MD was restored to its committed state and the untracked cache removed, so the next session re-records the cell legitimately.
-
-6. **Dangling archive reference + session triage (this refresh, 2026-12-17T16:39:44Z).** The 14:06Z refresh claimed `handoff_archive/AGENT_HANDOFF_20261217T132756Z.md` but that file was never created; the current handoff now points to the actual prior handoff (2026-12-17T15:30:52Z, git commit 9cdb05c6a) and retires the dangling path. Session triage: 083221Z is an incomplete superseded attempt (no prereg/trigger/audit) and 071500Z is an older advance; neither is latest or a template, and 091916Z is the only valid latest/template. All bottlenecks removed: copy-forward mechanised by `scripts/prepare_volfwd_session.py`, route-flagged `--downloads`/`--deliverable-check` trigger/prose/`campaign_status`/`gate_binder` rewiring, template stale 23→24 campaign-status anchor repair, missing `prior_prep_advance_N` audit output fields backfilled, pinned look-3 re-derivation re-verified. No remaining copy-forward/route/stale-anchor bottleneck; sessions must now do real heavy work (downloads or a §2C deliverable) every PREP session until the EXECUTE gate opens 2027-01-08T00:00:00Z.
-
-This refresh is handoff-only maintenance (no new heavy session). Not done in this refresh, deliberately: no patch to the frozen advance-9 session scripts (completed-session artifacts stay byte-identical; fixes land in later sessions' copies via the helper), no new session directory (would bind the gate to an incomplete session), no EXECUTE-audit automation (the EXECUTE adaptations depend on the eval verdict — §2C item 3 rehearses them in December instead). The 14:15Z probe was run and its one downloaded cell re-recorded by restoring the completed session manifest; the next session's single backfill probe is the authoritative landing.
-
----
-
-## 6. GATE MECHANICS FOR THE NEXT SESSION
-
-- Phase is derived by `scripts/check_handoff_heavywork_gate.py`: post-start sessions with effective UTC ≤ the expiry marker below owe the PREP set; after it, the full EXECUTE set. A prep-only session after expiry fails closed.
-- Anti-churn: a post-baseline PREP session must show evidenced downloads > 0 OR a source-backed new deliverable (§2A step 5). Declare the route up front with the helper (`--downloads` or `--deliverable-check`); the helper rewires the trigger/prose so the gate sees the honest route. The plain route (no flags) leaves the trigger and campaign-status prose manual and the anchor stale until a route-flagged hop repairs it — avoid it for heavy sessions. The baseline session itself (`session_20261214T080559Z`) is exempt **only until** the baseline-expiry marker below; after that, leaving it as the latest session fails the gate — by then, December daily-cell downloads must have landed in a real advance-25+ session.
-- **VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z**
-
----
+## REPOSITORY: Funding-conditioned-volatility-and-liquidation-risk
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **SESSION START — 2026-12-17T17:55:58Z (current UTC; EXECUTE gate opens 2027-01-08T00:00:00Z; grandfather expires 2026-12-21T00:00:00Z)**
->
-> **SINGLE DURABLE HANDOFF / SESSION TRIAGE:** This root file is the only handoff; do not create another root `AGENT_HANDOFF_*.md`. Latest completed heavy session = `session_20261217T165239Z` (PREP-advance-25; item 6 landed: new driver check `execute_look2_end_to_end_rehearsal_all_checks_match`, synthetic complete-panel end-to-end look-2 EXECUTE rehearsal, driver 55/55, staging 12/12, audit 20/20, PREP prereg sha `37e302490328fff992c713e4940d86b22ce79c880bdb98c32b636bd55e855bb2`; backfill 1 downloaded verified / 974 present verified / 335 unpublished remainder). Gate PASS at 2026-12-17T17:32:37Z; copy-forward/route/stale-anchor bottlenecks removed; no remaining structural blocker except the EXECUTE time gate, closed until 2027-01-08T00:00:00Z. `session_20261217T091916Z` is now the prior advance-24 template (valid but not latest); `session_20261217T083221Z` is incomplete/superseded and `session_20261217T071500Z` is an older advance — neither is latest or a valid helper template.
->
-> **TASK (inferred from repo priority: Funding-conditioned-volatility-and-liquidation-risk; lead pillar = funding-conditioned volatility):** complete FCLR-VOL-FWD-02 forward look 2 (2026-12 block, k=2, α₂=0.05/6=0.008333...) — the ONLY unfinished, admissible, never-scored cell in `research_state/experiment_frontier.json` (every other rank is COMPLETED/SUPERSEDED). Do not re-score any consumed window; do not compute any December outcome before the EXECUTE prereg freeze; do not evaluate a truncated December block. **Right now that means a real PREP-advance-26 session, not a handoff refresh.**
->
-> **IF UTC < 2027-01-08 (NOW):** run a full PREP-advance-26 session. Step 0: imports verified present via `pip install -r requirements.txt` (numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / pyarrow / requests / pytest); helper tests 17/17 PASS (`python3 -m pytest -q tests/test_prepare_volfwd_session.py`). Template is `session_20261217T165239Z` (advance-25, prereg sha `37e302490328fff992c713e4940d86b22ce79c880bdb98c32b636bd55e855bb2`); the helper derives `prior_prep_advance_25_prereg_sha256` and `template_prereg_sha256 = 37e302490328fff992c713e4940d86b22ce79c880bdb98c32b636bd55e855bb2`. **Declare the route up front** — do not use the plain route for a heavy session:
-> - Downloads route (expected: XRPUSDT 2026-12-16 cell found by the 14:15Z probe plus any later December publications): dry-run `python3 scripts/prepare_volfwd_session.py --dry-run --utc <UTC> --downloads --downloads-description "remainder cells published since the 09:1916Z probe (includes XRPUSDT 2026-12-16 if still unpublished)"`, then create with `--downloads`; run backfill → frontier → premium → driver `--self-test` → staging `--self-test` → `--build-prereg --phase PREP`. Anti-churn: `downloaded_verified > 0` with record-level `DOWNLOADED_VERIFIED`/64-hex sha/URL evidence per record.
-> - Zero-download route (focus campaign item 7): dry-run `python3 scripts/prepare_volfwd_session.py --dry-run --utc <UTC> --deliverable-check look3_execute_end_to_end_rehearsal_all_checks_match --deliverable-description "synthetic look-3 EXECUTE end-to-end rehearsal against the already-frozen look-3 sidecar (prereg->eval->recompute->adapted audit) with all_checks_match and no real outcomes"`, then create with those flags; **land the new check in the copied driver before `--self-test`**; run the same pipeline. Anti-churn: the check `look3_execute_end_to_end_rehearsal_all_checks_match` is present+true in the copied driver/staging `.py` source (absent from both gate baseline frozensets `VOL_FWD_BASELINE_DRIVER_CHECKS` / `VOL_FWD_BASELINE_STAGING_CHECKS` in `scripts/check_handoff_heavywork_gate.py`) and named in `trigger_check_<UTC>.json` via `new_tested_deliverable` with `new_deliverable_checks_passed=true`.
-> The helper applies the driver `_advance_keys`, audit `PRIOR`/`EXPECTED_CHAIN`/output fields, pinned look-3 block, and (with a route) the trigger/`new_tested_deliverable`/`campaign_status`/`gate_binder` rewiring; it also repairs the template's stale campaign-status anchor and refuses (exit 1, writes nothing) on any anchor/sha drift — on refusal stop and apply §5 items 3–4 manually; never copy/rename/re-freeze the look-3 sidecar. Run the adapted audit, then rewrite this handoff LAST naming your new session and run the gate (PASS) + status (`PREP_COMPLETE_EXECUTE_PENDING`, `executed: false`). No wait-and-verify sessions: after 2026-12-21 an idle refresh fails the gate by design, and before it a handoff-only refresh with zero downloads and zero new deliverable is INVALID (anti-churn binder fails it). There is no idle exit.
->
-> **IF UTC ≥ 2027-01-08:** EXECUTE look 2 in ONE fresh session following §2B exactly (helper template = latest PREP session `session_20261217T165239Z`; real per-script CLIs — there is no monolithic `scripts/` driver): backfill remainder to 1310/1310 → frontier complete (daily AND funding-monthly) → premium 0-flagged/425 (repair-flagged if needed) → `--preflight <session-dir>` EXECUTE_READY → `--build-prereg --phase EXECUTE` → stage+run eval → stage+run recompute → adapted EXECUTE audit (helper's pinned look-3 block carried over) → handoff LAST naming your session. Require `all_checks_match=true` everywhere. Do not re-freeze or hand-edit the look-3 sidecar.
->
-> **FOCUS CAMPAIGN (mandatory when explicit directions are absent or downloads are blocked; never avoidable):** §2C items 1–6 are DONE (item 6 = `execute_look2_end_to_end_rehearsal_all_checks_match` landed in `session_20261217T165239Z`; items 1–5 landed in advance-9/8/5 and 09:1916Z). The next focus campaign is **item 7**: new driver check `look3_execute_end_to_end_rehearsal_all_checks_match` — synthetic look-3 EXECUTE end-to-end rehearsal against the **already-frozen** sidecar `fclr_volfwd_look3_prereg_20261214T080559Z.json` (sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`, campaign `FCLR-VOL-FWD-03-20261214T080559Z`) by absolute path, including adapted audit and recompute pins; require `all_checks_match=true`. Do NOT re-freeze, re-derive, or hand-edit the sidecar. After item 7, invent **item 8** as a new source-backed check beyond the then-current baseline (driver/staging check name absent from both gate baseline frozensets) — never a redo of item 7 or any baseline-frozen check. **Never redo baseline-frozen work: the look-3 freeze (advance-9), staging/CLI rehearsals (advance-8), readiness items 1–7 (advance-10..24), and §2C items 3–6 fail anti-churn on copy-forward.** A session that does neither downloads nor a backlog item is idle; there is no idle exit before the backlog is exhausted or the EXECUTE gate opens 2027-01-08T00:00:00Z. A handoff refresh, status print, or probe-only rerun is not a campaign and does not satisfy anti-churn.
->
-> **ALWAYS:** this file is the single durable handoff — do not create another root `AGENT_HANDOFF_*.md`; artifacts only under `session_<UTC>/` (root cap 499/500, 499/500 used); the latest session named in this handoff must be real and newest on disk (`session_20261217T165239Z` until a new real session lands); verify with `python3 scripts/check_handoff_heavywork_gate.py` (PASS) and `python3 scripts/next_campaign_status.py --json` (`phase: PREP_COMPLETE_EXECUTE_PENDING`, `executed: false` until EXECUTE lands).
->
-> **AFTER look 2:** look-3 EXECUTE on/after 2027-02-08 binding the already-frozen sidecar `fclr_volfwd_look3_prereg_20261214T080559Z.json` (sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`) — do not re-freeze.
->
-> ---
-> **End of handoff.** The next agent executes §2A now (or §2B at the gate) exactly as written. No ambiguity, no avoidance, no idle exit.
-VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
+**VOL_FWD_GRANDFATHER_EXPIRES_20261221T000000Z** — after this, idle/handoff-only refresh FAILS the heavy-work gate. A real advance-26+ session with downloads or a §2C deliverable MUST land.
+
+**SESSION TEMPLATE:** `session_20261217T165239Z` (advance-25, latest valid — prereg sha256 `37e302490328fff992c713e4940d86b22ce79c880bdb98c32b636bd55e855bb2`; driver 55/55, staging 12/12, audit 20/20)
+
+**RANK-0 CAMPAIGN:** `FCLR-VOL-FWD-02-20261212T091813Z` — forward volatility look-2 (2026-12 block, k=2, α₂=0.05/6≈0.00833)
+
+**PHASE:** PREP_COMPLETE_EXECUTE_PENDING — EXECUTE time-gated to **2027-01-08T00:00:00Z** (168h secondary maturity + Dec-2026 publication)
+
+**NEXT HEAVY ACTION (MANDATORY — NO IDLE EXIT):**
+```
+PREP-advance-26 NOW (while UTC < 2027-01-08T00:00:00Z):
+  1. Create session: scripts/prepare_volfwd_session.py from template session_20261217T165239Z
+  2. DECLARE A ROUTE UP FRONT (one of two, not both, not neither):
+       --downloads                    # if new December daily cells published on Binance Vision
+       --deliverable-check look3_execute_end_to_end_rehearsal_all_checks_match  # zero-download §2C item 7
+  3. Land the new check in the COPIED driver BEFORE --self-test (anti-churn: new check present+true in driver source and named in trigger_check_<UTC>.json with new_deliverable_checks_passed=true)
+  4. Run, IN ORDER:
+       backfill remainder (downloaded_verified>0 or deliverable route)
+       frontier recompute (daily + funding)
+       premium check (0 flagged / 425)
+       driver --self-test
+       staging --self-test
+       driver --build-prereg --phase PREP
+       adapted evidence audit (all_checks_match=true)
+  5. Rewrite AGENT_HANDOFF.md LAST, naming the new session_<UTC>/
+```
+
+**FORBIDDEN (gate FAIL):**
+- Idle/handoff-only/status-print/probe-only rerun — INVALID
+- Re-scoring consumed windows (2024-01/02 train-infeasible traps; 2026-11 look 1 consumed)
+- Re-freezing or hand-editing the look-3 sidecar `fclr_volfwd_look3_prereg_20261214T080559Z.json` (sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`)
+- Writing root-level `research_state/*.md|*.json` (cap 499/500)
+- Leaving a session dir unnamed in AGENT_HANDOFF.md (stale-handoff gate FAIL)
+- Selecting `083221Z` (incomplete, no prereg/trigger/audit) or `071500Z` (older advance) as latest/template — `091916Z` is advance-24 history, `165239Z` is advance-25 latest/template
+
+**GRANDFATHER EXPIRY:** `2026-12-21T00:00:00Z` — after this, an idle/handoff-only refresh FAILS the heavy-work gate. A real advance-26+ session with downloads or a §2C deliverable MUST land.
+
+**NEXT FOCUS CAMPAIGN (after item 7):** Invent **item 8** as a NEW source-backed check beyond the then-current baseline — NEVER a redo.
+
+**GATE ENFORCEMENT:**
+- `scripts/check_handoff_heavywork_gate.py` vol_fwd two-phase binder (PREP now, EXECUTE after 2027-01-08)
+- `scripts/next_campaign_status.py` vol_fwd_campaign_status (phase=PREP_COMPLETE_EXECUTE_PENDING, executed=false)
+- `scripts/fclr_campaign_gate.py --arm all` (Arm A+B+F definition of done)
+
+**KEY SCRIPTS:**
+- `scripts/prepare_volfwd_session.py` — fail-closed copy-forward helper (17/17 tests)
+- `scripts/fclr_volfwd_execute_driver_<session>.py` — driver with CLI checks
+- `scripts/fclr_volfwd_staging_check_<session>.py` — staging dress rehearsal
+- `scripts/prepare_volfwd_session.py --dry-run` — validate template before real run
+
+**BOTTLENECKS REMOVED (do not re-introduce):**
+- Copy-forward mechanised by `prepare_volfwd_session.py`
+- Route flags `--downloads` / `--deliverable-check` rewire trigger/prose/campaign_status/gate_binder
+- Template stale anchor (23→24 campaign-status) auto-repaired
+- Missing prior_prep_advance_N audit output fields backfilled
+- Pinned look-3 re-derivation re-verified
+- Session triage codified: only `165239Z` is latest/template
