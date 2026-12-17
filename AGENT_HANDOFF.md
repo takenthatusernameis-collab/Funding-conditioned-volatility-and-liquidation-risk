@@ -1,7 +1,45 @@
-# AGENT HANDOFF — 2026-12-17T13:13:00Z
+# AGENT HANDOFF — 2026-12-17T13:16:47Z
 
 ## REPOSITORY CONTEXT
 **Funding-conditioned-volatility-and-liquidation-risk** — quantitative crypto research program studying funding-rate conditioned volatility forecasting and liquidation risk across two source families (Binance Vision 5-symbol + Ironflow Hyperliquid bulk). Every confirmatory campaign to date has returned **NOT_SUPPORTED**; both repo-name frontiers are exhausted except the active sequential forward-accrual campaign.
+
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-17T13:16:47Z
+
+**Task**: Execute FCLR-VOL-FWD-02 look 2 EXECUTE phase in ONE fresh session on/after **2027-01-08T00:00:00Z**.
+
+**Why**: Look 1 (2026-11) returned NOT_SUPPORTED. Look 2 PREP is complete through advance-13 (session_20261215T013443Z, prereg sha 227c823d…). Look 2 EXECUTE is time-gated until 2027-01-08 (168h secondary maturity completes 2027-01-08T00:00:00Z). The December 2026 daily cells (SOL/XRP markPriceKlines-2026-12-13, Dec-14+ markPriceKlines, fundingRate-2026-12 daily) and the fundingRate-2026-12 monthly zip are still unpublished at Binance Vision (HTTP 404) and will be retried at EXECUTE.
+
+**When**: On or after **2027-01-08T00:00:00Z**. Do NOT attempt EXECUTE before — `check_handoff_heavywork_gate.py` enforces this timestamp and will fail closed.
+
+**How**: From repo root:
+```bash
+pip install -r requirements.txt   # driver --preflight refuses without deps
+python3 scripts/prepare_volfwd_session.py \
+  --utc 20270108T000000Z \
+  --downloads \
+  --downloads-description "remainder cells published since the template probe (handoff section 2A downloads route)"
+cd research_state/session_20270108T000000Z
+python3 fclr_volfwd_backfill_20270108T000000Z.py
+python3 fclr_volfwd_frontier_recompute_20270108T000000Z.py
+python3 fclr_volfwd_premium_check_20270108T000000Z.py
+python3 fclr_volfwd_execute_driver_20270108T000000Z.py --self-test
+python3 fclr_volfwd_staging_check_20270108T000000Z.py --self-test
+python3 fclr_volfwd_execute_driver_20270108T000000Z.py --build-prereg --phase EXECUTE
+python3 fclr_volfwd_evidence_audit_20270108T000000Z.py
+python3 fclr_volfwd_eval_20270108T000000Z.py
+python3 fclr_volfwd_recompute_20270108T000000Z.py
+```
+
+**Forbidden (gate failure = violation)**:
+- Never hand-copy the eight stage scripts — `prepare_volfwd_session.py` is the only authorized copy mechanism.
+- Never re-freeze the look-3 sidecar (sha e7859748…); `--build-prereg --phase EXECUTE` binds it, does not freeze.
+- Never re-score consumed windows (2024-01/02 ready-listed months are train-infeasible traps; Dec-12/13/14 2026 are the only valid test block).
+- Never write root-level `research_state/*.md|*.json` (498/500 cap, 2 slots left).
+- Never declare "no executable campaign remains" while this rank-0 task sits at `READY_EXECUTE_TIME_GATED_20270108` — that is a direct gate violation.
+
+**Next campaign (automatic after look-2 EXECUTE)**: FCLR-VOL-FWD-03-20261214T080559Z — look 3 (k=3, α₃=0.05/12) on the 2027-01 block, EXECUTE on/after 2027-02-08, binding the frozen look-3 sidecar via `--build-prereg --phase EXECUTE` — do not re-freeze.
+
+**Gate**: Rewrite AGENT_HANDOFF.md LAST, then pass `python3 scripts/check_handoff_heavywork_gate.py`.
 
 ## CURRENT RANK-0 CAMPAIGN
 **FCLR-VOL-FWD-02-20261212T091813Z** — forward look 2 (k=2, α₂=0.05/(2×3)=0.00833…) on the **2026-12** calendar block.
@@ -86,7 +124,7 @@ python3 scripts/check_handoff_heavywork_gate.py
 | **Never hand-copy** the eight stage scripts | `prepare_volfwd_session.py` is the only authorized copy mechanism |
 | **Never re-freeze** look-3 prereg | Frozen sidecar `fclr_volfwd_look3_prereg_20261214T080559Z.json` (sha `e7859748…`) is bound by driver at EXECUTE; `--build-prereg --phase EXECUTE` binds it, does not freeze |
 | **Never re-score consumed windows** | 2024-01/02 ready-listed months are train-infeasible traps; Dec-12/13/14 2026 are the only valid test block for look-2 |
-| **No root-level research_state/*.md\|*.json** | Cap 500 files; 2 slots left — write only under `session_<UTC>/` |
+| **No root-level research_state/*.md\|*.json** | Cap 500 files; 1 slot left (499/500) — write only under `session_<UTC>/` |
 | **Session dir must be named in AGENT_HANDOFF.md** | Stale-handoff gate FAILs if latest session not recorded |
 | **Driver preflight enforces deps + complete frontier** | EXECUTE refuses until `panel_and_funding_complete=true` AND `funding_monthly_complete=true` |
 
