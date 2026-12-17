@@ -395,6 +395,18 @@ Current UTC `2026-12-17T03:26:39Z` is before the `2027-01-08T00:00:00Z` gate (~2
 - GAP-TRACKA-03 liquidation-risk closure (not re-run, read-only verification): `FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z` verdict `DEPLOY_WITH_RECALIBRATION`; parent `FCLR-GAP-TRACKA-03` terminally PROMOTED on discrimination (C-index +5.56% relative, CI [+0.71%, +2.76%] excluding zero, Holm passes); recompute `all_checks_match=true` (10/10), evidence audit pass, trigger check non-empty; sealed holdout 2026-05..2026-10 never opened.
 
 ---
-**Generated:** 2026-12-17T03:26:39Z (supersedes the 2026-12-17T03:22:40Z refresh)
+## SESSION LOG — 2026-12-17T03:28:50Z (gate re-verification-and-exit; no state change; bottleneck re-check negative; initial task message current)
+
+Verified at this session start:
+- Gate 1 (Gate 4 reopen): **0** — PASS
+- Gate 2 (Structural closure): **5/5 tests passed** — PASS
+- Gate 3 (Outcome leakage): **No leakage** (grep over `research_state/` for 2026-12|2027-01 outcome labels returns empty — matches show `never_tested_before` / `no outcome computed`) — PASS
+- Gate 4 (Panel incomplete): **panel_complete: False, missing: 115** — PASS (expected, date-gated; remaining dates 2026-12-16..2027-01-07 only)
+- Machine heavy-work gate (`scripts/check_handoff_heavywork_gate.py --json`): **PASS** — `pass=true`, `vol_fwd.phase=PREP`/`vol_fwd.pass=true`, `heavy_session_id=session_20261207T040000Z`, `latest_session_id=session_20261216T073541Z`, `grandfather_expires_utc=20270108T000000Z`, `handoff_stale=false`, no failures; gap_tracka_03_calib `pass=true`; overall gate PASS.
+- Bottleneck re-check: no new agent-removable defect. The 115 symbol-days / 350 cells (2026-12-16..2027-01-07 daily OHLCV + Dec-2026 funding) are genuinely future or not-yet-published; Binance 2026-12-16 archives remain 404. Wall-clock gate and future-date data are not agent-removable. All agent-removable bottlenecks removed: GAP-TRACKA-03 calibration artifacts carried forward (FIXED 2026-12-16T22:35:10Z), grandfather marker full ISO valid (FIXED), 2026-12-15 archive closure complete (FIXED 2026-12-16T20:37:16Z). Stale-handoff trap inert (`HANDOFF_NEXT_SESSION.obsolete_20261128T123301Z.md`, `HANDOFF_NEXT_SESSION_20261216T114930Z.superseded.md`). Remaining agent-removable work is only `FCLR-VOL-FWD-02-EXECUTE-20270108` on/after 2027-01-08T00:00:00Z, then queued look 3.
+
+Current UTC `2026-12-17T03:28:50Z` is before the `2027-01-08T00:00:00Z` gate (~22 days remaining). All gates pass; no heavy work remains before the gate. Exiting cleanly after gates. No new PREP session, no EXECUTE attempt, no outcome inspection, no cosmetic status work. Bottleneck removal is complete except the wall-clock gate and genuinely future/not-yet-published data, neither of which is agent-removable. The single campaign remains `FCLR-VOL-FWD-02-EXECUTE-20270108`.
+
+**Generated:** 2026-12-17T03:28:50Z (supersedes the 2026-12-17T03:26:39Z refresh)
 **Expires:** 2027-01-08T00:00:00Z (or when a valid reopen trigger appears)
 **Single durable artifact.** No other context carries forward.
