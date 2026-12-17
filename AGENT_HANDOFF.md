@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Funding-conditioned Volatility and Liquidation Risk
-**Generated (UTC):** 2026-12-17T11:31:23Z
+**Generated (UTC):** 2026-12-17T11:36:14Z
 **Session context:** The latest completed heavy session is `session_20261217T091916Z` (PREP-advance-23 equivalent, all §2C readiness items 1-6 complete with 20+ new tested deliverables). Prior handoff archived at `handoff_archive/AGENT_HANDOFF_20261214T090143Z.md`. Gate `scripts/check_handoff_heavywork_gate.py` PASS; `scripts/next_campaign_status.py --json` vol_fwd phase PREP, executed=false, prep_downloaded_verified=0.
 
 ---
@@ -67,7 +67,7 @@ This is the **only remaining heavy work** in the entire program. Follow the fron
 9. Stage recompute (only after eval exists): `--stage-recompute --session-utc <UTC> --prereg-sha256 <P> --manifest-json-sha256 <sha> --manifest-md-sha256 <sha> --frontier-json-sha256 <sha> --eval-py-sha256 <Y> --repair-json-sha256 <premium-JSON sha> --invalid-eval-sha256 <E>`. Then run `python3 .../fclr_volfwd_recompute_<UTC>.py`; require `all_checks_match=true`.
 10. Adapt copied evidence-audit to EXECUTE (mandatory edits: `phase` PREP→EXECUTE; frontier check `complete==True`; premium `n_missing==0`; drop `no_outcome_artifacts_in_prep`; trigger = `FORWARD_LOOK2_EXECUTE_COMPLETE_EVAL_RECOMPUTE_AUDIT_<UTC>` with eval verdict; keep helper's chain/pinned-look3 blocks, re-point `EXPECTED_CHAIN`/`prior_session_*` at EXECUTE prereg bindings) and run it. A verbatim PREP copy fails its own phase/outcome checks in EXECUTE — that is expected; adapting it is the work.
 11. Verify `all_checks_match=true` in eval-audit, recompute, driver-check, staging-check JSONs; then LAST, rewrite this handoff naming this session and run the gate (must PASS) + status tool (must show look-2 executed).
-12. **After look-2 EXECUTE:** look-3 EXECUTE on/after 2027-02-08 binds the **already-frozen** look-3 prereg sidecar `fclr_volfwd_look3_prereg_20261214T080559Z.json` (sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`, campaign `FCLR-VOL-FWD-03-20261214T080559Z`) — do NOT re-freeze or hand-edit it; the look-3 EXECUTE session stages its eval/recompute against that frozen file.
+12. **After look 2:** look-3 EXECUTE on/after 2027-02-08 binds the **already-frozen** look-3 prereg sidecar `fclr_volfwd_look3_prereg_20261214T080559Z.json` (sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`, campaign `FCLR-VOL-FWD-03-20261214T080559Z`) — do NOT re-freeze or hand-edit it; the look-3 EXECUTE session stages its eval/recompute against that frozen file.
 
 ---
 
@@ -128,7 +128,7 @@ All six §2C backlog items are **complete and baseline-frozen** in the gate. Red
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **SESSION START — 2026-12-17T11:31:23Z (current UTC; EXECUTE gate opens 2027-01-08T00:00:00Z)**
+> **SESSION START — 2026-12-17T11:36:14Z (current UTC; EXECUTE gate opens 2027-01-08T00:00:00Z)**
 >
 > **TASK (inferred from repo priority: Funding-conditioned-volatility-and-liquidation-risk; lead pillar = funding-conditioned volatility):** complete FCLR-VOL-FWD-02 forward look 2 (2026-12 block, k=2, α₂=0.05/6=0.008333...) — the ONLY unfinished, admissible, never-scored cell in the program. Do not re-score any consumed window; do not compute any December outcome before the EXECUTE prereg freeze; do not evaluate a truncated December block.
 >
