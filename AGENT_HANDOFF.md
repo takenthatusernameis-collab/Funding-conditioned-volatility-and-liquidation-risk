@@ -1,11 +1,11 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261217T211004Z; updated 2026-12-17T21:10:04Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261217T211349Z; updated 2026-12-17T21:13:49Z)
 
 ## REPOSITORY: Funding-conditioned-volatility-and-liquidation-risk
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-17T21:10:04Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-17T21:13:49Z
 
 **TASK_ID: VOL_FWD_ADVANCE27_ITEM8_DUE_20261221T000000Z**
-**REFRESH_UTC: 20261217T211004Z**
+**REFRESH_UTC: 20261217T211349Z**
 
 ### PRIORITIZATION BY REPO NAME (two halves)
 - **Half 1 — Funding-conditioned volatility: RANK-0 ACTIVE.** `FCLR-VOL-FWD-02-20261212T091813Z`, forward look 2 (2026-12, k=2, α₂≈0.00833). PREP is complete through advance-26 (`session_20261217T181607Z`; item 7 `look3_execute_end_to_end_rehearsal_all_checks_match` LANDED; driver 56/56, staging 12/12, audit 20/20 `all_checks_match=true`; PREP prereg sha256 `e8388beaa73f87da6b9b6ec25fd5e26b491b7df09aaa9b47ae0a9fa693caeaa3`). The next heavy action is **PREP-advance-27 with item 8** — ONE new source-backed check beyond the advance-26 56-driver/12-staging baseline, OR record-evidenced downloads. EXECUTE look 2 is gated `2027-01-08T00:00:00Z`; look-3 EXECUTE is gated `2027-02-08T00:00:00Z` against frozen sidecar `fclr_volfwd_look3_prereg_20261214T080559Z.json` (sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`).
@@ -96,9 +96,10 @@ PREP-advance-27 NOW (while UTC < 2026-12-21T00:00:00Z):
 
 **DEPENDENCIES:** `numpy 2.5.5`, `pandas 3.1.2`, `scipy 1.18.1`, `pyarrow 26.0.1` (installed this refresh; already in `requirements.txt`), `requests`, `pytest`. EXECUTE must still `pip install -r requirements.txt` on a fresh runner (driver preflight enforces).
 
-**SINGLE DURABLE HANDOFF / ARCHIVE:** `AGENT_HANDOFF.md` at repo root is the sole active durable handoff; the gate reads this file alone. This refresh has an archival copy at `handoff_archive/INITIAL_TASK_MESSAGE_20261217T211004Z.md`. No other root `AGENT_HANDOFF_*.md` or root initial-task file is authoritative; old files under `handoff_archive/` are history (some marked `.superseded`/`.obsolete`).
+**SINGLE DURABLE HANDOFF / ARCHIVE:** `AGENT_HANDOFF.md` at repo root is the sole active durable handoff; the gate reads this file alone. This refresh has an archival copy at `handoff_archive/INITIAL_TASK_MESSAGE_20261217T211349Z.md`. No other root `AGENT_HANDOFF_*.md` or root initial-task file is authoritative; old files under `handoff_archive/` are history (some marked `.superseded`/`.obsolete`).
 
 **REFRESH LOG (TIMESTAMPED):**
 - 2026-12-17T20:07:08Z — `experiment_frontier.json` last_refresh: advance-26/item 7 landed; `next_focus_campaign` advanced to item 8; headline `next_action_heavy` still said PREP-advance-26/item 7 (stale) — corrected in this refresh.
 - 2026-12-17T20:59:58Z — AGENT_HANDOFF refresh: item 7 LANDED in `session_20261217T181607Z`; anti-churn baseline ratcheted to 56/12; advance-27/item 8 due before `2026-12-21T00:00:00Z`.
-- 2026-12-17T21:10:04Z — this refresh: item 8 made the mandatory next focus (recommended `look3_execute_preflight_boundary_all_checks_match` or downloads); pyarrow 26.0.1 installed, `fclr_campaign_gate.py --arm all` 19/19; frontier headline synced; archive copy written. No new heavy session; latest/template remains `session_20261217T181607Z`.
+- 2026-12-17T21:10:04Z — AGENT_HANDOFF refresh: item 8 made the mandatory next focus (recommended `look3_execute_preflight_boundary_all_checks_match` or downloads); pyarrow 26.0.1 installed, `fclr_campaign_gate.py --arm all` 19/19; frontier headline synced; archive copy written. No new heavy session; latest/template remains `session_20261217T181607Z`.
+- 2026-12-17T21:13:49Z — this refresh: timestamps updated to 20261217T211349Z; AGENT_HANDOFF.md confirmed as the sole single durable handoff; advance-27/item 8 remains mandatory due before 2026-12-21T00:00:00Z; no new heavy session; latest/template remains `session_20261217T181607Z`; all bottlenecks confirmed removed; focus campaign locked to Half 1 (funding-conditioned volatility), Half 2 (liquidation risk) closed.
