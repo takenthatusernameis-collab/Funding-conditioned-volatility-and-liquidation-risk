@@ -1,10 +1,10 @@
-# AGENT HANDOFF — 2026-12-17T10:40:46Z
+# AGENT HANDOFF — 2026-12-17T11:18:55Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
 **Repository:** `Funding-conditioned-volatility-and-liquidation-risk`
 **Durable handoff:** this file is the single active handoff. All prior handoffs are archived under `handoff_archive/` and are stale; do not re-read them for instructions.
-**Handoff timestamp:** 2026-12-17T10:40:46Z
+**Handoff timestamp:** 2026-12-17T11:18:55Z
 **Next valid EXECUTE window:** on/after 2027-01-08T00:00:00Z
 **Look-3 EXECUTE window:** on/after 2027-02-08T00:00:00Z (frozen sidecar `fclr_volfwd_look3_prereg_20261214T080559Z.json`, sha256 e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345)
 **Grandfather / phase marker:** `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z`
@@ -113,6 +113,6 @@ Before declaring progress, the next session MUST produce under its `session_<UTC
 Both halves are structurally exhausted per `FCLR-PROGRAM-CLOSURE-SYNTHESIS-01` (§16: 8+ distinct confirmatory routes × 2 independent source families = structural exhaustion). FCLR-VOL-FWD is the **sole remaining** campaign touching the repo name's first half on admissible free data (Binance Vision unauthenticated). The second half (liquidation risk) has no remaining admissible source — `FCLR-LIQ-CONTAGION-001` closed it. The locally cached 3-block frontier is exhausted (2024-01/02 are train-infeasible traps); the rank-0 campaign is a different estimand (sequential forward accrual) and MUST be executed before the program is closed. Do NOT declare exhaustion.
 
 ### TIMESTAMP
-**Handoff created:** 2026-12-17T10:40:46Z (single durable handoff; supersedes 2026-12-16T11:49:30Z and all archive entries)
+**Handoff created:** 2026-12-17T11:18:55Z (single durable handoff; supersedes 2026-12-16T11:49:30Z and all archive entries)
 **Next valid EXECUTE window:** on/after 2027-01-08T00:00:00Z
 **Look-3 EXECUTE window:** on/after 2027-02-08T00:00:00Z (bound by frozen sidecar sha256 e7859748...)
