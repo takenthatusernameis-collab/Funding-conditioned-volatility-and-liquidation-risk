@@ -1,7 +1,7 @@
-# AGENT HANDOFF — 2026-12-17T04:36:54Z
+# AGENT HANDOFF — 2026-12-17T05:26:35Z
 ## Funding-conditioned-volatility-and-liquidation-risk — Next Session Initial Task
 
-## INITIAL TASK AT A GLANCE — 2026-12-17T04:36:54Z — NON-AVOIDABLE FOCUS: FCLR-VOL-FWD-02-EXECUTE-20270108
+## INITIAL TASK AT A GLANCE — 2026-12-17T05:26:35Z — NON-AVOIDABLE FOCUS: FCLR-VOL-FWD-02-EXECUTE-20270108
 
 Repository name mandates two halves: **(1) funding-conditioned volatility** and **(2) liquidation risk**. Priority from the name:
 
@@ -19,14 +19,14 @@ State re-verified at `2026-12-17T04:36:54Z`: the working tree contains only the 
 
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-17T04:36:54Z (inferred, timestamped, non-delegable)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-17T05:26:35Z (inferred, timestamped, non-delegable)
 
 **Repository name:** `Funding-conditioned-volatility-and-liquidation-risk` — repo name mandates both halves. The **liquidation-risk half is CLOSED** on the frozen ironflow_bulk panel: Track A source acquisition is structurally blocked (0/22 candidates admissible), but the hazard/time-to-event estimand `FCLR-GAP-TRACKA-03` is terminally PROMOTED on discrimination (C-index 0.627062 -> 0.661896; +0.034834; +5.56% relative; bootstrap CI [+0.71%, +2.76%] excluding zero; Holm passes; 336 coins; 10 non-overlapping 30-day blocks; n=101,418), and `FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z` returned `DEPLOY_WITH_RECALIBRATION` (C2 log-loss/Brier/ECE degrade vs B1, so deploy only with a train-only recalibration layer). Recompute `all_checks_match=true` (10/10), evidence audit pass, trigger check non-empty. Sealed holdout 2026-05..2026-10 never opened. No liquidation-risk heavy work remains; do not re-run GAP-TRACKA-03 or open the sealed holdout without a new outcome-blind prereg.
 
 The **funding-conditioned-volatility half** is exhausted on broad/panel designs (`Track B`, all confirmatory arms `NOT_SUPPORTED`, independently recomputed; no §17 promotion met), leaving **Track C (Forward Volatility)** — `FCLR-VOL-FWD-02` sequential forward look 2 — as the only active track with a defined path to decision-grade evidence.
 
 **Priority track:** Track C (Forward Volatility) — `FCLR-VOL-FWD-02` sequential forward look 2. Liquidation-risk heavy work: **NONE** — do not re-run GAP-TRACKA-03, do not open the sealed holdout, and do not re-probe dead liquidation-source endpoints.
-**Current UTC:** `2026-12-17T04:36:54Z`
+**Current UTC:** `2026-12-17T05:26:35Z`
 **Gate:** `2027-01-08T00:00:00Z` (test_end 2026-12-31 + 7d maturity buffer for the 168h secondary horizon; panel_end 2027-01-07) — approximately 22 days out; wall-clock only, not agent-removable
 **Status:** `PREP_COMPLETE_DATE_GATED` — prep complete, EXECUTE blocked by wall-clock gate only
 
@@ -160,7 +160,7 @@ Expected results: Gate 1 = 0; Gate 2 = 5 passed; Gate 3 = empty (no leakage); Ga
 
 This file is the only active handoff. All other handoffs are history; every file under `handoff_archive/` that predates the 2026-12-10 liquidation-risk program closure is superseded and is not a second source of truth — including the `AGENT_HANDOFF_2026-11-2*` files that claim an unblocked liquidation-risk gap or "EXECUTE HEAVY WORK NOW". `handoff_archive/HANDOFF_NEXT_SESSION_20261216T114930Z.superseded.md` was archived as superseded and is not a second source of truth. `handoff_archive/HANDOFF_NEXT_SESSION.obsolete_20261128T123301Z.md` (formerly `HANDOFF_NEXT_SESSION.md`, 2026-11-28T12:33:01Z) predates the 2026-12-10 liquidation-risk program closure and is obsolete — it says "EXECUTE HEAVY WORK NOW" on liquidation risk; it was renamed with an `.obsolete_` marker and a leading "DO NOT EXECUTE" banner so it cannot be mistaken for the durable handoff. Do not read or act on it. Do not treat archived `INITIAL_TASK_MESSAGE_*.md` files as current.
 
-## SESSION LOG — 2026-12-17T04:36:54Z (handoff consolidation; bottleneck re-check; no state change)
+## SESSION LOG — 2026-12-17T05:26:35Z (handoff refresh; gate re-verified; no state change)
 
 Verified at this session start (all gates re-run, all pass):
 - Gate 1 (Gate 4 reopen): **0** — PASS
@@ -169,9 +169,9 @@ Verified at this session start (all gates re-run, all pass):
 - Gate 4 (Panel incomplete): **panel_complete: False, missing: 115** — PASS (expected, date-gated; remaining dates 2026-12-16..2027-01-07 only)
 - Gate 5 (Machine heavy-work gate): **PASS** — `pass=true`, `vol_fwd.phase=PREP`/`vol_fwd.pass=true`, `grandfather_expires_utc=20270108T000000Z`, `handoff_stale=false`, no failures; `gap_tracka_03_calib.pass=true`; overall gate PASS.
 - Backfill manifest: **945 skipped-present-verified + 15 downloaded-verified (2026-12-15) + 350 failed/unverified = 1310 expected** — PASS (sum exact).
-- Bottleneck re-check: no new agent-removable defect. The 115 symbol-days / 350 cells (2026-12-16..2027-01-07 daily OHLCV + Dec-2026 funding) are genuinely future or not-yet-published; Binance 2026-12-16 archives remain 404. Wall-clock gate and future-date data are not agent-removable. All agent-removable bottlenecks removed: GAP-TRACKA-03 calibration artifacts carried forward (FIXED 2026-12-16T22:35:10Z), grandfather marker full ISO valid (FIXED), 2026-12-15 archive closure complete (FIXED 2026-12-16T20:37:16Z), and pre-gate handoff refresh churn removed by consolidating the prior gate logs into this single entry. Stale-handoff trap inert (`HANDOFF_NEXT_SESSION.obsolete_20261128T123301Z.md`, `HANDOFF_NEXT_SESSION_20261216T114930Z.superseded.md`). This rewrite supersedes the 04:24:18Z refresh with the same state, one consolidated session entry, and an enforced anti-churn rule. Remaining agent-removable work is only `FCLR-VOL-FWD-02-EXECUTE-20270108` on/after 2027-01-08T00:00:00Z, then queued look 3.
+- Bottleneck re-check: no new agent-removable defect. The 115 symbol-days / 350 cells (2026-12-16..2027-01-07 daily OHLCV + Dec-2026 funding) are genuinely future or not-yet-published; Binance 2026-12-16 archives remain 404. Wall-clock gate and future-date data are not agent-removable. All agent-removable bottlenecks removed: GAP-TRACKA-03 calibration artifacts carried forward (FIXED 2026-12-16T22:35:10Z), grandfather marker full ISO valid (FIXED), 2026-12-15 archive closure complete (FIXED 2026-12-16T20:37:16Z), and pre-gate handoff refresh churn removed by consolidating the prior gate logs into this single entry. Stale-handoff trap inert (`HANDOFF_NEXT_SESSION.obsolete_20261128T123301Z.md`, `HANDOFF_NEXT_SESSION_20261216T114930Z.superseded.md`). This refresh supersedes the 04:36:54Z entry with the same state, gate re-verified at 05:26:35Z, anti-churn enforced. Remaining agent-removable work is only `FCLR-VOL-FWD-02-EXECUTE-20270108` on/after 2027-01-08T00:00:00Z, then queued look 3.
 
 ---
-**Generated:** 2026-12-17T04:36:54Z (handoff consolidation; supersedes the 04:24:18Z refresh — same state, single session entry, anti-churn enforced)
+**Generated:** 2026-12-17T05:26:35Z (handoff refresh; gate re-verified; same state, single session entry, anti-churn enforced)
 **Expires:** 2027-01-08T00:00:00Z (or when a valid reopen trigger appears)
 **Single durable artifact.** No other context carries forward.
