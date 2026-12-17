@@ -1,6 +1,6 @@
 # AGENT HANDOFF — Funding-conditioned Volatility and Liquidation Risk
-**Generated (UTC):** 2026-12-17T13:27:56Z
-**Session context:** Gate-repair + next-session handoff. The prior handoff (2026-12-17T13:25:34Z) referenced a non-existent future target (2027-01-08T00:00:00Z) as the "latest completed heavy session", causing `check_handoff_heavywork_gate.py` to fail with `HEAVY_SESSION_DIR_MISSING`. This refresh corrects the handoff to name the actual latest completed heavy session on disk (`session_20261217T091916Z`, PREP readiness item 7) and issues the correct next task. Prior handoff archived at `handoff_archive/AGENT_HANDOFF_20261217T132534Z.md` (to be created).
+**Generated (UTC):** 2026-12-17T14:06:03Z
+**Session context:** Gate-verified handoff refresh. `check_handoff_heavywork_gate.py` PASS (all conditions met); `next_campaign_status.py` confirms rank-0 campaign FCLR-VOL-FWD-02 in PREP_COMPLETE_EXECUTE_PENDING phase; latest completed heavy session on disk is `session_20261217T091916Z` (PREP-advance-13 + readiness item 7). Prior handoff archived at `handoff_archive/AGENT_HANDOFF_20261217T132756Z.md`.
 
 ---
 
@@ -140,7 +140,7 @@ Not done in this refresh, deliberately: no patch to the frozen advance-9 session
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-> **SESSION START — 2026-12-17T13:27:56Z (current UTC; EXECUTE gate opens 2027-01-08T00:00:00Z; grandfather expires 2026-12-21T00:00:00Z)**
+> **SESSION START — 2026-12-17T14:06:03Z (current UTC; EXECUTE gate opens 2027-01-08T00:00:00Z; grandfather expires 2026-12-21T00:00:00Z)**
 >
 > **TASK (inferred from repo priority: Funding-conditioned-volatility-and-liquidation-risk; lead pillar = funding-conditioned volatility):** complete FCLR-VOL-FWD-02 forward look 2 (2026-12 block, k=2, α₂=0.05/6=0.008333...) — the ONLY unfinished, admissible, never-scored cell in the program. Do not re-score any consumed window; do not compute any December outcome before the EXECUTE prereg freeze; do not evaluate a truncated December block.
 >
