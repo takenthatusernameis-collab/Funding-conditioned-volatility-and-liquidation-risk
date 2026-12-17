@@ -1,11 +1,11 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261217T212349Z; updated 2026-12-17T21:23:49Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261217T220034Z; updated 2026-12-17T22:00:34Z)
 
 ## REPOSITORY: Funding-conditioned-volatility-and-liquidation-risk
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-17T21:23:49Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-17T22:00:34Z
 
 **TASK_ID: VOL_FWD_ADVANCE27_ITEM8_DUE_20261221T000000Z**
-**REFRESH_UTC: 20261217T211923Z**
+**REFRESH_UTC: 20261217T220034Z**
 
 ### PRIORITIZATION BY REPO NAME (two halves)
 - **Half 1 — Funding-conditioned volatility: RANK-0 ACTIVE.** `FCLR-VOL-FWD-02-20261212T091813Z`, forward look 2 (2026-12, k=2, α₂≈0.00833). PREP is complete through advance-26 (`session_20261217T181607Z`; item 7 `look3_execute_end_to_end_rehearsal_all_checks_match` LANDED; driver 56/56, staging 12/12, audit 20/20 `all_checks_match=true`; PREP prereg sha256 `e8388beaa73f87da6b9b6ec25fd5e26b491b7df09aaa9b47ae0a9fa693caeaa3`). The next heavy action is **PREP-advance-27 with item 8** — ONE new source-backed check beyond the advance-26 56-driver/12-staging baseline, OR record-evidenced downloads. EXECUTE look 2 is gated `2027-01-08T00:00:00Z`; look-3 EXECUTE is gated `2027-02-08T00:00:00Z` against frozen sidecar `fclr_volfwd_look3_prereg_20261214T080559Z.json` (sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`).
@@ -68,6 +68,10 @@ PREP-advance-27 NOW (while UTC < 2026-12-21T00:00:00Z):
 - `scripts/next_campaign_status.py` (vol_fwd_campaign_status) — RANK-0 `FCLR-VOL-FWD-02` PREP complete / EXECUTE pending 2027-01-08; look-3 sidecar frozen.
 - `scripts/fclr_campaign_gate.py --arm all` (Arm A+B+F definition of done) — current result **19/19 PASS** after pyarrow installation (A0 unblocked).
 
+**HEAVY-WORK LOCK (NON-AVOIDANCE — NO IDLE EXIT):**
+- Exactly one active frontier item remains: rank-0 `FCLR-VOL-FWD-02-20261212T091813Z` (Half 1, funding-conditioned volatility). Its PREP is complete through advance-26, and its only remaining heavy work is **PREP-advance-27 with ONE new source-backed check** (recommended `look3_execute_preflight_boundary_all_checks_match`, never a redo of item 7 and never a copy-forward of the 56/12 baseline) **or record-evidenced downloads**, due before `2026-12-21T00:00:00Z`. A handoff-only/status/probe-only refresh before that timestamp is invalid by handoff (not an advance); after it, idle/handoff-only fails `PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE`. Never re-score a consumed window or re-freeze the look-3 sidecar.
+- After advance-27 the next heavy action is EXECUTE look 2 in ONE fresh session on/after `2027-01-08T00:00:00Z` (backfill to 1310/1310, frontier complete daily+funding, premium 0/425, `--preflight EXECUTE_READY`, `--build-prereg --phase EXECUTE`, stage+run eval, stage+run recompute, adapted EXECUTE audit, handoff LAST; require `all_checks_match=true`), then look-3 EXECUTE on/after `2027-02-08T00:00:00Z` binding the frozen sidecar `fclr_volfwd_look3_prereg_20261214T080559Z.json` (sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`). Half 2 (liquidation risk) is closed/negative by program decision and is not blocked; do not reopen it without a new admissible source or data release.
+
 **KEY SCRIPTS:**
 - `scripts/prepare_volfwd_session.py` — fail-closed copy-forward helper (17/17 tests); `--downloads` or `--deliverable-check/--deliverable-staging-check` + description; refuses a check name already present in the template (anti-redo).
 - `scripts/fclr_volfwd_execute_driver_<session>.py` — driver with CLI checks incl. `look3_execute_end_to_end_rehearsal_all_checks_match` (advance-26, now baseline) and the new item-8 boundary check when landed.
@@ -86,6 +90,12 @@ PREP-advance-27 NOW (while UTC < 2026-12-21T00:00:00Z):
 - Advance-26 item 7 landed: driver self-test 56/56 incl. `look3_execute_end_to_end_rehearsal_all_checks_match`; staging 12/12; audit 20/20 `all_checks_match=true`; PREP prereg frozen `e8388beaa73f87da6b9b6ec25fd5e26b491b7df09aaa9b47ae0a9fa693caeaa3`.
 - Advance-27 must exceed the 56/12 baseline; item 8 is the recommended new check (not a redo of item 7).
 
+**BOTTLENECK TRIAGE (2026-12-17T22:00:34Z):**
+- Active work: exactly ONE — rank-0 `FCLR-VOL-FWD-02` PREP-advance-27/item 8 (or downloads). Half 2 (liquidation risk) is closed/negative by program decision, not blocked; do not reopen it without a new admissible source or data release. No other frontier item is ACTIVE/BLOCKED/IN_PROGRESS.
+- Removed and not to be re-introduced: pyarrow A0 dependency (26.0.1 installed; `fclr_campaign_gate.py --arm all` 19/19), stale frontier headline (synced to this handoff), copy-forward mechanization (`scripts/prepare_volfwd_session.py`, 17/17 helper tests), stale-anchor repair, PREP→EXECUTE marker correction (`20270108T000000Z`), and the handoff marker (`20261221T000000Z` is baseline-only).
+- Structural ceiling (not a blocker): research_state root is 499/500 md+json; all new artifacts must go under a fresh `research_state/session_<UTC>/` (or the archive), never root-level `research_state/*.md|*.json`.
+- No idle/verify-only exit: every refresh must either land a new `session_<UTC>/` carrying a new deliverable/downloads or explicitly state that it is a non-advance handoff refresh and does NOT complete the 2026-12-21 deadline.
+
 **SESSION TRIAGE:**
 - `session_20261217T181607Z` — advance-26, latest/template, valid (item 7 landed).
 - `session_20261217T165239Z` — advance-25, prior template, superseded as latest.
@@ -96,7 +106,7 @@ PREP-advance-27 NOW (while UTC < 2026-12-21T00:00:00Z):
 
 **DEPENDENCIES:** `numpy 2.5.5`, `pandas 3.1.2`, `scipy 1.18.1`, `pyarrow 26.0.1` (installed this refresh; already in `requirements.txt`), `requests`, `pytest`. EXECUTE must still `pip install -r requirements.txt` on a fresh runner (driver preflight enforces).
 
-**SINGLE DURABLE HANDOFF / ARCHIVE:** `AGENT_HANDOFF.md` at repo root is the sole active durable handoff; the gate reads this file alone. This refresh has an archival copy at `handoff_archive/INITIAL_TASK_MESSAGE_20261217T211349Z.md`. No other root `AGENT_HANDOFF_*.md` or root initial-task file is authoritative; old files under `handoff_archive/` are history (some marked `.superseded`/`.obsolete`).
+**SINGLE DURABLE HANDOFF / ARCHIVE:** `AGENT_HANDOFF.md` at repo root is the sole active durable handoff; the gate reads this file alone. This refresh has an archival copy at `handoff_archive/INITIAL_TASK_MESSAGE_20261217T220034Z.md`; earlier copies (`..._211004Z`, `..._211349Z`, `..._211640Z`) remain history. No other root `AGENT_HANDOFF_*.md` or root initial-task file is authoritative; old files under `handoff_archive/` are history (some marked `.superseded`/`.obsolete`).
 
 **REFRESH LOG (TIMESTAMPED):**
 - 2026-12-17T20:07:08Z — `experiment_frontier.json` last_refresh: advance-26/item 7 landed; `next_focus_campaign` advanced to item 8; headline `next_action_heavy` still said PREP-advance-26/item 7 (stale) — corrected in this refresh.
@@ -106,3 +116,4 @@ PREP-advance-27 NOW (while UTC < 2026-12-21T00:00:00Z):
 - 2026-12-17T21:16:40Z — state reverified at next session start: `check_handoff_heavywork_gate.py` PASS (`heavy_session=session_20261217T181607Z session_ok=True root=499/500`); `fclr_campaign_gate.py --arm all` 19/19 PASS; pyarrow 26.0.1 installed; `next_campaign_status.py` reports rank-0 `FCLR-VOL-FWD-02` ACTIVE with executable heavy work remaining (PREP-advance-27/item 8 mandatory before `2026-12-21T00:00:00Z`); no new bottlenecks; all previously removed bottlenecks (pyarrow A0, frontier sync, copy-forward mechanization, stale-anchor repair) remain resolved; latest/template session unchanged `session_20261217T181607Z`.
 - 2026-12-17T21:19:23Z — final handoff refresh: repo-name priority re-confirmed (Half 1 funding-conditioned volatility RANK-0 ACTIVE via `FCLR-VOL-FWD-02-20261212T091813Z`; Half 2 liquidation risk EXHAUSTED/NEGATIVE); heavywork gate PASS; campaign gate 19/19 PASS; no new heavy session landed; latest/template remains `session_20261217T181607Z`; PREP-advance-27/item 8 mandatory before `2026-12-21T00:00:00Z`; all bottlenecks confirmed removed; focus campaign locked to Half 1.
 - 2026-12-17T21:23:49Z — refreshed single durable handoff to current timestamp; state reverified: `check_handoff_heavywork_gate.py` PASS (`heavy_session=session_20261217T181607Z session_ok=True root=499/500`); `fclr_campaign_gate.py --arm all` 19/19 PASS (pyarrow 26.0.1 installed, A0 unblocked); `next_campaign_status.py` reports rank-0 `FCLR-VOL-FWD-02` ACTIVE with executable heavy work remaining (PREP-advance-27/item 8 mandatory before `2026-12-21T00:00:00Z`); no new bottlenecks; all previously removed bottlenecks (pyarrow A0, frontier sync, copy-forward mechanization, stale-anchor repair) remain resolved; latest/template session unchanged `session_20261217T181607Z`; focus campaign locked to Half 1 (funding-conditioned volatility), Half 2 (liquidation risk) closed.
+- 2026-12-17T22:00:34Z — refreshed single durable handoff to current timestamp; repo-name priority re-confirmed (Half 1 `FCLR-VOL-FWD-02-20261212T091813Z` RANK-0 ACTIVE; Half 2 liquidation risk EXHAUSTED/NEGATIVE/closed). State reverified: `check_handoff_heavywork_gate.py` PASS (`heavy_session=session_20261217T181607Z session_ok=True root=499/500`); `fclr_campaign_gate.py --arm all` 19/19 PASS; `next_campaign_status.py` rank-0 ACTIVE with executable heavy work remaining (PREP-advance-27/item 8 mandatory before `2026-12-21T00:00:00Z`). No new heavy session; latest/template remains `session_20261217T181607Z`. Added HEAVY-WORK LOCK (non-avoidance / no idle exit) and BOTTLENECK TRIAGE (single active campaign; pyarrow, frontier-sync, copy-forward, stale-anchor bottlenecks remain removed; root 499/500 is the only structural ceiling). Archive copy written to `handoff_archive/INITIAL_TASK_MESSAGE_20261217T220034Z.md`.
