@@ -1,0 +1,25 @@
+# Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20261217T181607Z, PREP)
+
+- Frozen: 2026-12-17T18:19:57Z | status: FROZEN_PRE_OUTCOMES
+- sha256: e8388beaa73f87da6b9b6ec25fd5e26b491b7df09aaa9b47ae0a9fa693caeaa3
+
+Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
+
+- backfill_manifest_json_sha256: 102276b0cadc37366f49e33a97096044e0441c6ffa862c76a78e10c87719b4c8
+- backfill_manifest_md_sha256: edf9506414364fdbf226171bad91cb34cfd4ae6259c80aeefb7d902c4c7eba83
+- execute_driver_check_json_sha256: 94cfd37a9ce2b8866965b727a98b166db3962258e347afe4baeb70f4d1788620
+- frontier_recompute_json_sha256: 74affb737f98aa78d0d41ef3e887f23451b3a6407bab1a0ff034a5aa256fbf35
+- frontier_recompute_py_sha256: 002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd
+- premium_check_json_sha256: 47a61920a196dfaed1770cb824712adce3d3e1ef9c6ff90611ee61055de3bcd7
+- prep_coverage_state: panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)
+- prior_prep_advance_25_prereg_sha256: 37e302490328fff992c713e4940d86b22ce79c880bdb98c32b636bd55e855bb2
+- prior_prep_advance_2_prereg_sha256: 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0
+- prior_prep_advance_3_prereg_sha256: 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa
+- prior_prep_advance_prereg_sha256: c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e
+- prior_prep_prereg_sha256: 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d
+- prior_prep_session: session_20261213T002048Z
+- prior_session_id: session_20261217T165239Z
+- prior_session_prereg_sha256: 37e302490328fff992c713e4940d86b22ce79c880bdb98c32b636bd55e855bb2
+- staging_check_json_sha256: cb1cd7767870cfef8602cabbe9214ad5d14923f13d5c59288c91521a4038eaaf
+
+PREP-advance-26: land look3_execute_end_to_end_rehearsal_all_checks_match (section 2C item 7) in the copied driver; synthetic look-3 EXECUTE rehearsal on a complete 2027-01 panel, no real outcome read; EXECUTE gated to 2027-02-08
