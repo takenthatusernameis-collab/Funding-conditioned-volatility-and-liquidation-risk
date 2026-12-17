@@ -97,24 +97,34 @@
     "prep_advance25_frontier": "incomplete 110 unpublished symbol-days + 5 funding-monthly missing",
     "prep_advance25_premium": "315 checked / 0 flagged / 110 missing",
     "prep_advance25_evidence_audit": "all_checks_match=true (20 checks incl. new deliverable check present+true in driver source and named in trigger_check JSON) + alias; trigger carries new_tested_deliverable + new_deliverable_checks_passed=true",
-   "section2c_items_3_5": [
-    "execute_adapted_audit_rehearsal_all_checks_match (item 3)",
-    "backfill_corrupt_zip_quarantines_and_resume_idempotent (item 4)",
-    "look3_staging_placeholders_fail_closed (item 5)"
-   ],
-    "next_focus_campaign_item_6": "execute_look2_end_to_end_rehearsal_all_checks_match — LANDED in session_20261217T165239Z (advance-25); synthetic complete-panel end-to-end look-2 EXECUTE rehearsal, all_checks_match=true, no real outcome; do not redo",
-    "next_focus_campaign_item_7": "look3_execute_end_to_end_rehearsal_all_checks_match — NEXT FOCUS CAMPAIGN for the next zero-download session: synthetic look-3 EXECUTE against the already-frozen sidecar fclr_volfwd_look3_prereg_20261214T080559Z.json (sha256 e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345); do not re-freeze; after item 7 invent item 8 as a NEW source-backed check beyond the then-current baseline — never a redo",
+    "prep_advance26_session": "session_20261217T181607Z",
+    "prep_advance26_prereg_sha256": "e8388beaa73f87da6b9b6ec25fd5e26b491b7df09aaa9b47ae0a9fa693caeaa3",
+    "prep_advance26_driver_checks": "56/56 true",
+    "prep_advance26_staging_checks": "12/12 true",
+    "prep_advance26_audit_checks": "20/20 true",
+    "prep_advance26_backfill": "975 sha-verified / 335 HEAD-probed remainder / 0 downloaded at probe",
+    "prep_advance26_frontier": "incomplete 110 unpublished symbol-days + funding_missing=['BTCUSDT:2026-12','ETHUSDT:2026-12','BNBUSDT:2026-12','SOLUSDT:2026-12','XRPUSDT:2026-12']",
+    "prep_advance26_premium": "315 checked / 0 flagged / 110 missing",
+    "prep_advance26_evidence_audit": "all_checks_match=true (20 checks incl. item 7 look3_execute_end_to_end_rehearsal_all_checks_match present+true in driver/staging source and named in trigger_check JSON with new_deliverable_checks_passed=true) + alias",
+    "section2c_items_3_5": [
+     "execute_adapted_audit_rehearsal_all_checks_match (item 3)",
+     "backfill_corrupt_zip_quarantines_and_resume_idempotent (item 4)",
+     "look3_staging_placeholders_fail_closed (item 5)"
+    ],
+    "section2c_item_6": "execute_look2_end_to_end_rehearsal_all_checks_match — LANDED in session_20261217T165239Z (advance-25); synthetic complete-panel end-to-end look-2 EXECUTE rehearsal, all_checks_match=true, no real outcome; do not redo",
+    "section2c_item_7": "look3_execute_end_to_end_rehearsal_all_checks_match — LANDED in session_20261217T181607Z (advance-26); synthetic look-3 EXECUTE rehearsal on complete 2027-01 panel against frozen sidecar e7859748..., all_checks_match=true; do not re-freeze sidecar; do not redo",
+    "next_focus_campaign_item_8": "Invent ONE NEW source-backed check beyond the then-current baseline — NEVER a redo. Recommended concrete item 8: a DRIVER-level look-3 EXECUTE readiness/date-gate boundary check (e.g. look3_execute_preflight_boundary_all_checks_match) proving the synthetic complete look-3 bundle refuses --preflight before 2027-02-08T00:00:00Z and passes EXECUTE_READY at it, with the complete-frontier and 425-cell premium gates live. If new upstream cells are published instead, use the downloads route and let the record-bound manifest carry the advance.",
     "copy_forward_helper": "scripts/prepare_volfwd_session.py (fail-closed, --dry-run; --downloads / --deliverable-check route flags rewire trigger/prose/campaign_status/gate_binder and repair the template's one-generation-stale campaign-status anchor; 17/17 tests in tests/test_prepare_volfwd_session.py)",
-   "bottlenecks_removed": [
-    "copy-forward mechanised by scripts/prepare_volfwd_session.py",
-    "route-flagged --downloads / --deliverable-check trigger/prose/campaign_status/gate_binder rewiring",
-    "template stale 23->24 campaign-status anchor repair",
-    "missing prior_prep_advance_N audit output fields backfilled",
-    "pinned look-3 re-derivation re-verified",
-    "dangling handoff_archive/AGENT_HANDOFF_20261217T132756Z.md reference retired (prior handoff is git commit 9cdb05c6a / 2026-12-17T15:30:52Z)",
-    "session triage: 083221Z incomplete/superseded and 071500Z older; 091916Z advance-24 history (valid but not latest); 165239Z advance-25 is the latest valid template"
-   ],
-   "latest_heavy_session": "session_20261217T165239Z",
+    "bottlenecks_removed": [
+     "copy-forward mechanised by scripts/prepare_volfwd_session.py",
+     "route-flagged --downloads / --deliverable-check trigger/prose/campaign_status/gate_binder rewiring",
+     "template stale 23->24 campaign-status anchor repair",
+     "missing prior_prep_advance_N audit output fields backfilled",
+     "pinned look-3 re-derivation re-verified",
+     "dangling handoff_archive/AGENT_HANDOFF_20261217T132756Z.md reference retired (prior handoff is git commit 9cdb05c6a / 2026-12-17T15:30:52Z)",
+     "session triage: 083221Z incomplete/superseded and 071500Z older; 091916Z advance-24 history (valid but not latest); 165239Z advance-25 superseded; 181607Z advance-26 latest/template"
+    ],
+   "latest_heavy_session": "session_20261217T181607Z",
    "root_cap": "499/500",
    "time_gate": "2027-01-08T00:00:00Z",
    "grandfather_expiry": "2026-12-21T00:00:00Z"
@@ -128,7 +138,7 @@
    {
     "phase": 1,
     "name": "look2_2026_12_prep",
-    "status": "COMPLETE (PREP session_20261212T110244Z + PREP-ADVANCE session_20261213T002048Z + PREP-ADVANCE-2 session_20261213T020730Z + PREP-ADVANCE-3 session_20261213T022821Z + PREP-ADVANCE-4 session_20261213T034702Z + PREP-ADVANCE-5 session_20261213T045715Z incl. look-3 scaffold + PREP-ADVANCE-6 session_20261213T053909Z incl. EXECUTE CLI pass-path locked (prereg sha256 dad73e60b7390836a1d85ae01708fe4949b68ac7f241d3f9df43d4a406e34af8) + PREP-ADVANCE-7 session_20261213T134238Z Dec-12 backfill landed 15 cells (900 sha-verified/15 downloaded/395 remainder; prereg sha256 626643304a3a949d7ff57f1321d757bf950a23a2c7a47679668a4ad4db95efc4) + PREP-ADVANCE-8 session_20261213T160615Z EXECUTE staging dress rehearsal landed (driver 33/33, staging 10/10; 915 sha-verified/0 downloaded/395 remainder; prereg sha256 8a66ca88a6dc7a6db582a42c32d6487a3e843f0fcbb5f82ea66356cf4a93c16d)) + PREP-ADVANCE-9 session_20261214T080559Z look-3 prereg FROZEN sidecar fclr_volfwd_look3_prereg_20261214T080559Z.json sha256 e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345 (campaign FCLR-VOL-FWD-03-20261214T080559Z; EXECUTE on/after 2027-02-08 binds it, do NOT re-freeze) + PREP-ADVANCE-11..24 and readiness items 1-7 through session_20261217T091916Z (advance-24: readiness item 7 key/schema robustness + readiness item 6 leakage/perturbation suite; driver 54/54, staging 12/12; §2C items 3-5 landed)"
+    "status": "COMPLETE (PREP session_20261212T110244Z + PREP-ADVANCE session_20261213T002048Z + PREP-ADVANCE-2 session_20261213T020730Z + PREP-ADVANCE-3 session_20261213T022821Z + PREP-ADVANCE-4 session_20261213T034702Z + PREP-ADVANCE-5 session_20261213T045715Z incl. look-3 scaffold + PREP-ADVANCE-6 session_20261213T053909Z incl. EXECUTE CLI pass-path locked (prereg sha256 dad73e60b7390836a1d85ae01708fe4949b68ac7f241d3f9df43d4a406e34af8) + PREP-ADVANCE-7 session_20261213T134238Z Dec-12 backfill landed 15 cells (900 sha-verified/15 downloaded/395 remainder; prereg sha256 626643304a3a949d7ff57f1321d757bf950a23a2c7a47679668a4ad4db95efc4) + PREP-ADVANCE-8 session_20261213T160615Z EXECUTE staging dress rehearsal landed (driver 33/33, staging 10/10; 915 sha-verified/0 downloaded/395 remainder; prereg sha256 8a66ca88a6dc7a6db582a42c32d6487a3e843f0fcbb5f82ea66356cf4a93c16d)) + PREP-ADVANCE-9 session_20261214T080559Z look-3 prereg FROZEN sidecar fclr_volfwd_look3_prereg_20261214T080559Z.json sha256 e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345 (campaign FCLR-VOL-FWD-03-20261214T080559Z; EXECUTE on/after 2027-02-08 binds it, do NOT re-freeze) + PREP-ADVANCE-11..24 and readiness items 1-7 through session_20261217T091916Z (advance-24: readiness item 7 key/schema robustness + readiness item 6 leakage/perturbation suite; driver 54/54, staging 12/12; §2C items 3-5 landed) + PREP-ADVANCE-25 session_20261217T165239Z (advance-25: driver 55/55, staging 12/12, audit 20/20 all_checks_match=true; prereg sha256 37e30249...; backfill 1 downloaded verified / 974 present verified / 335 unpublished remainder) + PREP-ADVANCE-26 session_20261217T181607Z (advance-26: item 7 LANDED look3_execute_end_to_end_rehearsal_all_checks_match; driver 56/56 incl. new look-3 check; staging 12/12; audit 20/20 all_checks_match=true; prereg sha256 e8388beaa73f87da6b9b6ec25fd5e26b491b7df09aaa9b47ae0a9fa693caeaa3; backfill 975 sha-verified / 335 HEAD-probed remainder / 0 downloaded at probe; frontier incomplete in unpublished tail + funding_missing x5; premium 315 checked / 0 flagged)"
    },
    {
     "phase": 2,
@@ -142,31 +152,32 @@
    }
   ],
   "next_focus_campaign": {
-   "item": 7,
-   "check": "look3_execute_end_to_end_rehearsal_all_checks_match",
-   "then_item": 8,
-   "then_check": null,
-   "rule": "one new source-backed check per zero-download session; never redo baseline-frozen work or a prior item; item 8 invented at the item-7 session, absent from both gate baseline frozensets, never a redo; no idle exit"
-  },
-  "single_durable_handoff": "AGENT_HANDOFF.md at repo root; no other root AGENT_HANDOFF_*.md or root initial-task file; gate reads this file alone",
-  "session_triage": {
-   "latest_valid_template": "session_20261217T165239Z (advance-25, latest)",
-   "prior_valid_template": "session_20261217T091916Z (advance-24, superseded as latest)",
-   "incomplete_superseded": "session_20261217T083221Z (no prereg/trigger/audit)",
-   "older_advance": "session_20261217T071500Z",
-   "rule": "do not select incomplete/older/non-latest sessions as latest or helper template"
-  },
-  "last_refresh": {
-   "utc": "2026-12-17T17:32:37Z",
-   "kind": "handoff-only maintenance + stale-initial-task-message/frontier repair",
-   "new_heavy_session": false,
-   "changes": [
-    "AGENT_HANDOFF.md INITIAL TASK MESSAGE refreshed: template session_20261217T165239Z (advance-25 done; item 6 landed; item 7 next; PREP-advance-26 next), route flags --downloads / --deliverable-check look3_execute_end_to_end_rehearsal_all_checks_match, invent item 8 after item 7",
-    "experiment_frontier.json rank-0 repaired: pointed at advance-24/item 6 (stale bottleneck removed), latest_heavy_session/session_triage/next_focus_campaign advanced to advance-25/item 7/then item 8",
-    "session triage: 083221Z incomplete/superseded, 071500Z older, 091916Z advance-24 history, 165239Z latest/template",
-    "no idle exit reaffirmed; gate PASS + next_campaign_status PREP_COMPLETE_EXECUTE_PENDING executed:false unchanged"
-   ]
-  }
+    "item": 8,
+    "check": null,
+    "then_item": 9,
+    "then_check": null,
+    "rule": "one new source-backed check per zero-download session; never redo baseline-frozen work or a prior item; item 8 invented at the item-8 session, absent from both gate baseline frozensets, never a redo; no idle exit"
+   },
+   "single_durable_handoff": "AGENT_HANDOFF.md at repo root; no other root AGENT_HANDOFF_*.md or root initial-task file; gate reads this file alone",
+   "session_triage": {
+    "latest_valid_template": "session_20261217T181607Z (advance-26, latest)",
+    "prior_valid_template": "session_20261217T165239Z (advance-25, superseded as latest)",
+    "incomplete_superseded": "session_20261217T083221Z (no prereg/trigger/audit)",
+    "older_advance": "session_20261217T071500Z",
+    "rule": "do not select incomplete/older/non-latest sessions as latest or helper template"
+   },
+   "last_refresh": {
+    "utc": "2026-12-17T20:07:08Z",
+    "kind": "advance-26 landed (item 7 look3_execute_end_to_end_rehearsal_all_checks_match); experiment_frontier.json synced to AGENT_HANDOFF.md 20261217T194945Z; next_focus_campaign advanced to item 8; session triage updated to advance-26 latest/template; no idle exit",
+    "new_heavy_session": true,
+    "changes": [
+     "advance-26 session_20261217T181607Z completed with item 7 (look3_execute_end_to_end_rehearsal_all_checks_match) landed; driver 56/56, staging 12/12, audit 20/20 all_checks_match=true; prereg sha256 e8388beaa73f87da6b9b6ec25fd5e26b491b7df09aaa9b47ae0a9fa693caeaa3",
+     "next_focus_campaign advanced from item 7 to item 8 (invent NEW source-backed check; never a redo; recommended: driver-level look-3 EXECUTE readiness/date-gate boundary check look3_execute_preflight_boundary_all_checks_match)",
+     "session triage updated: latest_valid_template=session_20261217T181607Z (advance-26); prior_valid_template=session_20261217T165239Z (advance-25)",
+     "experiment_frontier.json now consistent with AGENT_HANDOFF.md REFRESH_UTC 20261217T194945Z",
+     "grandfather expiry 2026-12-21T00:00:00Z: next session MUST land advance-27 with item 8 deliverable or downloads before this timestamp"
+    ]
+   }
  },
  {
   "rank": 32,
