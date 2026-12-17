@@ -1,0 +1,92 @@
+{
+ "all_checks_match": true,
+ "bootstrap": {
+  "c2_b1_cindex": {
+   "hi": 0.027575649785636685,
+   "lo": 0.007138205209776681,
+   "n": 2000
+  },
+  "n_bootstrap": 2000,
+  "valid_reps": 2000
+ },
+ "campaign_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+ "checks": [
+  {
+   "b1": 0.6270624183788814,
+   "c2": 0.6618959806100868,
+   "check": "c2_cindex_gt_b1",
+   "pass": true
+  },
+  {
+   "b1": 0.0148,
+   "c2": 0.0352,
+   "check": "c2_ece_gt_b1",
+   "pass": true
+  },
+  {
+   "check": "cindex_ci_excludes_zero",
+   "hi": 0.027575649785636685,
+   "lo": 0.007138205209776681,
+   "pass": true
+  },
+  {
+   "check": "materiality_floor_met",
+   "pass": true,
+   "rel_cindex_pct": 5.555039053569682
+  },
+  {
+   "check": "holm_passes",
+   "holm_adj_p": [
+    0.002,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pass": true
+  },
+  {
+   "check": "decision_in_vocabulary",
+   "decision": "DEPLOY_WITH_RECALIBRATION",
+   "pass": true
+  },
+  {
+   "check": "metrics_brier_logloss_ece_numeric",
+   "pass": true
+  },
+  {
+   "check": "decision_curve_present",
+   "pass": true
+  },
+  {
+   "check": "n_events_ge_1",
+   "pass": true
+  },
+  {
+   "check": "sealed_holdout_not_opened",
+   "pass": true
+  }
+ ],
+ "decision": "DEPLOY_WITH_RECALIBRATION",
+ "eval_id": "fclr_gapt03_calib_eval_20261216T073541Z",
+ "experiment_id": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z",
+ "generated_at": "2026-12-07T10:20:00Z",
+ "method": "independent stdlib/numpy recompute; no pandas DataFrame core",
+ "n_checks": 10,
+ "recompute_id": "fclr_gapt03_calib_recompute_20261216T073541Z",
+ "results": {
+  "b1_brier": 0.05620710108366858,
+  "b1_cindex": 0.6270624183788814,
+  "b1_ece": 0.0148,
+  "b1_logloss": 0.22524610512029428,
+  "c2_brier": 0.06088945141600003,
+  "c2_cindex": 0.6618959806100868,
+  "c2_ece": 0.0352,
+  "c2_logloss": 0.3431300609066612,
+  "diff_cindex": 0.03483356223120537,
+  "rel_cindex_pct": 5.555039053569682
+ },
+ "sealed_holdout_status": "SEALED \u2014 2026-05..2026-10 never opened",
+ "session_id": "session_20261217T091916Z",
+ "session_utc": "20261217T071500Z",
+ "verdict": "DEPLOY_WITH_RECALIBRATION"
+}
