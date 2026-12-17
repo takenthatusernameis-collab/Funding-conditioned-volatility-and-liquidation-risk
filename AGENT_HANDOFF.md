@@ -1,9 +1,9 @@
-# AGENT HANDOFF — 2026-12-17T13:22:28Z
+# AGENT HANDOFF — 2026-12-17T13:25:34Z
 
 ## REPOSITORY CONTEXT
 **Funding-conditioned-volatility-and-liquidation-risk** — quantitative crypto research program studying funding-rate conditioned volatility forecasting and liquidation risk across two source families (Binance Vision 5-symbol + Ironflow Hyperliquid bulk). Every confirmatory campaign to date has returned **NOT_SUPPORTED**; both repo-name frontiers are exhausted except the active sequential forward-accrual campaign. Repository name leads with "Funding-conditioned-volatility" — the lead pillar is funding-conditioned VOLATILITY, not liquidation risk.
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-17T13:22:28Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-17T13:25:34Z
 
 **Task**: Execute FCLR-VOL-FWD-02 look 2 EXECUTE phase in ONE fresh session on/after **2027-01-08T00:00:00Z**.
 
