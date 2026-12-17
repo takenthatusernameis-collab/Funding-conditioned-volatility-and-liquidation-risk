@@ -5,14 +5,14 @@
   "program_status": "ACTIVE",
   "task": "FCLR-VOL-FWD-02-20261212T091813Z",
   "generated": "2026-12-12T08:24:46Z",
-  "refreshed": "2026-12-16T07:37:46Z",
-  "last_checked": "2026-12-16T07:37:46Z",
+  "refreshed": "2026-12-17T16:00:33Z",
+  "last_checked": "2026-12-17T16:00:33Z",
   "last_verdict": "LOOK_1_NOT_SUPPORTED",
-  "next_action_heavy": "EXECUTE forward look 2 (2026-12 block, k=2, alpha_2=0.05/(2*3)=0.008333...) in ONE fresh session on/after 2027-01-08, driven by fclr_volfwd_execute_driver_<UTC>.py (create the session with scripts/prepare_volfwd_session.py from the latest PREP template (incl. --downloads downloads-route rewiring + --deliverable-check section-2C rewiring, helper tests 16/16, 2026-12-14T23:33:52Z) (session_20261215T174640Z, PREP-advance-18, as of this refresh) -- never hand-copy the eight stage scripts or the frozen look-3 sidecar; driver self-test 39/39 incl. (advance-15 downloads route; \u00a72C items 2-5 landed in advances 11-14) look-3 prereg freeze look3_scaffold_prereg_frozen_pre_outcomes + EXECUTE CLI pass-path checks + PREP-advance-8 staging dress rehearsal cli_stage_eval_wrong_prereg_sha_refuses_unchanged/cli_stage_eval_pins_match_prereg_bindings/cli_staged_eval_passes_prereg_and_binding_asserts/cli_stage_recompute_pins_match_recompute_pins (temp fake repo: staging CLI --stage-eval/--stage-recompute in-place paths + staged-eval prereg/binding asserts exercised end-to-end for the first time) + funding-monthly split-readiness + premium-repair --repair-flagged + look-3 prereg FROZEN pre-outcomes in PREP-advance-9 (sidecar fclr_volfwd_look3_prereg_20261214T080559Z.json sha256 e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345; scaffold derivation retained, never re-freeze) + generic prereg-chain preservation + named prior_prep_advance_7 key + dynamic latest-prior prereg/manifest derivation; staging self-test 12/12 incl. CLI in-place checks cli_stage_eval_refuses_wrong_prereg_sha/cli_stage_eval_inplace_matches_pins/cli_stage_recompute_inplace_matches_pins): (1) pip install -r requirements.txt if imports are missing (verified present 2026-12-13: numpy 2.5.5/pandas 3.1.2/scipy 1.18.1; still step zero on a fresh runner), then driver --preflight refuses until deps present AND frontier panel_and_funding_complete=true (daily AND funding-monthly split) AND premium 0-flagged over the COMPLETE 425-cell panel (if flagged: driver --repair-flagged, then re-check); (2) backfill the 365-cell remainder (advance-18 manifest: 945 skipped-present-verified + 0 downloaded at its probe / 365 remainder) (remainder-only HEAD probe, downloads any now-published cells); (3) frontier recompute complete=true; (4) premium re-check 0 flagged / 425; (5) driver --build-prereg --phase EXECUTE (refuses otherwise) identical design, chain bindings 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d (PREP) + c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e (PREP-advance) + 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0 (PREP-advance-2) + 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa (PREP-advance-3) + 64867da118f56225a7ecc564f3c972831eba1bfc5ac11008a4cb6f2fd5f5f3fd (PREP-advance-4) + 1f5b93e822274a5d33bdf199d0a4bbe5903bb8e5ce512dd28d4b1b4a6e823f57 (PREP-advance-5) + dad73e60b7390836a1d85ae01708fe4949b68ac7f241d3f9df43d4a406e34af8 (PREP-advance-6) + 626643304a3a949d7ff57f1321d757bf950a23a2c7a47679668a4ad4db95efc4 (PREP-advance-7) + 8a66ca88a6dc7a6db582a42c32d6487a3e843f0fcbb5f82ea66356cf4a93c16d (PREP-advance-8), frozen BEFORE any December outcome; (6) stage eval via staging pin-helper, run heavy evaluation (primary C2 vs B1 paired QLIKE @24h); (7) stage recompute via staging-helper --stage-recompute (INVALID_EVAL_SHA=eval-JSON sha256 + EVAL_PY_SHA=staged-eval-py sha256, fail-closed) AFTER eval, then run recompute script all_checks_match=true (no monolithic driver flag exists; per-script CLIs in AGENT_HANDOFF.md section 2B); (8) evidence audit via a helper-created copy adapted to EXECUTE per AGENT_HANDOFF.md section 2B step 10 (phase/frontier/premium/outcome checks; helper pinned look-3 block carried over) (+alias) + trigger + frontier + handoff (LAST step: name your session in AGENT_HANDOFF.md -- a stale handoff fails the whole gate). Gate-bound: scripts/check_handoff_heavywork_gate.py vol_fwd two-phase binder, session/campaign content-bound in both phases; PREP outcome JSON forbidden. NEVER re-score 2026-11 or any TESTED_WINDOWS month; NEVER evaluate a truncated December block before maturity. Pre-January: probe HEAD first (Dec-12 landed in PREP-advance-7 (15 cells, session_20261213T134238Z; PREP-advance-8 remainder probe vs its manifest: 915 sha-verified/0 downloaded/395 remainder, Dec-13 BTC+ETH + Dec-14 markPriceKlines + fundingRate-2026-12 still HTTP 404 at 2026-12-14T04:43:07Z re-probe, Dec-12 control HTTP 200; superseded by 2026-12-14T21:35:59Z HEAD probe: SOLUSDT/XRPUSDT markPriceKlines-2026-12-13 now HTTP 200 (Dec-14 BTC + fundingRate-2026-12 still 404) -- PREP-advance-10 downloads route confidently expected (>=2 cells), handoff section 2C item 2 fallback only if in-session probe lands zero; gate anti-churn baseline ratcheted to PREP-advance-18 (driver 39/staging 12) in scripts/check_handoff_heavywork_gate.py) -- if new cells published (HTTP 200 + downloaded), a full PREP-advance session is owed; if still 404, named hardening backlog = handoff section 2C items 9-17 (items 1-8 landed advances 9/11/12/13/14/16/17/18; items 12-17 pre-specified 2026-12-15T16:41:20Z to exhaust-proof zero-download days to the 2027-01-08 gate) -- any new session dir must still be a full PREP-set session (gate binder) with record-evidenced downloads or a NEW source-backed tested deliverable beyond the advance-18 baseline checks (driver 39 / staging 12, gate-ratcheted to session_20261215T174640Z); verify-and-stop, handoff-only churn, and probe-only copy-forward reruns are INVALID.",
-  "next_unfinished_task": "FCLR-VOL-FWD-02 forward look 2 EXECUTE on 2026-12 (k=2): one fresh session on/after 2027-01-08 with full EXECUTE artifact set (PREP complete session_20261212T110244Z; PREP-advance complete session_20261213T002048Z; PREP-advance-2 complete session_20261213T020730Z prereg sha256 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0; PREP-advance-3 complete session_20261213T022821Z prereg sha256 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa; PREP-advance-4 complete session_20261213T034702Z prereg sha256 64867da118f56225a7ecc564f3c972831eba1bfc5ac11008a4cb6f2fd5f5f3fd; PREP-advance-5 complete session_20261213T045715Z prereg sha256 1f5b93e822274a5d33bdf199d0a4bbe5903bb8e5ce512dd28d4b1b4a6e823f57 incl. look-3 scaffold (k=3, alpha_3=0.05/12, panel 2026-11-15..2027-02-07, NOT frozen); PREP-advance-6 complete session_20261213T053909Z prereg sha256 dad73e60b7390836a1d85ae01708fe4949b68ac7f241d3f9df43d4a406e34af8; PREP-advance-7 complete session_20261213T134238Z prereg sha256 626643304a3a949d7ff57f1321d757bf950a23a2c7a47679668a4ad4db95efc4 (Dec-12 backfill 15 cells, 395-cell remainder; PREP-advance-8 complete session_20261213T160615Z prereg sha256 8a66ca88a6dc7a6db582a42c32d6487a3e843f0fcbb5f82ea66356cf4a93c16d (EXECUTE staging dress rehearsal landed: driver 33/33 incl. 4 staging-CLI/staged-eval rehearsal checks, staging 10/10 incl. 3 CLI in-place checks; remainder probe 915 sha-verified/0 downloaded/395 remaining, Dec-13+ 404 at 2026-12-14T04:43:07Z; gate anti-churn baseline ratcheted to advance-8; PREP-advance-9 complete session_20261214T080559Z prereg sha256 3f7df800b444c496cebdcaffdc8fda79d355df95f566fe8f607a402dc3ac8a00 (Dec-13 backfill 13 cells downloaded-verified, 382 remainder, premium 300/0/125, frontier 127 incomplete; look-3 prereg FROZEN sidecar fclr_volfwd_look3_prereg_20261214T080559Z.json sha e7859748 campaign FCLR-VOL-FWD-03-20261214T080559Z, EXECUTE on/after 2027-02-08 binds it instead of re-freezing; gate baseline ratcheted to advance-9 driver34/staging10); do not redo PREP, do not compute outcomes before EXECUTE prereg freeze). After look-2 EXECUTE: look-3 prereg already frozen in advance-9 (bind frozen sidecar, do not re-freeze); look-3 EXECUTE on/after 2027-02-08.",
+  "next_action_heavy": "PREP-advance-25 now while UTC < 2027-01-08T00:00:00Z: create research_state/session_<UTC>/ with scripts/prepare_volfwd_session.py from template session_20261217T091916Z (advance-24, prereg sha256 6bcee280fcda040f82d9833481fa2a0d5a9d277714638dd516976d27534a75f3; driver 54/54, staging 12/12). Declare a route up front: --downloads if new December cells are published (anti-churn = downloaded_verified>0 with record-level zip sha256+URL per record) or --deliverable-check execute_look2_end_to_end_rehearsal_all_checks_match (anti-churn = the new check present+true in the copied driver source and named in trigger_check_<UTC>.json with new_deliverable_checks_passed=true). Land the new check in the copied driver before --self-test for the deliverable route. Run, in order: backfill remainder (downloaded_verified>0 or deliverable route), frontier recompute, premium check (0 flagged / 425), driver --self-test, staging --self-test, driver --build-prereg --phase PREP, adapted evidence audit, then rewrite AGENT_HANDOFF.md LAST naming the new session. Never redo baseline-frozen work: look-3 freeze (advance-9), staging/CLI rehearsals (advance-8), readiness items 1-7 (advance-10..24), and §2C items 3-5 (09:1916Z) fail anti-churn on copy-forward. No idle exit: handoff refresh/status print/probe-only rerun is INVALID. At/after 2027-01-08T00:00:00Z: EXECUTE look 2 in ONE fresh session per handoff §2B (backfill to 1310/1310, frontier complete daily+funding, premium 0/425, --preflight EXECUTE_READY, --build-prereg --phase EXECUTE, stage+run eval, stage+run recompute, adapted EXECUTE audit, handoff LAST; require all_checks_match=true). Next focus campaign: §2C item 6, then item 7 (look-3 EXECUTE rehearsal against frozen sidecar e7859748...). After look 2: look-3 EXECUTE on/after 2027-02-08 binding the frozen sidecar; do not re-freeze. Full per-advance chain and item text: AGENT_HANDOFF.md §2/§2C/§4; prior advances in research_state/session_*/.",
+  "next_unfinished_task": "FCLR-VOL-FWD-02 forward look 2 (2026-12 block, k=2, alpha_2=0.05/(2*3)=0.008333...): PREP is COMPLETE through PREP-advance-24 + readiness items 1-7 (session_20261217T091916Z, prereg sha256 6bcee280fcda040f82d9833481fa2a0d5a9d277714638dd516976d27534a75f3; driver 54/54, staging 12/12; backfill 974 verified / 336 remainder; premium 314 checked / 0 flagged). Next heavy action = PREP-advance-25 now (downloads route if new cells landed, else zero-download §2C item 6 end-to-end look-2 rehearsal), then EXECUTE look 2 in one fresh session on/after 2027-01-08T00:00:00Z per handoff §2B. After look 2: look-3 EXECUTE on/after 2027-02-08 binding the already-frozen sidecar fclr_volfwd_look3_prereg_20261214T080559Z.json (sha256 e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345, campaign FCLR-VOL-FWD-03-20261214T080559Z); do not re-freeze. Do not re-score any consumed window; do not compute December outcomes before the EXECUTE prereg freeze; do not evaluate a truncated December block.",
   "resume_triggers": [],
   "trigger_status": {},
-  "blockers": "Time-gated EXECUTE only: December 2026 daily cells (13 Dec-13 cells landed in PREP-advance-9; SOL/XRP markPriceKlines-2026-12-13 + Dec-14+ + fundingRate-2026-12 still unpublished at advance-9 probe), fundingRate-2026-12 monthly, and 168h secondary maturity complete 2027-01-08. PREP + PREP-advance + PREP-advance-2 + PREP-advance-3 + PREP-advance-4 + PREP-advance-5 + PREP-advance-6 + PREP-advance-7 + PREP-advance-9 complete and gate-green (advance-9 session_20261214T080559Z: 13 Dec-13 cells downloaded-verified + look-3 prereg freeze; 928 verified/382 remainder; advance-8 staging rehearsal retained in baseline); EXECUTE driver (33/33 incl. CLI pass-path + staging rehearsal: funding-split readiness + premium repair + look-3 scaffold + generic chain preservation + named advance_7 key) + staging helper (10/10 incl. CLI in-place staging) tested; gate anti-churn baseline ratcheted to advance-18 (driver 39/staging 12); remaining named hardening backlog: handoff section 2C items 9-17. Deps verified present 2026-12-13 (numpy 2.5.5/pandas 3.1.2/scipy 1.18.1), but EXECUTE must still pip install -r requirements.txt first on a fresh runner (driver preflight enforces). Do NOT re-probe dead discovery endpoints; do NOT re-score consumed windows (2024-01/02 ready-listed months are train-infeasible traps); do NOT write root-level research_state/*.md|*.json (498/500 cap, 2 slots left); do NOT leave a session dir unnamed in AGENT_HANDOFF.md (stale-handoff gate FAIL, observed again pre-refresh this session: HANDOFF_STALE_LATEST_SESSION:session_20261213T045715Z). Copy-forward AND zero-download audit-trigger/prose rewiring are mechanised by scripts/prepare_volfwd_session.py (incl. --deliverable-check/--deliverable-staging-check + --deliverable-description, fail-closed, tested in tests/test_prepare_volfwd_session.py): never hand-copy session scripts, never hand-rewrite the audit trigger block, never re-freeze look-3. Zero-download PREP sessions land exactly ONE named section-2C backlog check (handoff section 2C items 9-17) or evidenced downloads -- no idle/verify-only session.",
+  "blockers": "Time-gated EXECUTE only: 2027-01-08T00:00:00Z (168h secondary maturity + Dec-2026 publication). PREP is COMPLETE through PREP-advance-24 + readiness items 1-7 (session_20261217T091916Z; prereg sha256 6bcee280...; driver 54/54; staging 12/12); latest backfill 974/1310 verified with 336 remainder unpublished at generation; frontier incomplete 111 unpublished tail + 5 funding-monthly missing; premium 314 checked / 0 flagged. VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z — after that an idle/handoff-only refresh fails the gate; December daily-cell downloads or a §2C deliverable must land in a real advance-25+ session. Root cap 499/500 (all new artifacts under session_<UTC>/). Copy-forward/route-flag/stale-anchor bottlenecks removed (scripts/prepare_volfwd_session.py, 17/17 helper tests). Do NOT re-score consumed windows (2024-01/02 are train-infeasible traps; 2026-11 look 1 consumed); do NOT re-freeze or hand-edit the look-3 sidecar; do NOT write root-level research_state/*.md|*.json; do NOT leave a session dir unnamed in AGENT_HANDOFF.md (stale-handoff gate FAIL); do NOT select 083221Z (incomplete, no prereg/trigger/audit) or 071500Z (older advance) as latest/template. Zero-download PREP sessions must land exactly ONE new §2C check (item 6 next) or evidenced downloads; no idle/verify-only session. Deps verified present 2026-12-17 (numpy 2.5.5/pandas 3.1.2/scipy 1.18.1); EXECUTE must still pip install -r requirements.txt on a fresh runner (driver preflight enforces).",
   "evidence": {
    "source_families": 1,
    "binance_vision": "https://data.binance.vision/data/futures/um/{monthly/fundingRate,daily/{markPriceKlines,premiumIndexKlines,indexPriceKlines}/<SYM>/1h}/ unauthenticated",
@@ -79,7 +79,36 @@
    "prep_advance13_prereg_sha256": "227c823d9d1b0f4ebd28290343dadc1cd0917db92d9188e5cca94966a3debbcd",
    "prep_advance13_backfill": "remainder-only probe vs session_20261215T003950Z manifest: 930 skipped-present-verified + 0 downloaded + 380 FAILED remainder (Dec-14/Dec-15 markPriceKlines + fundingRate-2026-12 HTTP 404 at 2026-12-15T01:34:35Z probe; Dec-13 control 200)",
    "prep_advance13_execute_driver": "37/37 incl. new backfill_corrupt_zip_quarantines_and_resume_idempotent (section 2C item 4: real sibling backfill verify() on temp fixtures -- truncated zip + wrong-month csv quarantined/never counted, sha-mismatched valid zip re-verified locally, second pass idempotent zero re-downloads identical verified counts; generation-general fix to the advance-12 EXECUTE-audit rehearsal trigger anchor ADVANCE12->regex ADVANCE\\d+ plus new check added to fake-repo _hardening_names so the adapted fake audit binds it)",
-   "prep_advance13_evidence_audit": "all_checks_match=true (18 checks incl. driver_hardening_checks_present_and_true with the item-4 check, prereg_chain incl. advance_12 key) + alias; trigger FORWARD_LOOK2_PREP_ADVANCE13_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 with new_tested_deliverable + new_deliverable_checks_passed=true; gate anti-churn baseline ratcheted to advance-13 (driver 36->37)"
+   "prep_advance13_evidence_audit": "all_checks_match=true (18 checks incl. driver_hardening_checks_present_and_true with the item-4 check, prereg_chain incl. advance_12 key) + alias; trigger FORWARD_LOOK2_PREP_ADVANCE13_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 with new_tested_deliverable + new_deliverable_checks_passed=true; gate anti-churn baseline ratcheted to advance-13 (driver 36->37)",
+   "prep_advance14_to_24_readiness": "PREP advances 14-24 + readiness items 1-7 completed through session_20261217T091916Z; per-advance manifests/audits live in their session dirs. Readiness item 7 = five key/schema robustness checks (duplicate_out_of_order_keys_detected, funding_missing_not_zero_filled, mark_index_alignment_tolerance_enforced, delisted_symbol_identity_preserved, interrupted_grid_resumes_exact_terminal_keys). Readiness item 6 = leakage/perturbation suite (fwd_row_perturbation_does_not_change_past_forecasts, target_windows_never_overlap_across_splits, embargo_exact_7d_enforced, train_only_standardization_smearing_reproduces, fit_sealed_forbidden_for_headline).",
+   "prep_advance24_session": "session_20261217T091916Z",
+   "prep_advance24_prereg_sha256": "6bcee280fcda040f82d9833481fa2a0d5a9d277714638dd516976d27534a75f3",
+   "prep_advance24_driver_checks": "54/54 true",
+   "prep_advance24_staging_checks": "12/12 true",
+   "prep_advance24_backfill": "974 verified / 336 remainder at session generation",
+   "prep_advance24_frontier": "incomplete 111 unpublished tail + 5 funding-monthly missing",
+   "prep_advance24_premium": "314 checked / 0 flagged",
+   "section2c_items_3_5": [
+    "execute_adapted_audit_rehearsal_all_checks_match (item 3)",
+    "backfill_corrupt_zip_quarantines_and_resume_idempotent (item 4)",
+    "look3_staging_placeholders_fail_closed (item 5)"
+   ],
+   "next_focus_campaign_item_6": "execute_look2_end_to_end_rehearsal_all_checks_match — synthetic complete-panel end-to-end look-2 EXECUTE rehearsal (preflight -> build-prereg -> stage eval -> run eval -> stage recompute -> run recompute -> adapted audit -> trigger), all_checks_match=true, no real outcome; next focus campaign for a zero-download session",
+   "next_focus_campaign_item_7": "look3_execute_end_to_end_rehearsal_all_checks_match — synthetic look-3 EXECUTE against the already-frozen sidecar fclr_volfwd_look3_prereg_20261214T080559Z.json (sha256 e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345); do not re-freeze",
+   "copy_forward_helper": "scripts/prepare_volfwd_session.py (fail-closed, --dry-run; --downloads / --deliverable-check route flags rewire trigger/prose/campaign_status/gate_binder and repair the template's one-generation-stale campaign-status anchor; 17/17 tests in tests/test_prepare_volfwd_session.py)",
+   "bottlenecks_removed": [
+    "copy-forward mechanised by scripts/prepare_volfwd_session.py",
+    "route-flagged --downloads / --deliverable-check trigger/prose/campaign_status/gate_binder rewiring",
+    "template stale 23->24 campaign-status anchor repair",
+    "missing prior_prep_advance_N audit output fields backfilled",
+    "pinned look-3 re-derivation re-verified",
+    "dangling handoff_archive/AGENT_HANDOFF_20261217T132756Z.md reference retired (prior handoff is git commit 9cdb05c6a / 2026-12-17T15:30:52Z)",
+    "session triage: 083221Z incomplete/superseded and 071500Z older; 091916Z is the only valid latest/template"
+   ],
+   "latest_heavy_session": "session_20261217T091916Z",
+   "root_cap": "499/500",
+   "time_gate": "2027-01-08T00:00:00Z",
+   "grandfather_expiry": "2026-12-21T00:00:00Z"
   },
   "phases": [
    {
@@ -90,7 +119,7 @@
    {
     "phase": 1,
     "name": "look2_2026_12_prep",
-    "status": "COMPLETE (PREP session_20261212T110244Z + PREP-ADVANCE session_20261213T002048Z + PREP-ADVANCE-2 session_20261213T020730Z + PREP-ADVANCE-3 session_20261213T022821Z + PREP-ADVANCE-4 session_20261213T034702Z + PREP-ADVANCE-5 session_20261213T045715Z incl. look-3 scaffold + PREP-ADVANCE-6 session_20261213T053909Z incl. EXECUTE CLI pass-path locked (prereg sha256 dad73e60b7390836a1d85ae01708fe4949b68ac7f241d3f9df43d4a406e34af8) + PREP-ADVANCE-7 session_20261213T134238Z Dec-12 backfill landed 15 cells (900 sha-verified/15 downloaded/395 remainder; prereg sha256 626643304a3a949d7ff57f1321d757bf950a23a2c7a47679668a4ad4db95efc4) + PREP-ADVANCE-8 session_20261213T160615Z EXECUTE staging dress rehearsal landed (driver 33/33, staging 10/10; 915 sha-verified/0 downloaded/395 remainder; prereg sha256 8a66ca88a6dc7a6db582a42c32d6487a3e843f0fcbb5f82ea66356cf4a93c16d))"
+    "status": "COMPLETE (PREP session_20261212T110244Z + PREP-ADVANCE session_20261213T002048Z + PREP-ADVANCE-2 session_20261213T020730Z + PREP-ADVANCE-3 session_20261213T022821Z + PREP-ADVANCE-4 session_20261213T034702Z + PREP-ADVANCE-5 session_20261213T045715Z incl. look-3 scaffold + PREP-ADVANCE-6 session_20261213T053909Z incl. EXECUTE CLI pass-path locked (prereg sha256 dad73e60b7390836a1d85ae01708fe4949b68ac7f241d3f9df43d4a406e34af8) + PREP-ADVANCE-7 session_20261213T134238Z Dec-12 backfill landed 15 cells (900 sha-verified/15 downloaded/395 remainder; prereg sha256 626643304a3a949d7ff57f1321d757bf950a23a2c7a47679668a4ad4db95efc4) + PREP-ADVANCE-8 session_20261213T160615Z EXECUTE staging dress rehearsal landed (driver 33/33, staging 10/10; 915 sha-verified/0 downloaded/395 remainder; prereg sha256 8a66ca88a6dc7a6db582a42c32d6487a3e843f0fcbb5f82ea66356cf4a93c16d)) + PREP-ADVANCE-9 session_20261214T080559Z look-3 prereg FROZEN sidecar fclr_volfwd_look3_prereg_20261214T080559Z.json sha256 e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345 (campaign FCLR-VOL-FWD-03-20261214T080559Z; EXECUTE on/after 2027-02-08 binds it, do NOT re-freeze) + PREP-ADVANCE-11..24 and readiness items 1-7 through session_20261217T091916Z (advance-24: readiness item 7 key/schema robustness + readiness item 6 leakage/perturbation suite; driver 54/54, staging 12/12; §2C items 3-5 landed)"
    },
    {
     "phase": 2,
@@ -102,7 +131,33 @@
     "name": "look3_2027_01_forward_block",
     "status": "FROZEN_PRE_OUTCOMES_SIDECAR_LANDED (look-3 scaffold in session_20261213T045715Z; prereg FROZEN in PREP-advance-9 session_20261214T080559Z sidecar fclr_volfwd_look3_prereg_20261214T080559Z.json sha256 e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345 campaign FCLR-VOL-FWD-03-20261214T080559Z; EXECUTE on/after 2027-02-08 binds it, do NOT re-freeze)"
    }
-  ]
+  ],
+  "next_focus_campaign": {
+   "item": 6,
+   "check": "execute_look2_end_to_end_rehearsal_all_checks_match",
+   "then_item": 7,
+   "then_check": "look3_execute_end_to_end_rehearsal_all_checks_match",
+   "rule": "one new source-backed check per zero-download session; never redo baseline-frozen work; no idle exit"
+  },
+  "single_durable_handoff": "AGENT_HANDOFF.md at repo root; no other root AGENT_HANDOFF_*.md or root initial-task file; gate reads this file alone",
+  "session_triage": {
+   "latest_valid_template": "session_20261217T091916Z",
+   "incomplete_superseded": "session_20261217T083221Z (no prereg/trigger/audit)",
+   "older_advance": "session_20261217T071500Z",
+   "rule": "do not select incomplete/older sessions as latest or helper template"
+  },
+  "last_refresh": {
+   "utc": "2026-12-17T16:00:33Z",
+   "kind": "handoff-only maintenance",
+   "new_heavy_session": false,
+   "changes": [
+    "single-durable-handoff header + NEXT TASK summary",
+    "session triage row for 083221Z/071500Z/091916Z",
+    "next-focus-campaign row strengthened (item 6 mandatory, then item 7)",
+    "bottleneck item 6: dangling 132756Z archive reference retired; session triage recorded",
+    "initial task timestamp refreshed; handoff-only maintenance stated; no idle exit emphasized"
+   ]
+  }
  },
  {
   "rank": 32,
@@ -245,7 +300,7 @@
   ],
   "completed_session": "session_20261207T040000Z",
   "completed_utc": "2026-12-07T04:00:00Z",
-  "result_headline": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION COMPLETED_VALIDATED DEPLOY_WITH_RECALIBRATION: discrete-time liquidation hazard C2 vs B1 on 336-coin ironflow_bulk panel. C-index CI [+0.71%, +2.76%] excluding zero (+5.56% rel); calibration degrades (log-loss/Brier/ECE worse). Deployable only with train-only recalibration layer. Independent recompute all_checks_match=true (10/10). All 19 gate artifacts under session_20261207T040000Z/. Both repo-name frontiers exhausted \u2014 no remaining rank-0 campaign on admissible free data."
+  "result_headline": "FCLR-GAP-TRACKA-03-CALIBRATION-DECISION COMPLETED_VALIDATED DEPLOY_WITH_RECALIBRATION: discrete-time liquidation hazard C2 vs B1 on 336-coin ironflow_bulk panel. C-index CI [+0.71%, +2.76%] excluding zero (+5.56% rel); calibration degrades (log-loss/Brier/ECE worse). Deployable only with train-only recalibration layer. Independent recompute all_checks_match=true (10/10). All 19 gate artifacts under session_20261207T040000Z/. Both repo-name frontiers exhausted — no remaining rank-0 campaign on admissible free data."
  },
  {
   "rank": 30,
@@ -256,7 +311,7 @@
   "refreshed": "2026-12-03T14:45:01Z",
   "last_checked": "2026-12-03T14:45:01Z",
   "last_verdict": "NOT_SUPPORTED",
-  "next_action_heavy": "NONE - FCLR-SIGNAL-EXISTENCE-02 COMPLETED under session_20261203T144501Z. Verdict NOT_SUPPORTED: flexible k-NN upper bound worse than B1 on both halves across untouched 2025-12..2026-04 blocks. H1 QLIKE reduction -1.69% (CI95 [-33.8%, +19.0%]), H2 Brier reduction -3.21% (CI95 [-4.66%, -1.72%]); materiality floor not met, CIs include 0/wrong side. Independent stdlib recompute all_checks_match=true (410/410). The full development panel (2025-05..2026-04) is exhausted for signal-existence hypothesis. Resume condition: new admissible source passing rubric OR SSRN H002 access \u2014 pre-register new experiment ID before outcome inspection.",
+  "next_action_heavy": "NONE - FCLR-SIGNAL-EXISTENCE-02 COMPLETED under session_20261203T144501Z. Verdict NOT_SUPPORTED: flexible k-NN upper bound worse than B1 on both halves across untouched 2025-12..2026-04 blocks. H1 QLIKE reduction -1.69% (CI95 [-33.8%, +19.0%]), H2 Brier reduction -3.21% (CI95 [-4.66%, -1.72%]); materiality floor not met, CIs include 0/wrong side. Independent stdlib recompute all_checks_match=true (410/410). The full development panel (2025-05..2026-04) is exhausted for signal-existence hypothesis. Resume condition: new admissible source passing rubric OR SSRN H002 access — pre-register new experiment ID before outcome inspection.",
   "next_unfinished_task": null,
   "resume_triggers": [],
   "trigger_status": {},
@@ -357,7 +412,7 @@
   "refreshed": "2026-12-02T11:53:38Z",
   "last_checked": "2026-12-03T09:36:00Z",
   "last_verdict": null,
-  "next_action_heavy": "NONE \u2014 SUPERSEDED_BY_CLOSURE. FCLR-POOLED-ROBUST-003 is invalid per AGENT_HANDOFF.md \u00a79: it re-tests the exhausted frozen ironflow_bulk development panel (2025-05..2026-04) and violates program closure. All confirmatory paths exhausted NOT_SUPPORTED. Resume conditions NOT met.",
+  "next_action_heavy": "NONE — SUPERSEDED_BY_CLOSURE. FCLR-POOLED-ROBUST-003 is invalid per AGENT_HANDOFF.md §9: it re-tests the exhausted frozen ironflow_bulk development panel (2025-05..2026-04) and violates program closure. All confirmatory paths exhausted NOT_SUPPORTED. Resume conditions NOT met.",
   "next_unfinished_task": null,
   "resume_triggers": [],
   "trigger_status": {},
@@ -367,7 +422,7 @@
    "ironflow_bulk": "cache: research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet (development panel, ~342 coins); sha256 sidecars present (48/48 verified)",
    "verified_utc": "2026-12-03T09:36:00Z",
    "sealed_holdout": "2026-05..2026-10 (DO NOT READ/SCORE)",
-   "gate_enforced": "AGENT_HANDOFF.md FOCUS CAMPAIGN section; scripts/check_handoff_heavywork_gate.py \u2014 FCLR-POOLED-ROBUST-003 gate REJECTED by closure"
+   "gate_enforced": "AGENT_HANDOFF.md FOCUS CAMPAIGN section; scripts/check_handoff_heavywork_gate.py — FCLR-POOLED-ROBUST-003 gate REJECTED by closure"
   },
   "phases": [
    {
@@ -439,7 +494,7 @@
   ],
   "completed_session": "session_20261202T105249Z",
   "completed_utc": "2026-12-02T10:52:49Z",
-  "result_headline": "FCLR-JOINT-TAIL-DEPENDENCE-01 COMPLETED_VALIDATED NOT_SUPPORTED: joint upper-tail funding\u2227liquidation exceedance on frozen ironflow_bulk dev panel. Relative Brier reduction 3.38% (>=2% floor) and bootstrap CI95 [0.0315,0.0388] excludes 0, but Holm-adjusted p all >=0.05 (0.353,0.118,0.235); no block survives multiplicity. Independent stdlib recompute all_checks_match=true (19/19). All 13 artifacts under session_20261202T105249Z/."
+  "result_headline": "FCLR-JOINT-TAIL-DEPENDENCE-01 COMPLETED_VALIDATED NOT_SUPPORTED: joint upper-tail funding∧liquidation exceedance on frozen ironflow_bulk dev panel. Relative Brier reduction 3.38% (>=2% floor) and bootstrap CI95 [0.0315,0.0388] excludes 0, but Holm-adjusted p all >=0.05 (0.353,0.118,0.235); no block survives multiplicity. Independent stdlib recompute all_checks_match=true (19/19). All 13 artifacts under session_20261202T105249Z/."
  },
  {
   "rank": 26,
@@ -494,7 +549,7 @@
   ],
   "completed_session": "session_20261202T085000Z",
   "completed_utc": "2026-12-02T08:50:00Z",
-  "result_headline": "FCLR-JOINT-STRESS-REGIME-01 COMPLETED_VALIDATED NOT_SUPPORTED: joint vol\u2227liq stress-regime occurrence. C2 vs B1 NOT_SUPPORTED (rel Brier -1.95% < 2% floor; Holm not sig); independent recompute all_checks_match=true; all 13 artifacts under session_20261202T085000Z/."
+  "result_headline": "FCLR-JOINT-STRESS-REGIME-01 COMPLETED_VALIDATED NOT_SUPPORTED: joint vol∧liq stress-regime occurrence. C2 vs B1 NOT_SUPPORTED (rel Brier -1.95% < 2% floor; Holm not sig); independent recompute all_checks_match=true; all 13 artifacts under session_20261202T085000Z/."
  },
  {
   "rank": 1,
@@ -527,7 +582,7 @@
    "materiality_floor_rel": 0.02,
    "materiality_met": false,
    "all_checks_match": true,
-   "prior_closure": "Half 1 (volatility) EXHAUSTED per section 16: 16+ confirmatory routes x 2 source families all NOT_SUPPORTED. Half 2 (liquidation risk) contagion forecast-skill campaign now COMPLETED_VALIDATED NOT_SUPPORTED \u2014 sole remaining repo-name frontier closed with a null result."
+   "prior_closure": "Half 1 (volatility) EXHAUSTED per section 16: 16+ confirmatory routes x 2 source families all NOT_SUPPORTED. Half 2 (liquidation risk) contagion forecast-skill campaign now COMPLETED_VALIDATED NOT_SUPPORTED — sole remaining repo-name frontier closed with a null result."
   },
   "phases": [
    {
@@ -564,7 +619,7 @@
   "refreshed": "2026-12-01T02:21:33Z",
   "last_checked": "2026-12-01T02:21:33Z",
   "last_verdict": "NOT_SUPPORTED",
-  "next_action_heavy": "NONE - FCLR-VOL-OI-01 COMPLETED under session_20261201T020000Z. Verdict NOT_SUPPORTED: broad-panel (337-coin) funding-conditioned volatility with open interest + observed-liquidation intensity features returned 0.0% relative QLIKE reduction on all 3 test blocks and aggregate (< 2% floor); independent stdlib recompute all_checks_match=true (8/8); all 13 gate-required artifacts emitted under session_20261201T020000Z/. Half 1 (funding-conditioned volatility) now EXHAUSTED across 2 source families per RESEARCH_PROMPT.md \u00a716.",
+  "next_action_heavy": "NONE - FCLR-VOL-OI-01 COMPLETED under session_20261201T020000Z. Verdict NOT_SUPPORTED: broad-panel (337-coin) funding-conditioned volatility with open interest + observed-liquidation intensity features returned 0.0% relative QLIKE reduction on all 3 test blocks and aggregate (< 2% floor); independent stdlib recompute all_checks_match=true (8/8); all 13 gate-required artifacts emitted under session_20261201T020000Z/. Half 1 (funding-conditioned volatility) now EXHAUSTED across 2 source families per RESEARCH_PROMPT.md §16.",
   "next_unfinished_task": null,
   "resume_triggers": [],
   "trigger_status": {},
@@ -573,7 +628,7 @@
    "source_families": 1,
    "ironflow_bulk": "cache: research_state/data_cache/ironflow_bulk/{candles_1h,funding,open_interest,liquidations}/2025-05..2026-04.parquet (development panel, 337 paired coins); sha256 sidecars present 48/48 OK",
    "verified_utc": "2026-12-01T02:21:33Z",
-   "prior_closure": "FCLR-FINAL-HOLDOUT-01 (session_20261130T103000Z) scored sealed 2026-05..2026-10 holdout NOT_SUPPORTED; FCLR-LIVE-ARCHIVE-01..08 (5-coin Binance) all NOT_SUPPORTED; FCLR-VOL-BROAD/CORR/STRESS/JUMP all NOT_SUPPORTED. Open interest + observed liquidations at broad scale was the final untested repo-name volatility frontier \u2014 now closed NOT_SUPPORTED.",
+   "prior_closure": "FCLR-FINAL-HOLDOUT-01 (session_20261130T103000Z) scored sealed 2026-05..2026-10 holdout NOT_SUPPORTED; FCLR-LIVE-ARCHIVE-01..08 (5-coin Binance) all NOT_SUPPORTED; FCLR-VOL-BROAD/CORR/STRESS/JUMP all NOT_SUPPORTED. Open interest + observed liquidations at broad scale was the final untested repo-name volatility frontier — now closed NOT_SUPPORTED.",
    "section14_requirement": "RESEARCH_PROMPT.md section 14/17: development panel reusable; 2026-05..2026-10 holdout stays sealed and exhausted."
   },
   "phases": [
@@ -658,19 +713,19 @@
   "refreshed": "2026-11-29T20:14:53Z",
   "last_checked": "2026-11-29T18:15:33Z",
   "last_verdict": "NOT_SUPPORTED",
-  "next_action_heavy": "NONE - FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 COMPLETED under session_20261129T181533Z. Program closed NOT_SUPPORTED across BOTH admissible source families (ironflow_bulk/Hyperliquid 342-coin + Binance public archive 5-symbol). Frontier exhausted per RESEARCH_PROMPT.md \u00a716 (8+ distinct routes x 2 families). No remaining rank-0 campaign on admissible free data.",
+  "next_action_heavy": "NONE - FCLR-PROGRAM-CLOSURE-SYNTHESIS-01 COMPLETED under session_20261129T181533Z. Program closed NOT_SUPPORTED across BOTH admissible source families (ironflow_bulk/Hyperliquid 342-coin + Binance public archive 5-symbol). Frontier exhausted per RESEARCH_PROMPT.md §16 (8+ distinct routes x 2 families). No remaining rank-0 campaign on admissible free data.",
   "next_unfinished_task": null,
   "resume_triggers": [],
   "trigger_status": {},
-  "blockers": "None external. Frozen ironflow_bulk + Binance panels only; no network. Do NOT re-run any closed arm (all 16+ campaigns in \u00a72 of handoff); do NOT build a risk overlay (forecast gate not passed on any panel); do NOT add root-level research_state files (root *.md|*.json at cap 500 \u2014 all new artifacts MUST go under session_<UTC>/); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
+  "blockers": "None external. Frozen ironflow_bulk + Binance panels only; no network. Do NOT re-run any closed arm (all 16+ campaigns in §2 of handoff); do NOT build a risk overlay (forecast gate not passed on any panel); do NOT add root-level research_state files (root *.md|*.json at cap 500 — all new artifacts MUST go under session_<UTC>/); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
   "evidence": {
    "source_families": 2,
    "ironflow_bulk": "https://huggingface.co/datasets/ironflow/ (unauthenticated, CC-BY-4.0, requester_pays=false, no API key); cache: research_state/data_cache/ironflow_bulk/{liquidations,funding,candles_1h,open_interest}/2025-05..2026-04.parquet (+ .sha256 + .accessed.json); 342-coin broad panel; 48/48 cache objects sha256-verified, 0 failures; sealed holdout 2026-05..2026-10 NEVER READ",
    "binance_archive": "https://data.binance.vision/ (public, no auth); cache: research_state/session_20261126T042519Z/raw/ (1200 monthly zips read-only); 5-symbol (BNBUSDT,BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT) 2021-2026; cached_inputs_hashes.json 20694 entries sample-verified zero mismatches",
    "verified_utc": "2026-11-29T13:26:17Z",
-   "prior_arms_closed_ironflow": "FCLR-VOL-BROAD-01, FCLR-VOL-CORR-01, FCLR-VOL-STRESS-01, FCLR-VOL-JUMP-01, FCLR-VOL-BROAD-02, GAP-TRACKA-01/02/03 \u2014 ALL NOT_SUPPORTED",
-   "prior_arms_closed_binance": "FCLR-LIVE-ARCHIVE-01, -03, -04, -05, -06, -07, -08 \u2014 ALL NOT_SUPPORTED",
-   "section16_criterion_met": "8+ distinct confirmatory routes \u00d7 2 independent source families = structural exhaustion"
+   "prior_arms_closed_ironflow": "FCLR-VOL-BROAD-01, FCLR-VOL-CORR-01, FCLR-VOL-STRESS-01, FCLR-VOL-JUMP-01, FCLR-VOL-BROAD-02, GAP-TRACKA-01/02/03 — ALL NOT_SUPPORTED",
+   "prior_arms_closed_binance": "FCLR-LIVE-ARCHIVE-01, -03, -04, -05, -06, -07, -08 — ALL NOT_SUPPORTED",
+   "section16_criterion_met": "8+ distinct confirmatory routes × 2 independent source families = structural exhaustion"
   },
   "phases": [
    {
@@ -696,7 +751,7 @@
   ],
   "completed_session": "session_20261129T181533Z",
   "completed_utc": "2026-11-29T18:15:33Z",
-  "result_headline": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01: NOT_SUPPORTED \u2014 16 confirmatory experiments (8 ironflow_bulk + 8 Binance) all Holm-adjusted p=1.0; program CLOSED on both source families; frontier exhausted per RESEARCH_PROMPT.md \u00a716; independent stdlib recompute all_checks_match=true (25/25)."
+  "result_headline": "FCLR-PROGRAM-CLOSURE-SYNTHESIS-01: NOT_SUPPORTED — 16 confirmatory experiments (8 ironflow_bulk + 8 Binance) all Holm-adjusted p=1.0; program CLOSED on both source families; frontier exhausted per RESEARCH_PROMPT.md §16; independent stdlib recompute all_checks_match=true (25/25)."
  },
  {
   "rank": 5,
@@ -711,7 +766,7 @@
   "next_unfinished_task": null,
   "resume_triggers": [],
   "trigger_status": {},
-  "blockers": "None external. Frozen ironflow_bulk panel only; no network. Do NOT re-run any closed arm (FCLR-VOL-BROAD-01/CORR-01/STRESS-01/JUMP-01, GAP-TRACKA-01/02/03, FCLR-011, PANEL-FE-001); do NOT build a risk overlay (forecast gate not passed); do NOT add root-level research_state files (root *.md|*.json at cap 500 \u2014 all new artifacts MUST go under session_<UTC>/); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
+  "blockers": "None external. Frozen ironflow_bulk panel only; no network. Do NOT re-run any closed arm (FCLR-VOL-BROAD-01/CORR-01/STRESS-01/JUMP-01, GAP-TRACKA-01/02/03, FCLR-011, PANEL-FE-001); do NOT build a risk overlay (forecast gate not passed); do NOT add root-level research_state files (root *.md|*.json at cap 500 — all new artifacts MUST go under session_<UTC>/); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
   "evidence": {
    "source": "https://huggingface.co/datasets/ironflow/ (unauthenticated, CC-BY-4.0, requester_pays=false, no API key)",
    "cache": "research_state/data_cache/ironflow_bulk/{liquidations,funding,candles_1h,open_interest}/2025-05..2026-04.parquet (+ .sha256 + .accessed.json)",
@@ -851,7 +906,7 @@
    "cache": "research_state/data_cache/{BNBUSDT,BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT}_{2024_04..2026_10}/ (155 symbol-month dirs = 5 symbols x 31 months; funding zips 2024-04..2026-10; klines/index/mark/premium daily zips 2024-01..2026-11 with per-file .sha256 sidecars)",
    "hash_registry": "research_state/cached_inputs_hashes.json (20694 entries; sample-verified zero mismatches)",
    "cohort": "2024-04-01..2026-10-31 UTC; BNBUSDT, BTCUSDT, ETHUSDT, SOLUSDT, XRPUSDT (disjoint from the 2021-2024 cohort of campaigns 01-06)",
-   "sequential_look": "k=2 under RESEARCH_PROMPT.md \u00a717 alpha-spending; alpha_2 = 0.05/(2*3) = 0.008333",
+   "sequential_look": "k=2 under RESEARCH_PROMPT.md §17 alpha-spending; alpha_2 = 0.05/(2*3) = 0.008333",
    "primary_target": "next-24h mean log-RV QLIKE (campaign-01 estimand); C2 vs B1 relative reduction >= 2% and 95% block-bootstrap CI lower bound > 0",
    "secondary_target": "next-24h downside realized-semivariance level log(RV_minus+1e-9), MSE, Holm across the declared 2-family (campaign-06 estimand)",
    "closed_prior_arms": [
@@ -1543,11 +1598,11 @@
   "refreshed": "2026-11-24T00:20:14Z",
   "last_checked": "2026-11-24T00:20:14Z",
   "last_verdict": "NOT_STABLE",
-  "next_action_heavy": "NONE \u2014 BROAD-TS campaign COMPLETED under session_20261124T015114Z/. Verdict NOT_STABLE (temporal stability fails RESEARCH_PROMPT.md \u00a717 condition #4). Heavy-work gate SATISFIED. Forecast gate NOT PASSED. Rank-0 retired; closure campaign FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261124T025653Z promoted to rank-0 READY_EXECUTE.",
+  "next_action_heavy": "NONE — BROAD-TS campaign COMPLETED under session_20261124T015114Z/. Verdict NOT_STABLE (temporal stability fails RESEARCH_PROMPT.md §17 condition #4). Heavy-work gate SATISFIED. Forecast gate NOT PASSED. Rank-0 retired; closure campaign FCLR-LIQ-RISK-PROGRAM-CLOSURE-01-20261124T025653Z promoted to rank-0 READY_EXECUTE.",
   "next_unfinished_task": null,
   "resume_triggers": [],
   "trigger_status": {},
-  "blockers": "None \u2014 all confirmatory liquidation-risk tracks exhausted on frozen ironflow_bulk panel. Track A STRUCTURALLY_BLOCKED; Track B NOT_SUPPORTED; Track C NOT_SUPPORTED; cross-sectional SUPPORTED_GENERALIZATION but NOT_STABLE + materiality floor NOT MET. No further heavy confirmatory work feasible without a new observed-liquidation source (NEW_OBSERVED_LIQUIDATION_SOURCE cannot fire on frozen data). Next route: formal program closure + negative-results synthesis (rank-0 closure campaign, session=null pending artifact materialization).",
+  "blockers": "None — all confirmatory liquidation-risk tracks exhausted on frozen ironflow_bulk panel. Track A STRUCTURALLY_BLOCKED; Track B NOT_SUPPORTED; Track C NOT_SUPPORTED; cross-sectional SUPPORTED_GENERALIZATION but NOT_STABLE + materiality floor NOT MET. No further heavy confirmatory work feasible without a new observed-liquidation source (NEW_OBSERVED_LIQUIDATION_SOURCE cannot fire on frozen data). Next route: formal program closure + negative-results synthesis (rank-0 closure campaign, session=null pending artifact materialization).",
   "evidence": {
    "ironflow_bulk_cache": "research_state/data_cache/ironflow_bulk/",
    "months": "2025-05 .. 2026-10 (18 months)",
@@ -1665,11 +1720,11 @@
   "refreshed": "2026-11-24T03:56:48Z",
   "last_checked": "2026-11-24T02:56:53Z",
   "last_verdict": null,
-  "next_action_heavy": "Execute FCLR-LIQ-RISK-PROGRAM-CLOSURE-01 \u2014 formal confirmatory-program closure with complete negative-results synthesis under a fresh research_state/session_<UTC>/ (UTC strictly > 20261124T02:56:53Z). This is HEAVY WORK \u2014 not a status memo, not a probe, not a trigger-check-only session. All confirmatory liquidation-risk tracks are exhausted on the frozen ironflow_bulk panel (2025-05..2026-10, 2,849,452 liquidation rows, 342 coins, 799 test markets): Track A STRUCTURALLY_BLOCKED; Track B NOT_SUPPORTED; Track C NOT_SUPPORTED; cross-sectional rank ordering SUPPORTED_GENERALIZATION but NOT_STABLE, materiality floor NOT MET; Shek 2026 replication PARTIAL_REPLICATION, non-confirmatory.",
-  "next_unfinished_task": "Produce the complete closure artifact set under research_state/session_<UTC>/, prefix fclr_liq_risk_program_closure_, all non-empty, no zero-byte placeholders: (1) fclr_liq_risk_program_closure_protocol_freeze.{json,md} \u2014 outcome-blind closure protocol freeze (hash-bound to RESEARCH_PROMPT.md \u00a713/\u00a719/\u00a720), outcome_data_inspected_before_freeze:false, input sha256 assertions. (2) fclr_liq_risk_program_closure_synthesis_report.{json,md} \u2014 complete negative-results synthesis across all tracks/hypotheses/experiments with exact verdicts, CIs, artifact paths, evidence. (3) fclr_liq_risk_program_closure_frontier_exhaustion_audit.{json,md} \u2014 audit proving no feasible confirmatory design remains on admissible frozen data (\u00a716 three-blocked-routes rule, two+ source families/methods). (4) fclr_liq_risk_program_closure_negative_results_preservation.{json,md} \u2014 all nulls/failed/inconclusive outcomes preserved with explanations (\u00a719). (5) fclr_liq_risk_program_closure_meta_analysis.{py,json,md} \u2014 quantitative meta-analysis triad (family-wide multiplicity, Holm-adjusted outcomes, per-track verdict table). (6) fclr_liq_risk_program_closure_recompute.{py,json} \u2014 independent stdlib recompute reproducing headline verdicts from stored input hashes/configuration (all_checks_match:true). (7) evidence_audit_{UTC}.json + .md \u2014 gate-critical evidence audit alias. (8) trigger_check_{UTC}.json \u2014 non-empty trigger check (NEW_OBSERVED_LIQUIDATION_SOURCE cannot fire on frozen data). Then record the real session id in experiment_frontier.json (promote READY_EXECUTE \u2192 COMPLETED_VALIDATED upon artifact completion) and update AGENT_HANDOFF.md after artifacts exist. Do NOT write a future/non-existent session id into AGENT_HANDOFF.md before artifacts exist.",
+  "next_action_heavy": "Execute FCLR-LIQ-RISK-PROGRAM-CLOSURE-01 — formal confirmatory-program closure with complete negative-results synthesis under a fresh research_state/session_<UTC>/ (UTC strictly > 20261124T02:56:53Z). This is HEAVY WORK — not a status memo, not a probe, not a trigger-check-only session. All confirmatory liquidation-risk tracks are exhausted on the frozen ironflow_bulk panel (2025-05..2026-10, 2,849,452 liquidation rows, 342 coins, 799 test markets): Track A STRUCTURALLY_BLOCKED; Track B NOT_SUPPORTED; Track C NOT_SUPPORTED; cross-sectional rank ordering SUPPORTED_GENERALIZATION but NOT_STABLE, materiality floor NOT MET; Shek 2026 replication PARTIAL_REPLICATION, non-confirmatory.",
+  "next_unfinished_task": "Produce the complete closure artifact set under research_state/session_<UTC>/, prefix fclr_liq_risk_program_closure_, all non-empty, no zero-byte placeholders: (1) fclr_liq_risk_program_closure_protocol_freeze.{json,md} — outcome-blind closure protocol freeze (hash-bound to RESEARCH_PROMPT.md §13/§19/§20), outcome_data_inspected_before_freeze:false, input sha256 assertions. (2) fclr_liq_risk_program_closure_synthesis_report.{json,md} — complete negative-results synthesis across all tracks/hypotheses/experiments with exact verdicts, CIs, artifact paths, evidence. (3) fclr_liq_risk_program_closure_frontier_exhaustion_audit.{json,md} — audit proving no feasible confirmatory design remains on admissible frozen data (§16 three-blocked-routes rule, two+ source families/methods). (4) fclr_liq_risk_program_closure_negative_results_preservation.{json,md} — all nulls/failed/inconclusive outcomes preserved with explanations (§19). (5) fclr_liq_risk_program_closure_meta_analysis.{py,json,md} — quantitative meta-analysis triad (family-wide multiplicity, Holm-adjusted outcomes, per-track verdict table). (6) fclr_liq_risk_program_closure_recompute.{py,json} — independent stdlib recompute reproducing headline verdicts from stored input hashes/configuration (all_checks_match:true). (7) evidence_audit_{UTC}.json + .md — gate-critical evidence audit alias. (8) trigger_check_{UTC}.json — non-empty trigger check (NEW_OBSERVED_LIQUIDATION_SOURCE cannot fire on frozen data). Then record the real session id in experiment_frontier.json (promote READY_EXECUTE → COMPLETED_VALIDATED upon artifact completion) and update AGENT_HANDOFF.md after artifacts exist. Do NOT write a future/non-existent session id into AGENT_HANDOFF.md before artifacts exist.",
   "resume_triggers": [],
   "trigger_status": {},
-  "blockers": "None external. All confirmatory liquidation-risk tracks exhausted on frozen panel. Do NOT re-run BROAD-TS; do NOT re-run BROAD-01; do NOT build a risk overlay (\u00a79 gate not passed); do NOT claim forecast gate pass from cross-sectional association; do NOT wait for NEW_OBSERVED_LIQUIDATION_SOURCE; do NOT add root-level research-state files (499/500 cap); do NOT relabel exploratory as confirmatory; do NOT threshold-shop after outcomes. Root research_state/*.md|*.json count at cap (499/500) \u2014 all new artifacts MUST go under session_<UTC>/ or another nested directory.",
+  "blockers": "None external. All confirmatory liquidation-risk tracks exhausted on frozen panel. Do NOT re-run BROAD-TS; do NOT re-run BROAD-01; do NOT build a risk overlay (§9 gate not passed); do NOT claim forecast gate pass from cross-sectional association; do NOT wait for NEW_OBSERVED_LIQUIDATION_SOURCE; do NOT add root-level research-state files (499/500 cap); do NOT relabel exploratory as confirmatory; do NOT threshold-shop after outcomes. Root research_state/*.md|*.json count at cap (499/500) — all new artifacts MUST go under session_<UTC>/ or another nested directory.",
   "evidence": {
    "ironflow_bulk_cache": "research_state/data_cache/ironflow_bulk/",
    "months": "2025-05 .. 2026-10 (18 months)",
@@ -1686,10 +1741,10 @@
    "all_new_artifacts_must_go_under_session_dir": true,
    "gate_enforced": "AGENT_HANDOFF.md FOCUS CAMPAIGN section; scripts/check_handoff_heavywork_gate.py (BROAD_TS binder satisfied; closure campaign binds eight mandatory artifact categories under same session; fail-closed if any category missing or zero-byte)",
    "on_disk_inputs": {
-    "fclr_final_structural_closure_20261124T025751": "CLOSED_TERMINAL, 71 rows, 0 \u00a717 promotion met",
+    "fclr_final_structural_closure_20261124T025751": "CLOSED_TERMINAL, 71 rows, 0 §17 promotion met",
     "resume_trigger_registry": "Four reopen triggers (GATE4_BRANCH_1, NEW_OBSERVED_LIQUIDATION_SOURCE, HL_LABEL_EXTENSION, EXPANSION_ROBUSTNESS_REDO); all status=OPEN, do_not_act_until_satisfied=true",
-    "negative_results_report": "research_state/negative_results_report.md \u2014 nulls preserved (FCLR-001/002/003/009/014, Track B, Track C)",
-    "final_synthesis_report": "research_state/final_synthesis_report.md \u2014 historical (2026-11-10), superseded by active closure campaign"
+    "negative_results_report": "research_state/negative_results_report.md — nulls preserved (FCLR-001/002/003/009/014, Track B, Track C)",
+    "final_synthesis_report": "research_state/final_synthesis_report.md — historical (2026-11-10), superseded by active closure campaign"
    }
   },
   "phases": [
@@ -1776,11 +1831,11 @@
   "refreshed": "2026-11-23T11:26:45Z",
   "last_checked": "2026-11-23T11:26:45Z",
   "last_verdict": "SUPPORTED_GENERALIZATION (materiality NOT MET)",
-  "next_action_heavy": "NONE \u2014 FCLR-LIQ-XSEC-BROAD-01 executed to COMPLETE under session_20261123T085507Z. The broad-universe generalization test of the regime-conditioned cross-sectional funding -> next-hour observed liquidation intensity association (narrow 15-coin FCLR-XSEC-004/005/006 findings) has been completed. Verdict: SUPPORTED_GENERALIZATION for the cross-sectional rank-ordering association (rank-IC positive on both long/short arms, bootstrap CI95 excludes null favorable, placebo true effect exceeds null, LOIO 8/8 sign reproduced, Holm primary p < alpha_k). HOWEVER: Poisson-deviance materiality floor (2%) NOT MET on either arm (long -0.23%, short +0.71%). This is a rank-ordering association generalization, not a calibrated-magnitude improvement. Per RESEARCH_PROMPT.md \u00a79 (overlay gate) and \u00a717 (promotion conditions), a cross-sectional association that does not meet the materiality floor on the primary metric does NOT pass the forecast gate. No risk overlay is eligible. The confirmatory program is CONCLUDED under current constraints.",
+  "next_action_heavy": "NONE — FCLR-LIQ-XSEC-BROAD-01 executed to COMPLETE under session_20261123T085507Z. The broad-universe generalization test of the regime-conditioned cross-sectional funding -> next-hour observed liquidation intensity association (narrow 15-coin FCLR-XSEC-004/005/006 findings) has been completed. Verdict: SUPPORTED_GENERALIZATION for the cross-sectional rank-ordering association (rank-IC positive on both long/short arms, bootstrap CI95 excludes null favorable, placebo true effect exceeds null, LOIO 8/8 sign reproduced, Holm primary p < alpha_k). HOWEVER: Poisson-deviance materiality floor (2%) NOT MET on either arm (long -0.23%, short +0.71%). This is a rank-ordering association generalization, not a calibrated-magnitude improvement. Per RESEARCH_PROMPT.md §9 (overlay gate) and §17 (promotion conditions), a cross-sectional association that does not meet the materiality floor on the primary metric does NOT pass the forecast gate. No risk overlay is eligible. The confirmatory program is CONCLUDED under current constraints.",
   "next_unfinished_task": null,
   "resume_triggers": [],
   "trigger_status": {},
-  "blockers": "None \u2014 program complete. All feasible confirmatory paths exhausted: Track C (volatility) leakage-robust null; Track A (observed liquidations) STRUCTURALLY_BLOCKED; Track B (modeled breach) NOT_SUPPORTED; cross-sectional generalization tested, rank-ordering survives breadth but materiality floor NOT MET. No further heavy campaigns feasible.",
+  "blockers": "None — program complete. All feasible confirmatory paths exhausted: Track C (volatility) leakage-robust null; Track A (observed liquidations) STRUCTURALLY_BLOCKED; Track B (modeled breach) NOT_SUPPORTED; cross-sectional generalization tested, rank-ordering survives breadth but materiality floor NOT MET. No further heavy campaigns feasible.",
   "evidence": {
    "ironflow_bulk_cache": "research_state/data_cache/ironflow_bulk/",
    "months": "2025-05 .. 2026-10 (18 months)",
@@ -1866,7 +1921,7 @@
   "next_unfinished_task": null,
   "resume_triggers": [],
   "trigger_status": {},
-  "blockers": "None external. Frozen ironflow_bulk panel only; no network. Do NOT re-run BROAD-TS or BROAD-01; do NOT build a risk overlay (\u00a79 forecast gate not passed); do NOT wait for NEW_OBSERVED_LIQUIDATION_SOURCE; do NOT add root-level research_state files (root *.md|*.json at cap 500 \u2014 all new artifacts MUST go under session_<UTC>/); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
+  "blockers": "None external. Frozen ironflow_bulk panel only; no network. Do NOT re-run BROAD-TS or BROAD-01; do NOT build a risk overlay (§9 forecast gate not passed); do NOT wait for NEW_OBSERVED_LIQUIDATION_SOURCE; do NOT add root-level research_state files (root *.md|*.json at cap 500 — all new artifacts MUST go under session_<UTC>/); do NOT threshold-shop after outcomes; do NOT relabel exploratory as confirmatory.",
   "evidence": {
    "ironflow_bulk_cache": "research_state/data_cache/ironflow_bulk/",
    "months": "2025-05 .. 2026-10 (18 months)",
@@ -1921,22 +1976,22 @@
   "refreshed": "2026-11-23T08:19:20Z",
   "last_checked": "2026-11-23T08:19:20Z",
   "last_verdict": "NOT_SUPPORTED",
-  "next_action_heavy": "Execute FCLR-TRACKA-SOURCE-AUDIT-01: formal Track A source viability audit \u2014 the ONLY path to either (a) unlock Track A with a new viable observed-liquidation source, or (b) formally close Track A and pivot to Track B with a new frozen protocol. This is NOT a re-run of any terminal campaign. It is a new experiment with a new ID. Repo name priority: Funding-conditioned-volatility-and-liquidation-risk -> liquidation-risk half of the primary question (RESEARCH_PROMPT.md \u00a73.2 half 2) is unfinished: Track A (observed liquidations) NOT_SUPPORTED in FCLR-LIQ-RISK-ESCALATION-09 (+0.149% rel QLIKE, fails -2% floor), Track B (modeled breach) NOT_SUPPORTED across all pooled/robust/live-archive campaigns. Per RESEARCH_PROMPT.md \u00a716: after three materially distinct blocked routes spanning two+ source families, create the smallest useful alternative experiment with a new ID. Per \u00a75: enumerate, test, and rank admissible sources. Per \u00a710 priority #2: test small unauthenticated requests for direct liquidation history; publish exact evidence of what is accessible. Blockers: None. No external trigger, no network required for source enumeration. Uses stdlib + pyarrow only. Feasible TODAY on cached knowledge of free sources.",
-  "next_unfinished_task": "FCLR-TRACKA-SOURCE-AUDIT-01-20261122T225107Z: execute in two phases under research_state/session_<UTC>/ (UTC > 20261122T225107Z), all artifacts non-empty, prefix fclr_tracks01_: (1) SOURCE_ENUMERATION_PROBE \u2014 enumerate, test, rank ALL admissible free sources for observed liquidation labels per RESEARCH_PROMPT.md \u00a75, \u00a715: Binance public archive (liquidationSnapshot?), Bybit public archive, OKX public archive, Hyperliquid public historical liquidation endpoint, public GitHub/Zenodo/Hugging Face/institutional archives, Ironflow (document capped-sample incompleteness per \u00a715). For each: verify unauthenticated download path, actual history depth, schema, licensing, earliest/latest timestamp, cadence, symbol/venue coverage, known gaps, file hashes/ETags, rejection reason if inadmissible. Record in research_state/data_source_registry.json + per-source probe artifacts. (2) VIABILITY_DECISION_AND_PIVOT \u2014 frozen viability decision BEFORE inspecting any outcome: if NEW viable Track A source found -> freeze confirmatory protocol FCLR-TRACKA-SOURCE-AUDIT-01-V2 with outcome-blind prereg, then execute heavy evaluation; if NO viable Track A source (structural impossibility per \u00a716) -> formally close Track A with evidence, freeze new Track B (modeled boundary-breach) protocol with new experiment ID using BEST available free mark-price + margin-parameter data (Binance archive klines/mark/index/premium, Ironflow candles/funding/OI), execute heavy evaluation. Track B clearly labeled modeled proxy per \u00a715.",
+  "next_action_heavy": "Execute FCLR-TRACKA-SOURCE-AUDIT-01: formal Track A source viability audit — the ONLY path to either (a) unlock Track A with a new viable observed-liquidation source, or (b) formally close Track A and pivot to Track B with a new frozen protocol. This is NOT a re-run of any terminal campaign. It is a new experiment with a new ID. Repo name priority: Funding-conditioned-volatility-and-liquidation-risk -> liquidation-risk half of the primary question (RESEARCH_PROMPT.md §3.2 half 2) is unfinished: Track A (observed liquidations) NOT_SUPPORTED in FCLR-LIQ-RISK-ESCALATION-09 (+0.149% rel QLIKE, fails -2% floor), Track B (modeled breach) NOT_SUPPORTED across all pooled/robust/live-archive campaigns. Per RESEARCH_PROMPT.md §16: after three materially distinct blocked routes spanning two+ source families, create the smallest useful alternative experiment with a new ID. Per §5: enumerate, test, and rank admissible sources. Per §10 priority #2: test small unauthenticated requests for direct liquidation history; publish exact evidence of what is accessible. Blockers: None. No external trigger, no network required for source enumeration. Uses stdlib + pyarrow only. Feasible TODAY on cached knowledge of free sources.",
+  "next_unfinished_task": "FCLR-TRACKA-SOURCE-AUDIT-01-20261122T225107Z: execute in two phases under research_state/session_<UTC>/ (UTC > 20261122T225107Z), all artifacts non-empty, prefix fclr_tracks01_: (1) SOURCE_ENUMERATION_PROBE — enumerate, test, rank ALL admissible free sources for observed liquidation labels per RESEARCH_PROMPT.md §5, §15: Binance public archive (liquidationSnapshot?), Bybit public archive, OKX public archive, Hyperliquid public historical liquidation endpoint, public GitHub/Zenodo/Hugging Face/institutional archives, Ironflow (document capped-sample incompleteness per §15). For each: verify unauthenticated download path, actual history depth, schema, licensing, earliest/latest timestamp, cadence, symbol/venue coverage, known gaps, file hashes/ETags, rejection reason if inadmissible. Record in research_state/data_source_registry.json + per-source probe artifacts. (2) VIABILITY_DECISION_AND_PIVOT — frozen viability decision BEFORE inspecting any outcome: if NEW viable Track A source found -> freeze confirmatory protocol FCLR-TRACKA-SOURCE-AUDIT-01-V2 with outcome-blind prereg, then execute heavy evaluation; if NO viable Track A source (structural impossibility per §16) -> formally close Track A with evidence, freeze new Track B (modeled boundary-breach) protocol with new experiment ID using BEST available free mark-price + margin-parameter data (Binance archive klines/mark/index/premium, Ironflow candles/funding/OI), execute heavy evaluation. Track B clearly labeled modeled proxy per §15.",
   "resume_triggers": [],
   "trigger_status": {},
-  "blockers": "None. No external trigger, no network required for source enumeration. Uses stdlib + pyarrow only. Source enumeration is feasible TODAY on cached knowledge of free sources. Do NOT wait for NEW_OBSERVED_LIQUIDATION_SOURCE \u2014 cannot fire on frozen data; not a valid excuse to idle (\u00a716, \u00a719). The audit IS the action.",
+  "blockers": "None. No external trigger, no network required for source enumeration. Uses stdlib + pyarrow only. Source enumeration is feasible TODAY on cached knowledge of free sources. Do NOT wait for NEW_OBSERVED_LIQUIDATION_SOURCE — cannot fire on frozen data; not a valid excuse to idle (§16, §19). The audit IS the action.",
   "evidence": {
    "root_md_json_count": 499,
    "root_cap": 500,
    "all_new_artifacts_must_go_under_session_dir": true,
    "gate_enforced": "AGENT_HANDOFF.md FOCUS CAMPAIGN section; scripts/check_handoff_heavywork_gate.py (fails closed without full fclr_tracks01_* artifact set under session_<UTC>, UTC > 20261122T225107Z)",
    "on_disk_inputs": {
-    "ironflow_bulk_liquidations": "research_state/data_cache/ironflow_bulk/liquidations/ (18 monthly parquet, 2.85M rows, 2025-05..2026-10, capped-sample feed \u2014 not a complete census per \u00a715)",
+    "ironflow_bulk_liquidations": "research_state/data_cache/ironflow_bulk/liquidations/ (18 monthly parquet, 2.85M rows, 2025-05..2026-10, capped-sample feed — not a complete census per §15)",
     "ironflow_bulk_candles_1h": "research_state/data_cache/ironflow_bulk/candles_1h/ (18 monthly parquet, 3.64M rows, 2025-05..2026-10)",
     "ironflow_bulk_funding": "research_state/data_cache/ironflow_bulk/funding/ (18 monthly parquet, 4.10M rows)",
     "ironflow_bulk_open_interest": "research_state/data_cache/ironflow_bulk/open_interest/ (18 monthly parquet, 3.98M rows)",
-    "binance_public_archive": "https://data.binance.vision \u2014 HTTP 200 unauthenticated; metrics (OI + taker flow) 2020-09..2026-11, fundingRate 2020-01..2026-10, klines/markPriceKlines/indexPriceKlines/premiumIndexKlines; NO liquidationSnapshot in public archive",
+    "binance_public_archive": "https://data.binance.vision — HTTP 200 unauthenticated; metrics (OI + taker flow) 2020-09..2026-11, fundingRate 2020-01..2026-10, klines/markPriceKlines/indexPriceKlines/premiumIndexKlines; NO liquidationSnapshot in public archive",
     "hyperliquid_other_venues": "No verified unauthenticated historical liquidation endpoint with deep history"
    }
   },
@@ -1944,7 +1999,7 @@
    {
     "phase": "SOURCE_ENUMERATION_PROBE",
     "status": "PENDING",
-    "claim": "Enumerate, test, and rank ALL admissible free sources for observed liquidation labels per RESEARCH_PROMPT.md \u00a75, \u00a715; record access proof, history depth, schema, licensing, gaps, rejection reasons in research_state/data_source_registry.json + per-source probe artifacts."
+    "claim": "Enumerate, test, and rank ALL admissible free sources for observed liquidation labels per RESEARCH_PROMPT.md §5, §15; record access proof, history depth, schema, licensing, gaps, rejection reasons in research_state/data_source_registry.json + per-source probe artifacts."
    },
    {
     "phase": "VIABILITY_DECISION_AND_PIVOT",
@@ -1976,7 +2031,7 @@
   "refreshed": "2026-11-29T07:29:25Z",
   "last_checked": "2026-11-29T07:29:25Z",
   "last_verdict": "NOT_SUPPORTED",
-  "next_action_heavy": "ESCALATE to FCLR-GAP-TRACKA-03 (materially different, feasible on the frozen panel): funding-conditioned liquidation HAZARD / time-to-event study \u2014 discrete-time survival model of the waiting time until the next observed liquidation per coin, judged by time-dependent concordance (C-index) and discrete-time hazard log-loss / Brier vs an RV + open-interest baseline, walk-forward with temporal-stability across the 3 non-overlapping 30-day test blocks. GAP-TRACKA-01 (pooled QLIKE) and GAP-TRACKA-02 (cross-sectional rank-IC) are both CLOSED NOT_SUPPORTED. Declare the outcome-blind prereg at the next session start (UTC > 20261129T072925Z) and emit the full heavy artifact set.",
+  "next_action_heavy": "ESCALATE to FCLR-GAP-TRACKA-03 (materially different, feasible on the frozen panel): funding-conditioned liquidation HAZARD / time-to-event study — discrete-time survival model of the waiting time until the next observed liquidation per coin, judged by time-dependent concordance (C-index) and discrete-time hazard log-loss / Brier vs an RV + open-interest baseline, walk-forward with temporal-stability across the 3 non-overlapping 30-day test blocks. GAP-TRACKA-01 (pooled QLIKE) and GAP-TRACKA-02 (cross-sectional rank-IC) are both CLOSED NOT_SUPPORTED. Declare the outcome-blind prereg at the next session start (UTC > 20261129T072925Z) and emit the full heavy artifact set.",
   "next_unfinished_task": "FCLR-GAP-TRACKA-03 outcome-blind prereg freeze + heavy time-to-event / hazard evaluation triad (C-index + hazard log-loss/Brier) + independent stdlib recompute + evidence audit + gate-critical alias + trigger check, in ONE fresh session_<UTC> with UTC > 20261129T072925Z.",
   "resume_triggers": [],
   "trigger_status": {},
