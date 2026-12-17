@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261217T203020Z; updated 2026-12-17T20:30:20Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261217T205958Z; updated 2026-12-17T20:59:58Z)
 
 ## REPOSITORY: Funding-conditioned-volatility-and-liquidation-risk
 
@@ -15,17 +15,17 @@
 PREP-advance-27 NOW (while UTC < 2026-12-21T00:00:00Z):
   1. Create session: scripts/prepare_volfwd_session.py from template session_20261217T181607Z
   2. DECLARE A ROUTE UP FRONT (one of two, not both, not neither):
-       --downloads                    # if new Dec-2026 daily/funding cells published on Binance Vision (record-evidenced downloaded_verified>0)
-       --deliverable-check <NEW item-8 check>  # zero-download §2C deliverable; MUST be a genuinely new check BEYOND the advance-26 56/12 baseline, NOT look3_execute... again and NOT a redo
+        --downloads                    # if new Dec-2026 daily/funding cells published on Binance Vision (record-evidenced downloaded_verified>0)
+        --deliverable-check <NEW item-8 check>  # zero-download §2C deliverable; MUST be a genuinely new check BEYOND the advance-26 56/12 baseline, NOT look3_execute... again and NOT a redo
   3. Land the new check in the COPIED driver/staging BEFORE --self-test (anti-churn: present+true in the copied driver/staging .py source and named in trigger_check_<UTC>.json with new_deliverable_checks_passed=true; the new name must NOT be any of the 56/12 baseline names)
   4. Run, IN ORDER:
-       backfill remainder (downloaded_verified>0 or deliverable route)
-       frontier recompute (daily + funding)
-       premium check (0 flagged / 425 when complete; PREP may be partial-unpublished with 0 flagged)
-       driver --self-test
-       staging --self-test
-       driver --build-prereg --phase PREP
-       adapted evidence audit (all_checks_match=true)
+        backfill remainder (downloaded_verified>0 or deliverable route)
+        frontier recompute (daily + funding)
+        premium check (0 flagged / 425 when complete; PREP may be partial-unpublished with 0 flagged)
+        driver --self-test
+        staging --self-test
+        driver --build-prereg --phase PREP
+        adapted evidence audit (all_checks_match=true)
   5. Rewrite AGENT_HANDOFF.md LAST, naming the new session_<UTC>/ as template/latest
 ```
 
