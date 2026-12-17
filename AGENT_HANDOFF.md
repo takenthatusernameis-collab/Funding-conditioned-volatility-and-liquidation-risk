@@ -142,11 +142,11 @@ Current UTC `2026-12-16T23:34:12Z` is before the `2027-01-08T00:00:00Z` gate (~2
 
 **Bottleneck removal (this refresh):** The 2026-12-15 archive gap (15 cells / 5 symbol-days) was found stale in the prior handoff and closed at 2026-12-16T20:37:16Z; the remaining 115 symbol-days and 350 cells are genuinely future or not-yet-published and are not agent-removable. Multiple prior sessions were blocked by the same wall-clock gate, and some were inefficient PREP churn. They are consolidated into this one campaign. The date gate and remaining future-date data dependencies are not agent-removable; `FCLR-VOL-FWD-02-EXECUTE-20270108` is the only agent-removable heavy work before the 2027-01-08 gate (look 3 is queued after it, below). Stale-handoff trap: the generic 2026-11-28 archive handoff that claimed an unblocked liquidation-risk gap and "EXECUTE HEAVY WORK NOW" was renamed to `.obsolete_20261128T123301Z.md` with a DO NOT EXECUTE banner at 2026-12-17T01:28:47Z; the archive-sweep rule supersedes every 2026-11-2* handoff claiming the same. Do not open another PREP session; the next pre-gate session is verification-and-exit only.
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-17T02:34:44Z (inferred, timestamped, non-delegable)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-17T02:36:33Z (inferred, timestamped, non-delegable)
 
 **Repository name:** `Funding-conditioned-volatility-and-liquidation-risk` — repo name mandates both halves. The **liquidation-risk half is CLOSED** on the frozen ironflow_bulk panel: Track A source acquisition is structurally blocked (0/22 candidates admissible), but the hazard/time-to-event estimand `FCLR-GAP-TRACKA-03` is terminally PROMOTED on discrimination (C-index +5.56% relative; CI [+0.71%, +2.76%] excluding zero; Holm passes) and its calibration decision is `DEPLOY_WITH_RECALIBRATION` (train-only recalibration required; sealed holdout 2026-05..2026-10 never opened). The **funding-conditioned-volatility half** is exhausted on broad/panel designs (`Track B`), leaving **Track C (Forward Volatility)** — `FCLR-VOL-FWD-02` sequential forward look 2 — as the only active date-gated track with a defined path to decision-grade evidence.
 **Priority track:** Track C (Forward Volatility) — `FCLR-VOL-FWD-02` sequential forward look 2. Liquidation-risk heavy work: **NONE** — do not re-run GAP-TRACKA-03, do not open the sealed holdout, and do not re-probe dead liquidation-source endpoints.
-**Current UTC:** `2026-12-17T02:34:44Z`
+**Current UTC:** `2026-12-17T02:36:33Z`
 **Gate:** `2027-01-08T00:00:00Z` (panel_end + 7d maturity buffer for 168h horizon) — approximately 21 days out; wall-clock only, not agent-removable
 **Status:** `PREP_COMPLETE_DATE_GATED` — prep complete, EXECUTE blocked by wall-clock gate only
 
@@ -359,6 +359,6 @@ Current UTC `2026-12-17T02:34:44Z` is before the `2027-01-08T00:00:00Z` gate (~2
 - GAP-TRACKA-03 liquidation-risk closure (not re-run, read-only verification): `FCLR-GAP-TRACKA-03-CALIBRATION-DECISION-20261207T035328Z` verdict `DEPLOY_WITH_RECALIBRATION`; parent `FCLR-GAP-TRACKA-03` terminally PROMOTED on discrimination (C-index +5.56% relative, CI [+0.71%, +2.76%] excluding zero, Holm passes); recompute `all_checks_match=true` (10/10), evidence audit pass, trigger check non-empty; sealed holdout 2026-05..2026-10 never opened.
 
 ---
-**Generated:** 2026-12-17T02:34:44Z (supersedes the 2026-12-17T02:31:08Z refresh)
+**Generated:** 2026-12-17T02:36:33Z (supersedes the 2026-12-17T02:34:44Z refresh)
 **Expires:** 2027-01-08T00:00:00Z (or when a valid reopen trigger appears)
 **Single durable artifact.** No other context carries forward.
