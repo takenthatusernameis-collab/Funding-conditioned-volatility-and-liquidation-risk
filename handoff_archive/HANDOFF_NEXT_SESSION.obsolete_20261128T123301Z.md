@@ -1,3 +1,7 @@
+# OBSTACLE — SUPERSEDED — DO NOT EXECUTE — 2026-11-28T12:33:01Z
+
+> **This is a stale, contradictory handoff, not the durable handoff.** It predates the 2026-12-10 liquidation-risk program closure and claims an unblocked liquidation-risk gap requiring heavy work now. The liquidation-risk half is terminally closed (`FCLR-GAP-TRACKA-03` PROMOTED; calibration `DEPLOY_WITH_RECALIBRATION`; sealed holdout 2026-05..2026-10 never opened). The only authoritative handoff is `AGENT_HANDOFF.md` (2026-12-17T01:28:47Z), whose next focus campaign is `FCLR-VOL-FWD-02-EXECUTE-20270108` on/after 2027-01-08T00:00:00Z. Do not follow any instruction in this file. Renamed from `HANDOFF_NEXT_SESSION.md` on 2026-12-17T01:28:47Z to remove a stale "execute heavy work now" trap.
+
 # DURABLE HANDOFF — SINGLE SOURCE OF TRUTH — 20261128T123301Z
 
 **REPO:** Funding-conditioned-volatility-and-liquidation-risk
