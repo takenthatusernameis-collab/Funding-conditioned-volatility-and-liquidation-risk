@@ -171,17 +171,6 @@ Verified at this session start (all gates re-run, all pass):
 - Backfill manifest: **945 skipped-present-verified + 15 downloaded-verified (2026-12-15) + 350 failed/unverified = 1310 expected** — PASS (sum exact).
 - Bottleneck re-check: no new agent-removable defect. The 115 symbol-days / 350 cells (2026-12-16..2027-01-07 daily OHLCV + Dec-2026 funding) are genuinely future or not-yet-published; Binance 2026-12-16 archives remain 404. Wall-clock gate and future-date data are not agent-removable. All agent-removable bottlenecks removed: GAP-TRACKA-03 calibration artifacts carried forward (FIXED 2026-12-16T22:35:10Z), grandfather marker full ISO valid (FIXED), 2026-12-15 archive closure complete (FIXED 2026-12-16T20:37:16Z), and pre-gate handoff refresh churn removed by consolidating the prior gate logs into this single entry. Stale-handoff trap inert (`HANDOFF_NEXT_SESSION.obsolete_20261128T123301Z.md`, `HANDOFF_NEXT_SESSION_20261216T114930Z.superseded.md`). This rewrite supersedes the 04:24:18Z refresh with the same state, one consolidated session entry, and an enforced anti-churn rule. Remaining agent-removable work is only `FCLR-VOL-FWD-02-EXECUTE-20270108` on/after 2027-01-08T00:00:00Z, then queued look 3.
 
-## SESSION LOG — 2026-12-17T04:30:15Z (gate re-verification; no state change)
-
-Re-verified at this session start (all gates re-run, all pass):
-- Gate 1 (Gate 4 reopen): **0** — PASS
-- Gate 2 (Structural closure): **5/5 tests passed** — PASS
-- Gate 3 (Outcome leakage): **No leakage** — PASS
-- Gate 4 (Panel incomplete): **panel_complete: False, missing: 115** — PASS (expected, date-gated; remaining dates 2026-12-16..2027-01-07 only)
-- Gate 5 (Machine heavy-work gate): **PASS** — `pass=true`, `vol_fwd.phase=PREP`/`vol_fwd.pass=true`, `grandfather_expires_utc=20270108T000000Z`, `handoff_stale=false`, no failures; `gap_tracka_03_calib.pass=true`; overall gate PASS.
-- Backfill manifest: **945 skipped-present-verified + 15 downloaded-verified (2026-12-15) + 350 failed/unverified = 1310 expected** — PASS (sum exact).
-- No state/verdict/blocking change since `2026-12-17T04:30:15Z`; anti-churn enforced — no timestamp-only churn beyond this gate re-verification entry.
-
 ---
 **Generated:** 2026-12-17T04:30:15Z (handoff consolidation; supersedes the 04:24:18Z refresh — same state, single session entry, anti-churn enforced)
 **Expires:** 2027-01-08T00:00:00Z (or when a valid reopen trigger appears)
