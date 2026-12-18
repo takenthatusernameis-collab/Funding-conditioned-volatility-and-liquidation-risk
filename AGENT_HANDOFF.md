@@ -1,5 +1,5 @@
 # AGENT HANDOFF — SINGLE DURABLE HANDOFF FOR FCLR PROGRAM
-**REFRESH_UTC: 2026-12-18T09:55:00Z** — This file is the ONLY root-level handoff. No AGENT_HANDOFF_*.md, no root initial-task files. Gate reads this file alone.
+**REFRESH_UTC: 2026-12-18T10:00:56Z** — This file is the ONLY root-level handoff. No AGENT_HANDOFF_*.md, no root initial-task files. Gate reads this file alone.
 
 ---
 
@@ -26,7 +26,7 @@ Root artifact cap: 499/500 — do NOT write root-level `research_state/*.md|*.js
 `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z` — Baseline session (advance-28; session_20261218T055600Z) exemption from anti-churn ends at this handoff deadline; after it an idle/handoff-only refresh with latest still 055600Z FAILS PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE.
 
 ### NEXT FOCUS CAMPAIGN: ADVANCE-29 / ITEM 10 (MANDATORY — NO IDLE EXIT)
-**Campaign ID:** `FCLR-VOL-FWD-02-ADV29-ITEM10-20261218T095500Z`
+**Campaign ID:** `FCLR-VOL-FWD-02-ADV29-ITEM10-20261218T100056Z`
 **Rule:** One NEW source-backed check per zero-download session; NEVER a redo of baseline-frozen work.
 **Status:** `READY_EXECUTE` | **Hard deadline:** `2026-12-21T00:00:00Z` | **Anti-churn baseline:** `session_20261218T055600Z` (advance-28/item 9; 57 driver / 13 staging)
 **Deliverable:** `look3_execute_staging_pipeline_e2e_all_checks_match` (kind=staging, `--deliverable-staging-check` only).
