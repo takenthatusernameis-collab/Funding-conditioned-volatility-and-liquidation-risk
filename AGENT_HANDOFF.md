@@ -1,10 +1,10 @@
-# AGENT HANDOFF — refreshed 2026-12-18T14:33:29Z
+# AGENT HANDOFF — refreshed 2026-12-18T14:36:36Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T14:33:29Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T14:36:36Z)
 
 **Repository**: Funding-conditioned-volatility-and-liquidation-risk
 **Active Campaign**: FCLR-VOL-FWD-02-20261212T091813Z (sequential forward accrual, look 2 = 2026-12 block)
-**Current Phase**: PREP-complete through PREP-advance-29 — item 10 (`look3_execute_staging_pipeline_e2e_all_checks_match`) LANDED in `session_20261218T124500Z`. The next mandatory heavy increment is **PREP-advance-30 / item 11**, to be landed in ONE fresh `session_<UTC>/` before `2026-12-21T00:00:00Z`. After that, **EXECUTE look 2** on/after `2027-01-08T00:00:00Z`.
+**Current Phase**: PREP-advance-29/item 10 LANDED in `session_20261218T124500Z`. The next mandatory heavy increment is **PREP-advance-30 / item 11**, to be landed in ONE fresh `session_<UTC>/` before `2026-12-21T00:00:00Z`. After that, **EXECUTE look 2** on/after `2027-01-08T00:00:00Z`.
 **Time Gates**:
 - **Item 11 deadline / baseline-ratchet grandfather**: `2026-12-21T00:00:00Z` (`VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z`). After this, a still-baseline `session_20261218T124500Z` latest fails closed until item 11 (or evidenced new downloads) lands.
 - **Phase grandfather / look-2 EXECUTE gate**: `2027-01-08T00:00:00Z` (`VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z`). Before this, PREP is valid; after this, a PREP-only session fails closed and the full EXECUTE set is required in one fresh session.
@@ -24,11 +24,11 @@ The helper only rewires audit/trigger references; it invents no rehearsal code. 
 
 ---
 
-## REFRESH LOG — 2026-12-18T14:33:29Z (this refresh; no new heavy session/artifacts)
+## REFRESH LOG — 2026-12-18T14:36:36Z (this refresh; no new heavy session/artifacts)
 
 - **Authoritative confirmation**: the single durable handoff (this file) contains the complete initial task message for the next agentic work session. No other root `AGENT_HANDOFF_*.md` or initial-task file exists. The gate reads this file alone.
-- **Archive consistency fixed**: this refresh's claimed archive `handoff_archive/AGENT_HANDOFF_20261218T143024Z.md` was missing from the tree; it is now present (exact copy of the 14:30:24Z handoff), so no dead pointer remains in the durable handoff.
-- **State unchanged from 2026-12-18T14:30:24Z / 13:52:57Z refresh**: PREP-advance-29/item 10 LANDED in `session_20261218T124500Z`; next mandatory increment is PREP-advance-30/item 11 before `2026-12-21T00:00:00Z`; then EXECUTE look 2 on/after `2027-01-08T00:00:00Z`.
+- **Archive consistency**: this refresh's claimed archive `handoff_archive/AGENT_HANDOFF_20261218T143024Z.md` is present (exact copy of the 14:30:24Z handoff); prior version archived at `handoff_archive/AGENT_HANDOFF_20261218T124645Z.md`; quarantined incomplete sessions at `handoff_archive/quarantine_20261218T134017Z/`.
+- **State unchanged from 2026-12-18T14:30:24Z / 13:52:57Z / 12:46:45Z**: PREP-advance-29/item 10 LANDED in `session_20261218T124500Z`; next mandatory increment is PREP-advance-30/item 11 before `2026-12-21T00:00:00Z`; then EXECUTE look 2 on/after `2027-01-08T00:00:00Z`.
 - **No bottlenecks remain**: quarantined incomplete sessions (`session_20261218T120000Z`, `session_20261218T110716Z`, `session_20261217T083221Z`) are in `handoff_archive/quarantine_20261218T134017Z/`; runtime dependencies (numpy/pandas/scipy/pyarrow) installed; Route A downloads exhausted (December 2026 cells 404 on Binance Vision); anti-churn baseline ratcheted to advance-29/item 10 (`VOL_FWD_ANTI_CHURN_BASELINE_SESSION=session_20261218T124500Z`, driver 57 / staging 14); grandfather markers corrected (`VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z` for item 11 deadline, `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z` for EXECUTE gate).
 - **Non-avoidance invariant enforced**: zero-download PREP sessions must land exactly ONE new §2C check beyond the 57/14 baseline (item 10 is baseline; never a redo) OR record-evidenced downloads — no idle/verify-only/handoff-only session. After `2026-12-21T00:00:00Z` the baseline grandfather expires and a still-124500Z latest fails closed until item 11 lands. After `2027-01-08T00:00:00Z` the phase gate flips to EXECUTE and a PREP-only session fails closed. Future agents can never avoid the heavy work: item 11 before the baseline grandfather, then full EXECUTE look 2 in one fresh session after the phase gate.
 - **Gates re-verified**: handoff gate PASS, campaign gate 19/19, vol_fwd gate tests 45/45, dependencies installed, root cap 499/500.
@@ -62,7 +62,7 @@ Session `session_20261218T111100Z` ran Route A (`--downloads`) against Binance V
 - staging --self-test 14/14 `all_checks_match=true` incl. item 10
 - driver --build-prereg --phase PREP (prereg sha `5fd8f2e46abe5baeeae2ba6d453e6a967ef32ce3fec3d74f2bb9d87455a95383`, FROZEN_PRE_OUTCOMES)
 - adapted evidence audit 20/20 `all_checks_match=true` incl. `staging_deliverable_present_and_true` for item 10
-- AGENT_HANDOFF.md rewritten LAST (the 12:46 version, archived at `handoff_archive/AGENT_HANDOFF_20261218T124645Z.md`; this 13:52 version adds the ratchet, marker correction, quarantine, and item 11 campaign)
+- AGENT_HANDOFF.md rewritten LAST (the 12:46 version, archived at `handoff_archive/AGENT_HANDOFF_20261218T124645Z.md`; this 14:36 version refreshes the timestamp and keeps the item 11 campaign)
 
 The new staging check implements the look-3 EXECUTE full-pipeline rehearsal on a synthetic complete 2027-01 panel with complete-frontier and 425-cell premium gates live; staged look-3 eval/recompute reproduce the verdict; EXECUTE-adapted audit/trigger pass; date gate refuses before 2027-02-08T00:00:00Z. Synthetic fixture only; no December or January outcome computed or read. This satisfies the anti-churn new-tested-deliverable requirement (downloaded_verified=0, so a new backed check is mandatory).
 
@@ -87,7 +87,7 @@ The new staging check implements the look-3 EXECUTE full-pipeline rehearsal on a
 | **Baseline grandfather / item 11 deadline** | `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z` |
 | **Phase grandfather / look-2 EXECUTE gate** | `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z` |
 | **Dependencies** | numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / pyarrow 26.0.1 installed 2026-12-18T12:36Z |
-| **Root cap** | 499/500 (no root-level research_state/*.md\|*.json added this refresh) |
+| **Root cap** | 499/500 (no root-level research_state/*.md|*.json added this refresh) |
 | **Quarantined this refresh** | `session_20261218T120000Z`, `session_20261218T110716Z`, `session_20261217T083221Z` → `handoff_archive/quarantine_20261218T134017Z/` |
 | **Route-A evidence (not template)** | `session_20261218T111100Z` (downloads exhausted; 320/1310 404) |
 
