@@ -1,0 +1,25 @@
+# Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20261218T224504Z, PREP)
+
+- Frozen: 2026-12-18T22:47:02Z | status: FROZEN_PRE_OUTCOMES
+- sha256: 9a0ea588bff4880630493d7af352ad8d8aed3d242814176c196c1716abe8e702
+
+Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
+
+- backfill_manifest_json_sha256: 80b1a00d283c9bb9db86e0bef1365852cd541fd65740220af0be56ad59a8c26c
+- backfill_manifest_md_sha256: 775341006badee8f4081342b2a68c73511677f1aa6f6bdee2dae4bf4323fc48d
+- execute_driver_check_json_sha256: 7a0c6555ab648d6f2306b839c47b9e75e68027779d8b6e664090d4fd251cfef4
+- frontier_recompute_json_sha256: 01bb91ed74dccd5edddcea301ee6f47f1cb0f6f42464f61db2a04f331a8591b7
+- frontier_recompute_py_sha256: 002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd
+- premium_check_json_sha256: d6f2ff1bd1c36e05efb6296427f7a8af9f7a176fd3017b9a4a77f4091c37a94e
+- prep_coverage_state: panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)
+- prior_prep_advance_2_prereg_sha256: 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0
+- prior_prep_advance_33_prereg_sha256: 2ba1dc19935bc96df71ca7721a15a704b9618e5c92dbf0915ed0bba589ba250c
+- prior_prep_advance_3_prereg_sha256: 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa
+- prior_prep_advance_prereg_sha256: c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e
+- prior_prep_prereg_sha256: 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d
+- prior_prep_session: session_20261213T002048Z
+- prior_session_id: session_20261218T194437Z
+- prior_session_prereg_sha256: 2ba1dc19935bc96df71ca7721a15a704b9618e5c92dbf0915ed0bba589ba250c
+- staging_check_json_sha256: 4a5257920259357430d690274c9fc32495b3da795d9bce0b85ed2b8c00b72c1c
+
+PREP-advance-34 item 15: look-3 EXECUTE preflight premium-budget exhaustion with a complete frontier and complete 425-cell premium (flagged, 0 missing) refuses EXECUTE_READY at 2027-02-08; clearing the flag restores EXECUTE_READY.
