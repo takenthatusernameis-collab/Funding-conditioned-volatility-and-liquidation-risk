@@ -1,12 +1,34 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261218T035431Z; updated 2026-12-18T03:54:31Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261218T035706Z; updated 2026-12-18T03:57:06Z)
 
 ## REPOSITORY: Funding-conditioned-volatility-and-liquidation-risk
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-18T03:54:31Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-18T03:57:06Z
 
 **TASK_ID: VOL_FWD_EXECUTE_LOOK2_DUE_20270108T000000Z**
-**REFRESH_UTC: 20261218T035431Z**
-**BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z** (anti-idle marker only; NOT the EXECUTE deadline)
+**REFRESH_UTC: 20261218T035706Z**
+**BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z** (anti-churn marker only; NOT the EXECUTE deadline)
+
+### MANDATORY NEXT ACTION — NO AVOIDANCE, NO IDLE EXIT
+The next agentic work session **MUST** execute the following in ONE fresh session on/after **2027-01-08T00:00:00Z** (not before — the date gate refuses early execution and would invalidate the prereg):
+
+1. **Backfill to 1310/1310 complete** → `frontier complete=true` (daily + funding) → premium 0-flagged / 425 over complete panel
+2. **Driver `--preflight`** → `EXECUTE_READY` at 2027-01-08T00:00:00Z (date gate enforced in source)
+3. **Driver `--build-prereg --phase EXECUTE`** → refuses unless frontier complete + premium complete-clear
+4. **Stage eval → Run eval → Driver recompute_pins (post-eval) → Stage+run recompute** → `all_checks_match=true`
+5. **Adapted EXECUTE evidence audit + evidence_audit_ alias** → both `all_checks_match=true`
+6. **Look-3 EXECUTE on/after 2027-02-08T00:00:00Z** binding frozen sidecar (sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`)
+7. **Rewrite AGENT_HANDOFF.md LAST** naming the new EXECUTE session as latest/template
+
+### WHY THIS CANNOT BE AVOIDED (GATE-ENFORCED)
+- After **2027-01-08T00:00:00Z**, the latest PREP session (`230558Z`) is PREP-only → gate requires the **full EXECUTE artifact set**; any refresh leaving it as latest **FAILS CLOSED** until an EXECUTE session lands.
+- Before 2027-01-08, starting EXECUTE early is **REFUSED by the date gate** and would invalidate the prereg/168h maturation. The correct action is to **wait**, not force early execution.
+- All locally cached 3-block and Hyperliquid frontiers are **EXHAUSTED** → rank-0 `FCLR-VOL-FWD-02` is the **only remaining executable heavy work** and must not be declared closed.
+- After **2026-12-21T00:00:00Z**, an idle/handoff-only refresh with latest still `181607Z` fails `PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE`; the `230558Z` new-deliverable path (`look3_execute_preflight_boundary_all_checks_match`) keeps PREP valid through that grandfather and until the EXECUTE boundary.
+
+### REPO NAME PRIORITIZATION (SOURCE OF TRUTH)
+- **Half 1 — Funding-conditioned volatility: RANK-0 ACTIVE.** `FCLR-VOL-FWD-02-20261212T091813Z` (forward look 2, 2026-12, k=2, α₂≈0.00833). Repo name leads with "Funding-conditioned-volatility" → Half 1 is the only active frontier.
+- **Half 2 — Liquidation risk: EXHAUSTED/NEGATIVE for confirmatory purposes.** `FCLR-LIQ-CONTAGION-001` NOT_SUPPORTED; `FCLR-GAP-TRACKA-03` calibration `DEPLOY_WITH_RECALIBRATION`; `FCLR-LIQ-RISK-PROGRAM-CLOSURE-02` COMPLETE. Do not reopen liquidation work without a new admissible source or data release.
+- **Closed Half-1 sub-estimands (DO NOT REOPEN):** `FCLR-VOL-BROAD-01`/`CORR-01`/`STRESS-01`/`JUMP-01` — all NOT_SUPPORTED at broad scale. Closed by program decision, not blocked.
 
 ### PRIORITIZATION BY REPO NAME (two halves)
 - **Half 1 — Funding-conditioned volatility: RANK-0 ACTIVE.** `FCLR-VOL-FWD-02-20261212T091813Z`, forward look 2 (2026-12, k=2, α₂≈0.00833). Repo name leads with "Funding-conditioned-volatility", so Half 1 is the only active frontier. Half 1 deliverable chain: PREP → EXECUTE look 2 → look-3 EXECUTE.
