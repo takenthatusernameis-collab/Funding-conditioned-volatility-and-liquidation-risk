@@ -1,4 +1,4 @@
-# AGENT HANDOFF — refreshed 2026-12-18T11:42:19Z
+# AGENT HANDOFF — refreshed 2026-12-18T12:27:32Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
@@ -17,6 +17,20 @@ Session `session_20261218T111100Z` ran Route A (`--downloads`) against Binance V
 **Conclusion**: Route A downloads cannot produce `downloaded_verified > 0` this cycle; it is EXHAUSTED/INFEASIBLE. Do NOT re-run `--downloads` expecting new upstream cells. The only remaining mandatory path is **Route B — zero-download §2C deliverable (staging kind)**.
 
 Session `session_20261218T110716Z` ran the plain route (scripts copied, no route declared, no self-test, no deliverable) — INCOMPLETE; do not use as template, do not re-run plain route. A session must declare a route up front (downloads or deliverable).
+
+---
+
+### BOTTLENECK REMOVAL — THIS REFRESH (2026-12-18T12:27Z)
+
+**session_20261218T120000Z is INCOMPLETE/INEFFICIENT — NOT a valid template and NOT a completed advance-29.**
+- Driver self-test `fclr_volfwd_execute_driver_check_20261218T120000Z.json`: `all_checks_match=false` — 3 checks false (`execute_adapted_audit_rehearsal_all_checks_match`, `execute_look2_end_to_end_rehearsal_all_checks_match`, `look3_execute_end_to_end_rehearsal_all_checks_match`).
+- Missing mandatory artifacts: `trigger_check_*.json`, `evidence_audit_*.json/.md`, `fclr_volfwd_prereg_*.json/.md` (only the copied stage `.py`s, backfill manifest, frontier, premium, driver check and staging check exist).
+- It did copy the staging check `look3_execute_staging_pipeline_e2e_all_checks_match` (item 10 candidate) into `fclr_volfwd_staging_check_20261218T120000Z.json` (14/14, `all_checks_match=true`), but the session never finished the execution sequence (no prereg freeze, no trigger, no evidence audit), so item 10 is NOT landed and this session must NOT be selected as latest or as the helper template.
+
+**Bottlenecks removed so significant progress can continue:**
+- Route A downloads is EXHAUSTED (December 2026 cells return HTTP 404 on data.binance.vision) — do NOT re-run `--downloads`; the only mandatory path is Route B zero-download §2C staging-kind deliverable.
+- The stale/incomplete 120000Z session is retired from the template pool; the latest valid/template remains `session_20261218T055600Z` (advance-28). Re-run `scripts/prepare_volfwd_session.py` from template `session_20261218T055600Z` to create the advance-29 session.
+- Runtime dependency sink removed (numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / pyarrow 26.0.1 installed; `fclr_campaign_gate.py --arm all` 19/19; helper 18/18) — no dependency blocker remains.
 
 ---
 
@@ -87,6 +101,7 @@ python3 scripts/prepare_volfwd_session.py --utc <NEW_UTC> \
 | `session_20261218T055600Z` | **latest_valid_template** (advance-28) | Driver 57/57, Staging 13/13, Audit 20/20, item 9 LANDED |
 | `session_20261218T111100Z` | Route A run, downloads exhausted (all 320 remainder 404), item 10 NOT landed | Do NOT use as template; Route A infeasible this cycle |
 | `session_20261218T110716Z` | incomplete plain route (scripts only, no route declared, no self-test) | Do NOT use; plain/undeclared route prohibited |
+| `session_20261218T120000Z` | incomplete/inefficient copy-forward (driver self-test false ×3; missing trigger_check + evidence_audit + prereg; item 10 NOT landed) | Do NOT use as template; retired from template pool |
 | `session_20261217T230558Z` | prior_valid_template (advance-27) | Item 8 LANDED; superseded as latest |
 | `session_20261217T181607Z` | older advance (advance-26) | Item 7 LANDED; now older |
 | `session_20261217T083221Z` | incomplete/superseded | No prereg/trigger/audit — DO NOT USE |
