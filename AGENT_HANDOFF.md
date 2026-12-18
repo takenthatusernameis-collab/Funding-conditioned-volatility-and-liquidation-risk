@@ -1,5 +1,5 @@
 # AGENT HANDOFF — SINGLE DURABLE HANDOFF FOR FCLR PROGRAM
-**REFRESH_UTC: 2026-12-18T06:37:59Z** — This file is the ONLY root-level handoff. No AGENT_HANDOFF_*.md, no root initial-task files. Gate reads this file alone.
+**REFRESH_UTC: 2026-12-18T06:39:50Z** — This file is the ONLY root-level handoff. No AGENT_HANDOFF_*.md, no root initial-task files. Gate reads this file alone.
 
 ---
 
@@ -135,7 +135,7 @@ EXECUTE must `pip install -r requirements.txt` on a fresh runner.
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T06:04:00Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T06:39:50Z)
 
 **YOU ARE THE NEXT AGENT. YOUR TASK IS NON-NEGOTIABLE:**
 
@@ -178,4 +178,4 @@ EXECUTE must `pip install -r requirements.txt` on a fresh runner.
 
 ## REFRESH LOG
 
-- 2026-12-18T06:37:59Z — Handoff re-verified for next agentic work session. Gate re-verified: `check_handoff_heavywork_gate.py` PASS (reason_code OK, failures=[]); `fclr_campaign_gate.py --arm all` 18/19 PASS (A0 bulk-cache verify requires live cache objects, expected in this environment); `next_campaign_status` confirms rank-0 `FCLR-VOL-FWD-02-20261212T091813Z` ACTIVE, phase PREP_COMPLETE_EXECUTE_PENDING, last verdict LOOK_1_NOT_SUPPORTED. No session state changed since 06:04:00Z refresh — latest disk session remains `session_20261218T055600Z` (advance-28, item 9 LANDED). Root cap remains 499/500; all session writes must stay inside `session_<UTC>/` (no root-level research_state/*.md|*.json). Next mandatory heavy increment unchanged: advance-29/item 10 `look3_execute_staging_pipeline_e2e_all_checks_match` in a new session before 2026-12-21T00:00:00Z, then EXECUTE look 2 on/after 2027-01-08T00:00:00Z, then look-3 EXECUTE binding the frozen sidecar only on/after 2027-02-08T00:00:00Z.
+- 2026-12-18T06:39:50Z — Handoff refreshed for next agentic work session. REFRESH_UTC advanced to 06:39:50Z; INITIAL TASK MESSAGE re-stamped to 06:39:50Z. Gate re-verified: `check_handoff_heavywork_gate.py` PASS (reason_code OK, failures=[]); `next_campaign_status` confirms rank-0 `FCLR-VOL-FWD-02-20261212T091813Z` ACTIVE, phase PREP_COMPLETE_EXECUTE_PENDING, last verdict LOOK_1_NOT_SUPPORTED. No session state changed — latest disk session remains `session_20261218T055600Z` (advance-28, item 9 LANDED). Root cap remains 499/500; all session writes must stay inside `session_<UTC>/`. Next mandatory heavy increment unchanged: advance-29/item 10 `look3_execute_staging_pipeline_e2e_all_checks_match` in a new session before 2026-12-21T00:00:00Z, then EXECUTE look 2 on/after 2027-01-08T00:00:00Z, then look-3 EXECUTE binding the frozen sidecar only on/after 2027-02-08T00:00:00Z.
