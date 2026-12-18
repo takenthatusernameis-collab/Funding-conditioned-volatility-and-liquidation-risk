@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Single Durable Handoff for Next Agentic Session
-REFRESH_UTC: 2026-12-18T18:24:28Z (re-verified vs live state: gate PASS, item 12 LANDED in session_20261218T174306Z, rank-0 FCLR-VOL-FWD-02 ACTIVE, no blocked sessions, anti-churn baseline 174306Z/57-16)
+REFRESH_UTC: 2026-12-18T18:28:33Z (re-verified vs live state: gate PASS, item 12 LANDED in session_20261218T174306Z, rank-0 FCLR-VOL-FWD-02 ACTIVE, no blocked sessions, anti-churn baseline 174306Z/57-16)
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (forward volatility accrual — the ONLY active rank-0 campaign)
 **Phase:** PREP_COMPLETE_EXECUTE_PENDING → **PREP-advance-31 COMPLETE (item 12 LANDED in session_20261218T174306Z), advance-32/item-13 NEXT**
@@ -7,11 +7,11 @@ VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T18:22:43Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T18:28:33Z)
 
 **Next mandatory action:** PREP-advance-31 is COMPLETE — `session_20261218T174306Z` landed exactly one new source-backed staging-kind check, `look3_execute_preflight_incomplete_frontier_refuses_at_gate` (item 12), and its trigger fired `FORWARD_LOOK2_PREP_ADVANCE31_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108`. The next mandatory action is **PREP-advance-32 / item 13** (one new source-backed check beyond the 57/16 baseline, never a redo) from template `session_20261218T174306Z`.
 
-**NEXT FOCUS CAMPAIGN (MANDATORY, NO IDLE EXIT):** `FCLR-VOL-FWD-02-ADV32-ITEM13-20261218T182243Z` — land PREP advance-32 with exactly one new source-backed check beyond the ratcheted 57/16 baseline in a fresh `session_<UTC>/` copied from `session_20261218T174306Z`. Exit criteria: trigger names the new check with `new_deliverable_checks_passed=true`; driver 57/57; staging 17/17; audit 20/20 `all_checks_match=true`; new prereg sha; handoff rewritten LAST. A handoff-only/status/probe refresh is INVALID; the anti-churn baseline is now ratcheted to `session_20261218T174306Z` / 57 driver / 16 staging, so item 13 must be genuinely new beyond it.
+**NEXT FOCUS CAMPAIGN (MANDATORY, NO IDLE EXIT):** `FCLR-VOL-FWD-02-ADV32-ITEM13-20261218T182833Z` — land PREP advance-32 with exactly one new source-backed check beyond the ratcheted 57/16 baseline in a fresh `session_<UTC>/` copied from `session_20261218T174306Z`. Exit criteria: trigger names the new check with `new_deliverable_checks_passed=true`; driver 57/57; staging 17/17; audit 20/20 `all_checks_match=true`; new prereg sha; handoff rewritten LAST. A handoff-only/status/probe refresh is INVALID; the anti-churn baseline is now ratcheted to `session_20261218T174306Z` / 57 driver / 16 staging, so item 13 must be genuinely new beyond it.
 
 **Recommended candidate:** `look3_execute_preflight_missing_premium_cells_flags_at_gate` — DRIVER-level (or staging-level) look-3 EXECUTE preflight that a complete-frontier fixture with `n_missing_cells>0` in the premium refuses `EXECUTE_READY` with `premium_complete_clear=false` at `2027-02-08T00:00:00Z`, and restoring the missing cells returns `EXECUTE_READY=true`. This is absent from the 174306Z staging/driver scripts and from both gate baseline frozensets (57/16), so it passes anti-churn as a genuinely new item-13 check. (If new December upstream cells are published instead, use the `--downloads` route with record-evidenced zip sha256+URL per record.)
 
