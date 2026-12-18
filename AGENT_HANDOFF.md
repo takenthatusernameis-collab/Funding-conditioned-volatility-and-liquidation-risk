@@ -1,5 +1,5 @@
 # AGENT HANDOFF — SINGLE DURABLE HANDOFF FOR FCLR PROGRAM
-**REFRESH_UTC: 2026-12-18T06:44:17Z** — This file is the ONLY root-level handoff. No AGENT_HANDOFF_*.md, no root initial-task files. Gate reads this file alone.
+**REFRESH_UTC: 2026-12-18T07:01:13Z** — This file is the ONLY root-level handoff. No AGENT_HANDOFF_*.md, no root initial-task files. Gate reads this file alone.
 
 ---
 
@@ -67,7 +67,7 @@ python3 scripts/prepare_volfwd_session.py \
 5. **Staging `--self-test`** (all_checks_match=true; must include item 10 true; 13/13 + new = 14/14)
 6. **Driver `--build-prereg --phase PREP`** (prereg sha256 recorded)
 7. **Adapted evidence audit** (all_checks_match=true; 20/20, including `staging_deliverable_present_and_true` for item 10)
-8. **Rewrite AGENT HANDOFF LAST** naming the new `session_<UTC>/`
+8. **REWRITE AGENT HANDOFF LAST** naming the new `session_<UTC>/`
 
 ### CURRENT PREP STATE (ADVANCE-28 SNAPSHOT — session_20261218T055600Z)
 | Metric | Value |
@@ -139,7 +139,7 @@ EXECUTE must `pip install -r requirements.txt` on a fresh runner.
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T06:44:17Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T07:01:13Z)
 
 **YOU ARE THE NEXT AGENT. YOUR TASK IS NON-NEGOTIABLE:**
 
@@ -184,3 +184,4 @@ EXECUTE must `pip install -r requirements.txt` on a fresh runner.
 
 - 2026-12-18T06:39:50Z — Handoff refreshed for next agentic work session. REFRESH_UTC advanced to 06:39:50Z; INITIAL TASK MESSAGE re-stamped to 06:39:50Z. Gate re-verified: `check_handoff_heavywork_gate.py` PASS (reason_code OK, failures=[]); `next_campaign_status` confirms rank-0 `FCLR-VOL-FWD-02-20261212T091813Z` ACTIVE, phase PREP_COMPLETE_EXECUTE_PENDING, last verdict LOOK_1_NOT_SUPPORTED. No session state changed — latest disk session remains `session_20261218T055600Z` (advance-28, item 9 LANDED). Root cap remains 499/500; all session writes must stay inside `session_<UTC>/`. Next mandatory heavy increment unchanged: advance-29/item 10 `look3_execute_staging_pipeline_e2e_all_checks_match` in a new session before 2026-12-21T00:00:00Z, then EXECUTE look 2 on/after 2027-01-08T00:00:00Z, then look-3 EXECUTE binding the frozen sidecar only on/after 2027-02-08T00:00:00Z.
 - 2026-12-18T06:44:17Z — Second refresh of the single durable handoff: REFRESH_UTC and INITIAL TASK MESSAGE re-stamped to 06:44:17Z; no new heavy session. Bottlenecks removed this refresh: (1) runtime dependency sink — `/usr/bin/python3` was stdlib-only (no numpy/pandas/scipy/pyarrow); installed `requirements.txt` (numpy 2.5.5/pandas 3.1.2/scipy 1.18.1/pyarrow 26.0.1), `fclr_campaign_gate.py --arm all` now 19/19 and helper tests 18/18; (2) stale rank-0 frontier — `experiment_frontier.json` synced to advance-28/item 9 (57/13/20; prereg sha `6e1d6576...`) and next advance-29/item 10; (3) gate anti-churn baseline ratcheted to advance-28/item 9 — `VOL_FWD_ANTI_CHURN_BASELINE_SESSION` is now `session_20261218T055600Z` with 57/13 baseline checks (items 8+9 added to the frozensets), closing the copy-forward hole and making the 12-21 handoff mandate gate-enforced via `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z` (PREP→EXECUTE phase grandfather stays 20270108); (4) helper dry-run verified for the exact advance-29 staging-kind command. Latest/template remains `session_20261218T055600Z`; next mandatory heavy increment unchanged: advance-29/item 10 `look3_execute_staging_pipeline_e2e_all_checks_match` in a new session before 2026-12-21T00:00:00Z, then EXECUTE look 2 on/after 2027-01-08T00:00:00Z, then look-3 EXECUTE binding the frozen sidecar only on/after 2027-02-08T00:00:00Z. Archive copy written to `handoff_archive/INITIAL_TASK_MESSAGE_20261218T064417Z.md`.
+- 2026-12-18T07:01:13Z — Third refresh of the single durable handoff: REFRESH_UTC and INITIAL TASK MESSAGE re-stamped to 07:01:13Z; no new heavy session. Current state confirmed: advance-28/item 9 LANDED in `session_20261218T055600Z` (driver 57/57, staging 13/13, audit 20/20 all_checks_match=true; prereg sha256 `6e1d65765a1f579b3f5f57033e092578162d635edf8d44a69a8202c01b1df7f8`; backfill 975 sha-verified / 335 HEAD-probed remainder / 0 downloaded at probe; frontier incomplete 110 unpublished symbol-days + 5 funding-monthly missing; premium 315 checked / 0 flagged / 110 missing). Gate PASS re-verified (`check_handoff_heavywork_gate.py` reason_code OK); status tool confirms rank-0 `FCLR-VOL-FWD-02-20261212T091813Z` ACTIVE, phase PREP_COMPLETE_EXECUTE_PENDING, `vol_fwd_campaign_status.active_heavy_work=true`. All bottlenecks previously removed remain removed: copy-forward mechanised, route flags correct, template anchor repaired, audit output fields backfilled, look-3 pinned, session triage enforced, deps installed, helper advance assertion active, rank-0 frontier synced, anti-churn baseline ratcheted to advance-28/item 9 with grandfather 20261221T000000Z. Next mandatory heavy increment unchanged: advance-29/item 10 `look3_execute_staging_pipeline_e2e_all_checks_match` in a new `session_<UTC>/` before 2026-12-21T00:00:00Z, then EXECUTE look 2 on/after 2027-01-08T00:00:00Z, then look-3 EXECUTE binding the frozen sidecar only on/after 2027-02-08T00:00:00Z. Archive copy written to `handoff_archive/INITIAL_TASK_MESSAGE_20261218T070113Z.md`.
