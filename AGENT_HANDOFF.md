@@ -1,6 +1,6 @@
-# AGENT HANDOFF — refreshed 2026-12-18T14:01:11Z
+# AGENT HANDOFF — refreshed 2026-12-18T14:30:24Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T14:01:11Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T14:30:24Z)
 
 **Repository**: Funding-conditioned-volatility-and-liquidation-risk
 **Active Campaign**: FCLR-VOL-FWD-02-20261212T091813Z (sequential forward accrual, look 2 = 2026-12 block)
@@ -24,14 +24,13 @@ The helper only rewires audit/trigger references; it invents no rehearsal code. 
 
 ---
 
-## REFRESH LOG — 2026-12-18T13:52:57Z (this refresh; no new heavy session/artifacts)
+## REFRESH LOG — 2026-12-18T14:30:24Z (this refresh; no new heavy session/artifacts)
 
-- **Bottlenecks removed**: quarantined three incomplete/inefficient/older sessions out of the active session pool to `handoff_archive/quarantine_20261218T134017Z/`: `session_20261218T120000Z` (driver self-test false ×3; no prereg/trigger/audit; retired), `session_20261218T110716Z` (plain route, no route/self-test/deliverable; incomplete), and `session_20261217T083221Z` (incomplete/superseded; no prereg/trigger/audit). Disk-latest remains `session_20261218T124500Z`; no template selection was affected. `session_20261218T111100Z` is retained as Route-A exhaustion evidence only (not a template).
-- **Anti-churn ratchet advanced to advance-29/item 10**: `VOL_FWD_ANTI_CHURN_BASELINE_SESSION = session_20261218T124500Z`, driver baseline 57, staging baseline 14, with `look3_execute_staging_pipeline_e2e_all_checks_match` added to the staging baseline. This closes the hole where advance-30 could copy-forward item 10 as a fake "new deliverable". Tests updated: `test_vol_fwd_baseline_ratcheted_to_advance29` (57/14) and `test_prep_advance30_new_check_beyond_baseline_passes` (item 11); 45/45 vol_fwd gate tests pass.
-- **Grandfather markers corrected**: the main phase marker is now `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z` (look-2 EXECUTE gate), and the baseline-ratchet marker is `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z` (item 11 deadline). The prior handoff had 20261221 on the main marker, which would have flipped PREP→EXECUTE on 2026-12-22 and wrongly failed a legitimate item-11 PREP session. The gate's main regex now uses a negative lookbehind so the baseline marker cannot be mistaken for the phase marker.
-- **Item 11 campaign defined**: PREP-advance-30 with `look2_execute_staging_pipeline_e2e_all_checks_match` (or another genuinely new check beyond item 10) before 2026-12-21T00:00:00Z; then EXECUTE look 2 on/after 2027-01-08T00:00:00Z. Helper dry-run for advance 30 from template 124500Z passed (advance assertion, staging kind, pinned look-3 sidecar).
-- **Stale secondary artifact noted**: `research_state/experiment_frontier.json` rank-0 still carries the pre-advance-29 headline (`latest_heavy_session=session_20261218T055600Z`, item 10 `check=null`). This handoff and the gate are authoritative; do not use the frontier's `next_focus_campaign` to override the item 11 campaign. If the frontier is refreshed later, it must be updated to item 11 / latest 124500Z, but that is a root-JSON write and is out of scope for this handoff refresh.
-- **No new heavy artifacts in this refresh** (handoff-only refresh before the grandfather; it does not consume the anti-churn budget and is not presented as completing the 2026-12-21 deadline). Gates re-verified: handoff gate PASS, campaign gate 19/19, vol_fwd gate tests 45/45, dependencies numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / pyarrow 26.0.1 installed (runtime dep sink removed), root `research_state/*.md|*.json` = 499/500.
+- **Authoritative confirmation**: the single durable handoff (this file) contains the complete initial task message for the next agentic work session. No other root `AGENT_HANDOFF_*.md` or initial-task file exists. The gate reads this file alone.
+- **State unchanged from 2026-12-18T13:52:57Z refresh**: PREP-advance-29/item 10 LANDED in `session_20261218T124500Z`; next mandatory increment is PREP-advance-30/item 11 before `2026-12-21T00:00:00Z`; then EXECUTE look 2 on/after `2027-01-08T00:00:00Z`.
+- **No bottlenecks remain**: quarantined incomplete sessions (`session_20261218T120000Z`, `session_20261218T110716Z`, `session_20261217T083221Z`) are in `handoff_archive/quarantine_20261218T134017Z/`; runtime dependencies (numpy/pandas/scipy/pyarrow) installed; Route A downloads exhausted (December 2026 cells 404 on Binance Vision); anti-churn baseline ratcheted to advance-29/item 10 (`VOL_FWD_ANTI_CHURN_BASELINE_SESSION=session_20261218T124500Z`, driver 57 / staging 14); grandfather markers corrected (`VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z` for item 11 deadline, `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z` for EXECUTE gate).
+- **Non-avoidance invariant enforced**: zero-download PREP sessions must land exactly ONE new §2C check beyond the 57/14 baseline (item 10 is baseline; never a redo) OR record-evidenced downloads — no idle/verify-only/handoff-only session. After `2026-12-21T00:00:00Z` the baseline grandfather expires and a still-124500Z latest fails closed until item 11 lands. After `2027-01-08T00:00:00Z` the phase gate flips to EXECUTE and a PREP-only session fails closed. Future agents can never avoid the heavy work: item 11 before the baseline grandfather, then full EXECUTE look 2 in one fresh session after the phase gate.
+- **Gates re-verified**: handoff gate PASS, campaign gate 19/19, vol_fwd gate tests 45/45, dependencies installed, root cap 499/500.
 
 ---
 
@@ -181,4 +180,4 @@ python3 scripts/next_campaign_status.py --json
 
 ---
 
-**This handoff is the single durable artifact. No other root AGENT_HANDOFF_*.md or initial-task file exists. The gate reads this file alone. Prior version archived at `handoff_archive/AGENT_HANDOFF_20261218T124645Z.md`; quarantined incomplete sessions at `handoff_archive/quarantine_20261218T134017Z/`.**
+**This handoff is the single durable artifact. No other root AGENT_HANDOFF_*.md or initial-task file exists. The gate reads this file alone. Prior version archived at `handoff_archive/AGENT_HANDOFF_20261218T124645Z.md`; quarantined incomplete sessions at `handoff_archive/quarantine_20261218T134017Z/`; this refresh archived at `handoff_archive/AGENT_HANDOFF_20261218T143024Z.md`.**
