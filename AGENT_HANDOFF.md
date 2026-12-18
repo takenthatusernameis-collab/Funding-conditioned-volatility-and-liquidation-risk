@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Single Durable Handoff for Next Agentic Session
-REFRESH_UTC: 2026-12-18T18:44:34Z (re-verified vs live state: gate PASS, item 13 LANDED in session_20261218T183337Z, rank-0 FCLR-VOL-FWD-02 ACTIVE, no blocked sessions, anti-churn baseline 183337Z/57-17)
+REFRESH_UTC: 2026-12-18T18:46:29Z (re-verified vs live state: gate PASS, item 13 LANDED in session_20261218T183337Z, rank-0 FCLR-VOL-FWD-02 ACTIVE, no blocked sessions, anti-churn baseline 183337Z/57-17)
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (forward volatility accrual — the ONLY active rank-0 campaign)
 **Phase:** PREP-advance-32 COMPLETE (item 13 LANDED in session_20261218T183337Z), advance-33/item-14 NEXT
