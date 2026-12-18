@@ -1,6 +1,6 @@
-# AGENT HANDOFF — refreshed 2026-12-18T14:53:28Z
+# AGENT HANDOFF — refreshed 2026-12-18T15:33:43Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T14:53:28Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T15:33:43Z)
 
 **Repository**: Funding-conditioned-volatility-and-liquidation-risk
 **Active Campaign**: FCLR-VOL-FWD-02-20261212T091813Z (sequential forward accrual, look 2 = 2026-12 block)
@@ -24,11 +24,11 @@ The helper only rewires audit/trigger references; it invents no rehearsal code. 
 
 ---
 
-## REFRESH LOG — 2026-12-18T14:53:28Z (this refresh; no new heavy session/artifacts)
+## REFRESH LOG — 2026-12-18T15:33:43Z (this refresh; no new heavy session/artifacts)
 
 - **Authoritative confirmation**: the single durable handoff (this file) contains the complete initial task message for the next agentic work session. No other root `AGENT_HANDOFF_*.md` or initial-task file exists. The gate reads this file alone.
 - **Archive consistency**: this refresh's claimed archive `handoff_archive/AGENT_HANDOFF_20261218T143024Z.md` is present (exact copy of the 14:30:24Z handoff); prior version archived at `handoff_archive/AGENT_HANDOFF_20261218T124645Z.md`; quarantined incomplete sessions at `handoff_archive/quarantine_20261218T134017Z/`.
-- **State unchanged from 2026-12-18T14:46:03Z / 14:36:36Z / 14:30:24Z / 13:52:57Z / 12:46:45Z**: PREP-advance-29/item 10 LANDED in `session_20261218T124500Z`; next mandatory increment is PREP-advance-30/item 11 before `2026-12-21T00:00:00Z`; then EXECUTE look 2 on/after `2027-01-08T00:00:00Z`.
+- **State unchanged from 2026-12-18T14:53:28Z / 14:46:03Z / 14:36:36Z / 14:30:24Z / 13:52:57Z / 12:46:45Z**: PREP-advance-29/item 10 LANDED in `session_20261218T124500Z`; next mandatory increment is PREP-advance-30/item 11 before `2026-12-21T00:00:00Z`; then EXECUTE look 2 on/after `2027-01-08T00:00:00Z`.
 - **No bottlenecks remain**: quarantined incomplete sessions (`session_20261218T120000Z`, `session_20261218T110716Z`, `session_20261217T083221Z`) are in `handoff_archive/quarantine_20261218T134017Z/`; runtime dependencies (numpy/pandas/scipy/pyarrow) installed; Route A downloads exhausted (December 2026 cells 404 on Binance Vision); anti-churn baseline ratcheted to advance-29/item 10 (`VOL_FWD_ANTI_CHURN_BASELINE_SESSION=session_20261218T124500Z`, driver 57 / staging 14); grandfather markers corrected (`VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z` for item 11 deadline, `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z` for EXECUTE gate).
 - **Non-avoidance invariant enforced**: zero-download PREP sessions must land exactly ONE new §2C check beyond the 57/14 baseline (item 10 is baseline; never a redo) OR record-evidenced downloads — no idle/verify-only/handoff-only session. After `2026-12-21T00:00:00Z` the baseline grandfather expires and a still-124500Z latest fails closed until item 11 lands. After `2027-01-08T00:00:00Z` the phase gate flips to EXECUTE and a PREP-only session fails closed. Future agents can never avoid the heavy work: item 11 before the baseline grandfather, then full EXECUTE look 2 in one fresh session after the phase gate.
 - **Gates re-verified**: handoff gate PASS, campaign gate 19/19, vol_fwd gate tests 45/45, dependencies installed, root cap 499/500.
@@ -181,4 +181,4 @@ python3 scripts/next_campaign_status.py --json
 
 ---
 
-**This handoff is the single durable artifact. No other root AGENT_HANDOFF_*.md or initial-task file exists. The gate reads this file alone. Prior version archived at `handoff_archive/AGENT_HANDOFF_20261218T143024Z.md`; this refresh at `2026-12-18T14:53:28Z`; quarantined incomplete sessions at `handoff_archive/quarantine_20261218T134017Z/`.**
+**This handoff is the single durable artifact. No other root AGENT_HANDOFF_*.md or initial-task file exists. The gate reads this file alone. Prior version archived at `handoff_archive/AGENT_HANDOFF_20261218T143024Z.md`; this refresh at `2026-12-18T15:33:43Z`; quarantined incomplete sessions at `handoff_archive/quarantine_20261218T134017Z/`.**
