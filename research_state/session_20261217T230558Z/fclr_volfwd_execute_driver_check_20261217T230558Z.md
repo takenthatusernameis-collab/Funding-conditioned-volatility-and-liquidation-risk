@@ -1,6 +1,6 @@
 # EXECUTE Driver Check — FCLR-VOL-FWD-02-20261212T091813Z (session_20261217T230558Z)
 
-- Generated: 2026-12-17T23:12:18Z | all_checks_match=False
+- Generated: 2026-12-18T00:19:16Z | all_checks_match=False
 - Deps preflight now: all_present=True (numpy=True, pandas=True, scipy=True); remediation: pip install -r requirements.txt (numpy/pandas/scipy)
 
 ## Checks
@@ -51,11 +51,11 @@
 - liq_xsec_panel_report_sha_match: True
 - campaign_gate_remaining_bindings_live_verified: True
 - vol_forward_panel_report_sha_match: True
-- fwd_row_perturbation_does_not_change_past_forecasts: False
-- target_windows_never_overlap_across_splits: False
-- embargo_exact_7d_enforced: False
-- train_only_standardization_smearing_reproduces: False
-- fit_sealed_forbidden_for_headline: False
+- fwd_row_perturbation_does_not_change_past_forecasts: True
+- target_windows_never_overlap_across_splits: True
+- embargo_exact_7d_enforced: True
+- train_only_standardization_smearing_reproduces: True
+- fit_sealed_forbidden_for_headline: True
 - duplicate_out_of_order_keys_detected: True
 - funding_missing_not_zero_filled: True
 - mark_index_alignment_tolerance_enforced: True
