@@ -782,29 +782,29 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertFalse(res["pass"], vf)
 
 
-    def _make_prep_with_new_check(self, sdir, stamp):
+    def _make_prep_with_new_check(self, sdir, stamp,
+                                 check="look2_execute_staging_pipeline_e2e_all_checks_match"):
         self._add_check(
-            sdir, f"fclr_volfwd_staging_check_{stamp}.json",
-            "look3_execute_staging_pipeline_e2e_all_checks_match")
+            sdir, f"fclr_volfwd_staging_check_{stamp}.json", check)
         (sdir / f"fclr_volfwd_staging_check_{stamp}.py").write_text(
-            "# look3_execute_staging_pipeline_e2e_all_checks_match "
-            "implemented + tested\n")
+            f"# {check} implemented + tested\n")
         self._mutate_json(
             sdir, f"trigger_check_{stamp}.json",
-            new_tested_deliverable="look3 execute staging full-pipeline e2e",
+            new_tested_deliverable="look2 execute staging full-pipeline e2e",
             new_deliverable_checks_passed=True)
 
-    def test_vol_fwd_baseline_ratcheted_to_advance28(self):
-        # 2026-12-18 ratchet: the anti-churn baseline is advance-28, so
-        # advance-29 cannot rebound advance-28's full 57/13 set as a new
-        # deliverable. Items 8 and 9 are baseline, not fresh checks.
+    def test_vol_fwd_baseline_ratcheted_to_advance29(self):
+        # 2026-12-18 ratchet: the anti-churn baseline is advance-29, so
+        # advance-30 cannot rebound advance-29's full 57/14 set as a new
+        # deliverable. Items 8, 9 and 10 are baseline, not fresh checks.
         self.assertEqual(gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION,
-                         "session_20261218T055600Z")
+                         "session_20261218T124500Z")
         self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 57)
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 13)
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 14)
         for name in (
             "look3_execute_preflight_boundary_all_checks_match",
             "look3_execute_staging_boundary_all_checks_match",
+            "look3_execute_staging_pipeline_e2e_all_checks_match",
             "look3_execute_end_to_end_rehearsal_all_checks_match",
             "execute_look2_end_to_end_rehearsal_all_checks_match",
             "embargo_exact_7d_enforced",
@@ -813,9 +813,11 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             self.assertIn(name, gate.VOL_FWD_BASELINE_DRIVER_CHECKS
                           | gate.VOL_FWD_BASELINE_STAGING_CHECKS)
 
-    def test_copy_forward_advance28_set_fails_closed(self):
-        # Copy-forward dodge: rebounding advance-28's full 57/13 set with
-        # zero downloads must not satisfy advance-29's anti-churn test.
+    def test_copy_forward_baseline_set_fails_closed(self):
+        # Copy-forward dodge: rebounding the full 57/14 baseline set with
+        # zero downloads must not satisfy a later PREP session's anti-churn
+        # test. Item 10 is baseline, so a copy of advance-28 that lacks it
+        # must also fail with PREP_BASELINE_CHECKS_MISSING.
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
         res = gate.check(repo)
@@ -825,10 +827,24 @@ class TestVolFwdCampaignGate(unittest.TestCase):
                       vf["content_failures"])
         self.assertEqual(vf["prep_new_check_names"], [], vf)
 
-    def test_prep_advance29_new_check_beyond_baseline_passes(self):
-        # Legitimate item 10: a genuinely new staging check beyond the
-        # advance-28 57/13 baseline, source-backed and trigger-named,
-        # passes with zero downloads.
+        repo, sdir, _ = self._prep_repo()
+        self._zero_download(sdir)
+        self._add_check(
+            sdir, "fclr_volfwd_staging_check_20261220T100000Z.json",
+            "look3_execute_staging_pipeline_e2e_all_checks_match",
+            value=False)
+        res = gate.check(repo)
+        vf = res["vol_fwd"]
+        self.assertFalse(vf["pass"], vf)
+        self.assertIn("PREP_BASELINE_CHECKS_MISSING",
+                      vf["content_failures"])
+        self.assertIn("look3_execute_staging_pipeline_e2e_all_checks_match",
+                      vf["prep_missing_baseline_checks"])
+
+    def test_prep_advance30_new_check_beyond_baseline_passes(self):
+        # Legitimate item 11: a genuinely new staging check beyond the
+        # advance-29 57/14 baseline (item 10 is baseline, not a redo),
+        # source-backed and trigger-named, passes with zero downloads.
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
         self._make_prep_with_new_check(sdir, "20261220T100000Z")
@@ -836,7 +852,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         vf = res["vol_fwd"]
         self.assertEqual(
             vf["prep_new_check_names"],
-            ["look3_execute_staging_pipeline_e2e_all_checks_match"], vf)
+            ["look2_execute_staging_pipeline_e2e_all_checks_match"], vf)
         self.assertEqual(vf["prep_unbacked_new_check_names"], [], vf)
         self.assertTrue(vf["pass"], vf)
         self.assertTrue(res["pass"], res["failures"])

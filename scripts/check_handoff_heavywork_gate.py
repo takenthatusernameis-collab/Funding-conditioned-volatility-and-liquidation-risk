@@ -819,7 +819,10 @@ VOL_BACKFILL_REQUIRED = (
 VOL_FWD_CAMPAIGN_RE = re.compile(r"FCLR-VOL-FWD-(\d+)-(\d{8}T\d{6}Z)")
 VOL_FWD_FRONTIER_RE = re.compile(r"FCLR-VOL-FWD-01-(\d{8}T\d{6}Z)")
 VOL_FWD_GRANDFATHER_EXPIRES_RE = re.compile(
-    r"VOL_FWD_GRANDFATHER_EXPIRES_(\d{8}T\d{6}Z)"
+    # Negative lookbehind: the main phase marker must not match the
+    # baseline-ratchet marker VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_<UTC>,
+    # which contains VOL_FWD_GRANDFATHER_EXPIRES_<UTC> as a substring.
+    r"(?<!BASELINE_)VOL_FWD_GRANDFATHER_EXPIRES_(\d{8}T\d{6}Z)"
 )
 VOL_FWD_REQUIRED = (
     ("fclr_volfwd_backfill_", ".py"),
@@ -986,12 +989,19 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # checks, staging 13 incl. item 9's staging boundary) -- without this
 # ratchet, advance-29 could copy-forward advance-28's full 57/13 set
 # (rebound to the new session/campaign) and pass anti-churn with zero
-# new work, the exact avoid-heavy-work dodge. Advance-29 must therefore
-# show downloaded_verified > 0 with per-record evidence OR a genuinely
+# new work, the exact avoid-heavy-work dodge. Advance-29 therefore
+# showed downloaded_verified > 0 with per-record evidence OR a genuinely
 # new driver/staging check beyond these 57/13, named in trigger_check
 # with new_deliverable_checks_passed=true and present in the copied .py
 # source. Items 8 and 9 are now baseline, not fresh deliverables.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261218T055600Z"
+# Ratcheted 2026-12-18 (PREP-advance-29, session_20261218T124500Z):
+# item 10 look3_execute_staging_pipeline_e2e_all_checks_match landed in
+# advance-29 (driver 57/57, staging 14/14). It is now baseline so
+# advance-30 cannot copy-forward item 10 as a fake "new deliverable";
+# advance-30 needs a genuinely new check beyond these 57/14 (recommended
+# item 11: look2_execute_staging_pipeline_e2e_all_checks_match) or
+# evidenced downloads. The 124500Z session is the new anti-churn baseline.
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261218T124500Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -1095,6 +1105,12 @@ VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     # set as a "new deliverable"; advance-29 needs a check beyond these
     # 13 or evidenced downloads.
     "look3_execute_staging_boundary_all_checks_match",
+    # Ratcheted 2026-12-18 (PREP-advance-29, session_20261218T124500Z):
+    # this 1 check landed in advance-29 (staging 13 -> 14). It is now
+    # baseline so advance-30 cannot copy-forward item 10 as a fake "new
+    # deliverable"; advance-30 needs a check beyond these 14 or evidenced
+    # downloads.
+    "look3_execute_staging_pipeline_e2e_all_checks_match",
 })
 
 # FCLR-VOL-BROAD-01 hardening: the repository name leads with
