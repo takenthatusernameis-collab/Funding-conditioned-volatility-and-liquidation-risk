@@ -2,14 +2,10 @@
   "all_clear": true,
   "campaign_id": "FCLR-VOL-FWD-02-20261212T091813Z",
   "flagged": [],
-  "generated_utc": "2026-12-18T05:56:40Z",
+  "generated_utc": "2026-12-18T12:35:37Z",
   "max_median_abs_close": 0.0006027750000000001,
   "method": "per-cell median(|close|) over premiumIndexKlines daily cells in panel; threshold 0.05 (frozen Nov-2026 incident rule); input QC only, no outcomes computed or read",
   "missing_cells_sample": [
-    {
-      "date": "2026-12-17",
-      "symbol": "BTCUSDT"
-    },
     {
       "date": "2026-12-18",
       "symbol": "BTCUSDT"
@@ -85,12 +81,16 @@
     {
       "date": "2027-01-05",
       "symbol": "BTCUSDT"
+    },
+    {
+      "date": "2027-01-06",
+      "symbol": "BTCUSDT"
     }
   ],
-  "n_cells_checked": 315,
+  "n_cells_checked": 320,
   "n_cells_expected": 425,
   "n_flagged": 0,
-  "n_missing_cells": 110,
+  "n_missing_cells": 105,
   "panel": [
     "2026-10-15",
     "2027-01-07"
@@ -538,6 +538,13 @@
       "symbol": "BTCUSDT"
     },
     {
+      "date": "2026-12-17",
+      "median_abs_close": 0.00044122,
+      "path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/data_cache/BTCUSDT_2026_12/premiumIndexKlines-2026-12-17/BTCUSDT-1h-2026-12-17.csv",
+      "rows": 24,
+      "symbol": "BTCUSDT"
+    },
+    {
       "date": "2026-10-15",
       "median_abs_close": 0.00038922999999999996,
       "path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/data_cache/ETHUSDT_2026_10/premiumIndexKlines-2026-10-15/ETHUSDT-1h-2026-10-15.csv",
@@ -975,6 +982,13 @@
       "date": "2026-12-16",
       "median_abs_close": 0.00042661,
       "path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/data_cache/ETHUSDT_2026_12/premiumIndexKlines-2026-12-16/ETHUSDT-1h-2026-12-16.csv",
+      "rows": 24,
+      "symbol": "ETHUSDT"
+    },
+    {
+      "date": "2026-12-17",
+      "median_abs_close": 0.00038640500000000004,
+      "path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/data_cache/ETHUSDT_2026_12/premiumIndexKlines-2026-12-17/ETHUSDT-1h-2026-12-17.csv",
       "rows": 24,
       "symbol": "ETHUSDT"
     },
@@ -1420,6 +1434,13 @@
       "symbol": "BNBUSDT"
     },
     {
+      "date": "2026-12-17",
+      "median_abs_close": 0.0005388999999999999,
+      "path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/data_cache/BNBUSDT_2026_12/premiumIndexKlines-2026-12-17/BNBUSDT-1h-2026-12-17.csv",
+      "rows": 24,
+      "symbol": "BNBUSDT"
+    },
+    {
       "date": "2026-10-15",
       "median_abs_close": 0.000468585,
       "path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/data_cache/SOLUSDT_2026_10/premiumIndexKlines-2026-10-15/SOLUSDT-1h-2026-10-15.csv",
@@ -1861,6 +1882,13 @@
       "symbol": "SOLUSDT"
     },
     {
+      "date": "2026-12-17",
+      "median_abs_close": 0.00042789,
+      "path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/data_cache/SOLUSDT_2026_12/premiumIndexKlines-2026-12-17/SOLUSDT-1h-2026-12-17.csv",
+      "rows": 24,
+      "symbol": "SOLUSDT"
+    },
+    {
       "date": "2026-10-15",
       "median_abs_close": 0.00043137,
       "path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/data_cache/XRPUSDT_2026_10/premiumIndexKlines-2026-10-15/XRPUSDT-1h-2026-10-15.csv",
@@ -2298,6 +2326,13 @@
       "date": "2026-12-16",
       "median_abs_close": 0.0005122099999999999,
       "path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/data_cache/XRPUSDT_2026_12/premiumIndexKlines-2026-12-16/XRPUSDT-1h-2026-12-16.csv",
+      "rows": 24,
+      "symbol": "XRPUSDT"
+    },
+    {
+      "date": "2026-12-17",
+      "median_abs_close": 0.00038658,
+      "path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/data_cache/XRPUSDT_2026_12/premiumIndexKlines-2026-12-17/XRPUSDT-1h-2026-12-17.csv",
       "rows": 24,
       "symbol": "XRPUSDT"
     }

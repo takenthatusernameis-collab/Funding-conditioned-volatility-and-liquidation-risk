@@ -1,12 +1,12 @@
 # Evidence Audit — FCLR-VOL-FWD-02-20261212T091813Z (session_20261218T055600Z, PREP-advance-28)
 
-- Generated: 2026-12-18T05:57:53Z | all_checks_match=True
+- Generated: 2026-12-18T12:35:37Z | all_checks_match=False
 
 ## Checks
 
 - backfill_session_campaign: True
 - backfill_counts_sum: True
-- backfill_verified_vs_latest_prior: True
+- backfill_verified_vs_latest_prior: False
 - frontier_session_campaign: True
 - frontier_incomplete_only_unpublished: True
 - frontier_split_readiness_consistent: True
@@ -22,7 +22,7 @@
 - prereg_flags: True
 - prereg_design_identical: True
 - prereg_chain: True
-- prereg_binds_current_files: True
+- prereg_binds_current_files: False
 - no_outcome_artifacts_in_prep: True
 
 Prereg sha256: 6e1d65765a1f579b3f5f57033e092578162d635edf8d44a69a8202c01b1df7f8

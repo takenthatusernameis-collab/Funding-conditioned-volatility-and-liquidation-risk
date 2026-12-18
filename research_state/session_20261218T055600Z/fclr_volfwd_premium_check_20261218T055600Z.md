@@ -1,11 +1,11 @@
 # Premium Value-Check — FCLR-VOL-FWD-02 look 2
 
-- Generated: 2026-12-18T05:56:40Z | Session: session_20261218T055600Z
+- Generated: 2026-12-18T12:35:37Z | Session: session_20261218T055600Z
 - Campaign: FCLR-VOL-FWD-02-20261212T091813Z
-- Cells checked: 315 / 425 expected in panel
+- Cells checked: 320 / 425 expected in panel
 - Flagged corrupt (median|close| > 0.05 or rows < 24): 0
 - Max median|close| over checked cells: 0.000602775
-- Missing (not yet published) cells: 110 (expected in PREP; EXECUTE session must re-run this check after backfill)
+- Missing (not yet published) cells: 105 (expected in PREP; EXECUTE session must re-run this check after backfill)
 
 Rule: frozen from the Nov-2026 corrupt-premium incident (look 1). Input QC only; no December outcome computed.
 
