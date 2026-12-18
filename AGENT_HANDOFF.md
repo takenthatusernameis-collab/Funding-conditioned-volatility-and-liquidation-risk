@@ -1,4 +1,4 @@
-# AGENT HANDOFF — refreshed 2026-12-18T06:43:22Z
+# AGENT HANDOFF — refreshed 2026-12-18T11:42:19Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
@@ -10,7 +10,17 @@
 
 ---
 
-### CURRENT STATE (authoritative as of 2026-12-18T06:43:22Z)
+## ROUTE-A EXHAUSTION — BOTTLENACK REMOVED (2026-12-18T11:15Z probe)
+
+Session `session_20261218T111100Z` ran Route A (`--downloads`) against Binance Vision public archive. Result: 320 of 1310 expected cells failed HEAD probe with HTTP 404 — every December 2026 markPriceKlines/premiumIndexKlines/indexPriceKlines cell and all five fundingRate-2026-12.zip cells (BTCUSDT/ETHUSDT/BNBUSDT/SOLUSDT/XRPUSDT 2026-12) are **NOT published** on data.binance.vision.
+
+**Conclusion**: Route A downloads cannot produce `downloaded_verified > 0` this cycle; it is EXHAUSTED/INFEASIBLE. Do NOT re-run `--downloads` expecting new upstream cells. The only remaining mandatory path is **Route B — zero-download §2C deliverable (staging kind)**.
+
+Session `session_20261218T110716Z` ran the plain route (scripts copied, no route declared, no self-test, no deliverable) — INCOMPLETE; do not use as template, do not re-run plain route. A session must declare a route up front (downloads or deliverable).
+
+---
+
+### CURRENT STATE (authoritative as of 2026-12-18T11:42:19Z)
 
 | Item | Status |
 |------|--------|
@@ -19,32 +29,27 @@
 | **Staging checks** | 13/13 `all_checks_match=true` |
 | **Audit checks** | 20/20 `all_checks_match=true` (incl. item 9 `look3_execute_staging_boundary_all_checks_match`) |
 | **Prereg SHA256** | `6e1d65765a1f579b3f5f57033e092578162d635edf8d44a69a8202c01b1df7f8` |
-| **Backfill** | 975 sha-verified / 335 HEAD-probed remainder / 0 downloaded at probe |
-| **Frontier** | Incomplete: 110 unpublished symbol-days + 5 funding-monthly missing (BTCUSDT/ETHUSDT/BNBUSDT/SOLUSDT/XRPUSDT 2026-12) |
-| **Premium check** | 315 cells checked / 0 flagged / 110 missing (threshold 0.05, max median\|close\|=0.000603) |
+| **Backfill** | 975 sha-verified + 15 downloaded+verified at probe / 320 HEAD-probed remainder (ALL 404 — December cells not published; Route A exhausted) |
+| **Frontier** | Incomplete: 105 unpublished symbol-days + 5 funding-monthly missing (BTCUSDT/ETHUSDT/BNBUSDT/SOLUSDT/XRPUSDT 2026-12) |
+| **Premium check** | 320 cells checked / 0 flagged / 105 missing (threshold 0.05, max median\|close\|=0.000603) |
 | **Gate anti-churn baseline** | `VOL_FWD_ANTI_CHURN_BASELINE_SESSION=session_20261218T055600Z` (57/13 driver/staging, items 8+9 in frozensets; tests 63/63 PASS) |
 | **Dependencies** | numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / pyarrow 26.0.1 installed 2026-12-18T06:42Z (runtime dep sink removed) |
 | **Root cap** | 499/500 (no root-level research_state/*.md|*.json) |
 
 ---
 
-### MANDATORY NEXT ACTION: PREP-ADVANCE-29 (ITEM 10) BEFORE 2026-12-21T00:00:00Z
+## MANDATORY NEXT ACTION: PREP-ADVANCE-29 (ITEM 10) BEFORE 2026-12-21T00:00:00Z — ROUTE B ONLY
 
-**You must run ONE of these two routes in a fresh `session_<UTC>/` directory:**
+Run ONE route in a fresh `session_<UTC>/` directory. Route A is exhausted (see above); use Route B.
 
-#### Route A — Downloads (if new December cells published on Binance Vision)
-```bash
-python3 scripts/prepare_volfwd_session.py --utc <NEW_UTC> --downloads \
-  --downloads-description "remainder cells published since the template probe, each evidenced record-by-record in the backfill manifest"
-```
-Anti-churn: `downloaded_verified > 0` with record-level zip sha256 + data.binance.vision URL per record in the manifest.
+#### Route B — Zero-download §2C Deliverable (staging kind, MANDATORY path)
 
-#### Route B — Zero-download §2C Deliverable (RECOMMENDED if no new upstream cells)
 ```bash
 python3 scripts/prepare_volfwd_session.py --utc <NEW_UTC> \
-  --deliverable-staging-check look3_execute_staging_pipeline_e2e_all_checks_match \
+  --deliverable-staging-check <NEW_CHECK_NAME> \
   --deliverable-description "staging-level look-3 EXECUTE full-pipeline rehearsal on a synthetic complete 2027-01 panel with complete-frontier and 425-cell premium gates live; staged look-3 eval/recompute reproduce the verdict; EXECUTE-adapted audit/trigger pass; date gate still refuses before 2027-02-08T00:00:00Z"
 ```
+
 **Constraints**:
 - Kind MUST be `staging` (NOT driver) — this is a staging-kind check
 - Check name MUST be NEW (absent from both gate baseline frozensets: driver 57, staging 13)
@@ -71,6 +76,7 @@ python3 scripts/prepare_volfwd_session.py --utc <NEW_UTC> \
 - ❌ **Do NOT** select `session_20261217T083221Z` (incomplete/superseded) or `071500Z`/`181607Z`/`230558Z` (older advances) as template — **`session_20261218T055600Z` is the ONLY valid latest/template**
 - ❌ **Zero-download PREP sessions** must land exactly ONE new §2C check (item 10 next; never a redo) OR record-evidenced downloads — no idle/verify-only session
 - ❌ **Do NOT** compute December outcomes before the EXECUTE prereg freeze; do NOT evaluate a truncated December block
+- ❌ **Do NOT** re-run Route A `--downloads`: December 2026 cells return 404 on Binance Vision; downloads route is exhausted for this cycle
 
 ---
 
@@ -79,6 +85,8 @@ python3 scripts/prepare_volfwd_session.py --utc <NEW_UTC> \
 | Session | Status | Notes |
 |---------|--------|-------|
 | `session_20261218T055600Z` | **latest_valid_template** (advance-28) | Driver 57/57, Staging 13/13, Audit 20/20, item 9 LANDED |
+| `session_20261218T111100Z` | Route A run, downloads exhausted (all 320 remainder 404), item 10 NOT landed | Do NOT use as template; Route A infeasible this cycle |
+| `session_20261218T110716Z` | incomplete plain route (scripts only, no route declared, no self-test) | Do NOT use; plain/undeclared route prohibited |
 | `session_20261217T230558Z` | prior_valid_template (advance-27) | Item 8 LANDED; superseded as latest |
 | `session_20261217T181607Z` | older advance (advance-26) | Item 7 LANDED; now older |
 | `session_20261217T083221Z` | incomplete/superseded | No prereg/trigger/audit — DO NOT USE |
@@ -105,7 +113,7 @@ python3 scripts/next_campaign_status.py --json
 
 | Deadline | Event |
 |----------|-------|
-| **2026-12-21T00:00:00Z** | VOL_FWD_GRANDFATHER_EXPIRES — PREP-advance-29 with item 10 or downloads MUST land in a real session by this time |
+| **2026-12-21T00:00:00Z** | VOL_FWD_GRANDFATHER_EXPIRES — PREP-advance-29 with item 10 MUST land in a real session by this time |
 | **2027-01-08T00:00:00Z** | EXECUTE look 2 gate opens (168h secondary maturity + Dec-2026 publication) |
 | **2027-02-08T00:00:00Z** | EXECUTE look 3 gate opens (binds frozen sidecar, do NOT re-freeze) |
 
@@ -113,7 +121,7 @@ python3 scripts/next_campaign_status.py --json
 
 ### REPOSITORY NAME PRIORITY
 
-**"Funding-conditioned volatility" (lead pillar) + "liquidation risk"** — The VOL-FWD forward accrual campaign is the **only remaining confirmatory path on admissible free data** for the repository's lead pillar. All other frontiers (Track A/B/C, SIGNAL-EXISTENCE, CONTAGION, GAP-TRACKA, VOL-BACKFILL, VOL-OI, JOINT-STRESS, JOINT-TAIL-DEP) are either COMPLETED_VALIDATED (terminal verdicts), SUPERSEDED_TERMINAL, or blocked by the same frozen-data exhaustion. This VOL-FWD PREP/EXECUTE sequence is the mandatory heavy work that future agents **cannot avoid**.
+**"Funding-conditioned volatility" (lead pillar) + "liquidation risk"** — The VOL-FWD forward accrual campaign is the **only remaining confirmatory path on admissible free data** for the repository's lead pillar. All other frontiers (Track A/B/C, SIGNAL-EXISTENCE, CONTAGION, GAP-TRACKA, VOL-BACKFILL, VOL-OI, JOINT-STRESS, JOINT-TAIL-DEP) are either COMPLETED_VALIDATED (terminal verdicts), SUPERSEDED_TERMINAL, or blocked by the same frozen-data exhaustion. This VOL-FWD PREP/EXECUTE sequence is the mandatory heavy work that future agents **cannot avoid**. Route B zero-download §2C item 10 is the next unit of that work and is due before 2026-12-21T00:00:00Z.
 
 ---
 
