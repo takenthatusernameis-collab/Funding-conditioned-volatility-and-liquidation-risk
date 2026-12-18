@@ -979,19 +979,19 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # without the ratchet, a copy-forward of advance-23's vol-forward
 # panel/report sha check would satisfy the deliverable test forever
 # with zero new work.
-# Ratcheted 2026-12-17 (PREP-advance-26, session_20261217T181607Z): the
-# baseline is now advance-26 itself (driver 56 checks incl.
-# look3_execute_end_to_end_rehearsal_all_checks_match and the other 11
-# new checks, staging 12 unchanged) -- without this ratchet, advance-27
-# could copy-forward advance-26's 56-check set (rebound to the new
-# session/campaign) and pass anti-churn with zero new work, the exact
-# avoid-heavy-work dodge. Advance-27 must therefore show
-# downloaded_verified > 0 with per-record evidence OR a genuinely new
-# driver/staging check beyond these 56, named in trigger_check with
-# new_deliverable_checks_passed=true and present in the copied .py
-# source. Item 7's look3_execute_end_to_end_rehearsal_all_checks_match
-# is now baseline, not a fresh deliverable.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261217T181607Z"
+# Ratcheted 2026-12-18 (PREP-advance-28, session_20261218T055600Z): the
+# baseline is now advance-28 itself (driver 57 checks incl.
+# look3_execute_end_to_end_rehearsal_all_checks_match, the advance-26
+# batch, item 8's preflight boundary and the other 11 advance-26 new
+# checks, staging 13 incl. item 9's staging boundary) -- without this
+# ratchet, advance-29 could copy-forward advance-28's full 57/13 set
+# (rebound to the new session/campaign) and pass anti-churn with zero
+# new work, the exact avoid-heavy-work dodge. Advance-29 must therefore
+# show downloaded_verified > 0 with per-record evidence OR a genuinely
+# new driver/staging check beyond these 57/13, named in trigger_check
+# with new_deliverable_checks_passed=true and present in the copied .py
+# source. Items 8 and 9 are now baseline, not fresh deliverables.
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261218T055600Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -1069,6 +1069,12 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     "mark_index_alignment_tolerance_enforced",
     "target_windows_never_overlap_across_splits",
     "train_only_standardization_smearing_reproduces",
+    # Ratcheted 2026-12-18 (PREP-advance-28, session_20261218T055600Z):
+    # this 1 check landed in advance-28 (driver 56 -> 57). It is now
+    # baseline so advance-29 cannot copy-forward advance-28's full 57/13
+    # set as a "new deliverable"; advance-29 needs a check beyond these
+    # 57 or evidenced downloads.
+    "look3_execute_preflight_boundary_all_checks_match",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
@@ -1083,6 +1089,12 @@ VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "staged_recompute_compiles",
     "unstaged_eval_fails_closed",
     "unstaged_eval_wrote_no_json",
+    # Ratcheted 2026-12-18 (PREP-advance-28, session_20261218T055600Z):
+    # this 1 check landed in advance-28 (staging 12 -> 13). It is now
+    # baseline so advance-29 cannot copy-forward advance-28's full 57/13
+    # set as a "new deliverable"; advance-29 needs a check beyond these
+    # 13 or evidenced downloads.
+    "look3_execute_staging_boundary_all_checks_match",
 })
 
 # FCLR-VOL-BROAD-01 hardening: the repository name leads with
@@ -3173,7 +3185,7 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
         # corresponding session .py source (driver checks in the driver
         # .py, staging checks in the staging .py) -- a hand-edited JSON
         # "fake_check": true with unchanged code is unbacked and does not
-        # qualify. All 36 baseline checks must still be present+true (a
+        # qualify. All 57/13 baseline checks must still be present+true (a
         # failing baseline check may not be silently dropped). Downloads
         # count only if the manifest records evidence them: exactly
         # downloaded_verified records with action DOWNLOADED_VERIFIED, a

@@ -784,35 +784,38 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
     def _make_prep_with_new_check(self, sdir, stamp):
         self._add_check(
-            sdir, f"fclr_volfwd_execute_driver_check_{stamp}.json",
-            "look3_execute_preflight_boundary_all_checks_match")
-        (sdir / f"fclr_volfwd_execute_driver_{stamp}.py").write_text(
-            "# look3_execute_preflight_boundary_all_checks_match "
+            sdir, f"fclr_volfwd_staging_check_{stamp}.json",
+            "look3_execute_staging_pipeline_e2e_all_checks_match")
+        (sdir / f"fclr_volfwd_staging_check_{stamp}.py").write_text(
+            "# look3_execute_staging_pipeline_e2e_all_checks_match "
             "implemented + tested\n")
         self._mutate_json(
             sdir, f"trigger_check_{stamp}.json",
-            new_tested_deliverable="look3 execute preflight/date-gate boundary",
+            new_tested_deliverable="look3 execute staging full-pipeline e2e",
             new_deliverable_checks_passed=True)
 
-    def test_vol_fwd_baseline_ratcheted_to_advance26(self):
-        # 2026-12-17 ratchet: the anti-churn baseline is advance-26, so
-        # advance-27 cannot rebound advance-26's full 56/12 set as a new
-        # deliverable. Item 7 is baseline, not a fresh check.
+    def test_vol_fwd_baseline_ratcheted_to_advance28(self):
+        # 2026-12-18 ratchet: the anti-churn baseline is advance-28, so
+        # advance-29 cannot rebound advance-28's full 57/13 set as a new
+        # deliverable. Items 8 and 9 are baseline, not fresh checks.
         self.assertEqual(gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION,
-                         "session_20261217T181607Z")
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 56)
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 12)
+                         "session_20261218T055600Z")
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 57)
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 13)
         for name in (
+            "look3_execute_preflight_boundary_all_checks_match",
+            "look3_execute_staging_boundary_all_checks_match",
             "look3_execute_end_to_end_rehearsal_all_checks_match",
             "execute_look2_end_to_end_rehearsal_all_checks_match",
             "embargo_exact_7d_enforced",
             "train_only_standardization_smearing_reproduces",
         ):
-            self.assertIn(name, gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
+            self.assertIn(name, gate.VOL_FWD_BASELINE_DRIVER_CHECKS
+                          | gate.VOL_FWD_BASELINE_STAGING_CHECKS)
 
-    def test_copy_forward_advance26_set_fails_closed(self):
-        # Copy-forward dodge: rebounding advance-26's full 56/12 set with
-        # zero downloads must not satisfy advance-27's anti-churn test.
+    def test_copy_forward_advance28_set_fails_closed(self):
+        # Copy-forward dodge: rebounding advance-28's full 57/13 set with
+        # zero downloads must not satisfy advance-29's anti-churn test.
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
         res = gate.check(repo)
@@ -822,9 +825,9 @@ class TestVolFwdCampaignGate(unittest.TestCase):
                       vf["content_failures"])
         self.assertEqual(vf["prep_new_check_names"], [], vf)
 
-    def test_prep_advance27_new_check_beyond_baseline_passes(self):
-        # Legitimate item 8: a genuinely new driver check beyond the
-        # advance-26 56/12 baseline, source-backed and trigger-named,
+    def test_prep_advance29_new_check_beyond_baseline_passes(self):
+        # Legitimate item 10: a genuinely new staging check beyond the
+        # advance-28 57/13 baseline, source-backed and trigger-named,
         # passes with zero downloads.
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
@@ -833,7 +836,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         vf = res["vol_fwd"]
         self.assertEqual(
             vf["prep_new_check_names"],
-            ["look3_execute_preflight_boundary_all_checks_match"], vf)
+            ["look3_execute_staging_pipeline_e2e_all_checks_match"], vf)
         self.assertEqual(vf["prep_unbacked_new_check_names"], [], vf)
         self.assertTrue(vf["pass"], vf)
         self.assertTrue(res["pass"], res["failures"])
