@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Single Durable Handoff for Next Agentic Session
-REFRESH_UTC: 2026-12-18T21:45:10Z (20261218T214510Z) — re-verified vs live state: item 14 LANDED in session_20261218T194437Z, item 13 LANDED in session_20261218T183337Z (advance-33 COMPLETE), rank-0 FCLR-VOL-FWD-02 ACTIVE, anti-churn baseline ratcheted to 194437Z/57-18, baseline grandfather expiry 20261219T000000Z still in force (expires ~2h15m from refresh).
+REFRESH_UTC: 2026-12-18T21:50:00Z (20261218T215000Z) — re-verified vs live state: item 14 LANDED in session_20261218T194437Z, item 13 LANDED in session_20261218T183337Z (advance-33 COMPLETE), rank-0 FCLR-VOL-FWD-02 ACTIVE, anti-churn baseline ratcheted to 194437Z/57-18, frontier prose re-synced from stale advance-32/183337Z/57-17, baseline grandfather expiry 20261219T000000Z still in force (expires ~2h10m from refresh).
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (forward volatility accrual — the ONLY active rank-0 campaign)
 **Phase:** PREP-advance-33 COMPLETE (item 14 LANDED in session_20261218T194437Z), advance-34/item-15 NEXT — HARD ITEM-14/ITEM-15 WINDOW CLOSES 2026-12-19T00:00:00Z
@@ -8,13 +8,15 @@ VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T000000Z
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T21:45:10Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T21:50:00Z)
 
 **Next mandatory action:** PREP-advance-33 is COMPLETE — `session_20261218T194437Z` landed exactly one new source-backed staging-kind check, `look3_execute_preflight_funding_readiness_refuses_at_gate` (item 14), driver 57/57, staging 18/18, audit 20/20 `all_checks_match=true`, `staging_deliverable_present_and_true` bound to item 14, prereg sha256 `2ba1dc19935bc96df71ca7721a15a704b9618e5c92dbf0915ed0bba589ba250c`, trigger fired `FORWARD_LOOK2_PREP_ADVANCE33_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108` with `new_deliverable_checks_passed=true`. The anti-churn baseline is ratcheted to `session_20261218T194437Z` / 57 driver / 18 staging. The next mandatory action is **PREP-advance-34 / item 15** (one new source-backed check beyond the 57/18 baseline, never a redo) from template `session_20261218T194437Z`.
 
+**Bottleneck status at this refresh:** the only stale anchor found was the rank-0 frontier prose (`blockers`, `frontier_sync`, `evidence.latest_heavy_session`) still naming advance-32 / `session_20261218T183337Z` / 57-17; that was re-synced to advance-33 / 194437Z / 57-18 and `evidence.prep_advance33_*` plus `next_focus_campaign_item_15` were added. Incomplete/quarantined sessions `session_20261218T111100Z` (backfill-only, no prereg/trigger/audit) and `session_20261217T083221Z` (never) remain explicitly excluded from template selection. No other blocked session requires intervention: the single heavy action is advance-34/item 15 before the grandfather expiry.
+
 **HARD DEADLINE (gate-enforced):** `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T000000Z`. Before that timestamp an announcing handoff refresh is exempt, but after it an idle/handoff-only/status/probe-only refresh with latest still `session_20261218T194437Z` FAILS the heavy-work gate (`PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE`). Treat 2026-12-19T00:00:00Z as the window: land advance-34 with a genuinely new check BEFORE it (or record-evidenced downloads). A handoff-only refresh is INVALID by handoff even before the deadline.
 
-**NEXT FOCUS CAMPAIGN (MANDATORY, NO IDLE EXIT):** `FCLR-VOL-FWD-02-ADV34-ITEM15-20261218T214510Z` — land PREP advance-34 with exactly one new source-backed check beyond the ratcheted 57/18 baseline in a fresh `session_<UTC>/` copied from `session_20261218T194437Z`. Exit criteria: trigger names the new check with `new_deliverable_checks_passed=true`; driver 57/57; staging 19/19; audit 20/20 `all_checks_match=true`; new prereg sha; `prereg_binds_current_files` true; handoff rewritten LAST. The anti-churn baseline is ratcheted to `session_20261218T194437Z` / 57 driver / 18 staging, so item 15 must be genuinely new beyond it.
+**NEXT FOCUS CAMPAIGN (MANDATORY, NO IDLE EXIT):** `FCLR-VOL-FWD-02-ADV34-ITEM15-20261218T215000Z` — land PREP advance-34 with exactly one new source-backed check beyond the ratcheted 57/18 baseline in a fresh `session_<UTC>/` copied from `session_20261218T194437Z`. Explicit directions are present in this handoff (inherited, not absent), but the campaign is nevertheless mandatory and machine-enforced: the gate fails a still-194437Z latest after 2026-12-19T00:00:00Z with `PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE`, so a future agent cannot avoid the heavy work by refreshing prose. Exit criteria: trigger names the new check with `new_deliverable_checks_passed=true`; driver 57/57; staging 19/19; audit 20/20 `all_checks_match=true`; new prereg sha; `prereg_binds_current_files` true; handoff rewritten LAST; `experiment_frontier.json` re-synced to advance-34/item 15; `scripts/check_handoff_heavywork_gate.py` PASS. The anti-churn baseline is ratcheted to `session_20261218T194437Z` / 57 driver / 18 staging, so item 15 must be genuinely new beyond it.
 
 **Recommended candidate:** `look3_execute_preflight_budget_exhaustion_refuses_at_gate` (suggested; the next session may instead invent its own genuinely new check beyond the 57/18 baseline) — staging-kind look-3 EXECUTE preflight proving the daily-panel-complete/funding-complete but premium-budget-exhausted fixture refuses `EXECUTE_READY` at `2027-02-08T00:00:00Z` when `premium_complete_clear=false` (e.g. `n_flagged>0` or `max_median_abs_close>0.05`), and clearing the flagged cells restores `EXECUTE_READY=true`. This is distinct from item 13 (premium missing cells), item 14 (daily-complete/funding-incomplete split-readiness refusal), and item 12 (both daily and funding incomplete). Absent from the 194437Z scripts and from both gate baseline frozensets (57/18), so it passes anti-churn as a genuinely new item-15 check. (If new December upstream cells are published instead, use the `--downloads` route with record-evidenced zip sha256+URL per record.)
 
@@ -72,6 +74,16 @@ All traditional 3-block kline frontiers are EXHAUSTED (Binance 5-symbol, Hyperli
 **Counts note:** the actual latest-session counts are **driver 57/57, staging 18/18, audit 20/20**. The audit check count is 20 because `staging_deliverable_present_and_true` is a single key reassigned across advances; its current value is bound to item 14 and is true.
 
 ---
+
+## BOTTLENECK REGISTER (removed or closed this refresh)
+
+| Bottleneck | Status | Removal / guard |
+|---|---|---|
+| Stale frontier prose: rank-0 `blockers`, `frontier_sync`, and `evidence.latest_heavy_session` still named advance-32 / `session_20261218T183337Z` / 57-17 although advance-33/item 14 was LANDED | REMOVED | `experiment_frontier.json` rank-0 re-synced at 2026-12-18T21:50:00Z to advance-33 / 194437Z / 57-18; `evidence.prep_advance32_*`, `evidence.prep_advance33_*`, `next_focus_campaign_item_15`, and `handoff_refresh_20261218T215000Z` added; `next_campaign_status.py` now reports the true advance-33 state |
+| Incomplete/quarantined sessions that could be mistaken for templates (`session_20261218T111100Z` backfill-only, `session_20261217T083221Z` never) | CLOSED | Session triage explicitly marks them NEVER / not templates; `prepare_volfwd_session.py` selects the latest complete template (194437Z), never these |
+| Handoff-only refresh dodge (prose refresh with no new heavy session presented as satisfying the window) | CLOSED (time-boxed) | `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T000000Z`: before it an announcing refresh is exempt; after it a still-194437Z latest fails closed (`PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE`) |
+| Root-churn cap near limit (499/500 root md+json) | MONITORED | All new artifacts go under `session_<UTC>/`; no root-level `research_state/*.md|*.json` additions; the frontier JSON was edited in place without adding root entries |
+| Multiple/blocked sessions stalled on the same item-15 window | CONSOLIDATED | Single durable handoff (`AGENT_HANDOFF.md`) is the only gate input; one mandatory focus campaign (advance-34/item 15) with one recommended check, one route choice, and a hard deadline |
 
 ## REPOSITORY-NAME PRIORITIZATION
 
@@ -134,7 +146,7 @@ Before declaring advance-34 complete, verify:
 - [ ] `trigger_check_<UTC>.json` carries `new_tested_deliverable` + `new_deliverable_checks_passed=true`
 - [ ] New PREP prereg sha captured; `prereg_binds_current_files` true
 - [ ] `AGENT_HANDOFF.md` rewritten **LAST** naming the new session and the new baseline/then-item-16 campaign
-- [ ] `experiment_frontier.json` synced to advance-34 (rank-0 headline, `next_focus_campaign` -> item 16)
+- [ ] `experiment_frontier.json` re-synced to advance-34 (it is synced to advance-33/item 14 now) (rank-0 headline, `next_focus_campaign` -> item 16)
 - [ ] `scripts/check_handoff_heavywork_gate.py` PASS; anti-churn baseline ratcheted to the new session/57-19
 
 ---
@@ -192,7 +204,7 @@ Before declaring advance-34 complete, verify:
 - [ ] `trigger_check_<UTC>.json` carries `new_tested_deliverable + new_deliverable_checks_passed=true`
 - [ ] New PREP prereg sha; `prereg_binds_current_files` true
 - [ ] `AGENT_HANDOFF.md` rewritten **LAST** naming the new session and then-item-16 campaign
-- [ ] `experiment_frontier.json` synced to advance-34 (rank-0 headline, `next_focus_campaign` -> item 16)
+- [ ] `experiment_frontier.json` re-synced to advance-34 (it is synced to advance-33/item 14 now) (rank-0 headline, `next_focus_campaign` -> item 16)
 - [ ] Gate PASS; anti-churn baseline ratcheted to the new session/57-19
 
 ---
@@ -222,4 +234,4 @@ Closing the program on kline exhaustion would be a section-17 violation — the 
 
 This handoff is the single durable artifact. No other root `AGENT_HANDOFF_*.md` or initial-task file exists. The gate reads this file alone.
 
-**Bottlenecks removed this refresh:** (a) advance-33/item 14 landed with the probe-verified daily-complete/funding-incomplete split-readiness fixture and exact assertions (`frontier_complete=false`, `daily_panel_complete=true`, `funding_monthly_complete=false`, `premium_complete_clear=true`, then restore -> `frontier_complete=true`/`EXECUTE_READY=true`); (b) the anti-churn baseline ratcheted to `session_20261218T194437Z`/57-18 so item 15 must be genuinely new; (c) the baseline grandfather remains time-boxed to 2026-12-19T00:00:00Z, not advance-satisfied; (d) repository-name prioritization ranks VOL-FWD-02 (Half 1, active) above terminal BROAD/CORR/STRESS/JUMP and liquidation-risk arms; (e) the hard item-14/15 window and anti-churn guard are restated so a future agent cannot idle past 2026-12-19T00:00:00Z without new heavy work. This refresh supersedes the 2026-12-18T21:42:47Z handoff (archived to `handoff_archive/AGENT_HANDOFF_20261218T214247Z.md`). No new heavy session landed between the 21:42:47Z refresh and this one; all substance above is unchanged, only re-stamped and re-issued as the durable artifact.
+**Bottlenecks removed this refresh:** (a) advance-33/item 14 landed with the probe-verified daily-complete/funding-incomplete split-readiness fixture and exact assertions (`frontier_complete=false`, `daily_panel_complete=true`, `funding_monthly_complete=false`, `premium_complete_clear=true`, then restore -> `frontier_complete=true`/`EXECUTE_READY=true`); (b) the anti-churn baseline ratcheted to `session_20261218T194437Z`/57-18 so item 15 must be genuinely new; (c) the baseline grandfather remains time-boxed to 2026-12-19T00:00:00Z, not advance-satisfied; (d) repository-name prioritization ranks VOL-FWD-02 (Half 1, active) above terminal BROAD/CORR/STRESS/JUMP and liquidation-risk arms; (e) the hard item-14/15 window and anti-churn guard are restated so a future agent cannot idle past 2026-12-19T00:00:00Z without new heavy work; (f) the rank-0 frontier prose was re-synced from stale advance-32/session_20261218T183337Z/57-17 to advance-33/session_20261218T194437Z/57-18, with `evidence.prep_advance33_*` and `next_focus_campaign_item_15` added; (g) a bottleneck register and an explicit no-idle campaign statement were added. This refresh supersedes the 2026-12-18T21:45:10Z handoff (archived to `handoff_archive/AGENT_HANDOFF_20261218T214510Z.md`). No new heavy session landed between the 21:45:10Z refresh and this one; all substance above is unchanged, only re-stamped, de-staled, and re-issued as the durable artifact.

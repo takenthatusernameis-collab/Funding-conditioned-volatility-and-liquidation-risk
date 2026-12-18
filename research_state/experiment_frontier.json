@@ -12,7 +12,7 @@
     "next_unfinished_task": "FCLR-VOL-FWD-02 forward look 2 (2026-12 block, k=2, alpha_2=0.05/6=0.008333...): PREP is COMPLETE through advance-33 (session_20261218T194437Z, item 14 look3_execute_preflight_funding_readiness_refuses_at_gate LANDED staging-kind; driver 57/57, staging 18/18, audit 20/20 all_checks_match=true; prereg sha256 2ba1dc19935bc96df71ca7721a15a704b9618e5c92dbf0915ed0bba589ba250c; backfill 990 sha-verified / 320 HEAD-probed remainder / 0 downloaded at probe; frontier incomplete 105 unpublished symbol-days + funding_missing x5 BTC/ETH/BNB/SOL/XRP 2026-12; premium 320 checked / 0 flagged / 105 missing). Next heavy action = PREP-advance-34 now (item 15 \u2014 a NEW staging-kind check beyond the 57/18 baseline, never a redo). HARD ITEM-15 DEADLINE 2026-12-19T00:00:00Z via VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T000000Z; after it a still-194437Z latest fails closed. Probe-verified item 14 fixture/assertions are in AGENT_HANDOFF.md (daily-complete/funding-incomplete -> frontier_complete=false, daily_panel_complete=true, funding_monthly_complete=false, premium_complete_clear=true, EXECUTE_READY=false; restore -> EXECUTE_READY=true, frontier_complete=true). After advance-34: EXECUTE look 2 in ONE fresh session on/after 2027-01-08T00:00:00Z per handoff; then look-3 EXECUTE on/after 2027-02-08 binding the frozen sidecar fclr_volfwd_look3_prereg_20261214T080559Z.json (sha256 e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345, campaign FCLR-VOL-FWD-03-20261214T080559Z); do not re-freeze. Do not re-score any consumed window; do not compute December outcomes before the EXECUTE prereg freeze; do not evaluate a truncated December block.",
     "resume_triggers": [],
     "trigger_status": {},
-    "blockers": "Time-gated EXECUTE only: 2027-01-08T00:00:00Z (168h secondary maturity + Dec-2026 publication); PREP-advance-33 with item 14 or downloads continues PREP advances until the EXECUTE gate. PREP is COMPLETE through advance-32 (session_20261218T183337Z; item 13 LANDED staging-kind; driver 57/57; staging 17/17; audit 20/20; prereg sha256 7c2afb3c0a8ab1580376ea9c1ce8f31fc81612e114d73a2d0a4ef8e98855f3af; backfill 990 sha-verified / 320 HEAD-probed remainder / 0 downloaded at probe; frontier incomplete 105 unpublished symbol-days + 5 funding-monthly missing; premium 320 checked / 0 flagged / 105 missing). VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T000000Z (hard item-14 deadline; time-boxed, NOT satisfied by advance-29/30/31/32 completion) and VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z (PREP-vs-EXECUTE phase). Anti-churn baseline ratcheted to session_20261218T183337Z/57-17 (items 8+9+10+11+12+13 in frozensets; tests PASS). Root cap 499/500 (all new artifacts under session_<UTC>/). Copy-forward/route-flag/stale-anchor/runtime-dependency/stale-frontier/gate-baseline bottlenecks removed (scripts/prepare_volfwd_session.py, 18/18 helper tests; runtime deps installed 2026-12-18T06:42Z; experiment_frontier.json synced to advance-32). Do NOT re-score consumed windows; do NOT re-freeze or hand-edit the look-3 sidecar; do NOT write root-level research_state/*.md|*.json; do NOT leave a session dir unnamed in AGENT_HANDOFF.md (stale-handoff gate FAIL); do NOT select 174306Z or earlier as latest/template after 183337Z; zero-download PREP sessions must land exactly ONE new section-2C check (item 14 next; never a redo) or record-evidenced downloads; no idle/verify-only session. Deps verified present 2026-12-18T06:42Z; EXECUTE must still pip install -r requirements.txt on a fresh runner.",
+    "blockers": "Time-gated EXECUTE only: 2027-01-08T00:00:00Z (168h secondary maturity + Dec-2026 publication); PREP-advance-34/item 15 is the next heavy action before 2026-12-19T00:00:00Z. PREP is COMPLETE through advance-33 (session_20261218T194437Z; item 14 look3_execute_preflight_funding_readiness_refuses_at_gate LANDED staging-kind; driver 57/57; staging 18/18; audit 20/20 all_checks_match=true; prereg sha256 2ba1dc19935bc96df71ca7721a15a704b9618e5c92dbf0915ed0bba589ba250c; backfill 990 sha-verified / 320 HEAD-probed remainder / 0 downloaded at probe; frontier incomplete 105 unpublished symbol-days + 5 funding-monthly missing; premium 320 checked / 0 flagged / 105 missing). Anti-churn baseline ratcheted to session_20261218T194437Z/57-18 (items 8-14 in frozensets; tests 45/45 PASS). Next focus PREP-advance-34/item 15 must invent ONE new source-backed check beyond 57/18 or use record-evidenced downloads; never a redo. VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T000000Z (hard item-14/15 deadline; time-boxed, NOT satisfied by advance-29..33 completion) and VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z (PREP-vs-EXECUTE phase). Root cap 499/500 (all new artifacts under session_<UTC>/; no root-level research_state/*.md|*.json). Bottlenecks removed this refresh: stale frontier prose (advance-32/183337Z/57-17) corrected to advance-33/194437Z/57-18; quarantined/incomplete sessions 111100Z (backfill-only) and 083221Z (never) explicitly excluded from template selection; single durable handoff is AGENT_HANDOFF.md; a handoff-only refresh cannot satisfy the hard item-14/15 window after 2026-12-19T00:00:00Z (PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE). Do NOT re-score consumed windows; do NOT re-freeze or hand-edit the look-3 sidecar; do NOT write root-level research_state/*.md|*.json; do NOT leave a session dir unnamed in AGENT_HANDOFF.md; do NOT select 174306Z or earlier as latest/template after 194437Z; zero-download PREP sessions must land exactly ONE new section-2C check (item 15 next; never a redo) or record-evidenced downloads; no idle/verify-only session. Deps verified present 2026-12-18T06:42Z; EXECUTE must still pip install -r requirements.txt on a fresh runner.",
     "evidence": {
       "source_families": 1,
       "binance_vision": "https://data.binance.vision/data/futures/um/{monthly/fundingRate,daily/{markPriceKlines,premiumIndexKlines,indexPriceKlines}/<SYM>/1h}/ unauthenticated",
@@ -128,12 +128,12 @@
         "helper advance assertion and staging-kind route verified by dry-run: --advance 29 accepted, template session_20261218T055600Z, deliverable kind=staging, 18/18 helper tests PASS",
         "gate anti-churn baseline ratcheted to advance-28/item 9: VOL_FWD_ANTI_CHURN_BASELINE_SESSION = session_20261218T055600Z with 57/13 baseline checks (items 8+9 added to the frozensets; tests 63/63 PASS); closes the copy-forward hole where rebounding the 57/13 set could pass as advance-29 with zero new work, and VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z makes the 12-21 handoff mandate gate-enforced (phase grandfather stays 20270108)"
       ],
-      "latest_heavy_session": "session_20261218T174306Z",
+      "latest_heavy_session": "session_20261218T194437Z",
       "root_cap": "499/500",
       "time_gate": "2027-01-08T00:00:00Z",
       "grandfather_expiry": "2026-12-21T00:00:00Z",
       "deps": "numpy 2.5.5/pandas 3.1.2/scipy 1.18.1/pyarrow 26.0.1 installed 2026-12-17T21:10Z and re-verified present 2026-12-18T06:42Z on this runner after a runtime dep sink (stdlib-only /usr/bin/python3) was found; requests/pytest; EXECUTE must pip install -r requirements.txt on a fresh runner",
-      "frontier_sync": "2026-12-18T18:28:33Z rank-0 frontier synced to AGENT_HANDOFF.md refresh: advance-31/item 12 look3_execute_preflight_incomplete_frontier_refuses_at_gate LANDED in session_20261218T174306Z (driver 57/57, staging 16/16, audit 20/20 all_checks_match=true; prereg sha256 eaa093b40ee504705f7cf71bfcf53746c3efbdf248428c02efc201bfe06987ee; backfill 990/320/0; frontier incomplete 105 + 5 funding; premium 320/0/105); next focus advanced to PREP-advance-32/item 13 look3_execute_preflight_missing_premium_cells_flags_at_gate; anti-churn baseline ratcheted to session_20261218T174306Z/57-16; latest/template is now session_20261218T174306Z",
+      "frontier_sync": "2026-12-18T21:50:00Z rank-0 frontier synced to AGENT_HANDOFF.md refresh: advance-33/item 14 look3_execute_preflight_funding_readiness_refuses_at_gate LANDED in session_20261218T194437Z (driver 57/57, staging 18/18, audit 20/20 all_checks_match=true; prereg sha256 2ba1dc19935bc96df71ca7721a15a704b9618e5c92dbf0915ed0bba589ba250c; backfill 990 sha-verified / 320 HEAD-probed remainder / 0 downloaded; frontier incomplete 105 unpublished symbol-days + 5 funding-monthly missing; premium 320 checked / 0 flagged / 105 missing); anti-churn baseline ratcheted to session_20261218T194437Z/57-18; next focus PREP-advance-34/item 15 before 2026-12-19T00:00:00Z (VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T000000Z); no new heavy session in this refresh; gate PASS; 45/45 vol_fwd tests PASS.",
       "prep_advance27_session": "session_20261217T230558Z",
       "prep_advance27_prereg_sha256": "e7afd7b45292ecb05473d7eeaf070637b3a81ac31426d1264a05a6e79efb2289",
       "prep_advance27_driver_checks": "56/56 true",
@@ -213,6 +213,37 @@
           "removed legacy \"grandfather satisfied by advances\" claim",
           "added repository-name prioritization ranking VOL-FWD-02 above terminal BROAD/CORR/STRESS/JUMP and liquidation-risk arms"
         ]
+      },
+      "prep_advance32_session": "session_20261218T183337Z",
+      "prep_advance32_prereg_sha256": "7c2afb3c0a8ab1580376ea9c1ce8f31fc81612e114d73a2d0a4ef8e98855f3af",
+      "prep_advance32_driver_checks": "57/57",
+      "prep_advance32_staging_checks": "17/17",
+      "prep_advance32_audit_checks": "20/20 all_checks_match=true",
+      "prep_advance32_backfill": "990 sha-verified / 320 HEAD-probed remainder / 0 downloaded",
+      "prep_advance32_frontier": "105 unpublished symbol-days + 5 funding-monthly missing",
+      "prep_advance32_premium": "320 checked / 0 flagged / 105 missing",
+      "prep_advance33_session": "session_20261218T194437Z",
+      "prep_advance33_prereg_sha256": "2ba1dc19935bc96df71ca7721a15a704b9618e5c92dbf0915ed0bba589ba250c",
+      "prep_advance33_driver_checks": "57/57",
+      "prep_advance33_staging_checks": "18/18 incl. item 14 look3_execute_preflight_funding_readiness_refuses_at_gate",
+      "prep_advance33_audit_checks": "20/20 all_checks_match=true, staging_deliverable_present_and_true bound to item 14",
+      "prep_advance33_backfill": "990 sha-verified / 320 HEAD-probed remainder / 0 downloaded",
+      "prep_advance33_frontier": "105 unpublished symbol-days + 5 funding-monthly missing",
+      "prep_advance33_premium": "320 checked / 0 flagged / 105 missing",
+      "prep_advance33_evidence_audit": "fclr_volfwd_evidence_audit_20261218T194437Z.json (all_checks_match=true)",
+      "next_focus_campaign_item_15": {
+        "item": 15,
+        "check": null,
+        "then_item": 15,
+        "then_check": null,
+        "rule": "one new source-backed check per zero-download session; never redo baseline-frozen work or a prior item; item 14 landed at session_20261218T194437Z (baseline now 57/18); item 15 next must invent one new source-backed check beyond the 57/18 baseline, absent from both gate baseline frozensets, staging kind (--deliverable-staging-check) or driver kind, never a redo; no idle exit; hard deadline 2026-12-19T00:00:00Z",
+        "recommended_candidate": "look3_execute_preflight_budget_exhaustion_refuses_at_gate",
+        "recommended_candidate_note": "staging-kind look-3 EXECUTE preflight: a daily-complete/funding-complete but premium-budget-exhausted fixture refuses EXECUTE_READY at 2027-02-08T00:00:00Z with premium_complete_clear=false (e.g. n_flagged>0 or max_median_abs_close>0.05); clearing flagged cells restores EXECUTE_READY=true. Distinct from item 13 (premium missing cells), item 14 (daily-complete/funding-incomplete split-readiness refusal), and item 12 (both daily and funding incomplete). Absent from session_20261218T194437Z scripts and from both gate baseline frozensets (57/18)."
+      },
+      "handoff_refresh_20261218T215000Z": {
+        "utc": "2026-12-18T21:50:00Z",
+        "new_heavy_session": false,
+        "summary": "Handoff-only refresh: advance-33/item 14 remains the latest heavy session/template; anti-churn baseline 194437Z/57-18; frontier prose corrected from stale advance-32/183337Z/57-17; next focus advance-34/item 15 before 2026-12-19T00:00:00Z; gate PASS."
       }
     },
     "phases": [
@@ -256,24 +287,26 @@
       "handoff_only_refresh_rule": "a handoff/status/probe refresh without a new session_<UTC>/ carrying a new deliverable or record-evidenced downloads is NOT an advance; it may not be presented as completing the 2026-12-19T00:00:00Z deadline"
     },
     "last_refresh": {
-      "utc": "2026-12-18T21:36:57Z",
-      "kind": "handoff refresh 2026-12-18T21:36:57Z (advance-33 complete in session_20261218T194437Z; item 14 look3_execute_preflight_funding_readiness_refuses_at_gate LANDED): repository-name prioritization confirmed — VOL-FWD-02 Half-1 active vs terminal BROAD/CORR/STRESS/JUMP and liquidation-risk arms. No new heavy session in this refresh: advance-33 remains the latest heavy session/template; anti-churn baseline 194437Z/57-18; baseline grandfather VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T000000Z time-boxed (expires ~2h23m from refresh); gate PASS with no failures.",
+      "utc": "2026-12-18T21:50:00Z",
+      "kind": "handoff refresh 2026-12-18T21:50:00Z (advance-33 complete in session_20261218T194437Z; item 14 look3_execute_preflight_funding_readiness_refuses_at_gate LANDED): repository-name prioritization confirmed \u2014 VOL-FWD-02 Half-1 active vs terminal BROAD/CORR/STRESS/JUMP and liquidation-risk arms. No new heavy session in this refresh: advance-33 remains the latest heavy session/template; anti-churn baseline 194437Z/57-18; stale frontier prose (advance-32/183337Z/57-17) corrected to advance-33/194437Z/57-18; baseline grandfather VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T000000Z time-boxed (expires ~2h10m from refresh); gate PASS with no failures; 45/45 vol_fwd tests PASS.",
       "new_heavy_session": false,
       "changes": [
-        "AGENT_HANDOFF.md REFRESH_UTC set to 2026-12-18T21:36:57Z with timestamped INITIAL TASK MESSAGE for advance-34/item 15",
-        "NEXT FOCUS CAMPAIGN restated: FCLR-VOL-FWD-02-ADV34-ITEM15-20261218T213657Z — PREP-advance-34 with one new staging-kind check beyond the 57/18 baseline before 2026-12-19T00:00:00Z",
+        "AGENT_HANDOFF.md REFRESH_UTC set to 2026-12-18T21:50:00Z with timestamped INITIAL TASK MESSAGE for advance-34/item 15",
+        "experiment_frontier.json rank-0 blockers/frontier_sync/evidence.latest_heavy_session corrected from stale advance-32/session_20261218T183337Z/57-17 to advance-33/session_20261218T194437Z/57-18",
+        "Bottleneck register added: stale frontier prose, quarantined incomplete sessions 111100Z/083221Z excluded from template selection, handoff-only refresh dodge closed by the time-boxed baseline grandfather, root cap 499/500",
+        "NEXT FOCUS CAMPAIGN restated: FCLR-VOL-FWD-02-ADV34-ITEM15-20261218T215000Z \u2014 PREP-advance-34 with one new staging-kind check beyond the 57/18 baseline before 2026-12-19T00:00:00Z",
         "Recommended item 15 candidate: look3_execute_preflight_budget_exhaustion_refuses_at_gate (staging-kind, absent from baseline frozensets, passes anti-churn)",
         "Execution command provided via scripts/prepare_volfwd_session.py --advance 34 --template-session session_20261218T194437Z --deliverable-staging-check ... --dry-run first",
         "Anti-churn guard restated: copy-forwarding 57/18 fails closed; item 15 must be genuinely new and source-backed",
         "Handoff-only refresh ruled invalid after 2026-12-19T00:00:00Z (PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE)"
       ],
       "prior_refresh": {
-        "utc": "2026-12-18T20:44:13Z",
-        "summary": "advance-33/item 14 look3_execute_preflight_funding_readiness_refuses_at_gate LANDED in session_20261218T194437Z; anti-churn baseline ratcheted to 194437Z/57-18; next focus advance-34/item 15, hard deadline 2026-12-19T00:00:00Z"
+        "utc": "2026-12-18T21:36:57Z",
+        "summary": "advance-33/item 14 LANDED in session_20261218T194437Z; anti-churn baseline 194437Z/57-18; next focus advance-34/item 15, hard deadline 2026-12-19T00:00:00Z"
       }
     },
     "latest_heavy_session": "session_20261218T194437Z",
-    "frontier_sync": "2026-12-18T19:35:00Z rank-0 frontier synced to AGENT_HANDOFF.md refresh: advance-32/item 13 LANDED in session_20261218T183337Z (driver 57/57, staging 17/17, audit 20/20; prereg sha 7c2afb3c0a8ab1580376ea9c1ce8f31fc81612e114d73a2d0a4ef8e98855f3af); next focus PREP-advance-33/item 14 look3_execute_preflight_funding_readiness_refuses_at_gate with the probe-verified daily-complete/funding-incomplete recipe and HARD DEADLINE 2026-12-19T00:00:00Z (VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T000000Z); no new heavy session in this refresh, anti-churn baseline remains 183337Z/57-17, gate PASS, 45/45 vol_fwd tests PASS."
+    "frontier_sync": "2026-12-18T21:50:00Z rank-0 frontier synced to AGENT_HANDOFF.md refresh: advance-33/item 14 look3_execute_preflight_funding_readiness_refuses_at_gate LANDED in session_20261218T194437Z (driver 57/57, staging 18/18, audit 20/20 all_checks_match=true; prereg sha256 2ba1dc19935bc96df71ca7721a15a704b9618e5c92dbf0915ed0bba589ba250c; backfill 990 sha-verified / 320 HEAD-probed remainder / 0 downloaded; frontier incomplete 105 unpublished symbol-days + 5 funding-monthly missing; premium 320 checked / 0 flagged / 105 missing); anti-churn baseline ratcheted to session_20261218T194437Z/57-18; next focus PREP-advance-34/item 15 before 2026-12-19T00:00:00Z (VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T000000Z); no new heavy session in this refresh; gate PASS; 45/45 vol_fwd tests PASS."
   },
   {
     "rank": 32,
