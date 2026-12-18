@@ -1,6 +1,6 @@
-# AGENT HANDOFF — refreshed 2026-12-18T13:43:00Z
+# AGENT HANDOFF — refreshed 2026-12-18T13:52:57Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T13:43:00Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T13:52:57Z)
 
 **Repository**: Funding-conditioned-volatility-and-liquidation-risk
 **Active Campaign**: FCLR-VOL-FWD-02-20261212T091813Z (sequential forward accrual, look 2 = 2026-12 block)
@@ -24,7 +24,7 @@ The helper only rewires audit/trigger references; it invents no rehearsal code. 
 
 ---
 
-## REFRESH LOG — 2026-12-18T13:43:00Z (this refresh; no new heavy session/artifacts)
+## REFRESH LOG — 2026-12-18T13:52:57Z (this refresh; no new heavy session/artifacts)
 
 - **Bottlenecks removed**: quarantined three incomplete/inefficient/older sessions out of the active session pool to `handoff_archive/quarantine_20261218T134017Z/`: `session_20261218T120000Z` (driver self-test false ×3; no prereg/trigger/audit; retired), `session_20261218T110716Z` (plain route, no route/self-test/deliverable; incomplete), and `session_20261217T083221Z` (incomplete/superseded; no prereg/trigger/audit). Disk-latest remains `session_20261218T124500Z`; no template selection was affected. `session_20261218T111100Z` is retained as Route-A exhaustion evidence only (not a template).
 - **Anti-churn ratchet advanced to advance-29/item 10**: `VOL_FWD_ANTI_CHURN_BASELINE_SESSION = session_20261218T124500Z`, driver baseline 57, staging baseline 14, with `look3_execute_staging_pipeline_e2e_all_checks_match` added to the staging baseline. This closes the hole where advance-30 could copy-forward item 10 as a fake "new deliverable". Tests updated: `test_vol_fwd_baseline_ratcheted_to_advance29` (57/14) and `test_prep_advance30_new_check_beyond_baseline_passes` (item 11); 45/45 vol_fwd gate tests pass.
@@ -45,7 +45,7 @@ Session `session_20261218T111100Z` ran Route A (`--downloads`) against Binance V
 
 ---
 
-### BOTTLENECK REMOVAL — THIS REFRESH (2026-12-18T13:43Z)
+### BOTTLENECK REMOVAL — THIS REFRESH (2026-12-18T13:52Z)
 
 **Quarantined incomplete/inefficient/older sessions** (moved to `handoff_archive/quarantine_20261218T134017Z/`, preserved intact):
 - `session_20261218T120000Z` — INCOMPLETE/INEFFICIENT, superseded: driver self-test false ×3 (`execute_adapted_audit_rehearsal`, `execute_look2_end_to_end_rehearsal`, `look3_execute_end_to_end_rehearsal`) and no prereg freeze/trigger/evidence audit. Retired from the template pool.
@@ -62,7 +62,7 @@ Session `session_20261218T111100Z` ran Route A (`--downloads`) against Binance V
 - staging --self-test 14/14 `all_checks_match=true` incl. item 10
 - driver --build-prereg --phase PREP (prereg sha `5fd8f2e46abe5baeeae2ba6d453e6a967ef32ce3fec3d74f2bb9d87455a95383`, FROZEN_PRE_OUTCOMES)
 - adapted evidence audit 20/20 `all_checks_match=true` incl. `staging_deliverable_present_and_true` for item 10
-- AGENT_HANDOFF.md rewritten LAST (the 12:46 version, archived at `handoff_archive/AGENT_HANDOFF_20261218T124645Z.md`; this 13:43 version adds the ratchet, marker correction, quarantine, and item 11 campaign)
+- AGENT_HANDOFF.md rewritten LAST (the 12:46 version, archived at `handoff_archive/AGENT_HANDOFF_20261218T124645Z.md`; this 13:52 version adds the ratchet, marker correction, quarantine, and item 11 campaign)
 
 The new staging check implements the look-3 EXECUTE full-pipeline rehearsal on a synthetic complete 2027-01 panel with complete-frontier and 425-cell premium gates live; staged look-3 eval/recompute reproduce the verdict; EXECUTE-adapted audit/trigger pass; date gate refuses before 2027-02-08T00:00:00Z. Synthetic fixture only; no December or January outcome computed or read. This satisfies the anti-churn new-tested-deliverable requirement (downloaded_verified=0, so a new backed check is mandatory).
 
@@ -70,7 +70,7 @@ The new staging check implements the look-3 EXECUTE full-pipeline rehearsal on a
 
 ---
 
-### CURRENT STATE (authoritative as of 2026-12-18T13:43:00Z)
+### CURRENT STATE (authoritative as of 2026-12-18T13:52:57Z)
 
 | Item | Status |
 |------|--------|
