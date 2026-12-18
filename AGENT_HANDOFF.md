@@ -1,6 +1,6 @@
-# AGENT HANDOFF — refreshed 2026-12-18T14:46:03Z
+# AGENT HANDOFF — refreshed 2026-12-18T14:53:28Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T14:46:03Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T14:53:28Z)
 
 **Repository**: Funding-conditioned-volatility-and-liquidation-risk
 **Active Campaign**: FCLR-VOL-FWD-02-20261212T091813Z (sequential forward accrual, look 2 = 2026-12 block)
@@ -24,7 +24,7 @@ The helper only rewires audit/trigger references; it invents no rehearsal code. 
 
 ---
 
-## REFRESH LOG — 2026-12-18T14:46:03Z (this refresh; no new heavy session/artifacts)
+## REFRESH LOG — 2026-12-18T14:53:28Z (this refresh; no new heavy session/artifacts)
 
 - **Authoritative confirmation**: the single durable handoff (this file) contains the complete initial task message for the next agentic work session. No other root `AGENT_HANDOFF_*.md` or initial-task file exists. The gate reads this file alone.
 - **Archive consistency**: this refresh's claimed archive `handoff_archive/AGENT_HANDOFF_20261218T143024Z.md` is present (exact copy of the 14:30:24Z handoff); prior version archived at `handoff_archive/AGENT_HANDOFF_20261218T124645Z.md`; quarantined incomplete sessions at `handoff_archive/quarantine_20261218T134017Z/`.
@@ -181,4 +181,4 @@ python3 scripts/next_campaign_status.py --json
 
 ---
 
-**This handoff is the single durable artifact. No other root AGENT_HANDOFF_*.md or initial-task file exists. The gate reads this file alone. Prior version archived at `handoff_archive/AGENT_HANDOFF_20261218T143024Z.md`; this refresh at `2026-12-18T14:46:03Z`; quarantined incomplete sessions at `handoff_archive/quarantine_20261218T134017Z/`.**
+**This handoff is the single durable artifact. No other root AGENT_HANDOFF_*.md or initial-task file exists. The gate reads this file alone. Prior version archived at `handoff_archive/AGENT_HANDOFF_20261218T143024Z.md`; this refresh at `2026-12-18T14:53:28Z`; quarantined incomplete sessions at `handoff_archive/quarantine_20261218T134017Z/`.**
