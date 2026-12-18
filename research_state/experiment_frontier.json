@@ -256,20 +256,20 @@
       "handoff_only_refresh_rule": "a handoff/status/probe refresh without a new session_<UTC>/ carrying a new deliverable or record-evidenced downloads is NOT an advance; it may not be presented as completing the 2026-12-19T00:00:00Z deadline"
     },
     "last_refresh": {
-      "utc": "2026-12-18T20:48:53Z",
-      "kind": "handoff refresh 2026-12-18T19:35:00Z (advance-32 complete in session_20261218T183337Z): corrected the item-14 recommendation to the probe-verified daily-complete/funding-incomplete split-readiness fixture and added the hard item-14 deadline via VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T000000Z so the gate fails closed after the deadline instead of allowing an unbounded baseline exemption/handoff-only refresh; removed the legacy claim that the baseline grandfather was satisfied by advance-29/30/31/32 completion; added repository-name prioritization (VOL-FWD-02 Half-1 active vs terminal BROAD/CORR/STRESS/JUMP and liquidation-risk arms). No new heavy session: advance-32 remains the latest heavy session; anti-churn baseline remains 183337Z/57-17; gate PASS and 45/45 vol_fwd tests PASS.",
+      "utc": "2026-12-18T21:36:57Z",
+      "kind": "handoff refresh 2026-12-18T21:36:57Z (advance-33 complete in session_20261218T194437Z; item 14 look3_execute_preflight_funding_readiness_refuses_at_gate LANDED): repository-name prioritization confirmed — VOL-FWD-02 Half-1 active vs terminal BROAD/CORR/STRESS/JUMP and liquidation-risk arms. No new heavy session in this refresh: advance-33 remains the latest heavy session/template; anti-churn baseline 194437Z/57-18; baseline grandfather VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T000000Z time-boxed (expires ~2h23m from refresh); gate PASS with no failures.",
       "new_heavy_session": false,
       "changes": [
-        "AGENT_HANDOFF.md refreshed to 2026-12-18T19:35:00Z with a timestamped INITIAL TASK MESSAGE for advance-33/item 14",
-        "Item 14 candidate corrected/probe-verified: look3_execute_preflight_funding_readiness_refuses_at_gate now specifies the daily-complete/funding-incomplete fixture and exact refusal fields (frontier_complete=false, daily_panel_complete=true, funding_monthly_complete=false, premium_complete_clear=true, EXECUTE_READY=false; restore -> EXECUTE_READY=true, frontier_complete=true)",
-        "Added VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T000000Z (hard item-14 deadline); empirically verified the gate FAILS with PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE when the handoff timestamp is after it and PASSES at 19:35Z",
-        "Removed the legacy \"baseline grandfather satisfied by advance-29/30/31/32 completion\" claim; the exemption is time-boxed, not advance-satisfied",
-        "Added REPOSITORY-NAME PRIORITIZATION: VOL-FWD-02 (Half 1, active) ranked above terminal FCLR-VOL-BROAD-01/02, CORR-01, STRESS-01, JUMP-01..04 and the liquidation-risk campaigns (COMPLETED_VALIDATED/SUPERSEDED_TERMINAL)",
-        "experiment_frontier.json rank-0 refreshed/last_checked, next_action_heavy, next_unfinished_task, next_focus_campaign, last_refresh, frontier_sync, evidence, and blockers updated to match"
+        "AGENT_HANDOFF.md REFRESH_UTC set to 2026-12-18T21:36:57Z with timestamped INITIAL TASK MESSAGE for advance-34/item 15",
+        "NEXT FOCUS CAMPAIGN restated: FCLR-VOL-FWD-02-ADV34-ITEM15-20261218T213657Z — PREP-advance-34 with one new staging-kind check beyond the 57/18 baseline before 2026-12-19T00:00:00Z",
+        "Recommended item 15 candidate: look3_execute_preflight_budget_exhaustion_refuses_at_gate (staging-kind, absent from baseline frozensets, passes anti-churn)",
+        "Execution command provided via scripts/prepare_volfwd_session.py --advance 34 --template-session session_20261218T194437Z --deliverable-staging-check ... --dry-run first",
+        "Anti-churn guard restated: copy-forwarding 57/18 fails closed; item 15 must be genuinely new and source-backed",
+        "Handoff-only refresh ruled invalid after 2026-12-19T00:00:00Z (PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE)"
       ],
       "prior_refresh": {
-        "utc": "2026-12-18T18:46:29Z",
-        "summary": "advance-32/item 13 look3_execute_preflight_missing_premium_cells_flags_at_gate LANDED in session_20261218T183337Z; anti-churn baseline ratcheted to 183337Z/57-17; next focus advanced to item 14 (original ambiguous wording)"
+        "utc": "2026-12-18T20:44:13Z",
+        "summary": "advance-33/item 14 look3_execute_preflight_funding_readiness_refuses_at_gate LANDED in session_20261218T194437Z; anti-churn baseline ratcheted to 194437Z/57-18; next focus advance-34/item 15, hard deadline 2026-12-19T00:00:00Z"
       }
     },
     "latest_heavy_session": "session_20261218T194437Z",
