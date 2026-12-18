@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Single Durable Handoff for Next Agentic Session
-REFRESH_UTC: 2026-12-18T16:48:00Z
+REFRESH_UTC: 2026-12-18T17:33:55Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (forward volatility accrual — the ONLY active rank-0 campaign)
 **Phase:** PREP_COMPLETE_EXECUTE_PENDING → **PREP-advance-30 COMPLETE (item 11 LANDED in session_20261218T164055Z), advance-31/item-12 NEXT**
@@ -7,7 +7,7 @@ VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T16:48:00Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T17:33:55Z)
 
 **Next mandatory action:** PREP-advance-30 is COMPLETE — `session_20261218T164055Z` landed exactly one new source-backed staging check, `look3_execute_preflight_repair_required_at_gate` (item 11), and its trigger fired `FORWARD_LOOK2_PREP_ADVANCE30_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108`. The next mandatory action is **PREP-advance-31 / item 12** (one new source-backed staging-kind check, never a redo) from template `session_20261218T164055Z`.
 
