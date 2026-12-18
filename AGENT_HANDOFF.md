@@ -1,8 +1,23 @@
-# AGENT_HANDOFF.md — Single Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-18T15:41:54Z
+# AGENT HANDOFF — Single Durable Handoff for Next Agentic Session
+REFRESH_UTC: 2026-12-18T15:42:52Z
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
-**Campaign:** FCLR-VOL-FWD-02 (forward volatility accrual — the ONLY active rank-0 campaign)
-**Phase:** PREP_COMPLETE_EXECUTE_PENDING → **MANDATORY PREP-advance-29/item-10 BEFORE 2026-12-21T00:00:00Z**
+**Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (forward volatility accrual — the ONLY active rank-0 campaign)
+**Phase:** PREP_COMPLETE_EXECUTE_PENDING → **PREP-advance-29 COMPLETE (item 10 LANDED in session_20261218T124500Z), advance-30/item-11 NEXT**
+VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
+
+---
+
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
+
+**Next mandatory action:** PREP-advance-30 / item 11 (one new source-backed staging-kind check, never a redo) from template `session_20261218T124500Z` (advance-29, item 10 `look3_execute_staging_pipeline_e2e_all_checks_match` LANDED). Recommended candidate: `look3_staging_refuses_before_20270208_boundary`. Zero-download route: declare `--deliverable-staging-check` + `--deliverable-description` up front. Command:
+
+```bash
+python3 scripts/prepare_volfwd_session.py --advance 30 --template-session session_20261218T124500Z --deliverable-staging-check look3_staging_refuses_before_20270208_boundary --deliverable-description "staging-level look-3 EXECUTE date-gate boundary check: refuses --preflight before 2027-02-08, passes at it with complete-frontier and 425-cell premium gates live" --dry-run
+```
+
+Then land the check, run driver/staging/audit self-tests (driver 58→59, staging 14→15, audit 21→22), rewrite AGENT_HANDOFF.md LAST, and pass `scripts/check_handoff_heavywork_gate.py`.
+
+Deadline: EXECUTE gate 2027-01-08T00:00:00Z (VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z). No handoff-only refresh counts.
 
 ---
 
@@ -10,11 +25,13 @@
 
 **All traditional 3-block kline frontiers are EXHAUSTED** (Binance 5-symbol, Hyperliquid bulk, extended Hyperliquid). The **only executable heavy work** is the **FCLR-VOL-FWD-02** forward-volatility accrual campaign (rank-0, status `READY_EXECUTE`, program `ACTIVE`).
 
-**Next session MUST execute PREP-advance-29 with item 10 before 2026-12-21T00:00:00Z** (VOL_FWD_BASELINE_GRANDFATHER_EXPIRES). A handoff-only refresh **does not count** — a real `session_<UTC>/` directory with a NEW deliverable or record-evidenced downloads is required.
+**PREP-advance-29 (item 10) is ALREADY COMPLETE** in `session_20261218T124500Z` — the check `look3_execute_staging_pipeline_e2e_all_checks_match` was landed, all audits pass, trigger fired `FORWARD_LOOK2_PREP_ADVANCE29_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108`. The handoff and frontier were not updated; this refresh corrects them.
+
+**Next session MUST execute PREP-advance-30 with item 11** (one new source-backed staging-kind check, never a redo). The VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z deadline has been satisfied by advance-29 completion.
 
 ---
 
-## 📊 CAMPAIGN STATUS (from `next_campaign_status.py` + `experiment_frontier.json`)
+## 📊 CAMPAIGN STATUS (from `next_campaign_status.py` + `experiment_frontier.json` — **updated to reflect advance-29 completion**)
 
 | Domain | Status |
 |--------|--------|
@@ -23,43 +40,40 @@
 | Mark+funding-only (B0/B1/C1) | 0 individually feasible months |
 | Hyperliquid bulk (ironflow) | No untouched region ≥127 days (24d max) |
 | Hyperliquid extended (candles+funding+liq events) | No untouched contiguous region |
-| **FCLR-VOL-FWD-02 (rank-0)** | **ACTIVE — PREP-advance-28 COMPLETE (item 9 LANDED), advance-29 MANDATORY** |
+| **FCLR-VOL-FWD-02 (rank-0)** | **ACTIVE — PREP-advance-29 COMPLETE (item 10 LANDED in session_20261218T124500Z), advance-30 NEXT** |
 
 **Gate status:** `fclr_campaign_gate.py --arm all` → **19/19 PASS**
-**Heavy session template:** `session_20261218T055600Z` (advance-28, latest valid)
+**Latest valid template for advance-30:** `session_20261218T124500Z` (advance-29, item 10 LANDED, all_checks_match=true)
 
 ---
 
-## ⚡ MANDATORY NEXT ACTION: PREP-advance-29 / item 10
+## ⚡ MANDATORY NEXT ACTION: PREP-advance-30 / item 11
 
 ### Deadline
-**2026-12-21T00:00:00Z** (hard gate — `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z`)
+**No hard deadline** (VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z satisfied by advance-29). Continue PREP advances until EXECUTE gate date 2027-01-08T00:00:00Z.
 
 ### Route (choose ONE, mutually exclusive)
 1. **`--downloads`** — if new December daily cells published on Binance Vision (record-evidenced downloads with zip sha256+URL per record; `downloaded_verified>0`)
 2. **`--deliverable-staging-check`** — invent **ONE NEW source-backed staging-kind check** (never a redo; must be absent from gate baseline frozensets)
 
-### Recommended Item 10 Candidate
+### Recommended Item 11 Candidate
 ```
-look3_execute_staging_pipeline_e2e_all_checks_match
+look3_staging_refuses_before_20270208_boundary
 ```
-- Staging-level look-3 EXECUTE full-pipeline rehearsal on synthetic complete 2027-01 panel
-- Complete-frontier + 425-cell premium gates live
-- Staged look-3 eval/recompute reproduce verdict
-- EXECUTE-adapted audit/trigger pass
-- Date gate still refuses before 2027-02-08T00:00:00Z
-- **Must be staging-kind** (`--deliverable-staging-check` flag), not a redo of items 1-9
+- Staging-level check proving the synthetic complete look-3 bundle refuses `--preflight` before 2027-02-08T00:00:00Z and passes EXECUTE_READY at it, with complete-frontier and 425-cell premium gates live
+- Must be staging-kind (`--deliverable-staging-check` flag), not a redo of items 1-10
+- Absent from both gate baseline frozensets (ratcheted to session_20261218T124500Z / 58/14 baseline)
 
 ### Execution Command (dry-run first)
 ```bash
-python3 scripts/prepare_volfwd_session.py --advance 29 --template-session session_20261218T055600Z --deliverable-staging-check look3_execute_staging_pipeline_e2e_all_checks_match --dry-run
+python3 scripts/prepare_volfwd_session.py --advance 30 --template-session session_20261218T124500Z --deliverable-staging-check look3_staging_refuses_before_20270208_boundary --deliverable-description "staging-level look-3 EXECUTE date-gate boundary check: refuses --preflight before 2027-02-08, passes at it with complete-frontier and 425-cell premium gates live" --dry-run
 # If dry-run clean, remove --dry-run and run for real
 ```
 
 ### Anti-Churn Guard
-- Gate baseline ratcheted to **session_20261218T055600Z (advance-28, items 8+9 in frozensets, 57/13 baseline checks)**
-- Copy-forwarding the 57/13 set **will FAIL** as advance-29 (zero new work detected)
-- Item 10 **must be invented at the advance-29 session**, absent from both gate baseline frozensets
+- Gate baseline ratcheted to **session_20261218T124500Z (advance-29, items 8+9+10 in frozensets, 58/14 baseline checks)**
+- Copy-forwarding the 58/14 set **will FAIL** as advance-30 (zero new work detected)
+- Item 11 **must be invented at the advance-30 session**, absent from both gate baseline frozensets
 
 ---
 
@@ -80,8 +94,8 @@ python3 scripts/prepare_volfwd_session.py --advance 29 --template-session sessio
 | **No handoff-only refresh as advance** | `check_handoff_heavywork_gate.py` requires new `session_<UTC>/` with deliverable/downloads |
 | **No re-scoring consumed windows** | 2024-01/02 train-infeasible traps; 2026-11 look 1 consumed (NOT_SUPPORTED) |
 | **No re-freezing look-3 sidecar** | Frozen 2026-12-14T080559Z — bind at EXECUTE, do not modify |
-| **No stale session as template** | Latest valid = `session_20261218T055600Z`; 083221Z incomplete, 181607Z/071500Z older |
-| **No idle/verify-only session** | Must land exactly ONE new §2C check (item 10) OR record-evidenced downloads |
+| **No stale session as template** | Latest valid = `session_20261218T124500Z` (advance-29); 055600Z advance-28 superseded |
+| **No idle/verify-only session** | Must land exactly ONE new §2C check (item 11) OR record-evidenced downloads |
 | **Runtime deps** | `numpy 2.5.5/pandas 3.1.2/scipy 1.18.1/pyarrow 26.0.1` installed 2026-12-18T06:42Z; EXECUTE must `pip install -r requirements.txt` on fresh runner |
 
 ---
@@ -90,7 +104,8 @@ python3 scripts/prepare_volfwd_session.py --advance 29 --template-session sessio
 
 | Session | Role | Valid Template? |
 |---------|------|-----------------|
-| `session_20261218T055600Z` | **advance-28, LATEST** | ✅ YES |
+| `session_20261218T124500Z` | **advance-29, LATEST (item 10 LANDED)** | ✅ YES |
+| `session_20261218T055600Z` | advance-28 (item 9 LANDED) | ❌ Superseded |
 | `session_20261217T230558Z` | advance-27 (item 8 LANDED) | ❌ Superseded |
 | `session_20261217T181607Z` | advance-26 (item 7 LANDED) | ❌ Older |
 | `session_20261217T083221Z` | Incomplete (no prereg/trigger/audit) | ❌ NEVER |
@@ -98,19 +113,19 @@ python3 scripts/prepare_volfwd_session.py --advance 29 --template-session sessio
 
 ---
 
-## ✅ VERIFICATION CHECKLIST FOR NEXT SESSION
+## ✅ VERIFICATION CHECKLIST FOR NEXT SESSION (advance-30 / item 11)
 
-Before declaring advance-29 complete, verify:
+Before declaring advance-30 complete, verify:
 - [ ] New `session_<UTC>/` directory created via `prepare_volfwd_session.py`
-- [ ] Item 10 check **invented at session** (staging-kind, never a redo)
+- [ ] Item 11 check **invented at session** (staging-kind, never a redo)
 - [ ] Check present+true in **both** driver source AND staging source
 - [ ] Check named in `trigger_check_<UTC>.json` with `new_deliverable_checks_passed=true`
-- [ ] Driver `--self-test` → **57→58 checks** (baseline +1)
-- [ ] Staging `--self-test` → **13→14 checks** (baseline +1)
-- [ ] Evidence audit `--self-test` → **20→21 checks** (baseline +1, includes `staging_deliverable_present_and_true` for item 10)
+- [ ] Driver `--self-test` → **58→59 checks** (baseline +1)
+- [ ] Staging `--self-test` → **14→15 checks** (baseline +1)
+- [ ] Evidence audit `--self-test` → **21→22 checks** (baseline +1, includes `staging_deliverable_present_and_true` for item 11)
 - [ ] `trigger_check_<UTC>.json` carries `new_tested_deliverable + new_deliverable_checks_passed=true`
 - [ ] `AGENT_HANDOFF.md` rewritten **LAST** naming the new session
-- [ ] `experiment_frontier.json` synced to advance-29 (rank-0 headline, `next_focus_campaign` → item 11)
+- [ ] `experiment_frontier.json` synced to advance-30 (rank-0 headline, `next_focus_campaign` → item 12)
 
 ---
 
@@ -133,7 +148,7 @@ The repository name has **two halves**: "funding-conditioned volatility" AND "li
 3. `scripts/next_campaign_status.py` — campaign truth (run with `--json` for machine parsing)
 4. `research_state/experiment_frontier.json` — rank-0 campaign state (source of truth)
 5. `scripts/fclr_campaign_gate.py` — definition-of-done gate (19/19 PASS currently)
-6. `session_20261218T055600Z/` — latest template (advance-28, item 9 LANDED)
+6. `research_state/session_20261218T124500Z/` — **latest template (advance-29, item 10 LANDED)**
 
 ---
 
