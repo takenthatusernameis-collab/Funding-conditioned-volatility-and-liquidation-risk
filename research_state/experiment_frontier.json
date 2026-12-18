@@ -128,12 +128,12 @@
         "helper advance assertion and staging-kind route verified by dry-run: --advance 29 accepted, template session_20261218T055600Z, deliverable kind=staging, 18/18 helper tests PASS",
         "gate anti-churn baseline ratcheted to advance-28/item 9: VOL_FWD_ANTI_CHURN_BASELINE_SESSION = session_20261218T055600Z with 57/13 baseline checks (items 8+9 added to the frozensets; tests 63/63 PASS); closes the copy-forward hole where rebounding the 57/13 set could pass as advance-29 with zero new work, and VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z makes the 12-21 handoff mandate gate-enforced (phase grandfather stays 20270108)"
       ],
-      "latest_heavy_session": "session_20261218T164055Z",
+      "latest_heavy_session": "session_20261218T174306Z",
       "root_cap": "499/500",
       "time_gate": "2027-01-08T00:00:00Z",
       "grandfather_expiry": "2026-12-21T00:00:00Z",
       "deps": "numpy 2.5.5/pandas 3.1.2/scipy 1.18.1/pyarrow 26.0.1 installed 2026-12-17T21:10Z and re-verified present 2026-12-18T06:42Z on this runner after a runtime dep sink (stdlib-only /usr/bin/python3) was found; requests/pytest; EXECUTE must pip install -r requirements.txt on a fresh runner",
-      "frontier_sync": "2026-12-18T16:47:45Z rank-0 frontier synced to AGENT_HANDOFF.md refresh: advance-30/item 11 look3_execute_preflight_repair_required_at_gate LANDED in session_20261218T164055Z (driver 57/57, staging 15/15, audit 20/20 all_checks_match=true; prereg sha256 a2385ea449a6fc610086ecd5f899fbe9afeb7e4ba2ae071bd77e5344bddcf548); next focus advanced to PREP-advance-31/item 12 look3_execute_preflight_incomplete_frontier_refuses_at_gate; anti-churn baseline ratcheted to session_20261218T164055Z/57-15; latest/template is now session_20261218T164055Z",
+      "frontier_sync": "2026-12-18T18:28:33Z rank-0 frontier synced to AGENT_HANDOFF.md refresh: advance-31/item 12 look3_execute_preflight_incomplete_frontier_refuses_at_gate LANDED in session_20261218T174306Z (driver 57/57, staging 16/16, audit 20/20 all_checks_match=true; prereg sha256 eaa093b40ee504705f7cf71bfcf53746c3efbdf248428c02efc201bfe06987ee; backfill 990/320/0; frontier incomplete 105 + 5 funding; premium 320/0/105); next focus advanced to PREP-advance-32/item 13 look3_execute_preflight_missing_premium_cells_flags_at_gate; anti-churn baseline ratcheted to session_20261218T174306Z/57-16; latest/template is now session_20261218T174306Z",
       "prep_advance27_session": "session_20261217T230558Z",
       "prep_advance27_prereg_sha256": "e7afd7b45292ecb05473d7eeaf070637b3a81ac31426d1264a05a6e79efb2289",
       "prep_advance27_driver_checks": "56/56 true",
@@ -207,37 +207,37 @@
       }
     ],
     "next_focus_campaign": {
-      "item": 12,
+      "item": 13,
       "check": null,
-      "then_item": 13,
+      "then_item": 14,
       "then_check": null,
-      "rule": "one new source-backed check per zero-download session; never redo baseline-frozen work or a prior item; item 12 invented at the item-12 session, absent from both gate baseline frozensets (baseline is now 57/15 through session_20261218T164055Z), must be staging kind (--deliverable-staging-check), never a redo; no idle exit",
-      "recommended_candidate": "look3_execute_preflight_incomplete_frontier_refuses_at_gate",
-      "recommended_candidate_note": "staging-level look-3 EXECUTE preflight incomplete-frontier refusal: at 2027-02-08T00:00:00Z a complete-premium fixture with an incomplete frontier (n_incomplete_symbol_days>0) refuses EXECUTE_READY with frontier_complete=false, then a complete frontier at the same gate returns EXECUTE_READY=true; must be validated/invented at the advance-31 session; check remains null until then"
+      "rule": "one new source-backed check per zero-download session; never redo baseline-frozen work or a prior item; item 13 invented at the item-13 session, absent from both gate baseline frozensets (baseline is now 57/16 through session_20261218T174306Z), must be staging kind (--deliverable-staging-check) or driver kind, never a redo; no idle exit",
+      "recommended_candidate": "look3_execute_preflight_missing_premium_cells_flags_at_gate",
+      "recommended_candidate_note": "driver/staging-kind look-3 EXECUTE preflight: a complete-frontier fixture with missing premium cells (n_missing_cells>0) refuses EXECUTE_READY with premium_complete_clear=false at 2027-02-08T00:00:00Z; restoring the missing cells returns EXECUTE_READY=true. Absent from session_20261218T174306Z scripts and from both gate baseline frozensets (57/16). Must be invented at the advance-32 session; check remains null until then. Alternative: --downloads route if new December cells are published on Binance Vision."
     },
     "single_durable_handoff": "AGENT_HANDOFF.md at repo root; no other root AGENT_HANDOFF_*.md or root initial-task file; gate reads this file alone",
     "session_triage": {
-      "latest_valid_template": "session_20261218T164055Z (advance-30, latest)",
-      "prior_valid_template": "session_20261218T124500Z (advance-29, superseded as latest)",
+      "latest_valid_template": "session_20261218T174306Z (advance-31, latest)",
+      "prior_valid_template": "session_20261218T164055Z (advance-30, superseded as latest)",
       "incomplete_superseded": "session_20261217T083221Z and session_20261218T111100Z (no prereg/trigger/audit; 111100Z is only a prior backfill manifest for quarantined 120000Z; neither is a template)",
       "older_advance": "session_20261218T055600Z (advance-28, superseded); session_20261217T230558Z (advance-27, superseded); session_20261217T181607Z (advance-26, superseded); session_20261217T071500Z (older advance)",
       "rule": "do not select incomplete/older/non-latest sessions as latest or helper template",
       "handoff_only_refresh_rule": "a handoff/status/probe refresh without a new session_<UTC>/ carrying a new deliverable or record-evidenced downloads is NOT an advance; it may not be presented as completing the 2026-12-21 deadline"
     },
     "last_refresh": {
-      "utc": "2026-12-18T16:47:45Z",
-      "kind": "handoff refresh 2026-12-18T16:47:45Z (advance-30 complete in session_20261218T164055Z): advance-30/item 11 look3_execute_preflight_repair_required_at_gate LANDED (driver 57/57, staging 15/15, audit 20/20 all_checks_match=true; prereg sha256 a2385ea449a6fc610086ecd5f899fbe9afeb7e4ba2ae071bd77e5344bddcf548); next focus advanced to PREP-advance-31/item 12 look3_execute_preflight_incomplete_frontier_refuses_at_gate; anti-churn baseline ratcheted to session_20261218T164055Z/57-15; gate/test ratchet updated; experiment_frontier.json synced to advance-30; latest/template updated to session_20261218T164055Z",
+      "utc": "2026-12-18T18:28:33Z",
+      "kind": "handoff refresh 2026-12-18T18:28:33Z (advance-31 complete in session_20261218T174306Z): advance-31/item 12 look3_execute_preflight_incomplete_frontier_refuses_at_gate LANDED (driver 57/57, staging 16/16, audit 20/20 all_checks_match=true; prereg sha256 eaa093b40ee504705f7cf71bfcf53746c3efbdf248428c02efc201bfe06987ee); next focus advanced to PREP-advance-32/item 13 look3_execute_preflight_missing_premium_cells_flags_at_gate; anti-churn baseline ratcheted to session_20261218T174306Z/57-16; gate/test ratchet updated; experiment_frontier.json synced to advance-31; latest/template updated to session_20261218T174306Z",
       "new_heavy_session": true,
       "changes": [
-        "advance-30 session session_20261218T164055Z completed with item 11 look3_execute_preflight_repair_required_at_gate LANDED (driver 57/57, staging 15/15, audit 20/20 all_checks_match=true; prereg sha256 a2385ea449a6fc610086ecd5f899fbe9afeb7e4ba2ae071bd77e5344bddcf548; backfill 990/320/0; frontier incomplete 105 + 5 funding; premium 320/0/105)",
-        "next_focus_campaign advanced from item 11 (landed) to item 12 (invent NEW staging-kind check; never a redo; recommended look3_execute_preflight_incomplete_frontier_refuses_at_gate)",
-        "anti-churn baseline ratcheted from 124500Z/57-14 to session_20261218T164055Z/57-15 (added look3_execute_preflight_repair_required_at_gate); gate constant and test_vol_fwd_baseline_ratcheted_to_advance30 updated; targeted tests PASS",
-        "session triage updated: latest_valid_template=session_20261218T164055Z (advance-30); prior_valid_template=session_20261218T124500Z (advance-29); incomplete 083221Z/111100Z documented as non-templates",
-        "experiment_frontier.json rank-0 headline synced to AGENT_HANDOFF.md refresh; last_refresh utc updated; session triage, next_focus_campaign, phases phase-1 append, evidence prep_advance30_* and latest_heavy_session/frontier_sync updated"
+        "advance-31 session session_20261218T174306Z completed with item 12 look3_execute_preflight_incomplete_frontier_refuses_at_gate LANDED (driver 57/57, staging 16/16, audit 20/20 all_checks_match=true; prereg sha256 eaa093b40ee504705f7cf71bfcf53746c3efbdf248428c02efc201bfe06987ee; backfill 990/320/0; frontier incomplete 105 + 5 funding; premium 320/0/105)",
+        "next_focus_campaign advanced from item 12 (landed) to item 13 (invent NEW staging/driver-kind check; never a redo; recommended look3_execute_preflight_missing_premium_cells_flags_at_gate)",
+        "anti-churn baseline ratcheted from 164055Z/57-15 to session_20261218T174306Z/57-16 (added look3_execute_preflight_incomplete_frontier_refuses_at_gate); gate constant and test_vol_fwd_baseline_ratcheted_to_advance31 updated; targeted tests PASS",
+        "session triage updated: latest_valid_template=session_20261218T174306Z (advance-31); prior_valid_template=session_20261218T164055Z (advance-30); incomplete 083221Z/111100Z documented as non-templates",
+        "experiment_frontier.json rank-0 headline synced to AGENT_HANDOFF.md refresh; last_refresh utc updated; session triage, next_focus_campaign, phases phase-1 append, evidence prep_advance31_* and latest_heavy_session/frontier_sync updated"
       ]
     },
-    "latest_heavy_session": "session_20261218T164055Z",
-    "frontier_sync": "2026-12-18T16:47:45Z rank-0 frontier synced to AGENT_HANDOFF.md refresh: advance-30/item 11 look3_execute_preflight_repair_required_at_gate LANDED in session_20261218T164055Z (driver 57/57, staging 15/15, audit 20/20 all_checks_match=true; prereg sha256 a2385ea449a6fc610086ecd5f899fbe9afeb7e4ba2ae071bd77e5344bddcf548; backfill 990/320/0; frontier incomplete 105 + 5 funding; premium 320/0/105); next focus advanced to PREP-advance-31/item 12 look3_execute_preflight_incomplete_frontier_refuses_at_gate; anti-churn baseline ratcheted to session_20261218T164055Z/57-15 (items 8+9+10+11) and gate/test updated; latest/template is now session_20261218T164055Z"
+    "latest_heavy_session": "session_20261218T174306Z",
+    "frontier_sync": "2026-12-18T18:28:33Z rank-0 frontier synced to AGENT_HANDOFF.md refresh: advance-31/item 12 look3_execute_preflight_incomplete_frontier_refuses_at_gate LANDED in session_20261218T174306Z (driver 57/57, staging 16/16, audit 20/20 all_checks_match=true; prereg sha256 eaa093b40ee504705f7cf71bfcf53746c3efbdf248428c02efc201bfe06987ee; backfill 990/320/0; frontier incomplete 105 + 5 funding; premium 320/0/105); next focus advanced to PREP-advance-32/item 13 look3_execute_preflight_missing_premium_cells_flags_at_gate; anti-churn baseline ratcheted to session_20261218T174306Z/57-16 (items 8+9+10+11+12) and gate/test updated; latest/template is now session_20261218T174306Z"
   },
   {
     "rank": 32,
