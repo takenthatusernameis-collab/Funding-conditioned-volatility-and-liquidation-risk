@@ -1238,8 +1238,9 @@ def self_test() -> int:
                             "checks": {**{k: True for k in _hardening_names},
                                        **{k: True for k in _item6_names},
                                        **{k: True for k in _item7_names},
-                                       "template_is_latest_prior_prereg": True},
-                            "look3_scaffold": {
+                           "template_is_latest_prior_prereg": True,
+                           "look3_execute_preflight_boundary_all_checks_match": True},
+                "look3_scaffold": {
                                 "validation_errors": skel_errs,
                                 "frozen_before_outcomes": False,
                                 "template_prereg_sha256": sha256_file(TEMPLATE_PREREG)}}))
@@ -1697,7 +1698,7 @@ def self_test() -> int:
                     # still exercised. Accept either the historical look-2
                     # name or the current look-3 name.
                     _current_deliverable = (
-                        "look3_execute_end_to_end_rehearsal_all_checks_match")
+                        "look3_execute_preflight_boundary_all_checks_match")
                     _e2e_ok = (
                         _e2e_ar.returncode == 0
                         and _e2e_doc.get("all_checks_match") is True

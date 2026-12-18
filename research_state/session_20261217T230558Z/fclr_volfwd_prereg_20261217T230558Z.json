@@ -2,7 +2,7 @@
  "bindings": {
   "backfill_manifest_json_sha256": "359c82b0766b027e1de6a76014b5c0fa1b42a0ebb3f723aa940cbf52c1a9de6f",
   "backfill_manifest_md_sha256": "ca4b955af0cc109efd818cdb33f7fa934d250c6dc8c1e51371eb8c8710fcdab2",
-  "execute_driver_check_json_sha256": "83c2ab324e8b31bec900a638a0fac047302ff40150cefddc18ceb056b4d7a7ca",
+  "execute_driver_check_json_sha256": "02e50f522fe03da53c8681f85cfa2757f5c532244e588a2c4d1cc2ee1971665d",
   "forward_cell": {
    "embargo": [
     "2026-11-24",
@@ -131,7 +131,7 @@
  },
  "experiment_id": "FCLR-VOL-FWD-02-20261212T091813Z",
  "frozen_before_outcomes": true,
- "frozen_utc": "2026-12-17T23:13:40Z",
+ "frozen_utc": "2026-12-18T01:10:26Z",
  "notes": "",
  "outcome_data_inspected_before_freeze": false,
  "phase": "PREP",
