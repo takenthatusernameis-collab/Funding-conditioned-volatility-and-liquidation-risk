@@ -1,6 +1,6 @@
-# AGENT HANDOFF — refreshed 2026-12-18T13:52:57Z
+# AGENT HANDOFF — refreshed 2026-12-18T14:01:11Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T13:52:57Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T14:01:11Z)
 
 **Repository**: Funding-conditioned-volatility-and-liquidation-risk
 **Active Campaign**: FCLR-VOL-FWD-02-20261212T091813Z (sequential forward accrual, look 2 = 2026-12 block)
