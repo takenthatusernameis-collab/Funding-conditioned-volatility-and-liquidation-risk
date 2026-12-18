@@ -1,5 +1,5 @@
 # AGENT HANDOFF — SINGLE DURABLE HANDOFF FOR FCLR PROGRAM
-**REFRESH_UTC: 2026-12-18T05:06:08Z** — This file is the ONLY root-level handoff. No AGENT_HANDOFF_*.md, no root initial-task files. Gate reads this file alone.
+**REFRESH_UTC: 2026-12-18T05:50:40Z** — This file is the ONLY root-level handoff. No AGENT_HANDOFF_*.md, no root initial-task files. Gate reads this file alone.
 
 ---
 
@@ -125,7 +125,7 @@ EXECUTE must `pip install -r requirements.txt` on a fresh runner.
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T05:06:08Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T05:50:40Z)
 
 **YOU ARE THE NEXT AGENT. YOUR TASK IS NON-NEGOTIABLE:**
 
@@ -134,7 +134,8 @@ EXECUTE must `pip install -r requirements.txt` on a fresh runner.
     python3 scripts/prepare_volfwd_session.py \
       --template session_20261217T230558Z \
       --advance 28 \
-      --deliverable-check look3_execute_staging_boundary_all_checks_match
+      --deliverable-check look3_execute_staging_boundary_all_checks_match \
+      --deliverable-description "look-3 EXECUTE staging boundary date gate: synthetic complete look-3 bundle refuses --preflight/EXECUTE_READY before 2027-02-08T00:00:00Z and returns EXECUTE_READY at it, with complete-frontier and 425-cell premium gates live"
     ```
     (Use `--downloads` instead IF new December daily cells are published on Binance Vision.)
 
