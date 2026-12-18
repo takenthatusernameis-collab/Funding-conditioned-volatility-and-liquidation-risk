@@ -793,19 +793,20 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             new_tested_deliverable="look2 execute staging full-pipeline e2e",
             new_deliverable_checks_passed=True)
 
-    def test_vol_fwd_baseline_ratcheted_to_advance30(self):
-        # 2026-12-18 ratchet: the anti-churn baseline is advance-30, so
-        # advance-31 cannot rebound advance-30's full 57/15 set as a new
-        # deliverable. Items 8, 9, 10 and 11 are baseline, not fresh checks.
+    def test_vol_fwd_baseline_ratcheted_to_advance31(self):
+        # 2026-12-18 ratchet: the anti-churn baseline is advance-31, so
+        # advance-32 cannot rebound advance-31's full 57/16 set as a new
+        # deliverable. Items 8, 9, 10, 11 and 12 are baseline, not fresh checks.
         self.assertEqual(gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION,
-                         "session_20261218T164055Z")
+                         "session_20261218T174306Z")
         self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 57)
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 15)
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 16)
         for name in (
             "look3_execute_preflight_boundary_all_checks_match",
             "look3_execute_staging_boundary_all_checks_match",
             "look3_execute_staging_pipeline_e2e_all_checks_match",
             "look3_execute_preflight_repair_required_at_gate",
+            "look3_execute_preflight_incomplete_frontier_refuses_at_gate",
             "look3_execute_end_to_end_rehearsal_all_checks_match",
             "execute_look2_end_to_end_rehearsal_all_checks_match",
             "embargo_exact_7d_enforced",

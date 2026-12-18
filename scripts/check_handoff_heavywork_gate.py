@@ -1001,7 +1001,7 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # advance-31 needs a genuinely new check beyond these 57/15 (recommended
 # item 12: look3_execute_preflight_incomplete_frontier_refuses_at_gate)
 # or evidenced downloads. The 164055Z session is the new anti-churn baseline.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261218T164055Z"
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261218T174306Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -1117,6 +1117,12 @@ VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     # "new deliverable"; advance-31 needs a check beyond these 15 or
     # evidenced downloads.
     "look3_execute_preflight_repair_required_at_gate",
+    # Ratcheted 2026-12-18 (PREP-advance-31, session_20261218T174306Z):
+    # this 1 check landed in advance-31 (staging 15 -> 16). It is now
+    # baseline so advance-32 cannot copy-forward item 12 as a fake
+    # "new deliverable"; advance-32 needs a check beyond these 16 or
+    # evidenced downloads.
+    "look3_execute_preflight_incomplete_frontier_refuses_at_gate",
 })
 
 # FCLR-VOL-BROAD-01 hardening: the repository name leads with
