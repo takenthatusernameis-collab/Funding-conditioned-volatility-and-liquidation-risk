@@ -1,168 +1,157 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261218T050012Z)
+# AGENT_HANDOFF.md — SINGLE DURABLE HANDOFF FOR FCLR PROGRAM
+**REFRESH_UTC: 2026-12-18T05:03:14Z** — This file is the ONLY root-level handoff. No AGENT_HANDOFF_*.md, no root initial-task files. Gate reads this file alone.
 
-## REPOSITORY: Funding-conditioned-volatility-and-liquidation-risk
+---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-18T05:00:12Z
+## RANK-0 CAMPAIGN: FCLR-VOL-FWD-02 (FORWARD ACCRUAL — LOOK 2)
+**Campaign ID:** `FCLR-VOL-FWD-02-20261212T091813Z`
+**Status:** `READY_EXECUTE` | **Program:** `ACTIVE`
+**Phase:** `PREP_COMPLETE_EXECUTE_PENDING` (PREP done through advance-26; EXECUTE time-gated)
+**Last verdict:** `LOOK_1_NOT_SUPPORTED` (primary C2 vs B1 @24h rel +3.344%, CI95 [-0.090, +0.043], p_boot=0.731, n=3600, 30 days)
 
-**TASK_ID: VOL_FWD_EXECUTE_LOOK2_DUE_20270108T000000Z**
-**REFRESH_UTC: 20261218T050012Z**
-**BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z** (anti-churn marker only; NOT the EXECUTE deadline)
+### HEAVY-WORK LOCK (NON-AVOIDANCE / NO IDLE EXIT)
+**The next session MUST land a real `session_<UTC>/` carrying advance-27 with item 8 before 2026-12-21T00:00:00Z.**
+A handoff/status/probe refresh without a new session directory is NOT an advance and will FAIL the gate.
+Root artifact cap: 499/500 — do NOT write root-level `research_state/*.md|*.json`.
 
-### MANDATORY NEXT ACTION — NO AVOIDANCE, NO IDLE EXIT
+### CRITICAL DEADLINES
+| Deadline | Requirement | Consequence if Missed |
+|----------|-------------|----------------------|
+| **2026-12-21T00:00:00Z** | PREP-advance-27 with item 8 (NEW check) or record-evidenced downloads | Grandfather expiry → idle/handoff-only refresh FAILS gate |
+| **2027-01-08T00:00:00Z** | EXECUTE look 2 (2026-12 block, k=2, α₂=0.05/6=0.00833) | Time-gate not met; EXECUTE blocked |
+| **2027-02-08T00:00:00Z** | EXECUTE look 3 binds frozen sidecar `fclr_volfwd_look3_prereg_20261214T080559Z.json` (sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`) | Do NOT re-freeze; sidecar is FROZEN_PRE_OUTCOMES |
 
-The next agentic work session **MUST** execute the following in ONE fresh session on/after **2027-01-08T00:00:00Z** (not before — the date gate refuses early execution and would invalidate the prereg):
+### NEXT FOCUS CAMPAIGN: ITEM 8 (MANDATORY)
+**Rule:** One NEW source-backed check per zero-download session; NEVER a redo of baseline-frozen work.
+**Recommended candidate:** `look3_execute_preflight_boundary_all_checks_match` — driver-level look-3 EXECUTE readiness/date-gate boundary check proving the synthetic complete look-3 bundle refuses `--preflight`/`EXECUTE_READY` before 2027-02-08T00:00:00Z and returns `EXECUTE_READY` at it, with complete-frontier and 425-cell premium gates live.
+**Optional staging twin:** `look3_execute_staging_boundary_all_checks_match`.
 
-1. **Backfill to 1310/1310 complete** → `frontier complete=true` (daily + funding) → premium 0-flagged / 425 over complete panel
-2. **Driver `--preflight`** → `EXECUTE_READY` at 2027-01-08T00:00:00Z (date gate enforced in source)
-3. **Driver `--build-prereg --phase EXECUTE`** → refuses unless frontier complete + premium complete-clear
-4. **Stage eval → Run eval → Driver recompute_pins (post-eval) → Stage+run recompute** → `all_checks_match=true`
-5. **Adapted EXECUTE evidence audit + evidence_audit_ alias** → both `all_checks_match=true`
-6. **Look-3 EXECUTE on/after 2027-02-08T00:00:00Z** binding frozen sidecar (sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`)
-7. **Rewrite AGENT_HANDOFF.md LAST** naming the new EXECUTE session as latest/template
+**Baseline-frozen work (DO NOT REDO):**
+- Look-3 freeze (advance-9, sidecar sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`)
+- Staging/CLI rehearsals (advance-8)
+- Readiness items 1–7 (advances 10–24; advance-26 item 7 = look3_execute_end_to_end_rehearsal_all_checks_match LANDED)
+- §2C items 3–7 (advance-26 item 7 now baseline)
+- Any copy-forward of the 56/12 driver/staging/audit baseline
 
-### WHY THIS CANNOT BE AVOIDED (GATE-ENFORCED)
+### TEMPLATE SESSION (COPY-FORWARD SOURCE)
+**Latest valid template:** `session_20261217T181607Z` (advance-26)
+**Prior valid template:** `session_20261217T165239Z` (advance-25, superseded)
+**DO NOT USE:** `session_20261217T083221Z` (incomplete, no prereg/trigger/audit), `session_20261217T071500Z` (older advance), `session_20261217T091916Z` (advance-24 history, valid but not latest).
 
-- After **2027-01-08T00:00:00Z**, the latest PREP session (`230558Z`) is PREP-only → gate requires the **full EXECUTE artifact set**; any refresh leaving it as latest **FAILS CLOSED** until an EXECUTE session lands.
-- Before 2027-01-08, starting EXECUTE early is **REFUSED by the date gate** and would invalidate the prereg/168h maturation. The correct action is to **wait**, not force early execution.
-- All locally cached 3-block and Hyperliquid frontiers are **EXHAUSTED** → rank-0 `FCLR-VOL-FWD-02` is the **only remaining executable heavy work** and must not be declared closed.
-- After **2026-12-21T00:00:00Z**, an idle/handoff-only refresh with latest still `181607Z` fails `PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE`; the `230558Z` new-deliverable path (`look3_execute_preflight_boundary_all_checks_match`) keeps PREP valid through that grandfather and until the EXECUTE boundary.
-
-### REPO NAME PRIORITIZATION (SOURCE OF TRUTH)
-
-- **Half 1 — Funding-conditioned volatility: RANK-0 ACTIVE.** `FCLR-VOL-FWD-02-20261212T091813Z` (forward look 2, 2026-12, k=2, α₂≈0.00833). Repo name leads with "Funding-conditioned-volatility" → Half 1 is the only active frontier.
-- **Half 2 — Liquidation risk: EXHAUSTED/NEGATIVE for confirmatory purposes.** `FCLR-LIQ-CONTAGION-001` NOT_SUPPORTED; `FCLR-GAP-TRACKA-03` calibration `DEPLOY_WITH_RECALIBRATION`; `FCLR-LIQ-RISK-PROGRAM-CLOSURE-02` COMPLETE. Do not reopen liquidation work without a new admissible source or data release.
-- **Closed Half-1 sub-estimands (DO NOT REOPEN):** `FCLR-VOL-BROAD-01`/`CORR-01`/`STRESS-01`/`JUMP-01` — all NOT_SUPPORTED at broad scale. Closed by program decision, not blocked.
-
-### PRIORITIZATION BY REPO NAME (two halves)
-
-- **Half 1 — Funding-conditioned volatility: RANK-0 ACTIVE.** `FCLR-VOL-FWD-02-20261212T091813Z`, forward look 2 (2026-12, k=2, α₂≈0.00833). Repo name leads with "Funding-conditioned-volatility", so Half 1 is the only active frontier. Half 1 deliverable chain: PREP → EXECUTE look 2 → look-3 EXECUTE.
-- **Half 2 — Liquidation risk: EXHAUSTED/NEGATIVE for confirmatory purposes.** `FCLR-LIQ-CONTAGION-001` NOT_SUPPORTED; `FCLR-GAP-TRACKA-03` calibration `DEPLOY_WITH_RECALIBRATION`; `FCLR-LIQ-RISK-PROGRAM-CLOSURE-02` COMPLETE; `FCLR-LIQ-XSEC`/FORWARD `EXPLORATORY_NULL`. Do not reopen liquidation work unless a new admissible source or data release appears; the active repo-name frontier is Half 1.
-
-### CLOSED HALF-1 SUB-ESTIMANDS — DO NOT REOPEN (prevents wasted reruns)
-
-- `FCLR-VOL-BROAD-01` (342-coin mean log-RV QLIKE): **NOT_SUPPORTED** (1.93% relative QLIKE, below the frozen 2% floor).
-- `FCLR-VOL-CORR-01` (funding-extreme correction-time / correction-hazard): **NOT_SUPPORTED** at broad scale.
-- `FCLR-VOL-STRESS-01` (realized-volatility tail/stress exceedance): **NOT_SUPPORTED** at broad scale.
-- `FCLR-VOL-JUMP-01` (signed jump / semivariance-asymmetry tail): **NOT_SUPPORTED** at broad scale.
-- `FCLR-LIQ-XSEC-BROAD` / `FCLR-LIQ-XSEC` / FORWARD: exploratory/null, not confirmatory.
-Do not rerun any of these; they are closed at broad scale. The only active Half 1 item is `FCLR-VOL-FWD-02` EXECUTE look 2.
-
-### REAL GATE STATE (machine-enforced, read-only) — GATE IS GREEN
-
-`scripts/check_handoff_heavywork_gate.py` → **PASS** (reason_code OK, failures=[]).
-- `session_ok=True`, `root=499/500`, `handoff=True`, `markers=True`.
-- Driver check `research_state/session_20261217T230558Z/fclr_volfwd_execute_driver_check_20261217T230558Z.json`: `all_checks_match=true` (57/57 true, including all baseline leakage/integration checks genuinely fixed in source, not stubbed).
-- Staging check: `all_checks_match=true` (12/12).
-- Evidence audit `fclr_volfwd_evidence_audit_20261217T230558Z.json`: `all_checks_match=true`.
-- Evidence audit alias `evidence_audit_20261217T230558Z.json`: `all_checks_match=true` (gate loads `evidence_audit_` prefix).
-- Backfill: `downloaded_verified=0`, `expected_files=1310`, `skipped_present_verified=975`, `failed_or_unverified=335`. Frontier incomplete only in unpublished tail; funding missing for `BTCUSDT/ETHUSDT/BNBUSDT/SOLUSDT/XRPUSDT:2026-12`.
-- Premium: 315 cells checked, 0 flagged (PREP); 425 required at EXECUTE.
-- Prereg: frozen `sha256 e7afd7b45292ecb05473d7eeaf070637b3a81ac31426d1264a05a6e79efb2289` (230558Z JSON), phase PREP, `frozen_before_outcomes=true`, `outcome_data_inspected_before_freeze=false`, frozen_utc `2026-12-18T01:10:26Z`.
-- Look-3 sidecar: `fclr_volfwd_look3_prereg_20261214T080559Z.json`, sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`, EXECUTE gated `2027-02-08T00:00:00Z`.
-- Gate-code baseline: `VOL_FWD_ANTI_CHURN_BASELINE_SESSION = session_20261217T181607Z` (advance-26) — anti-churn satisfied via new tested deliverable `look3_execute_preflight_boundary_all_checks_match` (source-backed, named in trigger JSON, `new_deliverable_checks_passed=true`); no ratchet required because new-deliverable path passes.
-- Campaign gate `fclr_campaign_gate.py --arm all`: **19/19 PASS** (pyarrow 26.0.1 installed; A0 unblocked).
-- `next_campaign_status`: rank-0 `FCLR-VOL-FWD-02` ACTIVE; local cached 3-block frontier exhausted (0 mutually non-overlapping >=127d blocks); Hyperliquid bulk + extended frontiers exhausted; executable heavy work REMAINS (rank-0 ACTIVE).
-
-### PHASE BOUNDARY / NO-OPERATION WINDOW — PREP COMPLETE, EXECUTE ARMED
-
-PREP is complete: gate GREEN, all driver/staging/audit checks pass, prereg frozen, look-3 sidecar frozen. The PREP→EXECUTE phase boundary is `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z`. On/after `2027-01-08T00:00:00Z`, the full EXECUTE set is owed. Before that boundary the gate refuses EXECUTE and the correct action is to wait, not to force an early evaluation (the 2026-12 test block is not fully mature; scoring early would invalidate the prereg). The anti-churn baseline grandfather `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z` (~3 days from this refresh) is only the anti-churn exemption for the 181607Z baseline session; after it, an idle/handoff-only refresh with latest still `181607Z` fails `PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE`. The latest session is `230558Z`, which is a post-baseline PREP-advance with the new deliverable `look3_execute_preflight_boundary_all_checks_match`, so PREP remains valid through the 2026-12-21 grandfather and until the 2027-01-08 EXECUTE boundary. No new PREP-advance is required in that window; do not manufacture busywork or duplicate PREP.
-
-### NEXT HEAVY ACTION (MANDATORY — NO IDLE EXIT)
-
-EXECUTE forward look 2 in ONE fresh session on/after `2027-01-08T00:00:00Z`:
+### MECHANIZED COPY-FORWARD (BOTTLENECK REMOVED)
+```bash
+python3 scripts/prepare_volfwd_session.py \
+  --template session_20261217T181607Z \
+  --advance 27 \
+  --deliverable-check look3_execute_preflight_boundary_all_checks_match \
+  --dry-run   # remove --dry-run to create the session_<UTC>/ directory
 ```
-1. Backfill to 1310/1310 -> frontier complete=true (daily+funding) -> premium 0-flagged/425 over complete panel
-2. driver --preflight EXECUTE_READY at 2027-01-08T00:00:00Z (date gate enforced)
-3. driver --build-prereg --phase EXECUTE (refuses unless frontier complete + premium complete-clear)
-4. stage eval -> run eval -> driver recompute_pins (post-eval) -> stage+run recompute all_checks_match=true
-5. adapted EXECUTE evidence audit (all_checks_match=true) + evidence_audit_ alias (all_checks_match=true)
-6. look-3 EXECUTE on/after 2027-02-08T00:00:00Z binding frozen sidecar (sha256 e7859748...)
-7. rewrite AGENT_HANDOFF.md LAST, naming the new EXECUTE session as latest/template
-```
+**Routes (pick exactly one):**
+- `--downloads` — if new December daily cells published (anti-churn: `downloaded_verified>0` with record-level zip sha256+URL per record)
+- `--deliverable-check <NEW_ITEM_8_CHECK>` — anti-churn: the new check present+true in copied driver source AND named in `trigger_check_<UTC>.json` with `new_deliverable_checks_passed=true`; MUST be genuinely new beyond the 56/12 baseline
 
-### NEXT FOCUS CAMPAIGN (MANDATORY — ARMED; EXECUTES ON 2027-01-08)
+**Helper tests:** 17/17 PASS in `tests/test_prepare_volfwd_session.py` (fail-closed, route-flagged trigger/prose/campaign_status/gate_binder rewiring, stale campaign-status anchor repair).
 
-- **Campaign:** `FCLR-VOL-FWD-02-20261212T091813Z` EXECUTE look 2 (post-2027-01-08). Half 1 (funding-conditioned volatility) is the only active half; Half 2 (liquidation risk) and the closed Half-1 sub-estimands BROAD-01/CORR-01/STRESS-01/JUMP-01 are closed/negative. This is the next focus.
-- **Deliverable:** EXECUTE forward look 2 in ONE fresh session on/after `2027-01-08T00:00:00Z` (full artifact set, `all_checks_match=true`), then look-3 EXECUTE on/after `2027-02-08T00:00:00Z` binding the frozen sidecar (sha256 `e7859748...`).
-- **Why it cannot be avoided:** after `2027-01-08T00:00:00Z` the latest `230558Z` session is PREP-only, so the gate requires the full EXECUTE artifact set; any refresh that leaves it as latest fails closed until an EXECUTE session lands. Before that date, starting EXECUTE early is refused by the date gate and would invalidate the prereg, so the correct action is to wait. The locally cached 3-block and Hyperliquid frontiers are EXHAUSTED, so the rank-0 vol_fwd campaign is the remaining executable heavy work and must not be declared closed. After `2026-12-21T00:00:00Z`, an idle/handoff-only refresh with latest still `181607Z` also fails `PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE`; the `230558Z` new-deliverable path is what keeps PREP valid until the EXECUTE boundary.
+### EXECUTION ORDER FOR ADVANCE-27 SESSION
+1. **Backfill remainder** (downloads route: `downloaded_verified>0`; OR deliverable route: land item 8)
+2. **Frontier recompute** (driver `--build-frontier`)
+3. **Premium check** (0 flagged / 425 when complete; PREP may be partial-unpublished with 0 flagged)
+4. **Driver `--self-test`** (all_checks_match=true)
+5. **Staging `--self-test`** (all_checks_match=true)
+6. **Driver `--build-prereg --phase PREP`** (prereg sha256 recorded)
+7. **Adapted evidence audit** (all_checks_match=true)
+8. **Rewrite AGENT_HANDOFF.md LAST** naming the new `session_<UTC>/`
+
+### CURRENT PREP STATE (ADVANCE-26 SNAPSHOT)
+| Metric | Value |
+|--------|-------|
+| Driver checks | 56/56 true |
+| Staging checks | 12/12 true |
+| Audit checks | 20/20 true (all_checks_match=true) |
+| Prereg sha256 | `e8388beaa73f87da6b9b6ec25fd5e26b491b7df09aaa9b47ae0a9fa693caeaa3` |
+| Backfill | 975 sha-verified / 335 HEAD-probed remainder / 0 downloaded at probe |
+| Frontier | Incomplete: 110 unpublished symbol-days + funding_missing x5 (BTC/ETH/BNB/SOL/XRP 2026-12) |
+| Premium | 315 checked / 0 flagged / 110 missing |
+| Trigger | `FORWARD_LOOK2_PREP_ADVANCE26_COMPLETE_ITEM7_LANDED_EXECUTE_GATED_20270108` |
+
+### BOTTLENECKS REMOVED (DO NOT RE-INTRODUCE)
+- ✅ Copy-forward mechanised by `scripts/prepare_volfwd_session.py`
+- ✅ Route-flagged `--downloads` / `--deliverable-check` rewire trigger/prose/campaign_status/gate_binder
+- ✅ Template stale advance-23→24 campaign-status anchor repair
+- ✅ Missing `prior_prep_advance_N` audit output fields backfilled
+- ✅ Pinned look-3 re-derivation re-verified
+- ✅ Dangling `handoff_archive/AGENT_HANDOFF_20261217T132756Z.md` reference retired (prior handoff = git commit `9cdb05c6a` / 2026-12-17T15:30:52Z)
+- ✅ Session triage enforced: latest=advance-26, prior=advance-25, incomplete/older rejected
+- ✅ PyArrow 26.0.1 installed (already in requirements.txt); `fclr_campaign_gate.py --arm all` now 19/19 (A0 unblocked)
+
+### OTHER CAMPAIGNS (TERMINAL / EXHAUSTED — DO NOT RE-RUN)
+| Campaign | Status | Verdict | Note |
+|----------|--------|---------|------|
+| FCLR-VOL-BACKFILL-01 | COMPLETED_VALIDATED | NOT_SUPPORTED | 4 disjoint cells consumed; in TESTED_WINDOWS |
+| FCLR-GAP-TRACKA-03 | COMPLETED_VALIDATED | DEPLOY_WITH_RECALIBRATION | Both repo-name frontiers exhausted per closure synthesis |
+| FCLR-SIGNAL-EXISTENCE-01/02 | COMPLETED_VALIDATED | NOT_SUPPORTED | Development panel exhausted |
+| FCLR-JOINT-TAIL-DEPENDENCE-01 | COMPLETED_VALIDATED | NOT_SUPPORTED | No block survives Holm |
+| FCLR-JOINT-STRESS-REGIME-01 | COMPLETED_VALIDATED | NOT_SUPPORTED | Wrong-direction CI |
+| FCLR-POOLED-ROBUST-003 | SUPERSEDED_TERMINAL | — | Re-test of exhausted panel; blocked by closure |
+
+### DATA DOMAINS (EXHAUSTED FOR 3-BLOCK BINANCE DESIGNS)
+- **Binance 5-symbol (mark/premium/index + funding):** No feasible 3-block design in any domain (contiguous, disjoint, mark+funding-only). Only 2024-01/02 remain complete but train history missing.
+- **Hyperliquid ironflow_bulk (candles+funding+OI+liq):** Tested windows cover 2025-05-25..2026-04-30 (Arm A train/embargo + Arm B scored + FCLR-011 sealed + FWD-VOL-011-CONFIRM forward). Untouched run 2025-05-01..2025-05-24 = 24 days (TOO SHORT for 97-day forward design).
+- **Hyperliquid extended (candles+funding+events, 17 coins):** Usable months 2025-11..2026-10 but contiguous runs empty (gapped by tested windows). No feasible 3-block region.
+
+**The ONLY active heavy work is the rank-0 VOL-FWD forward accrual campaign.** The locally cached 3-block frontier exhaustion does NOT cover the sequential forward-look estimand.
 
 ### GATE ENFORCEMENT
+```bash
+python3 scripts/check_handoff_heavywork_gate.py vol_fwd
+# Binds: PREP now (advance-27 due 2026-12-21), EXECUTE after 2027-01-08T00:00:00Z
+# Supersedes vol_backfill binder; two-phase binder enforced
+```
 
-- `scripts/check_handoff_heavywork_gate.py` — vol_fwd two-phase binder; ANTI-CHURN BASELINE IN CODE STILL `session_20261217T181607Z` (advance-26); PREP→EXECUTE boundary `20270108T000000Z`; baseline grandfather `20261221T000000Z`. Current result PASS.
-- `scripts/fclr_campaign_gate.py --arm all` (Arm A+B+F definition of done) — current result **19/19 PASS**.
-- `scripts/next_campaign_status.py` — vol_fwd_campaign_status; rank-0 `FCLR-VOL-FWD-02` ACTIVE, frontiers exhausted.
+### STATUS TOOL (TRUTH SOURCE)
+```bash
+python3 scripts/next_campaign_status.py --json
+# Shows: vol_fwd_campaign_status.active_heavy_work=true, phase=PREP_COMPLETE_EXECUTE_PENDING
+# All other campaign statuses show active_heavy_work=false (terminal/exhausted)
+```
 
-### KEY SCRIPTS
+### DEPENDENCIES (VERIFIED 2026-12-17)
+`numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / pyarrow 26.0.1 / requests / pytest`
+EXECUTE must `pip install -r requirements.txt` on a fresh runner.
 
-- `scripts/prepare_volfwd_session.py` — fail-closed copy-forward helper (17/17 tests); `--downloads` or `--deliverable-check/--deliverable-staging-check` + description; refuses a check name already present in the template (anti-redo). `--dry-run` validates template before real run.
-- `scripts/fclr_volfwd_execute_driver_<session>.py` — driver self-test incl. item 8 (`look3_execute_preflight_boundary_all_checks_match`, true) and all 57 baseline checks (all true in source).
-- `scripts/fclr_volfwd_staging_check_<session>.py` — staging dress rehearsal (12/12 pass).
-- `scripts/check_handoff_heavywork_gate.py` — machine-enforced single-durable-handoff/heavy-work gate (read-only, no outcome reads).
-- `scripts/fclr_campaign_gate.py --arm all` — Arm A+B+F definition of done; 19/19 PASS.
-- `scripts/next_campaign_status.py` — vol_fwd_campaign_status; rank-0 ACTIVE, frontiers exhausted.
+---
 
-### BOTTLENECKS REMOVED / TRIAGE (do not re-introduce)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION (2026-12-18T05:03:14Z)
 
-- **Dependency bottleneck removed 2026-12-17T21:10Z:** `pyarrow` installed (26.0.1; already in `requirements.txt`); `fclr_campaign_gate.py --arm all` 19/19 PASS. Fresh runner must still `pip install -r requirements.txt` (driver preflight enforces).
-- **Gate RED → GREEN (this refresh):** stale handoff prose claimed FAIL (`AUDIT_NOT_MATCHED`, `DRIVER_CHECK_NOT_MATCHED`, `AUDIT_ALIAS_NOT_MATCHED`, `PREP_BASELINE_CHECKS_MISSING`) but the actual gate run is PASS. All 8 baseline driver checks are genuinely fixed in source; evidence audit + alias both `all_checks_match=true`. Stale-prose gate FAIL eliminated.
-- **Frontier bottleneck (structural, not a blocker for rank-0):** cached 3-block frontier exhausted; Hyperliquid bulk/extended exhausted. rank-0 `FCLR-VOL-FWD-02` is a different estimand and MUST still be executed; do not declare exhaustion.
-- **Session triage codified:** `230558Z` latest/template; `181607Z` advance-26 prior; `165239Z` advance-25 prior; `091916Z` advance-24 history; `083221Z` incomplete (no prereg/trigger/audit), superseded; `071500Z` older advance, superseded. Only latest/template selectable.
-- **Advance-26 item 7 landed:** driver self-test 56/56 incl. `look3_execute_end_to_end_rehearsal_all_checks_match`; staging 12/12; audit 20/20 `all_checks_match=true`; PREP prereg frozen `e8388bea...`.
-- **Advance-27 item 8 landed:** `look3_execute_preflight_boundary_all_checks_match` true; staging 12/12; PREP prereg frozen `e7afd7b4...` (JSON sha `e7afd7b45292ecb05473d7eeaf070637b3a81ac31426d1264a05a6e79efb2289`; md sha `a3406654a3d63301ef987879f538d6536719e24e156bcc1dc9edd5d77c2e7e1e`). Advance-27 exceeds 56/12 baseline; item 8 is the new check (not a redo).
+**YOU ARE THE NEXT AGENT. YOUR TASK IS NON-NEGOTIABLE:**
 
-### BOTTLENECK TRIAGE (2026-12-18T05:00:12Z)
+1. **RUN THE COPY-FORWARD HELPER** to create `session_<UTC>/` for advance-27:
+   ```bash
+   python3 scripts/prepare_volfwd_session.py \
+     --template session_20261217T181607Z \
+     --advance 27 \
+     --deliverable-check look3_execute_preflight_boundary_all_checks_match
+   ```
+   (Use `--downloads` instead IF new December daily cells are published on Binance Vision.)
 
-- Active work: exactly ONE — rank-0 `FCLR-VOL-FWD-02`. Immediate: EXECUTE forward look 2 in ONE fresh session on/after `2027-01-08T00:00:00Z` (full artifact set). Half 2 liquidation risk and closed Half-1 sub-estimands (BROAD-01/CORR-01/STRESS-01/JUMP-01) are closed/negative by program decision, not blocked; do not reopen without new admissible source or data release. No other frontier item ACTIVE/BLOCKED/IN_PROGRESS.
-- Removed and not to be re-introduced: pyarrow A0 dependency; campaign gate 19/19; stale-prose gate FAIL (gate now GREEN). NOT removed: the EXECUTE-phase heavy work itself.
-- Structural ceiling (not a blocker): research_state root is 499/500 md+json; all new artifacts under fresh `research_state/session_<UTC>/` (or archive), never root-level `research_state/*.md|*.json`.
-- No idle/verify-only exit: before `2027-01-08T00:00:00Z`, PREP is complete and a non-advance handoff refresh is valid only if it does not claim EXECUTE completion; after `2027-01-08`, every refresh must land the EXECUTE session or the gate fails closed.
-- The 2027-01-08 date gate is a scientific guardrail (168h targets unmatured), not a bottleneck to remove; removing it would invalidate the prereg and the forward-accrual design. The correct next action is to wait for it, then execute in one fresh session.
+2. **ENTER THE NEW SESSION DIRECTORY** and execute the PREP-advance-27 workflow in order:
+   - Backfill remainder (downloads route: verify `downloaded_verified>0` with sha256+URL per record; OR deliverable route: item 8 check lands in driver source + trigger_check JSON)
+   - Frontier recompute
+   - Premium check (0 flagged / 425 when complete)
+   - Driver `--self-test` (all_checks_match=true)
+   - Staging `--self-test` (all_checks_match=true)
+   - Driver `--build-prereg --phase PREP` (capture prereg sha256)
+   - Adapted evidence audit (all_checks_match=true)
+   - **REWRITE AGENT_HANDOFF.md LAST** naming this `session_<UTC>/`
 
-### FORBIDDEN (gate FAIL)
+3. **DO NOT EXIT IDLE.** A handoff-only refresh before 2026-12-21T00:00:00Z FAILS the gate.
+   **DO NOT RE-RUN TERMINAL CAMPAIGNS.** They are in TESTED_WINDOWS and gate-enforced COMPLETE.
+   **DO NOT WRITE ROOT-LEVEL research_state/*.md|*.json** (cap 499/500).
+   **DO NOT RE-FREEZE THE LOOK-3 SIDECAR** (sha256 `e7859748...` frozen at advance-9).
+   **DO NOT SELECT WRONG TEMPLATE** (use `session_20261217T181607Z` only).
 
-- Claiming gate PASS while `check_handoff_heavywork_gate.py` reports FAIL (stale-prose gate FAIL).
-- Idle/handoff-only/status-print/probe-only refresh after `2026-12-21T00:00:00Z` with latest still `181607Z` — INVALID (baseline grandfather expiry). A refresh with latest `230558Z` is a valid non-advance PREP refresh before `2027-01-08T00:00:00Z` only if it does not claim EXECUTE completion; after `2027-01-08` it must land the EXECUTE session or the gate fails.
-- Starting EXECUTE look 2 before `2027-01-08T00:00:00Z` — REFUSED by the date gate; would invalidate the prereg and the 168h maturation. Wait; do not force early execution.
-- Re-running any closed Half-1 sub-estimand (`FCLR-VOL-BROAD-01`, `FCLR-VOL-CORR-01`, `FCLR-VOL-STRESS-01`, `FCLR-VOL-JUMP-01`) or a closed Half 2 liquidation campaign — CLOSED; do not reopen without a new admissible source or data release.
-- Re-scoring consumed windows (2024-01/02 train-infeasible traps; 2026-11 look 1 consumed; 2026-12 look 2 consumed as PREP history).
-- Re-freezing or hand-editing the look-3 sidecar `fclr_volfwd_look3_prereg_20261214T080559Z.json` (sha256 `e78597489f2419d8eea5a73ed1bad5cf2d77e5b1052e12c4234be3a9571b5345`).
-- Writing root-level `research_state/*.md|*.json` (cap 499/500).
-- Leaving a session dir unnamed in AGENT_HANDOFF.md (stale-handoff gate FAIL).
-- No verify-and-stop: the gate reads `AGENT_HANDOFF.md` alone plus on-disk artifacts; declaring the frontier "exhausted" or "verified green" in prose without the complete artifact bundle fails closed.
+**THIS IS THE ONLY PATH FORWARD.** The repository name has two halves — "funding-conditioned volatility" AND "liquidation risk" — but every prior confirmatory campaign tested only ONE half at a time. The VOL-FWD forward accrual campaign is the current rank-0 focus that bridges both halves under sequential forward looks. Future agents can never avoid this heavy work: the gate, the status tool, and this handoff all bind to the same non-avoidance invariant.
 
-### ANTI-AVOIDANCE CAMPAIGN (future agents cannot dodge heavy work) — enforced by `scripts/check_handoff_heavywork_gate.py`
-
-- **No trigger-only sessions:** every post-start session must emit the full vol_fwd prep/execute artifact set (backfill manifest, frontier recompute, prereg freeze, premium check, driver self-test, staging dress rehearsal, evidence audit + alias, trigger check) — not just a `trigger_check_` JSON.
-- **No prose-only sessions:** stale handoff prose claiming gate FAIL or "verified green" while artifacts disagree is a gate FAIL. The gate reads artifacts, not prose.
-- **No copy-forward / zero-download dodge:** after `2026-12-21T00:00:00Z` baseline-grandfather expiry, an idle/handoff-only refresh fails `PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE`. A PREP session must show `downloaded_verified > 0` with per-record SHA-verified evidence OR a new source-backed driver/staging check named in the trigger JSON with `new_deliverable_checks_passed=true`.
-- **No stubbing:** all baseline checks must be genuinely fixed in source, not set to `true` in JSON only. Gate re-run checks source-backed consistency.
-- **No half-2 or closed-sub-estimand reopen:** Half 2 (liquidation risk) is EXHAUSTED/NEGATIVE/closed by program decision, and Half-1 sub-estimands BROAD-01/CORR-01/STRESS-01/JUMP-01 are closed NOT_SUPPORTED at broad scale. Do not reopen without a new admissible source or data release.
-- **The only executable heavy work:** rank-0 `FCLR-VOL-FWD-02` EXECUTE (post-2027-01-08). Before `2027-01-08T00:00:00Z`, PREP is complete and no new PREP-advance is required; a non-advance handoff refresh is valid only if it does not claim EXECUTE completion. After `2027-01-08`, every refresh must land the EXECUTE session or the gate fails closed. Then look-3 EXECUTE on/after `2027-02-08T00:00:00Z` binding the frozen sidecar (`sha256 e7859748...`).
-
-### GRANDFATHER EXPIRY (TWO MARKERS — DO NOT CONFUSE)
-
-- `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z` — PREP→EXECUTE phase boundary. Before it, PREP session owes the PREP set (no eval/recompute outcomes); after it, the full EXECUTE set is owed.
-- `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261221T000000Z` — anti-churn baseline exemption ends. Before it, baseline session exempt from downloads/new-deliverable test; after it, idle/handoff-only refresh fails `PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE`.
-
-### SESSION TRIAGE
-
-- `session_20261217T230558Z` — advance-27, latest/template, PREP complete, gate GREEN, ready for EXECUTE look 2.
-- `session_20261217T181607Z` — advance-26, prior template, gate-code baseline still references this session.
-- `session_20261217T165239Z` — advance-25, prior template, superseded.
-- `session_20261217T091916Z` — advance-24 history.
-- `session_20261217T083221Z` — incomplete (no prereg/trigger/audit), superseded; do not select.
-- `session_20261217T071500Z` — older advance, superseded; do not select.
-- Rule: only the latest/template is selectable; any newer on-disk session must be recorded and checked in the handoff, or the gate fails `HANDOFF_STALE_LATEST_SESSION`.
-
-### DEPENDENCIES
-
-`numpy 2.5.5`, `pandas 3.1.2`, `scipy 1.18.1`, `pyarrow 26.0.1` (installed; already in `requirements.txt`), `requests`, `pytest`. EXECUTE must still `pip install -r requirements.txt` on a fresh runner (driver preflight enforces).
-
-### SINGLE DURABLE HANDOFF / ARCHIVE
-
-`AGENT_HANDOFF.md` at repo root is the sole active durable handoff; the gate reads this file alone. Archival copies under `handoff_archive/` are history (some marked `.superseded`/`.obsolete`). No other root `AGENT_HANDOFF_*.md` or root initial-task file is authoritative.
-
-### REFRESH LOG (TIMESTAMPED)
-
-- 2026-12-18T05:00:12Z — Handoff refreshed for next agentic work session. No state change since 04:57:04Z refresh; gate remains GREEN (`check_handoff_heavywork_gate.py` PASS; `fclr_campaign_gate.py --arm all` 19/19); PREP complete through advance-27 (`session_20261217T230558Z`, item 8 `look3_execute_preflight_boundary_all_checks_match` LANDED); driver 57/57 true, staging 12/12 true, audit `all_checks_match=true`; prereg frozen `sha256 e7afd7b4...`; root 499/500. Baseline grandfather expires `2026-12-21T00:00:00Z`; latest `230558Z` keeps PREP valid through grandfather until EXECUTE boundary `2027-01-08T00:00:00Z`. NEXT FOCUS CAMPAIGN: `FCLR-VOL-FWD-02-20261212T091813Z` EXECUTE look 2 — mandatory, armed, executes in ONE fresh session on/after `2027-01-08T00:00:00Z` (backfill to 1310/1310, driver preflight EXECUTE_READY, build-prereg phase EXECUTE, stage+run eval, recompute pins, adapted EXECUTE evidence audit + alias `all_checks_match=true`), then look-3 EXECUTE on/after `2027-02-08T00:00:00Z` binding frozen sidecar sha256 `e7859748...`. Prioritization by repo name: Half 1 `FCLR-VOL-FWD-02` RANK-0 ACTIVE (repo name leads with "Funding-conditioned-volatility"); Half 2 liquidation risk and closed Half-1 sub-estimands closed/NEGATIVE, do not reopen. Bottlenecks removed (pyarrow A0, campaign gate 19/19, stale-prose gate FAIL→GREEN); no idle/verify-only exit — after `2027-01-08T00:00:00Z` every refresh must land the EXECUTE session or the gate fails closed.
-- 2026-12-18T04:57:04Z — Handoff refreshed for next agentic work session. No state change since 04:52:54Z refresh; gate remains GREEN (`check_handoff_heavywork_gate.py` PASS; `fclr_campaign_gate.py --arm all` 19/19); PREP complete through advance-27 (`session_20261217T230558Z`, item 8 `look3_execute_preflight_boundary_all_checks_match` LANDED); driver 57/57 true, staging 12/12 true, audit `all_checks_match=true`; prereg frozen `sha256 e7afd7b4...`; root 499/500. Baseline grandfather expires `2026-12-21T00:00:00Z`; latest `230558Z` keeps PREP valid through grandfather until EXECUTE boundary `2027-01-08T00:00:00Z`. NEXT FOCUS CAMPAIGN: `FCLR-VOL-FWD-02-20261212T091813Z` EXECUTE look 2 — mandatory, armed, executes in ONE fresh session on/after `2027-01-08T00:00:00Z` (backfill to 1310/1310, driver preflight EXECUTE_READY, build-prereg phase EXECUTE, stage+run eval, recompute pins, adapted EXECUTE evidence audit + alias `all_checks_match=true`), then look-3 EXECUTE on/after `2027-02-08T00:00:00Z` binding frozen sidecar sha256 `e7859748...`. Prioritization by repo name: Half 1 `FCLR-VOL-FWD-02` RANK-0 ACTIVE; Half 2 liquidation risk and closed Half-1 sub-estimands closed/NEGATIVE. Bottlenecks removed (pyarrow A0, campaign gate 19/19, stale-prose gate FAIL→GREEN); no idle/verify-only exit — after `2027-01-08T00:00:00Z` every refresh must land the EXECUTE session or the gate fails closed.
+**DEADLINE: 2026-12-21T00:00:00Z (advance-27 with item 8).**
+**EXECUTE GATE: 2027-01-08T00:00:00Z (look 2).**
+**LOOK-3 BIND: 2027-02-08T00:00:00Z (frozen sidecar).**
