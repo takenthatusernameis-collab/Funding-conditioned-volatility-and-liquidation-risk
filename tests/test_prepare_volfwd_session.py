@@ -144,6 +144,18 @@ def test_refusals_write_nothing(tmp_path: Path) -> None:
     assert list(dest.iterdir()) == []  # pre-existing dir untouched
 
 
+def test_advance_flag_asserts_derived_generation(tmp_path: Path) -> None:
+    rs = _stage_template(tmp_path)
+    plan = prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs,
+                   dry_run=True, advance=10)
+    assert plan["advance"] == 10
+    assert plan["advance_key"] == "prior_prep_advance_9_prereg_sha256"
+    with pytest.raises(Refusal):
+        prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs,
+                dry_run=True, advance=11)
+    assert not (rs / f"session_{NEW_UTC}").exists()
+
+
 def test_missing_driver_anchor_refuses(tmp_path: Path) -> None:
     rs = _stage_template(tmp_path)
     driver = next((rs / TEMPLATE).glob("fclr_volfwd_execute_driver_*.py"))

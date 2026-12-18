@@ -663,7 +663,8 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
             deliverable_check: str | None = None,
             deliverable_description: str | None = None,
             downloads: bool = False,
-            downloads_description: str | None = None) -> dict:
+            downloads_description: str | None = None,
+            advance: int | None = None) -> dict:
     if not _STAMP_RE.match(utc):
         raise Refusal(f"--utc must match YYYYMMDDTHHMMSSZ, got {utc!r}")
     if (deliverable_kind is None) != (deliverable_check is None) \
@@ -748,6 +749,12 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
         downloads=downloads,
         downloads_description=downloads_description)
 
+    template_gen = advs[-1] + 1
+    next_gen = template_gen + 1
+    if advance is not None and advance != next_gen:
+        raise Refusal(f"--advance {advance} does not match the derived next "
+                      f"PREP session generation {next_gen} from the template "
+                      f"chain (template generation {template_gen})")
     # Compile-check every adapted/copied script before writing anything.
     adapted = {
         scripts["fclr_volfwd_execute_driver_"].name: driver_text,
@@ -791,6 +798,7 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
     plan = {
         "template_session": template,
         "new_session": dest.name,
+        "advance": next_gen,
         "advance_key": adv_key,
         "template_prereg_sha256": template_sha,
         "pinned_look3_sidecar_session": PINNED_LOOK3_SESSION,
@@ -827,6 +835,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--utc", default=_now_stamp(),
                     help="new session stamp YYYYMMDDTHHMMSSZ (default: now UTC)")
+    ap.add_argument("--advance", type=int, default=None,
+                    help="assert the derived PREP advance generation "
+                         "(template max advance + 1); fail-closed on mismatch")
     ap.add_argument("--template-session", default=None,
                     help="template session_<UTC> (default: latest on disk)")
     ap.add_argument("--dest-root", default=str(RS),
@@ -865,7 +876,8 @@ def main(argv: list[str] | None = None) -> int:
                        deliverable_kind=kind, deliverable_check=check,
                        deliverable_description=args.deliverable_description,
                        downloads=args.downloads,
-                       downloads_description=args.downloads_description)
+                       downloads_description=args.downloads_description,
+                       advance=args.advance)
     except (Refusal, OSError, ValueError) as exc:
         print(json.dumps({"refused": True,
                           "reason": f"{type(exc).__name__}: {exc}"}, indent=1))

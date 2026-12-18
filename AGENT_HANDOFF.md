@@ -1,5 +1,5 @@
 # AGENT HANDOFF — SINGLE DURABLE HANDOFF FOR FCLR PROGRAM
-**REFRESH_UTC: 2026-12-18T05:59:19Z** — This file is the ONLY root-level handoff. No AGENT_HANDOFF_*.md, no root initial-task files. Gate reads this file alone.
+**REFRESH_UTC: 2026-12-18T06:04:00Z** — This file is the ONLY root-level handoff. No AGENT_HANDOFF_*.md, no root initial-task files. Gate reads this file alone.
 
 ---
 
@@ -95,6 +95,7 @@ python3 scripts/prepare_volfwd_session.py \
 - ✅ Advance-28 handoff names the latest disk session, eliminating `HANDOFF_STALE_LATEST_SESSION`
 - ✅ Staging deliverable route uses `--deliverable-staging-check` (driver-kind flag would refuse a staging-only check)
 - ✅ Advance-28 driver rehearsal fixture carries the new staging check, so the EXECUTE-adapted audit rehearsal passes on staging-route sessions
+- ✅ `--advance` assertion in `scripts/prepare_volfwd_session.py`: the handoff's documented `--advance 29` now matches the derived next PREP generation (template max advance + 1) and fails closed on mismatch; helper tests 18/18 PASS (bottleneck: previously the documented flag was rejected as unrecognized)
 
 ### OTHER CAMPAIGNS (TERMINAL / EXHAUSTED — DO NOT RE-RUN)
 | Campaign | Status | Verdict | Note |
@@ -134,7 +135,7 @@ EXECUTE must `pip install -r requirements.txt` on a fresh runner.
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T05:59:19Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T06:04:00Z)
 
 **YOU ARE THE NEXT AGENT. YOUR TASK IS NON-NEGOTIABLE:**
 
@@ -147,6 +148,7 @@ EXECUTE must `pip install -r requirements.txt` on a fresh runner.
       --deliverable-description "look-3 EXECUTE staging full-pipeline e2e with complete-frontier and 425-cell premium gates live: staged look-3 eval/recompute reproduce the verdict on a synthetic complete 2027-01 panel, EXECUTE-adapted audit/trigger pass, and the date gate still refuses before 2027-02-08T00:00:00Z"
     ```
     (Use `--downloads` instead IF new December daily cells are published on Binance Vision. A staging-only deliverable MUST use `--deliverable-staging-check`; `--deliverable-check` is driver kind.)
+    **Helper assertion (fixed this refresh):** `--advance 29` is now accepted and fail-closed checked against the derived next PREP generation (template max advance + 1 = 29). The previous handoff documented this flag while the helper rejected it as unrecognized; that mismatch is removed. Helper tests: 18/18 PASS.
 
 2. **ENTER THE NEW SESSION DIRECTORY** and execute the PREP-advance-29 workflow in order:
     - Land `look3_execute_staging_pipeline_e2e_all_checks_match` in the copied staging `.py` BEFORE its self-test (helper only rewires audit references; it invents no rehearsal code). The check must exercise the full staging pipeline on a synthetic complete look-3 panel with complete-frontier and 425-cell premium gates live, and prove the date-gate refusal before 2027-02-08T00:00:00Z.
@@ -171,3 +173,9 @@ EXECUTE must `pip install -r requirements.txt` on a fresh runner.
 **DEADLINE: 2026-12-21T00:00:00Z (advance-29 with item 10).**
 **EXECUTE GATE: 2027-01-08T00:00:00Z (look 2).**
 **LOOK-3 BIND: 2027-02-08T00:00:00Z (frozen sidecar).**
+
+---
+
+## REFRESH LOG
+
+- 2026-12-18T06:04:00Z — Handoff refreshed for next agentic work session. Gate re-verified: `check_handoff_heavywork_gate.py` PASS (reason_code OK, failures=[], heavy_session=session_20261218T055600Z, session_ok=True, root=499/500); `fclr_campaign_gate.py --arm all` 19/19 PASS; `next_campaign_status` confirms rank-0 `FCLR-VOL-FWD-02-20261212T091813Z` ACTIVE, phase PREP_COMPLETE_EXECUTE_PENDING, last verdict LOOK_1_NOT_SUPPORTED. Dependencies verified (numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / pyarrow 26.0.1). Bottleneck removed this refresh: `scripts/prepare_volfwd_session.py` now accepts `--advance` as a fail-closed assertion of the derived next PREP generation (template max advance + 1 = 29), so the handoff's exact `--advance 29` command works; helper tests 18/18 PASS (previously the documented flag was rejected as unrecognized). Next mandatory heavy increment unchanged: advance-29/item 10 `look3_execute_staging_pipeline_e2e_all_checks_match` in a new session before 2026-12-21T00:00:00Z, then EXECUTE look 2 on/after 2027-01-08T00:00:00Z, then look-3 EXECUTE binding the frozen sidecar only on/after 2027-02-08T00:00:00Z. Root cap remains 499/500; all session writes must stay inside `session_<UTC>/` (no root-level research_state/*.md|*.json).
