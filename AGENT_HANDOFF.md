@@ -1,6 +1,6 @@
-# AGENT HANDOFF — refreshed 2026-12-18T15:33:43Z
+# AGENT HANDOFF — refreshed 2026-12-18T15:40:36Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T15:33:43Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-18T15:40:36Z)
 
 **Repository**: Funding-conditioned-volatility-and-liquidation-risk
 **Active Campaign**: FCLR-VOL-FWD-02-20261212T091813Z (sequential forward accrual, look 2 = 2026-12 block)
@@ -24,8 +24,10 @@ The helper only rewires audit/trigger references; it invents no rehearsal code. 
 
 ---
 
-## REFRESH LOG — 2026-12-18T15:33:43Z (this refresh; no new heavy session/artifacts)
+## REFRESH LOG — 2026-12-18T15:40:36Z (this refresh; no new heavy session/artifacts)
 
+- **This refresh (2026-12-18T15:40:36Z)**: no new heavy session/artifacts; state unchanged from the 2026-12-18T15:33:43Z / 14:36:36Z refresh. Prior version archived at `handoff_archive/AGENT_HANDOFF_20261218T154023Z.md`. The next PREP session must land PREP-advance-30/item 11 immediately — the anti-churn ratchet applies to every session after `session_20261218T124500Z` now, not only after the 2026-12-21 grandfather expiry.
+- **Status-tool clarification**: `next_campaign_status.py` reports `READY_EXECUTE` / `PREP_COMPLETE_EXECUTE_PENDING` because look 2 is pre-staged after item 11; it does NOT waive PREP-advance-30/item 11 or the PREP phase before `2027-01-08T00:00:00Z`. The next mandatory work is item 11, then EXECUTE look 2.
 - **Authoritative confirmation**: the single durable handoff (this file) contains the complete initial task message for the next agentic work session. No other root `AGENT_HANDOFF_*.md` or initial-task file exists. The gate reads this file alone.
 - **Archive consistency**: this refresh's claimed archive `handoff_archive/AGENT_HANDOFF_20261218T143024Z.md` is present (exact copy of the 14:30:24Z handoff); prior version archived at `handoff_archive/AGENT_HANDOFF_20261218T124645Z.md`; quarantined incomplete sessions at `handoff_archive/quarantine_20261218T134017Z/`.
 - **State unchanged from 2026-12-18T14:53:28Z / 14:46:03Z / 14:36:36Z / 14:30:24Z / 13:52:57Z / 12:46:45Z**: PREP-advance-29/item 10 LANDED in `session_20261218T124500Z`; next mandatory increment is PREP-advance-30/item 11 before `2026-12-21T00:00:00Z`; then EXECUTE look 2 on/after `2027-01-08T00:00:00Z`.
@@ -112,7 +114,7 @@ The new staging check implements the look-3 EXECUTE full-pipeline rehearsal on a
 
 ### Non-avoidance invariant
 
-The gate, the status tool, and this handoff bind to the same invariant: there is no idle exit. Before 2026-12-21 the baseline grandfather makes a handoff-only refresh pass only while 124500Z is the baseline; after it, a still-baseline latest fails closed. Before 2027-01-08 the phase is PREP and a PREP-only session must carry a new deliverable beyond the 57/14 baseline; after 2027-01-08 the phase is EXECUTE and a PREP-only session fails closed. Future agents can never avoid the heavy work: item 11 before the baseline grandfather, then the full EXECUTE look 2 set in one fresh session after the phase gate.
+The gate, the status tool, and this handoff bind to the same invariant: there is no idle exit. Before 2026-12-21 the baseline grandfather makes a handoff-only refresh pass only while 124500Z is the baseline; after it, a still-baseline latest fails closed. Before 2027-01-08 the phase is PREP and a PREP-only session must carry a new deliverable beyond the 57/14 baseline; after 2027-01-08 the phase is EXECUTE and a PREP-only session fails closed. The anti-churn ratchet is immediate for every post-124500Z PREP session, so the next session cannot be idle or copy-forward even before the 2026-12-21 grandfather expiry. Future agents can never avoid the heavy work: item 11 before the baseline grandfather, then the full EXECUTE look 2 set in one fresh session after the phase gate.
 
 ---
 
@@ -128,6 +130,7 @@ The gate, the status tool, and this handoff bind to the same invariant: there is
 - ❌ **Zero-download PREP sessions** must land exactly ONE new §2C check beyond the 57/14 baseline (item 11 recommended; never redo item 10) OR record-evidenced downloads — no idle/verify-only/handoff-only session
 - ❌ **Do NOT** compute December outcomes before the EXECUTE prereg freeze; do NOT evaluate a truncated December block
 - ❌ **Do NOT** re-run Route A `--downloads`: December 2026 cells return 404 on Binance Vision; downloads route is exhausted for this cycle
+- ❌ **Do NOT** skip PREP-advance-30/item 11 or attempt EXECUTE look 2 before `2027-01-08T00:00:00Z`; every PREP session after `session_20261218T124500Z` must land a new source-backed check (item 11 recommended) or record-evidenced downloads — the anti-churn ratchet is immediate, so an idle/copy-forward/handoff-only session fails `PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE`. The sequence is item 11 (by `2026-12-21T00:00:00Z`) then EXECUTE look 2 (on/after `2027-01-08T00:00:00Z`).
 
 ---
 
@@ -181,4 +184,4 @@ python3 scripts/next_campaign_status.py --json
 
 ---
 
-**This handoff is the single durable artifact. No other root AGENT_HANDOFF_*.md or initial-task file exists. The gate reads this file alone. Prior version archived at `handoff_archive/AGENT_HANDOFF_20261218T143024Z.md`; this refresh at `2026-12-18T15:33:43Z`; quarantined incomplete sessions at `handoff_archive/quarantine_20261218T134017Z/`.**
+**This handoff is the single durable artifact. No other root AGENT_HANDOFF_*.md or initial-task file exists. The gate reads this file alone. Prior version archived at `handoff_archive/AGENT_HANDOFF_20261218T154023Z.md`; this refresh at `2026-12-18T15:40:36Z`; quarantined incomplete sessions at `handoff_archive/quarantine_20261218T134017Z/`.**
