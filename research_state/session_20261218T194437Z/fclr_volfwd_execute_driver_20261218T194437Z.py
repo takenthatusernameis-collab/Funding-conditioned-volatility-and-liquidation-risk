@@ -1268,7 +1268,8 @@ def self_test() -> int:
                 "look3_execute_staging_pipeline_e2e_all_checks_match",
                 "look3_execute_preflight_repair_required_at_gate",
                 "look3_execute_preflight_incomplete_frontier_refuses_at_gate",
-                "look3_execute_preflight_missing_premium_cells_flags_at_gate")
+                "look3_execute_preflight_missing_premium_cells_flags_at_gate",
+                "look3_execute_preflight_funding_readiness_refuses_at_gate")
             (fake_sess / "fclr_volfwd_staging_check_20990101T000000Z.json").write_text(
                 json.dumps({"session_id": "session_20990101T000000Z",
                             "campaign_id": CAMPAIGN_ID, "all_checks_match": True,
@@ -1712,7 +1713,8 @@ def self_test() -> int:
                         "look3_execute_staging_pipeline_e2e_all_checks_match",
                         "look3_execute_preflight_repair_required_at_gate",
                         "look3_execute_preflight_incomplete_frontier_refuses_at_gate",
-                        "look3_execute_preflight_missing_premium_cells_flags_at_gate")
+                        "look3_execute_preflight_missing_premium_cells_flags_at_gate",
+                        "look3_execute_preflight_funding_readiness_refuses_at_gate")
                     _e2e_ok = (
                         _e2e_ar.returncode == 0
                         and _e2e_doc.get("all_checks_match") is True

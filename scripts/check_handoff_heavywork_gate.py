@@ -993,15 +993,14 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # showed downloaded_verified > 0 with per-record evidence OR a genuinely
 # new driver/staging check beyond these 57/13, named in trigger_check
 # with new_deliverable_checks_passed=true and present in the copied .py
-# source. Items 8 and 9 are now baseline, not fresh deliverables.
-# Ratcheted 2026-12-18 (PREP-advance-30, session_20261218T164055Z):
-# item 11 look3_execute_preflight_repair_required_at_gate landed in
-# advance-30 (driver 57/57, staging 15/15). It is now baseline so
-# advance-31 cannot copy-forward item 11 as a fake "new deliverable";
-# advance-31 needs a genuinely new check beyond these 57/15 (recommended
-# item 12: look3_execute_preflight_incomplete_frontier_refuses_at_gate)
-# or evidenced downloads. The 164055Z session is the new anti-churn baseline.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261218T183337Z"
+# source. Items 8 through 14 are now baseline, not fresh deliverables.
+# Ratcheted 2026-12-18 (PREP-advance-33, session_20261218T194437Z):
+# item 14 look3_execute_preflight_funding_readiness_refuses_at_gate landed
+# in advance-33 (driver 57/57, staging 17/17 -> 18/18). It is now baseline
+# so advance-34 cannot copy-forward item 14 as a fake "new deliverable";
+# advance-34 needs a genuinely new check beyond these 57/18 or evidenced
+# downloads. The 194437Z session is the new anti-churn baseline.
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261218T194437Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -1126,9 +1125,14 @@ VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     # Ratcheted 2026-12-18 (PREP-advance-32, session_20261218T183337Z):
     # this 1 check landed in advance-32 (staging 16 -> 17). It is now
     # baseline so advance-33 cannot copy-forward item 13 as a fake
-    # "new deliverable"; advance-33 needs a genuinely new check beyond
-    # these 17 or evidenced downloads.
+    # "new deliverable".
     "look3_execute_preflight_missing_premium_cells_flags_at_gate",
+    # Ratcheted 2026-12-18 (PREP-advance-33, session_20261218T194437Z):
+    # this 1 check landed in advance-33 (staging 17 -> 18). Item 14 is now
+    # baseline so advance-34 cannot copy-forward item 14 as a fake
+    # "new deliverable"; advance-34 needs a genuinely new check beyond
+    # these 18 or evidenced downloads.
+    "look3_execute_preflight_funding_readiness_refuses_at_gate",
 })
 
 # FCLR-VOL-BROAD-01 hardening: the repository name leads with
