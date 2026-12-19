@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Single Durable Handoff for Next Agentic Work Session
-REFRESH_UTC: 2026-12-19T15:56:01Z (20261219T155601Z). Root=499/500, heavy_session=session_20261219T150100Z, session_ok=true, vol_fwd pass=true.
+REFRESH_UTC: 2026-12-19T15:58:08Z (20261219T155808Z). Root=499/500, heavy_session=session_20261219T150100Z, session_ok=true, vol_fwd pass=true.
 
 ## Repository-name prioritization (rank-0 ACTIVE vs terminal/CLOSED)
 
@@ -34,7 +34,7 @@ The repository name `Funding-conditioned-volatility-and-liquidation-risk` has tw
 
 - No December or January outcome may be computed or read before the EXECUTE prereg freeze. Do not re-score consumed windows. Do not evaluate a truncated December block.
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-19T15:08:00Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-19T15:58:08Z)
 
 **BOTTOM LINE (read first):** PREP-advance-39/item 20 is COMPLETE (session_20261219T150100Z, 60-21, new check `look3_execute_driver_every_prior_prep_chain_link_bound`, audit 20/20, prereg sha 87f99c8c...). The next mandatory heavy action is **PREP-advance-40/item 21 in ONE fresh session NOW, before the 2027-01-08 EXECUTE gate**. Route 1 driver-kind CHOSEN: candidate check `look3_execute_driver_every_prior_prep_chain_link_bound` is now BASELINE; invent a genuinely NEW source-backed driver-kind check (or use record-evidenced downloads) absent from the 150100Z/60-21 baseline. After item 21 lands, run EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08T00:00:00Z. Then PREP-advance-41/item 22 immediately after EXECUTE, then look-3 EXECUTE on/after 2027-02-08T00:00:00Z binding the frozen sidecar. No idle exit.
 
