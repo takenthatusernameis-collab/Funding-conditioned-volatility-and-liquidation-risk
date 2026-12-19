@@ -768,8 +768,13 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
         raise Refusal(f"destination already exists: {dest}")
     manual_todos = [
         "pip install -r requirements.txt if imports are missing",
-        "run backfill -> frontier -> premium -> driver --self-test "
-        "-> staging --self-test -> driver --build-prereg --phase PREP",
+        "run backfill -> frontier -> premium -> driver --self-test (pass 1) "
+        "-> staging --self-test -> driver --build-prereg --phase PREP "
+        "(preliminary) -> driver --self-test (pass 2: prereg-dependent "
+        "checks such as the phase/freeze-boundary and premium-binding "
+        "items go true) -> driver --build-prereg --phase PREP (final: "
+        "re-binds the pass-2 driver check JSON and staging check JSON) "
+        "-> audit/trigger",
     ]
     if deliverable_kind is not None:
         manual_todos.append(
