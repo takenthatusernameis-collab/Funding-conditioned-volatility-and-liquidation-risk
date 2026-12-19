@@ -264,7 +264,7 @@
    "prep_advance37_audit": "fclr_volfwd_evidence_audit_20261219T051911Z.py --self-test: 20/20 all_checks_match=true; trigger_check_20261219T051911Z.json names look3_execute_driver_premium_sha_binding_refuses_at_gate with new_deliverable_checks_passed=true",
    "prep_advance37_prereg_sha256": "afbdbe21b7ab11865d436cf988eef4172717a254ee342e30de7e1e4f6ec918ef",
    "handoff_refresh_20261219T101800Z": {
-    "utc": "2026-12-19T10:18:00Z",
+    "utc": "2026-12-19T13:05:33Z",
     "kind": "handoff refresh (announcing only, NO new heavy session)",
     "new_heavy_session": false,
     "summary": "Corrected the stale handoff log/header/frontier timestamp chain (log 10:04:24Z, header 10:12:42Z, frontier 08:05:49Z) and re-synced rank-0 frontier_sync/last_refresh/last_checked to 2026-12-19T10:18:00Z. Recorded item 19 driver-kind CHOSEN (staging-kind not recommended) and the proposed check look3_execute_driver_frontier_sha_binding_refuses_at_gate (verify absence before use). Retained session_20261218T111100Z only as the prior manifest for quarantined session_20261218T120000Z, explicitly quarantined and NEVER a template (not deleted, to avoid orphaning that reference). Gate PASS, helper 18/18, campaign gate 19/19. This refresh is NOT item 19 and does not satisfy the 2026-12-19T12:00:00Z deadline.",
@@ -281,11 +281,29 @@
     },
     "helper_tests": "18/18",
     "campaign_gate": "19/19"
+   },
+   "handoff_refresh_20261219T130533Z": {
+    "utc": "2026-12-19T13:05:33Z",
+    "kind": "handoff refresh (re-sync, NO new heavy session)",
+    "new_heavy_session": false,
+    "summary": "Re-synced rank-0 experiment_frontier.json frontier_sync/last_refresh/last_checked/re-refreshed to 2026-12-19T13:05:33Z and to advance-38/item 19 LANDED in session_20261219T115933Z/59-21 (driver-kind look3_execute_driver_frontier_sha_binding_refuses_at_gate; driver 59/59, staging 21/21, audit 20/20 all_checks_match=true; new_deliverable_checks_passed=true; prep_verdict PREP_ADVANCE38_COMPLETE_NO_OUTCOME_COMPUTED; trigger FORWARD_LOOK2_PREP_ADVANCE38_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 fired; trigger_fired=true; checked_utc 2026-12-19T12:04:56Z). Anti-churn baseline ratcheted to session_20261219T115933Z/59-21. Next heavy action = EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08T00:00:00Z via fclr_volfwd_execute_driver; phase grandfather VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z (PREP window until 2027-01-08, EXECUTE time-gated). This refresh is NOT item 19 or item 20 and is exempt from the anti-churn gate only until superseded by a real session_<UTC>/ carrying a new deliverable or record-evidenced downloads. Gate PASS, helper 18/18, campaign gate 19/19, root 499/500.",
+    "bottlenecks_removed": [
+     "stale frontier_sync prose naming advance-37/session_20261219T051911Z/item 18 re-synced to advance-38/session_20261219T115933Z/item 19 LANDED",
+     "stale last_refresh/last_checked/re-refreshed timestamps (10:18:00Z / 12:55:13Z) advanced to 13:05:33Z"
+    ],
+    "gate": {
+     "heavy_session": "session_20261219T115933Z",
+     "session_ok": true,
+     "root": "499/500",
+     "pass": true
+    },
+    "helper_tests": "18/18",
+    "campaign_gate": "19/19"
    }
   },
-  "frontier_sync": "2026-12-19T10:18:00Z rank-0 frontier re-synced to AGENT_HANDOFF.md: advance-37/item 18 look3_execute_driver_premium_sha_binding_refuses_at_gate LANDED in session_20261219T051911Z (driver-kind; driver 58/58, staging 21/21, audit 20/20 all_checks_match=true; prereg sha256 afbdbe21b7ab11865d436cf988eef4172717a254ee342e30de7e1e4f6ec918ef; trigger FORWARD_LOOK2_PREP_ADVANCE37_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 with new_tested_deliverable=look3_execute_driver_premium_sha_binding_refuses_at_gate and new_deliverable_checks_passed=true; backfill 990 sha-verified / 320 HEAD-probed remainder / 0 downloaded; frontier incomplete 105 unpublished symbol-days + 5 funding-monthly missing; premium 320 checked / 0 flagged / 0 missing); anti-churn baseline ratcheted to session_20261219T051911Z/58-21; next focus PREP-advance-38/item 19 before 2026-12-19T12:00:00Z (VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T120000Z); gate PASS; no handoff-only refresh.",
+  "frontier_sync": "2026-12-19T13:05:33Z rank-0 frontier re-synced to AGENT_HANDOFF.md: advance-38/item 19 look3_execute_driver_frontier_sha_binding_refuses_at_gate LANDED in session_20261219T115933Z (driver-kind; driver 59/59, staging 21/21, audit 20/20 all_checks_match=true; new_deliverable_checks_passed=true; prep_verdict PREP_ADVANCE38_COMPLETE_NO_OUTCOME_COMPUTED; trigger FORWARD_LOOK2_PREP_ADVANCE38_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 fired; trigger_fired=true; checked_utc 2026-12-19T12:04:56Z; backfill 990 sha-verified / 320 HEAD-probed remainder / 15 downloaded at probe; frontier incomplete 100 unpublished symbol-days + funding_missing x5 BTC/ETH/BNB/SOL/XRP 2026-12; premium 325 cells checked / 0 flagged / 0 missing); anti-churn baseline ratcheted to session_20261219T115933Z/59-21 (items 8-19 in frozensets); next heavy action = EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08T00:00:00Z via fclr_volfwd_execute_driver (deps preflight -> backfill remainder -> frontier daily+funding complete -> premium 0-flagged over 425 cells -> driver --build-prereg EXECUTE -> stage eval -> run eval -> driver recompute_pins -> stage+run recompute all_checks_match=true -> audit+trigger+frontier+handoff). No December or January outcome computed or read before the EXECUTE prereg freeze. Do not re-score consumed windows; do not re-freeze or hand-edit the look-3 sidecar; do not evaluate a truncated December block. After EXECUTE look 2, item 20 (PREP-advance-39) is mandatory: exactly ONE new source-backed driver-kind check beyond the then-current baseline or record-evidenced downloads, in a fresh session_<UTC>/. Gate PASS.",
   "generated": "2026-12-12T08:24:46Z",
-  "last_checked": "2026-12-19T10:18:00Z",
+  "last_checked": "2026-12-19T13:05:33Z",
   "last_refresh": {
    "changes": [
     "rank-0 experiment_frontier.json blockers/latest_heavy_session/next_unfinished_task re-synced from stale advance-35/234500Z/57-20 or advance-36/021449Z/57-21 to advance-37/item 18 / session_20261219T051911Z / 58-21",
@@ -297,9 +315,10 @@
     "2026-12-19T10:18:00Z refresh: corrected the stale handoff log/header/frontier timestamp chain (log 10:04:24Z, header 10:12:42Z, frontier 08:05:49Z) to 10:18:00Z; re-synced rank-0 frontier_sync/last_refresh/last_checked.",
     "2026-12-19T10:18:00Z refresh: recorded item 19 route as driver-kind CHOSEN (staging-kind not recommended) and the proposed check look3_execute_driver_frontier_sha_binding_refuses_at_gate, to be verified absent from session_20261219T051911Z scripts and both gate baseline frozensets (58-21) before use.",
     "2026-12-19T10:18:00Z refresh: retained session_20261218T111100Z only as the prior manifest for quarantined session_20261218T120000Z (explicit quarantine, NEVER a template; not deleted to avoid orphaning that reference).",
-    "2026-12-19T10:18:00Z refresh: gate re-verified PASS (heavy_session=session_20261219T051911Z, session_ok=true, root=499/500); helper tests 18/18; fclr_campaign_gate.py --arm all 19/19."
-   ],
-   "kind": "handoff refresh 2026-12-19T10:18:00Z (announcing only, NO new heavy session): stale handoff log/header/frontier timestamps corrected and re-synced to 10:18:00Z; item 19 route recorded as driver-kind CHOSEN with proposed check look3_execute_driver_frontier_sha_binding_refuses_at_gate; session_20261218T111100Z explicitly quarantined and retained only as the prior manifest for quarantined session_20261218T120000Z; gate PASS, helper 18/18, campaign gate 19/19. This refresh is NOT item 19 and is exempt from the anti-churn gate only before the baseline-grandfather expiry 2026-12-19T12:00:00Z; after it a still-051911Z latest fails closed.",
+    "2026-12-19T10:18:00Z refresh: gate re-verified PASS (heavy_session=session_20261219T051911Z, session_ok=true, root=499/500); helper tests 18/18; fclr_campaign_gate.py --arm all 19/19.",
+    "2026-12-19T13:05:33Z refresh: rank-0 frontier_sync/last_refresh/last_checked/re-refreshed re-synced from stale advance-37/session_20261219T051911Z/58-21/item-18 to advance-38/session_20261219T115933Z/59-21/item-19 LANDED (driver-kind look3_execute_driver_frontier_sha_binding_refuses_at_gate); next heavy action = EXECUTE forward look 2 on/after 2027-01-08T00:00:00Z; item 20 (PREP-advance-39) mandatory after EXECUTE look 2; AGENT_HANDOFF.md REFRESH_UTC re-stamped to 2026-12-19T13:05:33Z."
+    ],
+   "kind": "handoff refresh 2026-12-19T13:05:33Z (re-sync, NO new heavy session): rank-0 experiment_frontier.json frontier_sync/last_refresh/last_checked/re-refreshed stamped to 2026-12-19T13:05:33Z and re-synced to advance-38/item 19 LANDED in session_20261219T115933Z/59-21 (driver-kind look3_execute_driver_frontier_sha_binding_refuses_at_gate; driver 59/59, staging 21/21, audit 20/20 all_checks_match=true; new_deliverable_checks_passed=true; prep_verdict PREP_ADVANCE38_COMPLETE_NO_OUTCOME_COMPUTED; trigger FORWARD_LOOK2_PREP_ADVANCE38_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 fired; trigger_fired=true; checked_utc 2026-12-19T12:04:56Z). Anti-churn baseline ratcheted to session_20261219T115933Z/59-21. Next heavy action = EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08T00:00:00Z via fclr_volfwd_execute_driver; phase grandfather VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z still in PREP window (effective UTC 20261219T130533Z <= 20270108T000000Z), so EXECUTE must not be attempted before 2027-01-08. This refresh is NOT item 19 or item 20 and is exempt from the anti-churn gate only before it is superseded by a real session_<UTC>/ carrying a new deliverable or record-evidenced downloads. Gate PASS, helper 18/18, campaign gate 19/19, root 499/500.",
    "new_heavy_session": false,
    "prior_refresh": {
     "utc": "2026-12-19T10:12:42Z",
@@ -359,7 +378,7 @@
   ],
   "program_status": "ACTIVE",
   "rank": 0,
-  "refreshed": "2026-12-19T12:55:13Z",
+  "refreshed": "2026-12-19T13:05:33Z",
   "resume_triggers": [],
   "session_triage": {
    "handoff_only_refresh_rule": "a handoff/status/probe refresh without a new session_<UTC>/ carrying a new deliverable or record-evidenced downloads is NOT an advance; it may not be presented as completing the 2026-12-19T12:00:00Z deadline. Before that time an announcing refresh is exempt from the anti-churn gate but still never counts as item 19.",
