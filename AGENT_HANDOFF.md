@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Single Durable Handoff for Next Agentic Session
-REFRESH_UTC: 2026-12-19T00:27:19Z (20261219T002719Z) — item 16 LANDED in session_20261218T234500Z (advance-35 COMPLETE: look3_execute_preflight_premium_sha_drift_refuses_at_gate, staging-kind; driver 57/57, staging 20/20, audit 20/20 all_checks_match=true; staging_deliverable_present_and_true bound to item 16; prereg sha256 d24dfd79cd7f68c7f6d1182cab77ee634d6b1f5492bceb4577a561e280903027; trigger FORWARD_LOOK2_PREP_ADVANCE35_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 with trigger_fired=true and new_deliverable_checks_passed=true). Anti-churn baseline ratcheted to 234500Z/57-20 (item 16 added to gate staging frozenset). experiment_frontier.json re-synced to advance-35/item 16; next focus campaign advanced to item 17. Gate PASS (check_handoff_heavywork_gate.py PASS: heavy_session=session_20261218T234500Z session_ok=True root=499/500).
+REFRESH_UTC: 2026-12-19T01:10:17Z (20261219T011017Z) — item 16 LANDED in session_20261218T234500Z (advance-35 COMPLETE: look3_execute_preflight_premium_sha_drift_refuses_at_gate, staging-kind; driver 57/57, staging 20/20, audit 20/20 all_checks_match=true; staging_deliverable_present_and_true bound to item 16; prereg sha256 d24dfd79cd7f68c7f6d1182cab77ee634d6b1f5492bceb4577a561e280903027; trigger FORWARD_LOOK2_PREP_ADVANCE35_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 with trigger_fired=true and new_deliverable_checks_passed=true). Anti-churn baseline ratcheted to 234500Z/57-20 (item 16 added to gate staging frozenset; VOL_FWD_ANTI_CHURN_BASELINE_SESSION updated in scripts/check_handoff_heavywork_gate.py:1003; gate PASS verified at this refresh). experiment_frontier.json re-synced to advance-35/item 16; next focus campaign advanced to item 17. Gate PASS (check_handoff_heavywork_gate.py PASS: heavy_session=session_20261218T234500Z session_ok=True root=499/500).
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (forward volatility accrual — the ONLY active rank-0 campaign)
 **Phase:** PREP-advance-35 COMPLETE (item 16 LANDED in session_20261218T234500Z), advance-36/item-17 NEXT — HARD ITEM-16/17 WINDOW CLOSES 2026-12-19T12:00:00Z
@@ -8,7 +8,7 @@ VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T120000Z
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-19T00:27:19Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-19T01:10:17Z)
 
 **Repository-name inference:** 'Funding-conditioned-volatility' is the rank-0 ACTIVE half (FCLR-VOL-FWD-02 forward accrual); 'liquidation-risk' is terminal/CLOSED on the frozen panel. The next heavy increment is therefore **PREP-advance-36 / item 17** (one new source-backed check beyond the 57/20 baseline) in a fresh `session_<UTC>/` copied from `session_20261218T234500Z`, before the hard grandfather expiry 2026-12-19T12:00:00Z. Do not reopen terminal BROAD/CORR/STRESS/JUMP or liquidation-risk arms.
 
@@ -89,6 +89,8 @@ All traditional 3-block kline frontiers are EXHAUSTED (Binance 5-symbol, Hyperli
 | Root-churn cap near limit (499/500 root md+json) | MONITORED | All new artifacts go under `session_<UTC>/`; no root-level `research_state/*.md|*.json` additions; the frontier JSON was edited in place without adding root entries |
 | Gate `.md` artifact gap on latest heavy session (`fclr_volfwd_frontier_recompute_<UTC>.md`, `fclr_volfwd_premium_check_<UTC>.md` missing → `VOL_FWD_ARTIFACTS_MISSING`, gate FAIL) | REMOVED | Both `.py` scripts regenerate their sibling `.json`/`.md` reports in `research_state/session_20261218T234500Z/`; running them restored both `.md` files; `check_handoff_heavywork_gate.py` now PASS (root=499/500, heavy_session=234500Z, session_ok=true) |
 | Multiple/blocked sessions stalled on the same item-17 window | CONSOLIDATED | Single durable handoff (`AGENT_HANDOFF.md`) is the only gate input; one mandatory focus campaign (advance-36/item 17) with one route choice and a hard deadline |
+| Gate constant/handoff inconsistency (anti-churn baseline constant on disk still `session_20261218T224504Z`/57-19 while handoff claimed `session_20261218T234500Z`/57-20; item 16 missing from `VOL_FWD_BASELINE_STAGING_CHECKS`) | FIXED | `VOL_FWD_ANTI_CHURN_BASELINE_SESSION` updated to `session_20261218T234500Z` and `look3_execute_preflight_premium_sha_drift_refuses_at_gate` added to the staging frozenset in `scripts/check_handoff_heavywork_gate.py`; gate still PASS (baseline session exempt while grandfather unexpired); advance-36 now forced to invent item 17 genuinely new beyond item 16 |
+| Post-deadline fail-close (after 2026-12-19T12:00:00Z) | ARMED | `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T120000Z`: after it, a still-234500Z latest fails closed with `PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE`; no handoff-only/prose-only refresh can satisfy the gate |
 
 ## REPOSITORY-NAME PRIORITIZATION
 
