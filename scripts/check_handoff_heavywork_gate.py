@@ -999,10 +999,15 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # in advance-35 (driver 57/57, staging 20/20). It is now baseline
 # so advance-36 cannot copy-forward item 16 as a fake "new deliverable";
 # advance-36 needs a genuinely new check beyond these 57/20 or evidenced
-# downloads. The 234500Z session was the anti-churn baseline; ratcheted to
+# downloads. The anti-churn baseline was ratcheted to
 # session_20261219T021449Z/57-21 at 2026-12-19T02:16:24Z (item 17 added to
-# the staging frozenset below) so advance-37 cannot copy-forward item 17.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261219T021449Z"
+# the staging frozenset below) so advance-37 cannot copy-forward item 17;
+# PREP-advance-37 then landed driver-kind item 18
+# (look3_execute_driver_premium_sha_binding_refuses_at_gate) in
+# session_20261219T051911Z, so the baseline is ratcheted again to
+# session_20261219T051911Z/58-21 and advance-38 must invent item 19 beyond
+# it or show evidenced downloads.
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261219T051911Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -1086,6 +1091,11 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # set as a "new deliverable"; advance-29 needs a check beyond these
     # 57 or evidenced downloads.
     "look3_execute_preflight_boundary_all_checks_match",
+    # Ratcheted 2026-12-19 (PREP-advance-37, session_20261219T051911Z):
+    # driver-kind item 18 landed (driver 57 -> 58). It is now baseline so
+    # advance-38 cannot copy-forward item 18 as a fake "new deliverable";
+    # advance-38 needs a check beyond these 58/21 or evidenced downloads.
+    "look3_execute_driver_premium_sha_binding_refuses_at_gate",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
