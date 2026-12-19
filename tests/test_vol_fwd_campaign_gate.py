@@ -793,14 +793,14 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             new_tested_deliverable="look2 execute staging full-pipeline e2e",
             new_deliverable_checks_passed=True)
 
-    def test_vol_fwd_baseline_ratcheted_to_advance34(self):
-        # 2026-12-18 ratchet: the anti-churn baseline is advance-34, so
-        # advance-35 cannot rebound advance-34's full 57/19 set as a new
-        # deliverable. Items 8 through 15 are baseline, not fresh checks.
+    def test_vol_fwd_baseline_ratcheted_to_advance36(self):
+        # 2026-12-19 ratchet: the anti-churn baseline is advance-36, so
+        # advance-37 cannot rebound advance-36's full 57/21 set as a new
+        # deliverable. Items 8 through 17 are baseline, not fresh checks.
         self.assertEqual(gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION,
-                         "session_20261218T224504Z")
+                         "session_20261219T021449Z")
         self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 57)
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 19)
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 21)
         for name in (
             "look3_execute_preflight_boundary_all_checks_match",
             "look3_execute_staging_boundary_all_checks_match",
@@ -809,10 +809,9 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             "look3_execute_preflight_incomplete_frontier_refuses_at_gate",
             "look3_execute_preflight_missing_premium_cells_flags_at_gate",
             "look3_execute_preflight_funding_readiness_refuses_at_gate",
-            "look3_execute_end_to_end_rehearsal_all_checks_match",
-            "execute_look2_end_to_end_rehearsal_all_checks_match",
-            "embargo_exact_7d_enforced",
-            "train_only_standardization_smearing_reproduces",
+            "look3_execute_preflight_budget_exhaustion_refuses_at_gate",
+            "look3_execute_preflight_premium_sha_drift_refuses_at_gate",
+            "look3_execute_preflight_frontier_sha_drift_refuses_at_gate",
         ):
             self.assertIn(name, gate.VOL_FWD_BASELINE_DRIVER_CHECKS
                           | gate.VOL_FWD_BASELINE_STAGING_CHECKS)

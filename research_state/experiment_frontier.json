@@ -315,13 +315,13 @@
   ],
   "program_status": "ACTIVE",
   "rank": 0,
-   "refreshed": "2026-12-19T03:11:55Z",
+   "refreshed": "2026-12-19T03:19:54Z",
   "resume_triggers": [],
   "session_triage": {
    "handoff_only_refresh_rule": "a handoff/status/probe refresh without a new session_<UTC>/ carrying a new deliverable or record-evidenced downloads is NOT an advance; it may not be presented as completing the 2026-12-19T00:00:00Z deadline",
    "incomplete_superseded": "session_20261217T083221Z and session_20261218T111100Z (no prereg/trigger/audit; 111100Z is only a prior backfill manifest for quarantined 120000Z; neither is a template)",
-   "latest_valid_template": "session_20261218T234500Z (advance-35, latest)",
-   "older_advance": "session_20261218T164055Z (advance-30, superseded); session_20261218T055600Z (advance-28, superseded); session_20261217T230558Z (advance-27, superseded); session_20261217T181607Z (advance-26, superseded); session_20261217T071500Z (older advance)",
+   "latest_valid_template": "session_20261219T021449Z (advance-36, latest/template; item 17 LANDED)",
+   "older_advance": "session_20261218T234500Z (advance-35, superseded); session_20261218T164055Z (advance-30, superseded); session_20261218T055600Z (advance-28, superseded); session_20261217T230558Z (advance-27, superseded); session_20261217T181607Z (advance-26, superseded); session_20261217T071500Z (older advance)",
    "prior_valid_template": "session_20261218T174306Z (advance-31, superseded as latest)",
    "rule": "do not select incomplete/older/non-latest sessions as latest or helper template"
   },
