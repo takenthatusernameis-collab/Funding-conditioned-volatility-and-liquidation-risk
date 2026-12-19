@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Single Durable Handoff for Next Agentic Session
-REFRESH_UTC: 2026-12-19T00:13:07Z (20261219T001307Z) — item 16 LANDED in session_20261218T234500Z (advance-35 COMPLETE: look3_execute_preflight_premium_sha_drift_refuses_at_gate, staging-kind; driver 57/57, staging 20/20, audit 20/20 all_checks_match=true; staging_deliverable_present_and_true bound to item 16; prereg sha256 d24dfd79cd7f68c7f6d1182cab77ee634d6b1f5492bceb4577a561e280903027; trigger FORWARD_LOOK2_PREP_ADVANCE35_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 with trigger_fired=true and new_deliverable_checks_passed=true). Anti-churn baseline ratcheted to 234500Z/57-20 (item 16 added to gate staging frozenset). experiment_frontier.json re-synced to advance-35/item 16; next focus campaign advanced to item 17. Gate PASS.
+REFRESH_UTC: 2026-12-19T00:15:24Z (20261219T001524Z) — item 16 LANDED in session_20261218T234500Z (advance-35 COMPLETE: look3_execute_preflight_premium_sha_drift_refuses_at_gate, staging-kind; driver 57/57, staging 20/20, audit 20/20 all_checks_match=true; staging_deliverable_present_and_true bound to item 16; prereg sha256 d24dfd79cd7f68c7f6d1182cab77ee634d6b1f5492bceb4577a561e280903027; trigger FORWARD_LOOK2_PREP_ADVANCE35_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 with trigger_fired=true and new_deliverable_checks_passed=true). Anti-churn baseline ratcheted to 234500Z/57-20 (item 16 added to gate staging frozenset). experiment_frontier.json re-synced to advance-35/item 16; next focus campaign advanced to item 17. Gate PASS.
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (forward volatility accrual — the ONLY active rank-0 campaign)
 **Phase:** PREP-advance-35 COMPLETE (item 16 LANDED in session_20261218T234500Z), advance-36/item-17 NEXT — HARD ITEM-16/17 WINDOW CLOSES 2026-12-19T12:00:00Z
@@ -8,7 +8,7 @@ VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T120000Z
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-19T00:13:07Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-19T00:15:24Z)
 
 **Next mandatory action:** PREP-advance-35 is COMPLETE — `session_20261218T234500Z` landed exactly one new source-backed staging-kind check, `look3_execute_preflight_premium_sha_drift_refuses_at_gate` (item 16), driver 57/57, staging 20/20, audit 20/20 `all_checks_match=true` with `staging_deliverable_present_and_true` bound to item 16, prereg sha256 `d24dfd79cd7f68c7f6d1182cab77ee634d6b1f5492bceb4577a561e280903027`, trigger fired `FORWARD_LOOK2_PREP_ADVANCE35_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108` with `trigger_fired=true` and `new_deliverable_checks_passed=true`. The anti-churn baseline is ratcheted to `session_20261218T234500Z` / 57 driver / 20 staging, and the gate constants were updated with item 16. The next mandatory action is **PREP-advance-36 / item 17** (one new source-backed check beyond the 57/20 baseline, never a redo) from template `session_20261218T234500Z`.
 
