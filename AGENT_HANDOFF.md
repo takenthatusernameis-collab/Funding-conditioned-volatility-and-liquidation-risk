@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Single Durable Handoff for Next Agentic Work Session
-REFRESH_UTC: 2026-12-19T17:06:27Z (20261219T170627Z). Root=499/500, heavy_session=session_20261219T161500Z, session_ok=true, vol_fwd pass=true. Gate re-verified green at this refresh; no new heavy session landed since 17:03:36Z.
+REFRESH_UTC: 2026-12-19T17:43:13Z (20261219T174313Z). Root=499/500, heavy_session=session_20261219T161500Z, session_ok=true, vol_fwd pass=true. Gate re-verified green at this refresh; next_campaign_status.py syntax error (line 998 un-indented else) removed and script now runs; no new heavy session landed since 161500Z.
 
 ## Repository-name prioritization (rank-0 ACTIVE vs terminal/CLOSED)
 

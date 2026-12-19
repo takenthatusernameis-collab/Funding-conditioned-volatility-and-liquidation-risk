@@ -995,7 +995,7 @@ def joint_stress_campaign_status(rs: Path | None = None) -> dict:
             for d in rs.glob("session_*")
             if d.is_dir()
         )
-else:
+    else:
         executed = any(rs.glob("session_*/fclr_jointtail01_eval_*.json"))
     active = bool(
         campaign_id
