@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Single Durable Handoff for Next Agentic Work Session
-REFRESH_UTC: 2026-12-19T14:12:00Z (20261219T141200Z). Root=499/500, heavy_session=session_20261219T115933Z, session_ok=true, vol_fwd pass=true.
+REFRESH_UTC: 2026-12-19T14:55:29Z (20261219T145529Z). Root=499/500, heavy_session=session_20261219T115933Z, session_ok=true, vol_fwd pass=true.
 
 ## Repository-name prioritization (rank-0 ACTIVE vs terminal/CLOSED)
 
@@ -77,7 +77,7 @@ Exactly ONE new source-backed driver-kind check beyond the then-current baseline
 | Root-churn cap near limit (499/500 root md+json) | MONITORED | All new artifacts go under `session_<UTC>/`; no root-level `research_state/*.md|*.json` additions |
 | 19-day idle window between PREP-advance-38/item 19 (landed 2026-12-19T12:04:56Z) and the 2027-01-08T00:00:00Z EXECUTE gate | REMOVED | PREP-advance-39/item 20 is mandatory NOW so heavy work continues; EXECUTE remains time-gated to 2027-01-08T00:00:00Z and must not be attempted early; no idle exit between item 19, item 20, EXECUTE look 2, and item 21 |
 | Timestamp-chain inconsistency (AGENT_HANDOFF.md REFRESH_UTC 2026-12-19T14:12:00Z vs experiment_frontier.json timestamps 2026-12-19T14:01:05Z) | REMOVED | Re-sync experiment_frontier.json refreshed/last_checked/last_refresh.utc/frontier_sync to 2026-12-19T14:12:00Z; single coherent timestamp chain across handoff + frontier |
-| Item-20 candidate ambiguity (candidate look3_execute_driver_every_prior_prep_chain_link_bound dry-run validated but absence from both gate baseline frozensets not yet confirmed) | OPEN_VERIFY | Verify candidate absent from session_20261219T115933Z scripts and both gate baseline frozensets before real run; substitute only if absence test fails |
+| Item-20 candidate ambiguity (candidate look3_execute_driver_every_prior_prep_chain_link_bound dry-run validated; absence confirmed: not in session_20261219T115933Z scripts, not in VOL_FWD_BASELINE_DRIVER_CHECKS or VOL_FWD_BASELINE_STAGING_CHECKS in scripts/check_handoff_heavywork_gate.py) | REMOVED | Absence test passed 2026-12-19T14:55:29Z; candidate is safe to land as advance-39 item 20 without substitution. |
 
 ## NEXT FOCUS CAMPAIGN (MANDATORY, NO IDLE EXIT)
 
