@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Single Durable Handoff for Next Agentic Work Session
-REFRESH_UTC: 2026-12-19T19:49:31Z (20261219T194931Z). Root=499/500, heavy_session=session_20261219T175500Z, session_ok=true, vol_fwd pass=true. Gate re-verified green at this refresh; no new heavy session landed since 175500Z.
+REFRESH_UTC: 2026-12-19T19:51:46Z (20261219T195146Z). Root=499/500, heavy_session=session_20261219T175500Z, session_ok=true, vol_fwd pass=true. Gate re-verified green at this refresh; no new heavy session landed since 175500Z.
 
 ## Repository-name prioritization (rank-0 ACTIVE vs terminal/CLOSED)
 
@@ -38,7 +38,7 @@ The repository name `Funding-conditioned-volatility-and-liquidation-risk` has tw
 
 - No December or January outcome may be computed or read before the EXECUTE prereg freeze. Do not re-score consumed windows. Do not evaluate a truncated December panel.
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-19T19:49:31Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-19T19:51:46Z)
 
 **BOTTOM LINE (read first):** PREP-advance-41/item 22 is COMPLETE (session_20261219T175500Z, 62-21, new check `prep_prereg_phase_status_and_freeze_boundary_enforced`, prereg sha 27cfaf35..., audit 20/20, gate PASS under ratcheted 161500Z/61-21 baseline before ratchet). The next mandatory heavy action is **PREP-advance-42/item 23 in ONE fresh session NOW, before the 2027-01-08 EXECUTE gate — do not idle**. Route 1 driver-kind CHOSEN: invent ONE genuinely NEW source-backed driver-kind check absent from the 175500Z/62-21 baseline and from both gate baseline frozensets (`VOL_FWD_BASELINE_DRIVER_CHECKS`/`VOL_FWD_BASELINE_STAGING_CHECKS` in `scripts/check_handoff_heavywork_gate.py`). Do NOT re-land item 22 (it is baseline) or items 1-22. After item 23 lands, run **EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08T00:00:00Z**, then **PREP-advance-43/item 24 immediately after EXECUTE**, then **look-3 EXECUTE on/after 2027-02-08T00:00:00Z** binding the frozen sidecar. No idle exit.
 
