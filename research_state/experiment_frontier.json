@@ -263,25 +263,25 @@
    "prep_advance37_audit": "fclr_volfwd_evidence_audit_20261219T051911Z.py --self-test: 20/20 all_checks_match=true; trigger_check_20261219T051911Z.json names look3_execute_driver_premium_sha_binding_refuses_at_gate with new_deliverable_checks_passed=true",
    "prep_advance37_prereg_sha256": "afbdbe21b7ab11865d436cf988eef4172717a254ee342e30de7e1e4f6ec918ef"
   },
-  "frontier_sync": "2026-12-19T05:28:12Z rank-0 frontier synced to AGENT_HANDOFF.md refresh: advance-37/item 18 look3_execute_driver_premium_sha_binding_refuses_at_gate LANDED in session_20261219T051911Z (driver-kind; driver 58/58, staging 21/21, audit 20/20 all_checks_match=true; prereg sha256 afbdbe21b7ab11865d436cf988eef4172717a254ee342e30de7e1e4f6ec918ef; trigger FORWARD_LOOK2_PREP_ADVANCE37_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 with new_tested_deliverable=look3_execute_driver_premium_sha_binding_refuses_at_gate and new_deliverable_checks_passed=true; backfill 990 sha-verified / 320 HEAD-probed remainder / 0 downloaded; frontier incomplete 105 unpublished symbol-days + 5 funding-monthly missing; premium 320 checked / 0 flagged / 0 missing); anti-churn baseline ratcheted to session_20261219T051911Z/58-21 (gate constants updated with item 18); next focus PREP-advance-38/item 19 before 2026-12-19T12:00:00Z (VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T120000Z); gate PASS; no handoff-only refresh.",
+  "frontier_sync": "2026-12-19T08:05:49Z rank-0 frontier refreshed to AGENT_HANDOFF.md: advance-37/item 18 look3_execute_driver_premium_sha_binding_refuses_at_gate LANDED in session_20261219T051911Z (driver-kind; driver 58/58, staging 21/21, audit 20/20 all_checks_match=true; prereg sha256 afbdbe21b7ab11865d436cf988eef4172717a254ee342e30de7e1e4f6ec918ef; trigger FORWARD_LOOK2_PREP_ADVANCE37_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 with new_tested_deliverable=look3_execute_driver_premium_sha_binding_refuses_at_gate and new_deliverable_checks_passed=true; backfill 990 sha-verified / 320 HEAD-probed remainder / 0 downloaded; frontier incomplete 105 unpublished symbol-days + 5 funding-monthly missing; premium 320 checked / 0 flagged / 0 missing); anti-churn baseline ratcheted to session_20261219T051911Z/58-21; next focus PREP-advance-38/item 19 before 2026-12-19T12:00:00Z (VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T120000Z); gate PASS; no handoff-only refresh.",
   "generated": "2026-12-12T08:24:46Z",
-  "last_checked": "2026-12-19T06:05:00Z",
+  "last_checked": "2026-12-19T08:05:49Z",
   "last_refresh": {
    "changes": [
     "rank-0 experiment_frontier.json blockers/latest_heavy_session/next_unfinished_task re-synced from stale advance-35/234500Z/57-20 or advance-36/021449Z/57-21 to advance-37/item 18 / session_20261219T051911Z / 58-21",
     "added evidence.prep_advance37_* (session, driver, staging check, frontier, premium, audit, prereg sha256) and a prep_advance37_item18 phase entry",
     "corrected evidence.grandfather_expiry to 2026-12-19T12:00:00Z and added phase_grandfather_expiry 2027-01-08T00:00:00Z",
     "updated session_triage.handoff_only_refresh_rule to the 2026-12-19T12:00:00Z baseline-grandfather deadline",
-    "AGENT_HANDOFF.md REFRESH_UTC/INITIAL TASK MESSAGE re-stamped to 2026-12-19T06:05:00Z; lower-section anchors and triage/key files re-pointed; mandatory next focus advanced to PREP-advance-38/item 19",
+    "AGENT_HANDOFF.md REFRESH_UTC/INITIAL TASK MESSAGE re-stamped to 2026-12-19T08:05:49Z; lower-section anchors and triage/key files re-pointed; mandatory next focus advanced to PREP-advance-38/item 19",
     "gate re-verified PASS (heavy_session=session_20261219T051911Z, session_ok=true, root=499/500)"
    ],
-   "kind": "handoff refresh 2026-12-19T06:05:00Z (announcing only, NO new heavy session): item 18 remains LANDED in session_20261219T051911Z (advance-37 COMPLETE, driver 58/58, staging 21/21, audit 20/20 all_checks_match=true; prereg sha256 afbdbe21b7ab11865d436cf988eef4172717a254ee342e30de7e1e4f6ec918ef); anti-churn baseline remains 051911Z/58-21; next focus PREP-advance-38/item 19 before 2026-12-19T12:00:00Z; repository-name prioritization confirmed \u2014 VOL-FWD-02 Half-1 active vs terminal BROAD/CORR/STRESS/JUMP and liquidation-risk arms. This refresh is NOT item 19 and is exempt from the anti-churn gate only before the baseline-grandfather expiry.",
+   "kind": "handoff refresh 2026-12-19T08:05:49Z (announcing only, NO new heavy session): item 18 remains LANDED in session_20261219T051911Z (advance-37 COMPLETE, driver 58/58, staging 21/21, audit 20/20 all_checks_match=true; prereg sha256 afbdbe21b7ab11865d436cf988eef4172717a254ee342e30de7e1e4f6ec918ef); anti-churn baseline remains 051911Z/58-21; next focus PREP-advance-38/item 19 before 2026-12-19T12:00:00Z; repository-name prioritization confirmed \u2014 VOL-FWD-02 Half-1 active vs terminal BROAD/CORR/STRESS/JUMP and liquidation-risk arms. This refresh is NOT item 19 and is exempt from the anti-churn gate only before the baseline-grandfather expiry.",
    "new_heavy_session": false,
    "prior_refresh": {
-    "summary": "2026-12-19T05:28:12Z announcing refresh: item 18 LANDED in session_20261219T051911Z (advance-37 COMPLETE, driver 58/58, staging 21/21, audit 20/20 all_checks_match=true; prereg sha256 afbdbe21b7ab11865d436cf988eef4172717a254ee342e30de7e1e4f6ec918ef); baseline 051911Z/58-21; next focus PREP-advance-38/item 19; gate PASS.",
-    "utc": "2026-12-19T05:28:12Z"
+    "summary": "2026-12-19T07:23:39Z announcing refresh: item 18 LANDED in session_20261219T051911Z; baseline 051911Z/58-21; next focus PREP-advance-38/item 19; gate PASS.",
+    "utc": "2026-12-19T07:23:39Z"
    },
-   "utc": "2026-12-19T06:05:00Z"
+   "utc": "2026-12-19T08:05:49Z"
   },
   "last_verdict": "LOOK_1_NOT_SUPPORTED",
   "latest_heavy_session": "session_20261219T051911Z",
