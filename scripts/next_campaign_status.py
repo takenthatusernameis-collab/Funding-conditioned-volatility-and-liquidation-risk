@@ -116,6 +116,34 @@ def read_json(p: Path):
         return None
 
 
+def _campaign_entry(prefix: str, rs: Path) -> dict | None:
+    """Return the frontier entry for the newest campaign with this task prefix.
+
+    Campaign-status helpers used to read rank 0 unconditionally. Once a newer
+    campaign was promoted to rank 0, closed campaigns (liquidation contagion,
+    joint stress/tail, signal existence, GAP-TRACKA-03) reported the rank-0
+    campaign id and PREP_ACTIVE status instead of their own COMPLETED_VALIDATED
+    entry, inviting a reopening of terminal work. Resolve by task prefix; prefer
+    rank 0 when it matches, otherwise the newest generated entry.
+    """
+    frontier = read_json(rs / "experiment_frontier.json")
+    if not isinstance(frontier, list):
+        return None
+    matching = [
+        e for e in frontier
+        if str(e.get("task") or "").startswith(prefix)
+    ]
+    if not matching:
+        return None
+    rank0 = next((e for e in frontier if e.get("rank") == 0), None)
+    if rank0 is not None and str(rank0.get("task") or "").startswith(prefix):
+        return rank0
+    return max(
+        matching,
+        key=lambda e: str(e.get("generated") or e.get("last_checked") or ""),
+    )
+
+
 def _tokens(s: str) -> set[str]:
     return {t for t in re.split(r"[^A-Za-z0-9]+", s.upper()) if t}
 
@@ -825,22 +853,19 @@ def contagion_campaign_status(rs: Path | None = None,
                               panel: Path | None = None) -> dict:
     """Report the active cross-coin liquidation-contagion campaign.
 
-    Reads the rank-0 experiment_frontier.json entry and the frozen liquidation
-    panel. Returns ``active_heavy_work=True`` only when rank-0 is the contagion
-    campaign, its program is ACTIVE/READY_EXECUTE, and no post-start session has
-    yet emitted the contagion evaluation artifact. This keeps the status tool
-    honest: the 3-block kline exhaustion does NOT cover the event-panel domain, so
-    a future session must not close the campaign on kline exhaustion.
+    Reads the experiment_frontier.json entry for this campaign and the frozen
+    liquidation panel. Returns ``active_heavy_work=True`` only when the campaign
+    entry is ACTIVE/READY_EXECUTE and no post-start session has yet emitted the
+    contagion evaluation artifact. This keeps the status tool honest: the
+    3-block kline exhaustion does NOT cover the event-panel domain, so a future
+    session must not close the campaign on kline exhaustion.
     """
     rs = rs or RS
     panel = panel or CONTAGION_PANEL
-    frontier = read_json(rs / "experiment_frontier.json")
-    rank0 = None
-    if isinstance(frontier, list):
-        rank0 = next((e for e in frontier if e.get("rank") == 0), None)
-    campaign_id = (rank0 or {}).get("task")
-    status = (rank0 or {}).get("status")
-    program_status = (rank0 or {}).get("program_status")
+    entry = _campaign_entry(CONTAGION_CAMPAIGN_PREFIX, rs)
+    campaign_id = (entry or {}).get("task")
+    status = (entry or {}).get("status")
+    program_status = (entry or {}).get("program_status")
     panel_present = panel.is_file()
     # FCLR-LIQ-CONTAGION-001 non-avoidance: only a session created AFTER the
     # campaign start (the UTC embedded in the rank-0 task id) counts as having
@@ -947,22 +972,18 @@ JOINT_STRESS_CAMPAIGN_PREFIX = "FCLR-JOINT-STRESS-REGIME-"
 def joint_stress_campaign_status(rs: Path | None = None) -> dict:
     """Report the active joint vol AND liquidation stress-regime campaign.
 
-    Reads the rank-0 experiment_frontier.json entry and the session tree.
-    Returns ``active_heavy_work=True`` only when rank-0 is the joint-stress
-    campaign, its program is ACTIVE/READY_EXECUTE, and no post-start session has
-    yet emitted the joint-stress evaluation artifact. This keeps the status tool
-    honest: the single-half frontier exhaustion does NOT cover the joint
-    estimand, so a future session must not close the program on single-half
-    exhaustion.
+    Reads the experiment_frontier.json entry for this campaign and the session tree.
+    Returns ``active_heavy_work=True`` only when the campaign entry is
+    ACTIVE/READY_EXECUTE and no post-start session has yet emitted the
+    joint-stress evaluation artifact. This keeps the status tool honest: the
+    single-half frontier exhaustion does NOT cover the joint estimand, so a
+    future session must not close the program on single-half exhaustion.
     """
     rs = rs or RS
-    frontier = read_json(rs / "experiment_frontier.json")
-    rank0 = None
-    if isinstance(frontier, list):
-        rank0 = next((e for e in frontier if e.get("rank") == 0), None)
-    campaign_id = (rank0 or {}).get("task")
-    status = (rank0 or {}).get("status")
-    program_status = (rank0 or {}).get("program_status")
+    entry = _campaign_entry(JOINT_STRESS_CAMPAIGN_PREFIX, rs)
+    campaign_id = (entry or {}).get("task")
+    status = (entry or {}).get("status")
+    program_status = (entry or {}).get("program_status")
     campaign_start = None
     m = re.search(r"(\d{8}T\d{6}Z)$", str(campaign_id or ""))
     if m:
@@ -974,11 +995,11 @@ def joint_stress_campaign_status(rs: Path | None = None) -> dict:
             for d in rs.glob("session_*")
             if d.is_dir()
         )
-    else:
-        executed = any(rs.glob("session_*/fclr_jointstress01_eval_*.json"))
+else:
+        executed = any(rs.glob("session_*/fclr_jointtail01_eval_*.json"))
     active = bool(
         campaign_id
-        and str(campaign_id).startswith(JOINT_STRESS_CAMPAIGN_PREFIX)
+        and str(campaign_id).startswith(JOINT_TAIL_DEP_CAMPAIGN_PREFIX)
         and program_status == "ACTIVE"
         and status in ("READY_EXECUTE", "ACTIVE")
         and not executed
@@ -998,18 +1019,15 @@ JOINT_TAIL_DEP_CAMPAIGN_PREFIX = "FCLR-JOINT-TAIL-DEPENDENCE-"
 def joint_tail_dep_campaign_status(rs: Path | None = None) -> dict:
     """Report the active joint upper-tail dependence campaign.
 
-    ``active_heavy_work`` is True only when rank-0 is the tail-dependence
-    campaign, its program is ACTIVE/READY_EXECUTE, and no post-start session
-    has emitted the tail-dependence evaluation artifact.
+    ``active_heavy_work`` is True only when the tail-dependence campaign entry
+    is ACTIVE/READY_EXECUTE and no post-start session has emitted the
+    tail-dependence evaluation artifact.
     """
     rs = rs or RS
-    frontier = read_json(rs / "experiment_frontier.json")
-    rank0 = None
-    if isinstance(frontier, list):
-        rank0 = next((e for e in frontier if e.get("rank") == 0), None)
-    campaign_id = (rank0 or {}).get("task")
-    status = (rank0 or {}).get("status")
-    program_status = (rank0 or {}).get("program_status")
+    entry = _campaign_entry(JOINT_TAIL_DEP_CAMPAIGN_PREFIX, rs)
+    campaign_id = (entry or {}).get("task")
+    status = (entry or {}).get("status")
+    program_status = (entry or {}).get("program_status")
     campaign_start = None
     m = re.search(r"(\d{8}T\d{6}Z)$", str(campaign_id or ""))
     if m:
