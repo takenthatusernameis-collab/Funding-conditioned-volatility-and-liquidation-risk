@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Single Durable Handoff for Next Agentic Session
-REFRESH_UTC: 2026-12-19T01:20:50Z (20261219T012050Z) — item 16 LANDED in session_20261218T234500Z (advance-35 COMPLETE: look3_execute_preflight_premium_sha_drift_refuses_at_gate, staging-kind; driver 57/57, staging 20/20, audit 20/20 all_checks_match=true; staging_deliverable_present_and_true bound to item 16; prereg sha256 d24dfd79cd7f68c7f6d1182cab77ee634d6b1f5492bceb4577a561e280903027; trigger FORWARD_LOOK2_PREP_ADVANCE35_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 with trigger_fired=true and new_deliverable_checks_passed=true). Anti-churn baseline ratcheted to 234500Z/57-20 (item 16 added to gate staging frozenset; VOL_FWD_ANTI_CHURN_BASELINE_SESSION updated in scripts/check_handoff_heavywork_gate.py:1003; gate PASS verified at this refresh). experiment_frontier.json re-synced to advance-35/item 16; next focus campaign advanced to item 17. Gate PASS (check_handoff_heavywork_gate.py PASS: heavy_session=session_20261218T234500Z session_ok=True root=499/500).
+REFRESH_UTC: 2026-12-19T01:22:56Z (20261219T012256Z) — item 16 LANDED in session_20261218T234500Z (advance-35 COMPLETE: look3_execute_preflight_premium_sha_drift_refuses_at_gate, staging-kind; driver 57/57, staging 20/20, audit 20/20 all_checks_match=true; staging_deliverable_present_and_true bound to item 16; prereg sha256 d24dfd79cd7f68c7f6d1182cab77ee634d6b1f5492bceb4577a561e280903027; trigger FORWARD_LOOK2_PREP_ADVANCE35_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 with trigger_fired=true and new_deliverable_checks_passed=true). Anti-churn baseline ratcheted to 234500Z/57-20 (item 16 added to gate staging frozenset; VOL_FWD_ANTI_CHURN_BASELINE_SESSION updated in scripts/check_handoff_heavywork_gate.py:1003; gate PASS verified at this refresh). experiment_frontier.json re-synced to advance-35/item 16; next focus campaign advanced to item 17. Gate PASS confirmed (check_handoff_heavywork_gate.py PASS: heavy_session=session_20261218T234500Z session_ok=True root=499/500).
 **Repository:** Funding-conditioned-volatility-and-liquidation-risk
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (forward volatility accrual — the ONLY active rank-0 campaign)
 **Phase:** PREP-advance-35 COMPLETE (item 16 LANDED in session_20261218T234500Z), advance-36/item-17 NEXT — HARD ITEM-16/17 WINDOW CLOSES 2026-12-19T12:00:00Z
@@ -8,7 +8,7 @@ VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T120000Z
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-19T01:20:50Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-19T01:22:56Z)
 
 **Repository-name inference:** 'Funding-conditioned-volatility' is the rank-0 ACTIVE half (FCLR-VOL-FWD-02 forward accrual); 'liquidation-risk' is terminal/CLOSED on the frozen panel. The next heavy increment is therefore **PREP-advance-36 / item 17** (one new source-backed check beyond the 57/20 baseline) in a fresh `session_<UTC>/` copied from `session_20261218T234500Z`, before the hard grandfather expiry 2026-12-19T12:00:00Z. Do not reopen terminal BROAD/CORR/STRESS/JUMP or liquidation-risk arms.
 
@@ -114,7 +114,7 @@ The repository name has two halves: **funding-conditioned volatility** and **liq
 | Hyperliquid extended (candles+funding+liq events) | No untouched contiguous region |
 | **FCLR-VOL-FWD-02 (rank-0)** | **ACTIVE — PREP-advance-35 COMPLETE (item 16 LANDED in session_20261218T234500Z), advance-36/item-17 NEXT, hard window closes 2026-12-19T12:00:00Z** |
 
-**Gate status:** `scripts/check_handoff_heavywork_gate.py` -> PASS expected once this handoff names latest session `session_20261218T234500Z`. Anti-churn baseline ratcheted to 234500Z/57-20 (gate constants updated with item 16); targeted ratchet test PASS. The `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20261219T120000Z` marker is present so the gate fails closed after the item-17 window if no new heavy session lands.
+**Gate status:** `scripts/check_handoff_heavywork_gate.py` -> PASS confirmed (latest session `session_20261218T234500Z` named; anti-churn baseline ratcheted to 234500Z/57-20; baseline grandfather 20261219T120000Z present so gate fails closed after the item-17 window if no new heavy session lands).
 **Latest valid template for advance-36:** `session_20261218T234500Z` (advance-35, item 16 LANDED, all_checks_match=true).
 
 ---
