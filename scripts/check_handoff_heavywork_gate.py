@@ -995,14 +995,14 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # with new_deliverable_checks_passed=true and present in the copied .py
 # source. Items 8 through 14 are now baseline, not fresh deliverables.
 # Ratcheted 2026-12-18 (PREP-advance-34, session_20261218T224504Z):
-# item 15 look3_execute_preflight_budget_exhaustion_refuses_at_gate landed
-# in advance-34 (driver 57/57, staging 18/18 -> 19/19). It is now baseline
-# so advance-35 cannot copy-forward item 15 as a fake "new deliverable";
-# advance-35 needs a genuinely new check beyond these 57/19 or evidenced
-# downloads. The 224504Z session was the anti-churn baseline; ratcheted to
-# session_20261218T234500Z/57-20 at 2026-12-19T01:10:17Z (item 16 added to
-# the staging frozenset below) so advance-36 cannot copy-forward item 16.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261218T234500Z"
+# item 16 look3_execute_preflight_premium_sha_drift_refuses_at_gate landed
+# in advance-35 (driver 57/57, staging 20/20). It is now baseline
+# so advance-36 cannot copy-forward item 16 as a fake "new deliverable";
+# advance-36 needs a genuinely new check beyond these 57/20 or evidenced
+# downloads. The 234500Z session was the anti-churn baseline; ratcheted to
+# session_20261219T021449Z/57-21 at 2026-12-19T02:16:24Z (item 17 added to
+# the staging frozenset below) so advance-37 cannot copy-forward item 17.
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261219T021449Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -1146,6 +1146,12 @@ VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     # deliverable"; advance-36 needs a genuinely new check beyond these 20
     # or evidenced downloads.
     "look3_execute_preflight_premium_sha_drift_refuses_at_gate",
+    # Ratcheted 2026-12-19 (PREP-advance-36, session_20261219T021449Z):
+    # this 1 check landed in advance-36 (staging 20 -> 21). Item 17 is now
+    # baseline so advance-37 cannot copy-forward item 17 as a fake "new
+    # deliverable"; advance-37 needs a genuinely new check beyond these 21
+    # or evidenced downloads.
+    "look3_execute_preflight_frontier_sha_drift_refuses_at_gate",
 })
 
 # FCLR-VOL-BROAD-01 hardening: the repository name leads with
