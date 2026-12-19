@@ -794,13 +794,13 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             new_deliverable_checks_passed=True)
 
     def test_vol_fwd_baseline_ratcheted_to_advance36(self):
-        # 2026-12-19 ratchet: the anti-churn baseline is advance-38
-        # (session_20261219T115933Z/59-21, items 8-19), so advance-39 cannot
-        # rebound item 19's check as a fresh deliverable; items 8 through 19
+        # 2026-12-19 ratchet: the anti-churn baseline is advance-40
+        # (session_20261219T161500Z/61-21, items 8-21), so advance-41 cannot
+        # rebound item 21's check as a fresh deliverable; items 8 through 21
         # are baseline, not fresh checks.
         self.assertEqual(gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION,
-                         "session_20261219T115933Z")
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 59)
+                         "session_20261219T161500Z")
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 61)
         self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 21)
         for name in (
             "look3_execute_preflight_boundary_all_checks_match",
@@ -813,6 +813,10 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             "look3_execute_preflight_budget_exhaustion_refuses_at_gate",
             "look3_execute_preflight_premium_sha_drift_refuses_at_gate",
             "look3_execute_preflight_frontier_sha_drift_refuses_at_gate",
+            "look3_execute_driver_premium_sha_binding_refuses_at_gate",
+            "look3_execute_driver_frontier_sha_binding_refuses_at_gate",
+            "look3_execute_driver_every_prior_prep_chain_link_bound",
+            "prep_newest_chain_link_bound_in_driver_and_audit",
         ):
             self.assertIn(name, gate.VOL_FWD_BASELINE_DRIVER_CHECKS
                           | gate.VOL_FWD_BASELINE_STAGING_CHECKS)

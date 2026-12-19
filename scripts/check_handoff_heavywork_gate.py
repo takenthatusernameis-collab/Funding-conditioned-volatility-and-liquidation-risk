@@ -1109,6 +1109,7 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # advance-40 cannot copy-forward item 20 as a fake "new deliverable";
     # advance-40 needs a genuinely new driver-kind check beyond these 60/21
     # or evidenced downloads.
+    "look3_execute_driver_every_prior_prep_chain_link_bound",
     # Ratcheted 2026-12-19 (PREP-advance-40, session_20261219T161500Z):
     # driver-kind item 21 landed (driver 60 -> 61). It is now baseline so
     # advance-41 cannot copy-forward item 21 as a fake "new deliverable";

@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Single Durable Handoff for Next Agentic Work Session
-REFRESH_UTC: 2026-12-19T16:07:00Z (20261219T160700Z). Root=499/500, heavy_session=session_20261219T161500Z, session_ok=true, vol_fwd pass=true.
+REFRESH_UTC: 2026-12-19T16:56:00Z (20261219T165600Z). Root=499/500, heavy_session=session_20261219T161500Z, session_ok=true, vol_fwd pass=true.
 
 ## Repository-name prioritization (rank-0 ACTIVE vs terminal/CLOSED)
 
@@ -36,9 +36,9 @@ The repository name `Funding-conditioned-volatility-and-liquidation-risk` has tw
 
 - No December or January outcome may be computed or read before the EXECUTE prereg freeze. Do not re-score consumed windows. Do not evaluate a truncated December panel.
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-19T16:07:00Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-19T16:56:00Z)
 
-**BOTTOM LINE (read first):** PREP-advance-40/item 21 is COMPLETE (session_20261219T161500Z, 61-21, new check `prep_newest_chain_link_bound_in_driver_and_audit`, prereg sha ed30baeb..., audit 20/20). The next mandatory heavy action is **PREP-advance-41/item 22 in ONE fresh session NOW, before the 2027-01-08 EXECUTE gate — do not idle**. Route 1 driver-kind CHOSEN: invent ONE genuinely NEW source-backed driver-kind check absent from the 161500Z/61-21 baseline and from both gate baseline frozensets. Do NOT re-land item 21 (it is baseline) or items 1-21. After item 22 lands, run **PREP-advance-42/item 23 immediately after it, still before the gate**, then **EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08T00:00:00Z**, then **PREP-advance-43/item 24 immediately after EXECUTE**, then **look-3 EXECUTE on/after 2027-02-08T00:00:00Z** binding the frozen sidecar. No idle exit.
+**BOTTOM LINE (read first):** PREP-advance-40/item 21 is COMPLETE (session_20261219T161500Z, 61-21, new check `prep_newest_chain_link_bound_in_driver_and_audit`, prereg sha ed30baeb..., audit 20/20, gate PASS under prior 150100Z/60-21 baseline before ratchet). The next mandatory heavy action is **PREP-advance-41/item 22 in ONE fresh session NOW, before the 2027-01-08 EXECUTE gate — do not idle**. Route 1 driver-kind CHOSEN: invent ONE genuinely NEW source-backed driver-kind check absent from the 161500Z/61-21 baseline and from both gate baseline frozensets (`VOL_FWD_BASELINE_DRIVER_CHECKS`/`VOL_FWD_BASELINE_STAGING_CHECKS` in `scripts/check_handoff_heavywork_gate.py`). Do NOT re-land item 21 (it is baseline) or items 1-21. After item 22 lands, run **PREP-advance-42/item 23 immediately after it, still before the gate**, then **EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08T00:00:00Z**, then **PREP-advance-43/item 24 immediately after EXECUTE**, then **look-3 EXECUTE on/after 2027-02-08T00:00:00Z** binding the frozen sidecar. No idle exit.
 
 **Phase A — PREP-advance-41 / item 22 (mandatory NOW, before the 2027-01-08 gate):**
 
