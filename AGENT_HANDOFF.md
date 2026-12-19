@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Single Durable Handoff for Next Agentic Work Session
-REFRESH_UTC: 2026-12-19T14:06:05Z (20261219T140605Z). Root=499/500, heavy_session=session_20261219T115933Z, session_ok=true, vol_fwd pass=true.
+REFRESH_UTC: 2026-12-19T14:12:00Z (20261219T141200Z). Root=499/500, heavy_session=session_20261219T115933Z, session_ok=true, vol_fwd pass=true.
 
 ## Repository-name prioritization (rank-0 ACTIVE vs terminal/CLOSED)
 
@@ -31,15 +31,15 @@ The repository name `Funding-conditioned-volatility-and-liquidation-risk` has tw
 
 - No December or January outcome may be computed or read before the EXECUTE prereg freeze. Do not re-score consumed windows. Do not evaluate a truncated December block.
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-19T13:54:14Z)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (2026-12-19T14:12:00Z)
 
-**BOTTOM LINE (read first):** PREP-advance-38/item 19 is COMPLETE (session_20261219T115933Z). The next mandatory heavy action is **PREP-advance-39/item 20 in ONE fresh session NOW**, before the 2027-01-08 EXECUTE gate. After item 20 lands, EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08T00:00:00Z. Then item 21 (PREP-advance-40), then look-3 EXECUTE on/after 2027-02-08T00:00:00Z. No idle exit.
+**BOTTOM LINE (read first):** PREP-advance-38/item 19 is COMPLETE (session_20261219T115933Z). The next mandatory heavy action is **PREP-advance-39/item 20 in ONE fresh session NOW**, before the 2027-01-08 EXECUTE gate. Route 1 driver-kind CHOSEN: candidate check `look3_execute_driver_every_prior_prep_chain_link_bound` (every `prior_prep_advance_N_prereg_sha256` link named by the copied driver's chain/`_advance_keys` is present and bound to its prior PREP prereg sha; a stale or dropped bound sha refuses cleanly). Verify the candidate is absent from the 115933Z scripts and both gate baseline frozensets before use; substitute any genuinely new source-backed driver-kind check only if the candidate fails that absence test. After item 20 lands, EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08T00:00:00Z. Then item 21 (PREP-advance-40), then look-3 EXECUTE on/after 2027-02-08T00:00:00Z. No idle exit.
 
 **Phase A — PREP-advance-39 / item 20 (mandatory NOW, before the 2027-01-08 gate):**
 
 Create one fresh `session_<UTC>/` copied from `session_20261219T115933Z` (anti-churn baseline 59-21). Deliver exactly ONE of:
 
-- **Route 1 (driver-kind, CHOSEN):** invent ONE new source-backed driver-kind check absent from gate baseline frozenset 59-21 (never a redo of items 1-19). Verify `<NEW_ITEM_20_CHECK>` is absent from the 115933Z scripts and both gate baseline frozensets before use. Land the check implementation in the copied driver `.py` before its self-test (the helper rewires audit references; it invents no rehearsal code). Extend driver self-test fixture tuples / E2E `_current_deliverable` if the rehearsal names the current deliverable. Run driver/staging/audit self-tests (driver 60/60, staging 21/21, audit 20/20). Build the PREP prereg. Run the adapted audit/trigger. Rewrite AGENT_HANDOFF.md LAST. Then pass `scripts/check_handoff_heavywork_gate.py`.
+- **Route 1 (driver-kind, CHOSEN):** land ONE new source-backed driver-kind check, candidate `look3_execute_driver_every_prior_prep_chain_link_bound` (driver-level EXECUTE prereg-chain integrity: every `prior_prep_advance_N_prereg_sha256` link named by the copied driver's chain/`_advance_keys` is present and bound to its prior PREP prereg sha, and a stale or dropped bound sha refuses cleanly). Never a redo of items 1-19. Verify the candidate is absent from the 115933Z scripts and both gate baseline frozensets before use; substitute any genuinely new source-backed driver-kind check only if the candidate fails that absence test. Land the check implementation in the copied driver `.py` before its self-test (the helper rewires audit references; it invents no rehearsal code). Extend driver self-test fixture tuples / E2E `_current_deliverable` if the rehearsal names the current deliverable. Run driver/staging/audit self-tests (driver 60/60, staging 21/21, audit 20/20). Build the PREP prereg. Run the adapted audit/trigger. Rewrite AGENT_HANDOFF.md LAST. Then pass `scripts/check_handoff_heavywork_gate.py`.
 - **Route 2 (downloads):** only if new December daily cells are published on Binance Vision (record-evidenced downloads with zip sha256+URL per record; `downloaded_verified>0`, every record evidenced). The unpublished tail (105 symbol-days + 5 funding months) was still 404 as of 2026-12-18T23:45:00Z, so this route is expected to fail anti-churn unless publication actually lands.
 
 Staging-kind (`--deliverable-staging-check`) is NOT recommended (items 8-19 already occupy staging-kind). If ever used, it must be a genuinely new staging check and counts swap to driver 59/59, staging 22/22.
@@ -47,7 +47,7 @@ Staging-kind (`--deliverable-staging-check`) is NOT recommended (items 8-19 alre
 **Execution command (dry-run first):**
 
 ```bash
-python3 scripts/prepare_volfwd_session.py --advance 39 --template-session session_20261219T115933Z --deliverable-check <NEW_ITEM_20_CHECK> --deliverable-description "<driver-level description>" --dry-run
+python3 scripts/prepare_volfwd_session.py --utc 20261219T141200Z --advance 39 --template-session session_20261219T115933Z --deliverable-check look3_execute_driver_every_prior_prep_chain_link_bound --deliverable-description "driver-level EXECUTE prereg-chain integrity: every prior_prep_advance_N_prereg_sha256 link named by the copied driver's chain/_advance_keys is present and bound to its prior PREP prereg sha; a stale or dropped bound sha refuses cleanly" --dry-run
 ```
 
 If dry-run clean, remove `--dry-run` and run for real.
@@ -76,10 +76,12 @@ Exactly ONE new source-backed driver-kind check beyond the then-current baseline
 | Handoff-only refresh dodge (prose refresh with no new heavy session presented as satisfying the window) | CLOSED (time-boxed) | Baseline grandfather 2026-12-19T12:00:00Z passed; item 19 landed as a new session with a new deliverable at 12:04:56Z; a handoff-only refresh with no new session never counts as an advance and fails the gate |
 | Root-churn cap near limit (499/500 root md+json) | MONITORED | All new artifacts go under `session_<UTC>/`; no root-level `research_state/*.md|*.json` additions |
 | 19-day idle window between PREP-advance-38/item 19 (landed 2026-12-19T12:04:56Z) and the 2027-01-08T00:00:00Z EXECUTE gate | REMOVED | PREP-advance-39/item 20 is mandatory NOW so heavy work continues; EXECUTE remains time-gated to 2027-01-08T00:00:00Z and must not be attempted early; no idle exit between item 19, item 20, EXECUTE look 2, and item 21 |
+| Timestamp-chain inconsistency (AGENT_HANDOFF.md REFRESH_UTC 2026-12-19T14:12:00Z vs experiment_frontier.json timestamps 2026-12-19T14:01:05Z) | REMOVED | Re-sync experiment_frontier.json refreshed/last_checked/last_refresh.utc/frontier_sync to 2026-12-19T14:12:00Z; single coherent timestamp chain across handoff + frontier |
+| Item-20 candidate ambiguity (candidate look3_execute_driver_every_prior_prep_chain_link_bound dry-run validated but absence from both gate baseline frozensets not yet confirmed) | OPEN_VERIFY | Verify candidate absent from session_20261219T115933Z scripts and both gate baseline frozensets before real run; substitute only if absence test fails |
 
 ## NEXT FOCUS CAMPAIGN (MANDATORY, NO IDLE EXIT)
 
-`FCLR-VOL-FWD-02-PREP-ADVANCE-39-ITEM-20-NOW` (pre-gate PREP, starts now) -> `FCLR-VOL-FWD-02-EXECUTE-LOOK2-20270108` (time-gated EXECUTE on/after 2027-01-08T00:00:00Z) -> `FCLR-VOL-FWD-02-PREP-ADVANCE-40-ITEM-21` (post-EXECUTE PREP) -> look-3 EXECUTE on/after 2027-02-08T00:00:00Z binding the frozen sidecar.
+`FCLR-VOL-FWD-02-PREP-ADVANCE-39-ITEM-20-NOW` (pre-gate PREP, starts now; candidate check `look3_execute_driver_every_prior_prep_chain_link_bound`) -> `FCLR-VOL-FWD-02-EXECUTE-LOOK2-20270108` (time-gated EXECUTE on/after 2027-01-08T00:00:00Z) -> `FCLR-VOL-FWD-02-PREP-ADVANCE-40-ITEM-21` (post-EXECUTE PREP) -> look-3 EXECUTE on/after 2027-02-08T00:00:00Z binding the frozen sidecar.
 
 ## Anti-Churn Guard (CRITICAL)
 
