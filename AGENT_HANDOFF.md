@@ -1,5 +1,5 @@
 # AGENT HANDOFF — Single Durable Handoff for Next Agentic Work Session
-REFRESH_UTC: 2026-12-19T19:45:38Z (20261219T194538Z). Root=499/500, heavy_session=session_20261219T175500Z, session_ok=true, vol_fwd pass=true. Gate re-verified green at this refresh; no new heavy session landed since 175500Z.
+REFRESH_UTC: 2026-12-19T19:47:30Z (20261219T194730Z). Root=499/500, heavy_session=session_20261219T175500Z, session_ok=true, vol_fwd pass=true. Gate re-verified green at this refresh; no new heavy session landed since 175500Z.
 
 ## Repository-name prioritization (rank-0 ACTIVE vs terminal/CLOSED)
 
