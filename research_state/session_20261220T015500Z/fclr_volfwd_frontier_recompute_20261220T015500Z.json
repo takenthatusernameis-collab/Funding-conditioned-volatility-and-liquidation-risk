@@ -34,13 +34,12 @@
     "2026-12": false
   },
   "funding_monthly_complete": false,
-  "generated_utc": "2026-12-20T01:54:13Z",
+  "generated_utc": "2026-12-20T10:37:03Z",
   "incomplete_symbol_days": [
     {
       "date": "2026-12-19",
       "missing_or_short_kinds": [
         "markPriceKlines",
-        "premiumIndexKlines",
         "indexPriceKlines"
       ],
       "symbol": "BTCUSDT"
@@ -219,9 +218,7 @@
     {
       "date": "2026-12-19",
       "missing_or_short_kinds": [
-        "markPriceKlines",
-        "premiumIndexKlines",
-        "indexPriceKlines"
+        "markPriceKlines"
       ],
       "symbol": "ETHUSDT"
     },
@@ -399,9 +396,7 @@
     {
       "date": "2026-12-19",
       "missing_or_short_kinds": [
-        "markPriceKlines",
-        "premiumIndexKlines",
-        "indexPriceKlines"
+        "markPriceKlines"
       ],
       "symbol": "BNBUSDT"
     },
@@ -579,9 +574,7 @@
     {
       "date": "2026-12-19",
       "missing_or_short_kinds": [
-        "markPriceKlines",
-        "premiumIndexKlines",
-        "indexPriceKlines"
+        "markPriceKlines"
       ],
       "symbol": "SOLUSDT"
     },
@@ -760,8 +753,7 @@
       "date": "2026-12-19",
       "missing_or_short_kinds": [
         "markPriceKlines",
-        "premiumIndexKlines",
-        "indexPriceKlines"
+        "premiumIndexKlines"
       ],
       "symbol": "XRPUSDT"
     },
@@ -953,9 +945,7 @@
         {
           "date": "2026-12-19",
           "missing_or_short_kinds": [
-            "markPriceKlines",
-            "premiumIndexKlines",
-            "indexPriceKlines"
+            "markPriceKlines"
           ]
         },
         {
@@ -1119,7 +1109,6 @@
           "date": "2026-12-19",
           "missing_or_short_kinds": [
             "markPriceKlines",
-            "premiumIndexKlines",
             "indexPriceKlines"
           ]
         },
@@ -1283,9 +1272,7 @@
         {
           "date": "2026-12-19",
           "missing_or_short_kinds": [
-            "markPriceKlines",
-            "premiumIndexKlines",
-            "indexPriceKlines"
+            "markPriceKlines"
           ]
         },
         {
@@ -1448,9 +1435,7 @@
         {
           "date": "2026-12-19",
           "missing_or_short_kinds": [
-            "markPriceKlines",
-            "premiumIndexKlines",
-            "indexPriceKlines"
+            "markPriceKlines"
           ]
         },
         {
@@ -1614,8 +1599,7 @@
           "date": "2026-12-19",
           "missing_or_short_kinds": [
             "markPriceKlines",
-            "premiumIndexKlines",
-            "indexPriceKlines"
+            "premiumIndexKlines"
           ]
         },
         {

@@ -1,6 +1,6 @@
 # Frontier Recompute — FCLR-VOL-FWD-02 forward look 2 PREP (coverage only)
 
-- Generated: 2026-12-20T01:54:13Z
+- Generated: 2026-12-20T10:37:03Z
 - Campaign: FCLR-VOL-FWD-02-20261212T091813Z
 - Forward cell panel 2026-10-15..2027-01-07 complete: False
 - Incomplete symbol-days: 100; funding missing: ['BTCUSDT:2026-12', 'ETHUSDT:2026-12', 'BNBUSDT:2026-12', 'SOLUSDT:2026-12', 'XRPUSDT:2026-12']
@@ -10,7 +10,7 @@ Method: recursive `**/*.csv` discovery; file existence + row counts only. No out
 
 ## Incomplete symbol-days (date: missing kinds)
 
-- BTCUSDT 2026-12-19: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
+- BTCUSDT 2026-12-19: ['markPriceKlines', 'indexPriceKlines']
 - BTCUSDT 2026-12-20: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - BTCUSDT 2026-12-21: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - BTCUSDT 2026-12-22: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
@@ -30,7 +30,7 @@ Method: recursive `**/*.csv` discovery; file existence + row counts only. No out
 - BTCUSDT 2027-01-05: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - BTCUSDT 2027-01-06: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - BTCUSDT 2027-01-07: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
-- ETHUSDT 2026-12-19: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
+- ETHUSDT 2026-12-19: ['markPriceKlines']
 - ETHUSDT 2026-12-20: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - ETHUSDT 2026-12-21: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - ETHUSDT 2026-12-22: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
@@ -50,7 +50,7 @@ Method: recursive `**/*.csv` discovery; file existence + row counts only. No out
 - ETHUSDT 2027-01-05: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - ETHUSDT 2027-01-06: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - ETHUSDT 2027-01-07: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
-- BNBUSDT 2026-12-19: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
+- BNBUSDT 2026-12-19: ['markPriceKlines']
 - BNBUSDT 2026-12-20: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - BNBUSDT 2026-12-21: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - BNBUSDT 2026-12-22: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
@@ -70,7 +70,7 @@ Method: recursive `**/*.csv` discovery; file existence + row counts only. No out
 - BNBUSDT 2027-01-05: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - BNBUSDT 2027-01-06: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - BNBUSDT 2027-01-07: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
-- SOLUSDT 2026-12-19: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
+- SOLUSDT 2026-12-19: ['markPriceKlines']
 - SOLUSDT 2026-12-20: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - SOLUSDT 2026-12-21: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - SOLUSDT 2026-12-22: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
@@ -90,7 +90,7 @@ Method: recursive `**/*.csv` discovery; file existence + row counts only. No out
 - SOLUSDT 2027-01-05: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - SOLUSDT 2027-01-06: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - SOLUSDT 2027-01-07: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
-- XRPUSDT 2026-12-19: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
+- XRPUSDT 2026-12-19: ['markPriceKlines', 'premiumIndexKlines']
 - XRPUSDT 2026-12-20: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - XRPUSDT 2026-12-21: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
 - XRPUSDT 2026-12-22: ['markPriceKlines', 'premiumIndexKlines', 'indexPriceKlines']
