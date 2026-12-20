@@ -1,7 +1,7 @@
 # Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20261220T110000Z, PREP)
 
-- Frozen: 2026-12-20T10:43:52Z | status: FROZEN_PRE_OUTCOMES
-- sha256: b084780d68c75af8c817dfa5d6d70a77ec317da4a321ba44d77e9d2fa1e3cb33
+- Frozen: 2026-12-20T11:15:34Z | status: FROZEN_PRE_OUTCOMES
+- sha256: 59bfcd5fdd28edecbb06d3d7dd76536a0553c919aa7202f75861b506a2dd3546
 
 Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
 
@@ -20,6 +20,6 @@ Design identical to template PREP prereg (driver-enforced deep-copy equality). B
 - prior_prep_session: session_20261213T002048Z
 - prior_session_id: session_20261220T015500Z
 - prior_session_prereg_sha256: f446ca2f4637d27e0b47b11760ae34d002b3764835db4e711b8acfabf461728a
-- staging_check_json_sha256: 3a75b153e49aa89f1d1eed379bb0125076a941f7809f3c2871e458f724a81896
+- staging_check_json_sha256: 48ec17ab19ed4d3616699563b97ec495d5e2dacfa76477fb8e05b96135516158
 
-PREP-advance-46/item 27 final prereg; no outcome computed
+PREP-advance-46/item 27 re-freeze after staging check regeneration: bind current staging_check json sha, design identical to template, no outcome computed
