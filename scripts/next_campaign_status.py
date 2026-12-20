@@ -1262,7 +1262,7 @@ def vol_fwd_campaign_status(rs: Path | None = None) -> dict:
         campaign_id
         and str(campaign_id).startswith(VOL_FWD_CAMPAIGN_PREFIX)
         and program_status == "ACTIVE"
-        and status in ("READY_EXECUTE", "ACTIVE")
+        and status in ("READY_EXECUTE", "ACTIVE", "PREP_ACTIVE")
         and not executed
     )
     if executed:

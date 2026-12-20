@@ -793,14 +793,14 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             new_tested_deliverable="look2 execute staging full-pipeline e2e",
             new_deliverable_checks_passed=True)
 
-    def test_vol_fwd_baseline_ratcheted_to_advance36(self):
-        # 2026-12-19 ratchet: the anti-churn baseline is advance-40
-        # (session_20261219T161500Z/61-21, items 8-21), so advance-41 cannot
-        # rebound item 21's check as a fresh deliverable; items 8 through 21
+    def test_vol_fwd_baseline_ratcheted_to_advance45(self):
+        # 2026-12-20 ratchet: the anti-churn baseline is advance-45
+        # (session_20261220T015500Z/66-21, items 8-26), so advance-46 cannot
+        # rebound item 26's check as a fresh deliverable; items 8 through 26
         # are baseline, not fresh checks.
         self.assertEqual(gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION,
-                         "session_20261219T161500Z")
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 61)
+                         "session_20261220T015500Z")
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 66)
         self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 21)
         for name in (
             "look3_execute_preflight_boundary_all_checks_match",
