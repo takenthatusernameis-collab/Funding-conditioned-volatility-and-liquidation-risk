@@ -241,6 +241,29 @@ _PINNED_BLOCK = '''    # PINNED look-3 block (copy-forward helper): the frozen s
             "look3_scaffold_prereg_frozen_pre_outcomes") is True)'''
 
 
+_PINNED_COMMENT = "\n".join((
+    "    # PINNED look-3 block (copy-forward helper): the frozen sidecar lives",
+    "    # in the advance-9 session and was frozen from the advance-8 prereg;",
+    "    # it never moves. Re-derive byte-exactly from that template with the",
+    "    # sidecar's own session/stamp; drop only the temp-freeze",
+    "    # campaign-equality sub-check (a later session's temp freeze is",
+    "    # legitimately stamped with its own session).",
+)) + "\n"
+
+
+def _dedupe_pinned_comment_blocks(text: str) -> str:
+    """Collapse repeated pinned-look-3 comment blocks to one.
+
+    Bottleneck removed 2026-12-20T1525Z: the helper's region replacement
+    anchored after the single _l3_path that sits *after* the accumulated
+    comment blocks, so older audits carried 39 identical copies that were
+    copied forward untouched and grew every session. Collapse exact
+    consecutive runs before the region replacement.
+    """
+    pattern = re.compile(r"(?:" + re.escape(_PINNED_COMMENT) + r"){2,}")
+    return pattern.sub(lambda _m: _PINNED_COMMENT, text)
+
+
 def _repair_campaign_status_generation(text: str, new_gen: int) -> str:
     """Normalize the template's campaign-status anchor to its own generation.
 
@@ -556,6 +579,10 @@ def adapt_audit(text: str, *, template_session: str, template_stamp: str,
                 downloads: bool = False,
                 downloads_description: str | None = None) -> tuple[str, str, list[int]]:
     """PRIOR + EXPECTED_CHAIN (+output fields) + pinned look-3 block."""
+    # Bottleneck removed 2026-12-20T1525Z: collapse any accumulated
+    # duplicate pinned-look-3 comment blocks before the region replacement
+    # (older audits carried 39 copies; they must not be copied forward).
+    text = _dedupe_pinned_comment_blocks(text)
     # a. PRIOR binding.
     m = _one(r'(?m)^PRIOR = "session_\d{8}T\d{6}Z"$', text, "audit PRIOR")
     text = (text[:m.start()] + f'PRIOR = "{template_session}"'
@@ -599,12 +626,16 @@ def adapt_audit(text: str, *, template_session: str, template_stamp: str,
     # c. Pinned look-3 block: replace the whole own-stamp sib() region
     # (advance-9 template) or an already-pinned region (later templates)
     # with the one pinned form. The frozen sidecar binding never moves.
+    # The optional leading comment run consumes any accumulated duplicate
+    # comment blocks so the result has exactly one pinned block.
     region = re.compile(
+        r'(?:(?:' + re.escape(_PINNED_COMMENT) + r')[\s]*)*'
         r'    _l3_path = .*?\n(?=    checks\["staging_check_matched"\])',
         re.S)
     text, cnt = region.subn(lambda _: _PINNED_BLOCK + "\n", text, count=1)
     if cnt != 1:
         raise Refusal("look-3 audit region not replaced exactly once")
+    text = _dedupe_pinned_comment_blocks(text)
     md_old = ('            "md_sha256": (sha(sib("fclr_volfwd_look3_prereg_", ".md"))\n'
               '                          if sib("fclr_volfwd_look3_prereg_", ".md").is_file() else None),')
     md_new = '            "md_sha256": (sha(_l3md_path) if _l3md_path.is_file() else None),'
