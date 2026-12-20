@@ -1,0 +1,25 @@
+# Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20261220T003706Z, PREP)
+
+- Frozen: 2026-12-20T00:46:09Z | status: FROZEN_PRE_OUTCOMES
+- sha256: fceeb13db31307cd1ccc0b2ea15816c6345338ceb62d20f0607592d366f207bf
+
+Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
+
+- backfill_manifest_json_sha256: 4c6346dc7d56e95f079c4741843b29078decc677ca9000aa8485d03705fa1c0e
+- backfill_manifest_md_sha256: 03c813b9681ff2093629b9cae8f31af63c7ac519aa920553e3f5bb5becf0ffe6
+- execute_driver_check_json_sha256: 468d287497ce936b45915f1d73898cebb42f54de7e4a0eca9ccf9a78d5f5d046
+- frontier_recompute_json_sha256: 8fb26c535e46bd909a38bc9877a285d8c9f66c5af346aac9d1e9fbe701520aa9
+- frontier_recompute_py_sha256: 002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd
+- premium_check_json_sha256: bc389b51d2a479048b958c185da17a50d997c207c18d936a70fe6f0a2dd2180a
+- prep_coverage_state: panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)
+- prior_prep_advance_2_prereg_sha256: 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0
+- prior_prep_advance_3_prereg_sha256: 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa
+- prior_prep_advance_43_prereg_sha256: 0cf18c04bd4c435f42c34444b488853ce917d70a00e8c736f219d1084ed14bed
+- prior_prep_advance_prereg_sha256: c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e
+- prior_prep_prereg_sha256: 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d
+- prior_prep_session: session_20261213T002048Z
+- prior_session_id: session_20261219T225500Z
+- prior_session_prereg_sha256: 0cf18c04bd4c435f42c34444b488853ce917d70a00e8c736f219d1084ed14bed
+- staging_check_json_sha256: fdf04959161720a20967999379cbef0f0e7a97021f281361e8688e885c516076
+
+PREP-advance-44/item 25 final prereg

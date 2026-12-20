@@ -34,7 +34,7 @@
     "2026-12": false
   },
   "funding_monthly_complete": false,
-  "generated_utc": "2026-12-19T23:55:12Z",
+  "generated_utc": "2026-12-20T00:44:57Z",
   "incomplete_symbol_days": [
     {
       "date": "2026-12-19",
@@ -1773,7 +1773,7 @@
       ]
     }
   },
-  "session_id": "session_20261219T235500Z",
+  "session_id": "session_20261220T003706Z",
   "symbols": [
     "BTCUSDT",
     "ETHUSDT",

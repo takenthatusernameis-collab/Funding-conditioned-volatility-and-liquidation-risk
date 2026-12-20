@@ -1,6 +1,6 @@
-# EXECUTE Driver Check — FCLR-VOL-FWD-02-20261212T091813Z (session_20261219T235500Z)
+# EXECUTE Driver Check — FCLR-VOL-FWD-02-20261212T091813Z (session_20261220T003706Z)
 
-- Generated: 2026-12-19T23:55:28Z | all_checks_match=False
+- Generated: 2026-12-20T00:48:10Z | all_checks_match=True
 - Deps preflight now: all_present=True (numpy=True, pandas=True, scipy=True); remediation: pip install -r requirements.txt (numpy/pandas/scipy)
 
 ## Checks
@@ -66,10 +66,10 @@
 - look3_execute_driver_frontier_sha_binding_refuses_at_gate: True
 - look3_execute_driver_every_prior_prep_chain_link_bound: True
 - prep_newest_chain_link_bound_in_driver_and_audit: True
-- prep_prereg_phase_status_and_freeze_boundary_enforced: False
-- prep_premium_binding_425_zero_flagged_and_pinned: False
-- prep_premium_binding_425_also_pins_backfill_and_frontier: False
-- advance_keys_mapping_integrity: True
+- prep_prereg_phase_status_and_freeze_boundary_enforced: True
+- prep_premium_binding_425_zero_flagged_and_pinned: True
+- prep_premium_binding_425_also_pins_backfill_and_frontier: True
+- prep_all_prior_advance_chain_links_bound: True
 
 EXECUTE order: pip install -r requirements.txt -> backfill remainder -> frontier complete=true (daily AND funding-monthly split-readiness) -> premium 0-flagged/425 (if flagged: driver --repair-flagged quarantine+re-download, then re-check) -> driver build_prereg EXECUTE (refuses otherwise) -> stage eval via staging helper -> run eval -> driver recompute_pins (post-eval) -> stage+run recompute all_checks_match=true -> audit/trigger
 

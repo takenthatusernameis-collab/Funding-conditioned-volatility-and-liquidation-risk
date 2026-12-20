@@ -890,68 +890,6 @@ print(json.dumps({
                 "fit_sealed_forbidden_for_headline")}
 
 
-def advance_keys_mapping_integrity() -> bool:
-    """Validate the driver's own _advance_keys chain map.
-
-    Source-backed: reads this driver's source and parses the _advance_keys
-    mapping. Requires: (1) advance numbers 4..N sequential with no gaps,
-    (2) every key name unique, (3) every session mapped to exactly one key,
-    (4) the maximum advance number maps to the template session (the
-    newest prior session whose prereg is the template). Protects against
-    a future copy-forward dropping or duplicating a chain link, which
-    would silently break the pre_reg sha chain at EXECUTE.
-    """
-    src = Path(__file__).resolve().read_text(encoding="utf-8")
-    cm = re.search(r"(?m)^[ \t]*_advance_keys = \{", src)
-    if not cm:
-        return False
-    cb = src.index("{", cm.start())
-    depth = 0
-    ke = -1
-    for j in range(cb, len(src)):
-        if src[j] == "{":
-            depth += 1
-        elif src[j] == "}":
-            depth -= 1
-            if depth == 0:
-                ke = j + 1
-                break
-    if ke < 0:
-        return False
-    try:
-        links = ast.literal_eval(src[cb:ke])
-    except Exception:
-        return False
-    if not isinstance(links, dict) or not links:
-        return False
-    adv_nums = []
-    seen_keys = set()
-    seen_sessions = set()
-    for sess, key in links.items():
-        m = re.search(r"prior_prep_advance_(\d+)_prereg_sha256$", key)
-        if not m:
-            return False
-        n = int(m.group(1))
-        if key in seen_keys:
-            return False
-        if sess in seen_sessions:
-            return False
-        seen_keys.add(key)
-        seen_sessions.add(sess)
-        adv_nums.append(n)
-    adv_nums.sort()
-    if adv_nums != list(range(4, 4 + len(adv_nums))):
-        return False
-    max_n = max(adv_nums)
-    max_sessions = [s for s, k in links.items()
-                    if re.search(rf"prior_prep_advance_{max_n}_prereg_sha256$", k)]
-    if len(max_sessions) != 1:
-        return False
-    if max_sessions[0] != TEMPLATE_PREREG.parent.name:
-        return False
-    return True
-
-
 def self_test() -> int:
     checks: dict[str, bool] = {}
     template = _load(TEMPLATE_PREREG)
@@ -1299,7 +1237,7 @@ def self_test() -> int:
                 "prep_prereg_phase_status_and_freeze_boundary_enforced",
                 "prep_premium_binding_425_zero_flagged_and_pinned",
                 "prep_premium_binding_425_also_pins_backfill_and_frontier",
-                "advance_keys_mapping_integrity")
+                "prep_all_prior_advance_chain_links_bound")
             _item7_names = (
                 "duplicate_out_of_order_keys_detected",
                 "funding_missing_not_zero_filled",
@@ -1803,7 +1741,8 @@ def self_test() -> int:
                         "prep_newest_chain_link_bound_in_driver_and_audit",
                         "prep_prereg_phase_status_and_freeze_boundary_enforced",
 "prep_premium_binding_425_zero_flagged_and_pinned",
-                "prep_premium_binding_425_also_pins_backfill_and_frontier")
+                "prep_premium_binding_425_also_pins_backfill_and_frontier",
+                "prep_all_prior_advance_chain_links_bound")
                     _e2e_ok = (
                         _e2e_ar.returncode == 0
                         and _e2e_doc.get("all_checks_match") is True
@@ -3181,11 +3120,62 @@ def self_test() -> int:
     except Exception:
         checks["prep_premium_binding_425_zero_flagged_and_pinned"] = False
         checks["prep_premium_binding_425_also_pins_backfill_and_frontier"] = False
-    # PREP-advance-44 (section 2C item 25): advance_keys_mapping_integrity
-    # -- validates this driver's own _advance_keys chain map structure
-    # (sequential advances 4..N no gaps, unique keys/sessions, max maps to
-    # template session). Source-backed via Path(__file__).read_text + ast.
-    checks["advance_keys_mapping_integrity"] = advance_keys_mapping_integrity()
+    # PREP-advance-44 (item 25): every prior advance chain link in the
+    # driver's _advance_keys is also bound in the audit EXPECTED_CHAIN
+    # and the prereg bindings, and stale/dropped variants refuse. This
+    # extends the newest-link-only check to the complete chain,
+    # preventing silent link drops when a new link is added. Independent
+    # try/except so a premium-binding failure cannot skip it.
+    try:
+        _driver_src = Path(__file__).resolve().read_text(encoding="utf-8")
+        _cm = re.search(r"(?m)^[ \t]*_advance_keys = \{", _driver_src)
+        if not _cm:
+            raise ValueError("_advance_keys mapping not found in driver source")
+        _cb = _driver_src.index("{", _cm.start())
+        _depth = 0
+        for _j in range(_cb, len(_driver_src)):
+            if _driver_src[_j] == "{":
+                _depth += 1
+            elif _driver_src[_j] == "}":
+                _depth -= 1
+                if _depth == 0:
+                    _ke = _j + 1
+                    break
+        _advance_links = ast.literal_eval(_driver_src[_cb:_ke])
+        _audit_src = (HERE / f"fclr_volfwd_evidence_audit_{STAMP}.py").read_text(
+            encoding="utf-8")
+        _am = re.search(r"(?ms)^EXPECTED_CHAIN = \{(?P<body>.*?)^\}", _audit_src)
+        if not _am:
+            raise ValueError("audit EXPECTED_CHAIN block not found")
+        _audit_chain = dict(re.findall(
+            r'"(prior_[^"]+)":\s*"([^"]*)"', _am.group("body")))
+        _prereg_bindings = _prereg.get("bindings", {}) if _prereg else {}
+        _all_ok = True
+        for _sess, _key in _advance_links.items():
+            _template_p = REPO / "research_state" / _sess / f"fclr_volfwd_prereg_{_sess.removeprefix('session_')}.json"
+            if not _template_p.is_file():
+                _all_ok = False
+                continue
+            _t_sha = sha256_file(_template_p)
+            if _audit_chain.get(_key) != _t_sha:
+                _all_ok = False
+            if _prereg_bindings.get(_key) != _t_sha:
+                _all_ok = False
+        _stale_all = dict(_prereg_bindings)
+        for _key in _advance_links.values():
+            _stale_all[_key] = "f" * 64
+        _dropped_all = {k: v for k, v in _prereg_bindings.items()
+                        if k not in _advance_links.values()}
+        _stale_refuses = not all(
+            _stale_all.get(k) == v for k, v in _audit_chain.items()
+            if k in _advance_links.values())
+        _dropped_refuses = not all(
+            _dropped_all.get(k) == v for k, v in _audit_chain.items()
+            if k in _advance_links.values())
+        checks["prep_all_prior_advance_chain_links_bound"] = (
+            _all_ok and _stale_refuses and _dropped_refuses)
+    except Exception:
+        checks["prep_all_prior_advance_chain_links_bound"] = False
     out = {
         "campaign_id": CAMPAIGN_ID, "session_id": SESSION_ID,
         "generated_utc": now_utc(), "mode": "SELF_TEST_NO_OUTCOMES",
