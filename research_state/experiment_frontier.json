@@ -6,7 +6,7 @@
    "bottlenecks_removed": "item 24 (advance-43) LANDED, closing the item-24 bottleneck; the anti-churn copy-forward hole is closed by the 225500Z/64-21 ratchet; the refresh-only/avoidance dodge is closed because this turn landed a real advance, and any further refresh-only pass remains grandfather-limited to 2027-01-08T00:00:00Z and fails closed after; the pre-gate idle gap is filled by Phase D items 25/26/27/...; root cap 499/500 mitigated by the no-root-write rule; multiple terminal Half 2 liquidation-risk arms are not rank-0 and must not be reopened; sealed holdout 2026-05..2026-10 untouched.",
    "copy_forward_helper": "scripts/prepare_volfwd_session.py (fail-closed, --dry-run; --downloads / --deliverable-check route flags rewire trigger/prose/campaign_status/gate_binder and repair the template's one-generation-stale campaign-status anchor; 17/17 tests in tests/test_prepare_volfwd_session.py)",
    "deps": "numpy 2.5.5/pandas 3.1.2/scipy 1.18.1/pyarrow 26.0.1 installed 2026-12-17T21:10Z and re-verified present 2026-12-18T06:42Z on this runner after a runtime dep sink (stdlib-only /usr/bin/python3) was found; requests/pytest; EXECUTE must pip install -r requirements.txt on a fresh runner",
-   "frontier_sync": "2026-12-19T23:33:08Z",
+    "frontier_sync": "2026-12-20T01:37:23Z",
    "gate_enforced": "AGENT_HANDOFF.md INITIAL TASK MESSAGE section; scripts/check_handoff_heavywork_gate.py baseline session_20261219T225500Z/64-21, grandfather 20270108T000000Z; scripts/next_campaign_status.py vol_backfill_campaign_status",
    "grandfather_expiry": "2026-12-19T12:00:00Z",
    "handoff_refresh_20261218T193500Z": {
@@ -82,7 +82,7 @@
     "summary": "Re-synced rank-0 experiment_frontier.json frontier_sync/last_refresh/last_checked/re-refreshed to 2026-12-19T13:05:33Z and to advance-38/item 19 LANDED in session_20261219T115933Z/59-21 (driver-kind look3_execute_driver_frontier_sha_binding_refuses_at_gate; driver 59/59, staging 21/21, audit 20/20 all_checks_match=true; new_deliverable_checks_passed=true; prep_verdict PREP_ADVANCE38_COMPLETE_NO_OUTCOME_COMPUTED; trigger FORWARD_LOOK2_PREP_ADVANCE38_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 fired; trigger_fired=true; checked_utc 2026-12-19T12:04:56Z). Anti-churn baseline ratcheted to session_20261219T115933Z/59-21. Next heavy action = EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08T00:00:00Z via fclr_volfwd_execute_driver; phase grandfather VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z (PREP window until 2027-01-08, EXECUTE time-gated). This refresh is NOT item 19 or item 20 and is exempt from the anti-churn gate only until superseded by a real session_<UTC>/ carrying a new deliverable or record-evidenced downloads. Gate PASS, helper 18/18, campaign gate 19/19, root 499/500.",
     "utc": "2026-12-19T13:05:33Z"
    },
-   "latest_heavy_session": "session_20261219T225500Z",
+    "latest_heavy_session": "session_20261220T003706Z",
    "look1_campaign": "FCLR-VOL-FWD-01-20261212T082446Z",
    "look1_data_incident": "35 pre-existing premiumIndexKlines cells 2026-11-01..07 held price-level values; quarantined with sha256 provenance and re-downloaded from upstream (all verified); first eval run void/quarantined; design unchanged. See session_20261212T085247Z/fclr_volfwd_premium_repair_20261212T085247Z.json",
    "look1_recompute": "all_checks_match=true (149 checks)",
@@ -389,38 +389,65 @@
     "trigger": "FORWARD_LOOK2_PREP_ADVANCE42_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108",
     "trigger_fired": true
    },
-   "prep_advance43_item24": {
-    "session": "session_20261219T225500Z",
-    "advance": 43,
-    "check": "prep_premium_binding_425_also_pins_backfill_and_frontier",
-    "kind": "driver-kind",
-    "driver_checks": 64,
-    "staging_checks": 21,
-    "audit_checks": 20,
-    "all_checks_match": true,
-    "prereg_sha256": "0cf18c04bd4c435f42c34444b488853ce917d70a00e8c736f219d1084ed14bed",
-    "trigger": "FORWARD_LOOK2_PREP_ADVANCE43_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108",
-    "trigger_fired": true,
-    "new_deliverable_checks_passed": true,
-    "prep_verdict": "PREP_ADVANCE43_COMPLETE_NO_OUTCOME_COMPUTED",
-    "baseline_before": "session_20261219T195714Z/63-21",
-    "baseline_after": "session_20261219T225500Z/64-21",
-    "premium": {
-     "n_checked": 325,
-     "n_flagged": 0,
-     "n_missing": 100
+    "prep_advance43_item24": {
+     "session": "session_20261219T225500Z",
+     "advance": 43,
+     "check": "prep_premium_binding_425_also_pins_backfill_and_frontier",
+     "kind": "driver-kind",
+     "driver_checks": 64,
+     "staging_checks": 21,
+     "audit_checks": 20,
+     "all_checks_match": true,
+     "prereg_sha256": "0cf18c04bd4c435f42c34444b488853ce917d70a00e8c736f219d1084ed14bed",
+     "trigger": "FORWARD_LOOK2_PREP_ADVANCE43_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108",
+     "trigger_fired": true,
+     "new_deliverable_checks_passed": true,
+     "prep_verdict": "PREP_ADVANCE43_COMPLETE_NO_OUTCOME_COMPUTED",
+     "baseline_before": "session_20261219T195714Z/63-21",
+     "baseline_after": "session_20261219T225500Z/64-21",
+     "premium": {
+      "n_checked": 325,
+      "n_flagged": 0,
+      "n_missing": 100
+     },
+     "backfill": {
+      "downloaded_verified": 0,
+      "skipped_present_verified": 1005,
+      "failed_or_unverified": 305
+     },
+     "next_action": "PREP-advance-44/item 25 NOW, then Phase D pre-gate idle-fill items 26/27/... until the pre-gate window is exhausted, then EXECUTE look 2 on/after 2027-01-08T00:00:00Z"
     },
-    "backfill": {
-     "downloaded_verified": 0,
-     "skipped_present_verified": 1005,
-     "failed_or_unverified": 305
-    },
-    "next_action": "PREP-advance-44/item 25 NOW, then Phase D pre-gate idle-fill items 26/27/... until the pre-gate window is exhausted, then EXECUTE look 2 on/after 2027-01-08T00:00:00Z"
-   }
+    "prep_advance44_item25": {
+     "session": "session_20261220T003706Z",
+     "advance": 44,
+     "check": "prep_all_prior_advance_chain_links_bound",
+     "kind": "driver-kind",
+     "driver_checks": 65,
+     "staging_checks": 21,
+     "audit_checks": 20,
+     "all_checks_match": true,
+     "trigger": "FORWARD_LOOK2_PREP_ADVANCE44_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108",
+     "trigger_fired": true,
+     "new_deliverable_checks_passed": true,
+     "prep_verdict": "PREP_ADVANCE44_COMPLETE_NO_OUTCOME_COMPUTED",
+     "baseline_before": "session_20261219T225500Z/64-21",
+     "baseline_after": "session_20261220T003706Z/65-21",
+     "premium": {
+      "n_checked": 325,
+      "n_flagged": 0,
+      "n_missing": 100
+     },
+     "backfill": {
+      "downloaded_verified": 0,
+      "skipped_present_verified": 1005,
+      "failed_or_unverified": 305
+     },
+     "next_action": "PREP-advance-45/item 26 PRE-GATE NOW, then Phase D pre-gate idle-fill items 27/28/... until the pre-gate window is exhausted, then EXECUTE look 2 on/after 2027-01-08T00:00:00Z"
+    }
   },
-  "frontier_sync": "rank-0 frontier re-synced to AGENT_HANDOFF.md at 2026-12-19T23:33:08Z: PREP-advance-43/item 24 prep_premium_binding_425_also_pins_backfill_and_frontier LANDED in session_20261219T225500Z (driver 64/64, staging 21/21, audit 20/20 all_checks_match=true; prereg sha256 0cf18c04bd4c435f42c34444b488853ce917d70a00e8c736f219d1084ed14bed; trigger FORWARD_LOOK2_PREP_ADVANCE43_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 fired; new_deliverable_checks_passed=true; prep_verdict PREP_ADVANCE43_COMPLETE_NO_OUTCOME_COMPUTED). Gate-script baseline ratcheted to session_20261219T225500Z/64-21. Next: PREP-advance-44/item 25 NOW, then Phase D pre-gate idle-fill PREP-advance-45/item 26, item 27, ... one fresh session per genuinely new source-backed driver-kind check, ratcheting the gate baseline each time, until the pre-gate window is exhausted; then EXECUTE look 2 on/after 2027-01-08T00:00:00Z, then the next sequential PREP item immediately after EXECUTE, then look-3 EXECUTE on/after 2027-02-08T00:00:00Z binding the frozen sidecar. No idle exit; no December/January outcome computed or read before the EXECUTE prereg freeze. 2026-12-19T22:45:40Z handoff-only refresh (NOT item 24) preceded this item-24 landing (225500Z); handoff-only restamp at 23:33:08Z with no state change except pyarrow env fix; next item remains PREP-advance-44/item 25.",
+   "frontier_sync": "rank-0 frontier re-synced to AGENT_HANDOFF.md at 2026-12-20T01:37:23Z: PREP-advance-44/item 25 prep_all_prior_advance_chain_links_bound LANDED in session_20261220T003706Z (driver 65/65, staging 21/21, audit 20/20 all_checks_match=true; trigger FORWARD_LOOK2_PREP_ADVANCE44_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108 fired; new_deliverable_checks_passed=true; prep_verdict PREP_ADVANCE44_COMPLETE_NO_OUTCOME_COMPUTED). Gate-script baseline ratcheted to session_20261220T003706Z/65-21. Next: PREP-advance-45/item 26 PRE-GATE NOW, then Phase D pre-gate idle-fill PREP-advance-46/item 27, item 28, ... one fresh session per genuinely new source-backed driver-kind check, ratcheting the gate baseline each time, until the pre-gate window is exhausted; then EXECUTE look 2 on/after 2027-01-08T00:00:00Z, then the next sequential PREP item immediately after EXECUTE, then look-3 EXECUTE on/after 2027-02-08T00:00:00Z binding the frozen sidecar. No idle exit; no December/January outcome computed or read before the EXECUTE prereg freeze.",
   "generated": "2026-12-12T08:24:46Z",
-  "last_checked": "2026-12-19T23:33:08Z",
+  "last_checked": "2026-12-20T01:37:23Z",
   "last_refresh": {
    "changes": [
     "rank-0 experiment_frontier.json blockers/latest_heavy_session/next_unfinished_task re-synced from stale advance-35/234500Z/57-20 or advance-36/021449Z/57-21 to advance-37/item 18 / session_20261219T051911Z / 58-21",
