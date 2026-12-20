@@ -2,7 +2,7 @@
  "bindings": {
   "backfill_manifest_json_sha256": "9413dd9c5d22948e1ea44ac2255cdf141317ce22691b3ae4b570122ba79eab42",
   "backfill_manifest_md_sha256": "f7e072184bbeb32cd90072c798f3171427fac4d6f6fa019b2c774a44a4ac3c2f",
-  "execute_driver_check_json_sha256": "97efb8a296f7731b4cdfd1b1a7d19fc07d83787e1e051e5239df633cc64d663e",
+  "execute_driver_check_json_sha256": "1ec9afd76f5acb8139df3f6ab381a87e233af27c758e76e49cb6e533d8de652c",
   "forward_cell": {
    "embargo": [
     "2026-11-24",
@@ -80,7 +80,7 @@
   "prior_prep_session": "session_20261213T002048Z",
   "prior_session_id": "session_20261220T192000Z",
   "prior_session_prereg_sha256": "0de673065d84e4909adb661ceca7bb832de9d5656334b361057a25bdac3cd22c",
-  "staging_check_json_sha256": "ec4f92f06140866be54af3d3125be0d7b841fb782defcd77472896dbc13d0845",
+  "staging_check_json_sha256": "729c78cbe0cfd186318514de37496cc64670a96b1bc39a696a182eb03a48ede6",
   "symbols": [
    "BTCUSDT",
    "ETHUSDT",
@@ -155,8 +155,8 @@
  },
  "experiment_id": "FCLR-VOL-FWD-02-20261212T091813Z",
  "frozen_before_outcomes": true,
- "frozen_utc": "2026-12-20T22:24:19Z",
- "notes": "PREP-advance-51 item 32 final re-freeze after final driver/staging self-tests; binds current on-disk artifact shas",
+ "frozen_utc": "2026-12-20T23:01:28Z",
+ "notes": "",
  "outcome_data_inspected_before_freeze": false,
  "phase": "PREP",
  "session_id": "session_20261220T211421Z",
