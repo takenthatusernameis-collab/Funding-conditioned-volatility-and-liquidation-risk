@@ -526,11 +526,11 @@
    },
    "next_action": "PREP-advance-46/item 27 PRE-GATE NOW, then Phase D pre-gate idle-fill items 28/29/... until the pre-gate window is exhausted, then EXECUTE look 2 on/after 2027-01-08T00:00:00Z"
   },
-  "frontier_sync": "2026-12-20T14:27:00Z",
+  "frontier_sync": "2026-12-20T14:38:38Z",
   "generated": "2026-12-12T08:24:46Z",
-  "last_checked": "2026-12-20T14:27:00Z",
-  "last_refresh": {
-   "utc": "2026-12-20T14:27:00Z",
+  "last_checked": "2026-12-20T14:38:38Z",
+   "last_refresh": {
+    "utc": "2026-12-20T14:38:38Z",
    "kind": "records item 29 (PREP-advance-48) in session_20261220T133315Z/69-21 and repairs gate-script/frontier divergence (gate-script baseline now 133315Z/69-21; frontier next_action_heavy -> PREP-advance-49/item 30); NOT item 30",
    "new_heavy_session": true,
    "prior_refresh": {
@@ -674,7 +674,7 @@
   ],
   "program_status": "ACTIVE",
   "rank": 0,
-  "refreshed": "2026-12-20T14:27:00Z",
+  "refreshed": "2026-12-20T14:38:38Z",
   "resume_triggers": [],
   "session_triage": {
    "handoff_only_refresh_rule": "a handoff/status/probe refresh without a new session_<UTC>/ carrying a new deliverable or record-evidenced downloads is NOT an advance; it may pass only by the 015500Z baseline grandfather exemption until 2027-01-08T00:00:00Z and fails closed after. The 2026-12-19T22:45:40Z refresh was handoff-only and NOT an advance. The 2026-12-19T22:58:00Z session landed item 24 as a real advance-43; the next session must land PREP-advance-44/item 25 as a real new session. A refresh-only/verify-only refresh is not progress; the 225500Z grandfather fails closed after 2027-01-08T00:00:00Z. The 2026-12-19T23:33:08Z refresh was handoff-only (no new heavy session) and is not progress; the next session must land PREP-advance-44/item 25 as a real new session. 2026-12-20T03:53:06Z frontier JSON repair/re-sync was handoff-only (NOT an advance); it does not advance the item counter. CURRENT (2026-12-20T09:40:00Z): item 26 (advance-45) is COMPLETE in session_20261220T015500Z/66-21; the next session must land PREP-advance-46/item 27 as a real new session, never a refresh-only/verify-only pass; the 09:26:53Z/09:31:01Z/09:32:23Z intermediate re-stamps and the 09:40:00Z cleanup are all handoff-only maintenance, NOT advances and NOT item 27; a maintenance re-sync at 09:40:00Z was NOT an advance and NOT item 27. 2026-12-20T09:40:00Z: 111100Z/083221Z remain quarantined/NEVER templates; 111100Z's referenced 120000Z lineage is absent from the working tree. Latest complete/template is 015500Z/66-21. 2026-12-20T11:16:00Z: item 27 (advance-46) COMPLETE in session_20261220T110000Z/67-21; 110000Z is the only valid template/baseline; the next session must land PREP-advance-47/item 28 as a real new session (never copy-forward 110000Z as 28; never a refresh-only/verify-only pass); 111100Z/083221Z remain quarantined/NEVER templates.",
@@ -684,7 +684,7 @@
    "prior_valid_template": "session_20261220T015500Z (advance-45, superseded as latest; valid item-26 reference only)",
    "rule": "do not select incomplete/older/non-latest sessions as latest or helper template; latest valid template is session_20261220T110000Z for advance-47/item 28 (pre-gate). session_20261220T015500Z is now the prior template (valid item-26 reference only)."
   },
-  "single_durable_handoff": "AGENT_HANDOFF.md at repo root; no other root AGENT_HANDOFF_*.md or root initial-task file; gate reads this file alone. Current durable state: item 29 (advance-48) COMPLETE in session_20261220T133315Z/69-21; next mandatory PREP-advance-49/item 30 PRE-GATE, then Phase D idle-fill items 31/32/..., then EXECUTE look 2 on/after 2027-01-08T00:00:00Z, then post-EXECUTE PREP, then look-3 EXECUTE on/after 2027-02-08T00:00:00Z. REFRESH_UTC 2026-12-20T14:27:00Z.",
+  "single_durable_handoff": "AGENT_HANDOFF.md at repo root; no other root AGENT_HANDOFF_*.md or root initial-task file; gate reads this file alone. Current durable state: item 29 (advance-48) COMPLETE in session_20261220T133315Z/69-21; next mandatory PREP-advance-49/item 30 PRE-GATE, then Phase D idle-fill items 31/32/..., then EXECUTE look 2 on/after 2027-01-08T00:00:00Z, then post-EXECUTE PREP, then look-3 EXECUTE on/after 2027-02-08T00:00:00Z. REFRESH_UTC 2026-12-20T14:38:38Z.",
   "status": "PREP_ACTIVE",
   "task": "FCLR-VOL-FWD-02-20261212T091813Z",
   "trigger_status": {},
