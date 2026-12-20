@@ -1237,7 +1237,8 @@ def self_test() -> int:
                 "prep_prereg_phase_status_and_freeze_boundary_enforced",
                 "prep_premium_binding_425_zero_flagged_and_pinned",
                 "prep_premium_binding_425_also_pins_backfill_and_frontier",
-                "prep_all_prior_advance_chain_links_bound")
+                "prep_all_prior_advance_chain_links_bound",
+                "prep_advance44_chain_link_and_gate_baseline_ratchet")
             _item7_names = (
                 "duplicate_out_of_order_keys_detected",
                 "funding_missing_not_zero_filled",
@@ -1337,6 +1338,27 @@ def self_test() -> int:
                         if k.startswith("prior_")
                         and not k.startswith("prior_session_"))
                 and _built.get("design") == template.get("design"))
+            # PREP-advance-45 (item 26): the fake EXECUTE prereg is built from
+            # the latest prior PREP template, so it lacks the current session's
+            # own prior_* chain links (e.g. advance-44). The adapted audit in
+            # the end-to-end rehearsal validates the CURRENT chain, so merge
+            # the current prereg's prior_* bindings into the fake prereg before
+            # staging. The cli_build_prereg_execute_chain check above still
+            # compares only the template keys; extra current links are expected
+            # and are exactly what the next session's audit will require.
+            _current_prereg_p = HERE / f"fclr_volfwd_prereg_{STAMP}.json"
+            if _current_prereg_p.is_file():
+                _current_prereg = json.loads(_current_prereg_p.read_text())
+                _current_bind = (isinstance(_current_prereg, dict)
+                                 and _current_prereg.get("bindings", {})) or {}
+                _merged_bind = dict(_built.get("bindings", {}))
+                for _k, _v in _current_bind.items():
+                    if _k.startswith("prior_") and _k not in _merged_bind:
+                        _merged_bind[_k] = _v
+                if _merged_bind != _built.get("bindings", {}):
+                    _built["bindings"] = _merged_bind
+                    _built_path.write_text(
+                        json.dumps(_built, indent=1, sort_keys=True) + "\n")
             # PREP-advance-8: EXECUTE staging dress rehearsal (see module
             # docstring). Wrong-sha staging must refuse unchanged; correct
             # staging must pin exactly the driver-built bindings; the
@@ -1742,7 +1764,8 @@ def self_test() -> int:
                         "prep_prereg_phase_status_and_freeze_boundary_enforced",
 "prep_premium_binding_425_zero_flagged_and_pinned",
                 "prep_premium_binding_425_also_pins_backfill_and_frontier",
-                "prep_all_prior_advance_chain_links_bound")
+                "prep_all_prior_advance_chain_links_bound",
+                "prep_advance44_chain_link_and_gate_baseline_ratchet")
                     _e2e_ok = (
                         _e2e_ar.returncode == 0
                         and _e2e_doc.get("all_checks_match") is True

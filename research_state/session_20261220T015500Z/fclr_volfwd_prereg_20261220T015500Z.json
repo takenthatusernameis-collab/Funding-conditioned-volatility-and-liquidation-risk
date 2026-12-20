@@ -2,7 +2,7 @@
  "bindings": {
   "backfill_manifest_json_sha256": "16724e015351b94605d0bbe3cac845d94ba1943d5cf31cb6b5a3758545c0a8a6",
   "backfill_manifest_md_sha256": "7daed062d90d69a993e5e908ba2fbfd34ae84cdc6463b9642e8a7376e79f423b",
-  "execute_driver_check_json_sha256": "24a5340ed53a45afed518e58a3ac1114263f5f00d0ee4c7c74d13529b0a9725f",
+  "execute_driver_check_json_sha256": "d797aa8d3d07687f6de52e9b7dabc177f16a4dd2f60d77186eda6e7cff020655",
   "forward_cell": {
    "embargo": [
     "2026-11-24",
@@ -149,8 +149,8 @@
  },
  "experiment_id": "FCLR-VOL-FWD-02-20261212T091813Z",
  "frozen_before_outcomes": true,
- "frozen_utc": "2026-12-20T01:54:40Z",
- "notes": "PREP-advance-45/item 26 preliminary prereg; no outcome computed or read",
+ "frozen_utc": "2026-12-20T02:44:45Z",
+ "notes": "PREP-advance-45/item 26 final pre-gate freeze; re-frozen to bind regenerated 66/66 driver check JSON; no outcome computed or read",
  "outcome_data_inspected_before_freeze": false,
  "phase": "PREP",
  "session_id": "session_20261220T015500Z",
