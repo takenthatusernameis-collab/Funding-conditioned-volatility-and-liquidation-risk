@@ -1,6 +1,6 @@
 {
  "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
- "checked_utc": "2026-12-20T00:48:22Z",
+ "checked_utc": "2026-12-20T00:51:05Z",
  "executed_verdict": null,
  "new_deliverable_checks_passed": true,
  "new_tested_deliverable": "New tested deliverable (section 2C): prep_all_prior_advance_chain_links_bound -- verifies every prior_prep_advance_N chain link in the driver's _advance_keys is also bound in the audit EXPECTED_CHAIN and the prereg bindings, and that stale/dropped variants refuse",
