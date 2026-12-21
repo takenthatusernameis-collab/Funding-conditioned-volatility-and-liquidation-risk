@@ -1,5 +1,5 @@
-# AGENT HANDOFF — Single Durable Handoff for Next Agentic Work Session — REFRESH_UTC: 20261221T030255Z
-REFRESH_UTC: 2026-12-21T03:02:55Z (20261221T030255Z). CURRENT DURABLE TEXT — supersedes the 2026-12-21T02:31:26Z refresh and all earlier refreshes as the single source of truth. No intervening heavy work since the 02:31:26Z refresh except this timestamp re-confirmation. Gates re-verified at 2026-12-21T03:02:55Z (heavywork gate PASS heavy_session=session_20261221T011557Z session_ok=True root=499/500 reason=OK; campaign gate 19/19). Bottleneck audit clean: no active stub/incomplete/blocked session newer than the heavy session; core deps numpy/pandas/scipy/pytest/pyarrow installed; historical incomplete sessions are superseded pre-gate references, not active bottlenecks.
+# AGENT HANDOFF — Single Durable Handoff for Next Agentic Work Session — REFRESH_UTC: 20261221T030546Z
+REFRESH_UTC: 2026-12-21T03:05:46Z (20261221T030546Z). CURRENT DURABLE TEXT — supersedes the 2026-12-21T02:28:35Z refresh (and the 2026-12-21T02:31:26Z header) and all earlier refreshes as the single source of truth. No intervening heavy work since the 02:28:35Z refresh except this timestamp re-confirmation; item 34 / PREP-advance-53 remains NOT YET LANDED and is the NEXT MANDATORY action. Gates re-verified at 2026-12-21T03:05:46Z (heavywork gate PASS heavy_session=session_20261221T011557Z session_ok=True root=500/500 reason=OK; campaign gate 19/19). Bottleneck audit clean: no active stub/incomplete/blocked/inefficient session newer than the heavy session; core deps numpy/pandas/scipy/pytest/pyarrow installed; historical incomplete sessions are superseded pre-gate references, not active bottlenecks.
 
 ## Repository-name prioritization (rank-0 ACTIVE vs terminal/CLOSED)
 
@@ -89,7 +89,7 @@ Run these in order in one fresh session; do not stop after a verify-only/probe-o
 ## Bottleneck Audit — This Refresh (2026-12-21T03:02:55Z)
 
 **Status: clean — no active stub/incomplete/blocked/inefficient session and no bottleneck removal required.** Verification performed:
-- Heavywork gate PASS: `heavy_session=session_20261221T011557Z`, `session_ok=True`, `root=499/500`, `reason=OK`. Campaign gate 19/19.
+- Heavywork gate PASS: `heavy_session=session_20261221T011557Z`, `session_ok=True`, `root=500/500`, `reason=OK`. Campaign gate 19/19.
 - Latest on-disk session equals the handoff heavy session: `session_20261221T011557Z`, complete — driver/check json+md, staging/check json+md, prereg json+md, evidence-audit json+md, trigger json, backfill manifest json+md, frontier-recompute json+md, premium-check json+md plus `.py` sources. No active stub/incomplete/blocked session is newer than it.
 - Earlier incomplete stub session `session_20261220T203200Z` (8 `.py` files only, no manifest/audit/trigger/prereg) was already removed; the older incomplete `2026-12-18T11:11:00Z` session is superseded, never a template, and retained as evidence rather than deleted (deleting research state is not a bottleneck removal and loses provenance).
 - Core deps present: numpy/pandas/scipy/pytest/pyarrow. PREP needs no network. No December or January outcome computed or read.
