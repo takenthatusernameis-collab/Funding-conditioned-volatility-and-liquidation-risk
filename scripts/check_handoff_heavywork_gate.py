@@ -1009,7 +1009,7 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # session_20261219T115933Z; the baseline is ratcheted again to
 # session_20261219T115933Z/59-21 and advance-39 must invent item 20 beyond
 # it or show evidenced downloads.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261221T011557Z"
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261221T070000Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -1241,6 +1241,19 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # either as the prior session with this check absent or as this session
     # with it ratcheted in; stale/dropped variants refuse.)
     "prep_advance51_chain_link_and_gate_baseline_ratchet",
+    # Ratcheted 2026-12-21 (PREP-advance-53/item 34, session_20261221T070000Z):
+    # driver-kind item 34 landed (driver 73 -> 74). The baseline is now
+    # 070000Z/74-21, so item 35 cannot copy-forward the item-33/34 set as a
+    # fake "new deliverable"; it must add a genuinely new driver-kind check
+    # beyond these 74/21 or evidenced downloads. Item 34 deliverable:
+    # prep_premium_425_330_present_95_missing_dec_tail_consistent (verifies
+    # the item-33 premium check count identity n_cells_checked(330) +
+    # n_missing_cells(95) == n_cells_expected(425), n_flagged == 0 and
+    # all_clear is True, that every missing cell is a 2026-12/2027-01 cell
+    # for one of BTCUSDT/ETHUSDT/BNBUSDT/SOLUSDT/XRPUSDT, and that the PREP
+    # prereg premium_check_json_sha256 binds the current premium-check sha;
+    # computes no December or January outcome.)
+    "prep_premium_425_330_present_95_missing_dec_tail_consistent",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
