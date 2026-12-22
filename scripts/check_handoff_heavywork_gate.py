@@ -1240,7 +1240,16 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # bindings, and that the gate-script anti-churn baseline is coherent
     # either as the prior session with this check absent or as this session
     # with it ratcheted in; stale/dropped variants refuse.)
-    "prep_advance51_chain_link_and_gate_baseline_ratchet",
+    # Ratcheted 2026-12-22 (PREP-advance-53/item 34, session_20261221T220010Z):
+    # driver-kind item 34 landed (driver 73 -> 74). The baseline is now
+    # 220010Z/74-21, so item 35 cannot copy-forward the item-32/33/34 set as a
+    # fake "new deliverable"; it must add a genuinely new driver-kind check
+    # beyond these 74/21 or evidenced downloads. Item 34 deliverable:
+    # prep_premium_425_330_present_95_missing_dec_tail_consistent (Verifies the
+    # item-34 premium check records the 330/95/425 cell identity, zero flags,
+    # and binds the current premium/frontier shas without computing any
+    # 2026-12/2027-01 outcome.)
+    "prep_premium_425_330_present_95_missing_dec_tail_consistent",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
