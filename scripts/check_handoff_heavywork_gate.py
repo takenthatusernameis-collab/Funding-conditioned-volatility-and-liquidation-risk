@@ -1015,7 +1015,7 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # returns to the last green session 220010Z/74-21. The next item 35 must add
 # a genuinely new driver/staging check beyond these 74/21 or evidenced
 # downloads; it may not ratchet on the quarantined 041538Z set.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261222T045857Z"
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261222T110300Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -1279,6 +1279,19 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # 045857Z/75-21 once item 35 landed green; the next item 36 must add a
     # genuinely new driver/staging check beyond this set (or evidenced
     # downloads) and must not ratchet on the quarantined 041538Z set.
+    # Ratcheted 2026-12-22 (PREP-advance-55 / item 36, session_20261222T110300Z):
+    # driver-kind item 36 landed (driver 75 -> 76). The baseline is now
+    # 110300Z/76-21, so item 37 cannot copy-forward the item-34/35/36 set
+    # as a fake "new deliverable"; it must add a genuinely new driver/staging
+    # check beyond these 76/21 or evidenced downloads. Item 36 deliverable:
+    # prep_advance54_chain_link_and_gate_baseline_ratchet (Verifies the
+    # advance-54 chain link (session_20261222T045857Z to
+    # prior_prep_advance_54_prereg_sha256) is present in the driver
+    # _advance_keys, bound in the audit EXPECTED_CHAIN and the new PREP prereg
+    # bindings, and that the gate-script anti-churn baseline is coherent either
+    # as the prior session with this check absent or as this session with it
+    # ratcheted in; stale/dropped variants refuse.)
+    "prep_advance54_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
