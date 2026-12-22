@@ -1015,7 +1015,7 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # returns to the last green session 220010Z/74-21. The next item 35 must add
 # a genuinely new driver/staging check beyond these 74/21 or evidenced
 # downloads; it may not ratchet on the quarantined 041538Z set.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261221T220010Z"
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261222T045857Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -1257,15 +1257,28 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # and binds the current premium/frontier shas without computing any
     # 2026-12/2027-01 outcome.)
     "prep_premium_425_330_present_95_missing_dec_tail_consistent",
+    # Ratcheted 2026-12-22 (PREP-advance-54/item 35, session_20261222T045857Z):
+    # driver-kind item 35 landed (driver 74 -> 75). The baseline is now
+    # 045857Z/75-21, so item 36 cannot copy-forward the item-33/34/35 set as a
+    # fake "new deliverable"; it must add a genuinely new driver/staging check
+    # beyond these 75/21 or evidenced downloads. Item 35 deliverable:
+    # prep_advance53_chain_link_and_gate_baseline_ratchet (Verifies the
+    # advance-53 chain link (session_20261221T220010Z to
+    # prior_prep_advance_53_prereg_sha256) is present in the driver
+    # _advance_keys, bound in the audit EXPECTED_CHAIN and the new PREP prereg
+    # bindings, and that the gate-script anti-churn baseline is coherent
+    # either as the prior session with this check absent or as this session
+    # with it ratcheted in; stale/dropped variants refuse.)
+    "prep_advance53_chain_link_and_gate_baseline_ratchet",
     # QUARANTINED 2026-12-22T04:53:00Z: the PREP-advance-54/item 35 attempt in
     # session_20261222T041538Z was NON-GREEN (its driver check had 3 circular
     # e2e rehearsal checks false and its PREP prereg bound a stale driver-check
     # sha), so it was moved to
     # handoff_archive/session_20261222T041538Z_incomplete_item35_not_green_quarantined_20261222T045300Z
-    # and is NOT a template or baseline. The gate baseline stays at
-    # 220010Z/74-21; the next item 35 must add a genuinely new driver/staging
-    # check beyond this set (or evidenced downloads) and must not ratchet on
-    # the quarantined 041538Z set.
+    # and is NOT a template or baseline. The gate baseline was ratcheted to
+    # 045857Z/75-21 once item 35 landed green; the next item 36 must add a
+    # genuinely new driver/staging check beyond this set (or evidenced
+    # downloads) and must not ratchet on the quarantined 041538Z set.
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
