@@ -1009,7 +1009,7 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # session_20261219T115933Z; the baseline is ratcheted again to
 # session_20261219T115933Z/59-21 and advance-39 must invent item 20 beyond
 # it or show evidenced downloads.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261221T011557Z"
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261221T220010Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the

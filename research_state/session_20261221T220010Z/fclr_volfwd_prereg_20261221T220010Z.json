@@ -2,7 +2,7 @@
  "bindings": {
   "backfill_manifest_json_sha256": "d42c4bc16d06c00e382aaec9ddd343faeee97c9bcd15b4418e140f40b129c538",
   "backfill_manifest_md_sha256": "a07f7830a517df5c5e86d5176abc07ac3cc61fba66aab982ba9bc65b359397e5",
-  "execute_driver_check_json_sha256": "af9543bb8a856e75d1cf64f7c4a8c5fa683ebf862b6595160dfc3a2ea69476c3",
+  "execute_driver_check_json_sha256": "ccac204fc65480e177398b5550a30d0548719154e0d37c3c46fbd4cc613806a2",
   "forward_cell": {
    "embargo": [
     "2026-11-24",

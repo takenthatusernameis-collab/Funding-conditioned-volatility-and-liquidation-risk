@@ -1245,7 +1245,9 @@ def self_test() -> int:
                 "prep_advance48_chain_link_and_gate_baseline_ratchet",
                 "prep_advance49_chain_link_and_gate_baseline_ratchet",
                 "prep_advance50_chain_link_and_gate_baseline_ratchet",
-                "prep_advance51_chain_link_and_gate_baseline_ratchet")
+                "prep_advance51_chain_link_and_gate_baseline_ratchet",
+                "prep_premium_425_330_present_95_missing_dec_tail_consistent",
+            )
             _item7_names = (
                 "duplicate_out_of_order_keys_detected",
                 "funding_missing_not_zero_filled",
@@ -1785,7 +1787,9 @@ def self_test() -> int:
                         "prep_advance48_chain_link_and_gate_baseline_ratchet",
                         "prep_advance49_chain_link_and_gate_baseline_ratchet",
                         "prep_advance50_chain_link_and_gate_baseline_ratchet",
-                        "prep_advance51_chain_link_and_gate_baseline_ratchet")
+                        "prep_advance51_chain_link_and_gate_baseline_ratchet",
+                        "prep_premium_425_330_present_95_missing_dec_tail_consistent",
+                    )
                     _e2e_ok = (
                         _e2e_ar.returncode == 0
                         and _e2e_doc.get("all_checks_match") is True
