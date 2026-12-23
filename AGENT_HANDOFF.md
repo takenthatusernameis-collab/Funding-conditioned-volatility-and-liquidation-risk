@@ -317,3 +317,15 @@ The quarantined 15:30:00Z attempt is not a heavy session, not a template, and no
 ## Gate authority (current, 2026-12-23T22:24:48Z)
 
 Heavy session and latest green session: `session_20261223T123000Z` (item 44 / PREP-advance-63). Item 45 / PREP-advance-64 is NOT landed and is mandatory. Quarantined attempts (084500Z, 153000Z, 192700Z) are non-green/non-template/non-baseline and must not be resumed, promoted, or copy-forwarded. Grandfather markers: `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z`, `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z`. Gates: heavywork PASS, campaign 19/19 PASS, root 499/500, 0 active workflow runs. No idle exit: handoff-only/verify/probe/prepare-only refreshes are not progress and are not green.
+
+## Refresh verification at 2026-12-23T22:26:51Z (this session)
+
+- Re-ran `python3 scripts/check_handoff_heavywork_gate.py` -> `[PASS] ... handoff=True markers=True heavy_session=session_20261223T123000Z session_ok=True root=499/500 reason=OK`.
+- Re-ran `python3 scripts/fclr_campaign_gate.py --arm all` -> `campaign gate: 19/19 checks passed`.
+- Re-ran `python3 scripts/prepare_volfwd_session.py --dry-run` -> `advance=64`, `template_session=session_20261223T123000Z`, `template_prereg_sha256=f2b90c6686a1c42cc37e47b3003366f797f8a0a8642d4c6dd576e7db78469891`; no session written.
+- Bottleneck sweep: no new blocker; no blocked/inefficient session; no incomplete session newer than `session_20261223T123000Z`; the three quarantines (084500Z prep-only, 153000Z incomplete item 45, 192700Z incomplete prep-advance-64) remain non-green/non-template/non-baseline and are not `session_<UTC>` literals in this handoff.
+- Confirmed root `research_state/*.md`+`*.json` count = 499/500; this refresh added no root md/json.
+- Confirmed `scripts/prepare_volfwd_session.py` still defines and invokes `_patch_advance62_block` (fail-closed, idempotent, compile-verified).
+- Workflow diagnostics: 202/202 rows completed; latest 8 all `success`/`completed` through 2026-12-23T17:09:11Z; 0 active/nonterminal runs; no blocked run.
+- No December or January outcome computed or read.
+- Repository-name inference: Half 1 (funding-conditioned volatility) rank-0 ACTIVE; Half 2 (liquidation-risk) terminal/CLOSED. The only valid next action is item 45 / PREP-advance-64 — NOT EXECUTE before 2027-01-08T00:00:00Z. Item 45 NOT LANDED; mandatory. This handoff-only refresh does not land item 45 and does not count as green.
