@@ -1,18 +1,18 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T073347Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T073855Z)
 
-# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T07:33:47Z
+# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T07:38:55Z
 
 **STATUS: CURRENT — not superseded. Active initial task message for the next agentic work session.**
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-61-ITEM-42-20261223T073347Z**
-**REFRESH_UTC: 20261223T073347Z**
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-61-ITEM-42-20261223T073855Z**
+**REFRESH_UTC: 20261223T073855Z**
 
 ## BOTTOM LINE (read first)
 
 Items 31-41 COMPLETE/GREEN (advance-50..60). Item 41 landed GREEN in `session_20261223T063500Z` (driver 81-21, staging 21-21, audit 20/20 all true, `prereg_binds_current_files=true`, trigger fired, NEW PREP prereg sha `d459cd5c5b4cbe5b5bb3b04723ba884df627047f3948ece3203821f554be5cfd`).
 **Item 42 / PREP-advance-61 is NOT landed.** It is the single mandatory next action.
 
-Gates verified at this refresh (2026-12-23T07:33:47Z): campaign gate 19/19 PASS. Heavywork gate was FAILING due to missing `VOL_FWD_GRANDFATHER_EXPIRES_<UTC>` marker (bottleneck: no marker fails closed into EXECUTE phase, which requires eval/recompute artifacts forbidden in PREP). Marker added below; PREP phase restored. Template-only `20261223T054050Z` and `20261223T035956Z` quarantined as non-green evidence only. No December or January outcome computed or read.
+Gates verified at this refresh (2026-12-23T07:38:55Z): campaign gate 19/19 PASS. Heavywork gate was FAILING due to missing `VOL_FWD_GRANDFATHER_EXPIRES_<UTC>` marker (bottleneck: no marker fails closed into EXECUTE phase, which requires eval/recompute artifacts forbidden in PREP). Marker added below; PREP phase restored. Template-only `20261223T054050Z` and `20261223T035956Z` quarantined as non-green evidence only. No December or January outcome computed or read.
 
 ## Grandfather expiry markers (bottleneck removal)
 
