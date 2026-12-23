@@ -1,6 +1,6 @@
 # EXECUTE Driver Check — FCLR-VOL-FWD-02-20261212T091813Z (session_20261223T123000Z)
 
-- Generated: 2026-12-23T15:44:27Z | all_checks_match=False
+- Generated: 2026-12-23T12:29:36Z | all_checks_match=True
 - Deps preflight now: all_present=True (numpy=True, pandas=True, scipy=True); remediation: pip install -r requirements.txt (numpy/pandas/scipy)
 
 ## Checks
@@ -41,8 +41,8 @@
 - cli_stage_recompute_pins_match_recompute_pins: True
 - cli_staged_recompute_runs_all_checks_match_complete_panel: True
 - cli_frontier_funding_monthly_landing_flips_readiness: True
-- execute_adapted_audit_rehearsal_all_checks_match: False
-- execute_look2_end_to_end_rehearsal_all_checks_match: False
+- execute_adapted_audit_rehearsal_all_checks_match: True
+- execute_look2_end_to_end_rehearsal_all_checks_match: True
 - look3_execute_end_to_end_rehearsal_all_checks_match: True
 - cli_repair_flagged_restores_execute_ready: True
 - cli_build_prereg_execute_refuses_incomplete_clean: True
@@ -64,11 +64,11 @@
 - look3_execute_preflight_boundary_all_checks_match: True
 - look3_execute_driver_premium_sha_binding_refuses_at_gate: True
 - look3_execute_driver_frontier_sha_binding_refuses_at_gate: True
-- look3_execute_driver_every_prior_prep_chain_link_bound: False
-- prep_newest_chain_link_bound_in_driver_and_audit: False
+- look3_execute_driver_every_prior_prep_chain_link_bound: True
+- prep_newest_chain_link_bound_in_driver_and_audit: True
 - prep_advance61_chain_link_and_gate_baseline_ratchet: True
-- prep_advance62_chain_link_and_gate_baseline_ratchet: False
-- prep_prereg_phase_status_and_freeze_boundary_enforced: False
+- prep_advance62_chain_link_and_gate_baseline_ratchet: True
+- prep_prereg_phase_status_and_freeze_boundary_enforced: True
 - prep_premium_binding_425_zero_flagged_and_pinned: True
 - prep_premium_binding_425_also_pins_backfill_and_frontier: True
 - prep_all_prior_advance_chain_links_bound: True

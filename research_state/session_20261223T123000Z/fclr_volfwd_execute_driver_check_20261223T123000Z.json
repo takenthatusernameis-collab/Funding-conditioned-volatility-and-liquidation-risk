@@ -1,5 +1,5 @@
 {
- "all_checks_match": false,
+ "all_checks_match": true,
  "campaign_id": "FCLR-VOL-FWD-02-20261212T091813Z",
  "checks": {
   "arm_a_panel_report_sha_match": true,
@@ -20,10 +20,10 @@
   "deps_preflight_reports_honestly": true,
   "duplicate_out_of_order_keys_detected": true,
   "embargo_exact_7d_enforced": true,
-  "execute_adapted_audit_rehearsal_all_checks_match": false,
+  "execute_adapted_audit_rehearsal_all_checks_match": true,
   "execute_happy_path_design_identical": true,
   "execute_happy_path_flags": true,
-  "execute_look2_end_to_end_rehearsal_all_checks_match": false,
+  "execute_look2_end_to_end_rehearsal_all_checks_match": true,
   "execute_refuses_flagged_premium": true,
   "execute_refuses_incomplete_frontier": true,
   "execute_refuses_partial_premium_290": true,
@@ -35,7 +35,7 @@
   "fwd_row_perturbation_does_not_change_past_forecasts": true,
   "interrupted_grid_resumes_exact_terminal_keys": true,
   "liq_xsec_panel_report_sha_match": true,
-  "look3_execute_driver_every_prior_prep_chain_link_bound": false,
+  "look3_execute_driver_every_prior_prep_chain_link_bound": true,
   "look3_execute_driver_frontier_sha_binding_refuses_at_gate": true,
   "look3_execute_driver_premium_sha_binding_refuses_at_gate": true,
   "look3_execute_end_to_end_rehearsal_all_checks_match": true,
@@ -71,14 +71,14 @@
   "prep_advance59_chain_link_and_gate_baseline_ratchet": true,
   "prep_advance60_chain_link_and_gate_baseline_ratchet": true,
   "prep_advance61_chain_link_and_gate_baseline_ratchet": true,
-  "prep_advance62_chain_link_and_gate_baseline_ratchet": false,
+  "prep_advance62_chain_link_and_gate_baseline_ratchet": true,
   "prep_all_prior_advance_chain_links_bound": true,
   "prep_allows_expected_incomplete_panel": true,
-  "prep_newest_chain_link_bound_in_driver_and_audit": false,
+  "prep_newest_chain_link_bound_in_driver_and_audit": true,
   "prep_premium_425_330_present_95_missing_dec_tail_consistent": true,
   "prep_premium_binding_425_also_pins_backfill_and_frontier": true,
   "prep_premium_binding_425_zero_flagged_and_pinned": true,
-  "prep_prereg_phase_status_and_freeze_boundary_enforced": false,
+  "prep_prereg_phase_status_and_freeze_boundary_enforced": true,
   "prep_refuses_flagged_premium": true,
   "recompute_pins_match_hashlib": true,
   "recompute_pins_refuse_before_eval": true,
@@ -104,7 +104,7 @@
   }
  },
  "execute_order": "pip install -r requirements.txt -> backfill remainder -> frontier complete=true (daily AND funding-monthly split-readiness) -> premium 0-flagged/425 (if flagged: driver --repair-flagged quarantine+re-download, then re-check) -> driver build_prereg EXECUTE (refuses otherwise) -> stage eval via staging helper -> run eval -> driver recompute_pins (post-eval) -> stage+run recompute all_checks_match=true -> audit/trigger",
- "generated_utc": "2026-12-23T15:44:27Z",
+ "generated_utc": "2026-12-23T12:29:36Z",
  "look3_prereg_freeze": {
   "campaign_id": "FCLR-VOL-FWD-03-20261223T123000Z",
   "forward_cell": {
@@ -128,7 +128,7 @@
   "frozen_before_outcomes": true,
   "note": "Freeze proven in temp dir by this self-test; real sidecar written by --freeze-look3-prereg under fclr_volfwd_look3_prereg_<UTC>.json (distinct prefix).",
   "phase": "PREP",
-  "template_prereg_sha256": "a21f6ba37cd85e7bdbc717eaa0bac2d308fe995468bb099121f19cc369cff704"
+  "template_prereg_sha256": "c86b510a27b91eea49bc5fb44ec975da57d09c8dcf6ea060dfc83f22864843dc"
  },
  "look3_scaffold": {
   "alpha_k": 0.004166666666666667,
@@ -179,8 +179,8 @@
   "look_k": 3,
   "note": "Skeleton derived from the latest FWD-02 template; NOT frozen, no look-3 prereg written, no outcome touched. CLI: --look3-scaffold prints it read-only.",
   "status": "SKELETON_NOT_FROZEN",
-  "template_prereg_sha256": "a21f6ba37cd85e7bdbc717eaa0bac2d308fe995468bb099121f19cc369cff704",
-  "template_session_id": "session_20261223T153000Z",
+  "template_prereg_sha256": "c86b510a27b91eea49bc5fb44ec975da57d09c8dcf6ea060dfc83f22864843dc",
+  "template_session_id": "session_20261223T112635Z",
   "validation_errors": []
  },
  "mode": "SELF_TEST_NO_OUTCOMES",
