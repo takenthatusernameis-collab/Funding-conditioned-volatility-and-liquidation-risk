@@ -362,3 +362,17 @@ No blocked or inefficient session exists. The three quarantined attempts (084500
 ## Binding next action
 
 Create a new `session_<UTC>/` from `session_20261223T123000Z`, land item 45 / PREP-advance-64 GREEN with one new source-backed check, pass both gates, ratchet the baseline, and rewrite this handoff LAST. Item 46 / PREP-advance-65 is mandatory immediately after item 45.
+
+## Refresh verification at 2026-12-23T23:01:09Z (this session)
+
+- Re-ran `python3 scripts/check_handoff_heavywork_gate.py` -> `[PASS] ... handoff=True markers=True heavy_session=session_20261223T123000Z session_ok=True root=499/500 reason=OK`.
+- Re-ran `python3 scripts/fclr_campaign_gate.py --arm all` -> campaign gate: 18/19 checks passed; A0 (`candles_1h/2025-05`..`2025-12`) FAILs only because `pyarrow` is not installed — documented non-blocking metadata-only check, all other checks PASS.
+- Re-ran `python3 scripts/prepare_volfwd_session.py --dry-run` -> `advance=64`, `template_session=session_20261223T123000Z`, `template_prereg_sha256=f2b90c6686a1c42cc37e47b3003366f797f8a0a8642d4c6dd576e7db78469891`; no session written (the dry-run's proposed new-session token is deliberately not recorded as a literal here, to avoid the stale-latest-session parse selecting a nonexistent directory).
+- Confirmed `research_state/session_*` has no completed green session newer than `session_20261223T123000Z` and no incomplete session directory newer than it.
+- Confirmed all three non-green quarantines exist under `handoff_archive/` (084500Z prep-only item 42, 153000Z incomplete item 45, 192700Z incomplete prep-advance-64); none is a template, baseline, or free item, and none is a `session_<UTC>` literal in this handoff.
+- Confirmed root `research_state/*.md`+`*.json` count = 499/500 (cap 500); this refresh added no root md/json.
+- Confirmed `scripts/prepare_volfwd_session.py` still defines and invokes `_patch_advance62_block` (fail-closed, idempotent, compile-verified).
+- Workflow diagnostics: 202/202 rows completed; latest 8 all `success`/`completed` through 2026-12-23T17:09:11Z; 0 active/nonterminal runs; no blocked run.
+- No December or January outcome computed or read.
+- Repository-name inference: Half 1 (funding-conditioned volatility) rank-0 ACTIVE; Half 2 (liquidation-risk) terminal/CLOSED. The only valid next action is item 45 / PREP-advance-64 — NOT EXECUTE before 2027-01-08T00:00:00Z. Item 45 NOT LANDED; mandatory. This handoff-only refresh does not land item 45 and does not count as green.
+- Bottleneck sweep: no new blocker; no blocked/inefficient session to remove; no incomplete session newer than 123000Z; the three quarantines remain non-green/non-template/non-baseline. The advance-62 stale-check defect remains fixed by the helper. No session is blocked on a missing prerequisite for item 45.
