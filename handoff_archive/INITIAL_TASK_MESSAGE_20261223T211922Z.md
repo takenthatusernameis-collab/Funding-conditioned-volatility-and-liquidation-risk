@@ -1,0 +1,28 @@
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T211922Z)
+
+# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T21:19:22Z
+
+**STATUS: CURRENT — not superseded. Active initial task message for the next agentic work session. This refresh (20261223T211922Z) re-verified live state: heavywork gate PASS, campaign gate 19/19 PASS, prepare dry-run advance=64 from template `session_20261223T123000Z`, root md+json 499/500, three quarantines present (084500Z prep-only, 153000Z incomplete item 45, 192700Z incomplete item-45 PREP set), advance-62 repair helper present, no blocked/inefficient session, no incomplete session newer than 123000Z, 0 active workflow runs, and no new bottleneck. This handoff-only refresh does not land item 45 and does not count as green.**
+
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-64-ITEM-45-20261223T211922Z**
+**REFRESH_UTC: 20261223T211922Z**
+
+## INFERRED INITIAL TASK (repo-name priority, timestamped 2026-12-23T21:19:22Z)
+
+- Repo: `Funding-conditioned-volatility-and-liquidation-risk`. Half 1 = funding-conditioned volatility: rank-0, ACTIVE, the only executable heavy work. Half 2 = liquidation-risk: terminal/CLOSED on the frozen panel; do not reopen.
+- Inferred task (default when explicit directions are absent): **LAND item 45 / PREP-advance-64 GREEN** in a fresh session copied from `session_20261223T123000Z`, with one genuinely new source-backed driver/staging check beyond the 84/21 baseline (or evidenced downloads with `downloaded_verified > 0`, per-record 64-hex `zip_sha256`, and a `data.binance.vision` URL), implemented in the copied/edited `.py`; then run the audit to 20/20 after the final manifest, rebuild the PREP prereg after the final driver JSON, ratchet the anti-churn baseline to the new session, and rewrite this handoff LAST.
+- Constraint: NOT EXECUTE before `2027-01-08T00:00:00Z`; NOT a finalization redo of items 1-44; NOT a handoff-only/verify-only/probe-only/prepare-only refresh; NOT a copy-forward of quarantined attempts as green; NOT the liquidation half.
+- Status at 2026-12-23T21:19:22Z: item 45 NOT LANDED. The 15:30:00Z and 19:27:00Z PREP-advance-64 attempts are quarantined and non-green; they must not be resumed, promoted, or copy-forwarded. No other session is blocked or inefficient; the only heavy session remains `session_20261223T123000Z` and the only valid next action is item 45.
+- No-escape: any session without its own implemented new check, a 20/20 audit rerun after the final manifest, a prereg rebuilt after the final driver JSON, a trigger naming the deliverable, and a gate ratchet that makes the prior set fail by construction is INVALID and must be quarantined, not logged green.
+
+## NEXT ACTION (one line)
+
+LAND item 45 / PREP-advance-64 GREEN in a fresh session copied from `session_20261223T123000Z` with one genuinely new source-backed driver/staging check beyond the 84/21 baseline; the helper auto-repairs the copied stale `prep_advance62_chain_link_and_gate_baseline_ratchet` block to bind `session_20261223T112635Z` / sha `c86b510a27b91eea49bc5fb44ec975da57d09c8dcf6ea060dfc83f22864843dc`, so no manual advance-62 patch is needed when using `prepare_volfwd_session.py` (a manual copy must still patch it); rerun the audit only after the backfill manifest is final and rebuild the PREP prereg only after the final driver check JSON; do not use, resume, or copy-forward the quarantined 15:30:00Z attempt; do not touch Half 2 liquidation-risk. An incomplete prepared template (8 `.py` scripts only, no sidecars) was found and removed as a bottleneck; the next agent must re-create it through `prepare_volfwd_session.py` and complete the full heavy-work sequence to land item 45. This refresh is handoff-only and is not item 45. A real /tmp helper rehearsal passed (compiled driver; advance-62 block pins 112635Z/c86b510a; audit EXPECTED_CHAIN binds 123000Z/f2b90c66); the new check is audit-referenced but intentionally not implemented in the copied driver, so land it in the driver before the first self-test.
+
+## Focus campaign (anti-avoidance)
+
+Items 44 COMPLETE/GREEN in `session_20261223T123000Z` (advance-63). Item 45 / PREP-advance-64 is the single mandatory next action. Item 46 / PREP-advance-65 is mandatory immediately after item 45, then item 47/48/... idle-fill until 2027-01-08T00:00:00Z, then EXECUTE look 2, then post-EXECUTE PREP, then look-3 EXECUTE on/after 2027-02-08T00:00:00Z. Every green session must advance the item counter by exactly one, implement its own new check in the copied/edited `.py`, rerun the audit to 20/20 after the final manifest, rebuild the PREP prereg after the final driver JSON, fire a trigger naming the deliverable, ratchet the anti-churn baseline to itself, and pass both gates. A handoff refresh, verify-only run, probe-only run, prepare-only session, pass-gate-only run, or copy-forward of any quarantined attempt never counts; such a session is quarantined with a `NOTE.md`, not promoted. No idle exit.
+
+## Gate authority
+
+Heavy session and latest green session: `session_20261223T123000Z` (item 44 / PREP-advance-63). Item 45 / PREP-advance-64 is NOT landed. Quarantined attempts (084500Z, 153000Z, 192700Z) are non-green/non-template/non-baseline and must not be resumed, promoted, or copy-forwarded. Grandfather markers: `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z`, `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z`.
