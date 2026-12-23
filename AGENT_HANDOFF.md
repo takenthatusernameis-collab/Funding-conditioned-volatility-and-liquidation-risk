@@ -1,11 +1,11 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T181648Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T181939Z)
 
-# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T18:16:48Z
+# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T18:19:39Z
 
 **STATUS: CURRENT — not superseded. Active initial task message for the next agentic work session. This refresh re-verified live state, refreshed the timestamp/status, re-confirmed the task ID format `FCLR-VOL-FWD-02-PREP-ADVANCE-<n>-ITEM-<m>-<ts>`, explicitly marked every session older than `session_20261223T123000Z` as historical/non-template, quarantined the incomplete PREP-advance-64 attempt from 15:30:00Z, restored the corrupted `session_20261223T123000Z` green driver-check artifacts, AND REMOVED THE DOCUMENTED ADVANCE-62 STALE-CHECK BOTTLENECK by teaching `scripts/prepare_volfwd_session.py` to repair that block automatically (fail-closed, idempotent, compile-verified). Item 45 remains NOT LANDED and mandatory. An incomplete prepared template (only the 8 stage `.py` scripts copied, no JSON/MD sidecars, no backfill/frontier/premium/self-test/prereg/audit done) was found and removed as a bottleneck so the gate stays green; it is NOT green and must be re-created through the full sequence to land item 45. This handoff-only refresh does not land item 45 and does not count as green.**
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-64-ITEM-45-20261223T181648Z**
-**REFRESH_UTC: 20261223T181648Z**
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-64-ITEM-45-20261223T181939Z**
+**REFRESH_UTC: 20261223T181939Z**
 
 **NEXT ACTION (one line): LAND item 45 / PREP-advance-64 GREEN in a fresh session copied from `session_20261223T123000Z` with one genuinely new source-backed driver/staging check beyond the 84/21 baseline; the helper now auto-repairs the copied stale `prep_advance62_chain_link_and_gate_baseline_ratchet` block to bind `session_20261223T112635Z` / sha `c86b510a27b91eea49bc5fb44ec975da57d09c8dcf6ea060dfc83f22864843dc`, so no manual advance-62 patch is needed when using `prepare_volfwd_session.py` (a manual copy must still patch it); rerun the audit only after the backfill manifest is final and rebuild the PREP prereg only after the final driver check JSON; do not use, resume, or copy-forward the quarantined 15:30:00Z attempt; do not touch Half 2 liquidation-risk. An incomplete prepared template (8 `.py` scripts only, no sidecars) was found and removed as a bottleneck; the next agent must re-create it through `prepare_volfwd_session.py` and complete the full heavy-work sequence to land item 45. This refresh is handoff-only and is not item 45.**
 
