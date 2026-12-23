@@ -1,6 +1,6 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T183204Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T191442Z)
 
-# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T18:32:04Z
+# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T19:14:42Z
 
 **STATUS: CURRENT — not superseded. Active initial task message for the next agentic work session. This refresh re-verified live state (heavywork gate PASS, campaign gate 19/19 PASS, prepare dry-run advance=64 from template 123000Z, root md+json 499/500, both quarantines present, advance-62 repair helper present), refreshed the timestamp/status, re-confirmed the task ID format `FCLR-VOL-FWD-02-PREP-ADVANCE-<n>-ITEM-<m>-<ts>`, explicitly marked every session older than `session_20261223T123000Z` as historical/non-template, quarantined the incomplete PREP-advance-64 attempt from 15:30:00Z, restored the corrupted `session_20261223T123000Z` green driver-check artifacts, AND REMOVED THE DOCUMENTED ADVANCE-62 STALE-CHECK BOTTLENECK by teaching `scripts/prepare_volfwd_session.py` to repair that block automatically (fail-closed, idempotent, compile-verified). Item 45 remains NOT LANDED and mandatory. An incomplete prepared template (only the 8 stage `.py` scripts copied, no JSON/MD sidecars, no backfill/frontier/premium/self-test/prereg/audit done) was found and removed as a bottleneck so the gate stays green; it is NOT green and must be re-created through the full sequence to land item 45. This handoff-only refresh does not land item 45 and does not count as green.**
 
