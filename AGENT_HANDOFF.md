@@ -1,11 +1,11 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T142946Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T143049Z)
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T14:29:46Z
 
 **STATUS: CURRENT — not superseded. Active initial task message for the next agentic work session. This refresh re-verified live state, refreshed the timestamp/status, re-confirmed the task ID format `FCLR-VOL-FWD-02-PREP-ADVANCE-<n>-ITEM-<m>-<ts>`, and explicitly marked every session older than `session_20261223T123000Z` as historical/non-template. Item 45 remains NOT LANDED and mandatory. This handoff-only refresh does not land item 45 and does not count as green.**
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-64-ITEM-45-20261223T142946Z**
-**REFRESH_UTC: 20261223T142946Z**
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-64-ITEM-45-20261223T143049Z**
+**REFRESH_UTC: 20261223T143049Z**
 
 **NEXT ACTION (one line): LAND item 45 / PREP-advance-64 GREEN in a fresh session copied from `session_20261223T123000Z` with one genuinely new source-backed driver/staging check beyond the 84/21 baseline; do not re-use or copy-forward the 123000Z set; do not touch Half 2 liquidation-risk. This refresh is handoff-only and is not item 45.**
 
