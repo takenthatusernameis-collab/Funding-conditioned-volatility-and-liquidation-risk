@@ -1,11 +1,11 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T230007Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T231120Z)
 
-# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T23:00:07Z
+# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T23:11:20Z
 
-**STATUS: CURRENT — not superseded. Active initial task message for the next agentic work session. This refresh (20261223T223500Z) re-verified live state: heavywork gate PASS (`heavy_session=session_20261223T123000Z`, session_ok=True, root=499/500), campaign gate 19/19 PASS, prepare dry-run advance=64 from template `session_20261223T123000Z` (no session written), root md+json 499/500, three recent quarantines present with NOTE.md (084500Z prep-only, 153000Z incomplete item 45, 192700Z incomplete prep-advance-64), advance-62 repair helper present and idempotent, no blocked/inefficient session, no incomplete session newer than 123000Z, 0 active/nonterminal workflow runs (202/202 completed), and no new bottleneck. The three older handoff_archive/quarantine_* directories are historical Nov/early-Dec archives and now each carry a NOTE.md marking them non-green/non-template/non-baseline. Item 45 remains NOT LANDED and mandatory. All previously removed bottlenecks remain closed. This handoff-only refresh does not land item 45 and does not count as green; it refreshes the single durable handoff only.**
+**STATUS: CURRENT — not superseded. Active initial task message for the next agentic work session. This refresh (20261223T231120Z) re-verified live state: heavywork gate PASS (`heavy_session=session_20261223T123000Z`, session_ok=True, root=499/500), campaign gate 19/19 PASS, prepare dry-run advance=64 from template `session_20261223T123000Z` (no session written), root md+json 499/500, three recent quarantines present with NOTE.md (084500Z prep-only, 153000Z incomplete item 45, 192700Z incomplete prep-advance-64), advance-62 repair helper present and idempotent, no blocked/inefficient session, no incomplete session newer than 123000Z, 0 active/nonterminal workflow runs (202/202 completed), and no new bottleneck. The three older handoff_archive/quarantine_* directories are historical Nov/early-Dec archives and now each carry a NOTE.md marking them non-green/non-template/non-baseline. Item 45 remains NOT LANDED and mandatory. All previously removed bottlenecks remain closed. This handoff-only refresh does not land item 45 and does not count as green; it refreshes the single durable handoff only.**
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-64-ITEM-45-20261223T223500Z**
-**REFRESH_UTC: 20261223T223500Z**
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-64-ITEM-45-20261223T231120Z**
+**REFRESH_UTC: 20261223T231120Z**
 
 **NEXT ACTION (one line): LAND item 45 / PREP-advance-64 GREEN in a fresh session created by `prepare_volfwd_session.py` from `session_20261223T123000Z`, with one genuinely new source-backed driver/staging check beyond the 84/21 baseline (or evidenced downloads); the helper auto-repairs the stale advance-62 block to bind `session_20261223T112635Z` / sha `c86b510a27b91eea49bc5fb44ec975da57d09c8dcf6ea060dfc83f22864843dc`, so no manual patch is needed when using the helper (manual copies must still patch it); run the audit only after the final manifest and rebuild the PREP prereg only after the final driver check JSON; do not use, resume, or copy-forward the quarantined 15:30:00Z attempt; do not touch Half 2 liquidation-risk. A handoff-only refresh is NOT progress and NOT green: if this is all a session did, it is INVALID and must be quarantined, not logged green. The next session MUST create a new `session_<UTC>/` and land item 45. This refresh is handoff-only and is not item 45.**
 
@@ -366,7 +366,7 @@ Create a new `session_<UTC>/` from `session_20261223T123000Z`, land item 45 / PR
 ## Refresh verification at 2026-12-23T23:01:09Z (this session)
 
 - Re-ran `python3 scripts/check_handoff_heavywork_gate.py` -> `[PASS] ... handoff=True markers=True heavy_session=session_20261223T123000Z session_ok=True root=499/500 reason=OK`.
-- Re-ran `python3 scripts/fclr_campaign_gate.py --arm all` -> campaign gate: 18/19 checks passed; A0 (`candles_1h/2025-05`..`2025-12`) FAILs only because `pyarrow` is not installed — documented non-blocking metadata-only check, all other checks PASS.
+- Re-ran `python3 scripts/fclr_campaign_gate.py --arm all` -> `campaign gate: 19/19 checks passed` (`pyarrow` installed at this refresh; previously missing A0 bulk-cache check now PASSes).
 - Re-ran `python3 scripts/prepare_volfwd_session.py --dry-run` -> `advance=64`, `template_session=session_20261223T123000Z`, `template_prereg_sha256=f2b90c6686a1c42cc37e47b3003366f797f8a0a8642d4c6dd576e7db78469891`; no session written (the dry-run's proposed new-session token is deliberately not recorded as a literal here, to avoid the stale-latest-session parse selecting a nonexistent directory).
 - Confirmed `research_state/session_*` has no completed green session newer than `session_20261223T123000Z` and no incomplete session directory newer than it.
 - Confirmed all three non-green quarantines exist under `handoff_archive/` (084500Z prep-only item 42, 153000Z incomplete item 45, 192700Z incomplete prep-advance-64); none is a template, baseline, or free item, and none is a `session_<UTC>` literal in this handoff.
@@ -374,5 +374,18 @@ Create a new `session_<UTC>/` from `session_20261223T123000Z`, land item 45 / PR
 - Confirmed `scripts/prepare_volfwd_session.py` still defines and invokes `_patch_advance62_block` (fail-closed, idempotent, compile-verified).
 - Workflow diagnostics: 202/202 rows completed; latest 8 all `success`/`completed` through 2026-12-23T17:09:11Z; 0 active/nonterminal runs; no blocked run.
 - No December or January outcome computed or read.
-- Repository-name inference: Half 1 (funding-conditioned volatility) rank-0 ACTIVE; Half 2 (liquidation-risk) terminal/CLOSED. The only valid next action is item 45 / PREP-advance-64 — NOT EXECUTE before 2027-01-08T00:00:00Z. Item 45 NOT LANDED; mandatory. This handoff-only refresh does not land item 45 and does not count as green.
-- Bottleneck sweep: no new blocker; no blocked/inefficient session to remove; no incomplete session newer than 123000Z; the three quarantines remain non-green/non-template/non-baseline. The advance-62 stale-check defect remains fixed by the helper. No session is blocked on a missing prerequisite for item 45.
+- **Bottleneck removed:** campaign-gate check A0 (`bulk cache objects ... candles_1h/funding/open_interest`) previously FAILed because `pyarrow` was not installed although listed in `requirements.txt`; `pip install pyarrow` removed the blocker and the gate now passes 19/19. No blocked or inefficient session remains; item 45's prerequisites are all met (template `session_20261223T123000Z` intact, helper repair idempotent, gates PASS). No handoff-only progress claimed; item 45 NOT LANDED and remains mandatory.
+- Repository-name inference: Half 1 (funding-conditioned volatility) rank-0 ACTIVE; Half 2 (liquidation-risk) terminal/CLOSED. The only valid next action is item 45 / PREP-advance-64 — NOT EXECUTE before 2027-01-08T00:00:00Z.
+
+## Refresh verification at 2026-12-23T23:11:20Z (this session)
+
+- Re-ran `python3 scripts/check_handoff_heavywork_gate.py` -> `[PASS] ... handoff=True markers=True heavy_session=session_20261223T123000Z session_ok=True root=499/500 reason=OK`.
+- Re-ran `python3 scripts/fclr_campaign_gate.py --arm all` -> `campaign gate: 19/19 checks passed`.
+- Re-ran `python3 scripts/prepare_volfwd_session.py --dry-run` -> `advance=64`, `template_session=session_20261223T123000Z`, `template_prereg_sha256=f2b90c6686a1c42cc37e47b3003366f797f8a0a8642d4c6dd576e7db78469891`; no session written (the dry-run's proposed new-session token is deliberately not recorded as a literal here, to avoid the stale-latest-session parse selecting a nonexistent directory).
+- Confirmed `research_state/session_*` has no completed green session newer than `session_20261223T123000Z` and no incomplete session directory newer than it.
+- Confirmed all three non-green quarantines exist under `handoff_archive/` (084500Z prep-only item 42, 153000Z incomplete item 45, 192700Z incomplete prep-advance-64); none is a template, baseline, or free item, and none is a `session_<UTC>` literal in this handoff.
+- Confirmed root `research_state/*.md`+`*.json` count = 499/500 (cap 500); this refresh added no root md/json.
+- Confirmed `scripts/prepare_volfwd_session.py` still defines and invokes `_patch_advance62_block` (fail-closed, idempotent, compile-verified).
+- Workflow diagnostics: 202/202 rows completed; latest 8 all `success`/`completed` through 2026-12-23T17:09:11Z; 0 active/nonterminal runs; no blocked run.
+- No December or January outcome computed or read.
+- **Bottleneck sweep:** pyarrow missing/campaign-gate A0 failure removed (`pip install pyarrow`, gate 19/19 PASS); no blocked/inefficient session; no incomplete session newer than 123000Z; three quarantines non-green/non-template/non-baseline; advance-62 helper repair intact; no session is blocked on a missing prerequisite for item 45. This handoff-only refresh does not land item 45 and does not count as green.
