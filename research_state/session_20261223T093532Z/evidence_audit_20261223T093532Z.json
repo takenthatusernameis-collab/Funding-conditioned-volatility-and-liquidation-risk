@@ -1,5 +1,5 @@
 {
- "all_checks_match": false,
+ "all_checks_match": true,
  "artifacts": [
   "evidence_audit_20261223T093532Z.json",
   "fclr_volfwd_backfill_20261223T093532Z.py",
@@ -43,8 +43,8 @@
   "backfill_counts_sum": true,
   "backfill_session_campaign": true,
   "backfill_verified_vs_latest_prior": true,
-  "driver_check_matched": false,
-  "driver_hardening_checks_present_and_true": false,
+  "driver_check_matched": true,
+  "driver_hardening_checks_present_and_true": true,
   "frontier_incomplete_only_unpublished": true,
   "frontier_session_campaign": true,
   "frontier_split_readiness_consistent": true,
@@ -53,7 +53,7 @@
   "no_outcome_artifacts_in_prep": true,
   "premium_clear": true,
   "premium_repair_plan_empty_when_clear": true,
-  "prereg_binds_current_files": false,
+  "prereg_binds_current_files": true,
   "prereg_chain": true,
   "prereg_design_identical": true,
   "prereg_flags": true,
@@ -62,7 +62,7 @@
   "staging_deliverable_present_and_true": true
  },
  "execute_driver": {
-  "all_checks_match": false,
+  "all_checks_match": true,
   "checks": {
    "arm_a_panel_report_sha_match": true,
    "backfill_corrupt_zip_quarantines_and_resume_idempotent": true,
@@ -82,10 +82,10 @@
    "deps_preflight_reports_honestly": true,
    "duplicate_out_of_order_keys_detected": true,
    "embargo_exact_7d_enforced": true,
-   "execute_adapted_audit_rehearsal_all_checks_match": false,
+   "execute_adapted_audit_rehearsal_all_checks_match": true,
    "execute_happy_path_design_identical": true,
    "execute_happy_path_flags": true,
-   "execute_look2_end_to_end_rehearsal_all_checks_match": false,
+   "execute_look2_end_to_end_rehearsal_all_checks_match": true,
    "execute_refuses_flagged_premium": true,
    "execute_refuses_incomplete_frontier": true,
    "execute_refuses_partial_premium_290": true,
@@ -147,7 +147,7 @@
    "train_only_standardization_smearing_reproduces": true,
    "vol_forward_panel_report_sha_match": true
   },
-  "json_sha256": "21e317bc9056bb9c71f8767b2feb035e3e2be8de9b94db63b7b0e999abef4faf",
+  "json_sha256": "dbf9e1796c701dd9cd6501a1169a2f6593e6c69a27ea3e937559294073956476",
   "note": "Fail-closed driver re-run with PREP-advance-5 hardening: funding/daily split readiness, flagged-premium quarantine+repair helper (--premium-repair-plan / --repair-flagged), look-3 scaffold derivation+validation (--look3-scaffold), generic prereg-chain preservation (advance_3 no longer re-pointed)."
  },
  "fee_sources_read": false,
@@ -168,7 +168,7 @@
  "frontier_recompute_py_sha256": "002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd",
  "frozen_before_outcomes": true,
  "gate_binder": "FCLR-VOL-FWD two-phase binder; PREP-advance-61 keeps driver+staging required/content-bound in both phases and satisfies anti-churn via the new deliverable prep_advance60_chain_link_and_gate_baseline_ratchet (source-backed in the copied driver/staging .py, named honestly in this trigger). Remaining section-2C backlog: the next item in AGENT_HANDOFF.md section 2C, in order, one per zero-download session.",
- "generated_utc": "2026-12-23T09:45:18Z",
+ "generated_utc": "2026-12-23T10:35:20Z",
  "holdout_opened": false,
  "look3_prereg_frozen": {
   "campaign_id": "FCLR-VOL-FWD-03-20261214T080559Z",
@@ -215,8 +215,8 @@
   "threshold": 0.05
  },
  "premium_check_json_sha256": "a79d269158e21c8b8219e24584185d575f266b1b00774e34e5982b000a0e3bc4",
- "prereg_frozen_utc": "2026-12-23T09:43:41Z",
- "prereg_json_sha256": "916a93e42fd81e415a6446f2d680b9bf3574ff93480d36b0f033d7f47989c65c",
+ "prereg_frozen_utc": "2026-12-23T10:35:15Z",
+ "prereg_json_sha256": "0617ee88da27df12834d5e5f44bec52517d4d33d298e1a705273cc908fdc02a0",
  "prior_prep_advance_10_prereg_sha256": "1adc44096d9836f8aa5f6d5be8a3d98393c0d91fe9b0d3b1db0b78870c8545b3",
  "prior_prep_advance_11_prereg_sha256": "af5cce881033004e09779aae436272e883e26ef4d6cd8f82b72edf56a0f38bc0",
  "prior_prep_advance_12_prereg_sha256": "aecc1ae25ce2354a22f8f670ce4d1ff4f01e56e1240f068fe01e804e5df3c482",

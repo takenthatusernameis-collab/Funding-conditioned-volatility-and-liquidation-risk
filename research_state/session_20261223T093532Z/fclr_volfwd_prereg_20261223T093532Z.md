@@ -1,13 +1,13 @@
 # Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20261223T093532Z, PREP)
 
-- Frozen: 2026-12-23T09:43:41Z | status: FROZEN_PRE_OUTCOMES
-- sha256: 916a93e42fd81e415a6446f2d680b9bf3574ff93480d36b0f033d7f47989c65c
+- Frozen: 2026-12-23T10:35:15Z | status: FROZEN_PRE_OUTCOMES
+- sha256: 0617ee88da27df12834d5e5f44bec52517d4d33d298e1a705273cc908fdc02a0
 
 Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
 
 - backfill_manifest_json_sha256: 121c89e46f71a40c5bbd2f0986b31e7797b434b924df4fb1fb7a98198bcf2157
 - backfill_manifest_md_sha256: d7a04c9c0832e7849193fffb8d558b25ad01706dbec87b341f22b119b0a9b03f
-- execute_driver_check_json_sha256: 65125e73c8c32ccac9daaf37979e60eb231cfc4d760d8f8e69832d6490b93ee7
+- execute_driver_check_json_sha256: dbf9e1796c701dd9cd6501a1169a2f6593e6c69a27ea3e937559294073956476
 - frontier_recompute_json_sha256: b58c95d87717a7f1063b1111b52c4dd994d607ef7d4922a0a50c1110318d5f95
 - frontier_recompute_py_sha256: 002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd
 - premium_check_json_sha256: a79d269158e21c8b8219e24584185d575f266b1b00774e34e5982b000a0e3bc4

@@ -1254,6 +1254,7 @@ def self_test() -> int:
                 "prep_advance57_chain_link_and_gate_baseline_ratchet",
                 "prep_advance58_chain_link_and_gate_baseline_ratchet",
                 "prep_advance59_chain_link_and_gate_baseline_ratchet",
+                "prep_advance60_chain_link_and_gate_baseline_ratchet",
             )
             _item7_names = (
                 "duplicate_out_of_order_keys_detected",
@@ -1803,6 +1804,7 @@ def self_test() -> int:
                         "prep_advance57_chain_link_and_gate_baseline_ratchet",
                         "prep_advance58_chain_link_and_gate_baseline_ratchet",
                         "prep_advance59_chain_link_and_gate_baseline_ratchet",
+                        "prep_advance60_chain_link_and_gate_baseline_ratchet",
                     )
                     _e2e_ok = (
                         _e2e_ar.returncode == 0
