@@ -1,6 +1,6 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T191442Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T191745Z)
 
-# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T19:14:42Z
+# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T19:17:45Z
 
 **STATUS: CURRENT — not superseded. Active initial task message for the next agentic work session. This refresh re-verified live state (heavywork gate PASS, campaign gate 19/19 PASS, prepare dry-run advance=64 from template 123000Z, root md+json 499/500, both quarantines present, advance-62 repair helper present), refreshed the timestamp/status, re-confirmed the task ID format `FCLR-VOL-FWD-02-PREP-ADVANCE-<n>-ITEM-<m>-<ts>`, explicitly marked every session older than `session_20261223T123000Z` as historical/non-template, quarantined the incomplete PREP-advance-64 attempt from 15:30:00Z, restored the corrupted `session_20261223T123000Z` green driver-check artifacts, AND REMOVED THE DOCUMENTED ADVANCE-62 STALE-CHECK BOTTLENECK by teaching `scripts/prepare_volfwd_session.py` to repair that block automatically (fail-closed, idempotent, compile-verified). Item 45 remains NOT LANDED and mandatory. An incomplete prepared template (only the 8 stage `.py` scripts copied, no JSON/MD sidecars, no backfill/frontier/premium/self-test/prereg/audit done) was found and removed as a bottleneck so the gate stays green; it is NOT green and must be re-created through the full sequence to land item 45. This handoff-only refresh does not land item 45 and does not count as green.**
 
@@ -28,16 +28,18 @@ Gates re-verified at this refresh (2026-12-23T18:26:09Z): campaign gate 19/19 PA
 - Root md+json is 499/500 (cap 500) (re-verified at this refresh). New artifacts must go under `research_state/session_<UTC>/`; do not add root md/json files, or the next gate run will fail the churn cap.
 - No December or January outcome has been computed or read (re-verified at this refresh).
 
-## Refresh verification at 2026-12-23T18:26:09Z (this refresh)
+## Refresh verification at 2026-12-23T19:17:45Z (this session)
 
 - Re-ran `python3 scripts/check_handoff_heavywork_gate.py` -> `[PASS] ... handoff=True markers=True heavy_session=session_20261223T123000Z session_ok=True root=499/500 reason=OK`.
 - Re-ran `python3 scripts/fclr_campaign_gate.py --arm all` -> `campaign gate: 19/19 checks passed`.
-- Re-ran `python3 scripts/prepare_volfwd_session.py --dry-run` -> `advance=64`, `template_session=session_20261223T123000Z`, `template_prereg_sha256=f2b90c6686a1c42cc37e47b3003366f797f8a0a8642d4c6dd576e7db78469891`, and listed the 8 stage `.py` files; no session written.
+- Re-ran `python3 scripts/prepare_volfwd_session.py --dry-run` -> `advance=64`, `template_session=session_20261223T123000Z`, `template_prereg_sha256=f2b90c66...`; no session written.
 - Confirmed root `research_state/*.md`+`*.json` count = 499/500 (cap 500); no new root md/json added by this refresh.
-- Confirmed `research_state/session_*` has no completed green session newer than `session_20261223T123000Z` (latest is 123000Z; the 15:30:00Z item-45 attempt is quarantined under `handoff_archive/`, and the older incomplete attempts are quarantined/historical).
-- Confirmed both non-green quarantines exist under `handoff_archive/`: the 08:45:00Z prep-only item-42 attempt and the 15:30:00Z incomplete item-45 attempt, each with its `NOTE.md`; neither is a template, baseline, or free item. (These directory names are intentionally not reproduced here as `session_<UTC>` literals so the gate's latest-session parse cannot pick a quarantined ID.)
-- Confirmed `scripts/prepare_volfwd_session.py` still defines and invokes `_patch_advance62_block` (fail-closed, idempotent) before the driver self-test; manual copies still must patch the block themselves.
-- No December or January outcome computed or read (re-verified at this refresh).
+- Confirmed `research_state/session_*` has no completed green session newer than `session_20261223T123000Z`.
+- Confirmed both non-green quarantines exist under `handoff_archive/` (084500Z prep-only, 153000Z incomplete item 45); neither is a template, baseline, or free item.
+- Confirmed `scripts/prepare_volfwd_session.py` still defines and invokes `_patch_advance62_block` (fail-closed, idempotent).
+- No December or January outcome computed or read.
+- Repository-name inference: Half 1 (funding-conditioned volatility) rank-0 ACTIVE; Half 2 (liquidation-risk) terminal/CLOSED. The only valid next action is item 45 / PREP-advance-64 — NOT EXECUTE before 2027-01-08T00:00:00Z.
+
 
 ## Bottlenecks removed at this refresh
 
