@@ -1020,11 +1020,21 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # (driver 82-21, all_checks_match=true, audit 20/20 true,
 # prereg_binds_current_files=true, trigger new_deliverable_checks_passed=true).
 # Its deliverable is
-# prep_advance60_chain_link_and_gate_baseline_ratchet. The baseline is now
-# 093532Z/82-21, so item 43 cannot copy-forward the item-39/40/41/42 set as a
-# fake "new deliverable"; it must add a genuinely new driver/staging check
-# beyond these 82/21 or evidenced downloads. The 063500Z/81-21 set lacks the
-# item-42 check and therefore fails copy-forward by design.
+# prep_advance60_chain_link_and_gate_baseline_ratchet. The baseline session
+# was moved to 112635Z in 1b033344d and the baseline set ratcheted to 83-21
+# in this refresh, so item 44 cannot copy-forward the item-43 set as a fake
+# "new deliverable"; it must add a genuinely new driver/staging check
+# beyond these 83/21 or evidenced downloads. The 093532Z/82-21 set lacks the
+# item-43 check and therefore fails copy-forward by design.
+# Ratchet 2026-12-23T12:21Z (PREP-advance-62 / item 43,
+# session_20261223T112635Z): driver-kind item 43 landed (driver 83-21,
+# all_checks_match=true, audit 20/20 true, prereg_binds_current_files=true,
+# trigger new_deliverable_checks_passed=true). Its deliverable is
+# prep_advance61_chain_link_and_gate_baseline_ratchet. The baseline session
+# was moved to 112635Z in 1b033344d, but the check membership was not;
+# this entry closes that hole. The baseline is now 112635Z/83-21, so item 44
+# cannot copy-forward the item-43 set; the 093532Z/82-21 set lacks this
+# check and therefore fails copy-forward by design.
 VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261223T112635Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
@@ -1356,6 +1366,15 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # 093532Z/82-21, so item 43 cannot copy-forward the item-42 set; the
     # 063500Z/81-21 set lacks this check and fails copy-forward by design.
     "prep_advance60_chain_link_and_gate_baseline_ratchet",
+    # Ratcheted 2026-12-23T12:21Z (PREP-advance-62 / item 43,
+    # session_20261223T112635Z): driver-kind item 43 landed (driver 83-21).
+    # Its deliverable is
+    # prep_advance61_chain_link_and_gate_baseline_ratchet. The baseline is now
+    # 112635Z/83-21, so item 44 cannot copy-forward the item-43 set; the
+    # 093532Z/82-21 set lacks this check and fails copy-forward by design.
+    # (The baseline SESSION was moved to 112635Z in 1b033344d without this
+    # membership; this entry closes the copy-forward hole.)
+    "prep_advance61_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
