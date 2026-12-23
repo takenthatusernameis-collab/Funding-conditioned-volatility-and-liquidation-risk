@@ -16,6 +16,13 @@ no ``*.json``/``*.md`` sidecars, never the frozen look-3 prereg, and it never
 runs the backfill/frontier/premium/driver/audit scripts, never touches the
 network, and never computes any outcome. Stdlib only.
 
+It also repairs the copied driver's
+``prep_advance62_chain_link_and_gate_baseline_ratchet`` block to bind the
+immutable advance-62 session/sha explicitly instead of ``TEMPLATE_PREREG``;
+without that repair every new PREP session would resolve the advanced template
+key and fail its self-test. The repair is fail-closed (refuses if the block
+is absent, hybrid, or not the known stale form).
+
 Usage:
   python3 scripts/prepare_volfwd_session.py --dry-run
   python3 scripts/prepare_volfwd_session.py --utc 20261215T120000Z
@@ -103,6 +110,16 @@ _SESSION_RE = re.compile(r"^session_(\d{8}T\d{6}Z)$")
 _ADV_KEY_RE = re.compile(r"prior_prep_advance_(\d+)_prereg_sha256")
 _CHECK_NAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 
+# Immutable advance-62 historical binding. The copied template's
+# ``prep_advance62_chain_link_and_gate_baseline_ratchet`` block was written
+# when the template was advance-62 and binds TEMPLATE_PREREG; in every later
+# session the template advances, so the copied block silently resolves the
+# new template advance and fails. Repair it to bind advance-62 explicitly
+# (see _patch_advance62_block).
+ADV62_SESSION = "session_20261223T112635Z"
+ADV62_KEY = "prior_prep_advance_62_prereg_sha256"
+ADV62_SHA256 = "c86b510a27b91eea49bc5fb44ec975da57d09c8dcf6ea060dfc83f22864843dc"
+
 
 class Refusal(RuntimeError):
     pass
@@ -150,6 +167,120 @@ def adapt_driver(text: str, template_session: str, adv_key: str) -> str:
     last = entries[-1]
     line = (f'{last.group("indent")}"{template_session}": "{adv_key}",\n')
     return text[:last.end()] + line + text[last.end():]
+
+
+def _patch_advance62_block(text: str) -> str:
+    """Repair the copied advance-62 chain-link check to bind advance-62.
+
+    The template's block was written when the template WAS advance-62 and
+    resolves TEMPLATE_PREREG. In every later session the template advances,
+    so the copied block resolves the new template key and fails. Replace the
+    block with one that pins the immutable advance-62 session/sha. Fail
+    closed if the block is absent or already repaired in an unexpected way.
+    """
+    start_marker = ("    # PREP-advance-63 (section 2C item 44): "
+                    "advance-62 chain-link and")
+    end_marker = ("    # PREP-advance-41 (section 2C item 22): "
+                  "PREP prereg phase")
+    start = text.find(start_marker)
+    if start < 0:
+        raise Refusal("advance-62 block start marker not found")
+    end = text.find(end_marker, start)
+    if end < 0:
+        raise Refusal("advance-62 block end marker not found")
+    block = text[start:end]
+    if "TEMPLATE_PREREG.parent.name" not in block:
+        # Already repaired (helper-generated or manually patched) and no
+        # stale template binding remains.
+        if "session_20261223T112635Z" in block:
+            return text
+        raise Refusal("advance-62 block is neither stale nor repaired; "
+                      "refusing to guess")
+    if "_tpl_key = _advance_links.get(TEMPLATE_PREREG.parent.name)" not in block:
+        raise Refusal("advance-62 block does not carry the known stale binding")
+    return text[:start] + _ADV62_BLOCK + text[end:]
+
+
+_ADV62_BLOCK = r"""    # PREP-advance-63 (section 2C item 44): advance-62 chain-link and
+    # gate-baseline ratchet. Bind the advance-62 session explicitly (not
+    # the current template, which advances) to its prereg sha in the copied
+    # driver's _advance_keys, the copied audit's EXPECTED_CHAIN and a
+    # synthetic prereg bindings set; require stale/dropped advance-62
+    # variants to refuse; and require the advance-61 ratchet to already be
+    # in the heavywork gate baseline (monotonic ratchet coherence).
+    # Synthetic advance-62-bound prereg only; no outcome read.
+    try:
+        _driver_src = Path(__file__).resolve().read_text(encoding="utf-8")
+        _cm = re.search(r"(?m)^[ \t]*_advance_keys = \{", _driver_src)
+        if not _cm:
+            raise ValueError("_advance_keys mapping not found in driver source")
+        _cb = _driver_src.index("{", _cm.start())
+        _depth = 0
+        for _j in range(_cb, len(_driver_src)):
+            if _driver_src[_j] == "{":
+                _depth += 1
+            elif _driver_src[_j] == "}":
+                _depth -= 1
+                if _depth == 0:
+                    _ke = _j + 1
+                    break
+        _advance_links = ast.literal_eval(_driver_src[_cb:_ke])
+        _tpl_key = _advance_links.get("session_20261223T112635Z")
+        if not _tpl_key:
+            raise ValueError("driver _advance_keys does not map advance-62 session")
+        _nm = re.search(r"prior_prep_advance_(\d+)_prereg_sha256$", _tpl_key)
+        if not _nm or int(_nm.group(1)) != 62:
+            raise ValueError(f"unexpected advance key {_tpl_key!r}")
+        _audit_src = (HERE / f"fclr_volfwd_evidence_audit_{STAMP}.py").read_text(
+            encoding="utf-8")
+        _am = re.search(r"(?ms)^EXPECTED_CHAIN = \{(?P<body>.*?)^\}", _audit_src)
+        if not _am:
+            raise ValueError("audit EXPECTED_CHAIN block not found")
+        _audit_chain = dict(re.findall(
+            r'"(prior_[^"]+)":\s*"([^"]*)"', _am.group("body")))
+        _adv62_prereg = (REPO / "research_state" / "session_20261223T112635Z"
+                         / "fclr_volfwd_prereg_20261223T112635Z.json")
+        if _adv62_prereg.is_file() \
+                and sha256_file(_adv62_prereg) != \
+                "c86b510a27b91eea49bc5fb44ec975da57d09c8dcf6ea060dfc83f22864843dc":
+            raise ValueError("advance-62 prereg sha drift")
+        if _audit_chain.get("prior_prep_advance_62_prereg_sha256") != \
+                "c86b510a27b91eea49bc5fb44ec975da57d09c8dcf6ea060dfc83f22864843dc":
+            raise ValueError(
+                "audit EXPECTED_CHAIN advance-62 != advance-62 sha")
+        _new_prereg = dict(_audit_chain)
+        _new_prereg["prior_prep_advance_62_prereg_sha256"] = \
+            "c86b510a27b91eea49bc5fb44ec975da57d09c8dcf6ea060dfc83f22864843dc"
+        _new_prereg["prior_session_id"] = "session_20261223T112635Z"
+        _new_prereg["prior_session_prereg_sha256"] = \
+            "c86b510a27b91eea49bc5fb44ec975da57d09c8dcf6ea060dfc83f22864843dc"
+        _audit_ok = all(
+            _new_prereg.get(k) == v for k, v in _audit_chain.items())
+        def _audit_refuses(_bindings) -> bool:
+            return not all(
+                _bindings.get(k) == v for k, v in _audit_chain.items())
+        _stale_probe = dict(_new_prereg)
+        _stale_probe["prior_prep_advance_62_prereg_sha256"] = "f" * 64
+        _dropped_probe = {k: v for k, v in _new_prereg.items()
+                          if k != "prior_prep_advance_62_prereg_sha256"}
+        _chain_ok = (_audit_ok
+                    and _audit_refuses(_stale_probe)
+                    and _audit_refuses(_dropped_probe))
+        _gate_src = (REPO / "scripts"
+                     / "check_handoff_heavywork_gate.py").read_text(
+                         encoding="utf-8")
+        _gm = re.search(
+            r"VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset\(\{(?P<body>.*?)\}\)",
+            _gate_src, re.S)
+        if not _gm:
+            raise ValueError("heavywork gate baseline set not found")
+        _baseline = set(re.findall(r'"([a-z0-9_]+)"', _gm.group("body")))
+        if "prep_advance61_chain_link_and_gate_baseline_ratchet" not in _baseline:
+            raise ValueError("advance-61 ratchet not in heavywork gate baseline")
+        checks["prep_advance62_chain_link_and_gate_baseline_ratchet"] = _chain_ok
+    except Exception:
+        checks["prep_advance62_chain_link_and_gate_baseline_ratchet"] = False
+"""
 
 
 def _chain_block(text: str) -> tuple[re.Match, dict[str, str]]:
@@ -771,6 +902,7 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
         raise Refusal("no prior_prep_advance_N keys in template audit chain")
     adv_key = f"prior_prep_advance_{advs[-1] + 1}_prereg_sha256"
     driver_text = adapt_driver(driver_text, template, adv_key)
+    driver_text = _patch_advance62_block(driver_text)
     audit_text, adv_key, _ = adapt_audit(
         audit_text, template_session=template, template_stamp=tstamp,
         template_prereg_sha=template_sha,
