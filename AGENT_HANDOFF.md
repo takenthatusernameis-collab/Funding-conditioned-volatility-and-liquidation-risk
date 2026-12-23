@@ -1,18 +1,27 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T104019Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T104348Z)
 
-# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T10:40:19Z
+# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T10:43:48Z
 
 **STATUS: CURRENT — not superseded. Active initial task message for the next agentic work session.**
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-62-ITEM-43-20261223T103811Z**
-**REFRESH_UTC: 20261223T103811Z**
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-62-ITEM-43-20261223T104348Z**
+**REFRESH_UTC: 20261223T104348Z**
 
 ## BOTTOM LINE (read first)
 
 Items 31-42 COMPLETE/GREEN (advance-50..61). Item 42 / PREP-advance-61 LANDED GREEN in `session_20261223T093532Z`: driver 82-21 all true, staging 21/21, audit 20/20 all true (incl. `driver_check_matched`, `driver_hardening_checks_present_and_true`, `prereg_binds_current_files`), trigger fired, new PREP prereg sha `0617ee88da27df12834d5e5f44bec52517d4d33d298e1a705273cc908fdc02a0`, new driver-check sha `dbf9e1796c701dd9cd6501a1169a2f6593e6c69a27ea3e937559294073956476`, new deliverable `prep_advance60_chain_link_and_gate_baseline_ratchet`, prior advance-60 sha `d459cd5c5b4cbe5b5bb3b04723ba884df627047f3948ece3203821f554be5cfd`, prior session `session_20261223T063500Z`.
 **Item 43 / PREP-advance-62 is NOT landed.** It is the single mandatory next action.
 
-Gates verified at this refresh (2026-12-23T10:40Z): heavywork gate PASS (`heavy_session=session_20261223T093532Z`, latest disk == latest handoff, no stale, root 499/500); campaign gate 19/19 PASS. No December or January outcome computed or read.
+Gates verified at this refresh (2026-12-23T10:43Z): heavywork gate PASS (`heavy_session=session_20261223T093532Z`, latest disk == latest handoff, no stale, root 499/500); campaign gate 19/19 PASS. No December or January outcome computed or read.
+
+## Refresh verification at 2026-12-23T10:43:48Z
+
+- `python3 scripts/prepare_volfwd_session.py --dry-run` returns `advance=62`, `template_session=session_20261223T093532Z`, and `template_prereg_sha256=0617ee88da27df12834d5e5f44bec52517d4d33d298e1a705273cc908fdc02a0`. The dry run writes no session.
+- `scripts/check_handoff_heavywork_gate.py` PASS: `heavy_session=session_20261223T093532Z`, `session_ok=True`, root 499/500.
+- `scripts/fclr_campaign_gate.py --arm all` PASS 19/19.
+- No session newer than `session_20261223T093532Z` exists in `research_state/`; the 084500Z prep-only attempt remains quarantined in `handoff_archive/` and is neither a template nor a green item.
+- Root md+json is 499/500 (cap 500). New artifacts must go under `research_state/session_<UTC>/`; do not add root md/json files, or the next gate run will fail the churn cap.
+- No December or January outcome has been computed or read.
 
 ## Bottlenecks removed at this refresh
 
