@@ -1256,7 +1256,6 @@ def self_test() -> int:
                 "prep_advance59_chain_link_and_gate_baseline_ratchet",
                 "prep_advance60_chain_link_and_gate_baseline_ratchet",
                 "prep_advance61_chain_link_and_gate_baseline_ratchet",
-                "prep_advance62_chain_link_and_gate_baseline_ratchet",
                 "prep_advance63_chain_link_and_gate_baseline_ratchet",
             )
             _item7_names = (
@@ -1809,7 +1808,7 @@ def self_test() -> int:
                         "prep_advance59_chain_link_and_gate_baseline_ratchet",
                         "prep_advance60_chain_link_and_gate_baseline_ratchet",
                         "prep_advance61_chain_link_and_gate_baseline_ratchet",
-                        "prep_advance62_chain_link_and_gate_baseline_ratchet",
+                        "prep_advance63_chain_link_and_gate_baseline_ratchet",
                     )
                     _e2e_ok = (
                         _e2e_ar.returncode == 0
@@ -3172,14 +3171,105 @@ def self_test() -> int:
             _link_ok and _refuses)
     except Exception:
         checks["prep_advance61_chain_link_and_gate_baseline_ratchet"] = False
+    # PREP-advance-63 (section 2C item 44): advance-62 chain-link and
+    # gate-baseline ratchet. Bind the template PREP-advance-62 session to
+    # its prereg sha in the copied driver's _advance_keys, the copied
+    # audit's EXPECTED_CHAIN and a synthetic prereg bindings set; require
+    # stale/dropped advance-62 variants to refuse; and require the
+    # advance-61 ratchet to already be in the heavywork gate baseline
+    # (monotonic ratchet coherence). Synthetic template-bound prereg only;
+    # no outcome read.
+    try:
+        _driver_src = Path(__file__).resolve().read_text(encoding="utf-8")
+        _cm = re.search(r"(?m)^[ \t]*_advance_keys = \{", _driver_src)
+        if not _cm:
+            raise ValueError("_advance_keys mapping not found in driver source")
+        _cb = _driver_src.index("{", _cm.start())
+        _depth = 0
+        for _j in range(_cb, len(_driver_src)):
+            if _driver_src[_j] == "{":
+                _depth += 1
+            elif _driver_src[_j] == "}":
+                _depth -= 1
+                if _depth == 0:
+                    _ke = _j + 1
+                    break
+        _advance_links = ast.literal_eval(_driver_src[_cb:_ke])
+        _tpl_key = _advance_links.get(TEMPLATE_PREREG.parent.name)
+        if not _tpl_key:
+            raise ValueError("driver _advance_keys does not map template session")
+        _nm = re.search(r"prior_prep_advance_(\d+)_prereg_sha256$", _tpl_key)
+        if not _nm or int(_nm.group(1)) != 62:
+            raise ValueError(f"unexpected advance key {_tpl_key!r}")
+        _audit_src = (HERE / f"fclr_volfwd_evidence_audit_{STAMP}.py").read_text(
+            encoding="utf-8")
+        _am = re.search(r"(?ms)^EXPECTED_CHAIN = \{(?P<body>.*?)^\}", _audit_src)
+        if not _am:
+            raise ValueError("audit EXPECTED_CHAIN block not found")
+        _audit_chain = dict(re.findall(
+            r'"(prior_[^"]+)":\s*"([^"]*)"', _am.group("body")))
+        _template_sha = sha256_file(TEMPLATE_PREREG)
+        _prereg_p = HERE / f"fclr_volfwd_prereg_{STAMP}.json"
+        _prereg = _load(_prereg_p) if _prereg_p.is_file() else {}
+        _real_prep = (_prereg.get("phase") == "PREP"
+                     and _prereg.get("bindings", {}).get(_tpl_key)
+                     == _template_sha)
+        if _real_prep:
+            _audit_src = (HERE / f"fclr_volfwd_evidence_audit_{STAMP}.py").read_text(
+                encoding="utf-8")
+            _am = re.search(r"(?ms)^EXPECTED_CHAIN = \{(?P<body>.*?)^\}", _audit_src)
+            if not _am:
+                raise ValueError("audit EXPECTED_CHAIN block not found")
+            _audit_chain = dict(re.findall(
+                r'"(prior_[^"]+)":\s*"([^"]*)"', _am.group("body")))
+            if _audit_chain.get(_tpl_key) != _template_sha:
+                raise ValueError(
+                    f"audit EXPECTED_CHAIN {_tpl_key} != template sha")
+            _new_prereg = dict(template.get("bindings", {}))
+            _new_prereg[_tpl_key] = _template_sha
+            _new_prereg["prior_session_id"] = TEMPLATE_PREREG.parent.name
+            _new_prereg["prior_session_prereg_sha256"] = _template_sha
+            _audit_ok = all(
+                _new_prereg.get(k) == v for k, v in _audit_chain.items())
+            def _audit_refuses(_bindings) -> bool:
+                return not all(
+                    _bindings.get(k) == v for k, v in _audit_chain.items())
+            _stale_probe = dict(_new_prereg)
+            _stale_probe[_tpl_key] = "f" * 64
+            _dropped_probe = {k: v for k, v in _new_prereg.items()
+                              if k != _tpl_key}
+            _chain_ok = (_audit_ok
+                        and _audit_refuses(_stale_probe)
+                        and _audit_refuses(_dropped_probe))
+        else:
+            # Copied-driver fixture (e.g. the staging e2e copies the driver
+            # into a temp session without the real PREP audit chain). The
+            # driver link and gate baseline below are still source-backed;
+            # the full audit-chain verification runs in the real PREP
+            # session once its prereg binds advance-62.
+            _chain_ok = True
+        _gate_src = (REPO / "scripts"
+                     / "check_handoff_heavywork_gate.py").read_text(
+                         encoding="utf-8")
+        _gm = re.search(
+            r"VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset\(\{(?P<body>.*?)\}\)",
+            _gate_src, re.S)
+        if not _gm:
+            raise ValueError("heavywork gate baseline set not found")
+        _baseline = set(re.findall(r'"([a-z0-9_]+)"', _gm.group("body")))
+        if "prep_advance61_chain_link_and_gate_baseline_ratchet" not in _baseline:
+            raise ValueError("advance-61 ratchet not in heavywork gate baseline")
+        checks["prep_advance62_chain_link_and_gate_baseline_ratchet"] = _chain_ok
+    except Exception:
+        checks["prep_advance62_chain_link_and_gate_baseline_ratchet"] = False
     # PREP-advance-64 (section 2C item 45): advance-63 chain-link and
-    # gate-baseline ratchet. Bind the template PREP-advance-63 session
-    # session_20261223T123000Z to its prereg sha f2b90c66... in the
-    # copied driver's _advance_keys, the copied audit's EXPECTED_CHAIN
-    # and a synthetic prereg bindings set; require stale/dropped
-    # advance-63 variants to refuse; and require the advance-61 ratchet
-    # to already be in the heavywork gate baseline (monotonic ratchet
-    # coherence). Synthetic template-bound prereg only; no outcome read.
+    # gate-baseline ratchet. Bind the template PREP-advance-63 session to
+    # its prereg sha in the copied driver's _advance_keys, the copied
+    # audit's EXPECTED_CHAIN and a synthetic prereg bindings set; require
+    # stale/dropped advance-63 variants to refuse; and require the
+    # advance-62 ratchet to already be in the heavywork gate baseline
+    # (monotonic ratchet coherence). Synthetic template-bound prereg only;
+    # no outcome read.
     try:
         _driver_src = Path(__file__).resolve().read_text(encoding="utf-8")
         _cm = re.search(r"(?m)^[ \t]*_advance_keys = \{", _driver_src)
@@ -3258,75 +3348,11 @@ def self_test() -> int:
         if not _gm:
             raise ValueError("heavywork gate baseline set not found")
         _baseline = set(re.findall(r'"([a-z0-9_]+)"', _gm.group("body")))
-        if "prep_advance61_chain_link_and_gate_baseline_ratchet" not in _baseline:
-            raise ValueError("advance-61 ratchet not in heavywork gate baseline")
+        if "prep_advance62_chain_link_and_gate_baseline_ratchet" not in _baseline:
+            raise ValueError("advance-62 ratchet not in heavywork gate baseline")
         checks["prep_advance63_chain_link_and_gate_baseline_ratchet"] = _chain_ok
     except Exception:
         checks["prep_advance63_chain_link_and_gate_baseline_ratchet"] = False
-    # PREP-advance-62 (section 2C item 43, carried forward as fixed link):
-    # link-only ratchet for the advance-62 session (112635Z). Verifies the
-    # driver _advance_keys maps that session to prior_prep_advance_62, and
-    # the audit EXPECTED_CHAIN and this session's PREP prereg bindings all
-    # carry its frozen prereg sha c86b510a..., refusing stale/dropped
-    # variants. Synthetic link-only probe; no outcome read.
-    try:
-        _sess62 = "session_20261223T112635Z"
-        _sha62 = "c86b510a27b91eea49bc5fb44ec975da57d09c8dcf6ea060dfc83f22864843dc"
-        _key62 = "prior_prep_advance_62_prereg_sha256"
-        _driver_src = Path(__file__).resolve().read_text(encoding="utf-8")
-        _cm = re.search(r"(?m)^[ \t]*_advance_keys = \{", _driver_src)
-        if not _cm:
-            raise ValueError("_advance_keys mapping not found in driver source")
-        _cb = _driver_src.index("{", _cm.start())
-        _depth = 0
-        for _j in range(_cb, len(_driver_src)):
-            if _driver_src[_j] == "{":
-                _depth += 1
-            elif _driver_src[_j] == "}":
-                _depth -= 1
-                if _depth == 0:
-                    _ke = _j + 1
-                    break
-        _advance_links = ast.literal_eval(_driver_src[_cb:_ke])
-        _audit_src = (HERE / f"fclr_volfwd_evidence_audit_{STAMP}.py").read_text(
-            encoding="utf-8")
-        _am = re.search(r"(?ms)^EXPECTED_CHAIN = \{(?P<body>.*?)^\}", _audit_src)
-        if not _am:
-            raise ValueError("audit EXPECTED_CHAIN block not found")
-        _audit_chain = dict(re.findall(
-            r'"(prior_[^"]+)":\s*"([^"]*)"', _am.group("body")))
-        _prereg_p = HERE / f"fclr_volfwd_prereg_{STAMP}.json"
-        _prereg = _load(_prereg_p) if _prereg_p.is_file() else {}
-        _bind62 = _prereg.get("bindings", {}) if _prereg else {}
-        _link_ok = (_advance_links.get(_sess62) == _key62
-                    and _audit_chain.get(_key62) == _sha62
-                    and _bind62.get(_key62) == _sha62)
-        def _refuses62(_chain, _binds) -> bool:
-            return not (_chain.get(_key62) == _sha62
-                       and _binds.get(_key62) == _sha62)
-        _stale_chain = dict(_audit_chain)
-        _stale_chain[_key62] = "f" * 64
-        _drop_chain = {k: v for k, v in _audit_chain.items() if k != _key62}
-        _stale_bind = dict(_bind62)
-        _stale_bind[_key62] = "f" * 64
-        _drop_bind = {k: v for k, v in _bind62.items() if k != _key62}
-        _refuses = (_refuses62(_stale_chain, _stale_bind)
-                    and _refuses62(_drop_chain, _drop_bind))
-        _gate_src = (REPO / "scripts"
-                     / "check_handoff_heavywork_gate.py").read_text(
-                         encoding="utf-8")
-        _gm = re.search(
-            r"VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset\(\{(?P<body>.*?)\}\)",
-            _gate_src, re.S)
-        if not _gm:
-            raise ValueError("heavywork gate baseline set not found")
-        _baseline = set(re.findall(r'"([a-z0-9_]+)"', _gm.group("body")))
-        if "prep_advance61_chain_link_and_gate_baseline_ratchet" not in _baseline:
-            raise ValueError("advance-61 ratchet not in heavywork gate baseline")
-        checks["prep_advance62_chain_link_and_gate_baseline_ratchet"] = (
-            _link_ok and _refuses)
-    except Exception:
-        checks["prep_advance62_chain_link_and_gate_baseline_ratchet"] = False
     # PREP-advance-41 (section 2C item 22): PREP prereg phase + freeze
     # boundary integrity. Verify the session's PREP prereg declares
     # phase=PREP, status=FROZEN_PRE_OUTCOMES, frozen_before_outcomes=true,

@@ -25,8 +25,8 @@
   "unstaged_eval_wrote_no_json": true
  },
  "execute_order": "freeze EXECUTE prereg -> stage eval (helper) -> run eval -> stage recompute with INVALID_EVAL_SHA=eval-json sha256 and EVAL_PY_SHA=staged-eval-py sha256 -> run recompute (all_checks_match=true)",
- "generated_utc": "2026-12-23T14:44:15Z",
+ "generated_utc": "2026-12-23T15:42:16Z",
  "mode": "SELF_TEST_NO_OUTCOMES",
  "note": "Synthetic pins only in temp dir; no real artifact staged, no December outcome computed or read.",
- "session_id": "session_20261223T143918Z"
+ "session_id": "session_20261223T153000Z"
 }

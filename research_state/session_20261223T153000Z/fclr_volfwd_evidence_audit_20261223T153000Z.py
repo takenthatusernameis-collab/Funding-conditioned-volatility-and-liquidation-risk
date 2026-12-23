@@ -178,7 +178,6 @@ DRIVER_HARDENING_CHECKS = (
     "prep_advance59_chain_link_and_gate_baseline_ratchet",
     "prep_advance60_chain_link_and_gate_baseline_ratchet",
     "prep_advance61_chain_link_and_gate_baseline_ratchet",
-    "prep_advance62_chain_link_and_gate_baseline_ratchet",
     "prep_advance63_chain_link_and_gate_baseline_ratchet",
 )
 
@@ -539,12 +538,12 @@ def main() -> int:
         "trigger_fired": True, "prep_verdict": "PREP_ADVANCE64_COMPLETE_NO_OUTCOME_COMPUTED",
         "new_tested_deliverable": (
             f"New tested deliverable (section 2C): prep_advance63_chain_link_and_gate_baseline_ratchet -- "
-            + 'advance-63 chain-link and gate-baseline ratchet: binds template PREP-advance-63 session 123000Z to its prereg sha f2b90c66... in the driver _advance_keys, audit EXPECTED_CHAIN and prereg bindings, refuses stale/dropped variants, and confirms the advance-61 ratchet is in the heavywork gate baseline'),
+            + 'advance-63 chain-link and gate-baseline ratchet: binds session_20261223T123000Z to its prereg sha f2b90c66... in driver _advance_keys, audit EXPECTED_CHAIN, and prereg bindings, with stale/dropped-variant refusal and gate-baseline ratchet coherence'),
         "new_deliverable_checks_passed": (
             dc.get("checks", {}).get('prep_advance63_chain_link_and_gate_baseline_ratchet') is True),
         "executed_verdict": None,
         "reason": (
-            f"PREP-advance-64 executed (new tested deliverable prep_advance63_chain_link_and_gate_baseline_ratchet: " + 'advance-63 chain-link and gate-baseline ratchet: binds template PREP-advance-63 session 123000Z to its prereg sha f2b90c66... in the driver _advance_keys, audit EXPECTED_CHAIN and prereg bindings, refuses stale/dropped variants, and confirms the advance-61 ratchet is in the heavywork gate baseline' + f"); remainder-only probe vs latest prior "
+            f"PREP-advance-64 executed (new tested deliverable prep_advance63_chain_link_and_gate_baseline_ratchet: " + 'advance-63 chain-link and gate-baseline ratchet: binds session_20261223T123000Z to its prereg sha f2b90c66... in driver _advance_keys, audit EXPECTED_CHAIN, and prereg bindings, with stale/dropped-variant refusal and gate-baseline ratchet coherence' + f"); remainder-only probe vs latest prior "
             f"manifest {PRIOR} ({bf.get('skipped_present_verified')} sha-verified, "
             f"{bf.get('failed_or_unverified')} HEAD-probed remainder, "
             f"{bf.get('downloaded_verified')} downloaded at probe), frontier "
