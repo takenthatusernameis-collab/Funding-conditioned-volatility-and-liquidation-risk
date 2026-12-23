@@ -329,3 +329,36 @@ Heavy session and latest green session: `session_20261223T123000Z` (item 44 / PR
 - Workflow diagnostics: 202/202 rows completed; latest 8 all `success`/`completed` through 2026-12-23T17:09:11Z; 0 active/nonterminal runs; no blocked run.
 - No December or January outcome computed or read.
 - Repository-name inference: Half 1 (funding-conditioned volatility) rank-0 ACTIVE; Half 2 (liquidation-risk) terminal/CLOSED. The only valid next action is item 45 / PREP-advance-64 — NOT EXECUTE before 2027-01-08T00:00:00Z. Item 45 NOT LANDED; mandatory. This handoff-only refresh does not land item 45 and does not count as green.
+
+## Refresh verification at 2026-12-23T22:28:11Z (this session)
+
+- Re-ran `python3 scripts/check_handoff_heavywork_gate.py` -> `[PASS] ... handoff=True markers=True heavy_session=session_20261223T123000Z session_ok=True root=499/500 reason=OK`.
+- Re-ran `python3 scripts/fclr_campaign_gate.py --arm all` -> `campaign gate: 19/19 checks passed`.
+- Re-ran `python3 scripts/prepare_volfwd_session.py --dry-run` -> `advance=64`, `template_session=session_20261223T123000Z`, `template_prereg_sha256=f2b90c6686a1c42cc37e47b3003366f797f8a0a8642d4c6dd576e7db78469891`; no session written.
+- Bottleneck sweep: no new blocker; no blocked/inefficient session; no incomplete session newer than `session_20261223T123000Z`; the three quarantines (084500Z prep-only, 153000Z incomplete item 45, 192700Z incomplete prep-advance-64) remain non-green/non-template/non-baseline and are not `session_<UTC>` literals in this handoff.
+- Confirmed root `research_state/*.md`+`*.json` count = 499/500; this refresh added no root md/json.
+- Confirmed `scripts/prepare_volfwd_session.py` still defines and invokes `_patch_advance62_block` (fail-closed, idempotent, compile-verified).
+- Workflow diagnostics: 202/202 rows completed; latest 8 all `success`/`completed` through 2026-12-23T17:09:11Z; 0 active/nonterminal runs; no blocked run.
+- No December or January outcome computed or read.
+- Repository-name inference: Half 1 (funding-conditioned volatility) rank-0 ACTIVE; Half 2 (liquidation-risk) terminal/CLOSED. The only valid next action is item 45 / PREP-advance-64 — NOT EXECUTE before 2027-01-08T00:00:00Z. Item 45 NOT LANDED; mandatory. This handoff-only refresh does not land item 45 and does not count as green.
+
+# SINGLE DURABLE HANDOFF — INFERRED INITIAL TASK MESSAGE (2026-12-23T22:28:11Z)
+
+## Inferred initial task (repo-name priority)
+
+Repo `Funding-conditioned-volatility-and-liquidation-risk` has two halves:
+
+1. **Half 1 — funding-conditioned volatility: rank-0, ACTIVE, only executable heavy work.** Campaign `FCLR-VOL-FWD-02-20261212T091813Z` (forward volatility accrual, 2026-12 block k=2).
+2. **Half 2 — liquidation-risk: terminal/CLOSED on the frozen panel.** Do NOT reopen.
+
+**Inferred task (default when explicit directions are absent): LAND item 45 / PREP-advance-64 GREEN** in a fresh session copied from `session_20261223T123000Z` using `python3 scripts/prepare_volfwd_session.py` (which auto-patches the stale advance-62 check to bind `session_20261223T112635Z` / sha `c86b510a...`), declaring one genuinely new source-backed driver/staging check beyond the 84/21 baseline (e.g. `prep_advance63_chain_link_and_gate_baseline_ratchet` absent from both baseline frozensets, or evidenced downloads with `downloaded_verified > 0`, per-record 64-hex `zip_sha256`, and a `data.binance.vision` URL), implemented in the copied/edited `.py`; then run the audit to 20/20 after the final manifest, rebuild the PREP prereg after the final driver JSON, ratchet `VOL_FWD_ANTI_CHURN_BASELINE_SESSION` to the new session and add the new check to `VOL_FWD_BASELINE_DRIVER_CHECKS` (now 85), pass heavywork + campaign gates, and rewrite `AGENT_HANDOFF.md` LAST with item 45 COMPLETE/GREEN and item 46 mandatory.
+
+**Constraints:** NOT EXECUTE before `2027-01-08T00:00:00Z`; NOT a finalization redo of items 1-44; NOT a handoff-only/verify-only/probe-only/prepare-only refresh; NOT a copy-forward of quarantined attempts (084500Z, 153000Z, 192700Z) as green; NOT the liquidation half. Any session that does not implement its own new check, run a 20/20 audit rerun after the final manifest, rebuild the prereg after the final driver JSON, name the deliverable in the trigger, and ratchet the baseline so the prior set fails by construction is INVALID and must be quarantined, not logged green. No idle exit.
+
+## Bottlenecks (none blocking)
+
+No blocked or inefficient session exists. The three quarantined attempts (084500Z prep-only item 42, 153000Z incomplete item 45, 192700Z incomplete prep-advance-64) are non-green/non-template/non-baseline, are excluded from the heavy-session parse, and must not be resumed, promoted, or copy-forwarded. The advance-62 stale-check defect is fixed by the helper's fail-closed `_patch_advance62_block`. The 123000Z template/baseline and its restored driver-check sha `4efa4763f8bec7013a736a8be83f806d6aa58dfc66fe7921baccffd1242e56ec` remain intact. Heavywork gate PASS, campaign gate 19/19 PASS, root 499/500, 0 active workflow runs. No session is blocked on a missing prerequisite for item 45.
+
+## Binding next action
+
+Create a new `session_<UTC>/` from `session_20261223T123000Z`, land item 45 / PREP-advance-64 GREEN with one new source-backed check, pass both gates, ratchet the baseline, and rewrite this handoff LAST. Item 46 / PREP-advance-65 is mandatory immediately after item 45.
