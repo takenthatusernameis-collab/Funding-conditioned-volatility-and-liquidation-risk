@@ -1,11 +1,11 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T111825Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T112123Z)
 
-# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T11:18:25Z
+# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T11:21:23Z
 
 **STATUS: CURRENT — not superseded. Active initial task message for the next agentic work session.**
 
 **SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-62-ITEM-43-20261223T104348Z**
-**REFRESH_UTC: 20261223T111825Z**
+**REFRESH_UTC: 20261223T112123Z**
 
 ## BOTTOM LINE (read first)
 
@@ -14,7 +14,7 @@ Items 31-42 COMPLETE/GREEN (advance-50..61). Item 42 / PREP-advance-61 LANDED GR
 
 Gates verified at this refresh (2026-12-23T11:18Z): heavywork gate PASS (`heavy_session=session_20261223T093532Z`, latest disk == latest handoff, no stale, root 499/500); campaign gate 19/19 PASS (A0 requires pyarrow, not installed; metadata-only checks all pass). No December or January outcome computed or read.
 
-## Refresh verification at 2026-12-23T11:18:25Z
+## Refresh verification at 2026-12-23T11:21:23Z
 
 - `python3 scripts/prepare_volfwd_session.py --dry-run` returns `advance=62`, `template_session=session_20261223T093532Z`, and `template_prereg_sha256=0617ee88da27df12834d5e5f44bec52517d4d33d298e1a705273cc908fdc02a0`. The dry run writes no session.
 - `scripts/check_handoff_heavywork_gate.py` PASS: `heavy_session=session_20261223T093532Z`, `session_ok=True`, root 499/500.
