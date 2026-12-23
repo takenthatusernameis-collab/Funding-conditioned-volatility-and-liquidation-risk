@@ -1,11 +1,11 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T142059Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T142412Z)
 
-# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T14:20:59Z
+# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T14:24:12Z
 
 **STATUS: CURRENT — not superseded. Active initial task message for the next agentic work session. This refresh re-verified live state, refreshed the timestamp/status, re-confirmed the task ID format `FCLR-VOL-FWD-02-PREP-ADVANCE-<n>-ITEM-<m>-<ts>`, and explicitly marked every session older than `session_20261223T123000Z` as historical/non-template. Item 45 remains NOT LANDED and mandatory. This handoff-only refresh does not land item 45 and does not count as green.**
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-64-ITEM-45-20261223T142059Z**
-**REFRESH_UTC: 20261223T142059Z**
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-64-ITEM-45-20261223T142412Z**
+**REFRESH_UTC: 20261223T142412Z**
 
 **NEXT ACTION (one line): LAND item 45 / PREP-advance-64 GREEN in a fresh session copied from `session_20261223T123000Z` with one genuinely new source-backed driver/staging check beyond the 84/21 baseline; do not re-use or copy-forward the 123000Z set; do not touch Half 2 liquidation-risk. This refresh is handoff-only and is not item 45.**
 
@@ -14,9 +14,9 @@
 Items 31-44 COMPLETE/GREEN (advance-50..63). **Item 44 / PREP-advance-63 LANDED GREEN in `session_20261223T123000Z`** (12:26-12:30Z): driver 84-21 all true, staging 21/21, audit 20/20 all true (incl. `driver_check_matched`, `driver_hardening_checks_present_and_true`, `prereg_binds_current_files`), trigger fired (`FORWARD_LOOK2_PREP_ADVANCE63_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108`), new PREP prereg sha `f2b90c6686a1c42cc37e47b3003366f797f8a0a8642d4c6dd576e7db78469891`, new driver-check sha `4efa4763f8bec7013a736a8be83f806d6aa58dfc66fe7921baccffd1242e56ec`, new deliverable `prep_advance62_chain_link_and_gate_baseline_ratchet`, prior advance-61 sha `0617ee88da27df12834d5e5f44bec52517d4d33d298e1a705273cc908fdc02a0`, prior advance-62 sha `c86b510a27b91eea49bc5fb44ec975da57d09c8dcf6ea060dfc83f22864843dc`, prior session `session_20261223T112635Z`, backfill 1065 sha-verified / 0 downloaded / 245 failed (future/unpublished), premium 345/0 flagged, frontier 80 incomplete symbol-days + funding 2026-12 missing x5.
 **Item 45 / PREP-advance-64 is NOT landed.** It is the single mandatory next action.
 
-Gates verified at this refresh (2026-12-23T14:20:59Z): campaign gate 19/19 PASS (A0 requires pyarrow, not installed; metadata-only checks all pass). Heavywork gate PASS: `handoff=True markers=True heavy_session=session_20261223T123000Z session_ok=True root=499/500 reason=OK`. The 13:25:04Z refresh's `HANDOFF_STALE_LATEST_SESSION` failure is resolved; the heavy_session is `session_20261223T123000Z` and the anti-churn baseline is 84-21. No December or January outcome computed or read.
+Gates verified at this refresh (2026-12-23T14:24:12Z): campaign gate 19/19 PASS (A0 requires pyarrow, not installed; metadata-only checks all pass). Heavywork gate PASS: `handoff=True markers=True heavy_session=session_20261223T123000Z session_ok=True root=499/500 reason=OK`. The 13:25:04Z refresh's `HANDOFF_STALE_LATEST_SESSION` failure is resolved; the heavy_session is `session_20261223T123000Z` and the anti-churn baseline is 84-21. No December or January outcome computed or read.
 
-## Refresh verification at 2026-12-23T14:20:59Z
+## Refresh verification at 2026-12-23T14:24:12Z
 
 - `python3 scripts/prepare_volfwd_session.py --dry-run` returns `advance=64`, `template_session=session_20261223T123000Z`, and `template_prereg_sha256=f2b90c6686a1c42cc37e47b3003366f797f8a0a8642d4c6dd576e7db78469891` (re-verified at this refresh); the dry run writes no session.
 - `scripts/fclr_campaign_gate.py --arm all` PASS 19/19 (re-verified at this refresh).
@@ -75,7 +75,7 @@ The campaign advances one genuinely new PREP-advance item per fresh green sessio
 | Item | Status | Session | Required deliverable | Acceptance |
 |---|---|---|---|---|
 | 44 | COMPLETE/GREEN (12:30Z) | `session_20261223T123000Z` | New driver/staging check beyond 83/21 (`prep_advance62_chain_link_and_gate_baseline_ratchet`) or evidenced downloads, implemented in `.py` | Driver 84-21 all true; staging 21/21; audit 20/20; prereg binds current files; trigger names deliverable; gate ratchet to 123000Z/84-21; heavywork + campaign PASS |
-| 45 (now) | NOT LANDED — mandatory as of 2026-12-23T14:20:59Z | PREP-advance-64, fresh from 123000Z | New source-backed check beyond the 84/21 baseline (e.g. `prep_advance63_chain_link_and_gate_baseline_ratchet`) or evidenced downloads, implemented in `.py` | Driver/staging self-tests true; audit 20/20; prereg binds current files; trigger names deliverable; gate ratchet to the item-45 session; heavywork + campaign PASS |
+| 45 (now) | NOT LANDED — mandatory as of 2026-12-23T14:24:12Z | PREP-advance-64, fresh from 123000Z | New source-backed check beyond the 84/21 baseline (e.g. `prep_advance63_chain_link_and_gate_baseline_ratchet`) or evidenced downloads, implemented in `.py` | Driver/staging self-tests true; audit 20/20; prereg binds current files; trigger names deliverable; gate ratchet to the item-45 session; heavywork + campaign PASS |
 | 46 | PREP-advance-65 | fresh from the item-45 session | One new source-backed check beyond the item-45 baseline | Same 20/20 audit, prereg binding, trigger, ratchet, gates |
 | 47+ | PREP-advance-66+ idle-fill until 2027-01-08T00:00:00Z | fresh from the previous session | One new source-backed check per item | Same; no item may be skipped or clone-forwarded |
 | EXECUTE look 2 | On/after 2027-01-08T00:00:00Z | one fresh EXECUTE session | Full EXECUTE artifacts (eval/recompute etc.), not PREP-only | Full EXECUTE gate; no PREP-only pass |
