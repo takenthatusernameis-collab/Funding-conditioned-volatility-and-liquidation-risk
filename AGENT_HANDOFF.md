@@ -1,20 +1,20 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T131926Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261223T132504Z)
 
-# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T13:19:26Z
+# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-23T13:25:04Z
 
 **STATUS: CURRENT — not superseded. Active initial task message for the next agentic work session.**
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-PREP-ADVANCE-ADVANCE-64-ITEM-45-20261223T131926Z**
-**REFRESH_UTC: 20261223T131926Z**
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-PREP-ADVANCE-ADVANCE-64-ITEM-45-20261223T132504Z**
+**REFRESH_UTC: 20261223T132504Z**
 
 ## BOTTOM LINE (read first)
 
 Items 31-44 COMPLETE/GREEN (advance-50..63). **Item 44 / PREP-advance-63 LANDED GREEN in `session_20261223T123000Z`** (12:26-12:30Z): driver 84-21 all true, staging 21/21, audit 20/20 all true (incl. `driver_check_matched`, `driver_hardening_checks_present_and_true`, `prereg_binds_current_files`), trigger fired (`FORWARD_LOOK2_PREP_ADVANCE63_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108`), new PREP prereg sha `f2b90c6686a1c42cc37e47b3003366f797f8a0a8642d4c6dd576e7db78469891`, new driver-check sha `4efa4763f8bec7013a736a8be83f806d6aa58dfc66fe7921baccffd1242e56ec`, new deliverable `prep_advance62_chain_link_and_gate_baseline_ratchet`, prior advance-61 sha `0617ee88da27df12834d5e5f44bec52517d4d33d298e1a705273cc908fdc02a0`, prior advance-62 sha `c86b510a27b91eea49bc5fb44ec975da57d09c8dcf6ea060dfc83f22864843dc`, prior session `session_20261223T112635Z`, backfill 1065 sha-verified / 0 downloaded / 245 failed (future/unpublished), premium 345/0 flagged, frontier 80 incomplete symbol-days + funding 2026-12 missing x5.
 **Item 45 / PREP-advance-64 is NOT landed.** It is the single mandatory next action.
 
-Gates verified at this refresh (2026-12-23T13:19Z): campaign gate 19/19 PASS (A0 requires pyarrow, not installed; metadata-only checks all pass). Heavywork gate currently FAILS due to `HANDOFF_STALE_LATEST_SESSION:session_20261223T123000Z` — this handoff still references `session_20261223T112635Z` while a newer green session exists on disk. Fixed by this refresh (heavy_session → `session_20261223T123000Z`, baseline → 84-21). No December or January outcome computed or read.
+Gates verified at this refresh (2026-12-23T13:25Z): campaign gate 19/19 PASS (A0 requires pyarrow, not installed; metadata-only checks all pass). Heavywork gate currently FAILS due to `HANDOFF_STALE_LATEST_SESSION:session_20261223T123000Z` — this handoff still references `session_20261223T112635Z` while a newer green session exists on disk. Fixed by this refresh (heavy_session → `session_20261223T123000Z`, baseline → 84-21). No December or January outcome computed or read.
 
-## Refresh verification at 2026-12-23T13:19:26Z
+## Refresh verification at 2026-12-23T13:25:04Z
 
 - `python3 scripts/prepare_volfwd_session.py --dry-run` returns `advance=64`, `template_session=session_20261223T123000Z`, and `template_prereg_sha256=f2b90c6686a1c42cc37e47b3003366f797f8a0a8642d4c6dd576e7db78469891`. The dry run writes no session.
 - `scripts/fclr_campaign_gate.py --arm all` PASS 19/19.
