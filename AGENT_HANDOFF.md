@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (2026-12-24T17:45:42Z; REFRESH_UTC 20261224T174542Z)
+# AGENT HANDOFF — Single Durable Handoff (2026-12-24T17:48:09Z; REFRESH_UTC 20261224T174809Z)
 
 SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-69-ITEM-50-20261224T150131Z
 CAMPAIGN: FCLR-VOL-FWD-02-20261212T091813Z (PREP phase; EXECUTE look 2 gated until 2027-01-08T00:00:00Z).
@@ -6,7 +6,7 @@ Grandfathers: VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z / VOL_FWD_BASELINE_GR
 
 **STATUS: CURRENT — not superseded. Item 50 / PREP-advance-69 is NOT LANDED and remains mandatory.** This refresh (20261224T174542Z) re-verified: heavywork gate PASS (`heavy_session=session_20261224T081200Z`, `session_ok=True`, root=499/500), campaign gate 19/19 PASS, prepare dry-run advance=69 from template `session_20261224T081200Z` (no session written), workflow diagnostics 206/206 terminal with 0 active/nonterminal runs, root md+json 499/500, deps present (numpy/pandas/scipy/pyarrow), and the quarantined 17:00Z PREP-advance-69 trap documented with a detailed NOTE.md (full ID intentionally not in this file to keep the gate's latest-session ID at 081200Z). All previously removed bottlenecks remain closed. This handoff-only refresh does not land item 50 and does not count as green; it refreshes the single durable handoff only. If a future refresh finds an incomplete session newer than the heavy session, quarantine it with a `NOTE.md` before any gate run and do not resume it.
 
-## SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-24T17:45:42Z
+## SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-24T17:48:09Z
 
 **Inferred task from the repo name `Funding-conditioned-volatility-and-liquidation-risk` when explicit directions are absent: LAND item 50 / PREP-advance-69 GREEN** in a fresh `session_<UTC>/` copied from `session_20261224T081200Z`, implementing the new source-backed driver check `prep_advance68_chain_link_and_gate_baseline_ratchet` (or evidenced downloads with `downloaded_verified > 0`, per-record 64-hex `zip_sha256`, and a `data.binance.vision` URL), then rebuild the PREP prereg/audit/trigger, ratchet the anti-churn baseline to the new session, and pass both gates. Do not compute/read December/January outcomes; do not reopen Half 2; no idle exit.
 
@@ -25,7 +25,7 @@ Then run, in order: backfill -> frontier -> premium -> driver `--self-test` pass
 
 **TRAP — the quarantined 17:00Z PREP-advance-69 attempt is NOT item 50 and its trigger is INVALID.** Its directory is quarantined under `handoff_archive/` with a detailed `NOTE.md` (full ID recorded there, deliberately not written here so the heavywork gate's latest-session ID remains `session_20261224T081200Z`). Its trigger claims `PREP_ADVANCE69_COMPLETE_NO_OUTCOME_COMPUTED` and `new_deliverable_checks_passed=true`, but: its driver check JSON is a stale SELF_TEST_NO_OUTCOMES synthetic artifact (16:53:50Z, before the final prereg/pass 2) with 21 false checks; its new-check block reads the wrong prereg path (`071000Z` instead of `081200Z`) and mislabels the advance-67/68 sha/error messages; its final evidence audit is not 20/20; and its staging check is a synthetic SELF_TEST_NO_OUTCOMES artifact (16:54:52Z, all_checks_match=false) rather than a final 21/21 pass bound to the final prereg. Do not resume, promote, copy-forward, or log it green; do not use its trigger, prep_verdict, driver JSON, or check code. The only valid template/baseline remains `session_20261224T081200Z`.
 
-## STATE AT THIS REFRESH (verified on disk at 2026-12-24T17:45:42Z)
+## STATE AT THIS REFRESH (verified on disk at 2026-12-24T17:48:09Z)
 
 Heavy/latest green session = `session_20261224T081200Z` (item 49 / PREP-advance-68: driver 89/89, staging 21/21, evidence audit 20/20 all true, PREP prereg sha `fa19cbadccbe5a4b7396dff65132da64c35784d09ebddc5eeaf0747f2ff74bcc`). Its staging/evidence-audit JSON/MD were restored at 2026-12-24T13:48:29Z from commit `10c06fffc` after a false-look-3 regeneration; they are the true green 21/21 and 20/20 versions. No `session_*` directory newer than `session_20261224T081200Z` exists in `research_state/` (177 session dirs). The quarantined attempts outside `research_state/` include the 17:00Z incomplete PREP-advance-69 trap (above) and the two PREP/EXECUTE-hybrid quarantines; all are non-green, non-template, non-baseline, and must not be resumed, promoted, or copy-forwarded. The older non-green fixtures 031236Z (driver 84/87) and 071000Z (audit 19/20) remain tracked historical chain fixtures, disabled by this handoff.
 
