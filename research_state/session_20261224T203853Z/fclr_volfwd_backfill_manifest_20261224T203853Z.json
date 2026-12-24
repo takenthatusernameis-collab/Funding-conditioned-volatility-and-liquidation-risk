@@ -1,8 +1,8 @@
 {
  "campaign_id": "FCLR-VOL-FWD-02-20261212T091813Z",
  "session": "session_20261224T203853Z",
- "started_utc": "2026-12-24T20:40:04Z",
- "finished_utc": "2026-12-24T20:40:11Z",
+ "started_utc": "2026-12-24T22:30:28Z",
+ "finished_utc": "2026-12-24T22:30:35Z",
  "source": "Binance Vision public archive (unauthenticated)",
  "mode": "remainder-only probe: present cells sha256 re-verified locally vs session_20261224T081200Z manifest; only FAILED remainder HEAD-probed (1 try, 8-way concurrency); HTTP-200 remainder cells downloaded+verified as in the full backfill script",
  "expected_files": 1310,

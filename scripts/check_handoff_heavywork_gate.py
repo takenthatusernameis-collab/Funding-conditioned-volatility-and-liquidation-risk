@@ -1042,7 +1042,7 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # and membership are moved/ratcheted to 081200Z/89-21 in this refresh, so
 # item 50 cannot copy-forward the item-49 set; the 071000Z/88-21 set lacks
 # this check and therefore fails copy-forward by design.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261224T203853Z"
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261224T222728Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -1420,19 +1420,20 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # FORWARD_LOOK2_PREP_ADVANCE68_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108
     # with new_deliverable_checks_passed=true). Its deliverable is
     # prep_advance67_chain_link_and_gate_baseline_ratchet.
-    # Ratcheted 2026-12-24T20:38Z (PREP-advance-69 / item 50,
-    # session_20261224T203853Z): driver-kind item 50 landed (driver 90-21,
+    # Ratcheted 2026-12-24T22:27Z (PREP-advance-70 / item 51,
+    # session_20261224T222728Z): driver-kind item 51 landed (driver 91-21,
     # all_checks_match=true, audit 20/20 true, trigger
-    # FORWARD_LOOK2_PREP_ADVANCE69_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108
+    # FORWARD_LOOK2_PREP_ADVANCE70_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108
     # with new_deliverable_checks_passed=true). Its deliverable is
-    # prep_advance68_chain_link_and_gate_baseline_ratchet. The baseline
-    # session and membership are moved/ratcheted to 203853Z/90-21 here, so
-    # item 51 cannot copy-forward the item-50 set; the 081200Z/89-21 set
+    # prep_advance69_chain_link_and_gate_baseline_ratchet. The baseline
+    # session and membership are moved/ratcheted to 222728Z/91-21 here, so
+    # item 52 cannot copy-forward the item-51 set; the 203853Z/90-21 set
     # lacks this check and therefore fails copy-forward by design.
     "prep_advance65_chain_link_and_gate_baseline_ratchet",
     "prep_advance66_chain_link_and_gate_baseline_ratchet",
     "prep_advance67_chain_link_and_gate_baseline_ratchet",
     "prep_advance68_chain_link_and_gate_baseline_ratchet",
+    "prep_advance69_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",

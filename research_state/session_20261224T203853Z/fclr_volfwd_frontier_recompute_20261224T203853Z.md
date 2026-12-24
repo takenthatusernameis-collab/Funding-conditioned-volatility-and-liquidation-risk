@@ -1,6 +1,6 @@
 # Frontier Recompute — FCLR-VOL-FWD-02 forward look 2 PREP (coverage only)
 
-- Generated: 2026-12-24T20:40:26Z
+- Generated: 2026-12-24T22:30:35Z
 - Campaign: FCLR-VOL-FWD-02-20261212T091813Z
 - Forward cell panel 2026-10-15..2027-01-07 complete: False
 - Incomplete symbol-days: 75; funding missing: ['BTCUSDT:2026-12', 'ETHUSDT:2026-12', 'BNBUSDT:2026-12', 'SOLUSDT:2026-12', 'XRPUSDT:2026-12']
