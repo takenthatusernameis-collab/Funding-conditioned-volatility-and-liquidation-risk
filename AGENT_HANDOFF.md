@@ -1,10 +1,10 @@
-# AGENT HANDOFF — Single Durable Handoff (2026-12-24T14:58:00Z; REFRESH_UTC 20261224T145800Z)
+# AGENT HANDOFF — Single Durable Handoff (2026-12-24T15:01:31Z; REFRESH_UTC 20261224T150131Z)
 
-SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-69-ITEM-50-20261224T145800Z
+SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-69-ITEM-50-20261224T150131Z
 CAMPAIGN: FCLR-VOL-FWD-02-20261212T091813Z (PREP phase; EXECUTE look 2 gated until 2027-01-08T00:00:00Z).
 Grandfathers: VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z / VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z.
 
-## CURRENT INITIAL TASK MESSAGE — AUTHORITATIVE, TIMESTAMPED 2026-12-24T14:58:00Z
+## CURRENT INITIAL TASK MESSAGE — AUTHORITATIVE, TIMESTAMPED 2026-12-24T15:01:31Z
 
 **Inferred task from the repo name `Funding-conditioned-volatility-and-liquidation-risk` when explicit directions are absent: LAND item 50 / PREP-advance-69 GREEN** in a fresh `session_<UTC>/` copied from `session_20261224T081200Z`, implementing the new source-backed driver check `prep_advance68_chain_link_and_gate_baseline_ratchet` (or evidenced downloads with `downloaded_verified > 0`, per-record 64-hex `zip_sha256`, and a `data.binance.vision` URL), then rebuild the PREP prereg/audit/trigger, ratchet the anti-churn baseline to the new session, and pass both gates. Do not compute/read December/January outcomes; do not reopen Half 2; no idle exit.
 
@@ -26,7 +26,7 @@ Grandfathers: VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z / VOL_FWD_BASELINE_GR
 
 **Anti-idle / machine enforcement:** a handoff-only/verify-only/probe-only/prepare-only/pass-gate-only refresh, a prose-only update, a JSON-only fake check, an audit-only listing, or a copy-forward of a quarantined attempt is INVALID and must be quarantined with `NOTE.md`, not logged green. Every green session must advance the item counter by exactly one and ratchet the anti-churn baseline to itself. This refresh itself is handoff-only: it is NOT item 50, it is NOT green, and it does not count as research progress; the next research session MUST create a new `session_<UTC>/` and land item 50 before any session can be logged green. Do not write any concrete `session_<UTC>` ID newer than `session_20261224T081200Z` in this file unless that directory actually exists; use `session_<UTC>` placeholders.
 
-## SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-24T14:58:00Z
+## SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-24T15:01:31Z
 
 **Inferred task when explicit directions are absent: LAND item 50 / PREP-advance-69 GREEN** in a fresh `session_<UTC>/` created by `python3 scripts/prepare_volfwd_session.py --utc <UTC> --template-session session_20261224T081200Z --deliverable-check prep_advance68_chain_link_and_gate_baseline_ratchet --deliverable-description "advance-68 chain link + gate baseline ratchet"` with one genuinely new source-backed driver/staging check beyond the 89/21 baseline (or evidenced downloads with `downloaded_verified > 0`, per-record 64-hex `zip_sha256`, and a `data.binance.vision` URL), implemented in the copied/edited `.py` before its self-test; then run backfill -> frontier -> premium -> driver pass 1 -> staging -> driver preliminary PREP prereg -> driver pass 2 (target 90/90) -> driver final PREP prereg -> staging -> final inputs -> evidence audit 20/20 after the final manifest -> trigger naming the deliverable -> ratchet `VOL_FWD_ANTI_CHURN_BASELINE_SESSION` to the new session and add the new check to `VOL_FWD_BASELINE_DRIVER_CHECKS` (now 90) -> heavywork + campaign gates PASS -> rewrite this handoff LAST with item 50 COMPLETE/GREEN and item 51 mandatory. Start from the restored 081200Z (do not regenerate its staging/audit); the 12:58:07Z attempt is quarantined and must not be used as a template. Do not compute/read December/January outcomes; do not reopen Half 2; do not resume/copy-forward quarantined attempts; do not use 071000Z/031236Z as templates. No idle exit.
 
