@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261224T101929Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261224T104311Z)
 
 # SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-24T10:19:29Z (re-issued from 10:02:00Z; task unchanged; repo-name priority: Half 1 funding-conditioned volatility is ACTIVE/rank-0; Half 2 liquidation-risk is CLOSED, do not reopen)
 **Inferred task when explicit directions are absent: LAND item 50 / PREP-advance-69 GREEN** in a fresh `session_<UTC>/` copied from `session_20261224T081200Z`, implementing the new source-backed driver check `prep_advance68_chain_link_and_gate_baseline_ratchet` (or evidenced downloads with `downloaded_verified > 0`, per-record 64-hex `zip_sha256`, and a `data.binance.vision` URL), then rebuild the PREP prereg/audit/trigger, ratchet the anti-churn baseline to the new session, and pass both gates. Do not compute/read December/January outcomes; do not reopen Half 2; no idle exit.
@@ -16,7 +16,7 @@ LAND item 50 / PREP-advance-69 GREEN in a fresh `session_<UTC>/` created by `pyt
 
 **SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-69-ITEM-50-20261224T101929Z**
 **CAMPAIGN: FCLR-VOL-FWD-02-20261212T091813Z (PREP phase; EXECUTE look 2 gated until 2027-01-08T00:00:00Z).**
-**REFRESH_UTC: 20261224T101929Z**
+**REFRESH_UTC: 20261224T104311Z**
 
 ## REFRESH NOTE — 2026-12-24T09:57:00Z (handoff-only)
 
@@ -121,7 +121,13 @@ Fresh bottleneck/campaign audit at this refresh: `scripts/check_handoff_heavywor
 
 Re-issued initial task message (unchanged, still mandatory): LAND item 50 / PREP-advance-69 GREEN in a fresh `session_<UTC>/` copied from `session_20261224T081200Z`, implementing `prep_advance68_chain_link_and_gate_baseline_ratchet` (or evidenced downloads with `downloaded_verified > 0`, per-record 64-hex `zip_sha256`, and a `data.binance.vision` URL), then rebuild the PREP prereg/audit/trigger, ratchet the anti-churn baseline to the new session, and pass both gates. Do not compute/read December/January outcomes; do not reopen Half 2; no idle exit.
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-69-ITEM-50-20261224T101929Z**
+## REFRESH NOTE — 2026-12-24T10:43:11Z (handoff-only, state-verified)
+
+State re-verified against disk at this refresh: `scripts/check_handoff_heavywork_gate.py` PASS (heavy/latest `session_20261224T081200Z`, `session_ok=True`, root 499/500, reason OK) and `scripts/fclr_campaign_gate.py --arm all` 18/19 (A0 fails only because `pyarrow` is not installed in this environment — a pre-existing environment issue, not a research blocker; item 50 work does not depend on it). No research session newer than 081200Z exists (177 session dirs); `research_state/workflow_run_diagnostics.jsonl` 204/204 terminal with 0 active/nonterminal runs. No blocked, incomplete, or inefficient session requires removal, so no bottleneck removal was required or performed. Bottlenecks already cleared by prior disambiguation: 031236Z/071000Z/020000Z/010648Z remain retained tracked historical fixtures, disabled as templates/baselines/heavy; quarantined attempts under `handoff_archive/` remain non-green/non-template/non-baseline and must not be resumed, promoted, or copy-forwarded. The pre-existing 11 failures in `tests/test_vol_fwd_campaign_gate.py` remain stale-fixture failures (hardcoded pre-081200Z baseline), not real gate failures and not blockers for item 50. Item 50 / PREP-advance-69 remains mandatory; this refresh is handoff-only, is NOT item 50, is NOT green, and does not count as research progress. The next research session MUST create a new `session_<UTC>/` from template `session_20261224T081200Z` and implement `prep_advance68_chain_link_and_gate_baseline_ratchet` to land item 50 before any session can be logged green.
+
+Re-issued initial task message (unchanged, still mandatory): LAND item 50 / PREP-advance-69 GREEN in a fresh `session_<UTC>/` copied from `session_20261224T081200Z`, implementing `prep_advance68_chain_link_and_gate_baseline_ratchet` (or evidenced downloads with `downloaded_verified > 0`, per-record 64-hex `zip_sha256`, and a `data.binance.vision` URL), then rebuild the PREP prereg/audit/trigger, ratchet the anti-churn baseline to the new session, and pass both gates. Do not compute/read December/January outcomes; do not reopen Half 2; no idle exit.
+
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-69-ITEM-50-20261224T104311Z**
 
 This refresh is handoff-only and is NOT item 50 and NOT green. The next research session MUST create a new `session_<UTC>/`, implement `prep_advance68_chain_link_and_gate_baseline_ratchet`, and land item 50. A handoff-only refresh does not count as progress.
 
