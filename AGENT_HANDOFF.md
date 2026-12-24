@@ -1,10 +1,10 @@
-# AGENT HANDOFF — Single Durable Handoff (2026-12-24T16:42:21Z; REFRESH_UTC 20261224T164221Z)
+# AGENT HANDOFF — Single Durable Handoff (2026-12-24T16:45:20Z; REFRESH_UTC 20261224T164520Z)
 
 SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-69-ITEM-50-20261224T150131Z
 CAMPAIGN: FCLR-VOL-FWD-02-20261212T091813Z (PREP phase; EXECUTE look 2 gated until 2027-01-08T00:00:00Z).
 Grandfathers: VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z / VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z.
 
-## SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-24T16:42:21Z
+## SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-24T16:45:20Z
 
 **Inferred task from the repo name `Funding-conditioned-volatility-and-liquidation-risk` when explicit directions are absent: LAND item 50 / PREP-advance-69 GREEN** in a fresh `session_<UTC>/` copied from `session_20261224T081200Z`, implementing the new source-backed driver check `prep_advance68_chain_link_and_gate_baseline_ratchet` (or evidenced downloads with `downloaded_verified > 0`, per-record 64-hex `zip_sha256`, and a `data.binance.vision` URL), then rebuild the PREP prereg/audit/trigger, ratchet the anti-churn baseline to the new session, and pass both gates. Do not compute/read December/January outcomes; do not reopen Half 2; no idle exit.
 
@@ -21,7 +21,7 @@ The helper copies 081200Z, rewires the copied driver `_advance_keys` and audit `
 
 Then run, in order: backfill -> frontier -> premium -> driver `--self-test` pass 1 -> staging `--self-test` -> driver `--build-prereg --phase PREP` (preliminary) -> driver `--self-test` pass 2 (target 90/90) -> driver `--build-prereg --phase PREP` (final, re-binds pass-2 driver/staging JSONs) -> evidence audit 20/20 after the final manifest -> trigger naming the deliverable -> ratchet `VOL_FWD_ANTI_CHURN_BASELINE_SESSION` to the new session and add the check to `VOL_FWD_BASELINE_DRIVER_CHECKS` (now 90) -> update `tests/test_vol_fwd_campaign_gate.py::test_vol_fwd_baseline_ratcheted_to_advance68` from 89 to 90 and include the new check in its expected list -> heavywork + campaign gates PASS -> rewrite this handoff LAST with item 50 COMPLETE/GREEN and item 51 mandatory. Start from the restored 081200Z (do not regenerate its staging/audit). Do not compute/read December/January outcomes; do not reopen Half 2; do not resume/copy-forward quarantined attempts; do not use 071000Z/031236Z as templates. No idle exit.
 
-## STATE AT THIS REFRESH (verified on disk at 2026-12-24T16:42:21Z)
+## STATE AT THIS REFRESH (verified on disk at 2026-12-24T16:45:20Z)
 
 Heavy/latest green session = `session_20261224T081200Z` (item 49 / PREP-advance-68: driver 89/89, staging 21/21, evidence audit 20/20 all true, PREP prereg sha `fa19cbadccbe5a4b7396dff65132da64c35784d09ebddc5eeaf0747f2ff74bcc`). Its staging/evidence-audit JSON/MD were restored at 2026-12-24T13:48:29Z from commit `10c06fffc` after a false-look-3 regeneration; they are the true green 21/21 and 20/20 versions. No `session_*` directory newer than `session_20261224T081200Z` exists in `research_state/` (177 session dirs). The two most recent incomplete PREP/EXECUTE-hybrid attempts are quarantined under `handoff_archive/` with `NOTE.md`; they are not green, not templates, not baselines, and must not be resumed, promoted, or copy-forwarded. The older non-green fixtures 031236Z (driver 84/87) and 071000Z (audit 19/20) remain tracked historical chain fixtures, disabled by this handoff.
 
