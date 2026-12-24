@@ -28,10 +28,11 @@ COMPLETED_STATUSES = {
     "SUPERSEDED",
 }
 # Active (non-terminal) rank-0 states. The campaign legitimately alternates between
-# READY_EXECUTE (an agent-removable heavy cell is open) and TRIGGER_ONLY (all cached
-# data is exhausted and the only path forward is an external material trigger). Both
-# are active, both carry a concrete unfinished task, and neither may be terminal.
-ACTIVE_STATUSES = {"READY_EXECUTE", "TRIGGER_ONLY"}
+# PREP_ACTIVE (a PREP-advance is open), READY_EXECUTE (an agent-removable heavy
+# cell is open), and TRIGGER_ONLY (all cached data is exhausted and the only path
+# forward is an external material trigger). All are active, both carry a concrete
+# unfinished task, and neither may be terminal.
+ACTIVE_STATUSES = {"PREP_ACTIVE", "READY_EXECUTE", "TRIGGER_ONLY"}
 # Terminal rank-0 state: all heavy work complete, gate green, no unfinished task on
 # frozen data. Reopened only on NEW_OBSERVED_LIQUIDATION_SOURCE or a materially
 # different new free observed-liquidation source.
