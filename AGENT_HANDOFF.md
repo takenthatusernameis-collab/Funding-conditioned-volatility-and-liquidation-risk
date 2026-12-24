@@ -1,11 +1,11 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261224T055830Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261224T060109Z)
 
-# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-24T05:58:30Z
+# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-24T06:01:09Z
 **STATUS: CURRENT — not superseded. Item 47 / PREP-advance-66 is COMPLETE/GREEN in `session_20261224T031236Z` (advance=66), but the 031236Z PREP prereg, evidence audit, and driver-check JSON are mutually STALE relative to their current files, and the driver `--self-test` is 84/87 true (3 false: the three PREP-phase premium-binding checks). Once this handoff names the campaign, the heavywork gate is RED with `VOL_FWD_CONTENT_INVALID:DRIVER_CHECK_NOT_MATCHED`; that red is the first repair of item 48, not a new session. Item 48 / PREP-advance-67 is mandatory. Bottleneck removed: the 045311Z stale-latest-session quarantine is no longer named with its full session id, so the gate resolves the latest handoff session to the green 031236Z; no incomplete/non-green research session newer than 031236Z exists in `research_state/` (175 session dirs). The 031236Z prereg sha is `ab56a3489c5425c9d8921a1d04195621a91b50f578ffab7d1d1592297561c057`; the driver implementation .py sha is `b32b32003c66c3382e04cfcc85660c451f2a407e4277a4edf28ad713916fc69a`; the current driver check JSON sha is `b77b91042bd0e10b66ddee1352b532018283a96319695a63a5e75e881c4f9182` (87 checks, 84 true, 3 false). `fclr_campaign_gate.py --arm all` is 19/19 PASS. If a future refresh finds an incomplete session newer than the heavy session, quarantine it with a `NOTE.md` before any gate run and do not resume it.**
 
 **SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-67-ITEM-48-20261224T055830Z**
 **CAMPAIGN: FCLR-VOL-FWD-02-20261212T091813Z (PREP phase; EXECUTE look 2 gated until 2027-01-08T00:00:00Z).**
-**REFRESH_UTC: 20261224T055830Z**
+**REFRESH_UTC: 20261224T060109Z**
 
 ## REPO-NAME PRIORITY (inferred from `Funding-conditioned-volatility-and-liquidation-risk`)
 - Half 1 = funding-conditioned volatility: rank-0, ACTIVE, the only executable heavy work. This is the project's core and the only lane the next session may advance.
