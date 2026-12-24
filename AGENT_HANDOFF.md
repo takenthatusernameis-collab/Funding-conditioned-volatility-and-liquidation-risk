@@ -1,10 +1,10 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261224T040810Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261224T041321Z)
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-24T04:08:10Z
 **STATUS: CURRENT — not superseded. Active initial task message for the next agentic work session. Item 47 / PREP-advance-66 is COMPLETE/GREEN in `session_20261224T031236Z` (advance=66): driver 87-21 all true (incl. `prep_advance65_chain_link_and_gate_baseline_ratchet`), staging 21/21, audit 20/20 all true (incl. `driver_check_matched`, `driver_hardening_checks_present_and_true`, `prereg_binds_current_files`), trigger fired (`FORWARD_LOOK2_PREP_ADVANCE66_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108`), new PREP prereg sha `ab56a3489c5425c9d8921a1d04195621a91b50f578ffab7d1d1592297561c057`, new driver-check sha `b32b32003c66c3382e04cfcc85660c451f2a407e4277a4edf28ad713916fc69a`, backfill 1065 sha-verified / 0 downloaded / 245 failed (future/unpublished), premium 345/0 flagged, frontier 80 incomplete symbol-days + funding 2026-12 missing x5. Heavywork gate PASS (`heavy_session=session_20261224T031236Z`, session_ok=True, root=499/500), campaign gate 19/19 PASS. Item 48 / PREP-advance-67 is now mandatory. No incomplete/non-green research session newer than `session_20261224T031236Z` exists in `research_state/`. All previously removed bottlenecks remain closed. If a future refresh finds an incomplete session newer than the heavy session, quarantine it with a `NOTE.md` before any gate run and do not resume it.**
 
 **SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-67-ITEM-48-20261224T040810Z**
-**REFRESH_UTC: 20261224T040810Z**
+**REFRESH_UTC: 20261224T041321Z**
 
 ## REPO-NAME PRIORITY (inferred from `Funding-conditioned-volatility-and-liquidation-risk`)
 - Half 1 = funding-conditioned volatility: rank-0, ACTIVE, the only executable heavy work. This is the project's core and the only lane the next session may advance.
