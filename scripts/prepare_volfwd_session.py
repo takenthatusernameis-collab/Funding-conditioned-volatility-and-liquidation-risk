@@ -175,18 +175,40 @@ def _patch_advance62_block(text: str) -> str:
     The template's block was written when the template WAS advance-62 and
     resolves TEMPLATE_PREREG. In every later session the template advances,
     so the copied block resolves the new template key and fails. Replace the
-    block with one that pins the immutable advance-62 session/sha. Fail
-    closed if the block is absent or already repaired in an unexpected way.
+    block with one that pins the immutable advance-62 session/sha. Templates
+    that predate the block get the immutable block inserted; fail closed only
+    when a stale block is present with an unrecognised marker or there is no
+    insertion point.
     """
     start_marker = ("    # PREP-advance-63 (section 2C item 44): "
                     "advance-62 chain-link and")
     end_marker = ("    # PREP-advance-41 (section 2C item 22): "
                   "PREP prereg phase")
+    check_name = "prep_advance62_chain_link_and_gate_baseline_ratchet"
     start = text.find(start_marker)
     if start < 0:
-        raise Refusal("advance-62 block start marker not found")
+        if check_name in text:
+            # Marker reflowed but the block is present; if it carries no
+            # stale template binding, treat it as already repaired.
+            if "TEMPLATE_PREREG.parent.name" not in text:
+                return text
+            raise Refusal("advance-62 block is stale but marker reflowed; "
+                          "refusing to guess")
+        # Template predates the advance-62 block: insert the immutable
+        # block before the advance-41 marker or the main guard.
+        end = text.find(end_marker)
+        if end < 0:
+            main_guard = text.find('\nif __name__ == "__main__":')
+            if main_guard < 0:
+                raise Refusal("advance-62 block insertion point not found")
+            end = main_guard
+        return text[:end] + _ADV62_BLOCK + text[end:]
     end = text.find(end_marker, start)
     if end < 0:
+        # Marker pair broken; if no stale template binding exists anywhere,
+        # the block is already repaired.
+        if "TEMPLATE_PREREG.parent.name" not in text:
+            return text
         raise Refusal("advance-62 block end marker not found")
     block = text[start:end]
     if "TEMPLATE_PREREG.parent.name" not in block:
