@@ -2,7 +2,7 @@
   "all_clear": true,
   "campaign_id": "FCLR-VOL-FWD-02-20261212T091813Z",
   "flagged": [],
-  "generated_utc": "2026-12-24T03:17:43Z",
+  "generated_utc": "2026-12-24T03:22:20Z",
   "max_median_abs_close": 0.0006027750000000001,
   "method": "per-cell median(|close|) over premiumIndexKlines daily cells in panel; threshold 0.05 (frozen Nov-2026 incident rule); input QC only, no outcomes computed or read",
   "missing_cells_sample": [
