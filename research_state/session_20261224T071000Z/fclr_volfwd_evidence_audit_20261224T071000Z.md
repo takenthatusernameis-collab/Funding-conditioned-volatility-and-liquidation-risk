@@ -1,6 +1,6 @@
 # Evidence Audit — FCLR-VOL-FWD-02-20261212T091813Z (session_20261224T071000Z, PREP-advance-67)
 
-- Generated: 2026-12-24T07:03:51Z | all_checks_match=True
+- Generated: 2026-12-24T08:07:50Z | all_checks_match=False
 
 ## Checks
 
@@ -22,7 +22,7 @@
 - prereg_flags: True
 - prereg_design_identical: True
 - prereg_chain: True
-- prereg_binds_current_files: True
+- prereg_binds_current_files: False
 - no_outcome_artifacts_in_prep: True
 
 Prereg sha256: c42b8abba68021514e40820192aa76cac4baa6af6ca59243dec032c718506b70

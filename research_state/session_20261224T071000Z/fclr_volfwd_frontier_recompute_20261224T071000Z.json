@@ -34,18 +34,9 @@
     "2026-12": false
   },
   "funding_monthly_complete": false,
-  "generated_utc": "2026-12-24T07:00:39Z",
+  "generated_utc": "2026-12-24T08:07:49Z",
   "incomplete_symbol_days": [
     {
-      "date": "2026-12-23",
-      "missing_or_short_kinds": [
-        "markPriceKlines",
-        "premiumIndexKlines",
-        "indexPriceKlines"
-      ],
-      "symbol": "BTCUSDT"
-    },
-    {
       "date": "2026-12-24",
       "missing_or_short_kinds": [
         "markPriceKlines",
@@ -179,15 +170,6 @@
         "indexPriceKlines"
       ],
       "symbol": "BTCUSDT"
-    },
-    {
-      "date": "2026-12-23",
-      "missing_or_short_kinds": [
-        "markPriceKlines",
-        "premiumIndexKlines",
-        "indexPriceKlines"
-      ],
-      "symbol": "ETHUSDT"
     },
     {
       "date": "2026-12-24",
@@ -327,8 +309,6 @@
     {
       "date": "2026-12-23",
       "missing_or_short_kinds": [
-        "markPriceKlines",
-        "premiumIndexKlines",
         "indexPriceKlines"
       ],
       "symbol": "BNBUSDT"
@@ -472,8 +452,7 @@
       "date": "2026-12-23",
       "missing_or_short_kinds": [
         "markPriceKlines",
-        "premiumIndexKlines",
-        "indexPriceKlines"
+        "premiumIndexKlines"
       ],
       "symbol": "SOLUSDT"
     },
@@ -616,8 +595,7 @@
       "date": "2026-12-23",
       "missing_or_short_kinds": [
         "markPriceKlines",
-        "premiumIndexKlines",
-        "indexPriceKlines"
+        "premiumIndexKlines"
       ],
       "symbol": "XRPUSDT"
     },
@@ -763,7 +741,7 @@
     "indexPriceKlines"
   ],
   "method": "recursive **/*.csv via _find_kline_csv logic; row counts only; no outcomes computed or read",
-  "n_incomplete_symbol_days": 80,
+  "n_incomplete_symbol_days": 78,
   "never_tested_before": "2026-12 test window is outside every TESTED_WINDOWS entry (2026-11 consumed by look 1; latest other entry ends 2026-10-31) and was never scored as a test window by any executed campaign; no December 2026 outcome has been computed",
   "panel_and_funding_complete": false,
   "per_symbol": {
@@ -773,8 +751,6 @@
         {
           "date": "2026-12-23",
           "missing_or_short_kinds": [
-            "markPriceKlines",
-            "premiumIndexKlines",
             "indexPriceKlines"
           ]
         },
@@ -904,14 +880,6 @@
       "days_expected": 85,
       "incomplete_days": [
         {
-          "date": "2026-12-23",
-          "missing_or_short_kinds": [
-            "markPriceKlines",
-            "premiumIndexKlines",
-            "indexPriceKlines"
-          ]
-        },
-        {
           "date": "2026-12-24",
           "missing_or_short_kinds": [
             "markPriceKlines",
@@ -1036,14 +1004,6 @@
     "ETHUSDT": {
       "days_expected": 85,
       "incomplete_days": [
-        {
-          "date": "2026-12-23",
-          "missing_or_short_kinds": [
-            "markPriceKlines",
-            "premiumIndexKlines",
-            "indexPriceKlines"
-          ]
-        },
         {
           "date": "2026-12-24",
           "missing_or_short_kinds": [
@@ -1173,8 +1133,7 @@
           "date": "2026-12-23",
           "missing_or_short_kinds": [
             "markPriceKlines",
-            "premiumIndexKlines",
-            "indexPriceKlines"
+            "premiumIndexKlines"
           ]
         },
         {
@@ -1306,8 +1265,7 @@
           "date": "2026-12-23",
           "missing_or_short_kinds": [
             "markPriceKlines",
-            "premiumIndexKlines",
-            "indexPriceKlines"
+            "premiumIndexKlines"
           ]
         },
         {

@@ -2,14 +2,10 @@
   "all_clear": true,
   "campaign_id": "FCLR-VOL-FWD-02-20261212T091813Z",
   "flagged": [],
-  "generated_utc": "2026-12-24T07:00:39Z",
+  "generated_utc": "2026-12-24T08:07:49Z",
   "max_median_abs_close": 0.0006027750000000001,
   "method": "per-cell median(|close|) over premiumIndexKlines daily cells in panel; threshold 0.05 (frozen Nov-2026 incident rule); input QC only, no outcomes computed or read",
   "missing_cells_sample": [
-    {
-      "date": "2026-12-23",
-      "symbol": "BTCUSDT"
-    },
     {
       "date": "2026-12-24",
       "symbol": "BTCUSDT"
@@ -71,10 +67,6 @@
       "symbol": "BTCUSDT"
     },
     {
-      "date": "2026-12-23",
-      "symbol": "ETHUSDT"
-    },
-    {
       "date": "2026-12-24",
       "symbol": "ETHUSDT"
     },
@@ -85,12 +77,20 @@
     {
       "date": "2026-12-26",
       "symbol": "ETHUSDT"
+    },
+    {
+      "date": "2026-12-27",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "date": "2026-12-28",
+      "symbol": "ETHUSDT"
     }
   ],
-  "n_cells_checked": 345,
+  "n_cells_checked": 348,
   "n_cells_expected": 425,
   "n_flagged": 0,
-  "n_missing_cells": 80,
+  "n_missing_cells": 77,
   "panel": [
     "2026-10-15",
     "2027-01-07"
@@ -580,6 +580,13 @@
       "symbol": "BTCUSDT"
     },
     {
+      "date": "2026-12-23",
+      "median_abs_close": 0.000318955,
+      "path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/data_cache/BTCUSDT_2026_12/premiumIndexKlines-2026-12-23/BTCUSDT-1h-2026-12-23.csv",
+      "rows": 24,
+      "symbol": "BTCUSDT"
+    },
+    {
       "date": "2026-10-15",
       "median_abs_close": 0.00038922999999999996,
       "path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/data_cache/ETHUSDT_2026_10/premiumIndexKlines-2026-10-15/ETHUSDT-1h-2026-10-15.csv",
@@ -1063,6 +1070,13 @@
       "symbol": "ETHUSDT"
     },
     {
+      "date": "2026-12-23",
+      "median_abs_close": 0.00041836,
+      "path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/data_cache/ETHUSDT_2026_12/premiumIndexKlines-2026-12-23/ETHUSDT-1h-2026-12-23.csv",
+      "rows": 24,
+      "symbol": "ETHUSDT"
+    },
+    {
       "date": "2026-10-15",
       "median_abs_close": 0.000199055,
       "path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/data_cache/BNBUSDT_2026_10/premiumIndexKlines-2026-10-15/BNBUSDT-1h-2026-10-15.csv",
@@ -1542,6 +1556,13 @@
       "date": "2026-12-22",
       "median_abs_close": 0.00057684,
       "path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/data_cache/BNBUSDT_2026_12/premiumIndexKlines-2026-12-22/BNBUSDT-1h-2026-12-22.csv",
+      "rows": 24,
+      "symbol": "BNBUSDT"
+    },
+    {
+      "date": "2026-12-23",
+      "median_abs_close": 0.000585055,
+      "path": "/home/runner/work/Funding-conditioned-volatility-and-liquidation-risk/Funding-conditioned-volatility-and-liquidation-risk/research_state/data_cache/BNBUSDT_2026_12/premiumIndexKlines-2026-12-23/BNBUSDT-1h-2026-12-23.csv",
       "rows": 24,
       "symbol": "BNBUSDT"
     },
