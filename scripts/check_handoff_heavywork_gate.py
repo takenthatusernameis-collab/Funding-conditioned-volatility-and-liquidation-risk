@@ -1033,7 +1033,7 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # and membership are moved/ratcheted to 123000Z/84-21 in this refresh, so
 # item 45 cannot copy-forward the item-44 set; the 112635Z/83-21 set lacks
 # this check and therefore fails copy-forward by design.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261224T020000Z"
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261224T031236Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -1397,6 +1397,14 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # the 010648Z/85-21 set lacks this check and fails copy-forward by
     # design.
     "prep_advance64_chain_link_and_gate_baseline_ratchet",
+    # Ratcheted 2026-12-24T03:12Z (PREP-advance-66 / item 47,
+    # session_20261224T031236Z): driver-kind item 47 landed (driver 87-21).
+    # Its deliverable is
+    # prep_advance65_chain_link_and_gate_baseline_ratchet. The baseline is
+    # now 031236Z/87-21, so item 48 cannot copy-forward the item-47 set;
+    # the 020000Z/86-21 set lacks this check and fails copy-forward by
+    # design.
+    "prep_advance65_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
