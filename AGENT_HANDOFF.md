@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261224T090537Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261224T090941Z)
 
 # INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-24T09:05:37Z
 **STATUS: CURRENT — not superseded. Item 49 / PREP-advance-68 is COMPLETE/GREEN in `session_20261224T081200Z` (advance=68): driver 89/89 true, staging 21/21, evidence audit 20/20, PREP prereg sha `fa19cbadccbe5a4b7396dff65132da64c35784d09ebddc5eeaf0747f2ff74bcc`, driver .py sha `1236858d07c90861a731252516333ae8c4ac029481d3a617177750387dafb307`, driver check JSON sha `70653a142d1e0f218c5cce64d180559adf1b664f13253dd8f0821c4520c835f1`, staging check JSON sha `5eb0bb60457524a9fae118070cbfdb4a032534fc24072d73a75744bd936a7c30`, premium JSON sha `0ac324dac6e7965b7a40d8ee53ca0cb4f9cfb704230508b1e735cba621cadd8a`, backfill manifest sha `cb50c986756761e3a75d8954cdec59d2ba3d2aedcb4445fb7cf699ea2c7e62f0`, frontier recompute sha `d112a7441aef65124ca6d471ef8d47ffbe71bb4cc0547f42242876178253c4dd`, evidence audit sha `a9cfc78321c32f901c80d58f089e1ee54a70a6359df5fba698b80f5df1821c1d`, trigger sha `2d43baf33992488777d540261e3498ceb1e370df22bb2a88581c31f489498d28`. Item 50 / PREP-advance-69 is mandatory now.**
@@ -15,7 +15,7 @@ LAND item 50 / PREP-advance-69 GREEN in a fresh `session_<UTC>/` created by `pyt
 
 **SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-69-ITEM-50-20261224T090537Z**
 **CAMPAIGN: FCLR-VOL-FWD-02-20261212T091813Z (PREP phase; EXECUTE look 2 gated until 2027-01-08T00:00:00Z).**
-**REFRESH_UTC: 20261224T090537Z**
+**REFRESH_UTC: 20261224T090941Z**
 
 ## NEXT FOCUS CAMPAIGN (binding; no skip, no clone-forward, no idle exit)
 | Item | Phase | Required new deliverable / check | Expected counts | Gate / note |
