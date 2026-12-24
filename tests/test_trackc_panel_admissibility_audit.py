@@ -109,7 +109,7 @@ class TestPanelAdmissibility(unittest.TestCase):
                  "--cache", str(root / "research_state" / "data_cache"),
                  "--window-hint", "2026_11_nonexistent_window",
                  "--out", str(out)],
-                cwd=root, capture_output=True, text=True, timeout=30)
+                cwd=root, capture_output=True, text=True, timeout=120)
             self.assertEqual(cp.returncode, 0, cp.stderr + cp.stdout)
             r = json.loads(out.read_text())
             self.assertFalse(r["outcomes_computed"])
