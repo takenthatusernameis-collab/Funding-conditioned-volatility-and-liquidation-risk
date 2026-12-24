@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261224T100511Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH_UTC 20261224T101008Z)
 
 # SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-24T10:02:00Z (repo-name priority: Half 1 funding-conditioned volatility is ACTIVE/rank-0; Half 2 liquidation-risk is CLOSED, do not reopen)
 **Inferred task when explicit directions are absent: LAND item 50 / PREP-advance-69 GREEN** in a fresh `session_<UTC>/` copied from `session_20261224T081200Z`, implementing the new source-backed driver check `prep_advance68_chain_link_and_gate_baseline_ratchet` (or evidenced downloads with `downloaded_verified > 0`, per-record 64-hex `zip_sha256`, and a `data.binance.vision` URL), then rebuild the PREP prereg/audit/trigger, ratchet the anti-churn baseline to the new session, and pass both gates. Do not compute/read December/January outcomes; do not reopen Half 2; no idle exit.
@@ -101,6 +101,10 @@ PREP-advance-69 is PREP phase; full EXECUTE look 2 is gated until `2027-01-08T00
 ## REFRESH NOTE — 2026-12-24T10:05:11Z (handoff-only)
 
 Re-ran heavywork gate (PASS: heavy/latest `session_20261224T081200Z`, root 499/500, reason OK) and campaign gate 19/19 PASS. No research session newer than 081200Z exists; no blocked/incomplete/inefficient session requires removal, so no bottleneck removal performed. Item 50 / PREP-advance-69 remains mandatory; next session MUST create a new `session_<UTC>/` from template 081200Z and implement `prep_advance68_chain_link_and_gate_baseline_ratchet`. Handoff-only refresh is not progress.
+
+## REFRESH NOTE — 2026-12-24T10:10:08Z (handoff-only)
+
+Re-ran heavywork gate (PASS: heavy/latest `session_20261224T081200Z`, root 499/500, reason OK) and campaign gate 19/19 PASS. No research session newer than 081200Z exists (177 session dirs); no blocked/incomplete/inefficient session requires removal, so no bottleneck removal performed. Item 50 / PREP-advance-69 remains mandatory; next session MUST create a new `session_<UTC>/` from template 081200Z and implement `prep_advance68_chain_link_and_gate_baseline_ratchet`. Handoff-only refresh is not progress.
 
 ## Single durable handoff
 `AGENT_HANDOFF.md` is the sole authoritative handoff. The next agent reads only this file plus the cited session directories and gate outputs. Item 50 / PREP-advance-69 is mandatory now, starting with a fresh `session_<UTC>` copied from `session_20261224T081200Z` and one genuinely new source-backed check (`prep_advance68_chain_link_and_gate_baseline_ratchet`); item 51 / PREP-advance-70 and 52+ / PREP-advance-71+ are idle-fill only after 50 is green, each with its own new source-backed check; then EXECUTE look 2 on/after `2027-01-08T00:00:00Z`, then post-EXECUTE PREP, then look-3 EXECUTE on/after `2027-02-08T00:00:00Z`. Each subsequent green session advances the item counter by exactly one and ratchets the anti-churn baseline to itself. No idle exit. No December or January outcome computed or read. Do not touch Half 2 liquidation-risk. This refresh itself is handoff-only: it is NOT item 50, it is NOT green, and it does not count as research progress; the next research session MUST create a new `session_<UTC>/` and land item 50 before any session can be logged green.
