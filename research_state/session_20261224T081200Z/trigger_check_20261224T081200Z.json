@@ -1,6 +1,6 @@
 {
  "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
- "checked_utc": "2026-12-24T08:11:16Z",
+ "checked_utc": "2026-12-24T13:04:56Z",
  "executed_verdict": null,
  "new_deliverable_checks_passed": true,
  "new_tested_deliverable": "New tested deliverable (section 2C): prep_advance67_chain_link_and_gate_baseline_ratchet -- advance-67 chain link + gate baseline ratchet: binds session_20261224T071000Z to prior_prep_advance_67_prereg_sha256 in driver _advance_keys and audit EXPECTED_CHAIN, refuses stale/dropped variants, and requires the advance-66 ratchet in the heavywork baseline",
