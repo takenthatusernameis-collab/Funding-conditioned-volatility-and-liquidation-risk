@@ -1,6 +1,6 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-25T21:48:20Z; REFRESH_UTC 20261225T214820Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-25T21:49:05Z; REFRESH_UTC 20261225T214905Z)
 
-## SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-25T21:48:20Z
+## SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-25T21:49:05Z
 
 **Repo-name priority (explicit directions absent; inferred):** Repo `Funding-conditioned-volatility-and-liquidation-risk` -> Half 1 = funding-conditioned volatility is rank-0/ACTIVE and the only executable heavy work; Half 2 = liquidation-risk is terminal/CLOSED on the frozen panel. Do not reopen, compute, or touch Half 2. The initial task is therefore Half 1 PREP-advance-83, not liquidation-risk.
 
