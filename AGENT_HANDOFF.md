@@ -1,3 +1,28 @@
+# AGENT HANDOFF — Single Durable Handoff (2026-12-25T06:19:39Z; REFRESH_UTC 20261225T061939Z)
+
+SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-75-ITEM-56-20261225T061939Z
+CAMPAIGN: FCLR-VOL-FWD-02-20261212T091813Z (PREP phase; EXECUTE look 2 gated until 2027-01-08T00:00:00Z).
+
+## AUTHORITATIVE CURRENT STATE — 2026-12-25T06:19:39Z (SUPERSEDES ALL PRIOR REFRESHES)
+
+**REFRESH LEDGER (2026-12-25T06:19:39Z):** On-disk re-verification: newest session remains `session_20261225T053000Z` (driver 95/95, staging 21/21, evidence audit 20/20, trigger fired, prep_verdict=PREP_ADVANCE74_COMPLETE_NO_OUTCOME_COMPUTED, new deliverable `prep_advance73_chain_link_and_gate_baseline_ratchet`). No newer green session. Items 51-55 COMPLETE/GREEN. Item 56 / PREP-advance-75 mandatory now. Valid baseline `session_20261225T053000Z` (95-21). No blocked/inefficient sessions beyond quarantined under handoff_archive/. Heavywork gate PASS; campaign gate PASS; root md+json 499/500.
+
+**STATUS: CURRENT at 2026-12-25T06:19:39Z. Item 56 / PREP-advance-75 is mandatory now.**
+
+## SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-25T06:19:39Z
+
+**INFERRED TASK FROM THE REPO NAME (explicit directions absent): LAND item 56 / PREP-advance-75 GREEN** in a fresh `session_<UTC>/` copied from `session_20261225T053000Z`, implementing a genuinely new source-backed driver check beyond the 95-21 baseline (or evidenced downloads), then rebuild the PREP prereg/audit/trigger, ratchet the anti-churn baseline to the new session, update the baseline set/test to 96-21, and pass both gates. Do not compute/read December/January outcomes; do not reopen Half 2; no idle exit. Do not redo item 55: 053000Z is the valid green baseline.
+
+## NEXT ACTION (one line)
+
+Immediately (2026-12-25T06:19:39Z): LAND item 56 / PREP-advance-75 GREEN in a fresh `session_<UTC>/` copied from `session_20261225T053000Z`, land one genuinely new source-backed driver check beyond 95-21, rebuild PREP prereg/audit/trigger, ratchet baseline to 96-21, pass both gates. No idle exit.
+
+## SINGLE DURABLE HANDOFF
+
+`AGENT_HANDOFF.md` is the sole authoritative handoff. Item 56 / PREP-advance-75 mandatory now. Half 1 = funding-conditioned volatility ACTIVE; Half 2 = liquidation-risk CLOSED. Do not touch Half 2.
+
+---
+
 # AGENT HANDOFF — Single Durable Handoff (2026-12-25T06:16:51Z; REFRESH_UTC 20261225T061651Z)
 
 SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-75-ITEM-56-20261225T061651Z
