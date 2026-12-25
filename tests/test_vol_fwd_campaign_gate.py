@@ -794,14 +794,14 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             new_tested_deliverable="prep advance-75 chain link and gate baseline ratchet",
             new_deliverable_checks_passed=True)
 
-    def test_vol_fwd_baseline_ratcheted_to_advance79(self):
-        # 2026-12-25 ratchet: the anti-churn baseline is advance-79/item 60
-        # (session_20261225T153000Z/100-21, items 1-60), so item 61 cannot
-        # rebound item 60's check as a fresh deliverable; items 1 through 60
+    def test_vol_fwd_baseline_ratcheted_to_advance80(self):
+        # 2026-12-25 ratchet: the anti-churn baseline is advance-80/item 61
+        # (session_20261225T160828Z/101-21, items 1-61), so item 62 cannot
+        # rebound item 61's check as a fresh deliverable; items 1 through 61
         # are baseline, not fresh checks.
         self.assertEqual(gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION,
-                         "session_20261225T153000Z")
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 100)
+                         "session_20261225T160828Z")
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 101)
         self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 21)
         for name in (
             "look3_execute_preflight_boundary_all_checks_match",
@@ -841,6 +841,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             "prep_advance76_chain_link_and_gate_baseline_ratchet",
             "prep_advance77_chain_link_and_gate_baseline_ratchet",
             "prep_advance78_chain_link_and_gate_baseline_ratchet",
+            "prep_advance79_chain_link_and_gate_baseline_ratchet",
         ):
             self.assertIn(name, gate.VOL_FWD_BASELINE_DRIVER_CHECKS
                           | gate.VOL_FWD_BASELINE_STAGING_CHECKS)
@@ -874,19 +875,19 @@ class TestVolFwdCampaignGate(unittest.TestCase):
                       vf["prep_missing_baseline_checks"])
 
     def test_prep_advance76_new_check_beyond_baseline_passes(self):
-        # Legitimate item 61 (re-pointed beyond the advance-79 100-21 baseline
-        # left by item 60): a genuinely new driver-kind check beyond the
-        # baseline (item 60 is baseline, not a redo), source-backed and
+        # Legitimate item 62 (re-pointed beyond the advance-80 101-21 baseline
+        # left by item 61): a genuinely new driver-kind check beyond the
+        # baseline (item 61 is baseline, not a redo), source-backed and
         # trigger-named, passes with zero downloads.
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
         self._make_prep_with_new_check(sdir, "20261226T000000Z",
-                                       "prep_advance79_chain_link_and_gate_baseline_ratchet")
+                                       "prep_advance80_chain_link_and_gate_baseline_ratchet")
         res = gate.check(repo)
         vf = res["vol_fwd"]
         self.assertEqual(
             vf["prep_new_check_names"],
-            ["prep_advance79_chain_link_and_gate_baseline_ratchet"], vf)
+            ["prep_advance80_chain_link_and_gate_baseline_ratchet"], vf)
         self.assertEqual(vf["prep_unbacked_new_check_names"], [], vf)
         self.assertTrue(vf["pass"], vf)
         self.assertTrue(res["pass"], res["failures"])
