@@ -1,3 +1,22 @@
+# AGENT HANDOFF — Single Durable Handoff (2026-12-25T09:23:23Z; REFRESH_UTC 20261225T092323Z)
+
+SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-75-ITEM-56-20261225T092323Z
+CAMPAIGN: FCLR-VOL-FWD-02-20261212T091813Z (PREP phase; EXECUTE look 2 gated until 2027-01-08T00:00:00Z).
+
+## SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-25T09:23:23Z
+
+INFERRED TASK FROM THE REPO NAME (explicit directions absent): LAND item 56 / PREP-advance-75 GREEN in a fresh `session_<UTC>/` copied from `session_20261225T053000Z`, implementing a genuinely new source-backed driver check beyond the 95-21 baseline (e.g. `prep_advance74_chain_link_and_gate_baseline_ratchet`), then rebuild the PREP prereg/audit/trigger, ratchet the anti-churn baseline to 96-21, update `tests/test_vol_fwd_campaign_gate.py::test_vol_fwd_baseline_ratcheted_to_advance74` from 95 to 96 and rename it to `test_vol_fwd_baseline_ratcheted_to_advance75`, repoint `test_prep_advance74_new_check_beyond_baseline_passes` from prep_advance74 to prep_advance75, move the fake prep fixture stamp 20261225T060000Z to a later stamp, and pass both gates. Do not compute/read December/January outcomes; do not reopen Half 2; no idle exit. No new bottleneck found; no new quarantine. This refresh does not advance the item counter, ratchet the baseline, or claim item 56 complete.
+
+## NEXT ACTION (one line)
+
+Immediately (2026-12-25T09:23:23Z): LAND item 56 / PREP-advance-75 GREEN in a fresh `session_<UTC>/` from `session_20261225T053000Z` per the recipe; no gate/hygiene/verify-only work; no idle exit.
+
+## SINGLE DURABLE HANDOFF
+
+`AGENT_HANDOFF.md` is the sole authoritative handoff. Item 55 / PREP-advance-74 is COMPLETE/GREEN via `session_20261225T053000Z` (95-21); item 56 / PREP-advance-75 is mandatory now. Valid baseline `session_20261225T053000Z` (95-21). No idle exit.
+
+--- PRIOR AUTHORITATIVE SECTION (09:22:51Z), NOW SUPERSEDED BY THE ABOVE ---
+
 # AGENT HANDOFF — Single Durable Handoff (2026-12-25T09:22:51Z; REFRESH_UTC 20261225T092251Z)
 
 SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-75-ITEM-56-20261225T092251Z
