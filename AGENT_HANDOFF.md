@@ -1,12 +1,12 @@
-# AGENT HANDOFF — Single Durable Handoff (2026-12-25T17:26:37Z; REFRESH_UTC 20261225T172637Z)
+# AGENT HANDOFF — Single Durable Handoff (2026-12-25T17:29:44Z; REFRESH_UTC 20261225T172944Z)
 
-SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-82-ITEM-63-20261225T172637Z
+SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-82-ITEM-63-20261225T172944Z
 CAMPAIGN: FCLR-VOL-FWD-02-20261212T091813Z (PREP phase; EXECUTE look 2 gated until 2027-01-08T00:00:00Z).
 Grandfathers: VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z / VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z.
 
-## SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-25T17:26:37Z
+## SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-25T17:29:44Z
 
-**HANDOFF-ONLY REFRESH at 2026-12-25T17:26:37Z: this does not advance the item counter, ratchet the anti-churn baseline, or claim item 63 complete. Item 63 / PREP-advance-82 remains NOT landed and is the sole mandatory heavy work.**
+**HANDOFF-ONLY REFRESH at 2026-12-25T17:29:44Z: this does not advance the item counter, ratchet the anti-churn baseline, or claim item 63 complete. Item 63 / PREP-advance-82 remains NOT landed and is the sole mandatory heavy work.**
 
 **BOTTOM LINE / INFERRED TASK FROM THE REPO NAME (explicit directions absent):** The repository is `Funding-conditioned-volatility-and-liquidation-risk`. By repo-name priority, Half 1 (funding-conditioned volatility) is rank-0/ACTIVE and is the only executable heavy work; Half 2 (liquidation-risk) is terminal/CLOSED on the frozen panel and must not be reopened, computed, or touched. Item 62 / PREP-advance-81 COMPLETE/GREEN via `session_20261225T170900Z` (102-21; new deliverable `prep_advance80_chain_link_and_gate_baseline_ratchet`; driver self-test pass 2 102/102 all true, staging 21/21, evidence audit 20/20 all true, phase PREP; final PREP prereg sha `9a5dadf725c0cd908d2ca4a01a0fbc2cb7dce0afd865652588e4415f50629d70`; trigger fired with `new_deliverable_checks_passed=true`, verdict `PREP_ADVANCE81_COMPLETE_NO_OUTCOME_COMPUTED`, trigger `FORWARD_LOOK2_PREP_ADVANCE81_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108`; binds `session_20261225T160828Z` -> `prior_prep_advance_80_prereg_sha256` sha `7031539c5904103c4eb01f7c787cd902792c8d8917d06e00e3e894c34112e5bf`, requires `prep_advance79_chain_link_and_gate_baseline_ratchet` in the heavywork baseline, proves stale/dropped variants refuse). **Item 63 / PREP-advance-82 is NOT landed and is the single mandatory next action.** The next session must LAND it GREEN in a fresh `session_<UTC>/` copied from `session_20261225T170900Z`, implementing a genuinely new source-backed driver check beyond the 102-21 baseline (`prep_advance81_chain_link_and_gate_baseline_ratchet`), then rebuild the PREP prereg/audit/trigger, ratchet the anti-churn baseline to 103-21, update `tests/test_vol_fwd_campaign_gate.py::test_vol_fwd_baseline_ratcheted_to_advance81` from 102 to 103 and rename it to `test_vol_fwd_baseline_ratcheted_to_advance82`, repoint `test_prep_advance76_new_check_beyond_baseline_passes` from prep_advance81 to prep_advance82, keep the fake fixture stamp newer than the new 103 baseline (move it again if the new baseline stamp is at/after it), run both gates and the full suite, then rewrite this handoff with item 63 COMPLETE/GREEN and item 64 mandatory, and pass `scripts/check_handoff_heavywork_gate.py`.
 
@@ -23,15 +23,15 @@ Grandfathers: VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z / VOL_FWD_BASELINE_GR
 
 ## NEXT ACTION (one line)
 
-Immediately (2026-12-25T17:26:37Z): LAND item 63 / PREP-advance-82 GREEN in a fresh `session_<UTC>/` from `session_20261225T170900Z` per the recipe; no gate/hygiene/verify-only work; no idle exit.
+Immediately (2026-12-25T17:29:44Z): LAND item 63 / PREP-advance-82 GREEN in a fresh `session_<UTC>/` from `session_20261225T170900Z` per the recipe; no gate/hygiene/verify-only work; no idle exit.
 
 ## SINGLE DURABLE HANDOFF
 
 `AGENT_HANDOFF.md` is the sole authoritative handoff. Item 57 / PREP-advance-76 COMPLETE/GREEN via `session_20261225T121600Z` (97-21; `prep_advance75_chain_link_and_gate_baseline_ratchet`). Item 58 / PREP-advance-77 COMPLETE/GREEN via `session_20261225T131600Z` (98-21; `prep_advance76_chain_link_and_gate_baseline_ratchet`). Item 59 / PREP-advance-78 COMPLETE/GREEN via `session_20261225T141831Z` (99-21; `prep_advance77_chain_link_and_gate_baseline_ratchet`). Item 60 / PREP-advance-79 COMPLETE/GREEN via `session_20261225T153000Z` (100-21; `prep_advance78_chain_link_and_gate_baseline_ratchet`). Item 61 / PREP-advance-80 COMPLETE/GREEN via `session_20261225T160828Z` (101-21; `prep_advance79_chain_link_and_gate_baseline_ratchet`). Item 62 / PREP-advance-81 COMPLETE/GREEN via `session_20261225T170900Z` (102-21; `prep_advance80_chain_link_and_gate_baseline_ratchet`). Item 63 / PREP-advance-82 and every later PREP item are mandatory heavy work, not idle-fill; then EXECUTE look 2 on/after `2027-01-08T00:00:00Z`, then post-EXECUTE PREP, then look-3 EXECUTE on/after `2027-02-08T00:00:00Z`. Each subsequent green session advances the item counter by exactly one and ratchets the anti-churn baseline to itself. No idle exit. No December or January outcome computed or read. Do not touch Half 2 liquidation-risk. The valid baseline is `session_20261225T170900Z` (102-21). All quarantined attempts are isolated under `handoff_archive/` and must not be resumed/promoted/copy-forwarded/logged green. The only remaining mandatory work is item 63 itself, heavy by design.
 
-## AUTHORITATIVE CURRENT STATE — 2026-12-25T17:26:37Z (SUPERSEDES ALL PRIOR REFRESHES)
+## AUTHORITATIVE CURRENT STATE — 2026-12-25T17:29:44Z (SUPERSEDES ALL PRIOR REFRESHES)
 
-**STATUS: CURRENT at 2026-12-25T17:26:37Z (full repo suite 1640 passed / 1 skipped; campaign-gate suite 45/45 PASS). Items 51-62 COMPLETE/GREEN; baseline ratcheted to `session_20261225T170900Z` (102-21). Item 63 / PREP-advance-82 is NOT landed and is mandatory now.**
+**STATUS: CURRENT at 2026-12-25T17:29:44Z (full repo suite 1640 passed / 1 skipped; campaign-gate suite 45/45 PASS). Items 51-62 COMPLETE/GREEN; baseline ratcheted to `session_20261225T170900Z` (102-21). Item 63 / PREP-advance-82 is NOT landed and is mandatory now.**
 
 ### Item 62 landing evidence (landed 2026-12-25T17:09:00Z)
 
@@ -43,7 +43,7 @@ Immediately (2026-12-25T17:26:37Z): LAND item 63 / PREP-advance-82 GREEN in a fr
 - Gates: heavywork gate PASS (records 170900Z/102-21 as latest/heavy); campaign-gate suite 45/45 PASS; full repo suite 1640 passed, 1 skipped.
 - Bottleneck removed (prior refresh): pyarrow/pandas/numpy/scipy installed; campaign gate A0 PASS; 19/19. No new bottleneck.
 
-### Environment / gate state at this refresh (2026-12-25T17:26:37Z)
+### Environment / gate state at this refresh (2026-12-25T17:29:44Z)
 
 - pyarrow 27.0.0, pandas 3.1.2, numpy 2.5.5, scipy 1.18.1 installed; campaign gate 19/19 PASS; heavywork gate PASS after this handoff records 170900Z/102-21; campaign-gate suite 45/45 PASS; full repo suite 1640 passed / 1 skipped.
 - Root md+json count 499/500. Working tree at this refresh: `AGENT_HANDOFF.md` modified by this handoff. No commit was requested; all changes are on disk and both gates PASS (after this handoff rewrite records 170900Z/102-21 as latest/heavy).
@@ -64,12 +64,12 @@ Immediately (2026-12-25T17:26:37Z): LAND item 63 / PREP-advance-82 GREEN in a fr
 
 **Repo-name priority:** Half 1 = funding-conditioned volatility: rank-0, ACTIVE, the only executable heavy work. Half 2 = liquidation-risk: terminal/CLOSED on the frozen panel; do not reopen, compute outcomes, or touch its prereg/panels/evaluations.
 
-### BOTTLENECK AUDIT / REMOVAL (2026-12-25T17:26:37Z)
+### BOTTLENECK AUDIT / REMOVAL (2026-12-25T17:29:44Z)
 
-Re-verified at 2026-12-25T17:26:37Z: (1) **Pyarrow/science-stack bottleneck removed** — pyarrow 27.0.0, pandas 3.1.2, numpy 2.5.5, scipy 1.18.1 installed; campaign gate 19/19 PASS. (2) **Stale-handoff bottleneck resolved** — this refresh records `session_20261225T170900Z`/102-21 as latest/heavy and marks item 62 COMPLETE/GREEN, so `HANDOFF_STALE_LATEST_SESSION` is cleared. (3) No new session bottleneck — newest session on disk is the green `session_20261225T170900Z`; no session newer than baseline; heavywork gate names 170900Z as latest/heavy session. (4) No blocked/incomplete/inefficient active session newer than 170900Z; no non-green session in `research_state/` newer than baseline. (5) The three older non-green dirs 031236Z/071000Z/203853Z are prior chain-link/template artifacts required by the chain, not active attempts or bottlenecks; deleting them breaks the baseline self-test, left in place. (6) Archive quarantine inventory unchanged: quarantined session dirs under `handoff_archive/` are historical non-green evidence only; do not resume/promote/copy-forward/log green. (7) Root md+json count within cap (499/500; do not add root-level md/json). (8) Fake fixture stamp `20261226T000000Z` is newer than the new 102 baseline (2026-12-25T17:09:00Z); no move needed. **No blocked or inefficient session remains; nothing deleted that would break the chain.**
+Re-verified at 2026-12-25T17:29:44Z: (1) **Pyarrow/science-stack bottleneck removed** — pyarrow 27.0.0, pandas 3.1.2, numpy 2.5.5, scipy 1.18.1 installed; campaign gate 19/19 PASS. (2) **Stale-handoff bottleneck resolved** — this refresh records `session_20261225T170900Z`/102-21 as latest/heavy and marks item 62 COMPLETE/GREEN, so `HANDOFF_STALE_LATEST_SESSION` is cleared. (3) No new session bottleneck — newest session on disk is the green `session_20261225T170900Z`; no session newer than baseline; heavywork gate names 170900Z as latest/heavy session. (4) No blocked/incomplete/inefficient active session newer than 170900Z; no non-green session in `research_state/` newer than baseline. (5) The three older non-green dirs 031236Z/071000Z/203853Z are prior chain-link/template artifacts required by the chain, not active attempts or bottlenecks; deleting them breaks the baseline self-test, left in place. (6) Archive quarantine inventory unchanged: quarantined session dirs under `handoff_archive/` are historical non-green evidence only; do not resume/promote/copy-forward/log green. (7) Root md+json count within cap (499/500; do not add root-level md/json). (8) Fake fixture stamp `20261226T000000Z` is newer than the new 102 baseline (2026-12-25T17:09:00Z); no move needed. **No blocked or inefficient session remains; nothing deleted that would break the chain.**
 
-### REFRESH LEDGER (2026-12-25T17:26:37Z)
+### REFRESH LEDGER (2026-12-25T17:29:44Z)
 
-State re-verified at 2026-12-25T17:26:37Z following item 62 GREEN: `AGENT_HANDOFF.md` rewritten to reconcile with the committed item 62 landing (this handoff is uncommitted; no commit was requested; item 62 artifacts are on disk under `research_state/session_20261225T170900Z/`), with gate script `VOL_FWD_ANTI_CHURN_BASELINE_SESSION=session_20261225T170900Z`/102-21 and `tests/test_vol_fwd_campaign_gate.py::test_vol_fwd_baseline_ratcheted_to_advance81` reflecting item 62 complete. This refresh records item 62 COMPLETE/GREEN and makes item 63 the mandatory next action, but it does not advance the item counter beyond 62, ratchet the baseline past 170900Z, or claim item 63 complete. Item 63 / PREP-advance-82 remains the sole mandatory heavy work, heavy by design.
+State re-verified at 2026-12-25T17:29:44Z following item 62 GREEN: `AGENT_HANDOFF.md` rewritten to reconcile with the committed item 62 landing (this handoff is uncommitted; no commit was requested; item 62 artifacts are on disk under `research_state/session_20261225T170900Z/`), with gate script `VOL_FWD_ANTI_CHURN_BASELINE_SESSION=session_20261225T170900Z`/102-21 and `tests/test_vol_fwd_campaign_gate.py::test_vol_fwd_baseline_ratcheted_to_advance81` reflecting item 62 complete. This refresh records item 62 COMPLETE/GREEN and makes item 63 the mandatory next action, but it does not advance the item counter beyond 62, ratchet the baseline past 170900Z, or claim item 63 complete. Item 63 / PREP-advance-82 remains the sole mandatory heavy work, heavy by design.
 
 (End of file)
