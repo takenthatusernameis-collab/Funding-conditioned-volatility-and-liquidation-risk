@@ -784,7 +784,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
 
     def _make_prep_with_new_check(self, sdir, stamp,
-                                 check="prep_advance75_chain_link_and_gate_baseline_ratchet"):
+                                 check="prep_advance76_chain_link_and_gate_baseline_ratchet"):
         self._add_check(
             sdir, f"fclr_volfwd_execute_driver_check_{stamp}.json", check)
         (sdir / f"fclr_volfwd_execute_driver_{stamp}.py").write_text(
@@ -794,14 +794,14 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             new_tested_deliverable="prep advance-75 chain link and gate baseline ratchet",
             new_deliverable_checks_passed=True)
 
-    def test_vol_fwd_baseline_ratcheted_to_advance75(self):
-        # 2026-12-25 ratchet: the anti-churn baseline is advance-75/item 56
-        # (session_20261225T093000Z/96-21, items 1-56), so item 57 cannot
-        # rebound item 56's check as a fresh deliverable; items 1 through 56
+    def test_vol_fwd_baseline_ratcheted_to_advance76(self):
+        # 2026-12-25 ratchet: the anti-churn baseline is advance-76/item 57
+        # (session_20261225T121600Z/97-21, items 1-57), so item 58 cannot
+        # rebound item 57's check as a fresh deliverable; items 1 through 57
         # are baseline, not fresh checks.
         self.assertEqual(gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION,
-                         "session_20261225T093000Z")
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 96)
+                         "session_20261225T121600Z")
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 97)
         self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 21)
         for name in (
             "look3_execute_preflight_boundary_all_checks_match",
@@ -837,6 +837,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             "prep_advance72_chain_link_and_gate_baseline_ratchet",
             "prep_advance73_chain_link_and_gate_baseline_ratchet",
             "prep_advance74_chain_link_and_gate_baseline_ratchet",
+            "prep_advance75_chain_link_and_gate_baseline_ratchet",
         ):
             self.assertIn(name, gate.VOL_FWD_BASELINE_DRIVER_CHECKS
                           | gate.VOL_FWD_BASELINE_STAGING_CHECKS)
@@ -869,9 +870,9 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertIn("look3_execute_staging_pipeline_e2e_all_checks_match",
                       vf["prep_missing_baseline_checks"])
 
-    def test_prep_advance75_new_check_beyond_baseline_passes(self):
-        # Legitimate item 57: a genuinely new driver-kind check beyond the
-        # advance-75 96/21 baseline (item 56 is baseline, not a redo),
+    def test_prep_advance76_new_check_beyond_baseline_passes(self):
+        # Legitimate item 58: a genuinely new driver-kind check beyond the
+        # advance-76 97/21 baseline (item 57 is baseline, not a redo),
         # source-backed and trigger-named, passes with zero downloads.
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
@@ -880,7 +881,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         vf = res["vol_fwd"]
         self.assertEqual(
             vf["prep_new_check_names"],
-            ["prep_advance75_chain_link_and_gate_baseline_ratchet"], vf)
+            ["prep_advance76_chain_link_and_gate_baseline_ratchet"], vf)
         self.assertEqual(vf["prep_unbacked_new_check_names"], [], vf)
         self.assertTrue(vf["pass"], vf)
         self.assertTrue(res["pass"], res["failures"])
