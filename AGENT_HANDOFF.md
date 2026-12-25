@@ -1,24 +1,24 @@
-# AGENT HANDOFF — Single Durable Handoff (2026-12-25T10:10:19Z; REFRESH_UTC 20261225T101019Z)
+# AGENT HANDOFF — Single Durable Handoff (2026-12-25T10:12:10Z; REFRESH_UTC 20261225T101210Z)
 
-SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-76-ITEM-57-20261225T101019Z
+SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-76-ITEM-57-20261225T101210Z
 CAMPAIGN: FCLR-VOL-FWD-02-20261212T091813Z (PREP phase; EXECUTE look 2 gated until 2027-01-08T00:00:00Z).
 Grandfathers: VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z / VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z.
 
-## SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-25T10:10:19Z
+## SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-25T10:12:10Z
 
 INFERRED TASK FROM THE REPO NAME (explicit directions absent): LAND item 57 / PREP-advance-76 GREEN in a fresh `session_<UTC>/` copied from `session_20261225T093000Z`, implementing a genuinely new source-backed driver check beyond the 96-21 baseline (`prep_advance75_chain_link_and_gate_baseline_ratchet`), then rebuild the PREP prereg/audit/trigger, ratchet the anti-churn baseline to 97-21, update `tests/test_vol_fwd_campaign_gate.py::test_vol_fwd_baseline_ratcheted_to_advance75` from 96 to 97 and rename it to `test_vol_fwd_baseline_ratcheted_to_advance76`, repoint `test_prep_advance75_new_check_beyond_baseline_passes` from prep_advance75 to prep_advance76, move the fake prep fixture stamp 20261225T235959Z to a later stamp (must be newer than the new 97 baseline), and pass both gates. Do not compute/read December/January outcomes; do not reopen Half 2; no idle exit. No new bottleneck found; no new quarantine. This refresh does not advance the item counter, ratchet the baseline, or claim item 57 complete.
 
 ## NEXT ACTION (one line)
 
-Immediately (2026-12-25T10:10:19Z): LAND item 57 / PREP-advance-76 GREEN in a fresh `session_<UTC>/` from `session_20261225T093000Z` per the recipe; no gate/hygiene/verify-only work; no idle exit.
+Immediately (2026-12-25T10:12:10Z): LAND item 57 / PREP-advance-76 GREEN in a fresh `session_<UTC>/` from `session_20261225T093000Z` per the recipe; no gate/hygiene/verify-only work; no idle exit.
 
 ## SINGLE DURABLE HANDOFF
 
 `AGENT_HANDOFF.md` is the sole authoritative handoff. Item 56 / PREP-advance-75 is COMPLETE/GREEN via `session_20261225T093000Z` (96-21; new deliverable `prep_advance74_chain_link_and_gate_baseline_ratchet`; valid baseline). Item 57 / PREP-advance-76 is mandatory now. Item 58 / PREP-advance-77 and every later PREP item are mandatory heavy work, not idle-fill; then EXECUTE look 2 on/after `2027-01-08T00:00:00Z`, then post-EXECUTE PREP, then look-3 EXECUTE on/after `2027-02-08T00:00:00Z`. Each subsequent green session advances the item counter by exactly one and ratchets the anti-churn baseline to itself. No idle exit. No December or January outcome computed or read. Do not touch Half 2 liquidation-risk. The valid baseline is `session_20261225T093000Z` (96-21). All quarantined attempts are isolated under `handoff_archive/` and must not be resumed/promoted/copy-forwarded/logged green. The only remaining mandatory work is item 57 itself, heavy by design.
 
-## AUTHORITATIVE CURRENT STATE — 2026-12-25T10:10:19Z (SUPERSEDES ALL PRIOR REFRESHS)
+## AUTHORITATIVE CURRENT STATE — 2026-12-25T10:12:10Z (SUPERSEDES ALL PRIOR REFRESHS)
 
-**STATUS: CURRENT at 2026-12-25T10:10:19Z. Items 51-56 COMPLETE/GREEN; baseline ratcheted to `session_20261225T093000Z` (96-21). Item 57 / PREP-advance-76 is mandatory now.**
+**STATUS: CURRENT at 2026-12-25T10:12:10Z. Items 51-56 COMPLETE/GREEN; baseline ratcheted to `session_20261225T093000Z` (96-21). Item 57 / PREP-advance-76 is mandatory now.**
 
 ### Item 56 landing evidence (recorded by prior refresh)
 - New session `session_20261225T093000Z/` created by `scripts/prepare_volfwd_session.py` from `session_20261225T053000Z` with `--deliverable-check prep_advance74_chain_link_and_gate_baseline_ratchet`.
@@ -47,6 +47,7 @@ Removed/confirmed: (1) **No new bottleneck found** — the only gate failure bef
 ### REFRESH LEDGER (2026-12-25T10:10:19Z)
 
 Operator-directed bottleneck removal + handoff refresh. This refresh does NOT advance the item counter, ratchet the baseline, or claim item 57 complete. On-disk re-verification: newest session is `session_20261225T093000Z` (driver 96/96, staging 21/21, evidence audit 20/20, trigger fired, new deliverable `prep_advance74_chain_link_and_gate_baseline_ratchet`). Valid baseline is now `session_20261225T093000Z` (96-21); `VOL_FWD_BASELINE_DRIVER_CHECKS` includes prep_advance74. Heavywork gate PASS; campaign gate module 45/45 PASS. Working tree clean at refresh start; item 56 artifacts present in `research_state/session_20261225T093000Z/`. Root md+json 499/500; no root-level md/json added for item 56/57. All quarantined attempts remain isolated under `handoff_archive/`. Re-checked at 2026-12-25T10:10:19Z: `research_state/` newest session is still `session_20261225T093000Z` (green); no session newer than the baseline exists; working tree clean; quarantines isolated under `handoff_archive/`; no new bottleneck found.
+Re-checked at 2026-12-25T10:12:10Z: working tree clean; newest session remains `session_20261225T093000Z` (driver 96/96, staging 21/21, evidence audit 20/20, trigger fired, `prep_verdict=PREP_ADVANCE75_COMPLETE_NO_OUTCOME_COMPUTED`); no session newer than baseline; no new bottleneck; no new quarantine. Bottleneck removal confirmed: nothing blocked or inefficient; item 57 / PREP-advance-76 remains the sole mandatory heavy work.
 
 ---
 
