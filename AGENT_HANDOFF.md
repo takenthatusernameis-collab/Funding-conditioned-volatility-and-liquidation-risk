@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-25T23:02:46Z; REFRESH_UTC 20261225T230246Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-25T23:48:45Z; REFRESH_UTC 20261225T234845Z)
 
 ## SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-25T22:48:00Z
 
@@ -29,7 +29,7 @@
 | N | EXECUTE look 2 on/after `2027-01-08T00:00:00Z` | complete panel + complete frontier (incl. 2026-12 funding x5), premium 425 checked / 0 flagged / 0 missing, outcome-bearing artifacts | then post-EXECUTE PREP |
 | N+1 | Look-3 EXECUTE on/after `2027-02-08T00:00:00Z` | frozen look-3 prereg (advance-9) | do not compute/read look-3 outcomes before the gate |
 
-**Campaign status at 2026-12-25T22:48:00Z:** Row 1 (item 64 / PREP-advance-83) is NOT landed and remains the single mandatory first action. Every later row is mandatory in sequence; no row may be skipped, cloned-forward, or substituted by a refresh/verify-only session.
+**Campaign status at 2026-12-25T23:48:45Z:** Row 1 (item 64 / PREP-advance-83) COMPLETE/GREEN via `session_20261225T230000Z` (104-21). Row 2 (item 65 / PREP-advance-84) is NOT landed and is the single mandatory first action now. Every later row is mandatory in sequence; no row may be skipped, cloned-forward, or substituted by a refresh/verify-only session.
 
 **Anti-idle enforcement (binding):** every session must land one genuinely new source-backed driver/staging check beyond the current baseline and ratchet the anti-churn baseline to itself. For item 64 specifically, the new check must be the driver check `prep_advance82_chain_link_and_gate_baseline_ratchet`; a 103/103 + 23/23 staging-only session is NOT an acceptable substitute. A refresh/verify-only session, a re-run of existing checks, a handoff-only session, or a copy-forward of any quarantined probe is NOT progress and must not be counted or exit idle. If the next agent finds that only verification/refresh work is available, it must either (a) continue item 64 by implementing the new check fresh, or (b) escalate the blocker; it must not idle-exit. No item may be skipped, cloned-forward, or substituted. The campaign is strictly sequential: 64 -> 65+ -> EXECUTE look 2 (on/after 2027-01-08T00:00:00Z) -> post-EXECUTE PREP -> look-3 EXECUTE (on/after 2027-02-08T00:00:00Z). No December/January outcome computed or read. Do not touch Half 2.
 
@@ -44,7 +44,7 @@ VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 
 ## AUTHORITATIVE CURRENT STATE — 2026-12-25T22:48:00Z
 
-**STATUS: CURRENT at 2026-12-25T22:48:00Z (re-verified at this refresh: full repo suite 1640 passed / 1 skipped / 72 subtests passed; campaign-gate suite 45/45 PASS; heavywork gate PASS). Items 51-63 COMPLETE/GREEN; baseline ratcheted to `session_20261225T210500Z` (103-21). Item 64 / PREP-advance-83 is NOT landed and is mandatory now. No bottlenecks; no blocked or inefficient active session. This refresh advances the item counter to 64 as the mandatory next action but does not ratchet the baseline past 103-21 or claim item 64 complete.**
+**STATUS: CURRENT at 2026-12-25T23:48:45Z (re-verified at this refresh). Items 51-64 COMPLETE/GREEN; baseline ratcheted to `session_20261225T230000Z` (104-21). Item 65 / PREP-advance-84 is NOT landed and is mandatory now. No bottlenecks; no blocked or inefficient active session. This refresh advances the item counter to 65 as the mandatory next action but does not ratchet the baseline past 104-21 or claim item 65 complete.**
 
 ### Item 63 landing evidence (landed 2026-12-25T21:04:00Z)
 
@@ -65,4 +65,4 @@ VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 
 ## NEXT ACTION (one line)
 
-Immediately (2026-12-25T22:48:00Z): LAND item 64 / PREP-advance-83 GREEN in a fresh `session_<UTC>/` from `session_20261225T210500Z` per the recipe; implement the new driver check `prep_advance82_chain_link_and_gate_baseline_ratchet` fresh; scientific stack is already installed in this environment (`pip install -r requirements.txt` if a fresh CI environment is used); no gate/hygiene/verify-only work; no idle exit.
+Immediately (2026-12-25T23:48:45Z): LAND item 65 / PREP-advance-84 GREEN in a fresh `session_<UTC>/` from `session_20261225T230000Z` per the recipe; implement the new driver check `prep_advance83_chain_link_and_gate_baseline_ratchet` fresh; scientific stack is already installed in this environment (`pip install -r requirements.txt` if a fresh CI environment is used); no gate/hygiene/verify-only work; no idle exit.
