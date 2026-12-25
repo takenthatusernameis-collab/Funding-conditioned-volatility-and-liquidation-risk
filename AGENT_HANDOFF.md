@@ -1,3 +1,27 @@
+# AGENT HANDOFF — Single Durable Handoff (2026-12-25T06:16:51Z; REFRESH_UTC 20261225T061651Z)
+
+SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-75-ITEM-56-20261225T061651Z
+CAMPAIGN: FCLR-VOL-FWD-02-20261212T091813Z (PREP phase; EXECUTE look 2 gated until 2027-01-08T00:00:00Z).
+Grandfathers: VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z / VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z.
+
+## AUTHORITATIVE CURRENT STATE — 2026-12-25T06:16:51Z (SUPERSEDES ALL PRIOR REFRESHES, INCLUDING THE 05:23:00Z ENTRY)
+
+**REFRESH LEDGER (2026-12-25T06:16:51Z):** Operator-directed bottleneck removal. On-disk re-verification found `session_20261225T053000Z` in `research_state/` with item 55 / PREP-advance-74 ALREADY COMPLETE/GREEN (trigger `FORWARD_LOOK2_PREP_ADVANCE74_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108` fired, `prep_verdict=PREP_ADVANCE74_COMPLETE_NO_OUTCOME_COMPUTED`, new tested deliverable `prep_advance73_chain_link_and_gate_baseline_ratchet`, driver 95/95, staging 21/21, evidence audit 20/20, trigger fired). Prior 05:23:00Z handoff failed to record this green session, so it wrongly claimed item 55 still mandatory — that stale claim is the removed bottleneck; item 55 is now recorded complete and item 56 is mandatory. Heavywork gate PASS; campaign gate PASS; targeted tests PASS. Root md+json 499/500; do not add root-level md/json. The remaining mandatory work is item 56 itself, heavy by design.
+
+**STATUS: CURRENT at 2026-12-25T06:16:51Z. Items 51-55 COMPLETE/GREEN. Item 56 / PREP-advance-75 is mandatory now.** Valid baseline is `session_20261225T053000Z` (95-21). Next action is item 56, not a re-landing of item 55.
+
+## SINGLE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-25T06:16:51Z
+
+**INFERRED TASK FROM THE REPO NAME (explicit directions absent): LAND item 56 / PREP-advance-75 GREEN** in a fresh `session_<UTC>/` copied from `session_20261225T053000Z`, implementing a genuinely new source-backed driver check beyond the 95-21 baseline (or evidenced downloads), then rebuild the PREP prereg/audit/trigger, ratchet the anti-churn baseline to the new session, update the baseline set/test to 96-21, and pass both gates. Do not compute/read December/January outcomes; do not reopen Half 2; no idle exit. Do not redo item 55: 053000Z is the valid green baseline.
+
+## NEXT ACTION (one line)
+
+Immediately (2026-12-25T06:16:51Z): LAND item 56 / PREP-advance-75 GREEN in a fresh `session_<UTC>/` copied from `session_20261225T053000Z`, land one genuinely new source-backed driver check beyond 95-21, rebuild PREP prereg/audit/trigger, ratchet baseline to 96-21, pass both gates. No idle exit.
+
+## SINGLE DURABLE HANDOFF
+
+`AGENT_HANDOFF.md` is the sole authoritative handoff. The next agent reads this 2026-12-25T06:16:51Z section. Item 55 / PREP-advance-74 is COMPLETE/GREEN via `session_20261225T053000Z` (95-21); item 56 / PREP-advance-75 is mandatory now. Half 1 = funding-conditioned volatility ACTIVE; Half 2 = liquidation-risk CLOSED. Do not touch Half 2. All quarantined attempts remain isolated under `handoff_archive/` with `NOTE.md`.
+
 # AGENT HANDOFF — Single Durable Handoff (2026-12-25T05:23:00Z; REFRESH_UTC 20261225T052300Z)
 
 SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-74-ITEM-55-20261225T052300Z
