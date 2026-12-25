@@ -794,14 +794,14 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             new_tested_deliverable="prep advance-75 chain link and gate baseline ratchet",
             new_deliverable_checks_passed=True)
 
-    def test_vol_fwd_baseline_ratcheted_to_advance78(self):
-        # 2026-12-25 ratchet: the anti-churn baseline is advance-78/item 59
-        # (session_20261225T141831Z/99-21, items 1-59), so item 60 cannot
-        # rebound item 59's check as a fresh deliverable; items 1 through 59
+    def test_vol_fwd_baseline_ratcheted_to_advance79(self):
+        # 2026-12-25 ratchet: the anti-churn baseline is advance-79/item 60
+        # (session_20261225T153000Z/100-21, items 1-60), so item 61 cannot
+        # rebound item 60's check as a fresh deliverable; items 1 through 60
         # are baseline, not fresh checks.
         self.assertEqual(gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION,
-                         "session_20261225T141831Z")
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 99)
+                         "session_20261225T153000Z")
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 100)
         self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 21)
         for name in (
             "look3_execute_preflight_boundary_all_checks_match",
@@ -840,6 +840,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             "prep_advance75_chain_link_and_gate_baseline_ratchet",
             "prep_advance76_chain_link_and_gate_baseline_ratchet",
             "prep_advance77_chain_link_and_gate_baseline_ratchet",
+            "prep_advance78_chain_link_and_gate_baseline_ratchet",
         ):
             self.assertIn(name, gate.VOL_FWD_BASELINE_DRIVER_CHECKS
                           | gate.VOL_FWD_BASELINE_STAGING_CHECKS)
