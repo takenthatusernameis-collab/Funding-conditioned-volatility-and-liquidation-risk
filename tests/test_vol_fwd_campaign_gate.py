@@ -333,12 +333,12 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
     def test_post_start_prep_set_passes_before_expiry(self):
         repo, sdir, camp = self._repo(
-            latest_sid="session_20261225T010000Z",
+            latest_sid="session_20261225T030000Z",
             campaign="FCLR-VOL-FWD-02-20261212T091813Z",
             handoff_ts="2026-12-25T02:00:00Z",
             grandfather_expires="20270108T000000Z",
         )
-        self._write_prep_family(sdir, "20261225T010000Z", camp)
+        self._write_prep_family(sdir, "20261225T030000Z", camp)
         res = gate.check(repo)
         vf = res["vol_fwd"]
         self.assertEqual(vf["phase"], "PREP", vf)
@@ -350,12 +350,12 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         # Prep cannot become a permanent substitute for the heavy look: once
         # the handoff timestamp passes expiry, the full EXECUTE set is owed.
         repo, sdir, camp = self._repo(
-            latest_sid="session_20261225T010000Z",
+            latest_sid="session_20261225T030000Z",
             campaign="FCLR-VOL-FWD-02-20261212T091813Z",
             handoff_ts="2027-01-09T00:00:00Z",
             grandfather_expires="20270108T000000Z",
         )
-        self._write_prep_family(sdir, "20261225T010000Z", camp)
+        self._write_prep_family(sdir, "20261225T030000Z", camp)
         res = gate.check(repo)
         vf = res["vol_fwd"]
         self.assertEqual(vf["phase"], "EXECUTE", vf)
@@ -380,12 +380,12 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
     def test_prep_premium_flagged_fails_closed(self):
         repo, sdir, camp = self._repo(
-            latest_sid="session_20261225T010000Z",
+            latest_sid="session_20261225T030000Z",
             campaign="FCLR-VOL-FWD-02-20261212T091813Z",
             handoff_ts="2026-12-25T02:00:00Z",
             grandfather_expires="20270108T000000Z",
         )
-        self._write_prep_family(sdir, "20261225T010000Z", camp,
+        self._write_prep_family(sdir, "20261225T030000Z", camp,
                                 premium_flagged=3)
         res = gate.check(repo)
         self.assertFalse(res["pass"])
@@ -394,12 +394,12 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
     def test_prep_prereg_not_frozen_fails_closed(self):
         repo, sdir, camp = self._repo(
-            latest_sid="session_20261225T010000Z",
+            latest_sid="session_20261225T030000Z",
             campaign="FCLR-VOL-FWD-02-20261212T091813Z",
             handoff_ts="2026-12-25T02:00:00Z",
             grandfather_expires="20270108T000000Z",
         )
-        self._write_prep_family(sdir, "20261225T010000Z", camp,
+        self._write_prep_family(sdir, "20261225T030000Z", camp,
                                 prereg_frozen=False)
         res = gate.check(repo)
         self.assertFalse(res["pass"])
@@ -420,18 +420,18 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
     def _prep_repo(self):
         repo, sdir, camp = self._repo(
-            latest_sid="session_20261225T010000Z",
+            latest_sid="session_20261225T030000Z",
             campaign="FCLR-VOL-FWD-02-20261212T091813Z",
             handoff_ts="2026-12-25T02:00:00Z",
             grandfather_expires="20270108T000000Z",
             baseline_expires="20270101T000000Z",
         )
-        self._write_prep_family(sdir, "20261225T010000Z", camp)
+        self._write_prep_family(sdir, "20261225T030000Z", camp)
         return repo, sdir, camp
 
     def test_prep_copied_forward_premium_session_fails_closed(self):
         repo, sdir, _ = self._prep_repo()
-        self._mutate_json(sdir, "fclr_volfwd_premium_check_20261225T010000Z.json",
+        self._mutate_json(sdir, "fclr_volfwd_premium_check_20261225T030000Z.json",
                           session_id="session_20261213T002048Z")
         res = gate.check(repo)
         self.assertFalse(res["pass"])
@@ -440,7 +440,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
     def test_prep_backfill_counts_inconsistent_fails_closed(self):
         repo, sdir, _ = self._prep_repo()
-        self._mutate_json(sdir, "fclr_volfwd_backfill_manifest_20261225T010000Z.json",
+        self._mutate_json(sdir, "fclr_volfwd_backfill_manifest_20261225T030000Z.json",
                           failed_or_unverified=999)
         res = gate.check(repo)
         self.assertFalse(res["pass"])
@@ -451,7 +451,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         # Pre-hardening frontier scripts emitted no session_id: a copied-
         # forward frontier must not satisfy a later session.
         repo, sdir, _ = self._prep_repo()
-        self._mutate_json(sdir, "fclr_volfwd_frontier_recompute_20261225T010000Z.json",
+        self._mutate_json(sdir, "fclr_volfwd_frontier_recompute_20261225T030000Z.json",
                           session_id=_DROP)
         res = gate.check(repo)
         self.assertFalse(res["pass"])
@@ -460,7 +460,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
     def test_prep_audit_not_matched_fails_closed(self):
         repo, sdir, _ = self._prep_repo()
-        self._mutate_json(sdir, "fclr_volfwd_evidence_audit_20261225T010000Z.json",
+        self._mutate_json(sdir, "fclr_volfwd_evidence_audit_20261225T030000Z.json",
                           all_checks_match=False)
         res = gate.check(repo)
         self.assertFalse(res["pass"])
@@ -468,7 +468,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
     def test_prep_trigger_not_fired_fails_closed(self):
         repo, sdir, _ = self._prep_repo()
-        self._mutate_json(sdir, "trigger_check_20261225T010000Z.json",
+        self._mutate_json(sdir, "trigger_check_20261225T030000Z.json",
                           trigger_fired=False)
         res = gate.check(repo)
         self.assertFalse(res["pass"])
@@ -476,7 +476,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
     def test_prep_prereg_campaign_mismatch_fails_closed(self):
         repo, sdir, _ = self._prep_repo()
-        self._mutate_json(sdir, "fclr_volfwd_prereg_20261225T010000Z.json",
+        self._mutate_json(sdir, "fclr_volfwd_prereg_20261225T030000Z.json",
                           campaign_id="FCLR-VOL-FWD-01-20261212T082446Z")
         res = gate.check(repo)
         self.assertFalse(res["pass"])
@@ -516,7 +516,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
     def test_prep_missing_driver_check_fails_closed(self):
         repo, sdir, _ = self._prep_repo()
-        (sdir / "fclr_volfwd_execute_driver_check_20261225T010000Z.json").unlink()
+        (sdir / "fclr_volfwd_execute_driver_check_20261225T030000Z.json").unlink()
         res = gate.check(repo)
         self.assertFalse(res["pass"])
         self.assertTrue(any("fclr_volfwd_execute_driver_check_" in m
@@ -524,7 +524,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
     def test_prep_driver_check_not_matched_fails_closed(self):
         repo, sdir, _ = self._prep_repo()
-        self._mutate_json(sdir, "fclr_volfwd_execute_driver_check_20261225T010000Z.json",
+        self._mutate_json(sdir, "fclr_volfwd_execute_driver_check_20261225T030000Z.json",
                           all_checks_match=False)
         res = gate.check(repo)
         self.assertFalse(res["pass"])
@@ -533,7 +533,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
     def test_prep_staging_check_session_mismatch_fails_closed(self):
         repo, sdir, _ = self._prep_repo()
-        self._mutate_json(sdir, "fclr_volfwd_staging_check_20261225T010000Z.json",
+        self._mutate_json(sdir, "fclr_volfwd_staging_check_20261225T030000Z.json",
                           session_id="session_20261213T020730Z")
         res = gate.check(repo)
         self.assertFalse(res["pass"])
@@ -542,7 +542,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
     def test_prep_audit_alias_not_matched_fails_closed(self):
         repo, sdir, _ = self._prep_repo()
-        self._mutate_json(sdir, "evidence_audit_20261225T010000Z.json",
+        self._mutate_json(sdir, "evidence_audit_20261225T030000Z.json",
                           all_checks_match=False)
         res = gate.check(repo)
         self.assertFalse(res["pass"])
@@ -553,8 +553,8 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         # A truncated-December outcome computed during PREP must not pass,
         # even when the full PREP set is otherwise present.
         repo, sdir, camp = self._prep_repo()
-        (sdir / "fclr_volfwd_eval_20261225T010000Z.json").write_text(json.dumps(
-            {"session_id": "session_20261225T010000Z", "campaign_id": camp,
+        (sdir / "fclr_volfwd_eval_20261225T030000Z.json").write_text(json.dumps(
+            {"session_id": "session_20261225T030000Z", "campaign_id": camp,
              "verdict": "NOT_SUPPORTED"}))
         res = gate.check(repo)
         self.assertFalse(res["pass"])
@@ -586,7 +586,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
     def _zero_download(self, sdir):
         self._mutate_json(
-            sdir, "fclr_volfwd_backfill_manifest_20261225T010000Z.json",
+            sdir, "fclr_volfwd_backfill_manifest_20261225T030000Z.json",
             downloaded_verified=0, failed_or_unverified=410)
 
     def test_prep_zero_download_no_new_deliverable_fails_closed(self):
@@ -610,13 +610,13 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
         self._add_check(
-            sdir, "fclr_volfwd_execute_driver_check_20261225T010000Z.json",
+            sdir, "fclr_volfwd_execute_driver_check_20261225T030000Z.json",
             "prep_advance69_new_gate_check")
         # Source-backed: the name must literally be in the driver .py.
-        (sdir / "fclr_volfwd_execute_driver_20261225T010000Z.py").write_text(
+        (sdir / "fclr_volfwd_execute_driver_20261225T030000Z.py").write_text(
             '# prep_advance69_new_gate_check implemented + tested\n')
         self._mutate_json(
-            sdir, "trigger_check_20261225T010000Z.json",
+            sdir, "trigger_check_20261225T030000Z.json",
             new_tested_deliverable="new gate check landed",
             new_deliverable_checks_passed=True)
         res = gate.check(repo)
@@ -632,9 +632,9 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
         self._add_check(
-            sdir, "fclr_volfwd_execute_driver_check_20261225T010000Z.json",
+            sdir, "fclr_volfwd_execute_driver_check_20261225T030000Z.json",
             "prep_advance69_new_gate_check")
-        (sdir / "fclr_volfwd_execute_driver_20261225T010000Z.py").write_text(
+        (sdir / "fclr_volfwd_execute_driver_20261225T030000Z.py").write_text(
             '# prep_advance69_new_gate_check implemented + tested\n')
         res = gate.check(repo)
         self.assertFalse(res["pass"])
@@ -647,10 +647,10 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
         self._add_check(
-            sdir, "fclr_volfwd_execute_driver_check_20261225T010000Z.json",
+            sdir, "fclr_volfwd_execute_driver_check_20261225T030000Z.json",
             "prep_advance69_new_gate_check")
         self._mutate_json(
-            sdir, "trigger_check_20261225T010000Z.json",
+            sdir, "trigger_check_20261225T030000Z.json",
             new_tested_deliverable="new gate check landed",
             new_deliverable_checks_passed=True)
         res = gate.check(repo)
@@ -667,12 +667,12 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
         self._add_check(
-            sdir, "fclr_volfwd_execute_driver_check_20261225T010000Z.json",
+            sdir, "fclr_volfwd_execute_driver_check_20261225T030000Z.json",
             "prep_advance69_new_gate_check")
-        (sdir / "fclr_volfwd_staging_check_20261225T010000Z.py").write_text(
+        (sdir / "fclr_volfwd_staging_check_20261225T030000Z.py").write_text(
             '# prep_advance69_new_gate_check\n')
         self._mutate_json(
-            sdir, "trigger_check_20261225T010000Z.json",
+            sdir, "trigger_check_20261225T030000Z.json",
             new_tested_deliverable="new gate check landed",
             new_deliverable_checks_passed=True)
         res = gate.check(repo)
@@ -687,7 +687,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         # evidence exactly that many DOWNLOADED_VERIFIED sha+URL records.
         repo, sdir, _ = self._prep_repo()
         self._mutate_json(
-            sdir, "fclr_volfwd_backfill_manifest_20261225T010000Z.json",
+            sdir, "fclr_volfwd_backfill_manifest_20261225T030000Z.json",
             downloaded_verified=15, failed_or_unverified=395)
         res = gate.check(repo)
         vf = res["vol_fwd"]
@@ -702,7 +702,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         # Silently dropping a failing baseline check must not pass, even
         # with evidenced downloads intact.
         repo, sdir, _ = self._prep_repo()
-        p = sdir / "fclr_volfwd_execute_driver_check_20261225T010000Z.json"
+        p = sdir / "fclr_volfwd_execute_driver_check_20261225T030000Z.json"
         d = json.loads(p.read_text())
         d["checks"].pop("cli_preflight_complete_exit0")
         p.write_text(json.dumps(d))
@@ -784,24 +784,24 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
 
     def _make_prep_with_new_check(self, sdir, stamp,
-                                 check="prep_advance71_staging_pipeline_e2e_all_checks_match"):
+                                 check="prep_advance72_chain_link_and_gate_baseline_ratchet"):
         self._add_check(
-            sdir, f"fclr_volfwd_staging_check_{stamp}.json", check)
-        (sdir / f"fclr_volfwd_staging_check_{stamp}.py").write_text(
+            sdir, f"fclr_volfwd_execute_driver_check_{stamp}.json", check)
+        (sdir / f"fclr_volfwd_execute_driver_{stamp}.py").write_text(
             f"# {check} implemented + tested\n")
         self._mutate_json(
             sdir, f"trigger_check_{stamp}.json",
-            new_tested_deliverable="look2 execute staging full-pipeline e2e",
+            new_tested_deliverable="prep advance-73 chain link and gate baseline ratchet",
             new_deliverable_checks_passed=True)
 
-    def test_vol_fwd_baseline_ratcheted_to_advance70(self):
-        # 2026-12-25 ratchet: the anti-churn baseline is advance-71/item 52
-        # (session_20261225T004000Z/92-21, items 1-52), so item 53 cannot
-        # rebound item 52's check as a fresh deliverable; items 1 through 52
+    def test_vol_fwd_baseline_ratcheted_to_advance72(self):
+        # 2026-12-25 ratchet: the anti-churn baseline is advance-72/item 53
+        # (session_20261225T024000Z/93-21, items 1-53), so item 54 cannot
+        # rebound item 53's check as a fresh deliverable; items 1 through 53
         # are baseline, not fresh checks.
         self.assertEqual(gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION,
-                         "session_20261225T004000Z")
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 92)
+                         "session_20261225T024000Z")
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 93)
         self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 21)
         for name in (
             "look3_execute_preflight_boundary_all_checks_match",
@@ -830,6 +830,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             "prep_advance68_chain_link_and_gate_baseline_ratchet",
             "prep_advance69_chain_link_and_gate_baseline_ratchet",
             "prep_advance70_chain_link_and_gate_baseline_ratchet",
+            "prep_advance71_chain_link_and_gate_baseline_ratchet",
         ):
             self.assertIn(name, gate.VOL_FWD_BASELINE_DRIVER_CHECKS
                           | gate.VOL_FWD_BASELINE_STAGING_CHECKS)
@@ -851,7 +852,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
         self._add_check(
-            sdir, "fclr_volfwd_staging_check_20261225T010000Z.json",
+            sdir, "fclr_volfwd_staging_check_20261225T030000Z.json",
             "look3_execute_staging_pipeline_e2e_all_checks_match",
             value=False)
         res = gate.check(repo)
@@ -862,18 +863,18 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertIn("look3_execute_staging_pipeline_e2e_all_checks_match",
                       vf["prep_missing_baseline_checks"])
 
-    def test_prep_advance71_new_check_beyond_baseline_passes(self):
-        # Legitimate item 53: a genuinely new staging check beyond the
-        # advance-71 92/21 baseline (item 52 is baseline, not a redo),
+    def test_prep_advance72_new_check_beyond_baseline_passes(self):
+        # Legitimate item 54: a genuinely new driver-kind check beyond the
+        # advance-72 93/21 baseline (item 53 is baseline, not a redo),
         # source-backed and trigger-named, passes with zero downloads.
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
-        self._make_prep_with_new_check(sdir, "20261225T010000Z")
+        self._make_prep_with_new_check(sdir, "20261225T030000Z")
         res = gate.check(repo)
         vf = res["vol_fwd"]
         self.assertEqual(
             vf["prep_new_check_names"],
-            ["prep_advance71_staging_pipeline_e2e_all_checks_match"], vf)
+            ["prep_advance72_chain_link_and_gate_baseline_ratchet"], vf)
         self.assertEqual(vf["prep_unbacked_new_check_names"], [], vf)
         self.assertTrue(vf["pass"], vf)
         self.assertTrue(res["pass"], res["failures"])

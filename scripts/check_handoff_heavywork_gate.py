@@ -1430,9 +1430,15 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # all_checks_match=true, audit 20/20 true, trigger
     # FORWARD_LOOK2_PREP_ADVANCE71_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108
     # with new_deliverable_checks_passed=true). Its deliverable is
-    # prep_advance70_chain_link_and_gate_baseline_ratchet. The baseline
-    # session and membership are moved/ratcheted to 004000Z/92-21 here, so
-    # item 53 cannot copy-forward the item-52 set; the 222728Z/91-21 set
+    # prep_advance70_chain_link_and_gate_baseline_ratchet.
+    # Ratcheted 2026-12-25T02:45Z (PREP-advance-72 / item 53,
+    # session_20261225T024000Z): driver-kind item 53 landed (driver 93-21,
+    # all_checks_match=true, audit 20/20 true, trigger
+    # FORWARD_LOOK2_PREP_ADVANCE72_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108
+    # with new_deliverable_checks_passed=true). Its deliverable is
+    # prep_advance71_chain_link_and_gate_baseline_ratchet. The baseline
+    # session and membership are moved/ratcheted to 024000Z/93-21 here, so
+    # item 54 cannot copy-forward the item-53 set; the 004000Z/92-21 set
     # lacks this check and therefore fails copy-forward by design.
     "prep_advance65_chain_link_and_gate_baseline_ratchet",
     "prep_advance66_chain_link_and_gate_baseline_ratchet",
@@ -1440,6 +1446,7 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     "prep_advance68_chain_link_and_gate_baseline_ratchet",
     "prep_advance69_chain_link_and_gate_baseline_ratchet",
     "prep_advance70_chain_link_and_gate_baseline_ratchet",
+    "prep_advance71_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
