@@ -794,14 +794,14 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             new_tested_deliverable="prep advance-75 chain link and gate baseline ratchet",
             new_deliverable_checks_passed=True)
 
-    def test_vol_fwd_baseline_ratcheted_to_advance82(self):
-        # 2026-12-25 ratchet: the anti-churn baseline is advance-82/item 63
-        # (session_20261225T210500Z/103-21, items 1-63), so item 64 cannot
-        # rebound item 63's check as a fresh deliverable; items 1 through 63
+    def test_vol_fwd_baseline_ratcheted_to_advance83(self):
+        # 2026-12-25 ratchet: the anti-churn baseline is advance-83/item 64
+        # (session_20261225T230000Z/104-21, items 1-64), so item 65 cannot
+        # rebound item 64's check as a fresh deliverable; items 1 through 64
         # are baseline, not fresh checks.
         self.assertEqual(gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION,
-                          "session_20261225T210500Z")
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 103)
+                          "session_20261225T230000Z")
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 104)
         self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 21)
         for name in (
             "look3_execute_preflight_boundary_all_checks_match",
@@ -844,6 +844,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             "prep_advance79_chain_link_and_gate_baseline_ratchet",
             "prep_advance80_chain_link_and_gate_baseline_ratchet",
             "prep_advance81_chain_link_and_gate_baseline_ratchet",
+            "prep_advance82_chain_link_and_gate_baseline_ratchet",
         ):
             self.assertIn(name, gate.VOL_FWD_BASELINE_DRIVER_CHECKS
                           | gate.VOL_FWD_BASELINE_STAGING_CHECKS)
@@ -884,12 +885,12 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
         self._make_prep_with_new_check(sdir, "20261226T000000Z",
-                                       "prep_advance82_chain_link_and_gate_baseline_ratchet")
+                                       "prep_advance83_chain_link_and_gate_baseline_ratchet")
         res = gate.check(repo)
         vf = res["vol_fwd"]
         self.assertEqual(
             vf["prep_new_check_names"],
-            ["prep_advance82_chain_link_and_gate_baseline_ratchet"], vf)
+            ["prep_advance83_chain_link_and_gate_baseline_ratchet"], vf)
         self.assertEqual(vf["prep_unbacked_new_check_names"], [], vf)
         self.assertTrue(vf["pass"], vf)
         self.assertTrue(res["pass"], res["failures"])
