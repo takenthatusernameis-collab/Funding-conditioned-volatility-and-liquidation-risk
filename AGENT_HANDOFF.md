@@ -1,6 +1,6 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-26T09:31:10Z; REFRESH_UTC 20261226T093110Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-26T09:39:55Z; REFRESH_UTC 20261226T093955Z)
 
-## OPERATIVE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-26T09:31:10Z (supersedes the 09:02:00Z and 06:48:12Z records, preserved below as history)
+## OPERATIVE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-26T09:39:55Z (supersedes the 09:02:00Z and 06:48:12Z records, preserved below as history)
 
 **COPY-PASTE START:** Repo `Funding-conditioned-volatility-and-liquidation-risk`. Half 1 (funding-conditioned volatility) is rank-0/ACTIVE and the ONLY executable heavy work. Half 2 (liquidation-risk) is terminal/CLOSED on the frozen panel — do not reopen, compute, or touch it.
 
