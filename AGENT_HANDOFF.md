@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-26T09:43:16Z; REFRESH_UTC 20261226T094316Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-26T09:49:26Z; REFRESH_UTC 20261226T094926Z)
 
 ## SINGLE DURABLE TASK CARD — 2026-12-26T09:43:16Z (operative; supersedes the 09:41:23Z and 09:39:55Z records below, which are preserved as history)
 
