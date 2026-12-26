@@ -1042,7 +1042,7 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # and membership are moved/ratcheted to 081200Z/89-21 in this refresh, so
 # item 50 cannot copy-forward the item-49 set; the 071000Z/88-21 set lacks
 # this check and therefore fails copy-forward by design.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261226T000000Z"
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261226T211636Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -1055,6 +1055,10 @@ VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261226T000000Z"
 # lands evidenced downloads or a new source-backed deliverable. The
 # announcing refresh (effective UTC <= expiry) and marker-less legacy
 # handoffs keep the previous exemption, so this cannot deadlock them.
+# Ratcheted 2026-12-26T21:29:34Z: baseline moved from 000000Z/106-21 to
+# 211636Z/109-21 (item 69 / prep_advance87_chain_link_and_gate_baseline_ratchet
+# landed green). Item 70 must add prep_advance88 beyond this baseline or show
+# evidenced downloads.
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_RE = re.compile(
     r"VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_(\d{8}T\d{6}Z)"
 )
