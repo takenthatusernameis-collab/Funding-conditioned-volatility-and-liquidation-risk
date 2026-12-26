@@ -1,5 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-26T11:42:19Z; REFRESH_UTC 20261226T114219Z)
-
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-26T12:34:54Z; REFRESH_UTC 20261226T123454Z)
 ## NEXT SESSION — COPY-PASTE (REFRESH 2026-12-26T11:42:19Z; INFERRED INITIAL TASK MESSAGE)
 
 **COPY-PASTE START:** Repo `Funding-conditioned-volatility-and-liquidation-risk`. Repo-name priority (explicit directions absent; inferred): Half 1 = funding-conditioned volatility is rank-0/ACTIVE and the ONLY executable heavy work; Half 2 = liquidation-risk is terminal/CLOSED on the frozen panel — do not reopen, compute, or touch it.
@@ -137,7 +136,7 @@ FCLR-VOL-FWD-02-20261212T091813Z
 session_20261226T020000Z
 (The campaign ID and non-baseline expiry are present in this refresh; the fresh session must keep them and rebuild the chain so the bound gate stays GREEN.)
 
-## AUTHORITATIVE CURRENT STATE — 2026-12-26T11:42:19Z
+## AUTHORITATIVE CURRENT STATE — 2026-12-26T12:34:54Z
 
 **STATUS: CURRENT at 2026-12-26T11:42:19Z. Items 51-64 COMPLETE/GREEN; item 65 / PREP-advance-84 PARTIAL/superseded; item 66 / PREP-advance-85 COMPLETE/GREEN (green session `session_20261226T020000Z`, 106-21, driver aggregate `all_checks_match=true`, baseline ratcheted to 106-21, both gates PASS, full suite green: 1640 passed, 1 skipped, 0 failed). Campaign gate suite 45/45 PASS (re-verified this refresh); tracka hardening suites present; heavywork gate PASS with heavy session `session_20261226T020000Z` (106-21, `failures=[]`, root 499/500). Item 67 / PREP-advance-86 is mandatory now, with a full fresh chain rebuild and driver-aggregate fix. The VOL_FWD binder is ACTIVE and the bound heavywork gate is GREEN (`session_20261226T020000Z`). Bottlenecks removed/isolated at this refresh: the 044400Z non-green copy-forward, the 061000Z incomplete skeleton, the 070000Z non-green copy-forward, and the 080000Z incomplete item 67 attempt are quarantined (not deleted) under `handoff_archive/` so the green 020000Z session binds again as latest; the gate script's unverified 107-21 baseline ratchet was reverted to the green 106-21 baseline; pyarrow 27.0.0 / numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / pytest 9.2.0 are installed; the five genuine 020000Z JSON artifacts restored from `ec9b42df0` are committed in 6eded20b8 and verified byte-identical. Root churn cap: 499/500; new session artifacts must go in the session dir, and any root additions require archiving old root md/json first (never delete) to stay <=500. No active blocked or inefficient session remains (latest session on disk is `session_20261226T020000Z`; every newer attempt is quarantined under `handoff_archive/`). This refresh re-verified the green baseline and did not land item 67 heavy work; item 67 remains the single mandatory next action, and a refresh-only exit is not progress. Working tree has only this handoff edit.**
 
