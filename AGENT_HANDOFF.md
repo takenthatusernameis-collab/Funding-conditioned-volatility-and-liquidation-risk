@@ -1,6 +1,6 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-26T10:31:34Z; REFRESH_UTC 20261226T103134Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-26T10:32:00Z; REFRESH_UTC 20261226T103200Z)
 
-## SINGLE DURABLE TASK CARD — 2026-12-26T10:31:34Z (operative; supersedes prior records below, which are preserved as history)
+## SINGLE DURABLE TASK CARD — 2026-12-26T10:32:00Z (operative; supersedes prior records below, which are preserved as history)
 
 **COPY-PASTE START:** Repo `Funding-conditioned-volatility-and-liquidation-risk`. Repo-name priority (explicit directions absent; inferred): Half 1 = funding-conditioned volatility is rank-0/ACTIVE and the ONLY executable heavy work; Half 2 = liquidation-risk is terminal/CLOSED on the frozen panel — do not reopen, compute, or touch it.
 
@@ -14,7 +14,7 @@ No refresh/verify-only/probe-only/prepare-only/trigger-only/audit-only/gate-only
 
 **COPY-PASTE END**
 
-## INFERRED INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-26T09:43:16Z (OPERATIVE; inferred from repo name `Funding-conditioned-volatility-and-liquidation-risk` + current green state; supersedes the 09:41:23Z/09:39:55Z/06:48:12Z records, preserved below as history)
+## INFERRED INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-26T10:32:00Z (OPERATIVE; inferred from repo name `Funding-conditioned-volatility-and-liquidation-risk` + current green state; supersedes the 09:43:16Z/09:41:23Z/09:39:55Z/06:48:12Z records, preserved below as history)
 
 **COPY-PASTE START:** Repo `Funding-conditioned-volatility-and-liquidation-risk`. Repo-name priority (explicit directions absent; inferred): Half 1 = funding-conditioned volatility is rank-0/ACTIVE and the ONLY executable heavy work; Half 2 = liquidation-risk is terminal/CLOSED on the frozen panel — do not reopen, compute, or touch it.
 
@@ -109,9 +109,9 @@ FCLR-VOL-FWD-02-20261212T091813Z
 session_20261226T020000Z
 (The campaign ID and non-baseline expiry are present in this refresh; the fresh session must keep them and rebuild the chain so the bound gate stays GREEN.)
 
-## AUTHORITATIVE CURRENT STATE — 2026-12-26T09:43:16Z
+## AUTHORITATIVE CURRENT STATE — 2026-12-26T10:32:00Z
 
-**STATUS: CURRENT at 2026-12-26T09:43:16Z. Items 51-64 COMPLETE/GREEN; item 65 / PREP-advance-84 PARTIAL/superseded; item 66 / PREP-advance-85 COMPLETE/GREEN (green session `session_20261226T020000Z`, 106-21, driver aggregate `all_checks_match=true`, baseline ratcheted to 106-21, both gates PASS, full suite green: 1640 passed, 1 skipped, 0 failed in 288.52s at this refresh). Campaign gate suite 45/45 PASS (re-verified this refresh); tracka hardening suites present; heavywork gate PASS with heavy session `session_20261226T020000Z` (106-21, `failures=[]`). Item 67 / PREP-advance-86 is mandatory now, with a full fresh chain rebuild and driver-aggregate fix. The VOL_FWD binder is ACTIVE and the bound heavywork gate is GREEN (`session_20261226T020000Z`). Bottlenecks removed/isolated at this refresh: the 044400Z non-green copy-forward, the 061000Z incomplete skeleton, the 070000Z non-green copy-forward, and the 080000Z incomplete item 67 attempt are quarantined (not deleted) under `handoff_archive/` so the green 020000Z session binds again as latest; the gate script's unverified 107-21 baseline ratchet was reverted to the green 106-21 baseline; pyarrow 27.0.0 / numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / pytest 9.2.0 are installed; the five genuine 020000Z JSON artifacts restored from `ec9b42df0` are committed in 6eded20b8 and verified byte-identical. No active blocked or inefficient session remains (latest session on disk is `session_20261226T020000Z`; every newer attempt is quarantined under `handoff_archive/`). Working tree clean except this handoff edit.**
+**STATUS: CURRENT at 2026-12-26T10:32:00Z. Items 51-64 COMPLETE/GREEN; item 65 / PREP-advance-84 PARTIAL/superseded; item 66 / PREP-advance-85 COMPLETE/GREEN (green session `session_20261226T020000Z`, 106-21, driver aggregate `all_checks_match=true`, baseline ratcheted to 106-21, both gates PASS, full suite green: 1640 passed, 1 skipped, 0 failed). Campaign gate suite 45/45 PASS (re-verified this refresh); tracka hardening suites present; heavywork gate PASS with heavy session `session_20261226T020000Z` (106-21, `failures=[]`). Item 67 / PREP-advance-86 is mandatory now, with a full fresh chain rebuild and driver-aggregate fix. The VOL_FWD binder is ACTIVE and the bound heavywork gate is GREEN (`session_20261226T020000Z`). Bottlenecks removed/isolated at this refresh: the 044400Z non-green copy-forward, the 061000Z incomplete skeleton, the 070000Z non-green copy-forward, and the 080000Z incomplete item 67 attempt are quarantined (not deleted) under `handoff_archive/` so the green 020000Z session binds again as latest; the gate script's unverified 107-21 baseline ratchet was reverted to the green 106-21 baseline; pyarrow 27.0.0 / numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / pytest 9.2.0 are installed; the five genuine 020000Z JSON artifacts restored from `ec9b42df0` are committed in 6eded20b8 and verified byte-identical. No active blocked or inefficient session remains (latest session on disk is `session_20261226T020000Z`; every newer attempt is quarantined under `handoff_archive/`). Working tree clean except this handoff edit.**
 
 ### Item 66 landing evidence (COMPLETE/GREEN, 2026-12-26T01:54:51Z)
 
