@@ -896,20 +896,22 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertIn("look3_execute_staging_pipeline_e2e_all_checks_match",
                       vf["prep_missing_baseline_checks"])
 
-    def test_prep_advance79_new_check_beyond_baseline_passes(self):
-        # Legitimate item 70 (re-pointed beyond the advance-88 109-21 baseline
-        # left by item 69): a genuinely new driver-kind check beyond the
-        # baseline (item 69 is baseline, not a redo), source-backed and
-        # trigger-named, passes with zero downloads.
+    def test_prep_advance88_new_check_beyond_baseline_passes(self):
+        # Legitimate item 70 / PREP-advance-89 (re-pointed beyond the
+        # advance-88 109-21 baseline left by item 69): a genuinely new
+        # driver-kind check beyond the baseline (item 69 is baseline, not a
+        # redo), source-backed and trigger-named, passes with zero downloads.
+        # Item 70's check is prep_advance88 (one behind PREP-advance-89,
+        # matching item 69's prep_advance87).
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
         self._make_prep_with_new_check(sdir, "20261226T220000Z",
-                                       "prep_advance89_chain_link_and_gate_baseline_ratchet")
+                                       "prep_advance88_chain_link_and_gate_baseline_ratchet")
         res = gate.check(repo)
         vf = res["vol_fwd"]
         self.assertEqual(
             vf["prep_new_check_names"],
-            ["prep_advance89_chain_link_and_gate_baseline_ratchet"], vf)
+            ["prep_advance88_chain_link_and_gate_baseline_ratchet"], vf)
         self.assertEqual(vf["prep_unbacked_new_check_names"], [], vf)
         self.assertTrue(vf["pass"], vf)
         self.assertTrue(res["pass"], res["failures"])
