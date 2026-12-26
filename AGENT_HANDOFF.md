@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-26T12:34:54Z; REFRESH_UTC 20261226T123454Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-26T12:35:18Z; REFRESH_UTC 20261226T123518Z)
 ## NEXT SESSION — COPY-PASTE (REFRESH 2026-12-26T11:42:19Z; INFERRED INITIAL TASK MESSAGE)
 
 **COPY-PASTE START:** Repo `Funding-conditioned-volatility-and-liquidation-risk`. Repo-name priority (explicit directions absent; inferred): Half 1 = funding-conditioned volatility is rank-0/ACTIVE and the ONLY executable heavy work; Half 2 = liquidation-risk is terminal/CLOSED on the frozen panel — do not reopen, compute, or touch it.
