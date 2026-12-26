@@ -1,6 +1,6 @@
 # Evidence Audit — FCLR-VOL-FWD-02-20261212T091813Z (session_20261226T135039Z, PREP-advance-82)
 
-- Generated: 2026-12-26T07:00:34Z | all_checks_match=False
+- Generated: 2026-12-26T16:34:41Z | all_checks_match=False
 
 ## Checks
 
@@ -25,6 +25,6 @@
 - prereg_binds_current_files: False
 - no_outcome_artifacts_in_prep: True
 
-Prereg sha256: 152f9a3028b5943d2739cf3180dbddfe5a17bfafdf2b8d9d7c437d983ffc8311
+Prereg sha256: 55644bd9517ba0c049e94f80204167a51e0bce5c2124cb734f1b6850dc0442ef
 
 EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08 via fclr_volfwd_execute_driver (deps preflight -> backfill remainder -> frontier daily+funding complete -> premium 0-flagged over 425 (--repair-flagged if flagged, then re-check) -> driver --build-prereg EXECUTE -> stage eval -> run eval -> driver recompute_pins -> stage+run recompute all_checks_match=true -> audit+trigger+frontier+handoff)
