@@ -128,6 +128,7 @@ EXPECTED_CHAIN = {
     "prior_prep_advance_82_prereg_sha256": "c08e503d6b9762080caa0c326dfa87cd38119c11405ae1b511cd91c2177a66d1",
     "prior_prep_advance_83_prereg_sha256": "6ca6b2c6f115bbeaf9729038fff08391db89ea029c94aae5a86a9d842b2d7b39",
     "prior_prep_advance_84_prereg_sha256": "152f9a3028b5943d2739cf3180dbddfe5a17bfafdf2b8d9d7c437d983ffc8311",
+    "prior_prep_advance_85_prereg_sha256": "55644bd9517ba0c049e94f80204167a51e0bce5c2124cb734f1b6850dc0442ef",
     "prior_session_prereg_sha256": "c08e503d6b9762080caa0c326dfa87cd38119c11405ae1b511cd91c2177a66d1",
     "prior_session_id": "session_20261225T210500Z",
 }

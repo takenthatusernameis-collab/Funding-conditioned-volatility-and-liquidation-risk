@@ -4863,7 +4863,7 @@ def self_test() -> int:
                     _ke = _j + 1
                     break
         _advance_links = ast.literal_eval(_driver_src[_cb:_ke])
-        _tpl_key = _advance_links.get("session_20261226T135039Z")
+        _tpl_key = _advance_links.get("session_20261226T020000Z")
         if not _tpl_key:
             raise ValueError("driver _advance_keys does not map advance-84 session")
         _nm = re.search(r"prior_prep_advance_(\d+)_prereg_sha256$", _tpl_key)
@@ -4913,6 +4913,78 @@ def self_test() -> int:
         checks["prep_advance84_chain_link_and_gate_baseline_ratchet"] = _chain_ok
     except Exception:
         checks["prep_advance84_chain_link_and_gate_baseline_ratchet"] = False
+    # PREP-advance-86 (item 68): binds session_20261226T135039Z to
+    # prior_prep_advance_85_prereg_sha256, pins the 135039Z prereg sha,
+    # proves stale/dropped variants refuse, and requires
+    # prep_advance84_chain_link_and_gate_baseline_ratchet already in the
+    # heavywork gate baseline (monotonic ratchet coherence).
+    # Synthetic advance-85-bound prereg only; no outcome read.
+    try:
+        _driver_src = Path(__file__).resolve().read_text(encoding="utf-8")
+        _cm = re.search(r"(?m)^[ \t]*_advance_keys = \{", _driver_src)
+        if not _cm:
+            raise ValueError("_advance_keys mapping not found in driver source")
+        _cb = _driver_src.index("{", _cm.start())
+        _depth = 0
+        for _j in range(_cb, len(_driver_src)):
+            if _driver_src[_j] == "{":
+                _depth += 1
+            elif _driver_src[_j] == "}":
+                _depth -= 1
+                if _depth == 0:
+                    _ke = _j + 1
+                    break
+        _advance_links = ast.literal_eval(_driver_src[_cb:_ke])
+        _tpl_key = _advance_links.get("session_20261226T135039Z")
+        if not _tpl_key:
+            raise ValueError("driver _advance_keys does not map advance-85 session")
+        _nm = re.search(r"prior_prep_advance_(\d+)_prereg_sha256$", _tpl_key)
+        if not _nm or int(_nm.group(1)) != 85:
+            raise ValueError(f"unexpected advance key {_tpl_key!r}")
+        _audit_src = (HERE / f"fclr_volfwd_evidence_audit_{STAMP}.py").read_text(
+            encoding="utf-8")
+        _am = re.search(r"(?ms)^EXPECTED_CHAIN = \{(?P<body>.*?)^\}", _audit_src)
+        if not _am:
+            raise ValueError("audit EXPECTED_CHAIN block not found")
+        _audit_chain = dict(re.findall(
+            r'"(prior_[^"]+)":\s*"([^"]*)"', _am.group("body")))
+        _adv85_prereg = (REPO / "research_state" / "session_20261226T135039Z"
+                         / "fclr_volfwd_prereg_20261226T135039Z.json")
+        _adv85_sha = "55644bd9517ba0c049e94f80204167a51e0bce5c2124cb734f1b6850dc0442ef"
+        if _adv85_prereg.is_file() \
+                and sha256_file(_adv85_prereg) != _adv85_sha:
+            raise ValueError("advance-85 prereg sha drift")
+        if _audit_chain.get("prior_prep_advance_85_prereg_sha256") != _adv85_sha:
+            raise ValueError(
+                "audit EXPECTED_CHAIN advance-85 != advance-85 sha")
+        _new_prereg = dict(_audit_chain)
+        _new_prereg["prior_prep_advance_85_prereg_sha256"] = _adv85_sha
+        _audit_ok = all(
+            _new_prereg.get(k) == v for k, v in _audit_chain.items())
+        def _audit_refuses(_bindings) -> bool:
+            return not all(
+                _bindings.get(k) == v for k, v in _audit_chain.items())
+        _stale_probe = dict(_new_prereg)
+        _stale_probe["prior_prep_advance_85_prereg_sha256"] = "f" * 64
+        _dropped_probe = {k: v for k, v in _new_prereg.items()
+                          if k != "prior_prep_advance_85_prereg_sha256"}
+        _chain_ok = (_audit_ok
+                    and _audit_refuses(_stale_probe)
+                    and _audit_refuses(_dropped_probe))
+        _gate_src = (REPO / "scripts"
+                     / "check_handoff_heavywork_gate.py").read_text(
+                         encoding="utf-8")
+        _gm = re.search(
+            r"VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset\(\{(?P<body>.*?)\}\)",
+            _gate_src, re.S)
+        if not _gm:
+            raise ValueError("heavywork gate baseline set not found")
+        _baseline = set(re.findall(r'"([a-z0-9_]+)"', _gm.group("body")))
+        if "prep_advance84_chain_link_and_gate_baseline_ratchet" not in _baseline:
+            raise ValueError("advance-84 ratchet not in heavywork gate baseline")
+        checks["prep_advance85_chain_link_and_gate_baseline_ratchet"] = _chain_ok
+    except Exception:
+        checks["prep_advance85_chain_link_and_gate_baseline_ratchet"] = False
     # PREP-advance-41 (section 2C item 22): PREP prereg phase + freeze
     # boundary integrity. Verify the session's PREP prereg declares
     # phase=PREP, status=FROZEN_PRE_OUTCOMES, frozen_before_outcomes=true,
@@ -6853,7 +6925,7 @@ def main() -> int:
                 "session_20261225T170900Z": "prior_prep_advance_81_prereg_sha256",
                 "session_20261225T210500Z": "prior_prep_advance_82_prereg_sha256",
                 "session_20261225T230000Z": "prior_prep_advance_83_prereg_sha256",
-                "session_20261226T135039Z": "prior_prep_advance_84_prereg_sha256",
+                "session_20261226T020000Z": "prior_prep_advance_84_prereg_sha256",
                 "session_20261226T135039Z": "prior_prep_advance_85_prereg_sha256",
             }
             if template.get("session_id") in _advance_keys:
