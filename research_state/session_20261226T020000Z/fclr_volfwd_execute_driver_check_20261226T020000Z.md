@@ -1,6 +1,6 @@
-# EXECUTE Driver Check — FCLR-VOL-FWD-02-20261212T091813Z (session_20261226T020000Z)
+# EXECUTE Driver Check — FCLR-VOL-FWD-02-20261212T091813Z (session_20261225T230000Z)
 
-- Generated: 2026-12-26T07:01:04Z | all_checks_match=False
+- Generated: 2026-12-25T23:05:39Z | all_checks_match=False
 - Deps preflight now: all_present=True (numpy=True, pandas=True, scipy=True); remediation: pip install -r requirements.txt (numpy/pandas/scipy)
 
 ## Checks
@@ -64,8 +64,8 @@
 - look3_execute_preflight_boundary_all_checks_match: True
 - look3_execute_driver_premium_sha_binding_refuses_at_gate: True
 - look3_execute_driver_frontier_sha_binding_refuses_at_gate: True
-- look3_execute_driver_every_prior_prep_chain_link_bound: False
-- prep_newest_chain_link_bound_in_driver_and_audit: False
+- look3_execute_driver_every_prior_prep_chain_link_bound: True
+- prep_newest_chain_link_bound_in_driver_and_audit: True
 - prep_advance61_chain_link_and_gate_baseline_ratchet: True
 - prep_advance62_chain_link_and_gate_baseline_ratchet: True
 - prep_advance63_chain_link_and_gate_baseline_ratchet: True
@@ -88,12 +88,10 @@
 - prep_advance80_chain_link_and_gate_baseline_ratchet: True
 - prep_advance81_chain_link_and_gate_baseline_ratchet: True
 - prep_advance82_chain_link_and_gate_baseline_ratchet: True
-- prep_advance83_chain_link_and_gate_baseline_ratchet: True
-- prep_advance84_chain_link_and_gate_baseline_ratchet: True
-- prep_prereg_phase_status_and_freeze_boundary_enforced: False
-- prep_premium_binding_425_zero_flagged_and_pinned: False
-- prep_premium_binding_425_also_pins_backfill_and_frontier: False
-- prep_all_prior_advance_chain_links_bound: False
+- prep_prereg_phase_status_and_freeze_boundary_enforced: True
+- prep_premium_binding_425_zero_flagged_and_pinned: True
+- prep_premium_binding_425_also_pins_backfill_and_frontier: True
+- prep_all_prior_advance_chain_links_bound: True
 - prep_advance44_chain_link_and_gate_baseline_ratchet: True
 - prep_advance45_chain_link_and_gate_baseline_ratchet: True
 - prep_advance46_chain_link_and_gate_baseline_ratchet: True
@@ -102,7 +100,7 @@
 - prep_advance49_chain_link_and_gate_baseline_ratchet: True
 - prep_advance50_chain_link_and_gate_baseline_ratchet: True
 - prep_advance51_chain_link_and_gate_baseline_ratchet: True
-- prep_premium_425_330_present_95_missing_dec_tail_consistent: False
+- prep_premium_425_330_present_95_missing_dec_tail_consistent: True
 - prep_advance53_chain_link_and_gate_baseline_ratchet: True
 - prep_advance54_chain_link_and_gate_baseline_ratchet: True
 - prep_advance55_chain_link_and_gate_baseline_ratchet: True
