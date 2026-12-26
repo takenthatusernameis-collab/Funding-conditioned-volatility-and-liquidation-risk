@@ -1516,13 +1516,20 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # 020000Z/106-21.
     # Ratcheted 2026-12-26 (PREP-advance-86 / item 67,
     # session_20261226T135039Z): driver-kind item 67 landed (driver 107-21,
+    # all_checks_match=true, audit 20/20 true). Its deliverable is
+    # prep_advance85_chain_link_and_gate_baseline_ratchet. Baseline 135039Z/107-21.
+    # Ratcheted 2026-12-26T20:26:47Z (PREP-advance-87 / item 68,
+    # session_20261226T194500Z): driver-kind item 68 landed (driver 108-21,
     # all_checks_match=true, audit 20/20 true, trigger
     # FORWARD_LOOK2_PREP_ADVANCE86_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108
     # with new_deliverable_checks_passed=true). Its deliverable is
-    # prep_advance85_chain_link_and_gate_baseline_ratchet. The baseline is now
-    # 135039Z/107-21.
+    # prep_advance86_chain_link_and_gate_baseline_ratchet. The baseline is now
+    # 194500Z/108-21, so item 69 cannot copy-forward the item-67/68 set; the
+    # 135039Z/107-21 set lacks this check and therefore fails copy-forward by
+    # design.
     "prep_advance84_chain_link_and_gate_baseline_ratchet",
     "prep_advance85_chain_link_and_gate_baseline_ratchet",
+    "prep_advance86_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
