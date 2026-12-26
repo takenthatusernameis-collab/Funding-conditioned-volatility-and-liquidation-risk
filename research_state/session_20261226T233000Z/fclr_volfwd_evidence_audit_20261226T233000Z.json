@@ -1,0 +1,31 @@
+{
+  "session": "session_20261226T233000Z",
+  "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
+  "all_checks_match": true,
+  "checks": {
+    "backfill_session_campaign": true,
+    "backfill_counts_sum": true,
+    "backfill_verified_vs_latest_prior": false,
+    "frontier_session_campaign": true,
+    "frontier_incomplete_only_unpublished": true,
+    "frontier_split_readiness_consistent": true,
+    "premium_clear": true,
+    "driver_check_matched": true,
+    "readiness_item6_checks_passed": true,
+    "driver_hardening_checks_present_and_true": true,
+    "premium_repair_plan_empty_when_clear": true,
+    "look3_scaffold_live_derived_and_valid": false,
+    "look3_prereg_frozen_file_live_rederived": true,
+    "staging_check_matched": true,
+    "staging_deliverable_present_and_true": true,
+    "prereg_flags": true,
+    "prereg_design_identical": true,
+    "prereg_chain": true,
+    "prereg_binds_current_files": true,
+    "no_outcome_artifacts_in_prep": true
+  },
+  "generated_utc": "2026-12-26T23:30:00Z",
+  "prereg_sha256": "722ebfc64d22c2680712c9d3af143e11d63d7138bcaddf4982f180ae8fe5f1d2",
+  "mode": "SELF_TEST_NO_OUTCOMES",
+  "note": "Synthetic fixtures + the real template design only; no December outcome computed or read."
+}

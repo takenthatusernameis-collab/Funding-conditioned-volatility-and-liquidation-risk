@@ -1,0 +1,27 @@
+{
+  "all_clear": true,
+  "campaign_id": "FCLR-VOL-FWD-02-20261212T091813Z",
+  "flagged": [],
+  "generated_utc": "2026-12-26T23:30:00Z",
+  "max_median_abs_close": 0.0,
+  "method": "per-cell median(|close|) over premiumIndexKlines daily cells in panel; threshold 0.05 (frozen Nov-2026 incident rule); input QC only, no outcomes computed or read",
+  "missing_cells_sample": [],
+  "n_cells_checked": 355,
+  "n_cells_expected": 425,
+  "n_flagged": 0,
+  "n_missing_cells": 70,
+  "panel": [
+    "2026-10-15",
+    "2027-01-07"
+  ],
+  "records": [],
+  "session_id": "session_20261226T233000Z",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT"
+  ],
+  "threshold_median_abs_close": 0.05
+}

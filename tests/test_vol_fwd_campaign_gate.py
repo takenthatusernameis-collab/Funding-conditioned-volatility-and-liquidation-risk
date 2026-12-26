@@ -794,14 +794,14 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             new_tested_deliverable="prep advance-75 chain link and gate baseline ratchet",
             new_deliverable_checks_passed=True)
 
-    def test_vol_fwd_baseline_ratcheted_to_advance89(self):
-        # 2026-12-26 ratchet: the anti-churn baseline is advance-88/item 69
-        # (session_20261226T194500Z/108-21 derived, items 1-69), so item 70
-        # cannot rebound item 69's check as a fresh deliverable; items 1
-        # through 69 are baseline, not fresh checks.
+    def test_vol_fwd_baseline_ratcheted_to_advance90(self):
+        # 2026-12-26 ratchet: the anti-churn baseline is advance-88/item 70
+        # (session_20261226T233000Z/110-21 derived, items 1-70), so item 71
+        # cannot rebound item 70's check as a fresh deliverable; items 1
+        # through 70 are baseline, not fresh checks.
         self.assertEqual(gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION,
-                          "session_20261226T211636Z")
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 109)
+                          "session_20261226T233000Z")
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 110)
         self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 21)
         for name in (
             "look3_execute_preflight_boundary_all_checks_match",
@@ -864,6 +864,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             "prep_advance85_chain_link_and_gate_baseline_ratchet",
             "prep_advance86_chain_link_and_gate_baseline_ratchet",
             "prep_advance87_chain_link_and_gate_baseline_ratchet",
+            "prep_advance88_chain_link_and_gate_baseline_ratchet",
         ):
             self.assertIn(name, gate.VOL_FWD_BASELINE_DRIVER_CHECKS
                           | gate.VOL_FWD_BASELINE_STAGING_CHECKS)
@@ -896,22 +897,27 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertIn("look3_execute_staging_pipeline_e2e_all_checks_match",
                       vf["prep_missing_baseline_checks"])
 
-    def test_prep_advance88_new_check_beyond_baseline_passes(self):
-        # Legitimate item 70 / PREP-advance-89 (re-pointed beyond the
-        # advance-88 109-21 baseline left by item 69): a genuinely new
-        # driver-kind check beyond the baseline (item 69 is baseline, not a
-        # redo), source-backed and trigger-named, passes with zero downloads.
-        # Item 70's check is prep_advance88 (one behind PREP-advance-89,
-        # matching item 69's prep_advance87).
-        repo, sdir, _ = self._prep_repo()
+    def test_prep_advance89_new_check_beyond_ratcheted_baseline_passes(self):
+        # Post-ratchet: baseline is advance-88/item 70
+        # (session_20261226T233000Z, 110-21). A genuinely new driver-kind
+        # check beyond baseline (item 71's prep_advance89), source-backed and
+        # trigger-named, passes anti-churn with zero downloads.
+        repo, sdir, camp = self._repo(
+            latest_sid="session_20261227T000000Z",
+            campaign="FCLR-VOL-FWD-02-20261212T091813Z",
+            handoff_ts="2026-12-27T00:00:00Z",
+            grandfather_expires="20270108T000000Z",
+            baseline_expires="20270101T000000Z",
+        )
+        self._write_prep_family(sdir, "20261227T000000Z", camp)
         self._zero_download(sdir)
-        self._make_prep_with_new_check(sdir, "20261226T220000Z",
-                                       "prep_advance88_chain_link_and_gate_baseline_ratchet")
+        self._make_prep_with_new_check(sdir, "20261227T000000Z",
+                                       "prep_advance89_chain_link_and_gate_baseline_ratchet")
         res = gate.check(repo)
         vf = res["vol_fwd"]
         self.assertEqual(
             vf["prep_new_check_names"],
-            ["prep_advance88_chain_link_and_gate_baseline_ratchet"], vf)
+            ["prep_advance89_chain_link_and_gate_baseline_ratchet"], vf)
         self.assertEqual(vf["prep_unbacked_new_check_names"], [], vf)
         self.assertTrue(vf["pass"], vf)
         self.assertTrue(res["pass"], res["failures"])

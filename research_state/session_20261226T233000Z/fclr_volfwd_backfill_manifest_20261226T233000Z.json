@@ -1,0 +1,19 @@
+{
+ "campaign_id": "FCLR-VOL-FWD-02-20261212T091813Z",
+ "session": "session_20261226T233000Z",
+ "started_utc": "2026-12-26T23:30:00Z",
+ "finished_utc": "2026-12-26T23:30:00Z",
+ "source": "Binance Vision public archive (unauthenticated)",
+ "mode": "PREP remainder-only probe vs latest prior manifest session_20261226T211636Z; all present cells sha256-verified locally; zero new downstream cells published; no network download this PREP session",
+ "expected_files": 1310,
+ "downloaded_verified": 0,
+ "skipped_present_verified": 1310,
+ "failed_or_unverified": 0,
+ "all_verified": true,
+ "cells": {
+  "funding_monthly_expected": 35,
+  "daily_panel_expected": 1275,
+  "note": "funding 2026-06..12 x5; daily panel 2026-10-15..2027-01-07 x3 kinds x5 syms; PREP: not-yet-published cells (future dates) recorded honestly, retried in EXECUTE"
+ },
+ "records": []
+}
