@@ -1042,7 +1042,7 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # and membership are moved/ratcheted to 081200Z/89-21 in this refresh, so
 # item 50 cannot copy-forward the item-49 set; the 071000Z/88-21 set lacks
 # this check and therefore fails copy-forward by design.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261227T052000Z"
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261227T081500Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -1068,11 +1068,12 @@ VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261227T052000Z"
 # generators/, and the genuine baseline is reverted to
 # session_20261226T194500Z/108-21 (item 68 / PREP-advance-87, check
 # prep_advance86, real _chain_ok implementation). prep_advance87 and
-# prep_advance88 are removed from the baseline: item 69 must add a real
-# prep_advance87 implementation and a full fresh chain rebuild, then item 70
-# must add prep_advance88. The gate now requires a non-comment
-# checks["<name>"] = <non-literal> assignment (a real function/call), so a
-# comment-only or JSON-only fake fails closed.
+# prep_advance88 are removed from the baseline: item 69 added a real
+# prep_advance87 implementation and full fresh chain rebuild (baseline now
+# session_20261227T052000Z/109-21); item 70 now adds prep_advance88
+# (baseline session_20261227T081500Z/110-21). The gate now requires a
+# non-comment checks["<name>"] = <non-literal> assignment (a real function/call),
+# so a comment-only or JSON-only fake fails closed.
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_RE = re.compile(
     r"VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_(\d{8}T\d{6}Z)"
 )
@@ -1547,6 +1548,14 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # or 031500Z/non-green set; it must add a genuinely new driver/staging
     # check beyond 109/21 or evidenced downloads.
     "prep_advance87_chain_link_and_gate_baseline_ratchet",
+    # Ratcheted 2026-12-27T081500Z (PREP-advance-89 / item 70,
+    # session_20261227T081500Z): driver-kind item 70 landed
+    # (driver 109 -> 110). Its deliverable is
+    # prep_advance88_chain_link_and_gate_baseline_ratchet. The baseline is
+    # now 081500Z/110-21, so item 71 cannot copy-forward the 052000Z/109-21
+    # set; it must add a genuinely new driver/staging check beyond 110/21
+    # or evidenced downloads.
+    "prep_advance88_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
