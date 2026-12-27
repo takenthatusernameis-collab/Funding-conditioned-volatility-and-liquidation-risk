@@ -1,0 +1,14 @@
+{
+  "quarantined_utc": "2026-12-27T18:58:25Z",
+  "source_session": "session_20261227T183000Z",
+  "reason": "non-green copy-forward/self-test/hybrid: driver_check JSON has mode SELF_TEST_NO_OUTCOMES, generated_utc 2026-12-27T18:06:55Z (stale), no prep_advance88 new check, and the driver .py differs from the genuine 052000Z baseline only by template key/rekey plus a prior_prep_advance_88 binding. No item 70 deliverable.",
+  "evidence": {
+    "driver_check_mode": "SELF_TEST_NO_OUTCOMES",
+    "driver_check_generated_utc": "2026-12-27T18:06:55Z",
+    "driver_check_checks": 108,
+    "has_prep_advance88": false,
+    "driver_py_diff_vs_052000Z": "template key rekey to 183000Z + prior_prep_advance_88_prereg_sha256 binding only; no new real check"
+  },
+  "policy": "not the latest session; do not resume, promote, copy-forward, or log green. Reuse only as reference after a fresh real build.",
+  "action": "moved out of research_state/ to break HANDOFF_STALE_LATEST_SESSION and PREP anti-churn"
+}
