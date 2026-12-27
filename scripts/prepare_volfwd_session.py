@@ -155,17 +155,17 @@ def _one(pattern: str, text: str, what: str, flags: int = 0) -> re.Match:
     return hits[0]
 
 
-def adapt_driver(text: str, template_session: str, adv_key: str) -> str:
-    """Add the template session's entry to the copied driver's advance map."""
-    if f'"{template_session}": "{adv_key}"' in text:
-        raise Refusal(f"driver already maps {template_session} -> {adv_key}")
+def adapt_driver(text: str, new_session_id: str, adv_key: str) -> str:
+    """Add the new session's entry to the copied driver's advance map."""
+    if f'"{new_session_id}": "{adv_key}"' in text:
+        raise Refusal(f"driver already maps {new_session_id} -> {adv_key}")
     entries = list(re.finditer(
         r'(?m)^(?P<indent>[ \t]*)"session_\d{8}T\d{6}Z": '
         r'"prior_prep_advance_\d+_prereg_sha256",\n', text))
     if not entries:
         raise Refusal("driver _advance_keys entries not found")
     last = entries[-1]
-    line = (f'{last.group("indent")}"{template_session}": "{adv_key}",\n')
+    line = (f'{last.group("indent")}"{new_session_id}": "{adv_key}",\n')
     return text[:last.end()] + line + text[last.end():]
 
 
@@ -923,7 +923,7 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
     if not advs:
         raise Refusal("no prior_prep_advance_N keys in template audit chain")
     adv_key = f"prior_prep_advance_{advs[-1] + 1}_prereg_sha256"
-    driver_text = adapt_driver(driver_text, template, adv_key)
+    driver_text = adapt_driver(driver_text, f"session_{utc}", adv_key)
     driver_text = _patch_advance62_block(driver_text)
     audit_text, adv_key, _ = adapt_audit(
         audit_text, template_session=template, template_stamp=tstamp,
