@@ -779,7 +779,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             latest_sid=_base_sid, campaign=camp,
             handoff_ts="2026-12-25T02:00:00Z",
             grandfather_expires="20270108T000000Z",
-            baseline_expires="20261227T030000Z")
+            baseline_expires="20261228T000000Z")
         self._write_prep_family(sdir, _base_stamp, camp)
         self._mutate_json(
             sdir, f"fclr_volfwd_backfill_manifest_{_base_stamp}.json",
@@ -787,7 +787,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         res = gate.check(repo)
         vf = res["vol_fwd"]
         self.assertEqual(vf["baseline_grandfather_expires_utc"],
-                         "20261227T030000Z", vf)
+                         "20261228T000000Z", vf)
         self.assertFalse(vf["baseline_grandfather_expired"], vf)
         self.assertNotIn("PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE",
                          vf["content_failures"])
@@ -921,7 +921,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         repo, sdir, _ = self._prep_repo()
         self._zero_download(sdir)
         self._add_check(
-            sdir, "fclr_volfwd_staging_check_20261227T030000Z.json",
+            sdir, "fclr_volfwd_staging_check_20261227T060000Z.json",
             "look3_execute_staging_pipeline_e2e_all_checks_match",
             value=False)
         res = gate.check(repo)
