@@ -1042,7 +1042,7 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # and membership are moved/ratcheted to 081200Z/89-21 in this refresh, so
 # item 50 cannot copy-forward the item-49 set; the 071000Z/88-21 set lacks
 # this check and therefore fails copy-forward by design.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261226T233000Z"
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261226T194500Z"
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
 # the latest session every pre-EXECUTE session could pass by refreshing the
@@ -1055,15 +1055,24 @@ VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261226T233000Z"
 # lands evidenced downloads or a new source-backed deliverable. The
 # announcing refresh (effective UTC <= expiry) and marker-less legacy
 # handoffs keep the previous exemption, so this cannot deadlock them.
-# Ratcheted 2026-12-26 (PREP-advance-89 / item 70,
-# session_20261226T233000Z): driver-kind item 70 landed
-# (driver 110-21, all_checks_match=true, audit 20/20, trigger
-# FORWARD_LOOK2_PREP_ADVANCE88_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108
-# with new_deliverable_checks_passed=true). Its deliverable is
-# prep_advance88_chain_link_and_gate_baseline_ratchet. The baseline is now
-# ratcheted to 110-21, so item 71 cannot copy-forward the item-69/70 set;
-# the 109-21 set lacks this check and therefore fails copy-forward by
-# design.
+# CORRECTION 2026-12-27T00:35:00Z: the previous 109-21/110-21 "landings"
+# (item 69 / PREP-advance-88 and item 70 / PREP-advance-89) were non-green
+# copy-forwards, not genuine sessions. Their driver .py files were byte-identical
+# to the genuine 194500Z/108-21 driver modulo session stamps plus a single
+# comment line, and their driver/staging JSONs were SELF_TEST_NO_OUTCOMES with
+# every check hard-coded true; the new check appeared only as a comment, with
+# no real function or checks[...] assignment. The gate accepted them because
+# it only required the name to appear in the .py source. Both sessions were
+# quarantined under handoff_archive/ (not deleted), gen_session.py and
+# gen_session_70.py were moved to handoff_archive/forbidden_copy_forward_
+# generators/, and the genuine baseline is reverted to
+# session_20261226T194500Z/108-21 (item 68 / PREP-advance-87, check
+# prep_advance86, real _chain_ok implementation). prep_advance87 and
+# prep_advance88 are removed from the baseline: item 69 must add a real
+# prep_advance87 implementation and a full fresh chain rebuild, then item 70
+# must add prep_advance88. The gate now requires a non-comment
+# checks["<name>"] = <non-literal> assignment (a real function/call), so a
+# comment-only or JSON-only fake fails closed.
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_RE = re.compile(
     r"VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_(\d{8}T\d{6}Z)"
 )
@@ -1539,26 +1548,6 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     "prep_advance84_chain_link_and_gate_baseline_ratchet",
     "prep_advance85_chain_link_and_gate_baseline_ratchet",
     "prep_advance86_chain_link_and_gate_baseline_ratchet",
-    # Ratcheted 2026-12-26 (PREP-advance-88 / item 69,
-    # session_20261226T194500Z derived): driver-kind item 69 landed
-    # (driver 109-21, all_checks_match=true, audit 20/20, trigger
-    # FORWARD_LOOK2_PREP_ADVANCE87_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108
-    # with new_deliverable_checks_passed=true). Its deliverable is
-    # prep_advance87_chain_link_and_gate_baseline_ratchet. The baseline is now
-    # ratcheted to 109-21, so item 70 cannot copy-forward the item-68/69 set;
-    # the 108-21 set lacks this check and therefore fails copy-forward by
-    # design.
-    "prep_advance87_chain_link_and_gate_baseline_ratchet",
-    # Ratcheted 2026-12-26 (PREP-advance-89 / item 70,
-    # session_20261226T233000Z): driver-kind item 70 landed
-    # (driver 110-21, all_checks_match=true, audit 20/20, trigger
-    # FORWARD_LOOK2_PREP_ADVANCE88_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108
-    # with new_deliverable_checks_passed=true). Its deliverable is
-    # prep_advance88_chain_link_and_gate_baseline_ratchet. The baseline is now
-    # ratcheted to 110-21, so item 71 cannot copy-forward the item-69/70 set;
-    # the 109-21 set lacks this check and therefore fails copy-forward by
-    # design.
-    "prep_advance88_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
@@ -3754,6 +3743,23 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
                         except Exception:
                             return ""
                 return ""
+            def _real_check(src, name):
+                # A comment or a hand-edited JSON entry is not a real check.
+                # Require a non-comment checks["<name>"] = <non-literal>
+                # assignment (a real function/call), matching the genuine
+                # _chain_ok pattern. This quarantines the 109-21/110-21
+                # comment-only copy-forwards and prevents JSON-only fakes.
+                if not src:
+                    return False
+                pat = re.compile(
+                    r'checks\[\s*["\']' + re.escape(name) +
+                    r'["\']\s*\]\s*=\s*(?!True\b|False\b|1\b|0\b|None\b)(.+)$')
+                for ln in src.splitlines():
+                    if ln.strip().startswith("#"):
+                        continue
+                    if pat.search(ln):
+                        return True
+                return False
             _driver_true = _true_names(dc)
             _staging_true = _true_names(sc)
             _missing_baseline = sorted(
@@ -3766,8 +3772,10 @@ def _vol_fwd_state(handoff_text: str, latest_sid: str | None,
                                if k not in VOL_FWD_BASELINE_DRIVER_CHECKS}
             _new_staging_raw = {k for k in _staging_true
                                 if k not in VOL_FWD_BASELINE_STAGING_CHECKS}
-            _new_driver = {k for k in _new_driver_raw if k in _driver_src}
-            _new_staging = {k for k in _new_staging_raw if k in _staging_src}
+            _new_driver = {k for k in _new_driver_raw
+                           if _real_check(_driver_src, k)}
+            _new_staging = {k for k in _new_staging_raw
+                            if _real_check(_staging_src, k)}
             _new_checks = sorted(_new_driver | _new_staging)
             out["prep_new_check_names"] = _new_checks
             out["prep_unbacked_new_check_names"] = sorted(
