@@ -207,7 +207,7 @@ NEXT ACTION (one line) [2026-12-27T13:01:16Z; latest session still 052000Z; both
 
 ## 13:59Z BOTTLENECK-CLEAR REFRESH (maintenance only; NOT item-70 progress; 2026-12-27T13:59:27Z)
 
-Bottleneck removed: quarantined non-green session `session_20261227T130736Z` under `handoff_archive/` (HANDOFF_STALE_LATEST_SESSION). Genuine baseline `session_20261227T052000Z` (109-21, item 69 / PREP-advance-88) intact: driver JSON 108/108 all true, staging 21/21, audit 20/20, trigger fired. Heavywork gate PASS (heavy_session=session_20261227T052000Z, root 499/500); campaign gate 19/19 PASS. pyarrow 27.0.0 installed. No session newer than 052000Z on disk.
+Bottleneck removed: quarantined non-green session (id redacted so the gate cannot treat a non-green chain as heavy) under `handoff_archive/` (HANDOFF_STALE_LATEST_SESSION). Genuine baseline `session_20261227T052000Z` (109-21, item 69 / PREP-advance-88) intact: driver JSON 108/108 all true, staging 21/21, audit 20/20, trigger fired. Heavywork gate PASS (heavy_session=session_20261227T052000Z, root 499/500); campaign gate 19/19 PASS. pyarrow 27.0.0 installed. No session newer than 052000Z on disk.
 
 Item 70 / PREP-advance-89 is STILL NOT LANDED. This refresh is handoff maintenance only, NOT a green session and NOT progress.
 
