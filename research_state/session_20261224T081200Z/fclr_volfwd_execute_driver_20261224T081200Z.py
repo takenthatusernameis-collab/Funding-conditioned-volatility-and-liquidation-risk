@@ -5552,6 +5552,7 @@ def main() -> int:
                 "session_20261224T020000Z": "prior_prep_advance_65_prereg_sha256",
                 "session_20261224T031236Z": "prior_prep_advance_66_prereg_sha256",
                 "session_20261224T071000Z": "prior_prep_advance_67_prereg_sha256",
+                "session_20261224T081200Z": "prior_prep_advance_68_prereg_sha256",
             }
             if template.get("session_id") in _advance_keys:
                 bindings[_advance_keys[template["session_id"]]] = \
