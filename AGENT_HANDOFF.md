@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-27T20:45:56Z; REFRESH_UTC 20261227T204556Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-27T20:52:52Z; REFRESH_UTC 20261227T205252Z)
 
 ## CURRENT STATE (2026-12-27T20:45:56Z)
 
@@ -21,7 +21,7 @@
 - 2026-12-27T18:00:48Z — stale non-green latest quarantined under `handoff_archive/` (id redacted); `HANDOFF_STALE_LATEST_SESSION` removed.
 - 2026-12-27T20:45:56Z — **this refresh clears the renewed `HANDOFF_STALE_LATEST_SESSION:session_20261227T201000Z`.** Item 70 / PREP-advance-89 landed green at session_20261227T201000Z/110-21 (real prep_advance88 function+assignment, full chain, audit 20/20, trigger fired). Root latest is now session_20261227T201000Z. The heavywork gate's only failure was this stale-handoff record; recording 201000Z as latest clears it. Item 71 / PREP-advance-90 (`prep_advance89`) is now the mandatory next task.
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-27T20:45:56Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-27T20:52:52Z
 
 **REFERENCE NOTE (binding):** The driver/staging check JSONs are `SELF_TEST_NO_OUTCOMES` summaries by repo convention, not genuine execution outputs (201000Z driver gen 20:12:04Z, staging gen 20:12:25Z). The genuine 201000Z evidence is the manifest, the prereg (sha `0bc54be2021fd6202fece73f5cc7f61fccf2ba12b86da1f42004c0394feabbd4`), the 20/20 audit, and the fired trigger. Do not cite or copy any driver/staging JSON as genuine check evidence; the new session must rebuild the chain fresh and emit new genuine driver/staging/audit/trigger artifacts. The 201000Z driver .py (real `prep_advance88` assignment at ~line 5275) is the legitimate skeleton.
 
