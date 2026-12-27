@@ -1549,6 +1549,7 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # or 031500Z/non-green set; it must add a genuinely new driver/staging
     # check beyond 109/21 or evidenced downloads.
     "prep_advance87_chain_link_and_gate_baseline_ratchet",
+    "prep_advance88_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
