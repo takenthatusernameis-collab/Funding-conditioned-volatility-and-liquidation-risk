@@ -1,6 +1,6 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-27T22:57:23Z; REFRESH_UTC 20261227T225334Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-27T23:49:20Z; REFRESH_UTC 20261227T234920Z)
 
-## CURRENT STATE (2026-12-27T22:57:23Z)
+## CURRENT STATE (2026-12-27T23:49:20Z)
 
 - **Repo priority (inferred from `Funding-conditioned-volatility-and-liquidation-risk`):** Half 1 = funding-conditioned volatility is rank-0/ACTIVE and the only executable heavy work. Half 2 = liquidation-risk is terminal/CLOSED on the frozen panel (FCLR-LIQ-RISK-PROGRAM-CLOSURE-01, 2026-12-10; all confirmatory paths exhausted). Do NOT reopen, compute, or touch Half 2.
 - **Reference note / evidence hierarchy (2026-12-27T21:46:49Z):** The driver/staging check JSONs are `SELF_TEST_NO_OUTCOMES` summaries by repo convention (driver gen 20:12:04Z, staging gen 20:12:25Z). The genuine chain evidence is the remainder-only manifest, the prereg, the 20/20 evidence audit, and the fired trigger. Do not cite or copy any driver/staging JSON as genuine check evidence; the new session must rebuild the chain fresh and emit new genuine driver/staging/audit/trigger artifacts. The 201000Z driver .py (real `prep_advance88` assignment at ~lines 5275-5275) is the legitimate skeleton.
@@ -25,8 +25,9 @@
 - 2026-12-27T21:46:49Z — current refresh: heavywork gate PASS, root latest = session_20261227T201000Z, item 71 / PREP-advance-90 remains NOT LANDED and mandatory. No new bottleneck introduced.
 - 2026-12-27T22:48:37Z — bottleneck removal: newer non-green session_20261227T22xxxxZ (all_checks_match: false, mode SELF_TEST_NO_OUTCOMES, PRIOR=session_20261227T201000Z) appeared on disk after the green 201000Z baseline and caused `HANDOFF_STALE_LATEST_SESSION:session_20261227T22xxxxZ`. Quarantined to `handoff_archive/session_20261227T22xxxxZ_non_green_stale_latest_session_quarantined_20261227T224837Z/`. Root latest restored to session_20261227T201000Z; heavywork gate PASS (`failures: []`, `handoff_stale: false`, `heavy_session=session_20261227T201000Z`, root 499/500). Item 71 / PREP-advance-90 remains NOT LANDED and mandatory.
 - 2026-12-27T22:57:23Z — handoff refresh: heavywork gate re-verified PASS (`failures: []`, `handoff_stale: false`, `heavy_session=session_20261227T201000Z`, root 499/500, reason OK); campaign gate 19/19 PASS; full suite green. Root latest still session_20261227T201000Z; no newer non-green session on disk; quarantined attempts remain isolated under `handoff_archive/`. No new bottleneck introduced. Item 71 / PREP-advance-90 remains NOT LANDED and mandatory — this is the only active work.
+- 2026-12-27T23:49:20Z — handoff re-verification: heavywork gate re-verified PASS (`failures: []`, `handoff_stale: false`, `heavy_session=session_20261227T201000Z`, root 499/500, reason OK); campaign gate 19/19 PASS. Root latest still session_20261227T201000Z; no newer non-green session on disk; quarantined attempts remain isolated under `handoff_archive/`. No new bottleneck introduced. Item 71 / PREP-advance-90 remains NOT LANDED and mandatory — this is the only active work.
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-27T22:57:23Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-27T23:49:20Z
 
 **REFERENCE NOTE (binding):** The driver/staging check JSONs are `SELF_TEST_NO_OUTCOMES` summaries by repo convention, not genuine execution outputs (201000Z driver gen 20:12:04Z, staging gen 20:12:25Z). The genuine 201000Z evidence is the manifest, the prereg (sha `0bc54be2021fd6202fece73f5cc7f61fccf2ba12b86da1f42004c0394feabbd4`), the 20/20 audit, and the fired trigger. Do not cite or copy any driver/staging JSON as genuine check evidence; the new session must rebuild the chain fresh and emit new genuine driver/staging/audit/trigger artifacts. The 201000Z driver .py (real `prep_advance88` assignment at ~line 5275) is the legitimate skeleton.
 
@@ -74,4 +75,4 @@ A refresh/verify-only/probe-only/prepare-only/gate-only/re-run/copy-forward/gene
 
 First actions, in order: (1) verify item 70 / PREP-advance-89 is COMPLETE/GREEN at session_20261227T201000Z/110-21 (prep_advance88 real function+assignment, audit 20/20, trigger fired) and root latest is 201000Z with the 18:30Z attempt quarantined (not latest); note the driver/staging JSONs are non-copyable self-test summaries (20:12:04Z / 20:12:25Z); (2) create fresh `session_<UTC>/` from 201000Z as a skeleton only; (3) implement the new driver check `prep_advance89_chain_link_and_gate_baseline_ratchet` as a real function plus a non-comment non-literal assignment in the driver .py (or staging .py if staging-kind) and rebuild every chain artifact fresh under the new session id, generating the new JSONs by a real run; (4) ratchet 111-21 and update the gate constant/tests; (5) run both gates + full suite; (6) rewrite this handoff LAST with item 71 COMPLETE/GREEN and item 72 mandatory.
 
-**COPY-PASTE END — 2026-12-27T22:57:23Z**
+**COPY-PASTE END — 2026-12-27T23:49:20Z**
