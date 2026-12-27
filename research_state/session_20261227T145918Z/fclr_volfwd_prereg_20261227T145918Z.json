@@ -1,8 +1,8 @@
 {
  "bindings": {
-  "backfill_manifest_json_sha256": "34da0e84af3dbe6eac955d190877ce73720dea41f10854e0eb0c53b4398af90b",
-  "backfill_manifest_md_sha256": "104dffb252d0ea1bbb9f9e406b1c45d7b52dff03273c2eb6ab9d208171833868",
-  "execute_driver_check_json_sha256": "34e3897fc6e4e1f6fd94dca5dbffbab478e10fe157095f5c7f44d0c8b808f459",
+  "backfill_manifest_json_sha256": "9583657d5cd80b1c85e082808f5d30c7d09f61192c283b76b1a489aaa25431f7",
+  "backfill_manifest_md_sha256": "e569908c4ef83b8338bb97b4eae5d6ad0f75a51e30f7b5c2765fb0389685d2f5",
+  "execute_driver_check_json_sha256": "5021542d8c6df3bdc45166d8eedebbbfde1413bc043829ee75e38f8305f20edf",
   "forward_cell": {
    "embargo": [
     "2026-11-24",
@@ -19,11 +19,11 @@
     "2026-11-23"
    ]
   },
-  "frontier_recompute_json_sha256": "bfd88c20283e00867cea4923c695bfd9ab9481f32e1f6268de27b573075418a2",
+  "frontier_recompute_json_sha256": "0f16f0530798a75785c3ac22ce6e034abf612d83999f78ad9e0f0d58f74ae81c",
   "frontier_recompute_py_sha256": "002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd",
   "look1_campaign_id": "FCLR-VOL-FWD-01-20261212T082446Z",
   "look1_prereg_sha256": "b6a420bea57ca514a6420a0f45e7a2621a8d693c5689a7dd26fe7c1c2491a0fd",
-  "premium_check_json_sha256": "9f29d489df157701d14bb0e9b4b09a8e5d91668152ab7e0ecdc8c11962786685",
+  "premium_check_json_sha256": "e9e30c868016f51258f29c5657855da1654dba5bd7b9b7d25e7917350ec2c81f",
   "prep_advance_note": "PREP-advance coverage re-verification at 2026-12-13; zero new upstream cells since prior PREP (honest 0-download manifest); design unchanged",
   "prep_coverage_state": "panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)",
   "prior_prep_advance_10_prereg_sha256": "1adc44096d9836f8aa5f6d5be8a3d98393c0d91fe9b0d3b1db0b78870c8545b3",
@@ -117,7 +117,7 @@
   "prior_prep_session": "session_20261213T002048Z",
   "prior_session_id": "session_20261227T052000Z",
   "prior_session_prereg_sha256": "084e4b419fbc286bee1dda18819cfa1de1e9385e3104c37c75fd6c15db2e5bba",
-  "staging_check_json_sha256": "02ef27c7d11c23343c4e4fb6e7129f396884f5ed85fb21406c84e515d9bbe960",
+  "staging_check_json_sha256": "5da7707c89e9761d44796c0ff12deb596548863c0bc414fadfe96b845688a4a2",
   "symbols": [
    "BTCUSDT",
    "ETHUSDT",
@@ -192,10 +192,10 @@
  },
  "experiment_id": "FCLR-VOL-FWD-02-20261212T091813Z",
  "frozen_before_outcomes": true,
- "frozen_utc": "2026-12-27T14:20:53Z",
+ "frozen_utc": "2026-12-27T15:07:30Z",
  "notes": "",
  "outcome_data_inspected_before_freeze": false,
  "phase": "PREP",
- "session_id": "session_20261227T143000Z",
+ "session_id": "session_20261227T145918Z",
  "status": "FROZEN_PRE_OUTCOMES"
 }

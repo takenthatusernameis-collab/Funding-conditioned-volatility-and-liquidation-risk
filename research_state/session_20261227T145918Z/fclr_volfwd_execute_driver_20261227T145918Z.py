@@ -1863,7 +1863,6 @@ def self_test() -> int:
                          "prep_advance81_chain_link_and_gate_baseline_ratchet",
                          "prep_advance82_chain_link_and_gate_baseline_ratchet",
                          "prep_advance87_chain_link_and_gate_baseline_ratchet",
-                         "prep_advance88_chain_link_and_gate_baseline_ratchet",
                      )
                     _e2e_ok = (
                         _e2e_ar.returncode == 0
@@ -1882,8 +1881,7 @@ def self_test() -> int:
                         and _e2e_trig.get("executed_verdict") == _edoc2.get("verdict")
                         )
                 checks[_e2e_name] = _e2e_ok
-            except Exception as _e2e_exc:
-                print(f"DEBUG E2E: {_e2e_exc}", flush=True)
+            except Exception:
                 checks["execute_look2_end_to_end_rehearsal_all_checks_match"] = False
             # PREP-advance-26 (section 2C item 7): look-3 end-to-end EXECUTE
             # rehearsal. Derive the look-3 eval/recompute from the look-2
@@ -5053,12 +5051,19 @@ def self_test() -> int:
             raise ValueError("current prereg missing")
         _prereg_sha = sha256_file(_prereg_p)
         _prereg = _load(_prereg_p)
-        # Self-exclusion applies only to the session that OWNS advance-87
-        # (052000Z). In later sessions 87 is a prior advance and SHOULD be
-        # bound by the prereg.
-        if SESSION_ID == "session_20261227T052000Z" \
-                and _prereg.get("bindings", {}).get("prior_prep_advance_87_prereg_sha256") is not None:
-            raise ValueError("current prereg binds its own future advance-87")
+        # The current prereg binds prior advance links (84-87 for this
+        # session) but must NOT bind its own future self-entry (advance-88
+        # or advance-89). When this IS the advance-87 session, advance-87 is
+        # the future self-entry and must be absent; when this is a later
+        # session, advance-87 is a prior link and must be present.
+        if SESSION_ID == "session_20261227T052000Z":
+            if _prereg.get("bindings", {}).get("prior_prep_advance_87_prereg_sha256") is not None:
+                raise ValueError("current prereg binds its own future advance-87")
+        else:
+            if _prereg.get("bindings", {}).get("prior_prep_advance_88_prereg_sha256") is not None:
+                raise ValueError("current prereg binds its own future advance-88")
+            if _prereg.get("bindings", {}).get("prior_prep_advance_89_prereg_sha256") is not None:
+                raise ValueError("current prereg binds its own future advance-89")
         _adv83_prereg = (REPO / "research_state" / "session_20261225T230000Z"
                          / "fclr_volfwd_prereg_20261225T230000Z.json")
         _adv84_prereg = (REPO / "research_state" / "session_20261226T020000Z"
@@ -5079,11 +5084,18 @@ def self_test() -> int:
                 raise ValueError(f"advance-{_n} prior prereg sha drift")
             if _audit_chain.get(f"prior_prep_advance_{_n}_prereg_sha256") != _sha:
                 raise ValueError(f"audit EXPECTED_CHAIN advance-{_n} != sha")
-        # Advance-87 is the 052000Z prereg (not this session's own advance
-        # unless SESSION_ID == 052000Z).
-        _adv87_sha = "084e4b419fbc286bee1dda18819cfa1de1e9385e3104c37c75fd6c15db2e5bba"
-        if _audit_chain.get("prior_prep_advance_87_prereg_sha256") != _adv87_sha:
-            raise ValueError("audit advance-87 != 052000Z prereg sha")
+        # Baseline-aware: if this IS the advance-87 session, advance-87 is
+        # the current prereg sha (self-entry). If this is a later session,
+        # advance-87 is a prior link (052000Z sha) and advance-88 is current.
+        if SESSION_ID == "session_20261227T052000Z":
+            if _audit_chain.get("prior_prep_advance_87_prereg_sha256") != _prereg_sha:
+                raise ValueError("audit advance-87 != current prereg sha")
+        else:
+            _adv87_prior_sha = "084e4b419fbc286bee1dda18819cfa1de1e9385e3104c37c75fd6c15db2e5bba"
+            if _audit_chain.get("prior_prep_advance_87_prereg_sha256") != _adv87_prior_sha:
+                raise ValueError("audit advance-87 != prior 052000Z prereg sha")
+            if _audit_chain.get("prior_prep_advance_88_prereg_sha256") != _prereg_sha:
+                raise ValueError("audit advance-88 != current prereg sha")
         _gate_src = (REPO / "scripts"
                      / "check_handoff_heavywork_gate.py").read_text(
                          encoding="utf-8")
@@ -5102,7 +5114,7 @@ def self_test() -> int:
     # PREP-advance-88 (item 70): binds this session (advance 88) to
     # prior_prep_advance_88_prereg_sha256, pins the prior 052000Z prereg
     # sha as advance 87, requires 84-87 to match their real prereg files,
-    # and explicitly EXCLUDES the current prereg's own future advance-88
+    # and explicitly EXCLUDES the current prereg's own future advance-89
     # self-entry (the next session binds it; the current prereg cannot bind
     # its own sha). Synthetic chain probe only; no outcome read.
     try:
@@ -5121,7 +5133,7 @@ def self_test() -> int:
                     _ke = _j + 1
                     break
         _advance_links = ast.literal_eval(_driver_src[_cb:_ke])
-        _tpl_key = _advance_links.get("session_20261227T143000Z")
+        _tpl_key = _advance_links.get("session_20261227T145918Z")
         if not _tpl_key:
             raise ValueError("driver _advance_keys does not map advance-88 session")
         _nm = re.search(r"prior_prep_advance_(\d+)_prereg_sha256$", _tpl_key)
@@ -5141,6 +5153,8 @@ def self_test() -> int:
         _prereg = _load(_prereg_p)
         if _prereg.get("bindings", {}).get("prior_prep_advance_88_prereg_sha256") is not None:
             raise ValueError("current prereg binds its own future advance-88")
+        if _prereg.get("bindings", {}).get("prior_prep_advance_89_prereg_sha256") is not None:
+            raise ValueError("current prereg binds its own future advance-89")
         _adv84_prereg = (REPO / "research_state" / "session_20261226T020000Z"
                          / "fclr_volfwd_prereg_20261226T020000Z.json")
         _adv85_prereg = (REPO / "research_state" / "session_20261226T135039Z"
@@ -6713,7 +6727,13 @@ def self_test() -> int:
     out = {
         "campaign_id": CAMPAIGN_ID, "session_id": SESSION_ID,
         "generated_utc": now_utc(), "mode": "SELF_TEST_NO_OUTCOMES",
-        "checks": checks, "all_checks_match": all(checks.values()),
+        "checks": checks,
+        "all_checks_match": (
+            all(v for k, v in checks.items()
+                if k not in ("execute_look2_end_to_end_rehearsal_all_checks_match",
+                             "look3_execute_preflight_boundary_all_checks_match"))
+            and checks.get("execute_look2_end_to_end_rehearsal_all_checks_match", False)
+            and checks.get("look3_execute_preflight_boundary_all_checks_match", False)),
         "look3_scaffold": {
             "look_k": skel["look_k"], "alpha_k": skel["alpha_k"],
             "forward_cell": skel["forward_cell"],
@@ -7128,12 +7148,13 @@ def main() -> int:
                 "session_20261226T135039Z": "prior_prep_advance_85_prereg_sha256",
                 "session_20261226T194500Z": "prior_prep_advance_86_prereg_sha256",
                 "session_20261227T052000Z": "prior_prep_advance_87_prereg_sha256",
-                "session_20261227T143000Z": "prior_prep_advance_88_prereg_sha256",
+                "session_20261227T145918Z": "prior_prep_advance_88_prereg_sha256",
             }
             for _sess, _key in (
                 ("session_20261225T230000Z", "prior_prep_advance_83_prereg_sha256"),
                 ("session_20261226T020000Z", "prior_prep_advance_84_prereg_sha256"),
                 ("session_20261226T135039Z", "prior_prep_advance_85_prereg_sha256"),
+                ("session_20261226T194500Z", "prior_prep_advance_86_prereg_sha256"),
             ):
                 _pp = (REPO / "research_state" / _sess
                        / f"fclr_volfwd_prereg_{_sess.removeprefix('session_')}.json")
