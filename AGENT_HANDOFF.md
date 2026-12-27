@@ -1,6 +1,6 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-27T18:00:48Z; REFRESH_UTC 20261227T180048Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-27T18:12:48Z; REFRESH_UTC 20261227T181248Z)
 
-## CURRENT STATE (2026-12-27T18:00:48Z)
+## CURRENT STATE (2026-12-27T18:12:48Z)
 
 - **Repo priority (inferred from `Funding-conditioned-volatility-and-liquidation-risk`):** Half 1 = funding-conditioned volatility is rank-0/ACTIVE and the only executable heavy work. Half 2 = liquidation-risk is terminal/CLOSED on the frozen panel (FCLR-LIQ-RISK-PROGRAM-CLOSURE-01, 2026-12-10; all confirmatory paths exhausted). Do NOT reopen, compute, or touch Half 2.
 - **Genuine green baseline:** `session_20261227T052000Z` (109-21, item 69 / PREP-advance-88, check `prep_advance87_chain_link_and_gate_baseline_ratchet`), driver check JSON 108/108 all true, staging 21/21, audit 20/20, trigger fired. `VOL_FWD_ANTI_CHURN_BASELINE_SESSION = session_20261227T052000Z`, `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z`, `VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z`, campaign `FCLR-VOL-FWD-02-20261212T091813Z`.
@@ -10,7 +10,7 @@
 - **Root churn cap:** `research_state/` root md+json = 499/500 (within cap). New session artifacts go inside `research_state/session_<UTC>/`; if root md/json must grow, archive the oldest root md/json to `research_state/archive_<UTC>/` first (never delete) to stay <=500.
 - **Bottlenecks cleared:** quarantined stale non-green latest session (copy-forward of 052000Z, prep_advance87, `all_checks_match: False`) under `handoff_archive/` at 18:00:48Z (id redacted from this binding so the gate cannot treat a non-green chain as heavy), removing `HANDOFF_STALE_LATEST_SESSION`. Regenerated the 052000Z driver check JSON (deps now installed) so `all_checks_match=True` (108/108). Quarantined 03:15Z/08:15Z/095849Z/fake/hybrid attempts and forbidden generators (`gen_session.py`, `gen_session_70.py`) remain isolated under `handoff_archive/`; none may be resumed, promoted, or copy-forwarded.
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-27T18:00:48Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-27T18:12:48Z
 
 **TASK — LAND ITEM 70 / PREP-advance-89 GREEN now:** In a fresh `session_<UTC>/` created from the genuine `session_20261227T052000Z`/109-21 skeleton, implement a genuinely new source-backed driver/staging check `prep_advance88_chain_link_and_gate_baseline_ratchet` as a REAL function plus a non-comment `checks["prep_advance88_chain_link_and_gate_baseline_ratchet"] = <function call/non-literal>` assignment in `fclr_volfwd_execute_driver_<UTC>.py` (a comment or constant/True is NOT accepted; if staging-kind, implement it in `fclr_volfwd_staging_check_<UTC>.py` the same way). REBUILD THE FULL PREP CHAIN FRESH bound to the new session id (backfill manifest, frontier recompute, premium check, prereg, staging check, evidence audit + `evidence_audit_` alias, and trigger — none of the 052000Z chain artifacts copied forward, no quarantined attempt, no generator).
 
@@ -33,7 +33,7 @@ Re-run driver pass 1, staging self-test, driver pass 2, evidence audit + alias; 
 
 Naming rule: item N / PREP-advance-(N+19) adds check `prep_advance-(N+18)`; e.g. item 69 / PREP-advance-88 adds `prep_advance87` (COMPLETE/GREEN, 052000Z); item 70 / PREP-advance-89 adds `prep_advance88` (mandatory next); item 71 / PREP-advance-90 adds `prep_advance89`; item 72 / PREP-advance-91 adds `prep_advance90`.
 
-## BOTTLENECK REGISTER (current, 2026-12-27T18:00:48Z)
+## BOTTLENECK REGISTER (current, 2026-12-27T18:12:48Z)
 
 - Stale non-green latest session quarantined under `handoff_archive/` at 18:00:48Z (HANDOFF_STALE_LATEST_SESSION removed; id redacted from this binding). Not deleted; already isolated on disk under `handoff_archive/`.
 - Quarantined non-green attempts (03:15Z, 08:15Z, 095849Z, hybrid) and fake 110-21/111-21 copy-forwards remain under `handoff_archive/`; none is the latest session and none may be resumed/promoted/copy-forwarded/logged green.
