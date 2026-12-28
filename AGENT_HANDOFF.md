@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-28T05:58:11Z; REFRESH_UTC 20261228T055811Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-28T05:58:35Z; REFRESH_UTC 20261228T055835Z)
 
 ## CURRENT BOTTOM LINE (read this first)
 - Rank-0 work: funding-conditioned volatility (Half 1). Liquidation-risk (Half 2) is terminal CLOSED on the frozen panel (FCLR-LIQ-RISK-PROGRAM-CLOSURE-01, 2026-12-10) and must not be reopened, computed, or touched.
@@ -47,7 +47,7 @@
 - 2026-12-28T03:36:57Z — bottleneck removal: the environment was missing `pyarrow`/`numpy`/`pandas`/`scipy` despite `requirements.txt`, so the campaign gate was 18/19 with A0 FAIL (`pyarrow unavailable`) even though Half 2/liquidation-risk A0 is CLOSED and must not be touched. Cleared by `pip install -r requirements.txt` (numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, pyarrow 27.0.0, pytest 9.2.0). Campaign gate re-verified **19/19 PASS** (A0 all bulk objects verify). Heavywork gate still PASS (`heavy_session=session_20261227T201000Z`, root 499/500, reason OK). Full suite re-verified green: **1642 passed, 1 skipped, 72 subtests passed**; vol-fwd gate suite 47 passed. No new bottleneck introduced. Item 71 / PREP-advance-90 remains NOT LANDED and mandatory heavy work. Initial task message timestamp refreshed to 2026-12-28T03:36:57Z.
 - 2026-12-28T03:37:21Z — state unchanged since 03:36:57Z. Heavywork gate re-verified PASS (`failures: []`, `handoff_stale: false`, `heavy_session=session_20261227T201000Z`, root 499/500, reason OK). Campaign gate re-verified **19/19 PASS**; full suite green (**1642 passed, 1 skipped, 72 subtests passed**). No active bottleneck remains beyond unlanded item 71 / PREP-advance-90, which is mandatory heavy work. Root churn 499/500 is a headroom risk, not a blocker — keep new session artifacts inside `research_state/session_<UTC>/` so root churn cannot grow. Initial task message timestamp refreshed to 2026-12-28T03:37:21Z.
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-28T05:58:11Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-28T05:58:35Z
 
 **STATE SNAPSHOT / QUARANTINE (binding):** Root latest is `session_20261227T201000Z`/110-21 (item 70 / PREP-advance-89, green). The 042000Z copy-forward skeleton (full id redacted from this binding; see `handoff_archive/` `QUARANTINE_NOTE.md`) has been quarantined and must NOT be resumed, promoted, or copy-forwarded. The 201000Z driver/staging JSONs are non-copyable `SELF_TEST_NO_OUTCOMES` summaries (20:12:04Z / 20:12:25Z); the genuine 201000Z evidence is the manifest/prereg/20/20 audit/trigger. Item 71 / PREP-advance-90 remains NOT LANDED and is the only mandatory heavy work.
 
@@ -106,4 +106,4 @@ A refresh/verify-only/probe-only/prepare-only/gate-only/re-run/copy-forward/gene
 
 First actions, in order: (1) verify item 70 / PREP-advance-89 is COMPLETE/GREEN at session_20261227T201000Z/110-21 (prep_advance88 real function+assignment, audit 20/20, trigger fired) and root latest is 201000Z with the 18:30Z attempt and the 042000Z skeleton quarantined (both not latest; see `handoff_archive/` `QUARANTINE_NOTE.md`); note the driver/staging JSONs are non-copyable self-test summaries (20:12:04Z / 20:12:25Z); (2) create fresh `session_<UTC>/` from 201000Z as a skeleton only — the quarantined 042000Z skeleton must not be reused as any template; (3) implement the new driver check `prep_advance89_chain_link_and_gate_baseline_ratchet` as a real function plus a non-comment non-literal assignment in the driver .py (or staging .py if staging-kind) and rebuild every chain artifact fresh under the new session id, generating the new JSONs by a real run; (4) ratchet 111-21 and update the gate constant/tests; (5) run both gates + full suite; (6) rewrite this handoff LAST with item 71 COMPLETE/GREEN and item 72 mandatory.
 
-**COPY-PASTE END — 2026-12-28T05:58:11Z**
+**COPY-PASTE END — 2026-12-28T05:58:35Z**
