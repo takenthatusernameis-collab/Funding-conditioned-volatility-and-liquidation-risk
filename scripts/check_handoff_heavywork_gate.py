@@ -1042,7 +1042,7 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # and membership are moved/ratcheted to 081200Z/89-21 in this refresh, so
 # item 50 cannot copy-forward the item-49 set; the 071000Z/88-21 set lacks
 # this check and therefore fails copy-forward by design.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261227T201000Z"
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261228T110000Z"
 # Quarantined non-green PREP session ids. These are never latest and cannot
 # supply a new deliverable, even if their JSONs are regenerated with true
 # values or their driver .py files are copied under a new id.
@@ -1552,12 +1552,18 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     "prep_advance84_chain_link_and_gate_baseline_ratchet",
     "prep_advance85_chain_link_and_gate_baseline_ratchet",
     "prep_advance86_chain_link_and_gate_baseline_ratchet",
-    # Item 71 / PREP-advance-90 is NOT LANDED. The genuine baseline is
-    # 201000Z/110-21; prep_advance89 must be added by a new genuine
-    # session_<UTC>. The 220000Z/111-21 attempt is quarantined NON-GREEN
-    # (SELF_TEST_NO_OUTCOMES) and is not a template or copy-forward source.
+    # Ratcheted 2026-12-28 (PREP-advance-90 / item 71,
+    # session_20261228T110000Z): driver-kind item 71 landed (driver 110 -> 111,
+    # staging 21/21), all_checks_match=true, audit 20/20, prereg binds 85-88
+    # with 88 = 0bc54be2, audit EXPECTED_CHAIN self-explicit for advance-89,
+    # trigger fired with new_deliverable_checks_passed=true. Its deliverable is
+    # prep_advance89_chain_link_and_gate_baseline_ratchet. The baseline session
+    # and membership are moved/ratcheted to 110000Z/111-21 here, so item 72
+    # (prep_advance90) cannot copy-forward the item-71 set; the 201000Z/110-21
+    # set lacks this check and therefore fails copy-forward by design.
     "prep_advance87_chain_link_and_gate_baseline_ratchet",
     "prep_advance88_chain_link_and_gate_baseline_ratchet",
+    "prep_advance89_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
