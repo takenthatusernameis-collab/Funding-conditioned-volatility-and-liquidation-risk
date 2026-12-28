@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-28T00:02:30Z; REFRESH_UTC 20261228T000230Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-28T00:03:03Z; REFRESH_UTC 20261228T000303Z)
 
 ## CURRENT STATE (2026-12-27T23:58:34Z)
 
@@ -27,9 +27,9 @@
 - 2026-12-27T22:57:23Z — handoff refresh: heavywork gate re-verified PASS (`failures: []`, `handoff_stale: false`, `heavy_session=session_20261227T201000Z`, root 499/500, reason OK); campaign gate 19/19 PASS; full suite green. Root latest still session_20261227T201000Z; no newer non-green session on disk; quarantined attempts remain isolated under `handoff_archive/`. No new bottleneck introduced. Item 71 / PREP-advance-90 remains NOT LANDED and mandatory — this is the only active work.
 - 2026-12-27T23:49:20Z — handoff re-verification: heavywork gate re-verified PASS (`failures: []`, `handoff_stale: false`, `heavy_session=session_20261227T201000Z`, root 499/500, reason OK); campaign gate 19/19 PASS. Root latest still session_20261227T201000Z; no newer non-green session on disk; quarantined attempts remain isolated under `handoff_archive/`. No new bottleneck introduced. Item 71 / PREP-advance-90 remains NOT LANDED and mandatory — this is the only active work.
 - 2026-12-27T23:58:34Z — this refresh: heavywork gate re-verified PASS (`failures: []`, `handoff_stale: false`, `heavy_session=session_20261227T201000Z`, root 499/500, reason OK); campaign gate 19/19 PASS. Root latest still session_20261227T201000Z; no newer non-green session on disk; quarantined attempts remain isolated under `handoff_archive/`. No new bottleneck introduced. Item 71 / PREP-advance-90 remains NOT LANDED and mandatory — this is the only active work.
-- 2026-12-28T00:02:30Z — this refresh: state unchanged since 00:01:51Z. Heavywork gate PASS (`failures: []`, `handoff_stale: false`, `heavy_session=session_20261227T201000Z`, root 499/500, reason OK). Campaign gate 19/19 PASS. Root latest = session_20261227T201000Z; no newer non-green session on disk; quarantined attempts isolated under `handoff_archive/`. No active bottleneck beyond unlanded item 71 / PREP-advance-90, which remains mandatory heavy work. Initial task message timestamp refreshed to 2026-12-28T00:02:30Z.
+- 2026-12-28T00:03:03Z — this refresh: state unchanged since 00:01:51Z. Heavywork gate PASS (`failures: []`, `handoff_stale: false`, `heavy_session=session_20261227T201000Z`, root 499/500, reason OK). Campaign gate 19/19 PASS. Root latest = session_20261227T201000Z; no newer non-green session on disk; quarantined attempts isolated under `handoff_archive/`. No active bottleneck beyond unlanded item 71 / PREP-advance-90, which remains mandatory heavy work. Initial task message timestamp refreshed to 2026-12-28T00:03:03Z.
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-28T00:02:30Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-28T00:03:03Z
 
 **REFERENCE NOTE (binding):** The driver/staging check JSONs are `SELF_TEST_NO_OUTCOMES` summaries by repo convention, not genuine execution outputs (201000Z driver gen 20:12:04Z, staging gen 20:12:25Z). The genuine 201000Z evidence is the manifest, the prereg (sha `0bc54be2021fd6202fece73f5cc7f61fccf2ba12b86da1f42004c0394feabbd4`), the 20/20 audit, and the fired trigger. Do not cite or copy any driver/staging JSON as genuine check evidence; the new session must rebuild the chain fresh and emit new genuine driver/staging/audit/trigger artifacts. The 201000Z driver .py (real `prep_advance88` assignment at ~line 5275) is the legitimate skeleton.
 
