@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-28T19:22:49Z; REFRESH_UTC 20261228T192249Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-28T19:23:10Z; REFRESH_UTC 20261228T192310Z)
 
 ## NEXT AGENT — READ THIS FIRST (2026-12-28T17:37:37Z)
 
@@ -37,6 +37,8 @@
 - Item 68 / PREP-advance-87: historical COMPLETE/GREEN. Item 69 / PREP-advance-88: COMPLETE/GREEN at 052000Z/109-21. Item 70 / PREP-advance-89: COMPLETE/GREEN at 201000Z/110-21. Item 71 / PREP-advance-90: NOT LANDED and mandatory.
 
 ## BOTTLENECK REMOVAL LOG (current, 2026-12-28T17:37:37Z)
+
+- 2026-12-28T19:23:10Z — handoff refresh / timestamp advance: re-verified heavywork gate PASS (`failures: []`, `handoff_stale: false`, `heavy_session=session_20261227T201000Z`, root 499/500, reason OK), campaign gate 19/19 PASS (A0 Half-2 ironflow_bulk CLOSED untouched, all 18 Half-1 volatility checks PASS), full suite 1643 passed / 1 skipped / 72 subtests PASS. All bottlenecks remain CLEARED. Item 71 / PREP-advance-90 remains NOT LANDED and mandatory heavy work — sole active work, sole acceptable exit. This refresh is NOT an exit and does not land item 71. Initial task message timestamp refreshed to 2026-12-28T19:23:10Z.
 
 - 2026-12-28T17:36:34Z — handoff refresh / bottleneck removal: `scripts/prepare_volfwd_session.py` manual_todos now explicitly require setting the copied audit's `EXPECTED_CHAIN['prior_prep_advance_89_prereg_sha256']` to the NEW prereg sha256 after the final PREP prereg (the helper placeholder is the template sha 0bc54be2021fd6202fece73f5cc7f61fccf2ba12b86da1f42004c0394feabbd4), removing the previous caveat that future agents could miss that step; helper tests 19/19 PASS and the item-71 dry-run plan prints the new todo. Re-ran heavywork gate PASS (`failures: []`, `handoff_stale: false`, `heavy_session=session_20261227T201000Z`, root 499/500, reason OK), campaign gate 19/19 PASS, and full suite 1643 passed / 1 skipped / 72 subtests PASS. No non-green root session on disk. Item 71 / PREP-advance-90 remains NOT LANDED and mandatory; this coordinator-requested refresh is NOT an exit or a new session. Initial task message timestamp refreshed to 2026-12-28T17:36:34Z.
 
