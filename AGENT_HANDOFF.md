@@ -1,6 +1,6 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-28T14:35:47Z; REFRESH_UTC 20261228T143547Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-28T14:36:29Z; REFRESH_UTC 20261228T143629Z)
 
-## NEXT AGENT — READ THIS FIRST (2026-12-28T14:35:47Z)
+## NEXT AGENT — READ THIS FIRST (2026-12-28T14:36:29Z)
 
 **Repository-name priority (binding):** From `Funding-conditioned-volatility-and-liquidation-risk`, Half 1 / **funding-conditioned volatility** is rank-0 and the ONLY executable heavy work. Half 2 / **liquidation-risk** is terminal CLOSED on the frozen panel (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10) — do NOT reopen, compute, verify, or report it as new progress.
 
@@ -48,7 +48,7 @@
 - 2026-12-28T07:41:16Z — bottleneck removal: quarantined `session_20261228T06xxxxZ` (non-green, SELF_TEST_NO_OUTCOMES); root latest restored to `session_20261227T201000Z`.
 - All prior quarantines (03:15Z, 08:15Z, 095849Z, 165910Z, 18:30Z, 220000Z, 001000Z, 042000Z, 065059Z, 090000Z, 100500Z, 110000Z) remain isolated under `handoff_archive/`; none is latest.
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-28T14:35:47Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-28T14:36:29Z
 
 **STATE SNAPSHOT / QUARANTINE (binding):** Root latest is `session_20261227T201000Z`/110-21 (item 70 / PREP-advance-89, green; real `prep_advance88_chain_link_and_gate_baseline_ratchet` function+assignment, audit 20/20, trigger `FORWARD_LOOK2_PREP_ADVANCE89_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108` fired). No non-green root session remains on disk; root latest = 201000Z green. All quarantined stale sessions (06xxxxZ, 10xxxxZ, 11xxxxZ, 042000Z skeleton, 130000Z copy-forward, `the 133811Z copy-forward attempt`, quarantined 2026-12-28T14:16:53Z — NOT item 71, its audit/prereg/backfill are 201000Z hashes — and all prior attempts) are isolated under `handoff_archive/` and must NOT be resumed, promoted, or copy-forwarded. Note: the genuine `session_20261227T201000Z` directory carries legacy `110000Z` filename suffixes but its content/session_id is 201000Z (110 checks, prep_advance88 true, no prep_advance89); it is NOT the `110000Z copy-forward attempt` (111 checks, prep_advance88+prep_advance89).
 
