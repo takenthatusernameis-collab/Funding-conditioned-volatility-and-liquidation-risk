@@ -1071,14 +1071,18 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
 # lands evidenced downloads or a new source-backed deliverable. The
 # announcing refresh (effective UTC <= expiry) and marker-less legacy
 # handoffs keep the previous exemption, so this cannot deadlock them.
-# CURRENT GENUINE BASELINE 2026-12-27T201000Z/110-21 (item 70 /
-# PREP-advance-89, session_20261227T201000Z): driver-kind item 70 landed
-# (driver 109 -> 110, staging 21/21), all_checks_match=true, audit 20/20,
-# prereg binds 85-88, trigger fired, deliverable
-# prep_advance88_chain_link_and_gate_baseline_ratchet. Item 71 /
-# PREP-advance-90 is NOT LANDED and must add a genuinely new
-# prep_advance89 implementation and full fresh chain rebuild, ratcheting to
-# 111-21 only in a new genuine session_<UTC>.
+# CURRENT GENUINE BASELINE 2026-12-28T133811Z/111-21 (item 71 /
+# PREP-advance-90, session_20261228T133811Z): driver-kind item 71 landed
+# (driver 110 -> 111, staging 21/21), all_checks_match=true, audit 20/20,
+# prereg binds 85-89, trigger fired, deliverable
+# prep_advance89_chain_link_and_gate_baseline_ratchet. Item 72 /
+# PREP-advance-91 is NOT LANDED and must add a genuinely new
+# prep_advance90 implementation and full fresh chain rebuild, ratcheting to
+# 111 only in a new genuine session_<UTC>.
+# Anti-churn baseline (session below which anti-churn does not apply) stays
+# at 201000Z/110-21: sessions after it (incl. 133811Z) are subject to
+# anti-churn; prep_advance89 is in VOL_FWD_BASELINE_DRIVER_CHECKS so it is
+# baseline, not a new check, for post-baseline sessions.
 #
 # QUARANTINED NON-GREEN ATTEMPTS (never baselines, templates, or
 # copy-forward sources): session_20261227T220000Z/111-21 and
@@ -1562,11 +1566,9 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # prep_advance88_chain_link_and_gate_baseline_ratchet. Baseline 201000Z/110-21.
     "prep_advance87_chain_link_and_gate_baseline_ratchet",
     "prep_advance88_chain_link_and_gate_baseline_ratchet",
-    # NOT LANDED: item 71 / PREP-advance-90
-    # (prep_advance89_chain_link_and_gate_baseline_ratchet) is NOT in this
-    # baseline set. It must be added by a real item-71 build in a fresh
-    # session_<UTC>/ from session_20261227T201000Z/110-21. The false claim
-    # that it landed at session_20261228T110000Z was reverted: that session
+    # Item 71 / PREP-advance-90: ratcheted in session_20261228T133811Z/111-21.
+    # Its deliverable is prep_advance89_chain_link_and_gate_baseline_ratchet.
+    "prep_advance89_chain_link_and_gate_baseline_ratchet",
     # was quarantined as non-green (copy-forward/self-test, all_checks_match
     # false, mode SELF_TEST_NO_OUTCOMES) at
     # handoff_archive/session_20261228T11xxxxZ_non_green_stale_latest_session_quarantined_20261228T104212Z/.
