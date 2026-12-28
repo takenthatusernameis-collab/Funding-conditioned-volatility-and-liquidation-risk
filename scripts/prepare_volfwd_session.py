@@ -1027,6 +1027,9 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
             "check in the copied script); the plain route leaves the "
             "audit trigger prose manual")
     manual_todos += [
+        f"after the final PREP prereg, set EXPECTED_CHAIN[{adv_key!r}] to the "
+        f"NEW prereg sha256 -- the helper's copied audit placeholder is the "
+        f"template prereg sha {template_sha}; then rerun the audit/trigger",
         "rewrite AGENT_HANDOFF.md LAST, then pass "
         "scripts/check_handoff_heavywork_gate.py",
     ]
