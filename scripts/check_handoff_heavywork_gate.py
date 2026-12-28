@@ -1058,6 +1058,12 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     "session_20261228T065059Z",
     "session_20261228T100500Z",
     "session_20261228T110000Z",
+    # 2026-12-28T133811Z: quarantined copy-forward (its prereg sha,
+    # audit generated_utc and backfill started_utc are the 201000Z
+    # artifacts, not this session). Commit 197f84822 falsely promoted it
+    # to a genuine 111-21 baseline; that promotion is reverted. It is NOT
+    # item 71 and must never be latest or a template.
+    "session_20261228T133811Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
@@ -1071,18 +1077,14 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
 # lands evidenced downloads or a new source-backed deliverable. The
 # announcing refresh (effective UTC <= expiry) and marker-less legacy
 # handoffs keep the previous exemption, so this cannot deadlock them.
-# CURRENT GENUINE BASELINE 2026-12-28T133811Z/111-21 (item 71 /
-# PREP-advance-90, session_20261228T133811Z): driver-kind item 71 landed
-# (driver 110 -> 111, staging 21/21), all_checks_match=true, audit 20/20,
-# prereg binds 85-89, trigger fired, deliverable
-# prep_advance89_chain_link_and_gate_baseline_ratchet. Item 72 /
-# PREP-advance-91 is NOT LANDED and must add a genuinely new
-# prep_advance90 implementation and full fresh chain rebuild, ratcheting to
-# 111 only in a new genuine session_<UTC>.
-# Anti-churn baseline (session below which anti-churn does not apply) stays
-# at 201000Z/110-21: sessions after it (incl. 133811Z) are subject to
-# anti-churn; prep_advance89 is in VOL_FWD_BASELINE_DRIVER_CHECKS so it is
-# baseline, not a new check, for post-baseline sessions.
+# CURRENT GENUINE BASELINE 2026-12-27T201000Z/110-21 (item 70 /
+# PREP-advance-89, session_20261227T201000Z): driver-kind item 70 landed
+# (driver 109 -> 110, staging 21/21), all_checks_match=true, audit 20/20,
+# prereg binds 85-88, trigger fired, deliverable
+# prep_advance88_chain_link_and_gate_baseline_ratchet. Item 71 /
+# PREP-advance-90 is NOT LANDED and must add a genuinely new
+# prep_advance89 implementation and full fresh chain rebuild, ratcheting to
+# 111-21 only in a new genuine session_<UTC>.
 #
 # QUARANTINED NON-GREEN ATTEMPTS (never baselines, templates, or
 # copy-forward sources): session_20261227T220000Z/111-21 and
@@ -1094,6 +1096,12 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
 # session id in VOL_FWD_QUARANTINED_SESSION_IDS with PREP_SESSION_QUARANTINED.
 # Do NOT restore 220000Z/111-21; the next ratchet target is a new genuine
 # session_<UTC>/111-21 with prep_advance89.
+# Separately, commit 197f84822 falsely promoted the quarantined
+# session_20261228T133811Z copy-forward to a genuine 111-21 baseline and
+# added prep_advance89 to VOL_FWD_BASELINE_DRIVER_CHECKS. That promotion is
+# reverted here: the genuine baseline remains 201000Z/110-21, item 71 is
+# NOT LANDED, and 133811Z is quarantined (see above). Any gate/test that
+# asserts 133811Z/111-21 is genuine is stale and must be corrected.
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_RE = re.compile(
     r"VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_(\d{8}T\d{6}Z)"
 )
@@ -1566,9 +1574,11 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # prep_advance88_chain_link_and_gate_baseline_ratchet. Baseline 201000Z/110-21.
     "prep_advance87_chain_link_and_gate_baseline_ratchet",
     "prep_advance88_chain_link_and_gate_baseline_ratchet",
-    # Item 71 / PREP-advance-90: ratcheted in session_20261228T133811Z/111-21.
-    # Its deliverable is prep_advance89_chain_link_and_gate_baseline_ratchet.
-    "prep_advance89_chain_link_and_gate_baseline_ratchet",
+    # NOT LANDED: item 71 / PREP-advance-90
+    # (prep_advance89_chain_link_and_gate_baseline_ratchet) is NOT in this
+    # baseline set. It must be added by a real item-71 build in a fresh
+    # session_<UTC>/ from session_20261227T201000Z/110-21. The false claim
+    # that it landed at session_20261228T110000Z was reverted: that session
     # was quarantined as non-green (copy-forward/self-test, all_checks_match
     # false, mode SELF_TEST_NO_OUTCOMES) at
     # handoff_archive/session_20261228T11xxxxZ_non_green_stale_latest_session_quarantined_20261228T104212Z/.
