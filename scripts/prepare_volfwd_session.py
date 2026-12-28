@@ -133,6 +133,51 @@ def _now_stamp() -> str:
     return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
 
+def _resolve_template_prereg(src: Path, tstamp: str) -> Path:
+    """Resolve the template prereg, tolerating legacy filename suffixes.
+
+    Genuine sessions have historically carried a filename suffix that is not
+    the session stamp (e.g. session_20261227T201000Z holds
+    fclr_volfwd_prereg_20261228T110000Z.json). Content/session_id wins, so
+    prefer the session-stamped name, then fall back to the unique prereg in
+    the template directory. Ambiguity fails closed.
+    """
+    exact = src / f"fclr_volfwd_prereg_{tstamp}.json"
+    if exact.is_file():
+        return exact
+    hits = sorted(src.glob("fclr_volfwd_prereg_*.json"))
+    if len(hits) == 1:
+        return hits[0]
+    if not hits:
+        raise Refusal(f"template prereg missing: {exact} "
+                      f"(and no unique fclr_volfwd_prereg_*.json in {src})")
+    raise Refusal(f"template prereg ambiguous in {src}: "
+                  f"{[p.name for p in hits]}")
+
+
+def _has_template_prereg(src: Path, tstamp: str) -> bool:
+    try:
+        _resolve_template_prereg(src, tstamp)
+        return True
+    except Refusal:
+        return False
+
+
+def _new_script_name(name: str, utc: str) -> str:
+    """Rename a stage script to the new stamp, replacing its trailing stamp.
+
+    Handles both session-stamped and legacy-stamped filenames (e.g.
+    fclr_volfwd_backfill_20261228T110000Z.py -> ..._<utc>.py).
+    """
+    if not name.endswith(".py"):
+        return name
+    stem = name[:-3]
+    m = re.search(r"_\d{8}T\d{6}Z$", stem)
+    if m:
+        return stem[:m.start()] + "_" + utc + ".py"
+    return stem + "_" + utc + ".py"
+
+
 def latest_template_session(rs: Path) -> str:
     """Newest session_<UTC> dir holding a look-2 prereg (the copy template)."""
     best = None
@@ -140,7 +185,7 @@ def latest_template_session(rs: Path) -> str:
         m = _SESSION_RE.match(d.name)
         if not m or not d.is_dir():
             continue
-        if (d / f"fclr_volfwd_prereg_{m.group(1)}.json").is_file():
+        if _has_template_prereg(d, m.group(1)):
             best = d.name
     if best is None:
         raise Refusal(f"no completed PREP session with a prereg under {rs}")
@@ -889,7 +934,7 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
     # Pinned bindings are repo-relative historical facts; always verify
     # them against the real research_state, whatever dest_root is used.
     verify_pinned_look3(RS)
-    template_prereg = src / f"fclr_volfwd_prereg_{tstamp}.json"
+    template_prereg = _resolve_template_prereg(src, tstamp)
     if not template_prereg.is_file():
         raise Refusal(f"template prereg missing: {template_prereg}")
     template_sha = sha256_file(template_prereg)
@@ -997,7 +1042,7 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
         "deliverable_check": deliverable_check,
         "downloads_route": bool(downloads),
         "downloads_description": downloads_description,
-        "files": sorted(f"{p.name.replace(tstamp, utc)}"
+        "files": sorted(_new_script_name(p.name, utc)
                         for p in scripts.values()),
         "dry_run": dry_run,
         "manual_todos": manual_todos,
@@ -1007,8 +1052,8 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
     dest.mkdir(parents=False)
     try:
         for path in scripts.values():
-            new_name = path.name.replace(tstamp, utc)
-            if new_name == path.name or new_name.count(utc) != 1:
+            new_name = _new_script_name(path.name, utc)
+            if new_name == path.name:
                 raise Refusal(f"cannot rename {path.name} to the new stamp")
             body = adapted.get(path.name)
             if body is None:

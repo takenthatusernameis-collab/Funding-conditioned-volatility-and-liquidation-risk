@@ -130,6 +130,48 @@ def test_driver_and_audit_mechanical_edits(tmp_path: Path) -> None:
     assert "PREP-advance-69)" in audit  # md header generation bumped
 
 
+def test_legacy_filename_suffix_template(tmp_path: Path) -> None:
+    # Bottleneck lock (2026-12-28T16:34Z): the genuine 201000Z baseline
+    # carries legacy 110000Z filename suffixes (preren and stage scripts are
+    # not named with the session stamp). The helper must still resolve the
+    # unique preren and rename the scripts to the new stamp, instead of
+    # refusing with "template prereg missing" / "cannot rename".
+    rs = tmp_path / "research_state"
+    src = REPO / "research_state" / TEMPLATE
+    dst = rs / TEMPLATE
+    dst.mkdir(parents=True)
+    legacy = "20261224T090000Z"
+    for prefix in SCRIPT_PREFIXES:
+        hits = sorted(src.glob(f"{prefix}*.py"))
+        assert len(hits) == 1, prefix
+        old = hits[0].name
+        new = old.replace(TSTAMP, legacy)
+        assert new != old
+        shutil.copyfile(hits[0], dst / new)
+    shutil.copyfile(src / f"fclr_volfwd_prereg_{TSTAMP}.json",
+                    dst / f"fclr_volfwd_prereg_{legacy}.json")
+    assert not (dst / f"fclr_volfwd_prereg_{TSTAMP}.json").exists()
+
+    plan = prepare(utc=NEW_UTC, template=TEMPLATE, dest_root=rs,
+                  dry_run=False, deliverable_kind="driver",
+                  deliverable_check=DRIVER_CHECK,
+                  deliverable_description=DESC)
+    assert plan["template_session"] == TEMPLATE
+    assert plan["template_prereg_sha256"] == TEMPLATE_PREREG_SHA
+    assert plan["advance_key"] == "prior_prep_advance_68_prereg_sha256"
+    dest = rs / f"session_{NEW_UTC}"
+    names = sorted(p.name for p in dest.iterdir())
+    assert len(names) == 8
+    assert all(NEW_UTC in n for n in names)
+    assert not list(dest.glob("*.json")) and not list(dest.glob("*.md"))
+    for path in dest.glob("*.py"):
+        compile(path.read_text(), path.name, "exec")
+    audit = _read(dest, "fclr_volfwd_evidence_audit_")
+    assert DRIVER_CHECK in audit
+    driver = _read(dest, "fclr_volfwd_execute_driver_")
+    assert DRIVER_CHECK not in driver  # helper invents no implementation
+
+
 def test_refusals_write_nothing(tmp_path: Path) -> None:
     rs = _stage_template(tmp_path)
     dest = rs / f"session_{NEW_UTC}"
