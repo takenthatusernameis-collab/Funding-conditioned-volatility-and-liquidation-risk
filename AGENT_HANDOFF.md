@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-28T21:07:42Z; REFRESH_UTC 20261228T210742Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-28T21:09:26Z; REFRESH_UTC 20261228T210926Z)
 
 ## NEXT AGENT — READ THIS FIRST (2026-12-28T17:37:37Z)
 
@@ -36,7 +36,10 @@
 - **No active bottleneck remains beyond unlanded item 71**; the 197f84822 false 111-21 baseline is reverted and 133811Z is gate-rejecting. Root churn 499/500 is a headroom risk, not a blocker.
 - Item 68 / PREP-advance-87: historical COMPLETE/GREEN. Item 69 / PREP-advance-88: COMPLETE/GREEN at 052000Z/109-21. Item 70 / PREP-advance-89: COMPLETE/GREEN at 201000Z/110-21. Item 71 / PREP-advance-90: NOT LANDED and mandatory.
 
-## BOTTLENECK REMOVAL LOG (current, 2026-12-28T21:07:42Z)
+## BOTTLENECK REMOVAL LOG (current, 2026-12-28T21:09:26Z)
+
+- 2026-12-28T21:09:26Z — handoff refresh / timestamp advance: re-verified heavywork gate PASS (`failures: []`, `handoff_stale: false`, `heavy_session=session_20261227T201000Z`, root 499/500, reason OK), campaign gate 19/19 PASS (A0 Half-2 ironflow_bulk CLOSED untouched, all 18 Half-1 volatility checks PASS), full suite 1643 passed / 1 skipped / 72 subtests PASS. All bottlenecks remain CLEARED (stale-latest, committed false 111-21 baseline 197f84822 reverted, env deps installed incl. pyarrow 27.0.0, helper template-resolution patched, helper manual_todos audit-89 correction emitted). Root churn 499/500 headroom risk only; no non-green root session on disk; all quarantined attempts isolated under `handoff_archive/`. Item 71 / PREP-advance-90 remains NOT LANDED and mandatory heavy work — sole active work, sole acceptable exit. This refresh is NOT an exit and does not land item 71. Initial task message timestamp refreshed to 2026-12-28T21:09:26Z.
+
 
 - 2026-12-28T21:07:42Z — bottleneck cleared / env re-verified: `pyarrow` was missing again in this session (`scripts/fclr_campaign_gate.py` A0 `pyarrow unavailable: No module named 'pyarrow'`); reinstalled via `pip install -r requirements.txt` (numpy 2.6.0 / pandas 3.1.2 / scipy 1.18.1 / pyarrow 27.0.0 / pytest 9.2.0). Campaign gate re-verified 19/19 (A0 Half-2 ironflow_bulk CLOSED untouched, all 18 Half-1 volatility checks PASS). Heavywork gate PASS (`failures: []`, `handoff_stale: false`, `heavy_session=session_20261227T201000Z`, root 499/500, reason OK). Installing deps clears a gate bottleneck but is NOT progress toward item 71.
 
