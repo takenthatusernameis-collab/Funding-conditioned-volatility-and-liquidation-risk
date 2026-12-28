@@ -1042,7 +1042,7 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # and membership are moved/ratcheted to 081200Z/89-21 in this refresh, so
 # item 50 cannot copy-forward the item-49 set; the 071000Z/88-21 set lacks
 # this check and therefore fails copy-forward by design.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261228T110000Z"
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261227T201000Z"
 # Quarantined non-green PREP session ids. These are never latest and cannot
 # supply a new deliverable, even if their JSONs are regenerated with true
 # values or their driver .py files are copied under a new id.
@@ -1054,6 +1054,10 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     "session_20261227T183000Z",
     "session_20261227T220000Z",
     "session_20261228T001000Z",
+    "session_20261228T042000Z",
+    "session_20261228T065059Z",
+    "session_20261228T100500Z",
+    "session_20261228T110000Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
@@ -1552,18 +1556,20 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     "prep_advance84_chain_link_and_gate_baseline_ratchet",
     "prep_advance85_chain_link_and_gate_baseline_ratchet",
     "prep_advance86_chain_link_and_gate_baseline_ratchet",
-    # Ratcheted 2026-12-28 (PREP-advance-90 / item 71,
-    # session_20261228T110000Z): driver-kind item 71 landed (driver 110 -> 111,
-    # staging 21/21), all_checks_match=true, audit 20/20, prereg binds 85-88
-    # with 88 = 0bc54be2, audit EXPECTED_CHAIN self-explicit for advance-89,
-    # trigger fired with new_deliverable_checks_passed=true. Its deliverable is
-    # prep_advance89_chain_link_and_gate_baseline_ratchet. The baseline session
-    # and membership are moved/ratcheted to 110000Z/111-21 here, so item 72
-    # (prep_advance90) cannot copy-forward the item-71 set; the 201000Z/110-21
-    # set lacks this check and therefore fails copy-forward by design.
+    # Ratcheted 2026-12-27 (PREP-advance-89 / item 70,
+    # session_20261227T201000Z): driver-kind item 70 landed (driver 110-21,
+    # all_checks_match=true, audit 20/20). Its deliverable is
+    # prep_advance88_chain_link_and_gate_baseline_ratchet. Baseline 201000Z/110-21.
     "prep_advance87_chain_link_and_gate_baseline_ratchet",
     "prep_advance88_chain_link_and_gate_baseline_ratchet",
-    "prep_advance89_chain_link_and_gate_baseline_ratchet",
+    # NOT LANDED: item 71 / PREP-advance-90
+    # (prep_advance89_chain_link_and_gate_baseline_ratchet) is NOT in this
+    # baseline set. It must be added by a real item-71 build in a fresh
+    # session_<UTC>/ from session_20261227T201000Z/110-21. The false claim
+    # that it landed at session_20261228T110000Z was reverted: that session
+    # was quarantined as non-green (copy-forward/self-test, all_checks_match
+    # false, mode SELF_TEST_NO_OUTCOMES) at
+    # handoff_archive/session_20261228T11xxxxZ_non_green_stale_latest_session_quarantined_20261228T104212Z/.
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
