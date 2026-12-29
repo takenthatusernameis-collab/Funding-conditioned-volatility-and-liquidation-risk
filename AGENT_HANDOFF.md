@@ -1,12 +1,12 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T19:36:25Z; REFRESH_UTC 20261229T193625Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T20:09:38Z; REFRESH_UTC 20261229T200938Z)
 
 ## NEXT AGENT — READ THIS FIRST
 
 **Repository-name priority (binding):** From `Funding-conditioned-volatility-and-liquidation-risk`, Half 1 / funding-conditioned volatility is rank-0 and the ONLY executable heavy work. Half 2 / liquidation-risk is terminal CLOSED on the frozen panel (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10) — do NOT reopen, compute, verify, or touch it. All effort below is volatility-track.
 
-**Current verified state (corrected 2026-12-29T19:09:38Z):**
+**Current verified state (corrected 2026-12-29T20:09:38Z):**
 - Genuine baseline = `session_20261229T161500Z`/112-21 = item 72 / PREP-advance-91: execute-driver 112/112 `all_checks_match=true` incl. real `prep_advance90_chain_link_and_gate_baseline_ratchet` (driver line 5485 `checks["prep_advance90_chain_link_and_gate_baseline_ratchet"] = _chain_ok`, computed from prereg + audit + gate baseline, not hardcoded); staging 24/24; trigger fired (`trigger_fired=true`, verdict `PREP_ADVANCE91_COMPLETE_NO_OUTCOME_COMPUTED`); gate baseline ratcheted 111→112; `prep_advance90` in `VOL_FWD_BASELINE_DRIVER_CHECKS`; prereg binds `prior_prep_advance_89_prereg_sha256` = `b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813`; audit `EXPECTED_CHAIN` advance-90 == current prereg sha. Item 72 IS LANDED.
-- **Item 73 / PREP-advance-92 is NOT LANDED.** There is NO genuine `prep_advance91_chain_link_and_gate_baseline_ratchet` or 113-check driver anywhere in `research_state/` (verified 2026-12-29T19:09:38Z). Do not claim item 73 complete.
+- **Item 73 / PREP-advance-92 is NOT LANDED.** There is NO genuine `prep_advance91_chain_link_and_gate_baseline_ratchet` or 113-check driver anywhere in `research_state/` (verified 2026-12-29T20:09:38Z). Do not claim item 73 complete.
 - Item 74 / PREP-advance-93 is consequently also not landed and is NOT the next task.
 - Quarantined (never latest/template/baseline/copy-forward): `070948Z`, `081000Z`, `130807Z`, `150000Z`, plus older attempts under `handoff_archive/`. Root latest genuine = `session_20261229T161500Z`/112-21.
 - Gates: heavywork gate PASS (`heavy_session=session_20261229T161500Z`, root 499/500, reason OK); campaign gate 19/19 PASS; full suite green (1643 passed / 1 skipped incl. helper 47/47 and tracka 8/8). Env deps installed (pyarrow added; was missing). Root churn 499/500 headroom only.
@@ -14,13 +14,13 @@
 
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T19:36:25Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T20:09:38Z
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261229T191537Z**
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261229T200938Z**
 
 **CORRECTION NOTE (binding):** Item 72 / PREP-advance-91 is COMPLETE/GREEN at `session_20261229T161500Z`/112-21 (verified 2026-12-29T16:15:00Z; genuine driver JSON/MD restored; `prep_advance90_chain_link_and_gate_baseline_ratchet` is a real computed check, not a constant/JSON-only fake). Item 73 / PREP-advance-92 is NOT LANDED. The quarantined `070948Z`, `081000Z`, `130807Z`, and `150000Z` attempts are NOT templates, baselines, or copy-forward sources. Do not resume, promote, or copy-forward any quarantined session.
 
-**REFRESH VERIFICATION — 2026-12-29T19:36:00Z (this session):**
+**REFRESH VERIFICATION — 2026-12-29T20:09:00Z (this session):**
 - Repo-name priority reaffirmed: Half 1 funding-conditioned volatility rank-0/ACTIVE, only executable heavy work; Half 2 liquidation-risk terminal CLOSED, untouched (FCLR-LIQ-RISK-PROGRAM-CLOSURE-01, 2026-12-10).
 - Genuine baseline re-verified from artifacts: `session_20261229T161500Z`/112-21, execute-driver 112/112 `all_checks_match=true`, max `prep_advance90`, staging 24/24, trigger fired (`trigger_fired=true`), gate baseline ratcheted 111→112; prereg binds advance-89 `b248b748...`; no `prep_advance91`/`prep_advance92` anywhere in `research_state/`; item 73 / PREP-advance-92 NOT LANDED.
 - Heavywork gate PASS (failures: [], root_count 499/500); campaign gate 19/19 PASS.
