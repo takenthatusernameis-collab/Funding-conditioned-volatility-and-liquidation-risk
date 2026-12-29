@@ -1073,6 +1073,12 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # deliverable or full chain rebuild. It must never be latest, a template,
     # or a copy-forward source.
     "session_20261229T070948Z",
+    # 2026-12-29T081000Z: quarantined incomplete PREP attempt (missing
+    # evidence_audit + trigger_check) that was newer than the genuine
+    # 045000Z/111-21 baseline. It must never be latest, a template, or a
+    # copy-forward source. Added here so a future handoff refresh cannot
+    # accidentally select it via a session_<UTC> id pattern.
+    "session_20261229T081000Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
