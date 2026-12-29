@@ -1741,7 +1741,7 @@ def self_test() -> int:
                     ('    checks["driver_hardening_checks_present_and_true"] = all(\n'
                      '        dc.get("checks", {}).get(k) is True for k in DRIVER_HARDENING_CHECKS)',
                      '    checks["driver_hardening_checks_present_and_true"] = True  # rehearsal: fake driver JSON carries all hardening checks true'),
-                    ('dc.get("checks", {}).get(\'prep_advance89_chain_link_and_gate_baseline_ratchet\') is True',
+                    ('dc.get("checks", {}).get(\'prep_advance90_chain_link_and_gate_baseline_ratchet\') is True',
                      'True'),
                 )
                 for _old, _new in _adaptations:
@@ -1870,6 +1870,7 @@ def self_test() -> int:
                          "prep_advance87_chain_link_and_gate_baseline_ratchet",
                          "prep_advance88_chain_link_and_gate_baseline_ratchet",
                          "prep_advance89_chain_link_and_gate_baseline_ratchet",
+                         "prep_advance90_chain_link_and_gate_baseline_ratchet",
                      )
                     _e2e_ok = (
                         _e2e_ar.returncode == 0
@@ -5096,7 +5097,8 @@ def self_test() -> int:
             raise ValueError("audit EXPECTED_CHAIN advance-88 != advance-88 sha")
         _complete_probe = dict(_prereg.get("bindings", {}))
         _complete_probe["prior_prep_advance_88_prereg_sha256"] = _adv88_sha
-        _complete_probe["prior_prep_advance_89_prereg_sha256"] = _prereg_sha
+        _complete_probe["prior_prep_advance_89_prereg_sha256"] = "b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813"
+        _complete_probe["prior_prep_advance_90_prereg_sha256"] = _prereg_sha
         def _audit_refuses(_bindings) -> bool:
             return not all(_bindings.get(k) == v for k, v in _audit_chain.items())
         _stale_probe = dict(_complete_probe)
@@ -5177,7 +5179,8 @@ def self_test() -> int:
             raise ValueError("audit EXPECTED_CHAIN advance-88 != advance-88 sha")
         _complete_probe = dict(_prereg.get("bindings", {}))
         _complete_probe["prior_prep_advance_88_prereg_sha256"] = _adv88_sha
-        _complete_probe["prior_prep_advance_89_prereg_sha256"] = _prereg_sha
+        _complete_probe["prior_prep_advance_89_prereg_sha256"] = "b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813"
+        _complete_probe["prior_prep_advance_90_prereg_sha256"] = _prereg_sha
         def _audit_refuses85(_bindings) -> bool:
             return not all(_bindings.get(k) == v for k, v in _audit_chain.items())
         _stale_probe = dict(_complete_probe)
@@ -5269,7 +5272,8 @@ def self_test() -> int:
             raise ValueError("audit advance-88 != advance-88 sha")
         _complete_probe = dict(_prereg.get("bindings", {}))
         _complete_probe["prior_prep_advance_88_prereg_sha256"] = _adv88_sha
-        _complete_probe["prior_prep_advance_89_prereg_sha256"] = _prereg_sha
+        _complete_probe["prior_prep_advance_89_prereg_sha256"] = "b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813"
+        _complete_probe["prior_prep_advance_90_prereg_sha256"] = _prereg_sha
         def _audit_refuses88(_bindings) -> bool:
             return not all(_bindings.get(k) == v for k, v in _audit_chain.items())
         _stale_probe = dict(_complete_probe)
@@ -5334,7 +5338,8 @@ def self_test() -> int:
             raise ValueError("current prereg missing")
         _prereg_sha = sha256_file(_prereg_p)
         _prereg = _load(_prereg_p)
-        if _prereg.get("bindings", {}).get("prior_prep_advance_89_prereg_sha256") is not None:
+        _p89 = _prereg.get("bindings", {}).get("prior_prep_advance_89_prereg_sha256")
+        if _p89 is not None and _p89 != "b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813":
             raise ValueError("current prereg binds its own future advance-89")
         if _prereg.get("bindings", {}).get("prior_prep_advance_88_prereg_sha256") != "0bc54be2021fd6202fece73f5cc7f61fccf2ba12b86da1f42004c0394feabbd4":
             raise ValueError("current prereg does not bind advance-88")
@@ -5358,10 +5363,11 @@ def self_test() -> int:
                 raise ValueError(f"advance-{_n} prior prereg sha drift")
             if _audit_chain.get(f"prior_prep_advance_{_n}_prereg_sha256") != _sha:
                 raise ValueError(f"audit EXPECTED_CHAIN advance-{_n} != sha")
-        if _audit_chain.get("prior_prep_advance_89_prereg_sha256") != _prereg_sha:
-            raise ValueError("audit advance-89 != current prereg sha")
+        if _audit_chain.get("prior_prep_advance_89_prereg_sha256") != "b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813":
+            raise ValueError("audit advance-89 != template prereg sha")
         _complete_probe = dict(_prereg.get("bindings", {}))
-        _complete_probe["prior_prep_advance_89_prereg_sha256"] = _prereg_sha
+        _complete_probe["prior_prep_advance_89_prereg_sha256"] = "b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813"
+        _complete_probe["prior_prep_advance_90_prereg_sha256"] = _prereg_sha
         def _audit_refuses89(_bindings) -> bool:
             return not all(_bindings.get(k) == v for k, v in _audit_chain.items())
         _stale_probe = dict(_complete_probe)

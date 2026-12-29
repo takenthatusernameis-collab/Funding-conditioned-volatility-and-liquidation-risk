@@ -138,7 +138,7 @@ EXPECTED_CHAIN = {
     "prior_prep_advance_87_prereg_sha256": "084e4b419fbc286bee1dda18819cfa1de1e9385e3104c37c75fd6c15db2e5bba",
     "prior_prep_advance_88_prereg_sha256": "0bc54be2021fd6202fece73f5cc7f61fccf2ba12b86da1f42004c0394feabbd4",
     "prior_prep_advance_89_prereg_sha256": "b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813",
-    "prior_prep_advance_90_prereg_sha256": "b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813",
+    "prior_prep_advance_90_prereg_sha256": "94a0ec701adfb6d6204e94f9e33ffc91ccac6d044a733ef9e539fb5c184ebe4f",
     "prior_session_prereg_sha256": "b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813",
     "prior_session_id": "session_20261229T045000Z",
 }

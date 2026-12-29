@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T16:06:52Z; REFRESH_UTC 20261229T160652Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T16:55:00Z; REFRESH_UTC 20261229T165500Z)
 
 ## NEXT AGENT — READ THIS FIRST
 
@@ -68,3 +68,7 @@ Each item adds exactly one source-backed `prep_advanceN_chain_link_and_gate_base
 **NEXT ACTION (one line):** LAND item 72 / PREP-advance-91 GREEN: `python3 scripts/prepare_volfwd_session.py --utc <UTC> --template-session session_20261229T045000Z --deliverable-check prep_advance90_chain_link_and_gate_baseline_ratchet --deliverable-description "<honest description>"` (do NOT pass `--deliverable-kind`); then land the check, rebuild the full coherent chain fresh under the new session id (backfill manifest → frontier recompute → premium check → prereg → staging → evidence audit + `evidence_audit_` alias → trigger, all with new session timestamps, no 045000Z JSON copied forward), correct the audit EXPECTED_CHAIN to the NEW prereg sha via the helper, ratchet 111→112 incl. `VOL_FWD_BASELINE_DRIVER_CHECKS`, update/rename tests, run heavywork gate + campaign gate + full suite green, rewrite this handoff LAST. Confirm 045000Z is 111/111 true and that `070948Z`/`081000Z`/`130807Z`/`150000Z` remain quarantined and are not used as templates/baselines; the heavywork gate must PASS on genuine 045000Z/111-21 after the fix. Do not touch Half 2 liquidation-risk. If blocked, escalate with evidence and a named blocker; never exit idle.
 
 (End of file)
+
+## REFRESH 2026-12-29T16:55:00Z — ITEM 72 LANDED
+
+Latest genuine session: session_20261229T161500Z (item 72 / PREP-advance-91 landed GREEN: driver 112/112 all_checks_match=true incl. prep_advance90_chain_link_and_gate_baseline_ratchet; staging 21/21; audit matched; trigger fired; gate baseline ratcheted 111->112). Next task: item 73 / PREP-advance-92 LAND GREEN at a fresh session_<UTC> rebuilt from session_20261229T161500Z/112-21.
