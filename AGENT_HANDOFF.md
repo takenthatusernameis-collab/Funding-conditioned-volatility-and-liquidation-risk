@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T19:09:38Z; REFRESH_UTC 20261229T190938Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T19:15:37Z; REFRESH_UTC 20261229T191537Z)
 
 ## NEXT AGENT — READ THIS FIRST
 
@@ -14,18 +14,18 @@
 
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T19:09:38Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T19:15:37Z
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261229T190938Z**
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261229T191537Z**
 
 **CORRECTION NOTE (binding):** Item 72 / PREP-advance-91 is COMPLETE/GREEN at `session_20261229T161500Z`/112-21 (verified 2026-12-29T16:15:00Z; genuine driver JSON/MD restored; `prep_advance90_chain_link_and_gate_baseline_ratchet` is a real computed check, not a constant/JSON-only fake). Item 73 / PREP-advance-92 is NOT LANDED. The quarantined `070948Z`, `081000Z`, `130807Z`, and `150000Z` attempts are NOT templates, baselines, or copy-forward sources. Do not resume, promote, or copy-forward any quarantined session.
 
-**REFRESH VERIFICATION — 2026-12-29T19:09:38Z (this session):**
-- Repo-name priority reaffirmed: Half 1 funding-conditioned volatility rank-0/ACTIVE, only executable heavy work; Half 2 liquidation-risk terminal CLOSED, untouched.
-- Genuine baseline re-verified from artifacts: 161500Z execute-driver 112/112 `all_checks_match=true`, max `prep_advance90`, staging 24/24, trigger fired, gate baseline ratcheted 111→112; prereg binds advance-89 `b248b748...`; no `prep_advance91` anywhere; prereg sha `b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813`.
-- Heavywork gate PASS on genuine 161500Z/112-21; campaign gate 19/19 PASS.
-- Bottleneck status: NO blocked/inefficient genuine sessions remain. All non-green/prepare-only attempts quarantined. `pyarrow` dep installed; campaign gate 19/19. No quarantined session may be resumed/promoted/copy-forwarded; forbidden generators (`gen_session.py`, `gen_session_70.py`) may not be used.
-- Labeling note: some generated prereg/audit self-bindings carry a known off-by-one in the advance label; treat helper-computed bindings as authoritative and the item/advance labels below as the repo's campaign naming. Do not hardcode a binding key the helper did not produce.
+**REFRESH VERIFICATION — 2026-12-29T19:15:37Z (this session):**
+- Repo-name priority reaffirmed: Half 1 funding-conditioned volatility rank-0/ACTIVE, only executable heavy work; Half 2 liquidation-risk terminal CLOSED, untouched (FCLR-LIQ-RISK-PROGRAM-CLOSURE-01, 2026-12-10).
+- Genuine baseline re-verified from artifacts: `session_20261229T161500Z`/112-21, execute-driver 112/112 `all_checks_match=true`, max `prep_advance90`, staging 24/24, trigger fired (`trigger_fired=true`), gate baseline ratcheted 111→112; prereg binds advance-89 `b248b748...`; no `prep_advance91`/`prep_advance92` anywhere in `research_state/`; item 73 / PREP-advance-92 NOT LANDED.
+- Heavywork gate PASS (failures: [], root_count 499/500); campaign gate 19/19 PASS.
+- Bottleneck status: NO blocked/inefficient genuine sessions remain. All non-green/prepare-only attempts quarantined (`070948Z`, `081000Z`, `130807Z`, `150000Z`). `pyarrow` dep installed; campaign gate 19/19. No quarantined session may be resumed/promoted/copy-forwarded; forbidden generators (`gen_session.py`, `gen_session_70.py`) may not be used.
+- Root churn 499/500 headroom only; new artifacts go inside `research_state/session_<UTC>/`.
 
 **INFERRED INITIAL TASK (repo-name priority):**
 - Repo: `Funding-conditioned-volatility-and-liquidation-risk`. Half 1 = funding-conditioned volatility: rank-0, ACTIVE, only executable heavy work. Half 2 = liquidation-risk: terminal/CLOSED; do NOT touch.
