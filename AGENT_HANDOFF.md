@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T07:44:10Z; REFRESH_UTC 20261229T074410Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T08:44:23Z; REFRESH_UTC 20261229T084423Z)
 
 ## NEXT AGENT — READ THIS FIRST
 
@@ -8,9 +8,9 @@
 
 **One mandatory task:** LAND item 72 / PREP-advance-91 GREEN — fresh `session_<UTC>/` rebuilt from genuine `session_20261229T045000Z`/111-21; implement a real `prep_advance90_chain_link_and_gate_baseline_ratchet` (function + non-comment non-literal assignment in the driver .py); rebuild the full prep chain fresh bound to the new session id; correct the copied audit so `EXPECTED_CHAIN["prior_prep_advance_90_prereg_sha256"]` = the NEW prereg sha (helper placeholder = template sha); re-ratchet gate baseline 111→112 incl. `VOL_FWD_BASELINE_DRIVER_CHECKS` (add `prep_advance90` only after landing); update/rename tests; run both gates + full suite green; rewrite this handoff LAST.
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T07:44:10Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T08:44:23Z
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-91-ITEM-72-20261229T074410Z**
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-91-ITEM-72-20261229T084423Z**
 
 **CORRECTION NOTE (binding):** Item 71 / PREP-advance-90 is COMPLETE/GREEN at `session_20261229T045000Z`/111-21 (verified 2026-12-29T04:50:00Z). Item 72 / PREP-advance-91 is NOT LANDED. `070948Z` was quarantined at 07:44:10Z as a non-green item-72 attempt; it is not a template, baseline, or copy-forward source.
 
