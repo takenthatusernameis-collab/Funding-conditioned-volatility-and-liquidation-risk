@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T12:30:00Z; REFRESH_UTC 20261229T123000Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T12:40:00Z; REFRESH_UTC 20261229T124000Z)
 
 ## NEXT AGENT — READ THIS FIRST
 
@@ -8,11 +8,18 @@
 
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T12:30:00Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T12:40:00Z
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-91-ITEM-72-20261229T123000Z**
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-91-ITEM-72-20261229T124000Z**
 
 **CORRECTION NOTE (binding):** Item 71 / PREP-advance-90 is COMPLETE/GREEN at `session_20261229T045000Z`/111-21 (verified 2026-12-29T04:50:00Z; genuine driver JSON/MD restored from `65e0d9fea` at 04:54:22Z). Item 72 / PREP-advance-91 is NOT LANDED. The quarantined `070948Z` attempt and the quarantined incomplete `081000Z` attempt are NOT templates, baselines, or copy-forward sources.
+
+**REFRESH VERIFICATION — 2026-12-29T12:40:00Z (this session):**
+- Repo-name priority reaffirmed: Half 1 funding-conditioned volatility is rank-0/ACTIVE and the ONLY executable heavy work; Half 2 liquidation-risk is terminal CLOSED and untouched.
+- `session_20261229T045000Z`/111-21 confirmed genuine: execute-driver JSON `all_checks_match=true` (111 checks, incl. `prep_advance89_chain_link_and_gate_baseline_ratchet`), campaign `FCLR-VOL-FWD-02-20261212T091813Z`.
+- Gates re-verified: campaign gate 19/19 PASS; heavywork gate PASS (`heavy_session=session_20261229T045000Z`, root 499/500, reason OK); helper suite 47/47 PASS.
+- Item-72 helper dry-run verified: `--utc 20261229T124500Z --template-session session_20261229T045000Z --deliverable-check prep_advance90_chain_link_and_gate_baseline_ratchet` yields advance 91, template prereg sha `b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813`, and a manual-todo chain that requires landing the real check before the driver self-test. Helper refuses quarantined `070948Z` as a template.
+- Bottleneck status: NO blocked/inefficient sessions remain active; only the two quarantined attempts (`070948Z`, `081000Z`) exist off-path under `handoff_archive/` and may not be resumed, promoted, copy-forwarded, or used as templates/baselines. Root churn 499/500 is headroom only (new artifacts go inside `research_state/session_<UTC>/`).
 
 **INFERRED INITIAL TASK (repo-name priority):**
 - Repo: `Funding-conditioned-volatility-and-liquidation-risk`. Half 1 = funding-conditioned volatility: rank-0, ACTIVE, only executable heavy work. Half 2 = liquidation-risk: terminal/CLOSED; do NOT touch.
@@ -26,7 +33,7 @@ VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 - Non-green incomplete PREP session (`081000Z`): CLEARED — moved to `handoff_archive/081000Z_non_green_incomplete_prep_stale_latest_quarantined_20261229T085000Z/` with `NOTE.md`; missing `evidence_audit_<stamp>.json` and `trigger_check_<stamp>.json`; not green, not latest, not a template, baseline, or copy-forward source; added to `VOL_FWD_QUARANTINED_SESSION_IDS` so the gate cannot select it via a `session_<UTC>` id pattern.
 - Committed false 111-21 baseline (commit `197f84822` / `133811Z`): CLEARED — reverted; `133811Z` remains quarantined; baseline 111-21 (`prep_advance89` IS baseline after item 71 landed).
 - Missing env deps: CLEARED — `pip install -r requirements.txt` installed; campaign gate 19/19 PASS; full suite green (1643 passed / 1 skipped / 72 subtests, verified 2026-12-29T12:22Z).
-- Helper template-resolution + audit-self correction: CLEARED — `scripts/prepare_volfwd_session.py` patched (`_resolve_template_prereg`/`_has_template_prereg`/`_new_script_name` + audit-self correction); 19/19 helper tests PASS; item-71 dry-run verified.
+- Helper template-resolution + audit-self correction: CLEARED — `scripts/prepare_volfwd_session.py` patched (`_resolve_template_prereg`/`_has_template_prereg`/`_new_script_name` + audit-self correction); campaign gate 19/19 PASS and helper suite 47/47 PASS; item-71 dry-run verified.
 - Root churn 499/500: headroom risk only, not a blocker; new artifacts go inside `research_state/session_<UTC>/`.
 - No blocked/inefficient sessions remain on disk (070948Z and 081000Z both quarantined); no quarantined session may be resumed/promoted/copy-forwarded; no forbidden generator (`gen_session.py`, `gen_session_70.py`) may be used.
 - Handoff ratchet-number correction: CLEARED — the prior "111→121" / "112→122" were digit-transposition errors. Each item adds exactly one driver check, so item 72 is 111→112, item 73 is 112→113, and the 72-81 lock ends at 120→121. No item may claim a 10-check jump.
