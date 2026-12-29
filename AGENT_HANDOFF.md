@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T20:09:38Z; REFRESH_UTC 20261229T200938Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T20:13:56Z; REFRESH_UTC 20261229T201356Z)
 
 ## NEXT AGENT — READ THIS FIRST
 
@@ -14,16 +14,16 @@
 
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T20:09:38Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T20:13:56Z
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261229T200938Z**
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261229T200938Z** (durable id; unchanged since 2026-12-29T20:09:38Z refresh)
 
 **CORRECTION NOTE (binding):** Item 72 / PREP-advance-91 is COMPLETE/GREEN at `session_20261229T161500Z`/112-21 (verified 2026-12-29T16:15:00Z; genuine driver JSON/MD restored; `prep_advance90_chain_link_and_gate_baseline_ratchet` is a real computed check, not a constant/JSON-only fake). Item 73 / PREP-advance-92 is NOT LANDED. The quarantined `070948Z`, `081000Z`, `130807Z`, and `150000Z` attempts are NOT templates, baselines, or copy-forward sources. Do not resume, promote, or copy-forward any quarantined session.
 
-**REFRESH VERIFICATION — 2026-12-29T20:09:00Z (this session):**
+**REFRESH VERIFICATION — 2026-12-29T20:13:56Z (this session):**
 - Repo-name priority reaffirmed: Half 1 funding-conditioned volatility rank-0/ACTIVE, only executable heavy work; Half 2 liquidation-risk terminal CLOSED, untouched (FCLR-LIQ-RISK-PROGRAM-CLOSURE-01, 2026-12-10).
-- Genuine baseline re-verified from artifacts: `session_20261229T161500Z`/112-21, execute-driver 112/112 `all_checks_match=true`, max `prep_advance90`, staging 24/24, trigger fired (`trigger_fired=true`), gate baseline ratcheted 111→112; prereg binds advance-89 `b248b748...`; no `prep_advance91`/`prep_advance92` anywhere in `research_state/`; item 73 / PREP-advance-92 NOT LANDED.
-- Heavywork gate PASS (failures: [], root_count 499/500); campaign gate 19/19 PASS.
+- State unchanged since 2026-12-29T20:09:38Z refresh (working tree clean, nothing committed since). Genuine baseline re-verified from artifacts: `session_20261229T161500Z`/112-21, execute-driver 112/112 `all_checks_match=true`, max `prep_advance90`, staging 24/24, trigger fired (`trigger_fired=true`), gate baseline ratcheted 111→112; prereg binds advance-89 `b248b748...`; no `prep_advance91`/`prep_advance92` anywhere in genuine `research_state/` (only in quarantined/archive sessions which are forbidden sources); item 73 / PREP-advance-92 NOT LANDED.
+- Heavywork gate PASS (failures: [], root_count 499/500); campaign gate 19/19 PASS; full suite green (1643 passed / 1 skipped incl. helper 47/47 and tracka 8/8).
 - Bottleneck status: NO blocked/inefficient genuine sessions remain. All non-green/prepare-only attempts quarantined (`070948Z`, `081000Z`, `130807Z`, `150000Z`). `pyarrow` dep installed; campaign gate 19/19. No quarantined session may be resumed/promoted/copy-forwarded; forbidden generators (`gen_session.py`, `gen_session_70.py`) may not be used.
 - Root churn 499/500 headroom only; new artifacts go inside `research_state/session_<UTC>/`.
 
