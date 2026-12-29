@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T12:40:00Z; REFRESH_UTC 20261229T124000Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T12:42:41Z; REFRESH_UTC 20261229T124241Z)
 
 ## NEXT AGENT — READ THIS FIRST
 
@@ -8,13 +8,13 @@
 
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T12:40:00Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T12:42:41Z
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-91-ITEM-72-20261229T124000Z**
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-91-ITEM-72-20261229T124241Z**
 
 **CORRECTION NOTE (binding):** Item 71 / PREP-advance-90 is COMPLETE/GREEN at `session_20261229T045000Z`/111-21 (verified 2026-12-29T04:50:00Z; genuine driver JSON/MD restored from `65e0d9fea` at 04:54:22Z). Item 72 / PREP-advance-91 is NOT LANDED. The quarantined `070948Z` attempt and the quarantined incomplete `081000Z` attempt are NOT templates, baselines, or copy-forward sources.
 
-**REFRESH VERIFICATION — 2026-12-29T12:40:00Z (this session):**
+**REFRESH VERIFICATION — 2026-12-29T12:42:41Z (this session):**
 - Repo-name priority reaffirmed: Half 1 funding-conditioned volatility is rank-0/ACTIVE and the ONLY executable heavy work; Half 2 liquidation-risk is terminal CLOSED and untouched.
 - `session_20261229T045000Z`/111-21 confirmed genuine: execute-driver JSON `all_checks_match=true` (111 checks, incl. `prep_advance89_chain_link_and_gate_baseline_ratchet`), campaign `FCLR-VOL-FWD-02-20261212T091813Z`.
 - Gates re-verified: campaign gate 19/19 PASS; heavywork gate PASS (`heavy_session=session_20261229T045000Z`, root 499/500, reason OK); helper suite 47/47 PASS.
