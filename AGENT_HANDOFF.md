@@ -212,3 +212,21 @@ First actions, in order: (0) confirm the gate/test correction (`133811Z` in `VOL
 - Bottlenecks cleared: 041000Z non-green stale latest quarantined; audit legacy-suffix prior_pr_path and _latest_prior_manifest_session patched; driver 85/87/88 stale-block and look3 legacy-suffix resolver patched; helper audit-89 correction and chain-resolution patches validated.
 
 ## INFERRED NEXT TASK (one line, 2026-12-29T05:08:27Z): Repo-name priority => Half 1 funding-conditioned volatility is rank-0 and the ONLY executable heavy work; Half 2 liquidation-risk is terminal CLOSED and must not be touched. MANDATORY NOW: LAND item 72 / PREP-advance-91 GREEN — fresh session_<UTC>/ from genuine session_20261229T045000Z/111-21, real prep_advance90_chain_link_and_gate_baseline_ratchet (function + non-comment non-literal assignment), full coherent chain rebuild, audit-90 = NEW prereg sha, ratchet 112-21 (incl. VOL_FWD_BASELINE_DRIVER_CHECKS), tests updated, both gates + full suite green, handoff rewritten LAST. Item 72 is NOT LANDED. Forbidden exits: any refresh/verify-only/probe-only/prepare-only/gate-only/re-run/JSON-only-fake/copy-forward/generator/comment-only-check session or any handoff refresh without a new real session; the only exits are a genuine item-72 landing or an explicit escalation with evidence and a named blocker. Never exit idle. NEXT COMMAND: python3 scripts/prepare_volfwd_session.py --utc <UTC> --template-session session_20261229T045000Z --deliverable-check prep_advance90_chain_link_and_gate_baseline_ratchet --deliverable-description "<honest description>" -- then land the check, rebuild the chain, correct audit 90, ratchet 112-21, run gates + suite, rewrite this handoff LAST. Campaign lock 71-81 (item 71 now COMPLETE; items 72-81 mandatory in order).
+
+---
+
+# INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T05:41:02Z
+
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-90-ITEM-71-20261229T054102Z**
+**REFRESH_UTC: 20261229T054102Z**
+
+## INFERRED INITIAL TASK (repo-name priority, timestamped 2026-12-29T05:41:02Z)
+
+- Repo: `Funding-conditioned-volatility-and-liquidation-risk`. Half 1 = funding-conditioned volatility: rank-0, ACTIVE, the only executable heavy work. Half 2 = liquidation-risk: terminal/CLOSED on the frozen panel (FCLR-LIQ-RISK-PROGRAM-CLOSURE-01, 2026-12-10); do NOT reopen.
+- Inferred task (default when explicit directions are absent): **LAND item 71 / PREP-advance-90 GREEN** in a fresh `session_<UTC>/` rebuilt from genuine `session_20261227T201000Z`/110-21: implement a real `prep_advance89_chain_link_and_gate_baseline_ratchet` (function + non-comment non-literal assignment in the driver .py), rebuild the full prep chain fresh, ratchet 111-21, pass heavywork + campaign gates + full suite, and rewrite this handoff LAST. Item 71 is NOT LANDED.
+- No avoidance / no idle exit: a refresh/verify-only/probe-only/prepare-only/gate-only/re-run/JSON-only-fake/copy-forward/generator/comment-only-check session is NOT an exit. The only acceptable exit is a real item-71 build or an explicit escalation with evidence and a named blocker. If neither is possible, continue item 71 work; never exit idle.
+- Bottlenecks: none remain (pyarrow installed, stale sessions quarantined, false 111-21 baseline reverted). Root churn 499/500 is headroom only; new artifacts go inside `research_state/session_<UTC>/`.
+
+## NEXT ACTION (one line)
+
+LAND item 71 / PREP-advance-90 GREEN in a fresh session created from `session_20261227T201000Z` with a real `prep_advance89_chain_link_and_gate_baseline_ratchet` implemented in the driver .py; rebuild the full chain fresh, ratchet 111-21, pass heavywork + campaign gates + full suite, rewrite this handoff LAST. Do not touch Half 2 liquidation-risk. A handoff-only refresh is NOT progress and NOT green.
