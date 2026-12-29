@@ -1,5 +1,5 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T06:42:08Z; REFRESH_UTC 20261229T064208Z)
-## NEXT AGENT — READ THIS FIRST (2026-12-29T06:42:08Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T06:47:50Z; REFRESH_UTC 20261229T064750Z)
+## NEXT AGENT — READ THIS FIRST (2026-12-29T06:47:50Z)
 
 **Repository-name priority (binding):** From `Funding-conditioned-volatility-and-liquidation-risk`, Half 1 / **funding-conditioned volatility** is rank-0 and the ONLY executable heavy work. Half 2 / **liquidation-risk** is terminal CLOSED on the frozen panel (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10) — do NOT reopen, compute, verify, or report it as new progress.
 
