@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T21:19:43Z; REFRESH_UTC 20261229T211943Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T21:20:15Z; REFRESH_UTC 20261229T212015Z)
 
 ## NEXT AGENT — READ THIS FIRST
 
@@ -14,7 +14,7 @@
 
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T21:19:43Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T21:20:15Z
 
 **SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261229T200938Z** (durable id; unchanged since 2026-12-29T20:09:38Z refresh)
 
@@ -27,7 +27,12 @@ VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 - Bottleneck status: NO blocked/inefficient genuine sessions remain. All non-green/prepare-only attempts quarantined (`070948Z`, `081000Z`, `130807Z`, `150000Z`). `pyarrow` dep installed; campaign gate 19/19. No quarantined session may be resumed/promoted/copy-forwarded; forbidden generators (`gen_session.py`, `gen_session_70.py`) may not be used.
 - Root churn 499/500 headroom only; new artifacts go inside `research_state/session_<UTC>/`.
 
-**INFERRED INITIAL TASK (repo-name priority):**
+**REFRESH VERIFICATION — 2026-12-29T21:20:15Z (this session):**
+- Repo-name priority reaffirmed: Half 1 funding-conditioned volatility rank-0/ACTIVE, only executable heavy work; Half 2 liquidation-risk terminal CLOSED, untouched (FCLR-LIQ-RISK-PROGRAM-CLOSURE-01, 2026-12-10).
+- State unchanged since 2026-12-29T20:09:38Z refresh (working tree clean, nothing committed since). Genuine baseline re-verified from artifacts: `session_20261229T161500Z`/112-21, execute-driver 112/112 `all_checks_match=true`, max `prep_advance90`, staging 24/24, trigger fired (`trigger_fired=true`), gate baseline ratcheted 111→112; prereg binds advance-89 `b248b748...`; no `prep_advance91`/`prep_advance92` anywhere in genuine `research_state/` (only in quarantined/archive sessions which are forbidden sources); item 73 / PREP-advance-92 NOT LANDED.
+- Heavywork gate PASS (failures: [], root_count 499/500); campaign gate 19/19 PASS; full suite green (1643 passed / 1 skipped incl. helper 47/47 and tracka 8/8).
+- Bottleneck status: NO blocked/inefficient genuine sessions remain. All non-green/prepare-only attempts quarantined (`070948Z`, `081000Z`, `130807Z`, `150000Z`). `pyarrow` dep installed; campaign gate 19/19. No quarantined session may be resumed/promoted/copy-forwarded; forbidden generators (`gen_session.py`, `gen_session_70.py`) may not be used.
+- Root churn 499/500 headroom only; new artifacts go inside `research_state/session_<UTC>/`.
 - Repo: `Funding-conditioned-volatility-and-liquidation-risk`. Half 1 = funding-conditioned volatility: rank-0, ACTIVE, only executable heavy work. Half 2 = liquidation-risk: terminal/CLOSED; do NOT touch.
 - **LAND item 73 / PREP-advance-92 GREEN** in a fresh `session_<UTC>/` rebuilt from genuine `session_20261229T161500Z`/112-21: implement a real `prep_advance91_chain_link_and_gate_baseline_ratchet` (non-comment non-literal assignment in the driver .py, computed from prereg + audit + gate baseline, e.g. `checks["prep_advance91_chain_link_and_gate_baseline_ratchet"] = _chain_ok` bound to advance-90's prereg sha `b248b748...`), rebuild the full prep chain fresh bound to the new session id (backfill manifest → frontier recompute → premium check → prereg → staging → evidence audit + `evidence_audit_` alias → trigger, all new session timestamps, no 161500Z JSON copied forward), let `scripts/prepare_volfwd_session.py` build the prereg/audit self-correction from the genuine 161500Z template and bind the actual prior prereg shas (verify the audit's prior shas match the 161500Z lineage incl. advance-90 sha, and that NO future advance is bound), re-ratchet gate baseline 112→113 incl. `VOL_FWD_BASELINE_DRIVER_CHECKS` (add `prep_advance91` only after landing), update/rename tests (`test_vol_fwd_baseline_ratcheted_to_advance92`, `test_prep_adv91_new_check_beyond_ratcheted_baseline_passes`), run both gates + full suite green, and rewrite this handoff LAST. Item 73 is NOT LANDED.
 - Do NOT re-land item 72 (genuine 112-21 restored). Do NOT re-run/copy the 070948Z/081000Z/130807Z/150000Z attempts (non-green/prepare-only quarantines, not templates).
