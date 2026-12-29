@@ -153,6 +153,21 @@ class TestHandoffGateFailsClosed(unittest.TestCase):
         self.assertFalse(res["pass"])
         self.assertTrue(any("program_power_synthesis_" in f for f in res["failures"]))
 
+    def test_quarantined_newer_id_does_not_become_latest(self):
+        # A future handoff documents quarantined attempts (they are not
+        # baselines/templates/copy-forward sources). If one is newer than the
+        # genuine latest and appears in the prose, the gate must still land on
+        # the genuine session instead of reporting a missing dir for the
+        # quarantined id. Regression for the 2026-12-29T150000Z bottleneck.
+        quarantined = "session_20261229T150000Z"
+        self.assertIn(quarantined, gate.VOL_FWD_QUARANTINED_SESSION_IDS)
+        with (self.repo / "AGENT_HANDOFF.md").open("a") as fh:
+            fh.write(f"\nQuarantined attempt, NOT latest: {quarantined}\n")
+        res = gate.check(self.repo)
+        self.assertTrue(res["pass"], res["failures"])
+        self.assertEqual(res["latest_session_id"], self.sid)
+        self.assertEqual(res["heavy_session_id"], self.sid)
+
     def test_unrecorded_session_id_fails(self):
         (self.repo / "AGENT_HANDOFF.md").write_text(
             "# AGENT HANDOFF\n\n## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION\n"

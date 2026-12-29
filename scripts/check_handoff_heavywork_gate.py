@@ -7486,7 +7486,16 @@ def check(repo: Path = REPO) -> dict:
     # session may instead carry a complete bundle forward and add an evidence
     # audit plus a fresh quantitative artifact.
     ids = _handoff_session_ids(handoff)
-    latest_sid = ids[-1] if ids else None
+    # Resolve the heavy "latest" to the newest handoff-recorded session that
+    # actually exists on disk. A quarantined attempt that was archived out of
+    # research_state/ must not masquerade as latest just because a previous
+    # handoff still mentions it in prose; otherwise the gate would report
+    # HEAVY_SESSION_DIR_MISSING for a documentation artifact instead of the
+    # genuine latest. Quarantined ids that DO exist on disk (e.g. a session
+    # that failed but remains on disk) remain selectable and are rejected by
+    # the PREP_SESSION_QUARANTINED check below.
+    existing_ids = [i for i in ids if (rs / i).is_dir()]
+    latest_sid = max(existing_ids) if existing_ids else (ids[-1] if ids else None)
     payload["handoff_session_ids"] = ids
     payload["latest_session_id"] = latest_sid
     latest_disk_sid = _latest_disk_session(rs)
