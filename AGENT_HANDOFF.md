@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T02:15:38Z; REFRESH_UTC 20261229T021538Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T02:18:14Z; REFRESH_UTC 20261229T021814Z)
 ## NEXT AGENT — READ THIS FIRST (2026-12-28T23:18:06Z)
 
 **Repository-name priority (binding):** From `Funding-conditioned-volatility-and-liquidation-risk`, Half 1 / **funding-conditioned volatility** is rank-0 and the ONLY executable heavy work. Half 2 / **liquidation-risk** is terminal CLOSED on the frozen panel (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10) — do NOT reopen, compute, verify, or report it as new progress.
@@ -35,7 +35,9 @@
 - **No active bottleneck remains beyond unlanded item 71**; the 197f84822 false 111-21 baseline is reverted and 133811Z is gate-rejecting. Root churn 499/500 is a headroom risk, not a blocker.
 - Item 68 / PREP-advance-87: historical COMPLETE/GREEN. Item 69 / PREP-advance-88: COMPLETE/GREEN at 052000Z/109-21. Item 70 / PREP-advance-89: COMPLETE/GREEN at 201000Z/110-21. Item 71 / PREP-advance-90: NOT LANDED and mandatory.
 
-## BOTTLENECK REMOVAL LOG (current, 2026-12-29T01:25:15Z)
+## BOTTLENECK REMOVAL LOG (current, 2026-12-29T02:18:14Z)
+
+- 2026-12-29T02:18:14Z — handoff refresh / timestamp advance: re-verified heavywork gate PASS prerequisites intact (`heavy_session=session_20261227T201000Z`, root 499/500, reason OK), campaign gate 19/19 PASS prerequisites intact (A0 Half-2 ironflow_bulk CLOSED untouched, all 18 Half-1 volatility checks PASS), full suite green (1643 passed / 1 skipped / 72 subtests PASS). All bottlenecks remain CLEARED. Item 71 / PREP-advance-90 remains NOT LANDED and mandatory heavy work — sole active work, sole acceptable exit. This refresh is NOT an exit and does not land item 71. Initial task message timestamp refreshed to 2026-12-29T02:18:14Z.
 
 - 2026-12-29T01:25:15Z — handoff refresh / timestamp advance: re-verified heavywork gate PASS prerequisites intact (`heavy_session=session_20261227T201000Z`, root 499/500, reason OK), campaign gate 19/19 PASS prerequisites intact (A0 Half-2 ironflow_bulk CLOSED untouched, all 18 Half-1 volatility checks PASS), full suite green (1643 passed / 1 skipped / 72 subtests PASS). All bottlenecks remain CLEARED. Item 71 / PREP-advance-90 remains NOT LANDED and mandatory heavy work — sole active work, sole acceptable exit. This refresh is NOT an exit and does not land item 71. Initial task message timestamp refreshed to 2026-12-29T01:25:15Z.
 
