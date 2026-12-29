@@ -1079,6 +1079,14 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # copy-forward source. Added here so a future handoff refresh cannot
     # accidentally select it via a session_<UTC> id pattern.
     "session_20261229T081000Z",
+    # 2026-12-29T130807Z: quarantined prepare-only / script-only attempt
+    # (8 generator .py files, no manifest/prereg/staging/evidence-audit/
+    # trigger JSON) that was newer than the genuine 045000Z/112-21 baseline.
+    # It caused HANDOFF_STALE_LATEST_SESSION and blocked the heavywork gate.
+    # It contains no prep_advance91 deliverable, no chain rebuild, and no
+    # JSON outputs. It must never be latest, a template, or a copy-forward
+    # source.
+    "session_20261229T130807Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
