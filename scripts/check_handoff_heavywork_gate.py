@@ -1042,7 +1042,7 @@ VOL_FWD_EXPECTED_PREMIUM_CELLS = 425  # 5 symbols x 85 panel days
 # and membership are moved/ratcheted to 081200Z/89-21 in this refresh, so
 # item 50 cannot copy-forward the item-49 set; the 071000Z/88-21 set lacks
 # this check and therefore fails copy-forward by design.
-VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261229T045000Z"
+VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261229T161500Z"
 # Quarantined non-green PREP session ids. These are never latest and cannot
 # supply a new deliverable, even if their JSONs are regenerated with true
 # values or their driver .py files are copied under a new id.
@@ -1615,6 +1615,11 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # all_checks_match=true, audit matched, trigger fired). Its deliverable is
     # prep_advance90_chain_link_and_gate_baseline_ratchet. Baseline 161500Z/112-21.
     "prep_advance90_chain_link_and_gate_baseline_ratchet",
+    # Ratcheted 2026-12-29 (PREP-advance-92 / item 73,
+    # session_20261229T161500Z): driver-kind item 73 landed (driver 113-21,
+    # all_checks_match=true, audit matched, trigger fired). Its deliverable is
+    # prep_advance91_chain_link_and_gate_baseline_ratchet. Baseline 161500Z/113-21.
+    "prep_advance91_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
