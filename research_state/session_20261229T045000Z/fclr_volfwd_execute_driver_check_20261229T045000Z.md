@@ -1,6 +1,6 @@
 # EXECUTE Driver Check — FCLR-VOL-FWD-02-20261212T091813Z (session_20261229T045000Z)
 
-- Generated: 2026-12-29T04:54:22Z | all_checks_match=True
+- Generated: 2026-12-29T08:13:22Z | all_checks_match=False
 - Deps preflight now: all_present=True (numpy=True, pandas=True, scipy=True); remediation: pip install -r requirements.txt (numpy/pandas/scipy)
 
 ## Checks
@@ -41,8 +41,8 @@
 - cli_stage_recompute_pins_match_recompute_pins: True
 - cli_staged_recompute_runs_all_checks_match_complete_panel: True
 - cli_frontier_funding_monthly_landing_flips_readiness: True
-- execute_adapted_audit_rehearsal_all_checks_match: True
-- execute_look2_end_to_end_rehearsal_all_checks_match: True
+- execute_adapted_audit_rehearsal_all_checks_match: False
+- execute_look2_end_to_end_rehearsal_all_checks_match: False
 - look3_execute_end_to_end_rehearsal_all_checks_match: True
 - cli_repair_flagged_restores_execute_ready: True
 - cli_build_prereg_execute_refuses_incomplete_clean: True
@@ -64,8 +64,8 @@
 - look3_execute_preflight_boundary_all_checks_match: True
 - look3_execute_driver_premium_sha_binding_refuses_at_gate: True
 - look3_execute_driver_frontier_sha_binding_refuses_at_gate: True
-- look3_execute_driver_every_prior_prep_chain_link_bound: True
-- prep_newest_chain_link_bound_in_driver_and_audit: True
+- look3_execute_driver_every_prior_prep_chain_link_bound: False
+- prep_newest_chain_link_bound_in_driver_and_audit: False
 - prep_advance61_chain_link_and_gate_baseline_ratchet: True
 - prep_advance62_chain_link_and_gate_baseline_ratchet: True
 - prep_advance63_chain_link_and_gate_baseline_ratchet: True
@@ -95,27 +95,27 @@
 - prep_advance85_chain_link_and_gate_baseline_ratchet: True
 - prep_advance88_chain_link_and_gate_baseline_ratchet: True
 - prep_advance89_chain_link_and_gate_baseline_ratchet: True
-- prep_prereg_phase_status_and_freeze_boundary_enforced: True
+- prep_prereg_phase_status_and_freeze_boundary_enforced: False
 - prep_premium_binding_425_zero_flagged_and_pinned: True
 - prep_premium_binding_425_also_pins_backfill_and_frontier: True
 - prep_all_prior_advance_chain_links_bound: True
-- prep_advance44_chain_link_and_gate_baseline_ratchet: True
-- prep_advance45_chain_link_and_gate_baseline_ratchet: True
-- prep_advance46_chain_link_and_gate_baseline_ratchet: True
-- prep_advance47_chain_link_and_gate_baseline_ratchet: True
-- prep_advance48_chain_link_and_gate_baseline_ratchet: True
-- prep_advance49_chain_link_and_gate_baseline_ratchet: True
-- prep_advance50_chain_link_and_gate_baseline_ratchet: True
-- prep_advance51_chain_link_and_gate_baseline_ratchet: True
+- prep_advance44_chain_link_and_gate_baseline_ratchet: False
+- prep_advance45_chain_link_and_gate_baseline_ratchet: False
+- prep_advance46_chain_link_and_gate_baseline_ratchet: False
+- prep_advance47_chain_link_and_gate_baseline_ratchet: False
+- prep_advance48_chain_link_and_gate_baseline_ratchet: False
+- prep_advance49_chain_link_and_gate_baseline_ratchet: False
+- prep_advance50_chain_link_and_gate_baseline_ratchet: False
+- prep_advance51_chain_link_and_gate_baseline_ratchet: False
 - prep_premium_425_330_present_95_missing_dec_tail_consistent: True
-- prep_advance53_chain_link_and_gate_baseline_ratchet: True
-- prep_advance54_chain_link_and_gate_baseline_ratchet: True
-- prep_advance55_chain_link_and_gate_baseline_ratchet: True
-- prep_advance56_chain_link_and_gate_baseline_ratchet: True
-- prep_advance57_chain_link_and_gate_baseline_ratchet: True
-- prep_advance58_chain_link_and_gate_baseline_ratchet: True
-- prep_advance59_chain_link_and_gate_baseline_ratchet: True
-- prep_advance60_chain_link_and_gate_baseline_ratchet: True
+- prep_advance53_chain_link_and_gate_baseline_ratchet: False
+- prep_advance54_chain_link_and_gate_baseline_ratchet: False
+- prep_advance55_chain_link_and_gate_baseline_ratchet: False
+- prep_advance56_chain_link_and_gate_baseline_ratchet: False
+- prep_advance57_chain_link_and_gate_baseline_ratchet: False
+- prep_advance58_chain_link_and_gate_baseline_ratchet: False
+- prep_advance59_chain_link_and_gate_baseline_ratchet: False
+- prep_advance60_chain_link_and_gate_baseline_ratchet: False
 
 EXECUTE order: pip install -r requirements.txt -> backfill remainder -> frontier complete=true (daily AND funding-monthly split-readiness) -> premium 0-flagged/425 (if flagged: driver --repair-flagged quarantine+re-download, then re-check) -> driver build_prereg EXECUTE (refuses otherwise) -> stage eval via staging helper -> run eval -> driver recompute_pins (post-eval) -> stage+run recompute all_checks_match=true -> audit/trigger
 
