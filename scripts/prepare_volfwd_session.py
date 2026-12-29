@@ -214,6 +214,35 @@ def adapt_driver(text: str, new_session_id: str, adv_key: str) -> str:
     return text[:last.end()] + line + text[last.end():]
 
 
+def _patch_driver_chain_resolution(text: str) -> str:
+    """Resolve template preregs whose filename suffix is a legacy stamp.
+
+    The chain-link check resolves each prior session's prereg by a
+    session-stamped filename, but genuine sessions (e.g. the 201000Z
+    baseline) carry legacy suffixes. Fall back to the unique prereg in
+    the template directory, fail-closed on ambiguity.
+    """
+    old = (
+        "            _template_p = REPO / \"research_state\" / _sess / "
+        "f\"fclr_volfwd_prereg_{_sess.removeprefix('session_')}.json\"\n"
+        "            if not _template_p.is_file():\n"
+        "                _all_ok = False\n"
+        "                continue\n"
+        "            _t_sha = sha256_file(_template_p)")
+    new = (
+        "            _template_p = REPO / \"research_state\" / _sess / "
+        "f\"fclr_volfwd_prereg_{_sess.removeprefix('session_')}.json\"\n"
+        "            if not _template_p.is_file():\n"
+        "                _hits = sorted((REPO / \"research_state\" / _sess).glob(\n"
+        "                    \"fclr_volfwd_prereg_*.json\"))\n"
+        "                if len(_hits) != 1:\n"
+        "                    _all_ok = False\n"
+        "                    continue\n"
+        "                _template_p = _hits[0]\n"
+        "            _t_sha = sha256_file(_template_p)")
+    if old not in text:
+        return text
+    return text.replace(old, new, 1)
 def _patch_advance62_block(text: str) -> str:
     """Repair the copied advance-62 chain-link check to bind advance-62.
 
@@ -869,6 +898,19 @@ def adapt_audit(text: str, *, template_session: str, template_stamp: str,
         text = adapt_audit_downloads(
             text, description=downloads_description,
             template_gen=new_gen)
+    # The audit's own self key must be the newly added advance key: the
+    # new prereg binds through the prior advance and skips its own new
+    # advance (the new prereg sha) -- the template's stale self key would
+    # otherwise force the new prereg to bind its own advance and fail
+    # prereg_chain.
+    _m_self = re.search(
+        r'(?m)^([ \t]*)_self_key = '
+        r'"prior_prep_advance_\d+_prereg_sha256"', text)
+    if _m_self:
+        text = (text[:_m_self.start()]
+                + f'{_m_self.group(1)}_self_key = "{adv_key}"'
+                + text[_m_self.end():])
+
     return text, adv_key, advs + [new_gen]
 
 
@@ -970,6 +1012,7 @@ def prepare(*, utc: str, template: str | None, dest_root: Path,
     adv_key = f"prior_prep_advance_{advs[-1] + 1}_prereg_sha256"
     driver_text = adapt_driver(driver_text, f"session_{utc}", adv_key)
     driver_text = _patch_advance62_block(driver_text)
+    driver_text = _patch_driver_chain_resolution(driver_text)
     audit_text, adv_key, _ = adapt_audit(
         audit_text, template_session=template, template_stamp=tstamp,
         template_prereg_sha=template_sha,
