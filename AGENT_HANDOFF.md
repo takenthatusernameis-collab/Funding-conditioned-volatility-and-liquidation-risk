@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T08:49:58Z; REFRESH_UTC 20261229T084958Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T08:50:39Z; REFRESH_UTC 20261229T085039Z)
 
 ## NEXT AGENT — READ THIS FIRST
 
@@ -20,13 +20,14 @@
 - Prereg binding: new prereg binds `prior_prep_advance_85`→`prior_prep_advance_89` with actual shas (85=`55644bd9517ba0c049e94f80204167a51e0bce5c2124cb734f1b6850dc0442ef`, 86=`80407bda28a904f5e1c6ecb5e386466b0d13efc853b6cabf9244f28224537b66`, 87=`084e4b419fbc286bee1dda18819cfa1de1e9385e3104c37c75fd6c15db2e5bba`, 88=`0bc54be2021fd6202fece73f5cc7f61fccf2ba12b86da1f42004c0394feabbd4`, 89=`b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813`) and skips its own future advance-90 self-entry; audit `EXPECTED_CHAIN` binds 87→90 with 90=self-explicit, must NOT bind future advance-91.
 
 **BOTTLENECK REMOVAL STATUS (all CLEARED):**
-- Stale-latest: CLEARED — `070948Z` quarantined; root latest = `session_20261229T045000Z`/111-21 green; quarantined attempts isolated under `handoff_archive/`.
+- Stale-latest: CLEARED — `070948Z` and `session_20261229T081000Z` quarantined; root latest = `session_20261229T045000Z`/111-21 green; quarantined attempts isolated under `handoff_archive/`. Heavywork gate now PASS (`heavy_session=session_20261229T045000Z`, session_ok=true, root 499/500, no stale latest).
 - Non-green item-72 attempt (070948Z): CLEARED — moved to `handoff_archive/070948Z_prep90_not_landed_prepare_only_quarantined_20261229T074410Z/` with `NOTE.md`; added to `VOL_FWD_QUARANTINED_SESSION_IDS`; gate rejects it as `PREP_SESSION_QUARANTINED`; it is not a template, baseline, or copy-forward source.
+- Non-green incomplete PREP session `session_20261229T081000Z`: CLEARED — moved to `handoff_archive/session_20261229T081000Z_non_green_incomplete_prep_stale_latest_quarantined_20261229T085000Z/` with `NOTE.md`; missing `evidence_audit_<stamp>.json` and `trigger_check_<stamp>.json`; was causing `HANDOFF_STALE_LATEST_SESSION` because it is newer than the green baseline but incomplete; not green, not latest, not a template, baseline, or copy-forward source; added to `VOL_FWD_QUARANTINED_SESSION_IDS`.
 - Committed false 111-21 baseline (commit `197f84822`): CLEARED — reverted; `133811Z` remains quarantined; baseline 111-21 (`prep_advance89` IS baseline after item 71 landed).
 - Missing env deps: CLEARED — `pip install -r requirements.txt` installed; campaign gate 19/19 PASS.
 - Helper template-resolution + audit-self correction: CLEARED — `scripts/prepare_volfwd_session.py` patched (`_resolve_template_prereg`/`_has_template_prereg`/`_new_script_name` + audit-self correction); 19/19 helper tests PASS; item-71 dry-run verified.
 - Root churn 499/500: headroom risk only, not a blocker; new artifacts go inside `research_state/session_<UTC>/`.
-- No blocked/inefficient sessions remain on disk; no quarantined session may be resumed/promoted/copy-forwarded; no forbidden generator (`gen_session.py`, `gen_session_70.py`) may be used.
+- No blocked/inefficient sessions remain on disk (070948Z and 081000Z both quarantined); no quarantined session may be resumed/promoted/copy-forwarded; no forbidden generator (`gen_session.py`, `gen_session_70.py`) may be used.
 - Handoff ratchet-number correction: CLEARED — the prior "111→121" / "112→122" were digit-transposition errors. Each item adds exactly one driver check, so item 72 is 111→112, item 73 is 112→113, and the 72-81 lock ends at 120→121. No item may claim a 10-check jump.
 
 **CAMPAIGN LOCK 72-100+ (binding):** Items 72-100 are mandatory heavy work, one genuine `session_<UTC>/` each, in order, with NO refresh-only/verify-only/probe-only/prepare-only/gate-only/re-run/JSON-only-fake/copy-forward/generator/comment-only-check/exit-idle session between them and none may be used as the final action.
