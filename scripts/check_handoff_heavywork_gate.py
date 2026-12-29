@@ -1064,6 +1064,15 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # to a genuine 111-21 baseline; that promotion is reverted. It is NOT
     # item 71 and must never be latest or a template.
     "session_20261228T133811Z",
+    # 2026-12-29T070948Z: quarantined non-green item-72 / PREP-advance-91
+    # attempt committed at 07:17 but not landed. Its execute-driver check is
+    # false (23 false checks incl. prep_advance90/89 and both execute
+    # rehearsals), its prereg is a zero-new-cell copy of the prior PREP with
+    # only 85-89 bound, and its backfill manifest is a remainder-only probe
+    # (downloaded_verified=0, 170 failed/unverified). No advance-90
+    # deliverable or full chain rebuild. It must never be latest, a template,
+    # or a copy-forward source.
+    "session_20261229T070948Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
@@ -1090,7 +1099,9 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
 # all_checks_match=false and prep_advance89 only as a hardcoded JSON true/false
 # entry. They were mistakenly promoted to the baseline by commit
 # ac7c3ac76 after quarantine; that promotion is reverted here. Also quarantined:
-# 03:15Z, 08:15Z, 095849Z, 165910Z, and 18:30Z. The gate rejects any latest
+# 03:15Z, 08:15Z, 095849Z, 165910Z, and 18:30Z. Also quarantined
+# 2026-12-29T070948Z (non-green item-72 attempt; see the id entry above
+# and handoff_archive/..._070948Z_.../NOTE.md). The gate rejects any latest
 # session id in VOL_FWD_QUARANTINED_SESSION_IDS with PREP_SESSION_QUARANTINED.
 # Do NOT restore 220000Z/111-21; item 71 was genuinely landed at
 # session_20261229T045000Z/111-21 with prep_advance89.
