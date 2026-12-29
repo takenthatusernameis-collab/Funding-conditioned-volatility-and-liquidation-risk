@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T14:04:30Z; REFRESH_UTC 20261229T140430Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T14:43:07Z; REFRESH_UTC 20261229T144307Z)
 
 ## NEXT AGENT — READ THIS FIRST
 
@@ -8,16 +8,16 @@
 
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T14:04:30Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T14:43:07Z
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261229T140430Z**
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261229T144307Z**
 
 **CORRECTION NOTE (binding):** Item 71 / PREP-advance-90 is COMPLETE/GREEN at `session_20261229T045000Z`/111-21 (verified 2026-12-29T04:50:00Z; genuine driver JSON/MD restored from `65e0d9fea` at 04:54:22Z). Item 72 / PREP-advance-91 is COMPLETE/GREEN at `session_20261229T045000Z`/112-21 (driver 112/112 `all_checks_match=true` incl. `prep_advance90_chain_link_and_gate_baseline_ratchet`). Item 73 / PREP-advance-92 is NOT LANDED. The quarantined `070948Z` attempt, the quarantined incomplete `081000Z` attempt, and the quarantined prepare-only `130807Z` attempt are NOT templates, baselines, or copy-forward sources.
 
-**REFRESH VERIFICATION — 2026-12-29T14:04:30Z (this session):**
+**REFRESH VERIFICATION — 2026-12-29T14:43:07Z (this session):**
 - Repo-name priority reaffirmed: Half 1 funding-conditioned volatility is rank-0/ACTIVE and the ONLY executable heavy work; Half 2 liquidation-risk is terminal CLOSED and untouched.
-- `session_20261229T045000Z`/112-21 confirmed genuine: execute-driver JSON `all_checks_match=true` (112 checks, incl. `prep_advance90_chain_link_and_gate_baseline_ratchet`), campaign `FCLR-VOL-FWD-02-20261212T091813Z`.
-- Gates re-verified: campaign gate 19/19 PASS; heavywork gate PASS (`heavy_session=session_20261229T045000Z`, root 499/500, reason OK) after quarantining `130807Z`; helper suite 47/47 PASS; tracka suite 8/8 PASS.
+- `session_20261229T045000Z`/112-21 confirmed genuine: execute-driver JSON `all_checks_match=true` (112 checks), campaign `FCLR-VOL-FWD-02-20261212T091813Z`.
+- Gates re-verified: campaign gate 19/19 PASS; heavywork gate PASS (`heavy_session=session_20261229T045000Z`, root 499/500, reason OK); helper suite 47/47 PASS; tracka suite 8/8 PASS.
 - Bottleneck status: NO blocked/inefficient sessions remain active. `130807Z` (prepare-only, 8 `.py` generators, no manifest/prereg/staging/evidence-audit/trigger JSON, no `prep_advance91` check, no 112→113 baseline ratchet) was quarantined at 2026-12-29T14:04:01Z and added to `VOL_FWD_QUARANTINED_SESSION_IDS`, which cleared the stale-latest failure. The three newest quarantines are `070948Z`, `081000Z`, and `130807Z` (older quarantined sessions remain isolated under `handoff_archive/`); none is latest, a template, or a copy-forward source. Root churn 499/500 is headroom only (new artifacts go inside `research_state/session_<UTC>/`).
 
 **INFERRED INITIAL TASK (repo-name priority):**
