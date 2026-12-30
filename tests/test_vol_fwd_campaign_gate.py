@@ -961,12 +961,18 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertIn("session_20261228T133811Z",
                       gate.VOL_FWD_QUARANTINED_SESSION_IDS)
         self.assertIn(
-            "prep_advance90_chain_link_and_gate_baseline_ratchet",
+            "prep_advance89_chain_link_and_gate_baseline_ratchet",
             gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
         self.assertIn(
+            "prep_advance90_chain_link_and_gate_baseline_ratchet",
+            gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
+        self.assertNotIn(
             "prep_advance91_chain_link_and_gate_baseline_ratchet",
             gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 113)
+        self.assertNotIn(
+            "prep_advance92_chain_link_and_gate_baseline_ratchet",
+            gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 112)
 
     def test_copy_forward_baseline_set_fails_closed(self):
         # Copy-forward dodge: rebounding the full 57/14 baseline set with
@@ -998,12 +1004,14 @@ class TestVolFwdCampaignGate(unittest.TestCase):
 
     def test_prep_adv92_new_check_beyond_ratcheted_baseline_passes(self):
         # Item 74 / PREP-advance-93 is the next mandatory new check beyond the
-        # now-ratcheted 052000Z/113-21 baseline (item 73 / PREP-advance-92
-        # landed at session_20261230T052000Z). This synthetic case uses
-        # item 74's prep_advance92 as a genuinely new driver-kind check
-        # beyond baseline, implemented as a real function/assignment (not a
-        # comment), source-backed and trigger-named; it passes anti-churn
-        # with zero downloads.
+        # genuine current baseline session_20261229T161500Z/112-21 (item 72 /
+        # PREP-advance-91). Item 73 / PREP-advance-92 (prep_advance91) is
+        # NOT LANDED, and the quarantined 052000Z/113-21 attempt is not a
+        # baseline. This synthetic case uses item 74's prep_advance92 as a
+        # genuinely new driver-kind check beyond the 112-check baseline,
+        # implemented as a real function/assignment (not a comment),
+        # source-backed and trigger-named; it passes anti-churn with zero
+        # downloads.
         repo, sdir, camp = self._repo(
             latest_sid="session_20261229T170000Z",
             campaign="FCLR-VOL-FWD-02-20261212T091813Z",

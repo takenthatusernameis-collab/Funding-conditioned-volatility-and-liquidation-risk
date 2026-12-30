@@ -1105,6 +1105,23 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
 "session_20261229T150000Z",
     "session_20261230T020200Z",
     "session_20261230T052000Z",
+    # 2026-12-30T061500Z: quarantined broken non-green RERUN/duplicate of the
+    # genuine item-72 / PREP-advance-91 baseline 161500Z/112-21. Its execute
+    # driver is 112/112 all_checks_match=true and its trigger is identical to
+    # 161500Z (same new tested deliverable prep_advance90), but it added no
+    # prep_advance91 check, downloaded_verified=0, and its evidence audit is
+    # non-green (all_checks_match=false; backfill.all_verified=false,
+    # backfill_verified_vs_latest_prior=false, look3_scaffold_live_derived_and_
+    # valid=false, prereg_chain=false, fee_sources_read=false,
+    # frontier.daily_panel_complete=false, frontier.funding_monthly_complete=false,
+    # holdout_opened=false, look3_scaffold.frozen_before_outcomes=false,
+    # outcome_data_read=false). It is a zero-download non-advancing rerun, not
+    # a landing, and it caused HANDOFF_STALE_LATEST_SESSION:session_20261230T061500Z
+    # by being the newest directory. Moved to
+    # handoff_archive/quarantined_session_20261230T061500Z_broken_rerun_zero_download_of_item72_not_item73_20261230T071738Z
+    # at 2026-12-30T07:17:38Z. It must never be latest, a template, a baseline,
+    # or a copy-forward source.
+    "session_20261230T061500Z",
     # 2026-12-30T052000Z: quarantined broken non-green item-73 / PREP-advance-92 partial discovered during handoff refresh.
     # PREP-advance-92 partial. It had all_checks_match=false (execute_driver,
     # execute_adapted_audit_rehearsal, execute_look2_end_to_end_rehearsal all
@@ -1623,6 +1640,12 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # prep_advance88_chain_link_and_gate_baseline_ratchet. Baseline 201000Z/110-21.
     "prep_advance87_chain_link_and_gate_baseline_ratchet",
     "prep_advance88_chain_link_and_gate_baseline_ratchet",
+    # 2026-12-30T07:19:00Z: prep_advance89 was missing from this set (111
+    # entries) while the genuine 161500Z/112-21 driver has 112 entries
+    # including prep_advance89. Restored so the baseline set exactly matches
+    # the genuine 112-check driver; prep_advance91 remains absent because
+    # item 73 / PREP-advance-92 is NOT LANDED.
+    "prep_advance89_chain_link_and_gate_baseline_ratchet",
     # Ratcheted 2026-12-29 (PREP-advance-91 / item 72,
     # session_20261229T161500Z): driver-kind item 72 landed (driver 112-21,
     # all_checks_match=true, audit matched, trigger fired). Its deliverable is
