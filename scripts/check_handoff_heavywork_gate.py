@@ -1144,6 +1144,27 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # handoff_archive/quarantined_session_20261230T103500Z_broken_nongreen_20261230T112442Z
     # at 2026-12-30T11:24:42Z.
     "session_20261230T103500Z",
+    # 2026-12-30T163000Z: quarantined broken non-green item-73 / PREP-advance-92
+    # partial. It had execute-driver all_checks_match=false with
+    # prep_advance85/87/88/89/90 and both execute rehearsals false, no
+    # new_tested_deliverable/new_deliverable_checks_passed, no trigger_check
+    # JSON and no evidence-audit JSON, and a campaign id
+    # (FCLR-VOL-FWD-03-20261230T163000Z) that did not match the active
+    # FCLR-VOL-FWD-02 campaign. It is not a landing, template, baseline, or
+    # copy-forward source. Moved to
+    # handoff_archive/quarantined_session_20261230T163000Z_non_green_item73_partial_missing_evidence_audit_and_trigger_20261230T172912Z
+    # at 2026-12-30T17:29:12Z.
+    "session_20261230T163000Z",
+    # 2026-12-30T164000Z: quarantined prepare-only / script-only session (8
+    # generator .py files, no manifest/prereg/staging/evidence-audit/trigger
+    # JSON and no green chain). It was the newest directory and caused
+    # HANDOFF_STALE_LATEST_SESSION:session_20261230T164000Z, blocking the
+    # heavywork gate. It contains no prep_advance91 deliverable and no JSON
+    # outputs. It is not a landing, template, baseline, or copy-forward source.
+    # Moved to
+    # handoff_archive/quarantined_session_20261230T164000Z_prepare_only_script_only_no_outputs_20261230T172912Z
+    # at 2026-12-30T17:29:12Z.
+    "session_20261230T164000Z",
     # 2026-12-30T093500Z: quarantined prepare-only / script-only session (8
     # stage .py files, no manifest/prereg/staging/evidence-audit/trigger JSON,
     # no green chain). Not a landing, not a template, not a copy-forward
