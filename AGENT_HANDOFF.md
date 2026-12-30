@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T00:25:00Z; REFRESH_UTC 20261230T002500Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T00:33:30Z; REFRESH_UTC 20261230T003330Z)
 
 ## NEXT AGENT — READ THIS FIRST
 
@@ -10,16 +10,26 @@
 - **Item 73 / PREP-advance-92 is NOT LANDED.** There is NO genuine `prep_advance91_chain_link_and_gate_baseline_ratchet` or 113-check driver anywhere in `research_state/`. Do not claim item 73 complete.
 - Item 74 / PREP-advance-93 is consequently also not landed and is NOT the next task.
 - Quarantined (never latest/template/baseline/copy-forward): `070948Z`, `081000Z`, `130807Z`, `150000Z`, plus older attempts under `handoff_archive/`. Root latest genuine = `session_20261229T161500Z`/112-21.
-- Gates: heavywork gate PASS (`heavy_session=session_20261229T161500Z`, root 499/500, reason OK); campaign gate 19/19 PASS. Working tree clean; nothing committed since the baseline.
+- Gates: heavywork gate PASS (`heavy_session=session_20261229T161500Z`, root 499/500, reason OK); campaign gate 19/19 PASS. No new research session; only this handoff refresh is modified and uncommitted; nothing committed since the baseline.
 - Bottleneck cleared: `pyarrow` was not installed though listed in `requirements.txt` (campaign gate A0 failed); installed via `pip install -r requirements.txt`; campaign gate now 19/19.
 
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T00:25:00Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T00:33:30Z
 
 **SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261229T200938Z** (durable id; unchanged)
 
 **CORRECTION NOTE (binding):** Item 72 / PREP-advance-91 is COMPLETE/GREEN at `session_20261229T161500Z`/112-21 (genuine driver JSON/MD restored; `prep_advance90_chain_link_and_gate_baseline_ratchet` is a real computed check, not a constant/JSON-only fake). Item 73 / PREP-advance-92 is NOT LANDED. The quarantined `070948Z`, `081000Z`, `130807Z`, and `150000Z` attempts are NOT templates, baselines, or copy-forward sources. Do not resume, promote, or copy-forward any quarantined session.
+
+## Re-verification at 2026-12-30T00:33:30Z (binding)
+
+- Heavywork gate: PASS — `heavy_session=session_20261229T161500Z`, root 499/500, reason `OK`; `handoff_stale=false`.
+- Campaign gate: PASS 19/19.
+- Full pytest suite: 1644 passed, 1 skipped, 72 subtests passed, 0 failures (9m08s).
+- `pyarrow` 27.0.0 present; `pip install -r requirements.txt` no longer needed for the gate.
+- Item-73 helper dry-run validated for a new `session_20261230T010000Z`: advance 92, template `session_20261229T161500Z`, deliverable `prep_advance91_chain_link_and_gate_baseline_ratchet`, 8 copied files, manual TODO list intact; dry-run wrote nothing.
+- Item 73 remains NOT LANDED: no genuine `prep_advance91_chain_link_and_gate_baseline_ratchet` or 113-check driver exists in `research_state/`. Latest genuine is still 161500Z/112-21. Quarantined `070948Z`/`081000Z`/`130807Z`/`150000Z` remain quarantined and are not templates, baselines, or copy-forward sources.
+- This refresh created no new session and is not an exit. The next real action is still item 73 / PREP-advance-92. Last commit `a603ca97b` removed the false `prep_advance91` baseline entry and fixed the anti-churn test sids; do not reintroduce that false baseline entry.
 
 ## Bottleneck removal status (all CLEARED)
 
@@ -28,7 +38,7 @@ VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 - Missing env dep: CLEARED — `pyarrow` installed; campaign gate 19/19.
 - Quarantined attempts isolated: CLEARED — `070948Z`, `081000Z`, `130807Z`, `150000Z`; gate rejects `PREP_SESSION_QUARANTINED`; not templates/baselines/copy-forward sources.
 - Stale-latest: CLEARED — quarantined attempts isolated; root latest genuine 161500Z/112-21; heavywork gate PASS.
-- Helper template-resolution + audit self-correction: CLEARED — `scripts/prepare_volfwd_session.py` patched; helper suite 47/47; next agent re-verifies item-73 dry-run.
+- Helper template-resolution + audit self-correction: CLEARED — `scripts/prepare_volfwd_session.py` patched; helper suite 47/47; item-73 dry-run re-verified at 2026-12-30T00:33:30Z (plan valid, wrote nothing).
 - Root churn 499/500: headroom risk only; new artifacts go inside `research_state/session_<UTC>/`.
 - Ratchet-number correction: CLEARED — each item adds exactly one driver check: item 73 = 112→113, item 74 = 113→114, ... No 10-check jumps.
 - False baseline entry + anti-churn sid: CLEARED — removed false `prep_advance91_chain_link_and_gate_baseline_ratchet` from `VOL_FWD_BASELINE_DRIVER_CHECKS` (restored baseline to 112 checks matching genuine 161500Z/112-21); fixed `test_vol_fwd_baseline_ratcheted_to_advance92` to assert len==112 + prep_advance91 absent; changed `_prep_repo()` default sid from pre-baseline `050000Z` to post-baseline `170000Z` so anti-churn block triggers on `_prep_repo()`-based tests; reverted grandfathering tests that intentionally use pre-baseline sids. Full suite: 47/47 campaign gate + 19/19 prepare tests; both gates green.
