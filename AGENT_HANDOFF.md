@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T02:02:00Z; REFRESH_UTC 20261230T020200Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T03:08:37Z; REFRESH_UTC 20261230T030837Z)
 
 > **SINGLE DURABLE HANDOFF — THIS FILE IS THE ONLY SOURCE OF TRUTH.** Ignore `handoff_archive/` and every other handoff copy. If this file and anything else disagree, this file wins.
 
@@ -37,9 +37,9 @@
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T03:01:11Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T03:08:37Z
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261230T030111Z** (durable id)
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261230T030837Z** (durable id)
 
 **CORRECTION NOTE (binding):** Item 72 / PREP-advance-91 is COMPLETE/GREEN at `session_20261229T161500Z`/112-21. `session_20261230T020200Z` EXISTS (committed, 20 artifacts, created 02:02–02:24Z after the 02:02 handoff) but is BROKEN partial item-73 work, NOT a landing and NOT an exit: `prep_advance91_chain_link_and_gate_baseline_ratchet`=`true` yet `all_checks_match`=`false`. Chain-link REGRESSIONS vs item 72's 112/112 green: `prep_advance85`, `prep_advance87`, `prep_advance88`, `prep_advance89`, `prep_advance90` all `false`. Audit `fclr_volfwd_evidence_audit_20261230T020200Z.py` executed — `all_checks_match=false` (`driver_check_matched=false`, `driver_hardening_checks_present_and_true=false`, `prereg_binds_current_files=false`). Staging `all_checks_match=true`; premium `all_clear=true` (375 checked, 50 unpublished-tail missing, 0 flagged, 425 total); prereg frozen pre-outcomes. No outcome artifacts (correct for PREP). Item 73 is NOT LANDED. The 02:02 handoff's claim "no such directory exists" was STALE. Quarantined `070948Z`, `081000Z`, `130807Z`, `150000Z` are NOT templates/baselines/copy-forward sources. Do not resume, promote, or copy-forward any quarantined session.
 
