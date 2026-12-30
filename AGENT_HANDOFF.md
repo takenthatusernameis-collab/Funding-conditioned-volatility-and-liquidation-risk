@@ -1,6 +1,16 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T04:01:31Z; REFRESH_UTC 20261230T040131Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T04:06:44Z; REFRESH_UTC 20261230T040644Z)
 
 > **SINGLE DURABLE HANDOFF — THIS FILE IS THE ONLY SOURCE OF TRUTH.** Ignore `handoff_archive/` and every other handoff copy. If this file and anything else disagree, this file wins.
+
+## TASK CARD — START HERE (2026-12-30T04:06:44Z)
+
+- **Single durable handoff:** this file only. Ignore `handoff_archive/` and every other handoff copy; if they disagree, this file wins.
+- **Repository priority (binding):** `Funding-conditioned-volatility-and-liquidation-risk` → Rank 0 / the ONLY executable heavy work is **Half 1 — funding-conditioned volatility**, campaign `FCLR-VOL-FWD-02-20261212T091813Z` (forward-accrual volatility; volatility-track only). **Half 2 — liquidation-risk is terminal CLOSED** (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10): do NOT reopen, compute, verify, or touch it. All effort below is volatility-track only.
+- **CURRENT ITEM:** 73 / PREP-advance-92. New deliverable = exactly one new driver check `prep_advance91_chain_link_and_gate_baseline_ratchet`, ratcheting driver checks 112→113. Current genuine baseline = `session_20261229T161500Z`/112-21 (item 72 / PREP-advance-91 is LANDED).
+- **STATUS:** Item 73 is **NOT LANDED**. `session_20261230T020200Z` is a quarantined BROKEN partial — not a landing, not a template, not a baseline, not a copy-forward source. No peer/parallel session is active, no background research process is running, and there is no other blocked session. The only remaining bottleneck is the unlanded item 73 itself.
+- **ACCEPTABLE EXITS:** only (a) a fresh genuine `session_<UTC>/` templated from `session_20261229T161500Z` that lands the check, rebuilds the full coherent chain fresh, ratchets 112→113, passes both gates + full suite, and rewrites this handoff LAST; or (b) explicit escalation with evidence and a named blocker. **A handoff-only/refresh-only/verify-only/probe-only/prepare-only/gate-only/re-run/JSON-only fake/copy-forward/generator/comment-only check/constant `True`/quarantined session is NOT an exit and NOT progress.**
+- **MACHINE ENFORCEMENT:** `scripts/check_handoff_heavywork_gate.py` fails closed on stale/quarantined/missing latest, `PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE`, `PREP_BASELINE_CHECKS_MISSING`, unbacked new-check names, comment-only/constant/JSON-only fakes, and quarantined sessions. `scripts/fclr_campaign_gate.py --arm all` must stay 19/19. The gate has a known blind spot: a handoff-only refresh while 161500Z is latest can print PASS before the 2027-01-08 grandfather expiry; treat that PASS as a blind spot, NOT completion, and do not exit idle.
+- **NEXT ACTION:** create a fresh `session_<UTC>/` from template `session_20261229T161500Z` and land item 73 / PREP-advance-92 GREEN per the details below; never exit idle.
 
 ## REPOSITORY-PRIORITY DECODER (binding)
 
@@ -37,7 +47,9 @@
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T04:01:31Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T04:06:44Z
+
+> **THIS HANDOFF REFRESH IS NOT AN EXIT.** It only refreshes the durable task card after gates were re-verified at 2026-12-30T04:06:44Z. Item 73 remains NOT LANDED. The next agent must create a fresh genuine `session_<UTC>/` and do the item-73 work, or escalate with evidence and a named blocker; refreshing this file again is not progress.
 
 **SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261230T031437Z** (durable id)
 
@@ -51,10 +63,25 @@ VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 
 - Heavywork gate: PASS on genuine 161500Z/112-21 (020200Z quarantined; gate selects 161500Z). A green gate on 161500Z alone is NOT completion of item 73.
 - Campaign gate: PASS 19/19 (`--arm all`).
-- Full pytest suite last run 2026-12-30T00:33:30Z: 1644 passed, 1 skipped, 72 subtests passed, 0 failures (9m08s). Focused gate/quarantine tests re-run after this refresh: `tests/test_vol_fwd_campaign_gate.py` + `tests/test_tracka_hardening_143.py` = 133 passed, 0 failures.
+- Full pytest suite last run 2026-12-30T00:33:30Z: 1644 passed, 1 skipped, 72 subtests passed, 0 failures (9m08s). Focused gate/quarantine tests re-run then: `tests/test_vol_fwd_campaign_gate.py` + `tests/test_tracka_hardening_143.py` = 133 passed, 0 failures.
 - `pyarrow` 27.0.0 present.
 - `session_20261229T161500Z` driver: 112/112 `all_checks_match=true`, incl. real `prep_advance90_chain_link_and_gate_baseline_ratchet` (driver line, computed from prereg + audit + gate baseline, not hardcoded); staging 24/24; trigger fired (`trigger_fired=true`, verdict `PREP_ADVANCE91_COMPLETE_NO_OUTCOME_COMPUTED`); gate baseline ratcheted 111→112; `prep_advance90` in `VOL_FWD_BASELINE_DRIVER_CHECKS`; prereg binds `prior_prep_advance_89_prereg_sha256` = `b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813`; audit `EXPECTED_CHAIN` advance-90 == current prereg sha. Item 72 IS LANDED.
 - `session_20261230T020200Z`: quarantined broken partial (not on disk in `research_state`; driver `all_checks_match=false`) — NOT green, NOT landed, NOT an exit.
+
+## FRESH RE-VERIFICATION AT 2026-12-30T04:06:44Z (binding)
+
+- Heavywork gate: PASS on genuine `session_20261229T161500Z`/112-21 (`handoff=True markers=True heavy_session=session_20261229T161500Z session_ok=True root=499/500 reason=OK`); 020200Z remains quarantined in `VOL_FWD_QUARANTINED_SESSION_IDS` and archived under `handoff_archive/quarantined_session_20261230T020200Z_broken_nongreen_20261230T031437Z`.
+- Campaign gate: PASS 19/19 (`python3 scripts/fclr_campaign_gate.py --arm all`).
+- Prepare helper dry-run: EXIT 0, plan valid, template `session_20261229T161500Z`, advance 92, wrote nothing (dry-run only; no session was created). No helper/tooling bottleneck.
+- `pyarrow` 27.0.0 present. Full pytest suite last run 2026-12-30T00:33:30Z: 1644 passed, 1 skipped, 72 subtests passed, 0 failures (9m08s); focused gate/helper/quarantine tests re-run after this refresh (`tests/test_vol_fwd_campaign_gate.py` + `tests/test_prepare_volfwd_session.py` + `tests/test_tracka_hardening_143.py`): 152 passed, 0 failures.
+- `session_20261229T161500Z` driver remains 112/112 `all_checks_match=true`, incl. real `prep_advance90_chain_link_and_gate_baseline_ratchet`; staging 24/24; trigger fired; gate baseline ratcheted 111→112; prereg binds `prior_prep_advance_89_prereg_sha256` = `b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813`; audit `EXPECTED_CHAIN` advance-90 == current prereg sha. Item 72 IS LANDED.
+- `session_20261230T020200Z`: quarantined broken partial (not green, not landed, not an exit, not on disk in `research_state/`). No other session was created by this refresh.
+
+## PEER/PROCESS AND BLIND-SPOT STATUS AT 2026-12-30T04:06:44Z (binding)
+
+- Board/participants: only the main session is active; no peer/parallel session, no background research process, and no other blocked session to remove. The 020200Z broken partial is already quarantined/archived, so the heavywork gate selects the genuine 161500Z baseline and passes.
+- The `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z` marker is intentionally time-boxed and also serves as the PREP/EXECUTE phase boundary (2027-01-08). Do NOT shorten it to force a failure: it would corrupt the phase boundary and break legitimate PREP sessions. Instead, the binding NO AVOIDANCE / task-card rule above governs: a refresh-only PASS with 161500Z still latest is a documented gate blind spot, not completion; the next agent must land item 73 in a fresh genuine session or escalate with a named blocker.
+- Helper template resolution and audit self-correction remain CLEARED (`scripts/prepare_volfwd_session.py` patched; dry-run above).
 
 ## Bottleneck removal status (all CLEARED)
 
