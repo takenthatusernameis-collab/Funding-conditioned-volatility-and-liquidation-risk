@@ -1184,6 +1184,21 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # handoff_archive/quarantined_session_20261230T123000Z_non_green_self_test_item73_partial_20261230T152330ZZ
     # at 2026-12-30T15:23:30Z.
     "session_20261230T123000Z",
+    # 2026-12-30T173501Z: quarantined broken non-green item-73 / PREP-advance-92
+    # partial discovered after the 17:30:16Z handoff refresh. Its execute-driver
+    # check is non-green (all_checks_match=false with chain-link regressions
+    # prep_advance85/87/88/89/90 false and both execute rehearsals false,
+    # prep_prereg_phase_status_and_freeze_boundary_enforced=false,
+    # prep_premium_binding_* and train_only_standardization_smearing_reproduces
+    # false, target_windows_never_overlap_across_splits=false), it has no
+    # prereg json/md, no evidence_audit json/md, and no trigger_check json on
+    # disk, so it is an incomplete prepare-only attempt, not a landing. It was
+    # the newest directory on disk and caused
+    # HANDOFF_STALE_LATEST_SESSION:session_20261230T173501Z before quarantine.
+    # Moved to handoff_archive/quarantined_session_20261230T173501Z_... at
+    # 2026-12-30T17:40:55Z. It is NOT a landing, template, baseline, or
+    # copy-forward source; must never be latest.
+    "session_20261230T173501Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
