@@ -1,8 +1,8 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T07:32:00Z; REFRESH_UTC 20261230T073200Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T07:34:12Z; REFRESH_UTC 20261230T073412Z)
 
 > **SINGLE DURABLE HANDOFF — THIS FILE IS THE ONLY SOURCE OF TRUTH.** Ignore `handoff_archive/` and every other handoff copy. If this file and anything else disagree, this file wins.
 
-## TASK CARD — START HERE (2026-12-30T07:32:00Z)
+## TASK CARD — START HERE (2026-12-30T07:34:12Z)
 
 - **Single durable handoff:** this file only. Ignore `handoff_archive/` and every other handoff copy; if they disagree, this file wins.
 - **Repository priority (binding):** `Funding-conditioned-volatility-and-liquidation-risk` → Rank 0 / the ONLY executable heavy work is **Half 1 — funding-conditioned volatility**, campaign `FCLR-VOL-FWD-02-20261212T091813Z` (forward-accrual volatility; volatility-track only). **Half 2 — liquidation-risk is terminal CLOSED** (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10): do NOT reopen, compute, verify, or touch it. All effort below is volatility-track only.
@@ -48,11 +48,11 @@
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T07:32:00Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T07:34:12Z
 
 > **THIS HANDOFF REFRESH IS NOT AN EXIT.** It only refreshes the durable task card after gates were re-verified at 2026-12-30T07:21:11Z and the full suite re-verified green at 2026-12-30T07:31:28Z (heavywork PASS on genuine 161500Z/112-21, campaign 19/19, focused 152 passed, full suite 1644 passed / 1 skipped / 72 subtests / 0 failures). `session_20261230T061500Z` was quarantined as a broken zero-download rerun/duplicate of item 72, and the gate baseline set/stale test expectation were fixed to the genuine 112/no-91 state. Item 73 remains NOT LANDED. The next agent must create a fresh genuine `session_<UTC>/` and do the item-73 work, or escalate with evidence and a named blocker; refreshing this file again is not progress.
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261230T031437Z** (durable id)
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261230T073412Z** (durable id)
 
 **CORRECTION NOTE (binding):** Item 72 / PREP-advance-91 is COMPLETE/GREEN at `session_20261229T161500Z`/112-21. `session_20261230T020200Z` was BROKEN partial item-73 work and is NOW QUARANTINED (moved to `handoff_archive/quarantined_session_20261230T020200Z_broken_nongreen_20261230T031437Z`; added to the gate's `VOL_FWD_QUARANTINED_SESSION_IDS`) at 2026-12-30T03:14:37Z. It is NOT a landing and NOT an exit: `prep_advance91_chain_link_and_gate_baseline_ratchet`=`true` yet `all_checks_match`=`false`; chain-link regressions `prep_advance85/87/88/89/90` all `false`; audit `all_checks_match=false` (`driver_check_matched=false`, `driver_hardening_checks_present_and_true=false`, `prereg_binds_current_files=false`); staging `all_checks_match=true`; premium `all_clear=true` (375 checked, 50 unpublished-tail missing, 0 flagged, 425 total); prereg frozen pre-outcomes; no outcome artifacts (correct for PREP). Do not resume, promote, use as a template/baseline, or copy-forward 020200Z. Quarantined `070948Z`/`081000Z`/`130807Z`/`150000Z` are likewise NOT templates/baselines/copy-forward sources. `session_20261230T061500Z` is ALSO QUARANTINED (moved to `handoff_archive/quarantined_session_20261230T061500Z_broken_rerun_zero_download_of_item72_not_item73_20261230T071738Z`; added to `VOL_FWD_QUARANTINED_SESSION_IDS`) at 2026-12-30T07:17:38Z as a broken zero-download rerun/duplicate of item 72: its driver is 112/112 true with the same trigger/deliverable as 161500Z, but it added no prep_advance91, downloaded_verified=0, and its evidence audit is non-green (`all_checks_match=false`, `backfill.all_verified=false`, `backfill_verified_vs_latest_prior=false`, `look3_scaffold_live_derived_and_valid=false`, `prereg_chain=false`, `fee_sources_read=false`, frontier daily/funding incomplete, `holdout_opened=false`, `outcome_data_read=false`). It is NOT a landing and NOT an exit; it caused `HANDOFF_STALE_LATEST_SESSION:061500Z` before quarantine. Do not resume, promote, use as a template/baseline, or copy-forward 061500Z. Separately, `VOL_FWD_BASELINE_DRIVER_CHECKS` was missing `prep_advance89` (111 entries) and the stale 113/91 test expectation was corrected to the genuine 112/no-91 state; this does not land item 73. Item 73 is NOT LANDED.
 
