@@ -1149,6 +1149,20 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # no green chain). Not a landing, not a template, not a copy-forward
     # source; must never be latest.
     "session_20261230T093500Z",
+    # 2026-12-30T123000Z: quarantined non-green item-73 / PREP-advance-92
+    # partial (self-test / no-outcome design). It was the newest session and
+    # caused HANDOFF_STALE_LATEST_SESSION:session_20261230T123000Z before
+    # quarantine. Its execute-driver check was non-green (all_checks_match=false
+    # with prep_advance85/87/88/89/90/91 and both execute rehearsals false,
+    # prep_all_prior_advance_chain_links_bound=false,
+    # prep_newest_chain_link_bound_in_driver_and_audit=false), had no trigger
+    # JSON and no evidence-audit JSON, and its note said
+    # SELF_TEST_NO_OUTCOMES / "no real prereg written by --self-test". It is
+    # NOT a landing and must never be latest, a template, a baseline, or a
+    # copy-forward source. Moved to
+    # handoff_archive/quarantined_session_20261230T123000Z_non_green_self_test_item73_partial_20261230T152330ZZ
+    # at 2026-12-30T15:23:30Z.
+    "session_20261230T123000Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained

@@ -1,0 +1,28 @@
+# Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20261230T152500Z, PREP)
+
+- Frozen: 2026-12-30T15:36:47Z | status: FROZEN_PRE_OUTCOMES
+- sha256: 95b28ecf27e066aed8a0890cecda6f0ec22b695a2b4a54fcd76319e6966830cd
+
+Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
+
+- backfill_manifest_json_sha256: 8522cad2bddf81845f9de2b3f58db09ef5059b6f6e2d264a823717bd90d55cec
+- backfill_manifest_md_sha256: 65538cb9be49400a34366c413ac6587f3cfabce734707dacd658d01892fa2473
+- execute_driver_check_json_sha256: 0e771bda4d1f802a5df88baa37d23438fb0489bf289bc06d86a5ec30881b56db
+- frontier_recompute_json_sha256: 56fc5952a56431203f6b899672af3d15a578e23c81c52d0131a3baa31e3c724e
+- frontier_recompute_py_sha256: 002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd
+- premium_check_json_sha256: 98e8d7acb633d55a564734c54910cd4c8279091abcdbb56f4860f97bed39f022
+- prep_coverage_state: panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)
+- prior_prep_advance_2_prereg_sha256: 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0
+- prior_prep_advance_3_prereg_sha256: 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa
+- prior_prep_advance_83_prereg_sha256: 6ca6b2c6f115bbeaf9729038fff08391db89ea029c94aae5a86a9d842b2d7b39
+- prior_prep_advance_84_prereg_sha256: 152f9a3028b5943d2739cf3180dbddfe5a17bfafdf2b8d9d7c437d983ffc8311
+- prior_prep_advance_85_prereg_sha256: 55644bd9517ba0c049e94f80204167a51e0bce5c2124cb734f1b6850dc0442ef
+- prior_prep_advance_90_prereg_sha256: 1ca34656405bf43fab8fb6b0481db770be5e742ce5cb30b577c4e891ebf027ab
+- prior_prep_advance_prereg_sha256: c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e
+- prior_prep_prereg_sha256: 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d
+- prior_prep_session: session_20261213T002048Z
+- prior_session_id: session_20261229T161500Z
+- prior_session_prereg_sha256: 1ca34656405bf43fab8fb6b0481db770be5e742ce5cb30b577c4e891ebf027ab
+- staging_check_json_sha256: 7e4f5b771a7a464d1133d30354fe57327fbf24bc77f896600c607d258f8bcc93
+
+Item 73 / PREP-advance-92 final PREP prereg: binds advance-90 to the session_20261229T161500Z prereg; no December outcome computed or read.
