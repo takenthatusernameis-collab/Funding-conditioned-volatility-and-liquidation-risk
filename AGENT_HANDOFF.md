@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-29T23:41:33Z; REFRESH_UTC 20261229T234133Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T00:25:00Z; REFRESH_UTC 20261230T002500Z)
 
 ## NEXT AGENT — READ THIS FIRST
 
@@ -15,7 +15,7 @@
 
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-29T23:41:33Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T00:25:00Z
 
 **SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261229T200938Z** (durable id; unchanged)
 
@@ -31,6 +31,7 @@ VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 - Helper template-resolution + audit self-correction: CLEARED — `scripts/prepare_volfwd_session.py` patched; helper suite 47/47; next agent re-verifies item-73 dry-run.
 - Root churn 499/500: headroom risk only; new artifacts go inside `research_state/session_<UTC>/`.
 - Ratchet-number correction: CLEARED — each item adds exactly one driver check: item 73 = 112→113, item 74 = 113→114, ... No 10-check jumps.
+- False baseline entry + anti-churn sid: CLEARED — removed false `prep_advance91_chain_link_and_gate_baseline_ratchet` from `VOL_FWD_BASELINE_DRIVER_CHECKS` (restored baseline to 112 checks matching genuine 161500Z/112-21); fixed `test_vol_fwd_baseline_ratcheted_to_advance92` to assert len==112 + prep_advance91 absent; changed `_prep_repo()` default sid from pre-baseline `050000Z` to post-baseline `170000Z` so anti-churn block triggers on `_prep_repo()`-based tests; reverted grandfathering tests that intentionally use pre-baseline sids. Full suite: 47/47 campaign gate + 19/19 prepare tests; both gates green.
 
 ## CAMPAIGN LOCK 73-100+ (binding, open-ended)
 
