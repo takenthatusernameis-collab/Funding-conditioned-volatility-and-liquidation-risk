@@ -1130,6 +1130,11 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # never ratcheted (112→113 unlanded). It is not a landing and must never
     # be latest, a template, or a copy-forward source.
     "session_20261230T040952Z",
+    # 2026-12-30T093500Z: quarantined prepare-only / script-only session (8
+    # stage .py files, no manifest/prereg/staging/evidence-audit/trigger JSON,
+    # no green chain). Not a landing, not a template, not a copy-forward
+    # source; must never be latest.
+    "session_20261230T093500Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
