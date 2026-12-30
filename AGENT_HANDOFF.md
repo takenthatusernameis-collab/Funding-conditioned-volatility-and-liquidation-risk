@@ -1,6 +1,8 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T01:04:45Z; REFRESH_UTC 20261230T010445Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T01:15:00Z; REFRESH_UTC 20261230T011500Z)
 
 ## NEXT AGENT — READ THIS FIRST
+
+**Campaign (binding):** `FCLR-VOL-FWD-02-20261212T091813Z` (forward-accrual volatility; volatility-track only).
 
 **Repository-name priority (binding):** From `Funding-conditioned-volatility-and-liquidation-risk`, Half 1 / funding-conditioned volatility is rank-0 and the ONLY executable heavy work. Half 2 / liquidation-risk is terminal CLOSED on the frozen panel (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10) — do NOT reopen, compute, verify, or touch it. All effort below is volatility-track.
 
@@ -13,9 +15,10 @@
 - Gates: heavywork gate PASS (`heavy_session=session_20261229T161500Z`, root 499/500, reason OK); campaign gate 19/19 PASS. No new research session; only this handoff refresh is modified and uncommitted; nothing committed since the baseline.
 - Bottleneck cleared: `pyarrow` was not installed though listed in `requirements.txt` (campaign gate A0 failed); installed via `pip install -r requirements.txt`; campaign gate now 19/19.
 
+VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T01:04:45Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T01:15:00Z
 
 **SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261229T200938Z** (durable id; unchanged)
 
