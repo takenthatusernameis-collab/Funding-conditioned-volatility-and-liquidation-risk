@@ -1,0 +1,28 @@
+# Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20261230T183000Z, PREP)
+
+- Frozen: 2026-12-30T18:36:28Z | status: FROZEN_PRE_OUTCOMES
+- sha256: a6e99b7a192395b59727ea752d608b3f775523a2969d40f1a74a1811b26f4a9f
+
+Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
+
+- backfill_manifest_json_sha256: c46768e9b544d924c17b65025b3a4ff6944e123507027a1669cfd37985c152cb
+- backfill_manifest_md_sha256: 646babd88285c6561192eabec6e772ca60fbaf3a062a1f1486fdc90135f45b59
+- execute_driver_check_json_sha256: b126e58a5a60c7cb90e2a6165bd1439ef0dc06e3cbf19598b92d7b969b4e23d3
+- frontier_recompute_json_sha256: ad90d7fe6a5938bddbe7986ac718290be9e65ca8777afc4f1f1e27fa54435613
+- frontier_recompute_py_sha256: 002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd
+- premium_check_json_sha256: 4174b97e3e54dfd8e313c36dc706586bef766551bff038d5cab75ca38d912def
+- prep_coverage_state: panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)
+- prior_prep_advance_2_prereg_sha256: 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0
+- prior_prep_advance_3_prereg_sha256: 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa
+- prior_prep_advance_83_prereg_sha256: 6ca6b2c6f115bbeaf9729038fff08391db89ea029c94aae5a86a9d842b2d7b39
+- prior_prep_advance_84_prereg_sha256: 152f9a3028b5943d2739cf3180dbddfe5a17bfafdf2b8d9d7c437d983ffc8311
+- prior_prep_advance_85_prereg_sha256: 55644bd9517ba0c049e94f80204167a51e0bce5c2124cb734f1b6850dc0442ef
+- prior_prep_advance_90_prereg_sha256: 1ca34656405bf43fab8fb6b0481db770be5e742ce5cb30b577c4e891ebf027ab
+- prior_prep_advance_prereg_sha256: c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e
+- prior_prep_prereg_sha256: 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d
+- prior_prep_session: session_20261213T002048Z
+- prior_session_id: session_20261229T161500Z
+- prior_session_prereg_sha256: 1ca34656405bf43fab8fb6b0481db770be5e742ce5cb30b577c4e891ebf027ab
+- staging_check_json_sha256: 518f45d829496e7715c31a94068dee0498cd764ea2099cc82f272dcb3d2de91f
+
+Item 73 / PREP-advance-92 FINAL: prep_advance91_chain_link_and_gate_baseline_ratchet landed and verified 113/113; full coherent chain rebuilt fresh (backfill -> frontier -> premium -> staging -> driver self-test pass 2).

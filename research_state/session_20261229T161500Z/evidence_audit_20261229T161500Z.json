@@ -198,7 +198,7 @@
  "frontier_recompute_py_sha256": "002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd",
  "frozen_before_outcomes": true,
  "gate_binder": "FCLR-VOL-FWD two-phase binder; PREP-advance-91 keeps driver+staging required/content-bound in both phases and satisfies anti-churn via the new deliverable prep_advance90_chain_link_and_gate_baseline_ratchet (source-backed in the copied driver/staging .py, named honestly in this trigger). Remaining section-2C backlog: the next item in AGENT_HANDOFF.md section 2C, in order, one per zero-download session.",
- "generated_utc": "2026-12-30T06:16:22Z",
+ "generated_utc": "2026-12-30T18:28:14Z",
  "holdout_opened": false,
  "look3_prereg_frozen": {
   "campaign_id": "FCLR-VOL-FWD-03-20261214T080559Z",
@@ -334,7 +334,7 @@
  "prior_prep_advance_88_prereg_sha256": "0bc54be2021fd6202fece73f5cc7f61fccf2ba12b86da1f42004c0394feabbd4",
  "prior_prep_advance_89_prereg_sha256": "b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813",
  "prior_prep_advance_8_prereg_sha256": "8a66ca88a6dc7a6db582a42c32d6487a3e843f0fcbb5f82ea66356cf4a93c16d",
- "prior_prep_advance_90_prereg_sha256": "94a0ec701adfb6d6204e94f9e33ffc91ccac6d044a733ef9e539fb5c184ebe4f",
+ "prior_prep_advance_90_prereg_sha256": "1ca34656405bf43fab8fb6b0481db770be5e742ce5cb30b577c4e891ebf027ab",
  "prior_prep_advance_9_prereg_sha256": "3f7df800b444c496cebdcaffdc8fda79d355df95f566fe8f607a402dc3ac8a00",
  "prior_prep_advance_prereg_sha256": "c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e",
  "prior_prep_prereg_sha256": "2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d",

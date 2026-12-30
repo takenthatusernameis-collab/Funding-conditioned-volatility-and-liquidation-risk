@@ -1710,19 +1710,21 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     "prep_advance87_chain_link_and_gate_baseline_ratchet",
     "prep_advance88_chain_link_and_gate_baseline_ratchet",
     # 2026-12-30T07:19:00Z: prep_advance89 was missing from this set (111
-    # entries) while the genuine 161500Z/112-21 driver has 112 entries
-    # including prep_advance89. Restored so the baseline set exactly matches
-    # the genuine 112-check driver; prep_advance91 remains absent because
-    # item 73 / PREP-advance-92 is NOT LANDED.
+    # entries) while the genuine 161500Z/112-21 driver had 112 entries
+    # including prep_advance89. Restored so the pre-73 set exactly matched
+    # that driver; item 73 later added prep_advance91, making the set 113.
     "prep_advance89_chain_link_and_gate_baseline_ratchet",
     # Ratcheted 2026-12-29 (PREP-advance-91 / item 72,
     # session_20261229T161500Z): driver-kind item 72 landed (driver 112-21,
     # all_checks_match=true, audit matched, trigger fired). Its deliverable is
     # prep_advance90_chain_link_and_gate_baseline_ratchet. Baseline 161500Z/112-21.
-    # Item 73 / PREP-advance-92 is NOT LANDED. The quarantined
-    # session_20261230T103500Z/113-21 attempt is not a baseline and must not
-    # be selected; prep_advance91 is therefore absent from this 112-check set.
+    # Ratcheted 2026-12-30 (PREP-advance-92 / item 73,
+    # session_20261230T183000Z): driver-kind item 73 landed (driver 113-21,
+    # all_checks_match=true, audit matched, trigger fired with new deliverable
+    # prep_advance91_chain_link_and_gate_baseline_ratchet). Baseline is now
+    # 183000Z/113-21; prep_advance91 is present and prep_advance92 is absent.
     "prep_advance90_chain_link_and_gate_baseline_ratchet",
+    "prep_advance91_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
