@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T23:34:51Z; REFRESH_UTC 20261230T233451Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T23:36:41Z; REFRESH_UTC 20261230T233641Z)
 
 > **SINGLE DURABLE HANDOFF — THIS FILE IS THE ONLY SOURCE OF TRUTH.** Ignore `handoff_archive/` and every other handoff copy. If this file and anything else disagree, this file wins.
 
@@ -39,7 +39,7 @@ Items 74-100 are mandatory heavy work, one genuine `session_<UTC>/` each, in ord
 
 A handoff-only/refresh-only/verify-only/probe-only/prepare-only/gate-only/re-run/JSON-only-fake/copy-forward/generator/comment-only-check/constant-`True`/quarantined session is NOT progress and NOT an exit. The heavywork gate fails closed on `HANDOFF_STALE_LATEST_SESSION`, `PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE`, `PREP_BASELINE_CHECKS_MISSING`, unbacked new-check names, comment-only/constant/JSON-only fakes, and quarantined sessions. A green gate with `session_20261230T183000Z` still latest is the documented blind spot before `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z`, NOT completion. The separate `python3 scripts/check_current_item_obligation.py` is RED by design until item 74 is LANDED or ESCALATED with a named blocker; it is the mandatory work-order check and must exit 0 before any refresh-only/verify-only exit. Only (a) a fresh genuine `session_<UTC>/` landing `prep_advance92_chain_link_and_gate_baseline_ratchet`, full coherent chain rebuild, ratchet 113→114, both gates + full suite green, and this handoff rewritten LAST, or (b) explicit escalation with evidence and a named blocker, is an acceptable exit. Never exit idle. If you are reading this and have not landed item 74, you are not done.
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T23:34:51Z (SUPERSEDES ALL PRIOR MESSAGES)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T23:36:41Z (SUPERSEDES ALL PRIOR MESSAGES)
 
 **SINGLE DURABLE HANDOFF — THIS FILE IS THE ONLY SOURCE OF TRUTH.** Repo priority (binding): `Funding-conditioned-volatility-and-liquidation-risk` → Rank 0 = Half 1 funding-conditioned volatility campaign `FCLR-VOL-FWD-02-20261212T091813Z` (volatility-track only); Half 2 liquidation-risk terminal CLOSED (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10) — do NOT reopen, compute, verify, or touch it. All effort is volatility-track only.
 
