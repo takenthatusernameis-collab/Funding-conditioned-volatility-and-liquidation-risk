@@ -1,8 +1,8 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T09:33:45Z; REFRESH_UTC 20261230T093345Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T10:20:05Z; REFRESH_UTC 20261230T102005Z)
 
 > **SINGLE DURABLE HANDOFF — THIS FILE IS THE ONLY SOURCE OF TRUTH.** Ignore `handoff_archive/` and every other handoff copy. If this file and anything else disagree, this file wins.
 
-## BOTTLENECK REGISTER AND NEXT-FOCUS CAMPAIGN — REFRESH 2026-12-30T09:33:45Z
+## BOTTLENECK REGISTER AND NEXT-FOCUS CAMPAIGN — REFRESH 2026-12-30T10:20:05Z
 
 - **Repository-name priority (binding):** `Funding-conditioned-volatility-and-liquidation-risk` → Rank 0 is **Half 1 — funding-conditioned volatility**, campaign `FCLR-VOL-FWD-02-20261212T091813Z` (forward-accrual volatility; volatility-track only). **Half 2 — liquidation-risk is terminal CLOSED** (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10): do NOT reopen, compute, verify, or touch it. All effort below is volatility-track only.
 - **Only active bottleneck:** item 73 / PREP-advance-92 is **NOT LANDED**. There is no peer/parallel session, no background research process, and no other blocked session. The quarantined attempts (`070948Z`, `081000Z`, `130807Z`, `150000Z`, `020200Z`, `040952Z`, `052000Z`, `061500Z`) are archived under `handoff_archive/quarantined_session_*` and added to `VOL_FWD_QUARANTINED_SESSION_IDS`; they are not workstreams and must not be resumed, promoted, used as templates/baselines, or copy-forwarded.
