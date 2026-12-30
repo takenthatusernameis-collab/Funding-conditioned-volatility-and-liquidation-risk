@@ -1,6 +1,6 @@
 # Backfill Manifest — FCLR-VOL-FWD-02 PREP-advance-5 remainder-only probe (session_20261230T183000Z)
 
-- Started: 2026-12-30T18:30:59Z  Finished: 2026-12-30T18:31:05Z
+- Started: 2026-12-30T20:42:55Z  Finished: 2026-12-30T20:43:00Z
 - Source: Binance Vision public archive (unauthenticated) (unauthenticated)
 - Mode: remainder-only probe: present cells sha256 re-verified locally vs session_20261229T161500Z manifest; only FAILED remainder HEAD-probed (1 try, 8-way concurrency); HTTP-200 remainder cells downloaded+verified as in the full backfill script
 - Expected files: 1310

@@ -1,6 +1,6 @@
 # Premium Value-Check — FCLR-VOL-FWD-02 look 2
 
-- Generated: 2026-12-30T18:31:12Z | Session: session_20261230T183000Z
+- Generated: 2026-12-30T20:43:00Z | Session: session_20261230T183000Z
 - Campaign: FCLR-VOL-FWD-02-20261212T091813Z
 - Cells checked: 380 / 425 expected in panel
 - Flagged corrupt (median|close| > 0.05 or rows < 24): 0
