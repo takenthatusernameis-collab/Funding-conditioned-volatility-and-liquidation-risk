@@ -1104,6 +1104,14 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # handoff_archive/quarantined_session_20261230T020200Z_broken_nongreen_...
 "session_20261229T150000Z",
     "session_20261230T020200Z",
+    # 2026-12-30T040952Z: quarantined broken non-green item-73 /
+    # PREP-advance-92 partial. It had all_checks_match=false (execute_driver,
+    # execute_adapted_audit_rehearsal, execute_look2_end_to_end_rehearsal all
+    # false), missing trigger_check_20261230T040952Z.json, and driver
+    # prep_advance91_chain_link_and_gate_baseline_ratchet=true yet baseline
+    # never ratcheted (112→113 unlanded). It is not a landing and must never
+    # be latest, a template, or a copy-forward source.
+    "session_20261230T040952Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
@@ -1624,11 +1632,6 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # all_checks_match=true, audit matched, trigger fired). Its deliverable is
     # prep_advance90_chain_link_and_gate_baseline_ratchet. Baseline 161500Z/112-21.
     "prep_advance90_chain_link_and_gate_baseline_ratchet",
-    # Ratcheted 2026-12-30 (PREP-advance-92 / item 73,
-    # session_20261230T040952Z): driver-kind item 73 landed (driver 113-21,
-    # all_checks_match=true, audit matched, trigger fired). Its deliverable is
-    # prep_advance91_chain_link_and_gate_baseline_ratchet. Baseline 040952Z/113-21.
-    "prep_advance91_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
