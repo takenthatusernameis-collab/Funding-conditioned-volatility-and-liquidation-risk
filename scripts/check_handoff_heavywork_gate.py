@@ -1094,7 +1094,16 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # blocked the heavywork gate. It contains no prep_advance91 deliverable,
     # no chain rebuild, and no JSON outputs. It must never be latest, a
     # template, or a copy-forward source.
-    "session_20261229T150000Z",
+    # 2026-12-30T031437Z: quarantined broken non-green item-73 /
+    # PREP-advance-92 partial. It had prep_advance91_chain_link_and_gate_
+    # baseline_ratchet=true but all_checks_match=false with chain-link
+    # regressions (prep_advance85/87/88/89/90 false) and binding mismatches
+    # (prereg_binds_current_files, driver_check_matched,
+    # driver_hardening_checks_present_and_true false). It is not a landing and
+    # must never be latest, a template, or a copy-forward source. Moved to
+    # handoff_archive/quarantined_session_20261230T020200Z_broken_nongreen_...
+"session_20261229T150000Z",
+    "session_20261230T020200Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
