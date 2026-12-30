@@ -1130,6 +1130,20 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # never ratcheted (112→113 unlanded). It is not a landing and must never
     # be latest, a template, or a copy-forward source.
     "session_20261230T040952Z",
+    # 2026-12-30T103500Z: quarantined broken non-green item-73 / PREP-advance-92
+    # partial. It was the newest session and caused HANDOFF_STALE_LATEST_SESSION:session_20261230T103500Z
+    # before quarantine. It had a full chain (backfill manifest, frontier recompute,
+    # premium check, prereg, staging, evidence audit + alias, trigger) and claimed
+    # prep_advance91_chain_link_and_gate_baseline_ratchet=true / 112→113, but
+    # its execute-driver check was non-green (all_checks_match=false with
+    # execute_adapted_audit_rehearsal_all_checks_match=false and
+    # execute_look2_end_to_end_rehearsal_all_checks_match=false) and its evidence
+    # audit was non-green (all_checks_match=false; driver_check_matched=false;
+    # prereg_binds_current_files=false). It is NOT a landing and must never be
+    # latest, a template, a baseline, or a copy-forward source. Moved to
+    # handoff_archive/quarantined_session_20261230T103500Z_broken_nongreen_20261230T112442Z
+    # at 2026-12-30T11:24:42Z.
+    "session_20261230T103500Z",
     # 2026-12-30T093500Z: quarantined prepare-only / script-only session (8
     # stage .py files, no manifest/prereg/staging/evidence-audit/trigger JSON,
     # no green chain). Not a landing, not a template, not a copy-forward
@@ -1655,13 +1669,10 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # session_20261229T161500Z): driver-kind item 72 landed (driver 112-21,
     # all_checks_match=true, audit matched, trigger fired). Its deliverable is
     # prep_advance90_chain_link_and_gate_baseline_ratchet. Baseline 161500Z/112-21.
-    # Ratcheted 2026-12-30 (PREP-advance-92 / item 73,
-    # session_20261230T103500Z): driver-kind item 73 landed (driver 113-21,
-    # all_checks_match=true, audit matched, trigger fired). Its deliverable is
-    # prep_advance91_chain_link_and_gate_baseline_ratchet. The 113-check
-    # baseline is the new session; 161500Z remains the prior genuine 112-21.
+    # Item 73 / PREP-advance-92 is NOT LANDED. The quarantined
+    # session_20261230T103500Z/113-21 attempt is not a baseline and must not
+    # be selected; prep_advance91 is therefore absent from this 112-check set.
     "prep_advance90_chain_link_and_gate_baseline_ratchet",
-    "prep_advance91_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
