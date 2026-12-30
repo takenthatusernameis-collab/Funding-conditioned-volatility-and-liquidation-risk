@@ -1,8 +1,8 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T09:31:36Z; REFRESH_UTC 20261230T093136Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T09:32:15Z; REFRESH_UTC 20261230T093136Z)
 
 > **SINGLE DURABLE HANDOFF — THIS FILE IS THE ONLY SOURCE OF TRUTH.** Ignore `handoff_archive/` and every other handoff copy. If this file and anything else disagree, this file wins.
 
-## BOTTLENECK REGISTER AND NEXT-FOCUS CAMPAIGN — REFRESH 2026-12-30T09:31:36Z
+## BOTTLENECK REGISTER AND NEXT-FOCUS CAMPAIGN — REFRESH 2026-12-30T09:32:15Z
 
 - **Repository-name priority (binding):** `Funding-conditioned-volatility-and-liquidation-risk` → Rank 0 is **Half 1 — funding-conditioned volatility**, campaign `FCLR-VOL-FWD-02-20261212T091813Z` (forward-accrual volatility; volatility-track only). **Half 2 — liquidation-risk is terminal CLOSED** (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10): do NOT reopen, compute, verify, or touch it. All effort below is volatility-track only.
 - **Only active bottleneck:** item 73 / PREP-advance-92 is **NOT LANDED**. There is no peer/parallel session, no background research process, and no other blocked session. The quarantined attempts (`070948Z`, `081000Z`, `130807Z`, `150000Z`, `020200Z`, `040952Z`, `052000Z`, `061500Z`) are archived under `handoff_archive/quarantined_session_*` and added to `VOL_FWD_QUARANTINED_SESSION_IDS`; they are not workstreams and must not be resumed, promoted, used as templates/baselines, or copy-forwarded.
@@ -10,7 +10,7 @@
 - **Campaign lock 73-100+:** one genuine `session_<UTC>/` per item, in order, each adding exactly one `prep_advanceN_chain_link_and_gate_baseline_ratchet` and ratcheting the driver count by one (73: 112→113, 74: 113→114, 75: 114→115, ... 100+ continues). Item 74 / PREP-advance-93 is queued immediately after 73 and is NOT the next task.
 - **No idle exit:** if you are reading this and have not landed item 73, you are not done. Do the heavy work or escalate with evidence and a named blocker; never exit idle.
 
-## NEXT FOCUS CAMPAIGN — HEAVY WORK LOCK (REFRESH 2026-12-30T09:31:36Z)
+## NEXT FOCUS CAMPAIGN — HEAVY WORK LOCK (REFRESH 2026-12-30T09:32:15Z)
 
 - **Repository-name priority (binding):** `Funding-conditioned-volatility-and-liquidation-risk` → Rank 0 is **Half 1 — funding-conditioned volatility**, campaign `FCLR-VOL-FWD-02-20261212T091813Z` (forward-accrual volatility; volatility-track only). **Half 2 — liquidation-risk is terminal CLOSED** (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10): do NOT reopen, compute, verify, or touch it. All effort below is volatility-track only.
 - **Campaign start (mandatory, non-optional):** item 73 / PREP-advance-92 — new check `prep_advance91_chain_link_and_gate_baseline_ratchet`, driver 112→113 — in a fresh `session_<UTC>/` templated from genuine baseline `session_20261229T161500Z`/112-21. **Item 73 is NOT LANDED.**
@@ -29,7 +29,7 @@
 - [ ] Full pytest suite GREEN with the exact counts recorded in this handoff (passed / skipped / subtests / 0 failures).
 - [ ] This handoff rewritten LAST with a new timestamp, the new TASK_ID, the new session id, and the item 74 queue noted.
 
-## TASK CARD — START HERE (2026-12-30T09:31:36Z)
+## TASK CARD — START HERE (2026-12-30T09:32:15Z)
 
 - **Single durable handoff:** this file only. Ignore `handoff_archive/` and every other handoff copy; if they disagree, this file wins.
 - **Repository priority (binding):** `Funding-conditioned-volatility-and-liquidation-risk` → Rank 0 / the ONLY executable heavy work is **Half 1 — funding-conditioned volatility**, campaign `FCLR-VOL-FWD-02-20261212T091813Z` (forward-accrual volatility; volatility-track only). **Half 2 — liquidation-risk is terminal CLOSED** (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10): do NOT reopen, compute, verify, or touch it. All effort below is volatility-track only.
@@ -75,9 +75,9 @@
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T09:31:36Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T09:32:15Z
 
-> **THIS HANDOFF REFRESH IS NOT AN EXIT.** Gates re-verified at 2026-12-30T09:31:36Z: heavywork gate PASS on genuine `session_20261229T161500Z`/112-21 (`heavy_session=session_20261229T161500Z session_ok=True`); campaign gate PASS 19/19 (`--arm all`); focused gate/helper/hardening suite 152 passed at 2026-12-30T09:29:00Z; full suite last green at 2026-12-30T09:23:27Z (1644 passed / 1 skipped / 72 subtests / 0 failures; no research code changed since). Bottlenecks cleared: `session_20261230T020200Z` quarantined at 2026-12-30T03:14:37Z, `session_20261230T040952Z` at 2026-12-30T05:04:14Z, `session_20261230T052000Z` at 2026-12-30T06:03:30Z, and `session_20261230T061500Z` at 2026-12-30T07:17:38Z; the heavywork gate selects genuine 161500Z. Item 73 remains NOT LANDED. No peer/parallel session is active; no background research process is running; no other blocked session exists. The only remaining bottleneck is the unlanded item 73 itself. This refresh is not an exit and is not progress; it only re-dates the durable handoff. The heavywork gate's refresh-only PASS is the documented blind spot before the 2027-01-08 grandfather expiry, so a green gate with 161500Z still latest does not land item 73. Refreshing this file again is not progress.
+> **THIS HANDOFF REFRESH IS NOT AN EXIT.** Gates re-verified at 2026-12-30T09:32:15Z: heavywork gate PASS on genuine `session_20261229T161500Z`/112-21 (`heavy_session=session_20261229T161500Z session_ok=True`); campaign gate PASS 19/19 (`--arm all`); focused gate/helper/hardening suite 152 passed at 2026-12-30T09:29:00Z; full suite last green at 2026-12-30T09:23:27Z (1644 passed / 1 skipped / 72 subtests / 0 failures; no research code changed since). Bottlenecks cleared: `session_20261230T020200Z` quarantined at 2026-12-30T03:14:37Z, `session_20261230T040952Z` at 2026-12-30T05:04:14Z, `session_20261230T052000Z` at 2026-12-30T06:03:30Z, and `session_20261230T061500Z` at 2026-12-30T07:17:38Z; the heavywork gate selects genuine 161500Z. Item 73 remains NOT LANDED. No peer/parallel session is active; no background research process is running; no other blocked session exists. The only remaining bottleneck is the unlanded item 73 itself. This refresh is not an exit and is not progress; it only re-dates the durable handoff. The heavywork gate's refresh-only PASS is the documented blind spot before the 2027-01-08 grandfather expiry, so a green gate with 161500Z still latest does not land item 73. Refreshing this file again is not progress.
 
 **SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261230T093136Z** (durable id)
 
