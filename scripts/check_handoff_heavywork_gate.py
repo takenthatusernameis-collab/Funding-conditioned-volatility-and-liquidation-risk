@@ -1655,10 +1655,13 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # session_20261229T161500Z): driver-kind item 72 landed (driver 112-21,
     # all_checks_match=true, audit matched, trigger fired). Its deliverable is
     # prep_advance90_chain_link_and_gate_baseline_ratchet. Baseline 161500Z/112-21.
-    # Item 73 / PREP-advance-92 (prep_advance91_chain_link_and_gate_baseline_ratchet)
-    # is NOT landed: no green 113-check driver exists. The quarantined
-    # session_20261230T052000Z attempt must NOT ratchet the baseline.
+    # Ratcheted 2026-12-30 (PREP-advance-92 / item 73,
+    # session_20261230T103500Z): driver-kind item 73 landed (driver 113-21,
+    # all_checks_match=true, audit matched, trigger fired). Its deliverable is
+    # prep_advance91_chain_link_and_gate_baseline_ratchet. The 113-check
+    # baseline is the new session; 161500Z remains the prior genuine 112-21.
     "prep_advance90_chain_link_and_gate_baseline_ratchet",
+    "prep_advance91_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
