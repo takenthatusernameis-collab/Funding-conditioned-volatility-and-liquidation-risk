@@ -1,8 +1,8 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T20:21:55Z; REFRESH_UTC 20261230T202155Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T20:29:20Z; REFRESH_UTC 20261230T202920Z)
 
 > **SINGLE DURABLE HANDOFF — THIS FILE IS THE ONLY SOURCE OF TRUTH.** Ignore `handoff_archive/` and every other handoff copy. If this file and anything else disagree, this file wins.
 
-## CURRENT VERIFIED STATE — 2026-12-30T20:21:55Z (LATEST AUTHORITATIVE; SUPERSEDES ALL PRIOR REFRESHES)
+## CURRENT VERIFIED STATE — 2026-12-30T20:29:20Z (LATEST AUTHORITATIVE; SUPERSEDES ALL PRIOR REFRESHES)
 
 - **Repository-name priority (binding):** `Funding-conditioned-volatility-and-liquidation-risk` → Rank 0 = Half 1 — funding-conditioned volatility, campaign `FCLR-VOL-FWD-02-20261212T091813Z` (forward-accrual volatility; volatility-track only). Half 2 — liquidation-risk is terminal CLOSED (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10): do NOT reopen, compute, verify, or touch it. All effort below is volatility-track only.
 - **Item 73 / PREP-advance-92 IS LANDED** at genuine `session_20261230T183000Z`/113-21: execute driver 113/113 `all_checks_match=true` with zero false checks, including `prep_advance91_chain_link_and_gate_baseline_ratchet`; evidence audit 20/20 `all_checks_match=true`; trigger fired with `new_tested_deliverable = prep_advance91_chain_link_and_gate_baseline_ratchet`, `new_deliverable_checks_passed=true`, `prep_verdict = PREP_ADVANCE92_COMPLETE_NO_OUTCOME_COMPUTED`; heavywork gate PASS with `heavy_session=session_20261230T183000Z session_ok=True root=499/500 reason=OK` (root is a file-count cap, not a failure); campaign gate PASS 19/19; focused gate/helper/hardening suite 67 passed. The gate baseline set is **113** (includes `prep_advance91`, excludes `prep_advance92`); the genuine anti-churn baseline session remains `session_20261229T161500Z`/112-21.
@@ -31,13 +31,13 @@ Items 74-100 are mandatory heavy work, one genuine `session_<UTC>/` each, in ord
 
 A handoff-only/refresh-only/verify-only/probe-only/prepare-only/gate-only/re-run/JSON-only-fake/copy-forward/generator/comment-only-check/constant-`True`/quarantined session is NOT progress and NOT an exit. The heavywork gate fails closed on `HANDOFF_STALE_LATEST_SESSION`, `PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE`, `PREP_BASELINE_CHECKS_MISSING`, unbacked new-check names, comment-only/constant/JSON-only fakes, and quarantined sessions. A green gate with `session_20261230T183000Z` still latest is the documented blind spot before `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z`, NOT completion. Only (a) a fresh genuine `session_<UTC>/` landing `prep_advance92_chain_link_and_gate_baseline_ratchet`, full coherent chain rebuild, ratchet 113→114, both gates + full suite green, and this handoff rewritten LAST, or (b) explicit escalation with evidence and a named blocker, is an acceptable exit. Never exit idle. If you are reading this and have not landed item 74, you are not done.
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T20:21:55Z (SUPERSEDES ALL PRIOR MESSAGES)
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T20:29:20Z (SUPERSEDES ALL PRIOR MESSAGES)
 
 **SINGLE DURABLE HANDOFF — THIS FILE IS THE ONLY SOURCE OF TRUTH.** Repo priority (binding): `Funding-conditioned-volatility-and-liquidation-risk` → Rank 0 = Half 1 funding-conditioned volatility campaign `FCLR-VOL-FWD-02-20261212T091813Z` (volatility-track only); Half 2 liquidation-risk terminal CLOSED (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10) — do NOT reopen, compute, verify, or touch it. All effort is volatility-track only.
 
 **Bottlenecks cleared:** `session_20261230T194000Z` non-green item-74 partial quarantined at 2026-12-30T20:21:55Z (it caused `HANDOFF_STALE_LATEST_SESSION:session_20261230T194000Z`); moved to `handoff_archive/quarantined_session_*` and added to `VOL_FWD_QUARANTINED_SESSION_IDS`. All prior quarantined sessions (27 ids) remain archived and gate-rejecting. No peer/parallel session active; no background research process; no other blocked session. The only remaining bottleneck is the unlanded item 74 itself.
 
-**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-93-ITEM-74-20261230T202155Z** (durable id)
+**SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-93-ITEM-74-20261230T202920Z** (durable id)
 
 **CURRENT ITEM: 74 / PREP-advance-93 — NOT STARTED.** New deliverable = exactly one real driver check `prep_advance92_chain_link_and_gate_baseline_ratchet` (non-comment, non-literal assignment in the new driver `.py`), ratcheting `VOL_FWD_BASELINE_DRIVER_CHECKS` 113→114 (add 92, remove none). Template must be the genuine `session_20261230T183000Z`/113-21 (NOT `session_20261229T161500Z`/112-21, NOT any quarantined session). Item 73 IS LANDED at `session_20261230T183000Z`/113-21 (driver 113/113 all true incl. `prep_advance91`, audit 20/20, trigger fired). Item 75 / PREP-advance-94 is queued after 74 and is NOT the next task.
 
