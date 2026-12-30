@@ -1,6 +1,6 @@
 {
  "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
- "checked_utc": "2026-12-30T10:43:10Z",
+ "checked_utc": "2026-12-30T10:47:35Z",
  "executed_verdict": null,
  "new_deliverable_checks_passed": true,
  "new_tested_deliverable": "New tested deliverable (section 2C): prep_advance91_chain_link_and_gate_baseline_ratchet -- validates the advance-91 prereg chain link and ratchets the heavywork gate baseline from 112 to 113 by binding the current prereg sha and pinning prior advances 87-90",
