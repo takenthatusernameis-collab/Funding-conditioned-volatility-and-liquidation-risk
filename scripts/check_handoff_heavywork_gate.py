@@ -1104,7 +1104,8 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # handoff_archive/quarantined_session_20261230T020200Z_broken_nongreen_...
 "session_20261229T150000Z",
     "session_20261230T020200Z",
-    # 2026-12-30T040952Z: quarantined broken non-green item-73 /
+    "session_20261230T052000Z",
+    # 2026-12-30T052000Z: quarantined broken non-green item-73 / PREP-advance-92 partial discovered during handoff refresh.
     # PREP-advance-92 partial. It had all_checks_match=false (execute_driver,
     # execute_adapted_audit_rehearsal, execute_look2_end_to_end_rehearsal all
     # false), missing trigger_check_20261230T040952Z.json, and driver
