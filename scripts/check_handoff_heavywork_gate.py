@@ -1209,6 +1209,14 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # baseline_ratchet or the 113→114 ratchet. It is NOT a landing, template,
     # baseline, or copy-forward source; must never be latest.
     "session_20261230T194000Z",
+    # 2026-12-30T21:35:00Z: quarantined prepare-only / script-only session
+    # (session_20261230T204600Z) that was newer than the genuine baseline
+    # session_20261230T183000Z/113-21 and blocked the gate with
+    # HANDOFF_STALE_LATEST_SESSION:session_20261230T204600Z. It carried only
+    # the 8 stage .py scripts with no evidence_audit_*.json, trigger_check_*.json,
+    # or backfill manifest — an incomplete chain, not a landing. It is NOT a
+    # template, baseline, or copy-forward source; must never be latest.
+    "session_20261230T204600Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
