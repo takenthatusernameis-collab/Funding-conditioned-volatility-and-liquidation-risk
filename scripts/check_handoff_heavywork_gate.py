@@ -1199,6 +1199,16 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # 2026-12-30T17:40:55Z. It is NOT a landing, template, baseline, or
     # copy-forward source; must never be latest.
     "session_20261230T173501Z",
+    # 2026-12-30T20:21:55Z: quarantined non-green item-74 / PREP-advance-93
+    # partial (session_20261230T194000Z). It is newer than the genuine baseline
+    # session_20261230T183000Z/113-21 (item 73 LANDED, driver 113/113 all true
+    # incl. prep_advance91) but is itself non-green: execute-driver
+    # all_checks_match=false with both execute rehearsals false, and it has no
+    # evidence_audit_*.json and no trigger_check_*.json, so the chain is
+    # incomplete. It does not demonstrate prep_advance92_chain_link_and_gate_
+    # baseline_ratchet or the 113→114 ratchet. It is NOT a landing, template,
+    # baseline, or copy-forward source; must never be latest.
+    "session_20261230T194000Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
