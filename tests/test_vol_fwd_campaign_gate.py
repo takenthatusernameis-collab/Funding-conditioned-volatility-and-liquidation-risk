@@ -830,15 +830,16 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             new_deliverable_checks_passed=True)
 
     def test_vol_fwd_baseline_ratcheted_to_advance92(self):
-        # Item 73 / PREP-advance-92 is LANDED at
-        # session_20261230T052000Z/113-21, so the genuine baseline is now
-        # 052000Z/113-21 with prep_advance91 included and prep_advance92
-        # absent (item 74 / PREP-advance-93 is the next mandatory check).
-        # The anti-churn copy-forward baseline remains the prior genuine
-        # 161500Z/112-21 so a later session cannot copy-forward this set.
+        # Item 73 / PREP-advance-92 is NOT LANDED. The genuine baseline is
+        # session_20261229T161500Z/112-21 with prep_advance90 included and
+        # prep_advance91 absent (item 73 / PREP-advance-92 is the next
+        # mandatory check, ratcheting 112->113 when landed in a fresh
+        # genuine session). The anti-churn copy-forward baseline is the
+        # prior genuine 161500Z/112-21 so a later session cannot
+        # copy-forward this set.
         self.assertEqual(gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION,
                           "session_20261229T161500Z")
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 113)
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 112)
         self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 21)
         self.assertIn(
             "prep_advance89_chain_link_and_gate_baseline_ratchet",
@@ -846,7 +847,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertIn(
             "prep_advance90_chain_link_and_gate_baseline_ratchet",
             gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
-        self.assertIn(
+        self.assertNotIn(
             "prep_advance91_chain_link_and_gate_baseline_ratchet",
             gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
         self.assertNotIn(

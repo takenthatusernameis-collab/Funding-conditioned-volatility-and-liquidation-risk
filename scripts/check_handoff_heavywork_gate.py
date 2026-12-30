@@ -1623,21 +1623,14 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # prep_advance88_chain_link_and_gate_baseline_ratchet. Baseline 201000Z/110-21.
     "prep_advance87_chain_link_and_gate_baseline_ratchet",
     "prep_advance88_chain_link_and_gate_baseline_ratchet",
-    # Ratcheted 2026-12-29 (PREP-advance-90 / item 71,
-    # session_20261229T045000Z): driver-kind item 71 landed (driver 111-21,
-    # all_checks_match=true, audit 20/20, trigger fired). Its deliverable is
-    # prep_advance89_chain_link_and_gate_baseline_ratchet. Baseline 045000Z/111-21.
-    "prep_advance89_chain_link_and_gate_baseline_ratchet",
     # Ratcheted 2026-12-29 (PREP-advance-91 / item 72,
     # session_20261229T161500Z): driver-kind item 72 landed (driver 112-21,
     # all_checks_match=true, audit matched, trigger fired). Its deliverable is
     # prep_advance90_chain_link_and_gate_baseline_ratchet. Baseline 161500Z/112-21.
+    # Item 73 / PREP-advance-92 (prep_advance91_chain_link_and_gate_baseline_ratchet)
+    # is NOT landed: no green 113-check driver exists. The quarantined
+    # session_20261230T052000Z attempt must NOT ratchet the baseline.
     "prep_advance90_chain_link_and_gate_baseline_ratchet",
-    # Ratcheted 2026-12-30 (PREP-advance-92 / item 73,
-    # session_20261230T052000Z): driver-kind item 73 landed (driver 113-21,
-    # all_checks_match=true, audit matched, trigger fired). Its deliverable is
-    # prep_advance91_chain_link_and_gate_baseline_ratchet. Baseline 052000Z/113-21.
-    "prep_advance91_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",

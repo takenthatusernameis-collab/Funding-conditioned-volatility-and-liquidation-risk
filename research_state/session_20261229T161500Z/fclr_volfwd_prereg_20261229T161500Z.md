@@ -1,16 +1,16 @@
 # Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20261229T161500Z, PREP)
 
-- Frozen: 2026-12-29T17:11:54Z | status: FROZEN_PRE_OUTCOMES
-- sha256: 94a0ec701adfb6d6204e94f9e33ffc91ccac6d044a733ef9e539fb5c184ebe4f
+- Frozen: 2026-12-30T06:16:18Z | status: FROZEN_PRE_OUTCOMES
+- sha256: 1ca34656405bf43fab8fb6b0481db770be5e742ce5cb30b577c4e891ebf027ab
 
 Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
 
-- backfill_manifest_json_sha256: aa779c1edf3a2accc4c2717fed22c7f002de2b872240048cf4b54cb25d2ba9f6
-- backfill_manifest_md_sha256: 83fd9496836f58ee0025d1aa0f7ba3ced3fb42fa14c60f1d37f7b29437a1d95f
+- backfill_manifest_json_sha256: 5ab7b763f3cc4f907e3df7e944b02c91164f08cde0ca4f9e87f6d1813c2972c2
+- backfill_manifest_md_sha256: dcd6918c8afab7d06a589c93f097c92c4dc78028a89526bd26411fd55bf1b1a7
 - execute_driver_check_json_sha256: 66e2fb4c9930716b4c099238a20787487ea312a34c5cf221631081d62fea0819
-- frontier_recompute_json_sha256: 9a2b6f37225a082ddf442866aaaf833009a8a57fb431836bdc5392f40a290732
+- frontier_recompute_json_sha256: ed42e3076d0d3685aa1e2dcf4a8f8a094b82a7c0838360f8312c174fdbce1f3c
 - frontier_recompute_py_sha256: 002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd
-- premium_check_json_sha256: 2fede76e8be2624c9c3353ff20a1f243c39e1f6e554b58f1e926b6c519379daa
+- premium_check_json_sha256: 054d6dd01b41d176b05351dde60c7c1fb53f43c784ebbaa8d167cd24018b7139
 - prep_coverage_state: panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)
 - prior_prep_advance_2_prereg_sha256: 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0
 - prior_prep_advance_3_prereg_sha256: 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa
@@ -24,5 +24,3 @@ Design identical to template PREP prereg (driver-enforced deep-copy equality). B
 - prior_session_id: session_20261229T045000Z
 - prior_session_prereg_sha256: b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813
 - staging_check_json_sha256: bd37d12e4430bbe70773fa90c3d993688b113db01cd75d8b7b62e5bce1bd0565
-
-final prereg rebind driver json

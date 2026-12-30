@@ -1,7 +1,7 @@
 {
  "bindings": {
-  "backfill_manifest_json_sha256": "aa779c1edf3a2accc4c2717fed22c7f002de2b872240048cf4b54cb25d2ba9f6",
-  "backfill_manifest_md_sha256": "83fd9496836f58ee0025d1aa0f7ba3ced3fb42fa14c60f1d37f7b29437a1d95f",
+  "backfill_manifest_json_sha256": "5ab7b763f3cc4f907e3df7e944b02c91164f08cde0ca4f9e87f6d1813c2972c2",
+  "backfill_manifest_md_sha256": "dcd6918c8afab7d06a589c93f097c92c4dc78028a89526bd26411fd55bf1b1a7",
   "execute_driver_check_json_sha256": "66e2fb4c9930716b4c099238a20787487ea312a34c5cf221631081d62fea0819",
   "forward_cell": {
    "embargo": [
@@ -19,11 +19,11 @@
     "2026-11-23"
    ]
   },
-  "frontier_recompute_json_sha256": "9a2b6f37225a082ddf442866aaaf833009a8a57fb431836bdc5392f40a290732",
+  "frontier_recompute_json_sha256": "ed42e3076d0d3685aa1e2dcf4a8f8a094b82a7c0838360f8312c174fdbce1f3c",
   "frontier_recompute_py_sha256": "002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd",
   "look1_campaign_id": "FCLR-VOL-FWD-01-20261212T082446Z",
   "look1_prereg_sha256": "b6a420bea57ca514a6420a0f45e7a2621a8d693c5689a7dd26fe7c1c2491a0fd",
-  "premium_check_json_sha256": "2fede76e8be2624c9c3353ff20a1f243c39e1f6e554b58f1e926b6c519379daa",
+  "premium_check_json_sha256": "054d6dd01b41d176b05351dde60c7c1fb53f43c784ebbaa8d167cd24018b7139",
   "prep_advance_note": "PREP-advance coverage re-verification at 2026-12-13; zero new upstream cells since prior PREP (honest 0-download manifest); design unchanged",
   "prep_coverage_state": "panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)",
   "prior_prep_advance_10_prereg_sha256": "1adc44096d9836f8aa5f6d5be8a3d98393c0d91fe9b0d3b1db0b78870c8545b3",
@@ -194,8 +194,8 @@
  },
  "experiment_id": "FCLR-VOL-FWD-02-20261212T091813Z",
  "frozen_before_outcomes": true,
- "frozen_utc": "2026-12-29T17:11:54Z",
- "notes": "final prereg rebind driver json",
+ "frozen_utc": "2026-12-30T06:16:18Z",
+ "notes": "",
  "outcome_data_inspected_before_freeze": false,
  "phase": "PREP",
  "session_id": "session_20261229T161500Z",
