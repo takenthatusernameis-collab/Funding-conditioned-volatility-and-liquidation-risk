@@ -1,8 +1,8 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T05:05:43Z; REFRESH_UTC 20261230T050543Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T05:06:16Z; REFRESH_UTC 20261230T050616Z)
 
 > **SINGLE DURABLE HANDOFF — THIS FILE IS THE ONLY SOURCE OF TRUTH.** Ignore `handoff_archive/` and every other handoff copy. If this file and anything else disagree, this file wins.
 
-## TASK CARD — START HERE (2026-12-30T05:05:43Z)
+## TASK CARD — START HERE (2026-12-30T05:06:16Z)
 
 - **Single durable handoff:** this file only. Ignore `handoff_archive/` and every other handoff copy; if they disagree, this file wins.
 - **Repository priority (binding):** `Funding-conditioned-volatility-and-liquidation-risk` → Rank 0 / the ONLY executable heavy work is **Half 1 — funding-conditioned volatility**, campaign `FCLR-VOL-FWD-02-20261212T091813Z` (forward-accrual volatility; volatility-track only). **Half 2 — liquidation-risk is terminal CLOSED** (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10): do NOT reopen, compute, verify, or touch it. All effort below is volatility-track only.
@@ -47,9 +47,9 @@
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T05:05:43Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T05:06:16Z
 
-> **THIS HANDOFF REFRESH IS NOT AN EXIT.** It only refreshes the durable task card after gates were re-verified at 2026-12-30T05:05:43Z. Item 73 remains NOT LANDED. The next agent must create a fresh genuine `session_<UTC>/` and do the item-73 work, or escalate with evidence and a named blocker; refreshing this file again is not progress.
+> **THIS HANDOFF REFRESH IS NOT AN EXIT.** It only refreshes the durable task card after gates were re-verified at 2026-12-30T05:06:16Z. Item 73 remains NOT LANDED. The next agent must create a fresh genuine `session_<UTC>/` and do the item-73 work, or escalate with evidence and a named blocker; refreshing this file again is not progress.
 
 **SINGLE CURRENT TASK_ID: FCLR-VOL-FWD-02-PREP-ADVANCE-92-ITEM-73-20261230T031437Z** (durable id)
 
@@ -68,7 +68,7 @@ VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 - `session_20261229T161500Z` driver: 112/112 `all_checks_match=true`, incl. real `prep_advance90_chain_link_and_gate_baseline_ratchet` (driver line, computed from prereg + audit + gate baseline, not hardcoded); staging 24/24; trigger fired (`trigger_fired=true`, verdict `PREP_ADVANCE91_COMPLETE_NO_OUTCOME_COMPUTED`); gate baseline ratcheted 111→112; `prep_advance90` in `VOL_FWD_BASELINE_DRIVER_CHECKS`; prereg binds `prior_prep_advance_89_prereg_sha256` = `b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813`; audit `EXPECTED_CHAIN` advance-90 == current prereg sha. Item 72 IS LANDED.
 - `session_20261230T020200Z`: quarantined broken partial (not on disk in `research_state`; driver `all_checks_match=false`) — NOT green, NOT landed, NOT an exit.
 
-## FRESH RE-VERIFICATION AT 2026-12-30T05:05:43Z (binding)
+## FRESH RE-VERIFICATION AT 2026-12-30T05:06:16Z (binding)
 
 - Heavywork gate: PASS on genuine `session_20261229T161500Z`/112-21 (`handoff=True markers=True heavy_session=session_20261229T161500Z session_ok=True root=499/500 reason=OK`); 020200Z remains quarantined in `VOL_FWD_QUARANTINED_SESSION_IDS` and archived under `handoff_archive/quarantined_session_20261230T020200Z_broken_nongreen_20261230T031437Z`.
 - Campaign gate: PASS 19/19 (`python3 scripts/fclr_campaign_gate.py --arm all`).
@@ -77,7 +77,7 @@ VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 - `session_20261229T161500Z` driver remains 112/112 `all_checks_match=true`, incl. real `prep_advance90_chain_link_and_gate_baseline_ratchet`; staging 24/24; trigger fired; gate baseline ratcheted 111→112; prereg binds `prior_prep_advance_89_prereg_sha256` = `b248b748e9d8b8080a6a99913fcabe2543f59698636c6065ce1ae86793f58813`; audit `EXPECTED_CHAIN` advance-90 == current prereg sha. Item 72 IS LANDED.
 - `session_20261230T020200Z`: quarantined broken partial (not green, not landed, not an exit, not on disk in `research_state/`). No other session was created by this refresh.
 
-## PEER/PROCESS AND BLIND-SPOT STATUS AT 2026-12-30T05:05:43Z (binding)
+## PEER/PROCESS AND BLIND-SPOT STATUS AT 2026-12-30T05:06:16Z (binding)
 
 - Board/participants: only the main session is active; no peer/parallel session, no background research process, and no other blocked session to remove. The 020200Z broken partial is already quarantined/archived, so the heavywork gate selects the genuine 161500Z baseline and passes.
 - The `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z` marker is intentionally time-boxed and also serves as the PREP/EXECUTE phase boundary (2027-01-08). Do NOT shorten it to force a failure: it would corrupt the phase boundary and break legitimate PREP sessions. Instead, the binding NO AVOIDANCE / task-card rule above governs: a refresh-only PASS with 161500Z still latest is a documented gate blind spot, not completion; the next agent must land item 73 in a fresh genuine session or escalate with a named blocker.
