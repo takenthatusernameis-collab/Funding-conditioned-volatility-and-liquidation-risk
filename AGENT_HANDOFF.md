@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T06:05:25Z; REFRESH_UTC 20261230T060525Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-30T07:14:15Z; REFRESH_UTC 20261230T071415Z)
 
 > **SINGLE DURABLE HANDOFF — THIS FILE IS THE ONLY SOURCE OF TRUTH.** Ignore `handoff_archive/` and every other handoff copy. If this file and anything else disagree, this file wins.
 
@@ -47,7 +47,7 @@
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T06:05:25Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2026-12-30T07:14:15Z
 
 > **THIS HANDOFF REFRESH IS NOT AN EXIT.** It only refreshes the durable task card after gates were re-verified at 2026-12-30T05:06:16Z. Item 73 remains NOT LANDED. The next agent must create a fresh genuine `session_<UTC>/` and do the item-73 work, or escalate with evidence and a named blocker; refreshing this file again is not progress.
 
