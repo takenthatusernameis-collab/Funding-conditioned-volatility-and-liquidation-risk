@@ -1217,6 +1217,19 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # or backfill manifest — an incomplete chain, not a landing. It is NOT a
     # template, baseline, or copy-forward source; must never be latest.
     "session_20261230T204600Z",
+    # 2026-12-31T02:39:00Z: quarantined non-green item-74 / PREP-advance-93
+    # attempt (session_20261231T013438Z). It was newer than the genuine
+    # baseline session_20261230T183000Z/113-21 and blocked the gate with
+    # HANDOFF_STALE_LATEST_SESSION:session_20261231T013438Z. Its evidence
+    # audit is non-green (all_checks_match=false; driver_check_matched=false;
+    # driver_hardening_checks_present_and_true=false) and its execute-driver
+    # check is non-green (all_checks_match=false with the two execute
+    # rehearsals false and prep_advance90/prep_advance91 false). It is NOT a
+    # landing, template, baseline, or copy-forward source; must never be
+    # latest. Moved to
+    # handoff_archive/quarantined_session_20261231T013438Z_non_green_item74_missing_evidence_audit_and_trigger_20261231T023900Z
+    # at 2026-12-31T02:39:00Z.
+    "session_20261231T013438Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
