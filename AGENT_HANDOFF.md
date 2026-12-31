@@ -1,8 +1,8 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-31T13:16:55Z; REFRESH_UTC 20261231T131655Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-31T13:18:18Z; REFRESH_UTC 20261231T131818Z)
 
 > **SINGLE DURABLE HANDOFF — THIS FILE IS THE ONLY SOURCE OF TRUTH.** Ignore `handoff_archive/` and every other handoff copy. If this file and anything else disagree, this file wins.
 
-> **MANDATORY NEXT FOCUS — ITEM 74 / PREP-advance-93 IS NOT LANDED.** The heavywork gate is green on the genuine `session_20261230T183000Z`/113-21 baseline, but that is NOT completion: item 74 is not landed and the obligation is RED by design. `python3 scripts/check_current_item_obligation.py` exits 1 by design (`CURRENT_ITEM_UNLANDED:74`) until item 74 is landed or explicitly escalated with evidence and a named blocker. A handoff-only/refresh-only/verify-only/probe-only/prepare-only/gate-only/copy-forward/generator/comment-only-check/idle exit is forbidden. Create a fresh genuine `session_<UTC>/` from `session_20261230T183000Z` and land `prep_advance92_chain_link_and_gate_baseline_ratchet` (113→114) with the full coherent chain, or escalate with evidence and a named blocker. Never exit idle.
+> **MANDATORY NEXT FOCUS — ITEM 74 / PREP-advance-93 IS NOT LANDED.** The heavywork gate is now FAILING on the genuine baseline `session_20261230T183000Z`/113-21 (`VOL_FWD_CONTENT_INVALID:FRONTIER_INCOMPLETE_EXECUTE,PREMIUM_CHECK_INCOMPLETE_PANEL` — 183000Z is a PREP session with incomplete panel; it cannot pass EXECUTE-phase content checks, so the baseline blind spot no longer keeps the gate green). That is NOT completion: item 74 is not landed and the obligation is RED by design. `python3 scripts/check_current_item_obligation.py` exits 1 by design (`CURRENT_ITEM_UNLANDED:74`) until item 74 is landed or explicitly escalated with evidence and a named blocker. A handoff-only/refresh-only/verify-only/probe-only/prepare-only/gate-only/copy-forward/generator/comment-only-check/idle exit is forbidden. Create a fresh genuine `session_<UTC>/` from `session_20261230T183000Z` and land `prep_advance92_chain_link_and_gate_baseline_ratchet` (113→114) with the full coherent chain, or escalate with evidence and a named blocker. Never exit idle.
 
 ## REPO-NAME PRIORITY (binding)
 
@@ -22,8 +22,8 @@ All 35 quarantined session ids are archived under `handoff_archive/quarantined_s
 
 No peer/parallel session, no background research process. The only remaining bottleneck is the unlanded item 74 itself (the two incomplete sessions 101400Z and 111716Z are not on disk and must not be used as template).
 
-Machine state at 2026-12-31T12:26:48Z:
-- `python3 scripts/check_handoff_heavywork_gate.py` — FAIL closed while any incomplete/latest disk session is newer than `session_20261230T183000Z`; the genuine baseline `heavy_session=session_20261230T183000Z` remains green (`session_ok=True root=499/500 reason=OK`). Incomplete sessions 101400Z and 111716Z are not on disk; the gate will PASS once a new genuine session is landed and named `heavy_session`. The green gate on 183000Z is the documented blind spot before `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z`, NOT completion — item 74 is NOT LANDED.
+Machine state at 2026-12-31T13:18:18Z:
+- `python3 scripts/check_handoff_heavywork_gate.py` — FAIL closed: `VOL_FWD_CONTENT_INVALID:FRONTIER_INCOMPLETE_EXECUTE,PREMIUM_CHECK_INCOMPLETE_PANEL` on the genuine baseline `session_20261230T183000Z` (PREP session, incomplete panel expected; the baseline blind spot no longer keeps the gate green). Incomplete sessions 101400Z and 111716Z are not on disk; the gate will PASS once a new genuine session is landed and named `heavy_session`.
 - `python3 scripts/fclr_campaign_gate.py --arm all` PASS 19/19 (pyarrow 27.0.0 installed)
 - Full suite last recorded: 1645 passed / 1 skipped / 72 subtests passed / 0 failures (pytest run timed out at 180s wall; re-run to confirm exact counts)
 - `python3 scripts/check_current_item_obligation.py` RED by design (`CURRENT_ITEM_UNLANDED:74`, exit 1)
