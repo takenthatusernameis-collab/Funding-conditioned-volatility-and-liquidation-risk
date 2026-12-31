@@ -1242,6 +1242,13 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # handoff_archive/quarantined_session_20261231T025000Z_non_green_item74_all_checks_match_false_audit_non_green_20261231T032000Z
     # at 2026-12-31T03:20:00Z.
     "session_20261231T025000Z",
+    # 2026-12-31T033000Z: quarantined non-green item-74 / PREP-advance-93
+    # partial (all_checks_match=false; driver check false; staging check false;
+    # frontier panel_and_funding_complete=false; premium n_cells_checked=380 != 425).
+    # It was the newest on-disk session causing HANDOFF_STALE_LATEST_SESSION.
+    # Moved to handoff_archive/quarantined_session_20261231T033000Z_non_green_item74_all_checks_match_false_stale_latest_20261231T042122Z
+    # at 2026-12-31T04:21:22Z.
+    "session_20261231T033000Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
