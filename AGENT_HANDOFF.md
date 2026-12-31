@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-31T20:55:48Z; REFRESH_UTC 20261231T205548Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-31T21:03:41Z; REFRESH_UTC 20261231T210341Z)
 
 > **SINGLE DURABLE HANDOFF — THIS FILE IS THE ONLY SOURCE OF TRUTH.** Ignore `handoff_archive/` and every other handoff copy. If this file and anything else disagree, this file wins.
 
@@ -8,7 +8,7 @@
 
 `Funding-conditioned-volatility-and-liquidation-risk` → Rank 0 = Half 1 — funding-conditioned volatility, campaign `FCLR-VOL-FWD-02-20261212T091813Z` (forward-accrual volatility; volatility-track only). Half 2 — liquidation-risk is terminal CLOSED (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10): do NOT reopen, compute, verify, or touch it. All effort below is volatility-track only.
 
-## INFERRED INITIAL TASK MESSAGE — 2026-12-31T19:59:30Z (binding, timestamped)
+## INFERRED INITIAL TASK MESSAGE — 2026-12-31T21:03:41Z (binding, timestamped)
 
 Repo-name priority: `Funding-conditioned-volatility-and-liquidation-risk` ranks Half 1 (funding-conditioned volatility, campaign `FCLR-VOL-FWD-02-20261212T091813Z`) above Half 2 (liquidation-risk), which is terminal CLOSED (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10) and must not be reopened, computed, verified, or touched. All work below is volatility-track only.
 
