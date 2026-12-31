@@ -1292,6 +1292,17 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # handoff_archive/quarantined_session_20261231T075500Z_prepare_only_script_only_no_outputs_20261231T082645Z
     # at 2026-12-31T08:26:45Z.
     "session_20261231T075500Z",
+    # 2026-12-31T09:30:00Z: quarantined prepare-only / script-only session
+    # (session_20261231T093000Z) that was the newest directory in
+    # research_state/ and blocked the heavywork gate with
+    # HANDOFF_STALE_LATEST_SESSION:session_20261231T093000Z. It carried only
+    # the 8 stage .py scripts with no manifest/prereg/staging/evidence-audit/
+    # trigger JSON and no green chain — an incomplete prepare-only attempt, not
+    # a landing. It must never be latest, a template, a baseline, or a
+    # copy-forward source. Moved to
+    # handoff_archive/quarantined_session_20261231T093000Z_prepare_only_script_only_no_outputs_20261231T093000Z
+    # at 2026-12-31T09:30:00Z.
+    "session_20261231T093000Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained

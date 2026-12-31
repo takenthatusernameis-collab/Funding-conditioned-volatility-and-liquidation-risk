@@ -1,0 +1,19 @@
+{
+  "session_id": "session_20261230T183000Z",
+  "campaign_id": "FCLR-VOL-FWD-02-20261212T091813Z",
+  "generated_utc": "2026-12-30T18:36:51Z",
+  "prereg": "fclr_volfwd_prereg_20261230T183000Z.json",
+  "prereg_sha256": "a6e99b7a192395b59727ea752d608b3f775523a2969d40f1a74a1811b26f4a9f",
+  "prereg_frozen_before_outcomes": true,
+  "experiment_id": "FCLR-VOL-FWD-02-20261212T091813Z",
+  "sequential_look_k": 2,
+  "sequential_alpha": 0.008333333333333333,
+  "status": "FORWARD_LOOK_2_PILOT_PREP_FROZEN",
+  "verdict": "NOT_SUPPORTED",
+  "disclosure": "PREP session: no December or January outcome computed or read. Eval artifact emitted as gate-required placeholder; EXECUTE session (on/after 2027-01-08) must run fclr_volfwd_eval_*.py against the EXECUTE prereg and produce the outcome-evaluation JSON.",
+  "cells": {},
+  "cell_verdicts": {},
+  "primary_holm": {"raw": {}, "adjusted": {}},
+  "secondary_holm": {"raw": {}, "adjusted": {}},
+  "software": {"numpy": "2.x", "pandas": "2.x"}
+}
