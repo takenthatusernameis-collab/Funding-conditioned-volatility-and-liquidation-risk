@@ -1316,6 +1316,17 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # handoff_archive/quarantined_session_20261231T101400Z_incomplete_prepare_only_missing_trigger_evidence_eval_recompute_20261231T111304Z.
     # It must never be latest, a template, a baseline, or a copy-forward source.
     "session_20261231T101400Z",
+    # 2026-12-31T12:24:22Z: quarantined incomplete/prepare-only item-74
+    # attempt (session_20261231T111716Z). It was the newest directory and
+    # caused HANDOFF_STALE_LATEST_SESSION:session_20261231T111716Z while it
+    # was on disk; it was missing fclr_volfwd_eval_20261231T111716Z.json/.md
+    # and fclr_volfwd_recompute_20261231T111716Z.json, and its frontier/
+    # premium checks reported an incomplete panel. It is NOT a landing, NOT
+    # green, NOT a template, and must never be latest or a copy-forward
+    # source. Moved to
+    # handoff_archive/quarantined_session_20261231T111716Z_incomplete_prepare_only_20261231T122422Z
+    # at 2026-12-31T12:24:22Z.
+    "session_20261231T111716Z",
     # 2026-12-31T13:40:00Z: quarantined incomplete / remainder-only-probe
     # item-74 attempt (session_20261231T134000Z). It was the newest directory
     # in research_state/ and blocked the heavywork gate with
@@ -1346,6 +1357,25 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # at 2026-12-31T16:53:00Z.
     # It must never be latest, a template, a baseline, or a copy-forward source.
     "session_20261231T143000Z",
+    # 2026-12-31T18:03:00Z: quarantined non-green item-74 / PREP-advance-93
+    # attempt (session_20261231T165300Z). It was the newest directory in
+    # research_state/ and blocked the heavywork gate with
+    # HANDOFF_STALE_LATEST_SESSION:session_20261231T165300Z and
+    # VOL_FWD_CONTENT_INVALID:DRIVER_CHECK_NOT_MATCHED,
+    # PREP_BASELINE_CHECKS_MISSING. Its execute-driver check was
+    # all_checks_match=false (23 false checks incl. prep_advance44-60 and
+    # prep_advance85/87/88/89/90 plus both execute rehearsals), its staging
+    # check was non-green (9 false look3 execute preflight/staging boundary
+    # checks), its evidence audit was non-green (all_checks_match=false;
+    # driver_check_matched=false; driver_hardening_checks_present_and_true=
+    # false; staging_check_matched=false;
+    # staging_deliverable_present_and_true=false), and it carried no
+    # prep_advance92 deliverable or 113->114 ratchet. It is NOT a landing,
+    # template, baseline, or copy-forward source; must never be latest.
+    # Moved to
+    # handoff_archive/quarantined_session_20261231T165300Z_non_green_item74_staging_and_driver_checks_false_stale_latest_20261231T180300Z
+    # at 2026-12-31T18:03:00Z.
+    "session_20261231T165300Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
