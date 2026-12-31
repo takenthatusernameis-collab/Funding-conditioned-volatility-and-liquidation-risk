@@ -144,4 +144,4 @@ A handoff-only/refresh-only/verify-only/probe-only/prepare-only/gate-only/re-run
 
 (End of file)
 
-Phase boundary marker (non-baseline): VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
+Phase boundary marker (non-baseline): VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270108T000000Z
