@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-31T10:13:22Z; REFRESH_UTC 20261231T101322Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-31T11:13:04Z; REFRESH_UTC 20261231T111304Z)
 
 > **SINGLE DURABLE HANDOFF — THIS FILE IS THE ONLY SOURCE OF TRUTH.** Ignore `handoff_archive/` and every other handoff copy. If this file and anything else disagree, this file wins.
 
@@ -8,11 +8,17 @@
 
 `Funding-conditioned-volatility-and-liquidation-risk` → Rank 0 = Half 1 — funding-conditioned volatility, campaign `FCLR-VOL-FWD-02-20261212T091813Z` (forward-accrual volatility; volatility-track only). Half 2 — liquidation-risk is terminal CLOSED (`FCLR-LIQ-RISK-PROGRAM-CLOSURE-01`, 2026-12-10): do NOT reopen, compute, verify, or touch it. All effort below is volatility-track only.
 
-## BOTTLENECKS CLEARED
+## BOTTLENOCKS CLEARED
 
-All 35 quarantined session ids are archived under `handoff_archive/quarantined_session_*` (or the equivalent prepare-only archive) and absent from `research_state`; none may be resumed, promoted, templated, or copy-forwarded. Most recent removal: `session_20261231T093000Z` (prepare-only/script-only: 8 `fclr_volfwd_*.py` generator scripts, no manifest/prereg/staging/evidence-audit/trigger JSON; quarantined 2026-12-31T09:30:00Z, moved to `handoff_archive/quarantined_session_20261231T093000Z_prepare_only_script_only_no_outputs_20261231T093000Z/`, added to `VOL_FWD_QUARANTINED_SESSION_IDS`). `session_20261231T075500Z` (quarantined 2026-12-31T08:26:45Z) and `session_20261231T064500Z` (quarantined 2026-12-31T07:29:27Z) likewise remain archived. No peer/parallel session, no background research process, and no unquarantined session newer than `session_20261230T183000Z` is active. The only remaining bottleneck is the unlanded item 74 itself.
+All 35 quarantined session ids are archived under `handoff_archive/quarantined_session_*` (or the equivalent prepare-only archive) and absent from `research_state`; none may be resumed, promoted, templated, or copy-forwarded. Most recent removal: `session_20261231T093000Z` (prepare-only/script-only: 8 `fclr_volfwd_*.py` generator scripts, no manifest/prereg/staging/evidence-audit/trigger JSON; quarantined 2026-12-31T09:30:00Z, moved to `handoff_archive/quarantined_session_20261231T093000Z_prepare_only_script_only_no_outputs_20261231T093000Z/`, added to `VOL_FWD_QUARANTINED_SESSION_IDS`). `session_20261231T075500Z` (quarantined 2026-12-31T08:26:45Z) and `session_20261231T064500Z` (quarantined 2026-12-31T07:29:27Z) likewise remain archived.
 
-Machine state at 2026-12-31T09:30:00Z:
+## NEW BOTTLENOCK — INCOMPLETE SESSION (must not be used as template)
+
+`research_state/session_20261231T101400Z/` exists but is **incomplete / prepare-only**: it is missing `trigger_check_*.json`, `evidence_audit_*.json`, `fclr_volfwd_eval_*.json/.md`, `fclr_volfwd_recompute_*.json`, and `fclr_volfwd_evidence_audit_*.json` (only .py present). It carries no trigger fired, no all_checks_match, no completed chain. It is NOT a valid landing, NOT green, and NOT a valid template. Do NOT resume, promote, templated, or copy-forward it. Quarantine it if it is not advanced to a full green landing in this session. No unquarantined session newer than `session_20261230T183000Z` is active as a valid heavy session.
+
+No peer/parallel session, no background research process. The only remaining bottleneck is the unlanded item 74 itself (plus the incomplete 101400Z session which must not be used as template).
+
+Machine state at 2026-12-31T11:13:04Z:
 - `python3 scripts/check_handoff_heavywork_gate.py` PASS (`heavy_session=session_20261230T183000Z session_ok=True root=499/500 reason=OK`)
 - `python3 scripts/fclr_campaign_gate.py --arm all` PASS 19/19 (pyarrow 27.0.0 installed)
 - Full suite: 1645 passed / 1 skipped / 72 subtests passed / 0 failures
@@ -20,7 +26,7 @@ Machine state at 2026-12-31T09:30:00Z:
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION
 
-The next agentic work session must land item 74 / PREP-advance-93: create a fresh `session_<UTC>/` from template `session_20261230T183000Z` via `scripts/prepare_volfwd_session.py --utc <UTC> --template-session session_20261230T183000Z --deliverable-check prep_advance92_chain_link_and_gate_baseline_ratchet --deliverable-description "<honest description>"`, then land the real computed check, rebuild the full coherent chain, ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 113→114, run heavywork gate + campaign gate + full suite green, and rewrite this handoff LAST. The heavywork gate currently passes on the baseline session but item 74 is NOT LANDED — the obligation check is RED by design (`CURRENT_ITEM_UNLANDED:74`, exit 1). Never exit idle; do not use any quarantined session.
+The next agentic work session must land item 74 / PREP-advance-93: create a fresh `session_<UTC>/` from template `session_20261230T183000Z` via `scripts/prepare_volfwd_session.py --utc <UTC> --template-session session_20261230T183000Z --deliverable-check prep_advance92_chain_link_and_gate_baseline_ratchet --deliverable-description "<honest description>"`, then land the real computed check, rebuild the full coherent chain, ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 113→114, run heavywork gate + campaign gate + full suite green, and rewrite this handoff LAST. The heavywork gate currently passes on the baseline session but item 74 is NOT LANDED — the obligation check is RED by design (`CURRENT_ITEM_UNLANDED:74`, exit 1). Never exit idle; do not use any quarantined session; do not use `session_20261231T101400Z` as a template (it is incomplete).
 
 ## SINGLE CURRENT TASK_ID
 
@@ -28,7 +34,7 @@ The next agentic work session must land item 74 / PREP-advance-93: create a fres
 
 ## CURRENT ITEM: 74 / PREP-advance-93 — NOT STARTED
 
-New deliverable = exactly one real driver check `prep_advance92_chain_link_and_gate_baseline_ratchet` (non-comment, non-literal assignment in the new driver `.py`), computed from the new prereg + audit + gate baseline (not hardcoded), ratcheting `VOL_FWD_BASELINE_DRIVER_CHECKS` 113→114 (add 92, remove none). Template must be the genuine `session_20261230T183000Z`/113-21 (NOT any quarantined session). Item 73 IS LANDED at `session_20261230T183000Z`/113-21 (driver 113/113 all true incl. `prep_advance91`, audit 20/20, trigger fired). Item 75 / PREP-advance-94 (`prep_advance93_chain_link_and_gate_baseline_ratchet`, 114→115) is queued immediately after 74 and is NOT the next task.
+New deliverable = exactly one real driver check `prep_advance92_chain_link_and_gate_baseline_ratchet` (non-comment, non-literal assignment in the new driver `.py`), computed from the new prereg + audit + gate baseline (not hardcoded), ratcheting `VOL_FWD_BASELINE_DRIVER_CHECKS` 113→114 (add 92, remove none). Template must be the genuine `session_20261230T183000Z`/113-21 (NOT any quarantined session, NOT `session_20261231T101400Z`). Item 73 IS LANDED at `session_20261230T183000Z`/113-21 (driver 113/113 all true incl. `prep_advance91`, audit 20/20, trigger fired). Item 75 / PREP-advance-94 (`prep_advance93_chain_link_and_gate_baseline_ratchet`, 114→115) is queued immediately after 74 and is NOT the next task.
 
 ## NEXT ACTION (one line)
 
@@ -36,7 +42,7 @@ CREATE a fresh `session_<UTC>/` from template `session_20261230T183000Z` and LAN
 
 `python3 scripts/prepare_volfwd_session.py --utc <UTC> --template-session session_20261230T183000Z --deliverable-check prep_advance92_chain_link_and_gate_baseline_ratchet --deliverable-description "<honest description>"` (do NOT pass `--deliverable-kind`)
 
-Then: land the real computed check (`prep_advance92_chain_link_and_gate_baseline_ratchet` = non-comment non-literal assignment computed from the new prereg + audit + gate baseline, not hardcoded), rebuild the full coherent chain fresh under the new session id (backfill manifest → frontier recompute → premium check → prereg → staging → evidence audit + `evidence_audit_` alias → trigger, all with new session timestamps, no 183000Z JSON copied forward), repair the copied `prep_advance91` block to bind 183000Z/113-21 as the HISTORICAL advance-91 (new audit 91 = `a6e99b7a192395b59727ea752d608b3f775523a2969d40f1a74a1811b26f4a9f`) and add the `prep_advance92` block binding the new session as advance-92, set audit `prior_prep_advance_92_prereg_sha256` to the NEW prereg sha, ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 113→114 (add `prep_advance92_...`, remove none) ONLY after the new session is green and named `heavy_session`, run heavywork gate + campaign gate + full suite green, and rewrite this handoff LAST. Do NOT use/resume/promote/copy-forward any quarantined session. Confirm `session_20261230T183000Z` remains 113/113 true and all quarantined ids remain quarantined; heavywork gate must PASS on genuine 183000Z/113-21. Do not touch Half 2 liquidation-risk. If blocked, escalate with evidence and a named blocker; never exit idle.
+Then: land the real computed check (`prep_advance92_chain_link_and_gate_baseline_ratchet` = non-comment non-literal assignment computed from the new prereg + audit + gate baseline, not hardcoded), rebuild the full coherent chain fresh under the new session id (backfill manifest → frontier recompute → premium check → prereg → staging → evidence audit + `evidence_audit_` alias → trigger, all with new session timestamps, no 183000Z JSON copied forward), repair the copied `prep_advance91` block to bind 183000Z/113-21 as the HISTORICAL advance-91 (new audit 91 = `a6e99b7a192395b59727ea752d608b3f775523a2969d40f1a74a1811b26f4a9f`) and add the `prep_advance92` block binding the new session as advance-92, set audit `prior_prep_advance_92_prereg_sha256` to the NEW prereg sha, ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 113→114 (add `prep_advance92_...`, remove none) ONLY after the new session is green and named `heavy_session`, run heavywork gate + campaign gate + full suite green, and rewrite this handoff LAST. Do NOT use/resume/promote/copy-forward any quarantined session or `session_20261231T101400Z`. Confirm `session_20261230T183000Z` remains 113/113 true and all quarantined ids remain quarantined; heavywork gate must PASS on genuine 183000Z/113-21. Do not touch Half 2 liquidation-risk. If blocked, escalate with evidence and a named blocker; never exit idle.
 
 ## HELPER QUIRK / KNOWN FAILURE MODE TO AVOID (item 74)
 
@@ -56,7 +62,7 @@ refresh-only, verify-only, probe-only, prepare-only, gate-only, re-run, JSON-onl
 
 ## HEAVY WORK ACCEPTANCE CHECKLIST — ITEM 74 / PREP-advance-93
 
-- [ ] Fresh `session_<UTC>/` created from template `session_20261230T183000Z` by `scripts/prepare_volfwd_session.py --utc <UTC> --template-session session_20261230T183000Z --deliverable-check prep_advance92_chain_link_and_gate_baseline_ratchet --deliverable-description "<honest description>"` (do NOT pass `--deliverable-kind`; no copy-forward of any quarantined session).
+- [ ] Fresh `session_<UTC>/` created from template `session_20261230T183000Z` by `scripts/prepare_volfwd_session.py --utc <UTC> --template-session session_20261230T183000Z --deliverable-check prep_advance92_chain_link_and_gate_baseline_ratchet --deliverable-description "<honest description>"` (do NOT pass `--deliverable-kind`; no copy-forward of any quarantined session or `session_20261231T101400Z`).
 - [ ] `prep_advance92_chain_link_and_gate_baseline_ratchet` is a real computed, non-comment, non-literal assignment in the new driver `.py`, computed from the new prereg + audit + gate baseline (not hardcoded).
 - [ ] Full coherent chain rebuilt fresh under the new session id: backfill manifest → frontier recompute → premium check → prereg → staging → evidence audit + `evidence_audit_` alias → trigger, all with new session timestamps; no 183000Z JSON copied forward.
 - [ ] Repair the copied `prep_advance91` block to bind `session_20261230T183000Z`/113-21 as the HISTORICAL advance-91 (new audit 91 = `a6e99b7a192395b59727ea752d608b3f775523a2969d40f1a74a1811b26f4a9f`) and add a new `prep_advance92_chain_link_and_gate_baseline_ratchet` block binding the new session as advance-92 (new audit 92 = new prereg sha).

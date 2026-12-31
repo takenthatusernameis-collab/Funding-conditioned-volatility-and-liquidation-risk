@@ -1303,6 +1303,19 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # handoff_archive/quarantined_session_20261231T093000Z_prepare_only_script_only_no_outputs_20261231T093000Z
     # at 2026-12-31T09:30:00Z.
     "session_20261231T093000Z",
+    # 2026-12-31T10:14:00Z: quarantined incomplete / prepare-only item-74 attempt
+    # (session_20261231T101400Z). It was newer than the genuine baseline
+    # session_20261230T183000Z/113-21 and blocked the heavywork gate with
+    # HEAVY_SESSION_ARTIFACTS_MISSING / VOL_FWD_ARTIFACTS_MISSING /
+    # VOL_FWD_TRIGGER_CHECK_MISSING / VOL_FWD_EVIDENCE_AUDIT_ALIAS_MISSING.
+    # It carried backfill manifest, frontier recompute, premium check, prereg,
+    # staging check, and execute driver .py files but NO trigger_check_*.json,
+    # NO evidence_audit_*.json, NO fclr_volfwd_eval_*.json/.md, NO
+    # fclr_volfwd_recompute_*.json, and NO fclr_volfwd_evidence_audit_*.json
+    # — an incomplete chain, not a landing. Moved to
+    # handoff_archive/quarantined_session_20261231T101400Z_incomplete_prepare_only_missing_trigger_evidence_eval_recompute_20261231T111304Z.
+    # It must never be latest, a template, a baseline, or a copy-forward source.
+    "session_20261231T101400Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
