@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-31T09:30:00Z; REFRESH_UTC 20261231T093000Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-31T10:13:22Z; REFRESH_UTC 20261231T101322Z)
 
 > **SINGLE DURABLE HANDOFF — THIS FILE IS THE ONLY SOURCE OF TRUTH.** Ignore `handoff_archive/` and every other handoff copy. If this file and anything else disagree, this file wins.
 
