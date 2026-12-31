@@ -1376,6 +1376,17 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # handoff_archive/quarantined_session_20261231T165300Z_non_green_item74_staging_and_driver_checks_false_stale_latest_20261231T180300Z
     # at 2026-12-31T18:03:00Z.
     "session_20261231T165300Z",
+    # 2026-12-31T20:55:00Z: quarantined prepare-only / script-only session
+    # (session_20261231T201041Z) that appeared after the 19:59:30Z handoff
+    # refresh and blocked the heavywork gate with
+    # HANDOFF_STALE_LATEST_SESSION:session_20261231T201041Z. It carried only
+    # the 8 stage .py files with no manifest/prereg/staging/evidence-audit/
+    # trigger JSON and no green chain — an incomplete prepare-only attempt, not
+    # a landing. It must never be latest, a template, a baseline, or a
+    # copy-forward source. Moved to
+    # handoff_archive/quarantined_session_20261231T201041Z_prepare_only_script_only_no_outputs_20261231T205500Z
+    # at 2026-12-31T20:55:00Z.
+    "session_20261231T201041Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
