@@ -1316,6 +1316,23 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # handoff_archive/quarantined_session_20261231T101400Z_incomplete_prepare_only_missing_trigger_evidence_eval_recompute_20261231T111304Z.
     # It must never be latest, a template, a baseline, or a copy-forward source.
     "session_20261231T101400Z",
+    # 2026-12-31T13:40:00Z: quarantined incomplete / remainder-only-probe
+    # item-74 attempt (session_20261231T134000Z). It was the newest directory
+    # in research_state/ and blocked the heavywork gate with
+    # HANDOFF_STALE_LATEST_SESSION:session_20261231T134000Z and
+    # VOL_FWD_CONTENT_INVALID:PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE,
+    # PREP_OUTCOME_ARTIFACT_PRESENT:fclr_volfwd_eval_. Its backfill manifest
+    # reported downloaded_verified=0 (remainder-only HEAD probe, expected
+    # 1310 files) and it carried NO trigger_check_*.json, NO
+    # fclr_volfwd_evidence_audit_*.json/.md, NO fclr_volfwd_eval_*.json/.md,
+    # and NO fclr_volfwd_recompute_*.json — only staged .py placeholders plus
+    # manifest/frontier/premium/prereg/staging JSON. Its execute driver check
+    # was all_checks_match=false. An incomplete non-green probe, not a landing.
+    # Moved to
+    # handoff_archive/quarantined_session_20261231T134000Z_incomplete_remainder_only_probe_zero_download_no_trigger_or_evidence_json_20261231T142037Z
+    # at 2026-12-31T14:20:37Z.
+    # It must never be latest, a template, a baseline, or a copy-forward source.
+    "session_20261231T134000Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
