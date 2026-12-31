@@ -1216,15 +1216,55 @@ def vol_backfill_campaign_status(rs: Path | None = None) -> dict:
 VOL_FWD_CAMPAIGN_PREFIX = "FCLR-VOL-FWD-"
 
 
+_VOL_FWD_BASELINE_PREP_ADVANCE = 91
+
+
+def _vol_fwd_genuine_new_deliverable(rs: Path, campaign_start: str | None) -> bool:
+    """True only when a post-start session landed a new PREP advance check.
+
+    A pre-start or grandfathered PREP baseline may carry
+    fclr_volfwd_eval_*.json without landing the next driver-kind check; that is
+    the documented baseline blind spot and must not clear the campaign. Require
+    a true prep_advanceN check with N > 91 in the session's execute-driver check
+    JSON, matching the heavywork gate's PREP_ZERO_DOWNLOAD_NO_NEW_DELIVERABLE
+    rule for a zero-download PREP session.
+    """
+    for d in rs.glob("session_*"):
+        if not d.is_dir():
+            continue
+        sid = d.name.removeprefix("session_")
+        if campaign_start and sid <= campaign_start:
+            continue
+        for jc in d.glob("fclr_volfwd_execute_driver_check_*.json"):
+            try:
+                data = json.loads(jc.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            checks = data.get("checks")
+            if not isinstance(checks, dict):
+                continue
+            for name, value in checks.items():
+                if not (isinstance(name, str) and name.startswith("prep_advance")):
+                    continue
+                suffix = name[len("prep_advance"):].split("_", 1)[0]
+                if not suffix.isdigit():
+                    continue
+                if int(suffix) > _VOL_FWD_BASELINE_PREP_ADVANCE and value is True:
+                    return True
+    return False
+
+
 def vol_fwd_campaign_status(rs: Path | None = None) -> dict:
     """Report the active FCLR-VOL-FWD forward-accrual campaign.
 
     Sequential forward looks (RESEARCH_PROMPT section 17) replace the retired
     disjoint-block campaign: each look consumes one never-scored calendar
-    month under alpha_k = 0.05/(k*(k+1)). ``executed`` is True when a
-    post-start session emitted fclr_volfwd_eval_*.json. ``active_heavy_work``
-    is True only while the rank-0 frontier entry is an unexecuted VOL-FWD
-    look, so a handoff-only refresh cannot claim the look is done.
+    month under alpha_k = 0.05/(k*(k+1)). ``executed`` is True only when a
+    post-start session landed a genuine new prep_advanceN driver-kind check
+    (N > 91); a bare fclr_volfwd_eval_*.json on the grandfathered PREP baseline
+    is not execution. ``active_heavy_work`` is True only while the rank-0
+    frontier entry is an unexecuted VOL-FWD look, so a handoff-only refresh
+    cannot claim the look is done.
     """
     rs = rs or RS
     frontier = read_json(rs / "experiment_frontier.json")
@@ -1243,12 +1283,7 @@ def vol_fwd_campaign_status(rs: Path | None = None) -> dict:
     if m:
         campaign_start = m.group(1)
     if campaign_start:
-        executed = any(
-            d.name.removeprefix("session_") > campaign_start
-            and any(d.glob("fclr_volfwd_eval_*.json"))
-            for d in rs.glob("session_*")
-            if d.is_dir()
-        )
+        executed = _vol_fwd_genuine_new_deliverable(rs, campaign_start)
         prep_prereg_present = any(
             d.name.removeprefix("session_") > campaign_start
             and any(d.glob("fclr_volfwd_prereg_*.json"))
@@ -1256,7 +1291,7 @@ def vol_fwd_campaign_status(rs: Path | None = None) -> dict:
             if d.is_dir()
         )
     else:
-        executed = any(rs.glob("session_*/fclr_volfwd_eval_*.json"))
+        executed = _vol_fwd_genuine_new_deliverable(rs, None)
         prep_prereg_present = any(rs.glob("session_*/fclr_volfwd_prereg_*.json"))
     active = bool(
         campaign_id
