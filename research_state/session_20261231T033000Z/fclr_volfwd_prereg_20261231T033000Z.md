@@ -1,0 +1,28 @@
+# Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20261231T033000Z, PREP)
+
+- Frozen: 2026-12-31T03:42:36Z | status: FROZEN_PRE_OUTCOMES
+- sha256: c898b207139249d017f03790d75944d9856b9b5606c0f5cd94ad30fcaee91305
+
+Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
+
+- backfill_manifest_json_sha256: ba603e5aa9bb5b59783da3a3d24288d85e6c717ac73d31b4fcf4a15742f0fcd0
+- backfill_manifest_md_sha256: 0f690dfde786a90a22c391452854619563a4296ab517cbacf4126656f6312661
+- execute_driver_check_json_sha256: af71d9e6e512901815bceb76ded457da1748cc6454a7e462bb288e2c07235bd0
+- frontier_recompute_json_sha256: 96002acc0d5b1d8486ae99b82df112225d619e8df838714b272aa58a37453cae
+- frontier_recompute_py_sha256: 002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd
+- premium_check_json_sha256: 52a2851d9de3470358ac8f41561ef5757dae7566d15ae6e676c49767fd3cb24c
+- prep_coverage_state: panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)
+- prior_prep_advance_2_prereg_sha256: 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0
+- prior_prep_advance_3_prereg_sha256: 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa
+- prior_prep_advance_83_prereg_sha256: 6ca6b2c6f115bbeaf9729038fff08391db89ea029c94aae5a86a9d842b2d7b39
+- prior_prep_advance_84_prereg_sha256: 152f9a3028b5943d2739cf3180dbddfe5a17bfafdf2b8d9d7c437d983ffc8311
+- prior_prep_advance_85_prereg_sha256: 55644bd9517ba0c049e94f80204167a51e0bce5c2124cb734f1b6850dc0442ef
+- prior_prep_advance_91_prereg_sha256: a6e99b7a192395b59727ea752d608b3f775523a2969d40f1a74a1811b26f4a9f
+- prior_prep_advance_prereg_sha256: c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e
+- prior_prep_prereg_sha256: 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d
+- prior_prep_session: session_20261213T002048Z
+- prior_session_id: session_20261230T183000Z
+- prior_session_prereg_sha256: a6e99b7a192395b59727ea752d608b3f775523a2969d40f1a74a1811b26f4a9f
+- staging_check_json_sha256: 5668cab37be74658dd925920f00f01904e1ce531f19e9cc8948638793c540564
+
+PREP-advance-93 item 74: land prep_advance92 chain-link and gate-baseline ratchet binding advance-92 to this session; historical advance-91 = session_20261230T183000Z/113-21 (a6e99b7a...).
