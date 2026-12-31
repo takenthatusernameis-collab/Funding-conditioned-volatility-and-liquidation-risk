@@ -1,5 +1,5 @@
 {
- "all_checks_match": true,
+ "all_checks_match": false,
  "artifacts": [
   "evidence_audit_20261230T183000Z.json",
   "fclr_volfwd_backfill_20261230T183000Z.py",
@@ -33,8 +33,8 @@
   "failed_or_unverified": 140,
   "skipped_present_verified": 1170
  },
- "backfill_manifest_json_sha256": "c46768e9b544d924c17b65025b3a4ff6944e123507027a1669cfd37985c152cb",
- "backfill_manifest_md_sha256": "646babd88285c6561192eabec6e772ca60fbaf3a062a1f1486fdc90135f45b59",
+ "backfill_manifest_json_sha256": "b6995bc325454dee045a2003ae354142c17f830e69e25657f5fcf1a6b3bd597a",
+ "backfill_manifest_md_sha256": "496f6813ecc9a9da8afd00f513925580f92835ee459d347bad5cfa38b46b12e3",
  "boot_reps": 2000,
  "boot_seed": 20261114,
  "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
@@ -53,7 +53,7 @@
   "no_outcome_artifacts_in_prep": true,
   "premium_clear": true,
   "premium_repair_plan_empty_when_clear": true,
-  "prereg_binds_current_files": true,
+  "prereg_binds_current_files": false,
   "prereg_chain": true,
   "prereg_design_identical": true,
   "prereg_flags": true,
@@ -195,11 +195,11 @@
   "n_incomplete_symbol_days": 45,
   "note": "Incomplete from 2026-12-12 exactly (unpublished); train+embargo+Dec01..11 complete. Split readiness added PREP-advance-4."
  },
- "frontier_recompute_json_sha256": "ad90d7fe6a5938bddbe7986ac718290be9e65ca8777afc4f1f1e27fa54435613",
+ "frontier_recompute_json_sha256": "9ef4969d75e4ffd0e0989f5147192efcff917080b892cfbcaf0dcac93e7494f3",
  "frontier_recompute_py_sha256": "002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd",
  "frozen_before_outcomes": true,
  "gate_binder": "FCLR-VOL-FWD two-phase binder; PREP-advance-92 keeps driver+staging required/content-bound in both phases and satisfies anti-churn via the new deliverable prep_advance91_chain_link_and_gate_baseline_ratchet (source-backed in the copied driver/staging .py, named honestly in this trigger). Remaining section-2C backlog: the next item in AGENT_HANDOFF.md section 2C, in order, one per zero-download session.",
- "generated_utc": "2026-12-30T18:36:51Z",
+ "generated_utc": "2026-12-31T06:24:15Z",
  "holdout_opened": false,
  "look3_prereg_frozen": {
   "campaign_id": "FCLR-VOL-FWD-03-20261214T080559Z",
@@ -245,7 +245,7 @@
   "n_flagged": 0,
   "threshold": 0.05
  },
- "premium_check_json_sha256": "4174b97e3e54dfd8e313c36dc706586bef766551bff038d5cab75ca38d912def",
+ "premium_check_json_sha256": "4e245f57270f08d3030da3d2ce703440de1d421cc0dd51edbe3be963d21c6c9d",
  "prereg_frozen_utc": "2026-12-30T18:36:28Z",
  "prereg_json_sha256": "a6e99b7a192395b59727ea752d608b3f775523a2969d40f1a74a1811b26f4a9f",
  "prior_prep_advance_10_prereg_sha256": "1adc44096d9836f8aa5f6d5be8a3d98393c0d91fe9b0d3b1db0b78870c8545b3",
