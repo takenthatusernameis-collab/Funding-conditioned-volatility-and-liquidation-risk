@@ -1265,6 +1265,22 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # to handoff_archive/quarantined_session_20261231T043000Z_non_green_item74_execute_rehearsals_false_stale_latest_20261231T052421Z
     # at 2026-12-31T05:24:21Z.
     "session_20261231T043000Z",
+    # 2026-12-31T07:29:27Z: quarantined non-green item-74 / PREP-advance-93
+    # attempt (session_20261231T064500Z). It was the newest on-disk session
+    # and blocked the heavywork gate with
+    # HANDOFF_STALE_LATEST_SESSION:session_20261231T064500Z plus
+    # VOL_FWD_CONTENT_INVALID:AUDIT_NOT_MATCHED,AUDIT_ALIAS_NOT_MATCHED.
+    # Its execute-driver check is 112/114 true with the two EXECUTE hardening
+    # rehearsals false; its evidence audit is non-green
+    # (all_checks_match=false; driver_check_matched=false;
+    # driver_hardening_checks_present_and_true=false), while its trigger claims
+    # prep_advance92 with new_deliverable_checks_passed=true. The 91/92
+    # bindings and the new check are structurally present, but the session is
+    # NOT a landing and its trigger/audit are inconsistent. It must never be
+    # latest, resumed, promoted, templated, or a copy-forward source. Moved to
+    # handoff_archive/quarantined_session_20261231T064500Z_non_green_item74_execute_rehearsals_false_stale_latest_20261231T072927Z
+    # at 2026-12-31T07:29:27Z.
+    "session_20261231T064500Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
@@ -1788,12 +1804,8 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # session_20261230T183000Z): driver-kind item 73 landed (driver 113-21,
     # all_checks_match=true, audit matched, trigger fired with new deliverable
     # prep_advance91_chain_link_and_gate_baseline_ratchet).
-    # Ratcheted 2026-12-31 (PREP-advance-93 / item 74,
-    # session_20261231T003555Z): driver-kind item 74 landed; baseline now
-    # 003555Z/114-21; prep_advance92 present.
     "prep_advance90_chain_link_and_gate_baseline_ratchet",
     "prep_advance91_chain_link_and_gate_baseline_ratchet",
-    "prep_advance92_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
