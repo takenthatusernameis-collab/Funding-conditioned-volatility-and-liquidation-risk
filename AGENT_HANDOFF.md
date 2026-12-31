@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-31T11:13:04Z; REFRESH_UTC 20261231T111304Z)
+# AGENT HANDOFF — Single Durable Handoff (REFRESH 2026-12-31T12:16:41Z; REFRESH_UTC 20261231T121641Z)
 
 > **SINGLE DURABLE HANDOFF — THIS FILE IS THE ONLY SOURCE OF TRUTH.** Ignore `handoff_archive/` and every other handoff copy. If this file and anything else disagree, this file wins.
 
@@ -18,7 +18,7 @@ All 35 quarantined session ids are archived under `handoff_archive/quarantined_s
 
 No peer/parallel session, no background research process. The only remaining bottleneck is the unlanded item 74 itself (plus the incomplete 101400Z session which must not be used as template).
 
-Machine state at 2026-12-31T11:13:04Z:
+Machine state at 2026-12-31T12:16:41Z:
 - `python3 scripts/check_handoff_heavywork_gate.py` PASS (`heavy_session=session_20261230T183000Z session_ok=True root=499/500 reason=OK`)
 - `python3 scripts/fclr_campaign_gate.py --arm all` PASS 19/19 (pyarrow 27.0.0 installed)
 - Full suite: 1645 passed / 1 skipped / 72 subtests passed / 0 failures
