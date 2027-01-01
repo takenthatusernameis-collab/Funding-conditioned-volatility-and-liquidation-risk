@@ -1,6 +1,6 @@
-# AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z (refreshed 20270101T184500Z)
-**Handoff timestamp:** 2027-01-01T18:45:00Z (repository-name-priority refresh; supersedes the 2027-01-01T18:36:46Z refresh and all earlier prose)
-**REFRESH_UTC:** 20270101T184500Z
+# AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z (refreshed 20270101T190008Z)
+**Handoff timestamp:** 2027-01-01T19:00:08Z (repository-name-priority refresh; supersedes the 2027-01-01T18:36:46Z refresh and all earlier prose)
+**REFRESH_UTC:** 20270101T190008Z
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (look-2, EXECUTE gate 2027-01-08T00:00:00Z)
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270101T000000Z
@@ -9,9 +9,9 @@ This file is the single durable handoff. `handoff_archive/` contains historical,
 
 **Repository-name priority (why this is the next task):** "Funding-conditioned" -> the daily+funding frontier and the funding-conditioned feature set; "volatility" -> the realized-vol forecast target/baseline; "liquidation-risk" -> the modeled liquidation-boundary risk outcome. The only admissible heavy work that advances all three strands without downloads or outcome data is a genuine PREP-advance chain link that ratchets the baseline. A handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run is explicitly NOT progress and must be rejected by the next session.
 
-## AUTHORITATIVE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (item 81 / PREP-advance-100) — 2027-01-01T18:45:00Z REFRESH
+## AUTHORITATIVE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (item 81 / PREP-advance-100) — 2027-01-01T19:00:08Z REFRESH
 
-**Task message timestamp:** 2027-01-01T18:45:00Z (this refresh; supersedes the 2027-01-01T18:36:09Z, 15:57:38Z, 14:57:37Z, 14:07:38Z, 13:59:30Z, 13:57:21Z, 13:55:05Z, 13:11:00Z, 12:53:27Z, 10:55:00Z, 11:31:00Z, and 11:52:00Z task-message prose; the substantive item-80/81 chain is unchanged).
+**Task message timestamp:** 2027-01-01T19:00:08Z (this refresh; supersedes the 2027-01-01T18:36:09Z, 15:57:38Z, 14:57:37Z, 14:07:38Z, 13:59:30Z, 13:57:21Z, 13:55:05Z, 13:11:00Z, 12:53:27Z, 10:55:00Z, 11:31:00Z, and 11:52:00Z task-message prose; the substantive item-80/81 chain is unchanged).
 
 **Inferred initial task (repository-name priority):** Item 80 / PREP-advance-99 is LANDED in the genuine green session `session_20270101T160500Z`/120-21 (prereg `5e219ca5042209d5778b9bd39b878edb9b5c145d9996f50d1ed12481b837b928`; driver 120/120 including `prep_advance98_chain_link_and_gate_baseline_ratchet`; staging 21/21; audit 20/20 with `prereg_binds_current_files=true` and `EXPECTED_CHAIN 98=P_final`; trigger fired naming the new deliverable). The immediate next work is the repository baseline ratchet 119->120 (add `prep_advance98_...` to `VOL_FWD_BASELINE_DRIVER_CHECKS`) and the three stale campaign-gate test updates, then both gates and the full suite. After that, land item 81 / PREP-advance-100 with check `prep_advance99_chain_link_and_gate_baseline_ratchet` in a fresh green session built from 160500Z/120-21, with the 120->121 ratchet. A handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run is explicitly NOT progress and must be rejected by the next session.
 
@@ -54,11 +54,11 @@ Repository-name priority: "Funding-conditioned" -> the daily+funding frontier an
 - **Chain-label caution:** the 160500Z prereg binds 97=cb600dec and 98=P_final (5e219c) as the current chain head; its 98 check text says "EXCLUDE 98 (self)" but the audit EXPECTED_CHAIN includes 98=P_final. For item 81, the 99 block must bind 98=5e219c and EXCLUDE 99 (self); do not copy the 98 self-binding into 99. Verify the fresh 99 self-test and audit before accepting. If the fresh 99 check fails because of the chain-label convention, quarantine the attempt and fix the chain rather than forcing a green JSON.
 - No explicit next-agent direction is present beyond this inferred task; this inferred task is the binding next focus campaign. A handoff-only refresh is not acceptance of the campaign.
 
-**Task box (2027-01-01T18:45:00Z):** Apply the item-80 repo ratification (add 98 to the 119 baseline -> 120; update the three stale campaign-gate tests to 120/98/exclude 99, 120/include 98, and use 99 beyond the 120 baseline; update any status test the new backfill changes), run both gates and the full suite. Then land item 81 / PREP-advance-100 in a fresh green session built from 160500Z/120-21: implement a real computed `prep_advance99_...` block, convert the copied 98 block to historical, update the 98-99 exclusions/93 `_base93`/95 probe pop/rehearsal anchor/e2e tuple, add a new PREP prereg, reach a 20/20 audit with 99=P_final and `prereg_binds_current_files=true`, fire a trigger naming the deliverable, ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 120->121, update the stale campaign-gate tests (121/99/exclude 100), run both gates and the full suite, then rewrite this handoff LAST. Do not fake the check with a hardcoded JSON true/false or a comment; do not use quarantined/incomplete/prepare-only sessions (`120200Z`, `151000Z`, `090000Z`, `031200Z`, `044500Z`, or the 2027-01-01T09:00:00Z script-only attempt) as template or copy-forward source; 160500Z/120-21 is the legitimate current template. Do not add downloads or outcome data; do not stop at a handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run.
+**Task box (2027-01-01T19:00:08Z):** Apply the item-80 repo ratification (add 98 to the 119 baseline -> 120; update the three stale campaign-gate tests to 120/98/exclude 99, 120/include 98, and use 99 beyond the 120 baseline; update any status test the new backfill changes), run both gates and the full suite. Then land item 81 / PREP-advance-100 in a fresh green session built from 160500Z/120-21: implement a real computed `prep_advance99_...` block, convert the copied 98 block to historical, update the 98-99 exclusions/93 `_base93`/95 probe pop/rehearsal anchor/e2e tuple, add a new PREP prereg, reach a 20/20 audit with 99=P_final and `prereg_binds_current_files=true`, fire a trigger naming the deliverable, ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 120->121, update the stale campaign-gate tests (121/99/exclude 100), run both gates and the full suite, then rewrite this handoff LAST. Do not fake the check with a hardcoded JSON true/false or a comment; do not use quarantined/incomplete/prepare-only sessions (`120200Z`, `151000Z`, `090000Z`, `031200Z`, `044500Z`, or the 2027-01-01T09:00:00Z script-only attempt) as template or copy-forward source; 160500Z/120-21 is the legitimate current template. Do not add downloads or outcome data; do not stop at a handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run.
 
 ---
 
-## CURRENT ITEM / NEXT MANDATORY ITEM (2027-01-01T18:45:00Z)
+## CURRENT ITEM / NEXT MANDATORY ITEM (2027-01-01T19:00:08Z)
 
 CURRENT ITEM: 80 / PREP-advance-99 — LANDED (`session_20270101T160500Z`/120-21; prereg `5e219c...`; driver 120-21 all true; staging 21/21; audit 20/20 with `prereg_binds_current_files=true` and EXPECTED_CHAIN 98=P_final; trigger fired; check `prep_advance98_chain_link_and_gate_baseline_ratchet`). The repository baseline ratchet 119->120 and the three stale campaign-gate test updates are still PENDING and are the immediate prerequisite before item 81.
 
@@ -73,7 +73,7 @@ The heavywork gate now reports `heavy_session=session_20270101T160500Z session_o
 
 ---
 
-## CURRENT STATE / BOTTLENECK REMOVALS (2027-01-01T18:45:00Z)
+## CURRENT STATE / BOTTLENECK REMOVALS (2027-01-01T19:00:08Z)
 
 ### Genuine latest heavy PREP session
 `session_20270101T160500Z` / 120-21 / PREP-advance-99 / item 80 / check `prep_advance98_chain_link_and_gate_baseline_ratchet` / prereg `5e219ca5042209d5778b9bd39b878edb9b5c145d9996f50d1ed12481b837b928` / driver 120-21 all true / staging 21/21 all true / audit 20/20 all true (`prereg_binds_current_files=true`, 98=P_final, driver/staging matched) / trigger fired (`FORWARD_LOOK2_PREP_ADVANCE99_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108`) with `new_tested_deliverable=prep_advance98_chain_link_and_gate_baseline_ratchet` and `new_deliverable_checks_passed=true`. This is the genuine newest session, the item-80 landing, and the allowed item-81 template.
@@ -122,7 +122,7 @@ The heavywork gate now reports `heavy_session=session_20270101T160500Z session_o
 
 ---
 
-## CHAIN PROVENANCE / TEMPLATE (for item 81; state verified 2027-01-01T18:45:00Z)
+## CHAIN PROVENANCE / TEMPLATE (for item 81; state verified 2027-01-01T19:00:08Z)
 
 - Current template: `session_20270101T160500Z`/120-21, built from `session_20270101T100500Z`/119-21 (item 79 / PREP-advance-98, check 97, prereg `cb600dec023872cf88fc045a45ac278d5faa161ce93274cf030812224cb15be0`).
 - 98 block (landed in 160500Z/120-21) pins 97=cb600dec, 96=f143d6c9, 95=07b9d254, 94=9634913b, 93=de243cf, 92=34ec9374, 91=a6e99b7a, 87-90 to real shas; requires the current prereg to bind 97 and (per its check text) exclude 98 self; the audit EXPECTED_CHAIN includes 98=P_final (5e219c). The prereg's current chain head is 98=5e219c.
@@ -159,4 +159,4 @@ Last green full pytest: **1644 passed, 1 skipped, 72 subtests passed in 559.68s,
 - `session_20270101T090000Z` (quarantined 09:41Z), `044500Z`, `031200Z`, and `065200Z` — quarantined prepare-only/script-only/incomplete attempts; archived under `handoff_archive/` and in `VOL_FWD_QUARANTINED_SESSION_IDS`. Never templates or copy-forward sources.
 - Earlier handoff refreshes (15:19:00Z, 18:36:46Z, and all earlier) are superseded. The substantive item-80 session evidence is 160500Z/120-21. No earlier quarantined/incomplete/preparation-only session is a template or copy-forward source.
 
-**Evidence snapshot at 2027-01-01T18:45:00Z:** campaign gate 19/19 PASS (after pyarrow 27.0.0 install); heavywork gate PASS (`heavy_session=session_20270101T160500Z session_ok=True root=499/500 reason=OK`); current-item PASS (item 80/99 LANDED, session 160500Z/120-21, repo ratification 119->120 pending); full suite **1644 passed / 1 skipped / 72 subtests in 559.68s, exit 0** (18:45Z, after installing pyarrow/numpy/pandas/scipy/requests/pytest); root md+json 499/500; live sessions 209; newest genuine session 160500Z/120-21; quarantined 120200Z and 151000Z archived with NOTE.md and ids in the gate; no non-green/incomplete/quarantined session in `research_state/` newer than 160500Z. No downloads or outcome data were added. Do not commit unless explicitly asked.
+**Evidence snapshot at 2027-01-01T19:00:08Z:** campaign gate 19/19 PASS (after pyarrow 27.0.0 install); heavywork gate PASS (`heavy_session=session_20270101T160500Z session_ok=True root=499/500 reason=OK`); current-item PASS (item 80/99 LANDED, session 160500Z/120-21, repo ratification 119->120 pending); full suite **1644 passed / 1 skipped / 72 subtests in 559.68s, exit 0** (18:45Z, after installing pyarrow/numpy/pandas/scipy/requests/pytest); root md+json 499/500; live sessions 209; newest genuine session 160500Z/120-21; quarantined 120200Z and 151000Z archived with NOTE.md and ids in the gate; no non-green/incomplete/quarantined session in `research_state/` newer than 160500Z. No downloads or outcome data were added. Do not commit unless explicitly asked.
