@@ -1401,6 +1401,15 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # handoff_archive/quarantined_session_20261231T225744Z_non_green_item74_prep_no_trigger_check_incomplete_20261231T235615Z
     # at 2026-12-31T23:56:15Z.
     "session_20261231T225744Z",
+    # 2027-01-01T031200Z: quarantined prepare-only / incomplete attempt
+    # (backfill + frontier + premium + preliminary PREP prereg + staging +
+    # driver self-test JSON, but NO evidence audit and NO trigger, so no
+    # PREP-advance deliverable and no full coherent chain). It was the newest
+    # directory and caused HANDOFF_STALE_LATEST_SESSION:session_20270101T031200Z
+    # while the genuine 021500Z/115-21 was latest. It must never be latest,
+    # a template, or a copy-forward source. Moved to
+    # handoff_archive/session_20270101T031200Z_prepare_only_quarantined_20270101T040212Z.
+    "session_20270101T031200Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
@@ -1934,6 +1943,12 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # with new_deliverable_checks_passed=true). Its deliverable is
     # prep_advance93_chain_link_and_gate_baseline_ratchet. Baseline 021500Z/115-21.
     "prep_advance93_chain_link_and_gate_baseline_ratchet",
+    # Ratcheted 2027-01-01 (PREP-advance-95 / item 76,
+    # session_20270101T040308Z): driver-kind item 76 landed (driver
+    # 115-21 -> 116-21, all_checks_match=true, audit 20/20 true, trigger
+    # with new_deliverable_checks_passed=true). Its deliverable is
+    # prep_advance94_chain_link_and_gate_baseline_ratchet. Baseline 040308Z/116-21.
+    "prep_advance94_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
