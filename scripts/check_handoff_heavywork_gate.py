@@ -1473,6 +1473,9 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # with NOTE.md. It must never be latest, a template, a baseline, or a
     # copy-forward source.
     "session_20270101T204900Z",
+    # 2027-01-01T231500Z: quarantined prepare-only / script-only probe with
+    # zero outputs (8 .py, 0 .json). Blocking genuine green 160500Z/120-21.
+    "session_20270101T231500Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
