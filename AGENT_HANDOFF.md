@@ -1,7 +1,7 @@
 # AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z
 
-**Handoff timestamp:** 2027-01-01T13:15:34Z (repository-name-priority + bottleneck-verification refresh; supersedes the 13:11Z refresh, the 12:53Z refresh, and all earlier prose)
-**REFRESH_UTC:** 20270101T131534Z
+**Handoff timestamp:** 2027-01-01T13:55:05Z (repository-name-priority + bottleneck-verification refresh; supersedes the 13:11Z refresh, the 12:53Z refresh, and all earlier prose)
+**REFRESH_UTC:** 20270101T135505Z
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (look-2, EXECUTE gate 2027-01-08T00:00:00Z)
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270101T000000Z
@@ -21,7 +21,7 @@ VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270101T000000Z
 
 ## AUTHORITATIVE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (item 80 / PREP-advance-99)
 
-**Task message timestamp:** 2027-01-01T13:15:34Z (this refresh; supersedes the 2027-01-01T13:11:00Z, 12:53:27Z, 10:55:00Z, 11:31:00Z, and 11:52:00Z task-message prose; the substantive item-80 task is unchanged).
+**Task message timestamp:** 2027-01-01T13:55:05Z (this refresh; supersedes the 2027-01-01T13:11:00Z, 12:53:27Z, 10:55:00Z, 11:31:00Z, and 11:52:00Z task-message prose; the substantive item-80 task is unchanged).
 
 You are continuing a long-running, heavily hardened forward-volatility research campaign. **Do not start from scratch.** Land item 80 / PREP-advance-99 in a FRESH session built from the GREEN `session_20270101T100500Z`/119-21 template.
 
@@ -53,7 +53,7 @@ Repository-name priority: "Funding-conditioned" -> the daily+funding frontier an
 - Do not rerun the driver after the final audit 98=P_final update (generated_utc churn changes the driver JSON sha and can invalidate `prereg_binds_current_files`). Use the fixed-point order above.
 - Do not stop at a prepare-only bundle, a self-test-only JSON, a gate-only run, or a handoff refresh alone. A session that only rewrites this file, produces a prepare-only bundle, writes a self-test-only JSON, or runs a gate without a new green session and a real computed 98 block must be rejected and treated as **ZERO progress**. Item 80 is not complete until the new session is green, named heavy, ratcheted, gated, and this handoff is rewritten.
 
-### Task box (2027-01-01T13:15:34Z)
+### Task box (2027-01-01T13:55:05Z)
 Land item 80 / PREP-advance-99 in a fresh green session built from the GREEN `session_20270101T100500Z`/119-21: implement a real computed `prep_advance98_chain_link_and_gate_baseline_ratchet` block, convert the copied 97 block to historical, update the 91-97 exclusions/rehearsal anchor/e2e tuple, add a new PREP prereg, reach a 20/20 audit with 98=P_final and `prereg_binds_current_files=true`, fire a trigger naming the deliverable, ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 119->120, update the three stale campaign-gate tests (plus any status test the new backfill changes), run both gates and the full suite, then rewrite this handoff LAST. Do not fake the check with a hardcoded JSON true/false or a comment; do not use quarantined/incomplete/prepare-only sessions (`120200Z`, `031200Z`, `044500Z`, `065200Z`, or the 2027-01-01T09:00:00Z script-only attempt) as template or copy-forward source; 100500Z/119-21 is the legitimate current template. Do not add downloads or outcome data; do not stop at a handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run.
 
 ---
