@@ -1970,6 +1970,13 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # prep_advance95_chain_link_and_gate_baseline_ratchet. Baseline
     # 045000Z/117-21.
     "prep_advance95_chain_link_and_gate_baseline_ratchet",
+    # Ratcheted 2027-01-01 (PREP-advance-97 / item 78,
+    # session_20270101T075000Z): driver-kind item 78 landed (driver
+    # 117-21 -> 118-21, all_checks_match=true, audit 20/20 true, trigger
+    # fired with new_deliverable_checks_passed=true). Its deliverable is
+    # prep_advance96_chain_link_and_gate_baseline_ratchet. Baseline
+    # 075000Z/118-21.
+    "prep_advance96_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
