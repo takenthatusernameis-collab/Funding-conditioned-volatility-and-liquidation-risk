@@ -1,7 +1,6 @@
-# AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z (refreshed 20270101T153000Z)
-
-**Handoff timestamp:** 2027-01-01T15:57:38Z (repository-name-priority refresh; supersedes the 15:19:00Z and 14:57:37Z refreshes and all earlier prose)
-**REFRESH_UTC:** 20270101T153000Z
+# AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z (refreshed 20270101T183609Z)
+**Handoff timestamp:** 2027-01-01T18:36:09Z (repository-name-priority refresh; supersedes the 15:57:38Z refresh and all earlier prose)
+**REFRESH_UTC:** 20270101T183609Z
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (look-2, EXECUTE gate 2027-01-08T00:00:00Z)
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270101T000000Z
@@ -22,9 +21,9 @@ This file is the single durable handoff. `handoff_archive/` contains historical,
 
 ---
 
-## AUTHORITATIVE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (item 80 / PREP-advance-99) — 2027-01-01T15:57:38Z REFRESH
+## AUTHORITATIVE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (item 80 / PREP-advance-99) — 2027-01-01T18:36:09Z REFRESH
 
-**Task message timestamp:** 2027-01-01T15:57:38Z (this refresh; supersedes the 2027-01-01T14:57:37Z, 14:07:38Z, 13:59:30Z, 13:57:21Z, 13:55:05Z, 13:11:00Z, 12:53:27Z, 10:55:00Z, 11:31:00Z, and 11:52:00Z task-message prose; the substantive item-80 task is unchanged).
+**Task message timestamp:** 2027-01-01T18:36:09Z (this refresh; supersedes the 2027-01-01T15:57:38Z, 14:57:37Z, 14:07:38Z, 13:59:30Z, 13:57:21Z, 13:55:05Z, 13:11:00Z, 12:53:27Z, 10:55:00Z, 11:31:00Z, and 11:52:00Z task-message prose; the substantive item-80 task is unchanged).
 
 **Inferred initial task (repository-name priority):** Land item 80 / PREP-advance-99 in a fresh green session built from the GREEN `session_20270101T100500Z`/119-21 template. "Funding-conditioned" -> the daily+funding frontier and the funding-conditioned feature set; "volatility" -> the realized-vol forecast target/baseline; "liquidation-risk" -> the modeled liquidation-boundary risk outcome. The only admissible heavy work that advances all three strands without downloads or outcome data is a genuine PREP-advance chain link that ratchets the baseline 119->120. A handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run is explicitly NOT progress and must be rejected by the next session.
 
