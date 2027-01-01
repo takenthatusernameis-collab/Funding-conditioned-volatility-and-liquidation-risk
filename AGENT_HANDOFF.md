@@ -1,6 +1,6 @@
 # AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z
 
-**Handoff timestamp:** 2027-01-01T11:52:00Z (previous refresh 2027-01-01T11:31:36Z)
+**Handoff timestamp:** 2027-01-01T11:55:31Z (previous refresh 2027-01-01T11:52:00Z)
 **REFRESH_UTC:** 20270101T115200Z (previous 20270101T113136Z)
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (look-2, EXECUTE gate 2027-01-08T00:00:00Z)
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
@@ -27,7 +27,7 @@ heavy_prereg_sha256=cb600dec023872cf88fc045a45ac278d5faa161ce93274cf030812224cb1
 
 ## CURRENT DIRECTIVE 2027-01-01T11:52Z — ITEM 80 NEXT / BOTTLENECK AUDIT CLEAN (REFRESH; SUPERSEDES THE 11:31Z PROSE)
 
-**Handoff timestamp:** 2027-01-01T11:52:00Z (previous refresh 2027-01-01T11:31:36Z)
+**Handoff timestamp:** 2027-01-01T11:55:31Z (previous refresh 2027-01-01T11:52:00Z)
 **REFRESH_UTC:** 20270101T115200Z (previous 20270101T113136Z)
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (look-2, EXECUTE gate 2027-01-08T00:00:00Z)
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
@@ -86,7 +86,7 @@ must not be used as a template or copy-forward source; it is not a substitute
 for this task.
 
 ### AUTHORITATIVE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (item 80)
-**Task message timestamp:** 2027-01-01T11:51:00Z (this refresh; supersedes the
+**Task message timestamp:** 2027-01-01T11:55:31Z (this refresh; supersedes the
 2027-01-01T10:55:00Z message's timestamp and surrounding prose; the substantive
 item-80 task is unchanged).
 
