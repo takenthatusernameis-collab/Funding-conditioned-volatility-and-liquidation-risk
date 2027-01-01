@@ -109,7 +109,9 @@ def evaluate(handoff: Path) -> dict:
         "failures": [
             f"CURRENT ITEM {item} / PREP-advance-{advance} is {status.lower()}; "
             "it is not LANDED and not ESCALATED. Create a fresh genuine "
-            "session_<UTC>/ from the genuine 183000Z template, land the new "
+            "session_<UTC>/ from the genuine latest non-quarantined session "
+            "recorded in AGENT_HANDOFF.md (for item 76 that is "
+            "session_20270101T021500Z/115-21), land the new "
             f"{check_label} check, "
             "rebuild the full chain, ratchet VOL_FWD_BASELINE_DRIVER_CHECKS, "
             "pass both gates + the full suite, and rewrite this handoff LAST. "
