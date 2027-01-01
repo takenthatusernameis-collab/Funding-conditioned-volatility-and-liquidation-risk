@@ -1450,6 +1450,10 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # handoff_archive/quarantined_session_20270101T120200Z_non_green_item80_prep_advance99_probe_missing_evidence_audit_and_trigger_20270101T125300Z
     # at 2027-01-01T12:53:00Z.
     "session_20270101T120200Z",
+    # 2027-01-01T151000Z: quarantined non-green item-80 / PREP-advance-99 probe
+    # (execute driver all_checks_match=false, staging false). Not a template
+    # or copy-forward source. Quarantined 2027-01-01T15:12:04Z.
+    "session_20270101T151000Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained

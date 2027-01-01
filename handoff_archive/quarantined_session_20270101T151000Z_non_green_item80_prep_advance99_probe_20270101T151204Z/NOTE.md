@@ -1,0 +1,1 @@
+Quarantined 2027-01-01T15:12:04Z: non-green item-80/PREP-advance-99 probe (execute driver all_checks_match=false, staging false). Not a template/copy-forward source. Replaced by genuine 100500Z/119-21.
