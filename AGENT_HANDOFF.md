@@ -77,7 +77,7 @@ Repository-name mapping: "Funding-conditioned" -> the funding-conditioned featur
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (item 79)
 
-**Task message timestamp:** 2027-01-01T08:43:26Z
+**Task message timestamp:** 2027-01-01T09:37:47Z
 
 You are continuing a long-running, heavily hardened forward-volatility research
 campaign. **Do not start from scratch.** Land item 79 / PREP-advance-98 in a
