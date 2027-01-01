@@ -1410,6 +1410,14 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # a template, or a copy-forward source. Moved to
     # handoff_archive/session_20270101T031200Z_prepare_only_quarantined_20270101T040212Z.
     "session_20270101T031200Z",
+    # 2027-01-01T044500Z: quarantined prepare-only / script-only attempt
+    # (8 generator .py files, no manifest/prereg/staging/evidence-audit/
+    # trigger JSON) that was superseded by the genuine green
+    # 045000Z/117-21 item-77 session. It must never be latest, a template,
+    # or a copy-forward source. Moved to
+    # handoff_archive/session_20270101T044500Z_prepare_only_script_only_no_outputs_quarantined_20270101T054000Z
+    # at 2027-01-01T05:40:00Z.
+    "session_20270101T044500Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
@@ -1423,12 +1431,14 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
 # lands evidenced downloads or a new source-backed deliverable. The
 # announcing refresh (effective UTC <= expiry) and marker-less legacy
 # handoffs keep the previous exemption, so this cannot deadlock them.
-# CURRENT GENUINE BASELINE 2026-12-29T045000Z/111-21 (item 71 /
-# PREP-advance-90, session_20261229T045000Z): driver-kind item 71 landed
-# (driver 110 -> 111, staging 21/21), all_checks_match=true, audit 20/20,
-# prereg binds 85-89 with 89=self, trigger fired, deliverable
-# prep_advance89_chain_link_and_gate_baseline_ratchet. Ratcheted 110-21 ->
-# 111-21 by adding prep_advance89 to VOL_FWD_BASELINE_DRIVER_CHECKS.
+# CURRENT GENUINE LATEST 2027-01-01T045000Z/117-21 (item 77 /
+# PREP-advance-96): driver-kind item 77 landed (driver 116-21 -> 117-21,
+# all_checks_match=true, audit 20/20, trigger fired with
+# prep_advance95_chain_link_and_gate_baseline_ratchet). The anti-churn
+# synthetic baseline used by the gate/tests remains
+# session_20261229T161500Z/112-21 so copy-forward and stale-baseline cases
+# still fail closed. Item 78 / PREP-advance-97 will add prep_advance96 and
+# ratchet this set 117->118.
 #
 # QUARANTINED NON-GREEN ATTEMPTS (never baselines, templates, or
 # copy-forward sources): session_20261227T220000Z/111-21 and
@@ -1948,7 +1958,18 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # 115-21 -> 116-21, all_checks_match=true, audit 20/20 true, trigger
     # with new_deliverable_checks_passed=true). Its deliverable is
     # prep_advance94_chain_link_and_gate_baseline_ratchet. Baseline 040308Z/116-21.
+    # 2027-01-01T04:52:45Z: prep_advance95 was missing from this set (116
+    # entries) while the genuine 045000Z/117-21 driver had 117 entries
+    # including prep_advance95. Restored so the pre-78 set exactly matched
+    # that driver; item 78 later adds prep_advance96, making the set 118.
     "prep_advance94_chain_link_and_gate_baseline_ratchet",
+    # Ratcheted 2027-01-01 (PREP-advance-96 / item 77,
+    # session_20270101T045000Z): driver-kind item 77 landed (driver
+    # 116-21 -> 117-21, all_checks_match=true, audit 20/20 true, trigger
+    # fired with new_deliverable_checks_passed=true). Its deliverable is
+    # prep_advance95_chain_link_and_gate_baseline_ratchet. Baseline
+    # 045000Z/117-21.
+    "prep_advance95_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
