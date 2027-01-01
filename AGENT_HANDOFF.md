@@ -1,6 +1,6 @@
 # AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z
 
-**Handoff timestamp:** 2027-01-01T04:20:54Z
+**Handoff timestamp:** 2027-01-01T04:36:00Z
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (look-2, EXECUTE gate 2027-01-08T00:00:00Z)
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270101T000000Z
@@ -12,7 +12,37 @@ CURRENT ITEM: 76 / PREP-advance-95 — LANDED (session_20270101T040308Z/116-21; 
 
 ---
 
+## NEXT FOCUS CAMPAIGN — item 77 / PREP-advance-96 (MANDATORY, BLOCKING)
+
+**Priority:** 1 — the next agent must land this before any other work.
+**Why now:** the baseline grandfather marker `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270101T000000Z` has expired (current UTC 2027-01-01T04:36Z), so anti-churn applies to the baseline and the 116-check baseline must advance. The PREP phase remains open until the 2027-01-08T00:00:00Z EXECUTE gate. Item 77 is the only safe path to ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 116->117 and keep the PREP chain advancing without downloads or outcomes.
+
+**Definition of done (all must be true):**
+1. A fresh green session built from 040308Z/116-21, with driver 117-21 all checks true, audit 20/20 with `prereg_binds_current_files=true` and 95=P_final, trigger fired with the new deliverable named, and the handoff naming that session heavy.
+2. Driver check `prep_advance95_chain_link_and_gate_baseline_ratchet` is a real computed block in the copied driver (source-backed, not a JSON-only hardcoded true/false and not a comment), and the 94 block is historical (binds 94, excludes 95).
+3. `VOL_FWD_BASELINE_DRIVER_CHECKS` 116->117 and the three stale campaign-gate tests updated (117/95/96), then both gates PASS and the full suite is green.
+4. This handoff rewritten LAST with the new heavy session/item 77 evidence, then the heavywork gate re-run.
+
+**Anti-avoidance / no-shortcut clauses:**
+- Do not fake the new check with a hardcoded JSON `true/false`, a comment, or a copied-forward JSON; it must be a real computed driver block.
+- Do not use `session_20270101T031200Z` or any quarantined/incomplete/preparation-only session as template or copy-forward source.
+- Do not add downloads or outcome data for a PREP item; the zero-download route is legitimate only with the new check genuinely implemented and bound.
+- Do not rerun the driver after the final audit 95=P_final update (generated_utc churn changes the driver JSON sha and can invalidate `prereg_binds_current_files`). Use the fixed-point order in the initial task message below.
+- Do not stop at a prepare-only bundle, a self-test-only JSON, or a handoff refresh alone; item 77 is not complete until the new session is green, named heavy, ratcheted, gated, and the handoff is rewritten.
+
+**Next actions:** see the INITIAL TASK MESSAGE below (authoritative, item 77).
+
+**Evidence snapshot (2027-01-01T04:45Z):**
+- Heavywork gate: PASS (`heavy_session=session_20270101T040308Z`, `session_ok=True`, root=499/500).
+- Campaign gate (`--arm all`): 19/19 checks passed (A0 PASS after installing pyarrow 27.0.0).
+- Full pytest: 1644 passed, 1 skipped, 72 subtests passed, exit 0 (399.90s).
+- Working tree: only `AGENT_HANDOFF.md` modified; no commit made.
+
+---
+
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (item 77)
+
+**Task message timestamp:** 2027-01-01T04:36:00Z
 
 You are continuing a long-running, heavily hardened forward-volatility research
 campaign. **Do not start from scratch.** Land item 77 / PREP-advance-96 in a
@@ -85,17 +115,25 @@ Mandatory flow (zero-download PREP route; do NOT add downloads or a new outcome)
 - `research_state/session_20270101T021500Z/` (prior heavy 115-21; prereg de243cf...)
 - `handoff_archive/` (quarantined/incomplete attempts; never templates)
 
-## BOTTLENECK REMOVALS / QUARANTINE (applied 2027-01-01T04:02Z)
+## BOTTLENECK REMOVALS / QUARANTINE (applied 2027-01-01T04:36Z)
 
-- A prepare-only attempt `session_20270101T031200Z` (backfill+frontier+premium+
-  preliminary PREP prereg+staging+driver self-test JSON, but NO evidence audit
-  and NO trigger) was the newest directory and made the heavywork gate report
-  `HANDOFF_STALE_LATEST_SESSION:session_20270101T031200Z`, blocking the green
-  021500Z/115-21. It was MOVED (not deleted) to
-  `handoff_archive/session_20270101T031200Z_prepare_only_quarantined_20270101T040212Z/`
-  with a NOTE.md, and its id was added to
-  `VOL_FWD_QUARANTINED_SESSION_IDS` in the heavywork gate. Do not resume/copy it.
-- After that removal and the item 76 ratchet, the heavywork gate passes on
+- 2027-01-01T04:35Z — `pyarrow` was missing in the session environment, so
+  `scripts/fclr_campaign_gate.py --arm all` reported `A0 FAIL ... pyarrow
+  unavailable` and the campaign gate stopped at 18/19. Installed
+  `pyarrow==27.0.0` plus the remaining `requirements.txt` packages
+  (numpy/pandas/scipy/pytest); the campaign gate now passes 19/19 (A0 PASS).
+  `requirements.txt` already lists pyarrow; a fresh runner must install
+  requirements before trusting A0. This was an environment bottleneck, not a
+  repo defect.
+- `session_20270101T031200Z` (prepare-only / incomplete, no evidence audit
+  and no trigger) remains quarantined and archived. Do not resume, template, or
+  copy-forward it. Its id is in `VOL_FWD_QUARANTINED_SESSION_IDS`.
+- No other session is blocked: `session_20270101T040308Z`/116-21 is the new
+  genuine heavy session; `session_20270101T021500Z`/115-21 and the older
+  002000Z/114-21, 183000Z/113-21, 161500Z/112-21 and 045000Z/111-21 are
+  genuine historical/previous items. The 031200Z quarantine was the only
+  newest-directory blocker and it is removed.
+- After those removals and the item 76 ratchet, the heavywork gate passes on
   `session_20270101T040308Z`/116-21 (heavy_session=040308Z, session_ok=True,
   root=499/500) once this handoff names 040308Z as heavy.
 
@@ -135,13 +173,9 @@ Mandatory flow (zero-download PREP route; do NOT add downloads or a new outcome)
   94-beyond-116 expectation (1); all were resolved by the handoff markers and
   the test updates above.
 
-## NEXT ITEM 77 — PREP-advance-96 / `prep_advance95_...` — NOT STARTED
+## NEXT ITEM 77 — PREP-advance-96 / `prep_advance95_...` — HANDOFF READY / NOT STARTED BY THIS SESSION
 
-See the INITIAL TASK MESSAGE above. Explicit next actions: fresh session from
-040308Z/116-21, implement the 95 block + 94-historical conversion + 90-94
-exclusion/anchor/e2e updates, run the fixed-point sequence, ratchet 116->117,
-update the three stale tests to 117/95/96, run both gates + full suite, rewrite
-this handoff LAST.
+See the INITIAL TASK MESSAGE above (and the NEXT FOCUS CAMPAIGN block at the top). Explicit next actions: fresh session from 040308Z/116-21, implement the 95 block + 94-historical conversion + 90-94 exclusion/anchor/e2e updates, run the fixed-point sequence, ratchet 116->117 (mandatory because the baseline grandfather expired 2027-01-01T00:00:00Z), update the three stale tests to 117/95/96, run both gates + full suite, rewrite this handoff LAST.
 
 ## HANDOFF CONTRACT / OPERATING RULES
 
