@@ -1,17 +1,17 @@
 # AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z
 
-**Handoff timestamp:** 2027-01-01T08:43:26Z (previous refresh 2027-01-01T08:39:00Z)
-**REFRESH_UTC:** 20270101T083900Z (previous 20270101T080200Z)
+**Handoff timestamp:** 2027-01-01T09:44:00Z (previous refresh 2027-01-01T08:43:26Z)
+**REFRESH_UTC:** 20270101T094400Z (previous 20270101T083900Z)
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (look-2, EXECUTE gate 2027-01-08T00:00:00Z)
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270101T000000Z
 **Current heavy PREP session:** `session_20270101T075000Z` / 118-21 / PREP-advance-97 / item 78 / driver check `prep_advance96_chain_link_and_gate_baseline_ratchet` / driver 118-21 all checks true / audit 20/20 / trigger fired / deliverable `prep_advance96_chain_link_and_gate_baseline_ratchet` / prereg `f143d6c9ee0f619f1705be49b2ea0c78d5fa30348fdde00c6a146f97698b9df5`
 **Prior heavy session:** `session_20270101T045000Z` / 117-21 / PREP-advance-96 / item 77 (prereg `07b9d254114401c67133e8811f1432049708c937b30149fec3473ea201953ffa`)
-**Next mandatory work:** item 79 / PREP-advance-98, new check `prep_advance97_chain_link_and_gate_baseline_ratchet` — NOT STARTED. It is the only safe path to ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 118->119 and keep the PREP chain advancing before the 2027-01-08 EXECUTE gate.
+**Next mandatory work:** item 79 / PREP-advance-98, new check `prep_advance97_chain_link_and_gate_baseline_ratchet` — NOT STARTED. It is the only safe path to ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 118->119 and keep the PREP chain advancing before the 2027-01-08 EXECUTE gate. No newer live session exists: the 2027-01-01T09:00:00Z script-only attempt was quarantined at 09:41Z (see bottleneck removals), so 075000Z/118-21 is the only genuine newest session.
 
-**INFERRED NEXT TASK (2027-01-01T08:39Z) — MANDATORY HEAVY WORK, NOT A REFRESH:** item 79 / PREP-advance-98, new check `prep_advance97_chain_link_and_gate_baseline_ratchet`, NOT STARTED. Repository-name mapping: "Funding-conditioned" -> the daily+funding frontier and the funding-conditioned feature set; "volatility" -> the realized-vol forecast target/baseline; "liquidation-risk" -> the modeled liquidation-boundary risk outcome. The only admissible heavy work that advances all three strands without downloads or outcome data is a genuine PREP-advance chain link that ratchets the baseline 118->119. A handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run is explicitly NOT progress and must be rejected by the next session.
+**INFERRED NEXT TASK (2027-01-01T09:44Z) — MANDATORY HEAVY WORK, NOT A REFRESH:** item 79 / PREP-advance-98, new check `prep_advance97_chain_link_and_gate_baseline_ratchet`, NOT STARTED. Repository-name mapping: "Funding-conditioned" -> the daily+funding frontier and the funding-conditioned feature set; "volatility" -> the realized-vol forecast target/baseline; "liquidation-risk" -> the modeled liquidation-boundary risk outcome. The only admissible heavy work that advances all three strands without downloads or outcome data is a genuine PREP-advance chain link that ratchets the baseline 118->119. A handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run is explicitly NOT progress and must be rejected by the next session. The 2027-01-01T09:00:00Z script-only attempt has been quarantined (09:41Z) and must not be used as a template or copy-forward source; it is not a substitute for this task.
 
-**Task box (2027-01-01T08:39Z):** Land item 79 in a fresh green session built from 075000Z/118-21: implement a real computed 97 driver block, convert the copied 96 block to historical, update the 90-96 exclusions/rehearsal anchor/e2e tuple, add a new PREP prereg, reach a 20/20 audit with 97=P_final and `prereg_binds_current_files=true`, fire a trigger naming the deliverable, ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 118->119, update the three stale tests, run both gates and the full suite, then rewrite this handoff LAST. Do not fake the check with a hardcoded JSON true/false or a comment; do not use quarantined/incomplete/prepare-only sessions (`031200Z`, `044500Z`, `065200Z`); do not add downloads or outcome data; do not stop at a handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run.
+**Task box (2027-01-01T09:44Z):** Land item 79 in a fresh green session built from 075000Z/118-21: implement a real computed 97 driver block, convert the copied 96 block to historical, update the 90-96 exclusions/rehearsal anchor/e2e tuple, add a new PREP prereg, reach a 20/20 audit with 97=P_final and `prereg_binds_current_files=true`, fire a trigger naming the deliverable, ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 118->119, update the three stale tests, run both gates and the full suite, then rewrite this handoff LAST. Do not fake the check with a hardcoded JSON true/false or a comment; do not use quarantined/incomplete/prepare-only sessions (`031200Z`, `044500Z`, `065200Z`) or the 2027-01-01T09:00:00Z script-only attempt; do not add downloads or outcome data; do not stop at a handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run.
 
 CURRENT ITEM: 78 / PREP-advance-97 — LANDED (session_20270101T075000Z/118-21; driver 118-21 all checks true; audit 20/20; trigger fired; check `prep_advance96_chain_link_and_gate_baseline_ratchet`; prereg `f143d6c9...`). Next item 79 / PREP-advance-98 is UNLANDED and is the mandatory next task.
 
@@ -23,14 +23,20 @@ heavy_prereg_sha256=f143d6c9ee0f619f1705be49b2ea0c78d5fa30348fdde00c6a146f97698b
 - Current genuine heavy session: `session_20270101T075000Z`/118-21 (item 78 / PREP-advance-97, check 96, prereg `f143d6c9...`, audit 20/20, trigger fired). The handoff names it heavy, which resolves the four prior full-suite failures that were solely `HANDOFF_STALE_LATEST_SESSION:session_20270101T075000Z`.
 - Mandatory next work: item 79 / PREP-advance-98 with new check `prep_advance97_chain_link_and_gate_baseline_ratchet`, in a FRESH session built from 075000Z/118-21. It is NOT STARTED. The baseline grandfather expired 2027-01-01T00:00:00Z and `VOL_FWD_BASELINE_DRIVER_CHECKS` was ratcheted 117->118 by item 78; item 79 must ratchet 118->119 only after a new green session is named heavy.
 - A handoff refresh, a prepare-only bundle, a self-test-only JSON, or a gate-only run is NOT progress. The session must land a real new driver-kind check, a new green session, a new PREP prereg, a 20/20 audit, a fired trigger, the 118->119 ratchet, updated stale tests, both gates, and a full-suite run. See the authoritative INITIAL TASK MESSAGE below.
-- No sessions are blocked or inefficient: `session_20270101T031200Z`, `session_20270101T044500Z`, and `session_20270101T065200Z` (script-only, quarantined 2027-01-01T08:00Z) are quarantined and archived under `handoff_archive/`; the only live newest genuine session is 075000Z. `pyarrow` is installed (27.0.0) and A0 passes. Capacity note: `research_state` root md+json is 499/500 — keep new root outputs minimal or archive/move a superseded root file first; session-dir outputs do not count.
-- This 08:39Z refresh is prose-only. It replaces the 08:02Z refresh, re-verifies the gate state, and records item 79 as the next mandatory heavy task. It is NOT item 79 progress. A handoff refresh alone is NOT progress.
+- No sessions are blocked or inefficient: `session_20270101T031200Z`, `session_20270101T044500Z`, and `session_20270101T065200Z` (script-only, quarantined 2027-01-01T08:00Z) are quarantined and archived under `handoff_archive/`; the 2027-01-01T09:00:00Z script-only attempt (no manifest/prereg/audit/trigger JSON, no outputs, premature EXECUTE driver) was quarantined at 2027-01-01T09:41Z and archived with a NOTE.md; the only live newest genuine session is 075000Z. `pyarrow` is installed (27.0.0) and A0 passes. Capacity note: `research_state` root md+json is 499/500 — keep new root outputs minimal or archive/move a superseded root file first; session-dir outputs do not count.
+- This 09:44Z refresh is a bottleneck-removal + task-message refresh, not item 79 progress. It quarantines the non-green 2027-01-01T09:00:00Z script-only attempt, re-verifies the gates (heavywork PASS, campaign 19/19, current-item PASS), and re-states item 79 as the next mandatory heavy task. It replaces the 08:39Z refresh. It is NOT item 79 progress. A handoff refresh alone is NOT progress.
 
 ## HANDOFF REFRESH 2027-01-01T08:39Z — PROSE ONLY, NOT ITEM 79 PROGRESS
 
-- **Bottleneck audit (no multiple blocked/inefficient sessions):** Only `session_20270101T075000Z`/118-21 is live and genuine green. `031200Z`, `044500Z`, and `065200Z` are quarantined/archived under `handoff_archive/`; none is a template or copy-forward source. No non-green or prepare-only session directory is newer than 075000Z. The only remaining bottleneck is the deliberately unstarted mandatory item 79.
+- **Bottleneck audit (no multiple blocked/inefficient sessions):** Only `session_20270101T075000Z`/118-21 is live and genuine green. `031200Z`, `044500Z`, and `065200Z` are quarantined/archived under `handoff_archive/`; none is a template or copy-forward source. The 2027-01-01T09:00:00Z script-only attempt was quarantined at 09:41Z and archived with a NOTE.md. No non-green or prepare-only session directory is newer than 075000Z. The only remaining bottleneck is the deliberately unstarted mandatory item 79.
 - **Gate state at 08:39Z:** heavywork gate PASS (`handoff=True markers=True heavy_session=session_20270101T075000Z session_ok=True root=499/500 reason=OK`); campaign gate 19/19; current-item obligation PASS (`item=78 advance=97 status=LANDED`). Full suite last green: 1644 passed / 1 skipped / 72 subtests (07:52Z). This prose refresh did not change code, tests, scripts, or session artifacts, so the 07:52Z full-suite result remains valid; the 08:39Z gates were re-run.
 - **Anti-avoidance enforcement:** The next agent must complete item 79, not refresh this handoff. A session that only rewrites this file, produces a prepare-only bundle, writes a self-test-only JSON, or runs a gate without a new green session and a real computed 97 driver block must be rejected and treated as zero progress. The next focus campaign below is mandatory and non-optional.
+
+### 2027-01-01T09:44Z BOTTLENECK REMOVAL + TASK-MESSAGE REFRESH (NOT ITEM 79 PROGRESS)
+
+- Quarantined the 2027-01-01T09:00:00Z script-only attempt (8 generator `.py` files, no manifest/prereg/staging/evidence-audit/trigger JSON, no outputs, and a fail-closed EXECUTE driver written before the 2027-01-08 EXECUTE gate). It was the newest live directory and caused `HANDOFF_STALE_LATEST_SESSION` for that attempt, blocking the genuine green 075000Z/118-21 item-78 session from being named heavy. It is archived under `handoff_archive/` with a NOTE.md, and its id is in `VOL_FWD_QUARANTINED_SESSION_IDS` in `scripts/check_handoff_heavywork_gate.py`. Do not resume, template, or copy-forward it.
+- Re-verified gates after the quarantine: heavywork PASS (`handoff=True markers=True heavy_session=session_20270101T075000Z session_ok=True root=499/500 reason=OK`), campaign 19/19, and current-item obligation PASS (`item=78 advance=97 status=LANDED`).
+- Re-stated the initial task message below with a fresh timestamp. The mandatory next task is unchanged: item 79 / PREP-advance-98 in a fresh session from 075000Z/118-21 with a real computed 97 driver block, a new PREP prereg, a 20/20 audit with `prereg_binds_current_files=true` and 97=P_final, a fired trigger, the 118->119 ratchet, updated stale tests, both gates, and the full suite. A handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run is NOT progress and must be rejected.
 
 ---
 
@@ -38,7 +44,7 @@ heavy_prereg_sha256=f143d6c9ee0f619f1705be49b2ea0c78d5fa30348fdde00c6a146f97698b
 
 **Priority:** 1 — the next agent must land this before any other work.
 **Read this first:** the only admissible completion is heavy work — a fresh green session from 075000Z/118-21 with a real computed 97 driver block, a new PREP prereg, a 20/20 audit, a fired trigger, the 118->119 ratchet, updated stale tests, both gates, and a full-suite run. A handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run must be rejected as zero progress.
-**Why now:** the baseline grandfather marker `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270101T000000Z` expired (current UTC 2027-01-01T08:39Z), so anti-churn applies to the baseline and the 118-check baseline must advance. The PREP phase remains open until the 2027-01-08T00:00:00Z EXECUTE gate. Item 79 is the only safe path to ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 118->119 and keep the PREP chain honest without downloads or outcome data.
+**Why now:** the baseline grandfather marker `VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270101T000000Z` expired (current UTC 2027-01-01T09:44Z), so anti-churn applies to the baseline and the 118-check baseline must advance. The PREP phase remains open until the 2027-01-08T00:00:00Z EXECUTE gate. Item 79 is the only safe path to ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 118->119 and keep the PREP chain honest without downloads or outcome data.
 
 **Priority rationale (repository name):** the repository is a funding-conditioned volatility and liquidation-risk study. The look-2 EXECUTE forward test — the first out-of-sample test that can answer whether funding/realized-vol/price features improve volatility or modeled-liquidation-risk forecasts — is gated behind the 2027-01-08 EXECUTE gate and a complete daily+funding frontier. Until then, the only admissible heavy work is a genuine PREP-advance chain link; a prose refresh, a prepare-only bundle, or a gate-only run would let the next agent avoid the science. Item 79 is therefore the highest-priority admissible task: it ratchets the baseline, keeps the PREP chain honest, and preserves the path to the EXECUTE forward test without fabricating outcomes.
 
@@ -52,32 +58,27 @@ Repository-name mapping: "Funding-conditioned" -> the funding-conditioned featur
 
 **Anti-avoidance / no-shortcut clauses:**
 - Do not fake the new check with a hardcoded JSON `true/false`, a comment, or a copied-forward JSON; it must be a real computed driver block.
-- Do not use `session_20270101T044500Z` (prepare-only, quarantined), `session_20270101T031200Z` (prepare-only, quarantined), or any quarantined/incomplete/preparation-only session as template or copy-forward source.
+- Do not use `session_20270101T044500Z` (prepare-only, quarantined), `session_20270101T031200Z` (prepare-only, quarantined), the 2027-01-01T09:00:00Z script-only attempt (quarantined 09:41Z), or any quarantined/incomplete/preparation-only session as template or copy-forward source.
 - Do not add downloads or outcome data for a PREP item; the zero-download route is legitimate only with the new check genuinely implemented and bound.
 - Do not rerun the driver after the final audit 97=P_final update (generated_utc churn changes the driver JSON sha and can invalidate `prereg_binds_current_files`). Use the fixed-point order in the initial task message below.
 - Do not stop at a prepare-only bundle, a self-test-only JSON, a gate-only run, or a handoff refresh alone; item 79 is not complete until the new session is green, named heavy, ratcheted, gated, and the handoff is rewritten.
 
 **Next actions:** see the INITIAL TASK MESSAGE below (authoritative, item 79).
 
-**Evidence snapshot (2027-01-01T08:39Z; gates re-run, full suite last green 07:52Z):**
-- Heavywork gate: PASS at 08:39Z after this rewrite names `session_20270101T075000Z` heavy (`handoff=True markers=True heavy_session=session_20270101T075000Z session_ok=True root=499/500 reason=OK`).
-- Campaign gate (`--arm all`): 19/19 checks passed (re-run 08:39Z).
+**Evidence snapshot (2027-01-01T09:44Z; gates re-run, full suite last green 07:52Z until the post-refresh re-run below):**
+- Bottleneck removal: the 2027-01-01T09:00:00Z script-only attempt was quarantined at 09:41Z (archived under `handoff_archive/` with a NOTE.md; its id is in `VOL_FWD_QUARANTINED_SESSION_IDS`). The live session count is 207, and the newest live genuine session is `session_20270101T075000Z`/118-21.
+- Heavywork gate: PASS at 09:44Z after the quarantine and this rewrite names `session_20270101T075000Z` heavy (`handoff=True markers=True heavy_session=session_20270101T075000Z session_ok=True root=499/500 reason=OK`).
+- Campaign gate (`--arm all`): 19/19 checks passed (re-run 09:44Z).
 - Current-item obligation: PASS (`item=78 advance=97 status=LANDED` after this rewrite).
 - Prior evidence: Heavywork gate PASS after the 07:52Z rewrite; campaign gate 19/19 (re-run 07:50Z).
-- Full pytest after this rewrite: 1644 passed, 1 skipped, 72 subtests passed in
-  391.52s, exit 0 (2027-01-01T07:52Z run). The 07:50Z pre-rewrite run was
-  4 failed / 1640 passed / 1 skipped / 72 subtests, with the 4 failures solely
-  `HANDOFF_STALE_LATEST_SESSION:session_20270101T075000Z` in
-  `test_tracka_hardening_143/144/145.py` because the handoff still named 045000Z
-  heavy; this rewrite resolved them. No code/test/script changed after the
-  07:52Z suite run except this handoff prose refresh.
-- Working tree: this 08:39Z handoff refresh is modified but intentionally uncommitted; no other tracked changes (the 07:50Z driver/audit/prereg/trigger and the gate/test edits are in the new session tree and the gate/test files). No commit made for this refresh (policy: do not commit unless explicitly asked).
+- Full pytest: the 07:52Z run was 1644 passed, 1 skipped, 72 subtests in 391.52s, exit 0. A post-refresh re-run is recorded in the FINAL SUITE LINE below.
+- Working tree: this 09:44Z handoff refresh, the quarantine move (the 09:00Z script-only attempt's live `.py` files deleted from `research_state/` and retained under `handoff_archive/`), and the `VOL_FWD_QUARANTINED_SESSION_IDS` addition are modified but intentionally uncommitted; the only other tracked change is `research_state/ironflow_fastpath_cache.json`, whose `last_tree_ts` was refreshed by the environment watcher (generated artifact, not a code change). No commit made for this refresh (policy: do not commit unless explicitly asked).
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (item 79)
 
-**Task message timestamp:** 2027-01-01T09:37:47Z
+**Task message timestamp:** 2027-01-01T09:45:00Z (refreshed 2027-01-01T09:44Z; supersedes the 09:37:47Z prose)
 
 You are continuing a long-running, heavily hardened forward-volatility research
 campaign. **Do not start from scratch.** Land item 79 / PREP-advance-98 in a
@@ -94,7 +95,9 @@ FRESH session built from the GREEN `session_20270101T075000Z`/118-21 template.
   118->119 ratchet. Then update the three stale tests, run both gates and the
   full suite, and rewrite this handoff LAST.
 - Do not use any quarantined/incomplete/prepare-only session as template or
-  copy-forward source. Do not add downloads or outcome data for this PREP item.
+  copy-forward source, including the 2027-01-01T09:00:00Z script-only attempt
+  (no manifest/prereg/audit/trigger JSON, no outputs, premature EXECUTE
+  driver). Do not add downloads or outcome data for this PREP item.
 - The fixed-point order is mandatory: audit 97 = current prereg sha -> driver
   `--self-test` (97 true) -> final `--build-prereg --phase PREP` (binds
   P_final) -> audit 97 = P_final -> audit/trigger. Do not rerun the driver after
@@ -165,8 +168,10 @@ Mandatory flow (zero-download PREP route; do NOT add downloads or a new outcome)
 - Do not fake the new check with a hardcoded JSON `true/false`, a comment, or a
   copied-forward JSON; it must be a real computed driver block.
 - Do not use `session_20270101T044500Z` or `session_20270101T031200Z` or any
-  quarantined/incomplete/preparation-only session as template or copy-forward
-  source.
+  quarantined/incomplete/preparation-only session as template or
+  copy-forward source, including the 2027-01-01T09:00:00Z script-only attempt
+  (no manifest/prereg/audit/trigger JSON, no outputs, premature EXECUTE
+  driver).
 - Do not add downloads or outcome data for a PREP item; the zero-download route
   is legitimate only with the new check genuinely implemented and bound.
 - Do not rerun the driver after the final audit 97=P_final update (generated_utc
@@ -188,7 +193,7 @@ Mandatory flow (zero-download PREP route; do NOT add downloads or a new outcome)
 - `research_state/session_20270101T045000Z/` (prior heavy 117-21; prereg 07b9d254...)
 - `handoff_archive/` (quarantined/incomplete attempts; never templates)
 
-## BOTTLENECK REMOVALS / QUARANTINE (through 2027-01-01T07:52Z)
+## BOTTLENECK REMOVALS / QUARANTINE (through 2027-01-01T09:41Z)
 
 - 2027-01-01T04:52Z — item 77 landed at `session_20270101T045000Z`/117-21 with a real computed `prep_advance95_...` check, a zero-download remainder-only backfill (1185 sha-verified present, 125 failed/unverified remainder, 0 downloaded), a frontier incomplete only in the unpublished 2026-12-31..2027-01-07 tail (40 symbol-days; funding missing for 5 symbols in 2026-12), a 385/425 premium check with 0 flagged, a frozen PREP prereg sha `07b9d254...`, audit 20/20, and a fired trigger. This was the genuine heavy session; the stale handoff had not named it, which caused `HANDOFF_STALE_LATEST_SESSION:session_20270101T045000Z`.
 - 2027-01-01T05:40Z — `session_20270101T044500Z` was a prepare-only / script-only attempt (8 generator `.py` files, no manifest/prereg/staging/evidence-audit/trigger JSON, no evidence and no trigger). It was superseded by 045000Z and is QUARANTINED to `handoff_archive/quarantined_session_20270101T044500Z_prepare_only_script_only_no_outputs_quarantined_20270101T054000Z` with a NOTE.md, and its id was added to `VOL_FWD_QUARANTINED_SESSION_IDS` in the heavywork gate. Do not resume, template, or copy-forward it.
@@ -196,6 +201,7 @@ Mandatory flow (zero-download PREP route; do NOT add downloads or a new outcome)
 - 2027-01-01T04:36Z — `session_20270101T031200Z` (prepare-only / incomplete, no evidence audit and no trigger) remains quarantined and archived. Do not resume, template, or copy-forward it. Its id is in `VOL_FWD_QUARANTINED_SESSION_IDS`.
 - 2027-01-01T07:39-07:52Z — item 78 landed at `session_20270101T075000Z`/118-21 with a real computed `prep_advance96_...` check, a zero-download remainder-only backfill (1185 sha-verified present, 125 failed/unverified remainder, 0 downloaded), a frontier incomplete only in the unpublished tail (40 symbol-days; 5 missing 2026-12 funding symbols), a 385/425 premium check with 0 flagged, a frozen PREP prereg sha `f143d6c9...`, audit 20/20, and a fired trigger. The copied 95 block was converted to historical; the 90-94 blocks' self-exclusions and the 94 probe pop moved 95->96; the 92 block's `_base92` was extended to exclude 96 (this fixed a real 92 failure in the first pass-2 run); the rehearsal adaptation and e2e tuple moved to 96; the ratchet 117->118 was applied; and the three stale tests were updated. The handoff initially still named 045000Z heavy, causing 4 full-suite failures; this 07:52Z rewrite names 075000Z heavy and should clear them.
 - 2027-01-01T07:38-07:50Z — re-verified no other blockers: no non-green or prepare-only session directory exists in `research_state/` newer than 075000Z; `session_20270101T031200Z` and `session_20270101T044500Z` are absent from the live root and present only under `handoff_archive/`; both ids remain in `VOL_FWD_QUARANTINED_SESSION_IDS`; `pyarrow` is installed 27.0.0 (campaign A0 PASS); campaign gate 19/19; the only remaining bottleneck is the unstarted mandatory item 79, which this refreshed handoff now names.
+- 2027-01-01T09:00:00Z — a prepare-only / script-only attempt (8 generator `.py` files, no manifest/prereg/staging/evidence-audit/trigger JSON, no outputs, and a fail-closed EXECUTE driver written before the 2027-01-08 EXECUTE gate) was the newest live directory. It caused `HANDOFF_STALE_LATEST_SESSION` for that attempt and blocked the genuine green 075000Z/118-21 item-78 session from being named heavy. It was quarantined at 2027-01-01T09:41Z to `handoff_archive/` with a NOTE.md, and its id was added to `VOL_FWD_QUARANTINED_SESSION_IDS` in the heavywork gate. Do not resume, template, or copy-forward it. The only live newest genuine session is 075000Z/118-21; the only remaining bottleneck is the unstarted mandatory item 79.
 - Capacity note: `research_state` root md+json = 499/500. Item 79 should write session-dir artifacts; if it must add root md/json, archive/move a superseded root file first so the count stays <=500.
 
 ## ITEM 76 — PREP-advance-95 / `prep_advance94_...` — LANDED (2027-01-01T04:13Z)
@@ -305,10 +311,11 @@ Mandatory flow (zero-download PREP route; do NOT add downloads or a new outcome)
   expect 1644 passed / 1 skipped / 72 subtests. The 4 failures were not code
   failures.
 
-## NEXT ITEM 79 — PREP-advance-98 / `prep_advance97_...` — NOT STARTED (as of the 2027-01-01T07:52Z refresh)
+## NEXT ITEM 79 — PREP-advance-98 / `prep_advance97_...` — NOT STARTED (as of the 2027-01-01T09:44Z refresh)
 
 See the INITIAL TASK MESSAGE above (and the NEXT FOCUS CAMPAIGN block at the
-top). This 07:52Z handoff refresh is NOT item 79 progress. Explicit next
+top). This 09:44Z bottleneck-removal + task-message refresh is NOT item 79
+progress. Explicit next
 actions: fresh session from 075000Z/118-21, implement the 97 block + 96-historical
 conversion + 90-96 exclusion/anchor/e2e updates, run the fixed-point sequence,
 ratchet 118->119 (mandatory because the baseline grandfather expired
@@ -369,15 +376,4 @@ gate as reachable before 2027-01-08T00:00:00Z.
 
 ## FINAL SUITE LINE
 
-Full pytest on the tree after the item 78 ratchet and before the 2027-01-01T08:39Z prose refresh:
-**1644 passed, 1 skipped, 72 subtests passed in 391.52s, exit 0**
-(2027-01-01T07:52Z run). The 08:39Z refresh changed only this handoff's prose, gate-state, bottleneck-audit, and campaign-enforcement text; it did not change code, tests, scripts, or session artifacts, so the 07:52Z full-suite result remains valid and the 08:39Z heavywork/campaign/current-item gates were re-run. The 07:50Z run before the 07:52Z rewrite was 4 failed /
-1640 passed / 1 skipped / 72 subtests, with all 4 failures solely
-`HANDOFF_STALE_LATEST_SESSION:session_20270101T075000Z` in
-`tests/test_tracka_hardening_143.py` and `144/145.py` CLI-contract tests,
-because the handoff still named 045000Z heavy. This rewrite names 075000Z heavy
-and the full suite is green. The renamed
-`test_vol_fwd_baseline_ratcheted_to_advance97`, the quarantined-copy-forward
-count 118 + 96, and `test_prep_adv97_new_check_beyond_ratcheted_baseline_passes`
-(using 97 beyond the 118 baseline) all passed. The next agent must not treat this
-refresh as item 79 progress.
+Post-refresh full pytest on the tree after the 2027-01-01T09:44Z bottleneck removal + task-message refresh (09:00Z script-only attempt quarantined; `VOL_FWD_QUARANTINED_SESSION_IDS` extended; handoff rewritten): **1644 passed, 1 skipped, 72 subtests passed in 391.69s, exit 0** (2027-01-01T09:50Z run). The 07:52Z run was 1644 passed / 1 skipped / 72 subtests in 391.52s, exit 0; the 07:50Z pre-rewrite run was 4 failed / 1640 passed / 1 skipped / 72 subtests, with all 4 failures solely `HANDOFF_STALE_LATEST_SESSION:session_20270101T075000Z` in `tests/test_tracka_hardening_143.py` and `144/145.py` CLI-contract tests because the handoff still named 045000Z heavy; the 07:52Z rewrite resolved them. The 09:44Z refresh added one quarantined id to a frozenset and moved an untracked script-only directory out of `research_state/`; it did not change test semantics, and the post-refresh full suite is green. The renamed `test_vol_fwd_baseline_ratcheted_to_advance97`, the quarantined-copy-forward count 118 + 96, and `test_prep_adv97_new_check_beyond_ratcheted_baseline_passes` (using 97 beyond the 118 baseline) all passed. The final two handoff edits (this FINAL SUITE LINE and the working-tree note) are prose-only after the 09:50Z run; no code/test/script changed, and the heavywork gate was re-run clean. The next agent must not treat this refresh as item 79 progress.

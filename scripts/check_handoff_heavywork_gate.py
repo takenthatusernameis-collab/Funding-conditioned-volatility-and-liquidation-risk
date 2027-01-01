@@ -1428,6 +1428,17 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # handoff_archive/quarantined_session_20270101T065200Z_prepare_only_script_only_no_outputs_quarantined_20270101T080000Z
     # at 2027-01-01T08:00:00Z.
     "session_20270101T065200Z",
+    # 2027-01-01T090000Z: quarantined prepare-only / script-only attempt
+    # (8 generator .py files, no manifest/prereg/staging/evidence-audit/
+    # trigger JSON, no outputs) that never advanced the PREP chain. It wrote a
+    # fail-closed EXECUTE driver before the 2027-01-08T00:00:00Z EXECUTE gate.
+    # It was the newest live directory and caused
+    # HANDOFF_STALE_LATEST_SESSION:session_20270101T090000Z, blocking the
+    # genuine green 075000Z/118-21 item-78 session from being named heavy.
+    # It must never be latest, a template, or a copy-forward source. Moved to
+    # handoff_archive/session_20270101T090000Z_prepare_only_script_only_no_outputs_quarantined_20270101T094100Z
+    # at 2027-01-01T09:41:00Z.
+    "session_20270101T090000Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
