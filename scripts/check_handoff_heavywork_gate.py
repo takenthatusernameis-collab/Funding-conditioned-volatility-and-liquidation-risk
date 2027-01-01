@@ -1387,6 +1387,20 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # handoff_archive/quarantined_session_20261231T201041Z_prepare_only_script_only_no_outputs_20261231T205500Z
     # at 2026-12-31T20:55:00Z.
     "session_20261231T201041Z",
+    # 2026-12-31T22:57:44Z: quarantined non-green item-74 / PREP-advance-93
+    # attempt (session_20261231T225744Z). It was newer than the genuine
+    # baseline session_20261230T183000Z/113-21 and blocked the gate with
+    # HANDOFF_STALE_LATEST_SESSION:session_20261231T225744Z. It is a PREP
+    # session (phase PREP, frozen_before_outcomes) whose execute-driver check
+    # is all_checks_match=false with both execute rehearsals false, and it
+    # carries NO trigger_check_*.json — an incomplete chain, not a landing.
+    # Its prereg notes say "preliminary PREP prereg for item 74 /
+    # PREP-advance-93" but it demonstrates no prep_advance92 deliverable and
+    # no 113→114 ratchet. It is NOT a landing, template, baseline, or
+    # copy-forward source; must never be latest. Moved to
+    # handoff_archive/quarantined_session_20261231T225744Z_non_green_item74_prep_no_trigger_check_incomplete_20261231T235615Z
+    # at 2026-12-31T23:56:15Z.
+    "session_20261231T225744Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
