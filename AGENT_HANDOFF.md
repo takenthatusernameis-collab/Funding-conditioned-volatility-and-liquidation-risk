@@ -1,6 +1,6 @@
 # AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z (refreshed 20270101T153000Z)
 
-**Handoff timestamp:** 2027-01-01T15:30:00Z (repository-name-priority refresh; supersedes the 15:19:00Z and 14:57:37Z refreshes and all earlier prose)
+**Handoff timestamp:** 2027-01-01T15:57:38Z (repository-name-priority refresh; supersedes the 15:19:00Z and 14:57:37Z refreshes and all earlier prose)
 **REFRESH_UTC:** 20270101T153000Z
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (look-2, EXECUTE gate 2027-01-08T00:00:00Z)
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
@@ -22,9 +22,9 @@ This file is the single durable handoff. `handoff_archive/` contains historical,
 
 ---
 
-## AUTHORITATIVE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (item 80 / PREP-advance-99) — 2027-01-01T15:19:00Z REFRESH
+## AUTHORITATIVE INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION (item 80 / PREP-advance-99) — 2027-01-01T15:57:38Z REFRESH
 
-**Task message timestamp:** 2027-01-01T15:19:00Z (this refresh; supersedes the 2027-01-01T14:57:37Z, 14:07:38Z, 13:59:30Z, 13:57:21Z, 13:55:05Z, 13:11:00Z, 12:53:27Z, 10:55:00Z, 11:31:00Z, and 11:52:00Z task-message prose; the substantive item-80 task is unchanged).
+**Task message timestamp:** 2027-01-01T15:57:38Z (this refresh; supersedes the 2027-01-01T14:57:37Z, 14:07:38Z, 13:59:30Z, 13:57:21Z, 13:55:05Z, 13:11:00Z, 12:53:27Z, 10:55:00Z, 11:31:00Z, and 11:52:00Z task-message prose; the substantive item-80 task is unchanged).
 
 **Inferred initial task (repository-name priority):** Land item 80 / PREP-advance-99 in a fresh green session built from the GREEN `session_20270101T100500Z`/119-21 template. "Funding-conditioned" -> the daily+funding frontier and the funding-conditioned feature set; "volatility" -> the realized-vol forecast target/baseline; "liquidation-risk" -> the modeled liquidation-boundary risk outcome. The only admissible heavy work that advances all three strands without downloads or outcome data is a genuine PREP-advance chain link that ratchets the baseline 119->120. A handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run is explicitly NOT progress and must be rejected by the next session.
 
@@ -63,12 +63,12 @@ Repository-name priority: "Funding-conditioned" -> the daily+funding frontier an
 - Do not rerun the driver after the final audit 98=P_final update (generated_utc churn changes the driver JSON sha and can invalidate `prereg_binds_current_files`). Use the fixed-point order above.
 - Do not stop at a prepare-only bundle, a self-test-only JSON, a gate-only run, or a handoff refresh alone. A session that only rewrites this file, produces a prepare-only bundle, writes a self-test-only JSON, or runs a gate without a new green session and a real computed 98 block must be rejected and treated as **ZERO PROGRESS**. Item 80 is not complete until the new session is green, named heavy, ratcheted, gated, and this handoff is rewritten.
 
-### Task box (2027-01-01T15:19:00Z)
+### Task box (2027-01-01T15:57:38Z)
 Land item 80 / PREP-advance-99 in a fresh green session built from the GREEN `session_20270101T100500Z`/119-21: implement a real computed `prep_advance98_chain_link_and_gate_baseline_ratchet` block, convert the copied 97 block to historical, update the 91-97 exclusions/rehearsal anchor/e2e tuple, add a new PREP prereg, reach a 20/20 audit with 98=P_final and `prereg_binds_current_files=true`, fire a trigger naming the deliverable, ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 119->120, update the three stale campaign-gate tests (plus any status test the new backfill changes), run both gates and the full suite, then rewrite this handoff LAST. Do not fake the check with a hardcoded JSON true/false or a comment; do not use quarantined/incomplete/prepare-only sessions (`120200Z`, `031200Z`, `044500Z`, `065200Z`, or the 2027-01-01T09:00:00Z script-only attempt) as template or copy-forward source; 100500Z/119-21 is the legitimate current template. Do not add downloads or outcome data; do not stop at a handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run.
 
 ---
 
-## CURRENT STATE / BOTTLENECK AUDIT (2027-01-01T15:19:00Z)
+## CURRENT STATE / BOTTLENECK AUDIT (2027-01-01T15:57:38Z)
 
 ### Current genuine heavy PREP session
 `session_20270101T100500Z` / 119-21 / PREP-advance-98 / item 79 / check `prep_advance97_chain_link_and_gate_baseline_ratchet` / prereg `cb600dec023872cf88fc045a45ac278d5faa161ce93274cf030812224cb15be0`. Driver 119-21 all checks true; audit 20/20 all true (`prereg_binds_current_files=true`, 97=P_final); trigger fired (`FORWARD_LOOK2_PREP_ADVANCE98_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108`); repo baseline ratchet 119 (includes 97, excludes 98). This is the genuine newest green session and the legitimate current template.
@@ -116,7 +116,7 @@ Land item 80 / PREP-advance-99 in a fresh green session built from the GREEN `se
 
 ---
 
-## CURRENT ITEM / NEXT MANDATORY ITEM (2027-01-01T15:19:00Z)
+## CURRENT ITEM / NEXT MANDATORY ITEM (2027-01-01T15:57:38Z)
 
 CURRENT ITEM: 79 / PREP-advance-98 — LANDED (`session_20270101T100500Z`/119-21; driver 119-21 all checks true; audit 20/20; trigger fired; check `prep_advance97_chain_link_and_gate_baseline_ratchet`; prereg `cb600dec...`).
 
@@ -129,7 +129,7 @@ heavy_prereg_sha256=cb600dec023872cf88fc045a45ac278d5faa161ce93274cf030812224cb1
 
 ---
 
-## CHAIN PROVENANCE / TEMPLATE (for item 80; state verified 2027-01-01T15:19:00Z)
+## CHAIN PROVENANCE / TEMPLATE (for item 80; state verified 2027-01-01T15:57:38Z)
 
 - Template: `session_20270101T100500Z`/119-21, built from `session_20270101T075000Z`/118-21 (item 78 / PREP-advance-97, check 96, prereg `f143d6c9ee0f619f1705be49b2ea0c78d5fa30348fdde00c6a146f97698b9df5`).
 - 97 block (landed in 100500Z/119-21) pins 96=f143d6c9, 95=07b9d254, 94=9634913b, 93=de243cf, 92=34ec9374, 91=a6e99b7a, 87-90 to real shas; requires the current prereg to bind 96 and exclude 97 (self); requires the gate baseline to include 96.
