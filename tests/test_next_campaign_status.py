@@ -153,8 +153,12 @@ class TestNextCampaignStatus(unittest.TestCase):
 
         2025-06/2025-11/2025-12 were consumed by the sealed 2025 disjoint cross
         (EXPLORATORY_NULL); 2024-06 was consumed by the singleton estimator
-        diagnostic (EXPLAINED_BY_ESTIMATOR). The frontier must report them as
-        tested, not executable, to prevent duplicate sealed-cell work.
+        diagnostic (EXPLAINED_BY_ESTIMATOR). The historical frontier must
+        report them as tested, not executable, to prevent duplicate
+        sealed-cell work. The item-79 PREP backfill added the 2026-12
+        coverage cells, so 2026-12 is now the sole feasible block; one block
+        is still below MIN_DISJOINT_BLOCKS=3, so the campaign remains
+        infeasible.
         """
         windows = {w["month"]: w for w in self.mod.ready_windows()}
         frontier = self.mod.disjoint_block_frontier(self.mod.ready_windows())
@@ -168,13 +172,14 @@ class TestNextCampaignStatus(unittest.TestCase):
             self.assertNotIn(m, feasible,
                              f"{m} executed but re-proposed as feasible: {feasible}")
         self.assertGreaterEqual(frontier["n_feasible"], 0)
-        # Post-execution certified state (FCLR-VOL-BACKFILL-01 complete,
-        # NOT_SUPPORTED on all four cells): the disjoint frontier is
-        # exhausted -- 2024-03/04/05 and 2025-01 are consumed and must never
-        # appear as feasible again. Fresh evidence accrues only via the
-        # VOL-FWD forward looks (2026-11 consumed by look 1).
+        # Historical cells remain consumed; 2026-12 was backfilled by the
+        # item-79 PREP session and is now the sole feasible disjoint block.
+        self.assertEqual({b["month"] for b in frontier["feasible_blocks"]},
+                         {"2026-12"})
+        self.assertTrue(windows["2026-12"]["funding_available"])
+        self.assertFalse(windows["2026-12"]["inside_tested_window"])
+        self.assertIsNone(windows["2026-12"]["tested_by"])
         self.assertFalse(frontier["campaign_feasible"])
-        self.assertEqual({b["month"] for b in frontier["feasible_blocks"]}, set())
         for m in ("2024-03", "2024-04", "2024-05", "2025-01"):
             self.assertTrue(windows[m]["inside_tested_window"],
                             f"{m} VOL-BACKFILL cell wrongly marked untested")
@@ -239,12 +244,15 @@ class TestNextCampaignStatus(unittest.TestCase):
             )
 
     def test_campaign_status_message_distinguishes_domains(self):
-        """Post-execution certified state: no feasible 3-block design remains
-        in ANY cached domain (Binance contiguous/disjoint/markfund frontiers
-        exhausted by consumed cells; Hyperliquid bulk closed). Fresh work is
-        forward accrual only (VOL-FWD looks on never-scored months), surfaced
-        via vol_fwd_campaign_status -- not via a phantom cached frontier.
-        The status must not resurrect consumed cells as feasible.
+        """Post-execution certified state: the historical cached domains are
+        exhausted by consumed cells (Binance contiguous/disjoint/markfund
+        frontiers have no 3-block design; Hyperliquid bulk closed). Fresh
+        work is forward accrual only (VOL-FWD looks on never-scored months),
+        surfaced via vol_fwd_campaign_status -- not via a phantom cached
+        frontier. The status must not resurrect consumed cells as feasible.
+        The item-79 PREP backfill added the 2026-12 coverage cells, so 2026-12
+        is the single feasible disjoint block, but one block is below the
+        three-block campaign minimum.
         """
         feasibility = self.mod.design_feasible_months(self.mod.ready_windows())
         disjoint = self.mod.disjoint_block_frontier(self.mod.ready_windows())
@@ -253,7 +261,9 @@ class TestNextCampaignStatus(unittest.TestCase):
         self.assertFalse(bulk["any_feasible"])
         self.assertFalse(bulk["any_forward_feasible"])
         self.assertFalse(disjoint["campaign_feasible"])
-        self.assertEqual(disjoint["n_feasible"], 0)
+        self.assertEqual(disjoint["n_feasible"], 1)
+        self.assertEqual([b["month"] for b in disjoint["feasible_blocks"]],
+                         ["2026-12"])
         vf = self.mod.vol_fwd_campaign_status()
         self.assertTrue(
             str(vf["campaign_id"]).startswith("FCLR-VOL-FWD-"),
@@ -312,29 +322,32 @@ class TestNextCampaignStatus(unittest.TestCase):
 
         FCLR-VOL-BACKFILL-01 Step A then backfilled the missing
         2024-01..03 fundingRate months and 2024-11/12 premium/index train
-        cells (565/565 verified). Certified post-backfill state: four
-        individually-feasible mark+funding months {2024-03, 2024-04,
-        2024-05, 2025-01}; only {2024-03, 2025-01} are mutually
-        non-overlapping on [train_start, test_end] (max 2 < 3), so the
-        non-overlapping campaign remains infeasible while the independent
-        disjoint-cell campaign (the VOL-BACKFILL design) is feasible. The
-        completeness rule is NOT weakened: only mark+funding months with
-        all 5 symbols covered count.
+        cells (565/565 verified). Certified post-backfill state: the four
+        formerly-feasible months {2024-03, 2024-04, 2024-05, 2025-01} are
+        consumed test cells in TESTED_WINDOWS. The item-79 PREP backfill added
+        the 2026-12 coverage cells, so 2026-12 is now the single
+        individually-feasible mark+funding month and the sole non-overlapping
+        selection; one month is below the three-block campaign minimum, so
+        the non-overlapping campaign remains infeasible. The completeness
+        rule is NOT weakened: only mark+funding months with all 5 symbols
+        covered count.
         """
         mf = self.mod.markfund_frontier()
         self.assertEqual(mf["estimand"], "mark+funding-only")
         self.assertEqual(mf["min_blocks_required"], 3)
         # Post-execution certified state (VOL-BACKFILL-01 complete): the four
         # formerly-feasible months {2024-03,2024-04,2024-05,2025-01} are
-        # consumed test cells in TESTED_WINDOWS, so zero months are
-        # individually feasible and no non-overlapping selection exists.
-        self.assertEqual(mf["n_individually_feasible"], 0)
-        self.assertEqual(set(mf["individually_feasible_months"]), set())
-        self.assertEqual(mf["max_mutually_non_overlapping"], 0)
-        self.assertEqual(mf["non_overlapping_selection"], [])
+        # consumed test cells in TESTED_WINDOWS. The item-79 backfill added
+        # 2026-12, which is now the single individually-feasible month and
+        # the sole non-overlapping selection; the 3-block campaign is still
+        # infeasible.
+        self.assertEqual(mf["n_individually_feasible"], 1)
+        self.assertEqual(set(mf["individually_feasible_months"]), {"2026-12"})
+        self.assertEqual(mf["max_mutually_non_overlapping"], 1)
+        self.assertEqual(mf["non_overlapping_selection"], ["2026-12"])
         self.assertEqual(mf["n_overlapping_pairs"], 0)
         self.assertFalse(mf["campaign_feasible_non_overlapping"])
-        self.assertFalse(mf["any_individually_feasible"])
+        self.assertTrue(mf["any_individually_feasible"])
         self.assertFalse(mf["any_contiguous_run_ge_min_design_days"])
 
     def test_fclr003_sealed_test_months_not_reproposed(self):
@@ -401,8 +414,14 @@ class TestNextCampaignStatus(unittest.TestCase):
         data = json.loads(out)
         self.assertIn("markfund_frontier", data)
         mf = data["markfund_frontier"]
-        self.assertEqual(mf["n_individually_feasible"], 0)
-        self.assertEqual(mf["max_mutually_non_overlapping"], 0)
+        # Historical cells are consumed; the item-79 backfill made 2026-12
+        # the single individually-feasible mark+funding month. One month is
+        # below the three-block campaign minimum.
+        self.assertEqual(mf["n_individually_feasible"], 1)
+        self.assertEqual(set(mf["individually_feasible_months"]), {"2026-12"})
+        self.assertEqual(mf["max_mutually_non_overlapping"], 1)
+        self.assertEqual(mf["non_overlapping_selection"], ["2026-12"])
+        self.assertTrue(mf["any_individually_feasible"])
         self.assertFalse(mf["campaign_feasible_non_overlapping"])
 
 
