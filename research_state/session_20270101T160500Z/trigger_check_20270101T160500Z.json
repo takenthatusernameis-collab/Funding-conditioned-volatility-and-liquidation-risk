@@ -1,0 +1,13 @@
+{
+ "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
+ "checked_utc": "2027-01-01T16:15:53Z",
+ "executed_verdict": null,
+ "new_deliverable_checks_passed": true,
+ "new_tested_deliverable": "New tested deliverable (section 2C): prep_advance98_chain_link_and_gate_baseline_ratchet -- PREP-advance-99 chain-link and gate-baseline ratchet: real computed check binding the 119->120 baseline and the 97->98 prereg chain",
+ "next_required_action": "EXECUTE forward look 2 in ONE fresh session on/after 2027-01-08 via fclr_volfwd_execute_driver (deps preflight -> backfill remainder -> frontier daily+funding complete -> premium 0-flagged over 425 (--repair-flagged if flagged, then re-check) -> driver --build-prereg EXECUTE -> stage eval -> run eval -> driver recompute_pins -> stage+run recompute all_checks_match=true -> audit+trigger+frontier+handoff)",
+ "prep_verdict": "PREP_ADVANCE99_COMPLETE_NO_OUTCOME_COMPUTED",
+ "reason": "PREP-advance-99 executed (new tested deliverable prep_advance98_chain_link_and_gate_baseline_ratchet: PREP-advance-99 chain-link and gate-baseline ratchet: real computed check binding the 119->120 baseline and the 97->98 prereg chain); remainder-only probe vs latest prior manifest session_20270101T100500Z (1205 sha-verified, 105 HEAD-probed remainder, 0 downloaded at probe), frontier incomplete only in the unpublished tail (35 symbol-days) + funding_missing=[] with split readiness (daily=False, funding_monthly=True), premium 390 cells checked, 0 flagged, identical-design prereg frozen pre-outcomes. No December or January outcome computed or read.",
+ "session": "session_20270101T160500Z",
+ "trigger": "FORWARD_LOOK2_PREP_ADVANCE99_COMPLETE_NEW_DELIVERABLE_EXECUTE_GATED_20270108",
+ "trigger_fired": true
+}

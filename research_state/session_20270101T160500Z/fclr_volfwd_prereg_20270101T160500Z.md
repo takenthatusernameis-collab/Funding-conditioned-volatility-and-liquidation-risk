@@ -1,0 +1,28 @@
+# Prereg — FCLR-VOL-FWD-02-20261212T091813Z (session_20270101T160500Z, PREP)
+
+- Frozen: 2027-01-01T16:15:32Z | status: FROZEN_PRE_OUTCOMES
+- sha256: 5e219ca5042209d5778b9bd39b878edb9b5c145d9996f50d1ed12481b837b928
+
+Design identical to template PREP prereg (driver-enforced deep-copy equality). Bindings:
+
+- backfill_manifest_json_sha256: 77a40887e54592adc8f689f0ae2cc4332a3df5582d1e00ea26cf6f406c21242e
+- backfill_manifest_md_sha256: 7902b8796fca01928d4d172178d281b951f45bab8953180d46150d7753d14c17
+- execute_driver_check_json_sha256: 50b54239944b372dc8b9c007b766b7dd277beeceea3db1dffa9d7382e2334254
+- frontier_recompute_json_sha256: 199924e86cb0f528288cc7c9ccdf04b60aecefaca39986ed429991e87f30c2e3
+- frontier_recompute_py_sha256: 002efb584119484acd1cb05b7082107757b3cc4e8d61d4fc8af1a22d79cba6dd
+- premium_check_json_sha256: 794219dbe6e0e453c2be6f9b309e7038fe06dfbaf4707308417043bb162b77af
+- prep_coverage_state: panel incomplete at PREP freeze by design (EXECUTE session re-verifies complete=true)
+- prior_prep_advance_2_prereg_sha256: 5df9ea448f1080d6ef417b3657ef4b6eda055e974f566eeba5073e811289c7c0
+- prior_prep_advance_3_prereg_sha256: 38d9d4bf69a74c606364ed4f79590f5ffaba5a0b725e6db81efb40ae029ad5aa
+- prior_prep_advance_83_prereg_sha256: 6ca6b2c6f115bbeaf9729038fff08391db89ea029c94aae5a86a9d842b2d7b39
+- prior_prep_advance_84_prereg_sha256: 152f9a3028b5943d2739cf3180dbddfe5a17bfafdf2b8d9d7c437d983ffc8311
+- prior_prep_advance_85_prereg_sha256: 55644bd9517ba0c049e94f80204167a51e0bce5c2124cb734f1b6850dc0442ef
+- prior_prep_advance_97_prereg_sha256: cb600dec023872cf88fc045a45ac278d5faa161ce93274cf030812224cb15be0
+- prior_prep_advance_prereg_sha256: c8b1e413dda010c110441402da89506076980dc3822a1592e6922e3629128d7e
+- prior_prep_prereg_sha256: 2206def5522695cab027c9a6dddd6f6c4e77b0e1a3291363ddba26197ff6e33d
+- prior_prep_session: session_20261213T002048Z
+- prior_session_id: session_20270101T100500Z
+- prior_session_prereg_sha256: cb600dec023872cf88fc045a45ac278d5faa161ce93274cf030812224cb15be0
+- staging_check_json_sha256: 381b036833e329c28ecbbc7c513456cd87a2375e1ca94d5931e8b4f3fc78d670
+
+FINAL item 80 / PREP-advance-99 chain link and gate-baseline ratchet; binds pass-1 driver JSON and staging JSON
