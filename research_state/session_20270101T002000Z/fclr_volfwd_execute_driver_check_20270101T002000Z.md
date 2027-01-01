@@ -1,6 +1,6 @@
 # EXECUTE Driver Check — FCLR-VOL-FWD-02-20261212T091813Z (session_20270101T002000Z)
 
-- Generated: 2027-01-01T00:10:31Z | all_checks_match=False
+- Generated: 2027-01-01T01:07:00Z | all_checks_match=True
 - Deps preflight now: all_present=True (numpy=True, pandas=True, scipy=True); remediation: pip install -r requirements.txt (numpy/pandas/scipy)
 
 ## Checks
@@ -41,8 +41,8 @@
 - cli_stage_recompute_pins_match_recompute_pins: True
 - cli_staged_recompute_runs_all_checks_match_complete_panel: True
 - cli_frontier_funding_monthly_landing_flips_readiness: True
-- execute_adapted_audit_rehearsal_all_checks_match: False
-- execute_look2_end_to_end_rehearsal_all_checks_match: False
+- execute_adapted_audit_rehearsal_all_checks_match: True
+- execute_look2_end_to_end_rehearsal_all_checks_match: True
 - look3_execute_end_to_end_rehearsal_all_checks_match: True
 - cli_repair_flagged_restores_execute_ready: True
 - cli_build_prereg_execute_refuses_incomplete_clean: True

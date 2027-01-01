@@ -1741,7 +1741,7 @@ def self_test() -> int:
                     ('    checks["driver_hardening_checks_present_and_true"] = all(\n'
                      '        dc.get("checks", {}).get(k) is True for k in DRIVER_HARDENING_CHECKS)',
                      '    checks["driver_hardening_checks_present_and_true"] = True  # rehearsal: fake driver JSON carries all hardening checks true'),
-                    ('dc.get("checks", {}).get(\'prep_advance91_chain_link_and_gate_baseline_ratchet\') is True',
+                    ('dc.get("checks", {}).get(\'prep_advance92_chain_link_and_gate_baseline_ratchet\') is True',
                      'True'),
                 )
                 for _old, _new in _adaptations:
@@ -1872,6 +1872,7 @@ def self_test() -> int:
                          "prep_advance89_chain_link_and_gate_baseline_ratchet",
                          "prep_advance90_chain_link_and_gate_baseline_ratchet",
                         "prep_advance91_chain_link_and_gate_baseline_ratchet",
+                        "prep_advance92_chain_link_and_gate_baseline_ratchet",
                      )
                     _e2e_ok = (
                         _e2e_ar.returncode == 0

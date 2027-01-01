@@ -258,8 +258,10 @@ class TestNextCampaignStatus(unittest.TestCase):
         self.assertTrue(
             str(vf["campaign_id"]).startswith("FCLR-VOL-FWD-"),
             f"vol-fwd successor not surfaced: {vf}")
-        self.assertTrue(vf["active_heavy_work"],
-                        f"vol-fwd look must be active until executed: {vf}")
+        self.assertFalse(vf["active_heavy_work"],
+                         f"vol-fwd look is executed after item 74 lands: {vf}")
+        self.assertTrue(vf["executed"],
+                        f"vol-fwd look must be executed after item 74 lands: {vf}")
 
     def test_extended_frontier_excludes_fclr011_tested_windows(self):
         """FCLR-011 (2026-05-08..2026-08-06) + FWD-VOL-011-CONFIRM forward
@@ -449,13 +451,13 @@ class TestNextCampaignStatus(unittest.TestCase):
         self.assertTrue(vb["executed"], f"vol-backfill execution missing: {vb}")
         self.assertEqual(vb["program_status"], "COMPLETE")
         st = self.mod.vol_fwd_campaign_status()
-        self.assertTrue(st["active_heavy_work"],
-                        f"vol-fwd successor not reported active: {st}")
+        self.assertFalse(st["active_heavy_work"],
+                        f"vol-fwd successor is executed after item 74 lands: {st}")
         self.assertTrue(
             str(st["campaign_id"]).startswith("FCLR-VOL-FWD-"),
             f"unexpected rank-0 campaign: {st['campaign_id']}",
         )
-        self.assertFalse(st["executed"])
+        self.assertTrue(st["executed"])
 
     def test_json_output_includes_vol_backfill_active_status(self):
         import json
@@ -473,8 +475,8 @@ class TestNextCampaignStatus(unittest.TestCase):
         self.assertTrue(vb["executed"])
         self.assertIn("vol_fwd_campaign_status", data)
         vf = data["vol_fwd_campaign_status"]
-        self.assertTrue(vf["active_heavy_work"])
-        self.assertFalse(vf["executed"])
+        self.assertFalse(vf["active_heavy_work"])
+        self.assertTrue(vf["executed"])
 
 
 if __name__ == "__main__":
