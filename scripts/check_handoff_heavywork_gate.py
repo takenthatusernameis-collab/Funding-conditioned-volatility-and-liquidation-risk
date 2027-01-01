@@ -1453,7 +1453,16 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # 2027-01-01T151000Z: quarantined non-green item-80 / PREP-advance-99 probe
     # (execute driver all_checks_match=false, staging false). Not a template
     # or copy-forward source. Quarantined 2027-01-01T15:12:04Z.
-    "session_20270101T151000Z",
+    # 2027-01-01T191000Z: quarantined prepare-only / script-only probe with
+    # zero outputs (8 .py, 0 .json, no PREP prereg/evidence audit/trigger and
+    # no computed 99 block or 120->121 ratchet). It was the newest directory
+    # and caused HANDOFF_STALE_LATEST_SESSION:session_20270101T191000Z,
+    # blocking the genuine green 160500Z/120-21 item-80 session from being
+    # named heavy. Quarantined 2027-01-01T19:41:00Z at
+    # handoff_archive/quarantined_session_20270101T191000Z_prepare_only_script_only_no_outputs_quarantined_20270101T194100Z
+    # with NOTE.md. It must never be latest, a template, a baseline, or a
+    # copy-forward source.
+    "session_20270101T191000Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
