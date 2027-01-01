@@ -1,7 +1,7 @@
 # AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z
 
-**Handoff timestamp:** 2027-01-01T07:52:00Z
-**REFRESH_UTC:** 20270101T075200Z
+**Handoff timestamp:** 2027-01-01T08:02:00Z
+**REFRESH_UTC:** 20270101T080200Z
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (look-2, EXECUTE gate 2027-01-08T00:00:00Z)
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270101T000000Z
@@ -9,7 +9,9 @@ VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270101T000000Z
 **Prior heavy session:** `session_20270101T045000Z` / 117-21 / PREP-advance-96 / item 77 (prereg `07b9d254114401c67133e8811f1432049708c937b30149fec3473ea201953ffa`)
 **Next mandatory work:** item 79 / PREP-advance-98, new check `prep_advance97_chain_link_and_gate_baseline_ratchet` — NOT STARTED. It is the only safe path to ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 118->119 and keep the PREP chain advancing before the 2027-01-08 EXECUTE gate.
 
-**Task box (2027-01-01T07:52Z):** Land item 79 in a fresh green session built from 075000Z/118-21: implement a real computed 97 driver block, convert the copied 96 block to historical, update the 90-96 exclusions/rehearsal anchor/e2e tuple, add a new PREP prereg, reach a 20/20 audit with 97=P_final and `prereg_binds_current_files=true`, fire a trigger naming the deliverable, ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 118->119, update the three stale tests, run both gates and the full suite, then rewrite this handoff LAST. Do not fake the check with a hardcoded JSON true/false or a comment; do not use quarantined/incomplete/prepare-only sessions; do not add downloads or outcome data; do not stop at a handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run.
+**INFERRED NEXT TASK (2027-01-01T08:02Z):** item 79 / PREP-advance-98, new check `prep_advance97_chain_link_and_gate_baseline_ratchet`, NOT STARTED. Repository-name mapping: "Funding-conditioned" -> the daily+funding frontier and the funding-conditioned feature set; "volatility" -> the realized-vol forecast target/baseline; "liquidation-risk" -> the modeled liquidation-boundary risk outcome. The only admissible heavy work that advances all three strands without downloads or outcome data is a genuine PREP-advance chain link that ratchets the baseline 118->119. A handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run is explicitly NOT progress.
+
+**Task box (2027-01-01T08:02Z):** Land item 79 in a fresh green session built from 075000Z/118-21: implement a real computed 97 driver block, convert the copied 96 block to historical, update the 90-96 exclusions/rehearsal anchor/e2e tuple, add a new PREP prereg, reach a 20/20 audit with 97=P_final and `prereg_binds_current_files=true`, fire a trigger naming the deliverable, ratchet `VOL_FWD_BASELINE_DRIVER_CHECKS` 118->119, update the three stale tests, run both gates and the full suite, then rewrite this handoff LAST. Do not fake the check with a hardcoded JSON true/false or a comment; do not use quarantined/incomplete/prepare-only sessions (`031200Z`, `044500Z`, `065200Z`); do not add downloads or outcome data; do not stop at a handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run.
 
 CURRENT ITEM: 78 / PREP-advance-97 — LANDED (session_20270101T075000Z/118-21; driver 118-21 all checks true; audit 20/20; trigger fired; check `prep_advance96_chain_link_and_gate_baseline_ratchet`; prereg `f143d6c9...`). Next item 79 / PREP-advance-98 is UNLANDED and is the mandatory next task.
 
@@ -17,12 +19,12 @@ heavy_session=session_20270101T075000Z
 heavy_item=78 / PREP-advance-97
 heavy_prereg_sha256=f143d6c9ee0f619f1705be49b2ea0c78d5fa30348fdde00c6a146f97698b9df5
 
-**START HERE — 2027-01-01T07:52Z refresh:**
+**START HERE — 2027-01-01T08:02Z refresh:**
 - Current genuine heavy session: `session_20270101T075000Z`/118-21 (item 78 / PREP-advance-97, check 96, prereg `f143d6c9...`, audit 20/20, trigger fired). The handoff now names it heavy, which resolves the four prior full-suite failures that were solely `HANDOFF_STALE_LATEST_SESSION:session_20270101T075000Z`.
 - Mandatory next work: item 79 / PREP-advance-98 with new check `prep_advance97_chain_link_and_gate_baseline_ratchet`, in a FRESH session built from 075000Z/118-21. It is NOT STARTED. The baseline grandfather expired 2027-01-01T00:00:00Z and `VOL_FWD_BASELINE_DRIVER_CHECKS` was ratcheted 117->118 by item 78; item 79 must ratchet 118->119 only after a new green session is named heavy.
 - A handoff refresh, a prepare-only bundle, a self-test-only JSON, or a gate-only run is NOT progress. The session must land a real new driver-kind check, a new green session, a new PREP prereg, a 20/20 audit, a fired trigger, the 118->119 ratchet, updated stale tests, both gates, and a full-suite run. See the authoritative INITIAL TASK MESSAGE below.
-- No sessions are blocked or inefficient: `session_20270101T031200Z` and `session_20270101T044500Z` are quarantined and archived under `handoff_archive/`; the only newest genuine session is 075000Z. `pyarrow` is installed (27.0.0) and A0 passes. Capacity note: `research_state` root md+json is 499/500 — keep new root outputs minimal or archive/move a superseded root file first; session-dir outputs do not count.
-- This 07:52Z refresh is prose-only. It replaces the 06:47Z refresh, records item 78 as LANDED, and records item 79 as the next mandatory heavy task. A handoff refresh alone is NOT progress.
+- No sessions are blocked or inefficient: `session_20270101T031200Z`, `session_20270101T044500Z`, and `session_20270101T065200Z` (script-only, quarantined 2027-01-01T08:00Z) are quarantined and archived under `handoff_archive/`; the only live newest genuine session is 075000Z. `pyarrow` is installed (27.0.0) and A0 passes. Capacity note: `research_state` root md+json is 499/500 — keep new root outputs minimal or archive/move a superseded root file first; session-dir outputs do not count.
+- This 08:02Z refresh is prose-only plus the 065200Z quarantine set entry. It replaces the 07:52Z refresh, records item 78 as LANDED, records 065200Z as quarantined, and records item 79 as the next mandatory heavy task. A handoff refresh alone is NOT progress.
 
 ---
 

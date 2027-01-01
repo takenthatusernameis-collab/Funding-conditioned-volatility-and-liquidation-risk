@@ -1418,6 +1418,16 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # handoff_archive/session_20270101T044500Z_prepare_only_script_only_no_outputs_quarantined_20270101T054000Z
     # at 2027-01-01T05:40:00Z.
     "session_20270101T044500Z",
+    # 2027-01-01T065200Z: quarantined prepare-only / script-only attempt
+    # (8 generator .py files, no manifest/prereg/staging/evidence-audit/
+    # trigger JSON, no JSON outputs) that never advanced the PREP chain. It
+    # is older than the genuine green 075000Z/118-21 item-78 session but was
+    # still a live non-green directory and an avoidable inefficiency/confusion
+    # for the next agent. It must never be latest, a template, or a
+    # copy-forward source. Moved to
+    # handoff_archive/quarantined_session_20270101T065200Z_prepare_only_script_only_no_outputs_quarantined_20270101T080000Z
+    # at 2027-01-01T08:00:00Z.
+    "session_20270101T065200Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
