@@ -1,6 +1,6 @@
 {
  "campaign": "FCLR-VOL-FWD-02-20261212T091813Z",
- "checked_utc": "2027-01-02T09:38:57Z",
+ "checked_utc": "2027-01-02T10:47:18Z",
  "executed_verdict": null,
  "new_deliverable_checks_passed": true,
  "new_tested_deliverable": "New tested deliverable (section 2C): prep_advance100_chain_link_and_gate_baseline_ratchet -- genuine PREP-advance-101 chain-link / gate-baseline ratchet check converting the advance-99 block to historical, adding a source-backed advance-100 block pinning 99=4b391d22, updating the 99-100/90-98/92 _base92/100 probe/rehearsal-anchor/e2e-tuple, and ratcheting the heavywork baseline 121->122",
