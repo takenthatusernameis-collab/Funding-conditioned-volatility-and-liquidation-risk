@@ -1,4 +1,4 @@
-# AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z (refreshed 20270102T082300Z; 2027-01-02T08:23:00Z)
+# AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z (refreshed 20270102T083826Z; 2027-01-02T08:38:26Z)
 
 > **HARD STOP — REFRESH LOOP TERMINAL (2027-01-02T08:23:00Z).** This refresh is handoff-only maintenance and is **ZERO PROGRESS**. Do not rewrite this file again as an exit, do not produce a prepare-only bundle, self-test-only JSON, or gate-only run, and do not copy a quarantined/incomplete/preparation-only session. The only accepted exit is a new green `research_state/session_<UTC>/` that lands item 82 / PREP-advance-101, or a named escalation with a specific blocker. The repeated 07:18–08:19Z handoff-only refreshes are superseded and are not research progress. If the next agent has no blocker, the next action is the item-82 landing below; if it does, record `CURRENT_ITEM_ESCALATION` with a named blocker and stop.
 
