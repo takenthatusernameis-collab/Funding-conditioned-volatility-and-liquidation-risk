@@ -1476,6 +1476,15 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # 2027-01-01T231500Z: quarantined prepare-only / script-only probe with
     # zero outputs (8 .py, 0 .json). Blocking genuine green 160500Z/120-21.
     "session_20270101T231500Z",
+    # 2027-01-01T235500Z: quarantined prepare-only / script-only probe with
+    # zero outputs (8 .py, 0 .json). It was the newest directory and caused
+    # HANDOFF_STALE_LATEST_SESSION:session_20270101T235500Z, blocking the
+    # genuine green 234210Z/121-21 item-81 session from being named heavy.
+    # Quarantined 2027-01-01T23:53:00Z at
+    # handoff_archive/quarantined_session_20270101T235500Z_prepare_only_script_only_no_outputs_quarantined_20270101T235300Z
+    # with NOTE.md. It must never be latest, a template, a baseline, or a
+    # copy-forward source.
+    "session_20270101T235500Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
@@ -2049,6 +2058,13 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # prep_advance98_chain_link_and_gate_baseline_ratchet. Baseline
     # 160500Z/120-21.
     "prep_advance98_chain_link_and_gate_baseline_ratchet",
+    # Ratcheted 2027-01-01 (PREP-advance-100 / item 81,
+    # session_20270101T234210Z): driver-kind item 81 landed (driver
+    # 120-21 -> 121-21, all_checks_match=true, audit 20/20 true, trigger
+    # fired with new_deliverable_checks_passed=true). Its deliverable is
+    # prep_advance99_chain_link_and_gate_baseline_ratchet. Baseline
+    # 234210Z/121-21.
+    "prep_advance99_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",

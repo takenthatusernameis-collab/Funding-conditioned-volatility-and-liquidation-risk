@@ -829,17 +829,17 @@ class TestVolFwdCampaignGate(unittest.TestCase):
             new_tested_deliverable="prep advance-75 chain link and gate baseline ratchet",
             new_deliverable_checks_passed=True)
 
-    def test_vol_fwd_baseline_ratcheted_to_advance98(self):
-        # Item 80 / PREP-advance-99 IS LANDED
-        # (session_20270101T160500Z/120). The genuine anti-churn baseline
+    def test_vol_fwd_baseline_ratcheted_to_advance100(self):
+        # Item 81 / PREP-advance-100 IS LANDED
+        # (session_20270101T234210Z/121). The genuine anti-churn baseline
         # remains session_20261229T161500Z/112-21 (the prior ratchet), while
-        # the current driver-kind baseline set is 120 including
-        # prep_advance98 and excluding prep_advance99. The quarantined
+        # the current driver-kind baseline set is 121 including
+        # prep_advance99 and excluding prep_advance100. The quarantined
         # attempts are not baselines and must not be selected. This test
-        # pins the 120/98 ratchet.
+        # pins the 121/99 ratchet.
         self.assertEqual(gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION,
                          "session_20261229T161500Z")
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 120)
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 121)
         self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 21)
         self.assertIn(
             "prep_advance89_chain_link_and_gate_baseline_ratchet",
@@ -871,8 +871,11 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertIn(
             "prep_advance98_chain_link_and_gate_baseline_ratchet",
             gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
-        self.assertNotIn(
+        self.assertIn(
             "prep_advance99_chain_link_and_gate_baseline_ratchet",
+            gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
+        self.assertNotIn(
+            "prep_advance100_chain_link_and_gate_baseline_ratchet",
             gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
         self.assertIn("session_20261227T220000Z",
                       gate.VOL_FWD_QUARANTINED_SESSION_IDS)
@@ -1011,10 +1014,13 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertIn(
             "prep_advance98_chain_link_and_gate_baseline_ratchet",
             gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
-        self.assertNotIn(
+        self.assertIn(
             "prep_advance99_chain_link_and_gate_baseline_ratchet",
             gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 120)
+        self.assertNotIn(
+            "prep_advance100_chain_link_and_gate_baseline_ratchet",
+            gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 121)
 
     def test_copy_forward_baseline_set_fails_closed(self):
         # Copy-forward dodge: rebounding the full 57/14 baseline set with
@@ -1044,13 +1050,13 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertIn("look3_execute_staging_pipeline_e2e_all_checks_match",
                       vf["prep_missing_baseline_checks"])
 
-    def test_prep_adv99_new_check_beyond_ratcheted_baseline_passes(self):
-        # Item 80 / PREP-advance-99 IS LANDED
-        # (session_20270101T160500Z/120). The next mandatory new check beyond
-        # the genuine current baseline is prep_advance99 (check 99);
-        # item 80's prep_advance98 is now IN the 120-check baseline. This
-        # synthetic case uses prep_advance99 as a genuinely new driver-kind
-        # check beyond the 120-check baseline in the synthetic repo, real
+    def test_prep_adv100_new_check_beyond_ratcheted_baseline_passes(self):
+        # Item 81 / PREP-advance-100 IS LANDED
+        # (session_20270101T234210Z/121). The next mandatory new check beyond
+        # the genuine current baseline is prep_advance100 (check 100);
+        # item 81's prep_advance99 is now IN the 121-check baseline. This
+        # synthetic case uses prep_advance100 as a genuinely new driver-kind
+        # check beyond the 121-check baseline in the synthetic repo, real
         # function/assignment (not a comment), source-backed and
         # trigger-named; it passes anti-churn with zero downloads.
         repo, sdir, camp = self._repo(
@@ -1063,12 +1069,12 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self._write_prep_family(sdir, "20261229T170000Z", camp)
         self._zero_download(sdir, "20261229T170000Z")
         self._make_prep_with_new_check(sdir, "20261229T170000Z",
-                                       "prep_advance99_chain_link_and_gate_baseline_ratchet")
+                                       "prep_advance100_chain_link_and_gate_baseline_ratchet")
         res = gate.check(repo)
         vf = res["vol_fwd"]
         self.assertEqual(
             vf["prep_new_check_names"],
-            ["prep_advance99_chain_link_and_gate_baseline_ratchet"], vf)
+            ["prep_advance100_chain_link_and_gate_baseline_ratchet"], vf)
         self.assertEqual(vf["prep_unbacked_new_check_names"], [], vf)
         self.assertTrue(vf["pass"], vf)
         self.assertTrue(res["pass"], res["failures"])
