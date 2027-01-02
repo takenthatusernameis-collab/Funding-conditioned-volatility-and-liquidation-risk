@@ -1047,6 +1047,7 @@ VOL_FWD_ANTI_CHURN_BASELINE_SESSION = "session_20261229T161500Z"
 # supply a new deliverable, even if their JSONs are regenerated with true
 # values or their driver .py files are copied under a new id.
 VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
+    "session_20270102T110000Z",
     "session_20261227T031500Z",
     "session_20261227T081500Z",
     "session_20261227T095849Z",

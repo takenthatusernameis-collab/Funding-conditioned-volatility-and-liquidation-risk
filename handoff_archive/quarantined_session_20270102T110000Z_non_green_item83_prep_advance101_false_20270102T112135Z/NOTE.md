@@ -1,0 +1,1 @@
+Non-green item-83/PREP-advance-102 attempt: prep_advance101_chain_link_and_gate_baseline_ratchet false; execute driver all_checks_match false. Quarantined. Not a template/baseline/copy-forward source.
