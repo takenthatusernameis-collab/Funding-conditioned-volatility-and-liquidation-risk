@@ -1,6 +1,6 @@
-# AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z (refreshed 20270102T022800Z)
-**Handoff timestamp:** 2027-01-02T02:28:00Z (refresh to leave the authoritative initial task message for the next agentic session; supersedes the 2027-01-02T01:43:12Z and 2027-01-02T00:45:00Z refreshes and all earlier prose)
-**REFRESH_UTC:** 20270102T022800Z
+# AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z (refreshed 20270102T023241Z)
+**Handoff timestamp:** 2027-01-02T02:32:41Z (refresh to leave the authoritative initial task message for the next agentic session; supersedes the 2027-01-02T02:28:00Z and all earlier refreshes)
+**REFRESH_UTC:** 20270102T023241Z
 **Campaign:** FCLR-VOL-FWD-02-20261212T091813Z (look-2, EXECUTE gate 2027-01-08T00:00:00Z)
 VOL_FWD_GRANDFATHER_EXPIRES_20270108T000000Z
 VOL_FWD_BASELINE_GRANDFATHER_EXPIRES_20270101T000000Z
