@@ -1,3 +1,42 @@
+# AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z (refreshed 20270102T081844Z)
+
+## INFERRED INITIAL TASK MESSAGE — 2027-01-02T08:18:44Z (clear, timestamped, 30-SECOND READOUT; supersedes 2027-01-02T07:40:19Z; item 82 UNLANDED)
+
+**Inferred initial task (repository-name priority):** Repo = funding-conditioned volatility & liquidation-risk study. "Funding-conditioned" -> daily+funding frontier & funding-conditioned features; "volatility" -> realized-vol forecast target/baseline; "liquidation-risk" -> modeled liquidation-boundary risk outcome. Only admissible heavy work advancing all three without downloads/outcome data is a genuine PREP-advance chain link ratcheting the baseline. **Current binding item: 82 / PREP-advance-101 / check `prep_advance100_chain_link_and_gate_baseline_ratchet`, UNLANDED.** Land it in a fresh green session built from `session_20270101T234210Z`/121-21 (prereg `4b391d22ac32b2bd367ee96f11d5861e9f66ded612415e31c54942aa318dcbac`) with the 121->122 ratchet, real computed 100 block, 99 historical, 99-100/90-98/92 `_base92`/100 probe/rehearsal-anchor/e2e-tuple updates, new PREP prereg, 20/20 audit with `prereg_binds_current_files=true` and 100=P_final, fired trigger, stale campaign-gate test updates to 122/100/exclude 101, both gates and full suite green, and this handoff rewritten LAST. A handoff refresh, prepare-only bundle, self-test-only JSON, or gate-only run is ZERO PROGRESS and must be rejected.
+
+**Operator request 2027-01-02T08:18:44Z:** refresh the single durable handoff with the most relevant inferred, timestamped initial task message and a next focus campaign based on the repository name; remove bottlenecks if any sessions are blocked or inefficient; build the next focus campaign so that future agents can never avoid doing heavy working. No item-82 landing work was requested. This refresh is handoff-only maintenance: item 82 remains UNLANDED and is not reported as complete.
+
+**Bottleneck audit 2027-01-02T08:18:44Z:** no active blocked/inefficient session; newest genuine is 234210Z/121-21; 004500Z remains quarantined; 210 live genuine session dirs; root md+json 499/500; heavywork PASS; campaign 19/19 PASS; current-item PASS (item 81/100 LANDED / item 82/101 UNLANDED); full suite 1644 passed / 1 skipped / 72 subtests passed / 0 failed. No new quarantine, cleanup, or session bottleneck required. This refresh is handoff-only maintenance; item 82 remains UNLANDED and is not research progress.
+
+**Binding next focus campaign:** item 82 / PREP-advance-101, then item 83 / PREP-advance-102, then EXECUTE look 2 on/after 2027-01-08T00:00:00Z, post-EXECUTE PREP, then look-3 EXECUTE on/after 2027-02-08T00:00:00Z.
+
+**NO-AVOIDANCE INVARIANTS (future agents can never skip heavy working):**
+1. The only accepted exit is a new green `research_state/session_<UTC>/` built from 234210Z/121-21 that contains a real computed `prep_advance100_chain_link_and_gate_baseline_ratchet` block, 99 historical, the 99-100/90-98/92 `_base92`/100 probe/rehearsal-anchor/e2e-tuple updates, a new PREP prereg, staging 21/21, audit 20/20 with `prereg_binds_current_files=true` and 100=P_final, a fired trigger, the 121->122 `VOL_FWD_BASELINE_DRIVER_CHECKS` ratchet, stale tests updated to 122/100/exclude 101, both gates PASS, full suite green, and this handoff rewritten LAST. Re-run the heavywork gate after the rewrite.
+2. Any exit that only refreshes this handoff, produces a prepare-only bundle, writes a self-test-only JSON, runs a gate, copies a quarantined/incomplete/preparation-only session, or otherwise lacks a new green heavy session is INVALID and ZERO PROGRESS.
+3. Every green session advances the item counter by exactly one and ratchets the baseline to itself; no idle exit.
+4. Template only `session_20270101T234210Z`/121-21. Never use quarantined sessions as template or copy-forward source.
+5. No downloads or outcome data for PREP.
+6. Do not commit unless explicitly asked. Keep root md+json <=500.
+
+**Ready-to-execute item-82 package:** start with `python3 scripts/prepare_volfwd_session.py --utc <UTC> --template-session session_20270101T234210Z --deliverable-check prep_advance100_chain_link_and_gate_baseline_ratchet --deliverable-description "<honest description>"`. Then backfill -> frontier recompute -> premium check -> driver self-test pass 1 -> staging self-test -> preliminary PREP prereg -> driver self-test pass 2 -> final PREP prereg -> fixed-point audit/trigger -> ratchet 121->122 and update stale tests -> both gates + full suite -> rewrite this handoff LAST -> re-run heavywork gate.
+
+**Current item (repo-ratified) / next mandatory item (2027-01-02T08:18:44Z):** Current item: 81 / PREP-advance-100 — LANDED. Next mandatory item: 82 / PREP-advance-101 — UNLANDED. This refresh is handoff-only maintenance and does not land item 82.
+
+heavy_session=session_20270101T234210Z
+heavy_item=81 / PREP-advance-100 (LANDED, session 234210Z/121-21; repo ratification COMMITTED, baseline 121/99/exclude 100)
+next_item=82 / PREP-advance-101 (UNLANDED)
+heavy_prereg_sha256=4b391d22ac32b2bd367ee96f11d5861e9f66ded612415e31c54942aa318dcbac
+
+**Initial task message (2027-01-02T08:18:44Z):** Land item 82 / PREP-advance-101 from the genuine green template session_20270101T234210Z (121-21), ratifying the 121->122 ratchet, producing the computed 100 block, evidence audit JSON/MD and trigger JSON/MD, staging 21/21, audit 20/20, and full pytest green; use the 234210Z template only and never quarantined sessions. No downloads or outcome data. A handoff-only refresh is NOT acceptance of item 82 and must not be reported as completion.
+
+**Next focus campaign:** FCLR Heavy-Landing Campaign 101 — every future session must (a) copy forward only from the genuine green 234210Z/121-21 template, (b) emit driver/audit/trigger JSON+MD and staging 21/21 + audit 20/20 before claiming landing, (c) update stale ratchet-count/trigger tests only after baseline advance, (d) keep root md+json <=500 and never let a prepare-only session be newest, and (e) re-run full pytest + all three gates as the acceptance bar. Handoff-only refreshes count as ZERO PROGRESS.
+
+**Evidence snapshot at 2027-01-02T08:18:44Z:** campaign gate 19/19 PASS; heavywork gate PASS; current-item PASS (item 81/100 LANDED, item 82/101 UNLANDED); full suite 1644 passed / 1 skipped / 72 subtests / 0 failed; research_state root md+json 499/500; 210 live genuine dirs; no session dir newer than 234210Z/121-21; no new bottlenecks; no quarantine required.
+
+**FINAL SUITE LINE (REFRESH 2027-01-02T08:18:44Z):** handoff-only refresh; item 82 remains UNLANDED; heavy_session=session_20270101T234210Z; gates PASS; no new bottlenecks; full suite 1644 passed / 1 skipped / 72 subtests passed / 0 failed. This refresh is not research progress and not item-82 acceptance.
+
+---
+
 # AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z (refreshed 20270102T074019Z)
 
 ## INFERRED INITIAL TASK MESSAGE — 2027-01-02T07:40:19Z (clear, timestamped, 30-SECOND READOUT; supersedes 2027-01-02T07:39:41Z; item 82 UNLANDED)
