@@ -1485,6 +1485,23 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # with NOTE.md. It must never be latest, a template, a baseline, or a
     # copy-forward source.
     "session_20270101T235500Z",
+    # 2027-01-02T004500Z: quarantined 2027-01-02T00:43:00Z non-green item-82 /
+    # PREP-advance-101 attempt. Its PREP prereg was preliminary (sha
+    # 827b8593e8d248d12678d9d25f329cf79a5657a2191d2c70f146387e3ccf0286) and
+    # its staging was 21/21, but it had no evidence-audit JSON/MD and no
+    # trigger JSON/MD. Its execute-driver self-test (00:39:35Z) had
+    # all_checks_match=false with prep_advance100_...=false,
+    # prep_advance99_...=false, execute_adapted_audit_rehearsal_...=false, and
+    # execute_look2_end_to_end_rehearsal_...=false; the copied driver held only
+    # a placeholder 100 assignment, so there was no real computed 100 block and
+    # no 121->122 baseline ratchet. It was the newest directory and caused
+    # HANDOFF_STALE_LATEST_SESSION:session_20270102T004500Z, blocking the
+    # genuine green 234210Z/121-21 item-81 session from being named heavy.
+    # It is not a landing, template, baseline, or copy-forward source. Quarantined
+    # at handoff_archive/quarantined_session_20270102T004500Z_item82_prep_attempt_nongreen_100_false_no_audit_or_trigger_quarantined_20270102T004300Z
+    # with NOTE.md. It must never be latest, a template, a baseline, or a
+    # copy-forward source.
+    "session_20270102T004500Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
