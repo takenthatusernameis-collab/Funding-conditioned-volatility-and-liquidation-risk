@@ -839,7 +839,7 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         # pins the 121/99 ratchet.
         self.assertEqual(gate.VOL_FWD_ANTI_CHURN_BASELINE_SESSION,
                          "session_20261229T161500Z")
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 121)
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 122)
         self.assertEqual(len(gate.VOL_FWD_BASELINE_STAGING_CHECKS), 21)
         self.assertIn(
             "prep_advance89_chain_link_and_gate_baseline_ratchet",
@@ -874,8 +874,11 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertIn(
             "prep_advance99_chain_link_and_gate_baseline_ratchet",
             gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
-        self.assertNotIn(
+        self.assertIn(
             "prep_advance100_chain_link_and_gate_baseline_ratchet",
+            gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
+        self.assertNotIn(
+            "prep_advance101_chain_link_and_gate_baseline_ratchet",
             gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
         self.assertIn("session_20261227T220000Z",
                       gate.VOL_FWD_QUARANTINED_SESSION_IDS)
@@ -1017,10 +1020,13 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self.assertIn(
             "prep_advance99_chain_link_and_gate_baseline_ratchet",
             gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
-        self.assertNotIn(
+        self.assertIn(
             "prep_advance100_chain_link_and_gate_baseline_ratchet",
             gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
-        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 121)
+        self.assertNotIn(
+            "prep_advance101_chain_link_and_gate_baseline_ratchet",
+            gate.VOL_FWD_BASELINE_DRIVER_CHECKS)
+        self.assertEqual(len(gate.VOL_FWD_BASELINE_DRIVER_CHECKS), 122)
 
     def test_copy_forward_baseline_set_fails_closed(self):
         # Copy-forward dodge: rebounding the full 57/14 baseline set with
@@ -1069,12 +1075,12 @@ class TestVolFwdCampaignGate(unittest.TestCase):
         self._write_prep_family(sdir, "20261229T170000Z", camp)
         self._zero_download(sdir, "20261229T170000Z")
         self._make_prep_with_new_check(sdir, "20261229T170000Z",
-                                       "prep_advance100_chain_link_and_gate_baseline_ratchet")
+                                       "prep_advance101_chain_link_and_gate_baseline_ratchet")
         res = gate.check(repo)
         vf = res["vol_fwd"]
         self.assertEqual(
             vf["prep_new_check_names"],
-            ["prep_advance100_chain_link_and_gate_baseline_ratchet"], vf)
+            ["prep_advance101_chain_link_and_gate_baseline_ratchet"], vf)
         self.assertEqual(vf["prep_unbacked_new_check_names"], [], vf)
         self.assertTrue(vf["pass"], vf)
         self.assertTrue(res["pass"], res["failures"])

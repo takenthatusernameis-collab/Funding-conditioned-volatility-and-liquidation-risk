@@ -2093,6 +2093,7 @@ VOL_FWD_BASELINE_DRIVER_CHECKS = frozenset({
     # prep_advance99_chain_link_and_gate_baseline_ratchet. Baseline
     # 234210Z/121-21.
     "prep_advance99_chain_link_and_gate_baseline_ratchet",
+    "prep_advance100_chain_link_and_gate_baseline_ratchet",
 })
 VOL_FWD_BASELINE_STAGING_CHECKS = frozenset({
     "cli_stage_eval_inplace_matches_pins",
