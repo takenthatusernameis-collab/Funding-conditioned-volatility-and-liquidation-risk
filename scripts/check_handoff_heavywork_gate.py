@@ -1502,6 +1502,17 @@ VOL_FWD_QUARANTINED_SESSION_IDS = frozenset({
     # with NOTE.md. It must never be latest, a template, a baseline, or a
     # copy-forward source.
     "session_20270102T004500Z",
+    # 2027-01-02T090000Z: quarantined prepare-only / script-only copy-forward
+    # from the genuine 234210Z/121-21 template (8 stage .py files, renamed to
+    # the new stamp, no manifest/prereg/staging/evidence-audit/trigger JSON and
+    # no computed 100 block or 121->122 ratchet). It was created by a dry-run
+    # mistake (missing --dry-run) and was the newest live directory, causing
+    # HANDOFF_STALE_LATEST_SESSION:session_20270102T090000Z. Quarantined
+    # 2027-01-02T08:42:00Z at
+    # handoff_archive/quarantined_session_20270102T090000Z_prepare_only_no_outputs_quarantined_20270102T084100Z
+    # with NOTE.md. It is not a landing, template, baseline, or copy-forward
+    # source and must never be latest or selected by any id pattern.
+    "session_20270102T090000Z",
 })
 # Baseline-exemption expiry (bottleneck removal, 2026-12-14): the baseline
 # session's own exemption from anti-churn was unbounded, so while it remained
