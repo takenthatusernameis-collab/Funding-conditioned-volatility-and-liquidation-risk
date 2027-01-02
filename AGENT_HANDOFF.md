@@ -1,5 +1,4 @@
-# AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z (refreshed 20270102T103800Z; 2027-01-02T10:38:00Z; post-item-82 consolidation)
-
+# AGENT HANDOFF — FCLR-VOL-FWD-02-20261212T091813Z (refreshed 20270102T104058Z; 2027-01-02T10:40:58Z; post-item-82 consolidation; handoff-only refresh per operator request; not item-83 progress)
 > **HARD STOP — ITEM-82 REFRESH LOOP TERMINAL; ITEM-82 LANDED.** The 2027-01-02T08:23:00Z hard stop is superseded by the item-82 landing in `session_20270102T093000Z`/122. Do not rewrite this file again as a zero-progress exit. The only accepted exit is a new green `research_state/session_<UTC>/` that lands item 83 / PREP-advance-102 / check `prep_advance101_chain_link_and_gate_baseline_ratchet`, or a named escalation with a specific blocker. A handoff-only refresh, prepare-only bundle, self-test-only JSON, gate-only run, or copy-forward of a non-green session is INVALID and ZERO PROGRESS. If the next agent has no blocker, the next action is the item-83 landing below; if it does, record `CURRENT_ITEM_ESCALATION` with a named blocker and stop.
 
 ## INFERRED INITIAL TASK MESSAGE FOR NEXT AGENTIC WORK SESSION — 2027-01-02T10:38:00Z (clear, timestamped, 30-SECOND READOUT; supersedes the 2027-01-02T08:23:00Z block; item 83 UNLANDED)
