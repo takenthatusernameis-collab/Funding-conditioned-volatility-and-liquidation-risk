@@ -243,6 +243,8 @@ No active session is blocked or inefficient. Newest genuine session remains `ses
 - `python3 scripts/check_current_item_obligation.py` — expects the first `CURRENT ITEM:` line to be LANDED (or ESCALATED with a named blocker). Observed PASS: item 81/100 LANDED.
 - `python3 -m pytest -q` — full suite; keep green. Update stale ratchet-count tests when the baseline advances, but keep the anti-churn/zero-download/quarantine tests substantive.
 
+## FINAL SUITE LINE (REFRESH 2027-01-02T06:33:01Z): handoff-only refresh; item 82 remains UNLANDED; heavy_session=session_20270101T234210Z; gates PASS; no new bottlenecks.
+
 ## FINAL SUITE LINE
 Fresh full pytest at 2027-01-02T06:30Z (after installing requirements/pyarrow): **1644 passed, 1 skipped, 72 subtests passed, 0 failed in 572.43s** (exit 0; no repo code/test changes since the 01:27Z run). The earlier 302.70s run remains valid for the same suite; the 572.43s runtime reflects this machine/time. Gates re-verified at 2027-01-02T06:30Z (heavywork PASS, campaign 19/19 PASS). Gates were re-verified at 2027-01-02T03:37Z (heavywork PASS, campaign 19/19 PASS). The previous 4 failures (`HANDOFF_STALE_LATEST_SESSION:session_20270101T234210Z` in `test_tracka_hardening_143/144/145`) are fixed by this 02:28Z rewrite naming 234210Z latest; 004500Z remains quarantined. Historical runs: 23:03Z 1644/1/72 in 555.80s; 23:47Z 1640/4/1/72 in 563.88s; before that 1640/4/1/72 in 563.88s. The next agent must re-run the full suite as part of item 82 and after any code/test change. Do not treat this handoff refresh as item 82 completion.
 
